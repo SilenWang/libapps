@@ -40,16 +40,15 @@ Crosh.init = function() {
   var terminal = new hterm.Terminal(profileName);
   terminal.decorate(document.querySelector('#terminal'));
 
+  terminal.onTerminalReady = function() {
+    this.setCursorPosition(0, 0);
+    this.setCursorVisible(true);
+    this.runCommandClass(Crosh, document.location.hash.substr(1));
+  }.bind(terminal);
+
   // Useful for console debugging.
   window.term_ = terminal;
 
-  // Looks like there is a race between this and terminal initialization, thus
-  // adding timeout.
-  setTimeout(function() {
-      terminal.setCursorPosition(0, 0);
-      terminal.setCursorVisible(true);
-      terminal.runCommandClass(Crosh, document.location.hash.substr(1));
-    }, 500);
   return true;
 };
 
