@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43e062af_185ae96a",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1000232
+      },
+      "writtenOn": "2013-11-27T02:07:38Z",
+      "side": 1,
+      "message": "Is it ok to assume that runCommandClass is never called before decorate (and thus before the scrollPort DOM is initialized)",
+      "revId": "1247ade41962aa81a86bd68f71c78e4bd503e6bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
