@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83d6dad9_4b0e598d",
+        "filename": "nassh/js/nassh_google_relay.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002815
+      },
+      "writtenOn": "2013-11-27T03:58:07Z",
+      "side": 1,
+      "message": "This is all just hard-coded convenience, right?\nBut convenient ;-)",
+      "revId": "b6d97eaf710a817aee512097df6df8d50e528e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83d6dad9_2bbe754b",
+        "filename": "nassh/js/nassh_google_relay.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1002815
+      },
+      "writtenOn": "2013-11-27T03:58:07Z",
+      "side": 1,
+      "message": "Sometimes folk want pick a particular zone to connect to, e.g.\n--proxy-host\u003dmtv.spdy-proxy.ext.google.com\n\nThus check whether it already starts w/ (relayPrefix + \u0027.\u0027) and if so, not prepend to avoid arriving at mtv.mtv.spdy-proxy.ext.google.com",
+      "revId": "b6d97eaf710a817aee512097df6df8d50e528e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
