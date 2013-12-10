@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43eea235_5efaa42d",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000232
+      },
+      "writtenOn": "2013-12-10T22:02:58Z",
+      "side": 1,
+      "message": "does ctrl-shift-n actually get past ash\u0027s accelerator controller (https://code.google.com/p/chromium/codesearch#chromium/src/ash/accelerators/accelerator_controller.cc\u0026rcl\u003d1386660651\u0026l\u003d981)?",
+      "revId": "b1a3c9159ad497d6b888d38492862a64a3674777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
