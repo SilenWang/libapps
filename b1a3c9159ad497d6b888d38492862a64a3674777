@@ -16,6 +16,24 @@
       "revId": "b1a3c9159ad497d6b888d38492862a64a3674777",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83e41a52_cf671cfd",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2013-12-10T22:06:03Z",
+      "side": 1,
+      "message": "It does if Secure Shell is opened in its own window.",
+      "parentUuid": "43eea235_5efaa42d",
+      "revId": "b1a3c9159ad497d6b888d38492862a64a3674777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
