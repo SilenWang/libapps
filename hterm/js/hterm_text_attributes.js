@@ -126,15 +126,68 @@ hterm.TextAttributes.prototype.isDefault = function() {
  * current set of attributes.
  *
  * This method will create a plain text node if the text is unstyled, or
- * an HTML span if the text is styled.
+ * an HTML span if the text is styled. A span with class 'wc-node' is created
+ * for each widechar so as to align widechars and ascii chars.
  *
  * @param {string} opt_textContent Optional text content for the new container.
- * @return {HTMLNode} An HTML span or text node styled to match the current
- *     attributes.
+ * @return {Array} An array of HTML spans or text nodes styled to match the
+ *     current attributes.
  */
 hterm.TextAttributes.prototype.createContainer = function(opt_textContent) {
+  var createStringContainers = (function(str, opt_span) {
+    var asciiStr = '';
+    var newNodes = [];
+
+    var createAsciiStrNode = (function(str, opt_span) {
+      var node;
+      if (opt_span) {
+        node = opt_span.cloneNode();
+        node.textContent = str;
+      } else {
+        node = this.document_.createTextNode(str);
+      }
+      return node;
+    }).bind(this);
+
+    var createWideCharNode = (function(wc, opt_span) {
+      var node;
+      if (opt_span) {
+        node = opt_span.cloneNode();
+      } else {
+        node = this.document_.createElement('span');
+      }
+      node.className = 'wc-node';
+      node.textContent = wc;
+      return node;
+    }).bind(this);
+
+    if (!str) {
+      newNodes.push(createAsciiStrNode('', opt_span));
+    } else if (str.length == lib.wcswidth(str)) {
+      newNodes.push(createAsciiStrNode(str, opt_span));
+    } else {
+      for (var i = 0; i < str.length; i++) {
+        var c = str.charAt(i);
+        if (c.charCodeAt(0) < 128 || lib.wcwidth(c) == 1) {
+          asciiStr += c;
+        } else {
+          if (asciiStr) {
+            newNodes.push(createAsciiStrNode(asciiStr, opt_span));
+            asciiStr = '';
+          }
+          newNodes.push(createWideCharNode(c, opt_span));
+        }
+      }
+      if (asciiStr) {
+        newNodes.push(createAsciiStrNode(asciiStr, opt_span));
+      }
+    }
+
+    return newNodes;
+  }).bind(this);
+
   if (this.isDefault())
-    return this.document_.createTextNode(opt_textContent);
+    return createStringContainers(opt_textContent);
 
   var span = this.document_.createElement('span');
   var style = span.style;
@@ -159,10 +212,7 @@ hterm.TextAttributes.prototype.createContainer = function(opt_textContent) {
   if (this.underline)
     style.textDecoration = 'underline';
 
-  if (opt_textContent)
-    span.textContent = opt_textContent;
-
-  return span;
+  return createStringContainers(opt_textContent, span);
 };
 
 /**
@@ -184,7 +234,8 @@ hterm.TextAttributes.prototype.matchesContainer = function(obj) {
 
   var style = obj.style;
 
-  return (this.foreground == style.color &&
+  return (!(obj.classList && obj.classList.contains('wc-node')) &&
+          this.foreground == style.color &&
           this.background == style.backgroundColor &&
           (this.enableBold && this.bold) == !!style.fontWeight &&
           this.blink == !!style.fontStyle &&

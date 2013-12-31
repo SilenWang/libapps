@@ -4,7 +4,7 @@
 
 'use strict';
 
-lib.rtdep('lib.f',
+lib.rtdep('lib.f', 'lib.wc',
           'hterm.RowCol', 'hterm.Size', 'hterm.TextAttributes');
 
 /**
@@ -70,6 +70,11 @@ hterm.Screen = function(opt_columnCount) {
 
   // The offset into cursorNode_ where the cursor is positioned.
   this.cursorOffset_ = null;
+
+  // Helper function to determine whether a node is a widechar node.
+  this.isWcNode = function(node) {
+    return node.classList && node.classList.contains('wc-node');
+  }
 };
 
 /**
@@ -258,7 +263,7 @@ hterm.Screen.prototype.clearCursorRow = function() {
     text = lib.f.getWhitespace(this.columnCount_);
   }
 
-  var node = this.textAttributes.createContainer(text);
+  var node = this.textAttributes.createContainer(text)[0];
   this.cursorRowNode_.appendChild(node);
   this.cursorNode_ = node;
 };
@@ -332,14 +337,18 @@ hterm.Screen.prototype.setCursorPosition = function(row, column) {
 
   while (node) {
     var offset = column - currentColumn;
-    var textContent = node.textContent;
-    if (!node.nextSibling || textContent.length > offset) {
+    var width;
+    if (this.isWcNode(node))
+      width = lib.wcswidth(node.textContent);
+    else
+      width = node.textContent.length;
+    if (!node.nextSibling || width > offset) {
       this.cursorNode_ = node;
       this.cursorOffset_ = offset;
       return;
     }
 
-    currentColumn += textContent.length;
+    currentColumn += width;
     node = node.nextSibling;
   }
 };
@@ -372,8 +381,13 @@ hterm.Screen.prototype.splitNode_ = function(node, offset) {
   var afterNode = node.cloneNode(false);
 
   var textContent = node.textContent;
-  node.textContent = textContent.substr(0, offset);
-  afterNode.textContent = textContent.substr(offset);
+  if (node.className == 'wc-node') {
+    node.textContent = lib.wcsubstr(textContent, 0, offset);
+    afterNode.textContent = lib.wcsubstr(textContent, offset);
+  } else {
+    node.textContent = textContent.substr(0, offset);
+    afterNode.textContent = textContent.substr(offset);
+  }
 
   node.parentNode.insertBefore(afterNode, node.nextSibling);
 };
@@ -382,7 +396,13 @@ hterm.Screen.prototype.splitNode_ = function(node, offset) {
  * Ensure that text is clipped and the cursor is clamped to the column count.
  */
 hterm.Screen.prototype.maybeClipCurrentRow = function() {
-  if (this.cursorRowNode_.textContent.length <= this.columnCount_) {
+  var width;
+  if (this.isWcNode(this.cursorRowNode_))
+    width = lib.wcswidth(this.cursorRowNode_.textContent);
+  else
+    width = this.cursorRowNode_.textContent.length;
+
+  if (width <= this.columnCount_) {
     // Current row does not need clipping, but may need clamping.
     if (this.cursorPosition.column >= this.columnCount_) {
       this.setCursorPosition(this.cursorPosition.row, this.columnCount_ - 1);
@@ -400,9 +420,14 @@ hterm.Screen.prototype.maybeClipCurrentRow = function() {
 
   // Remove any text that partially overflows.
   var cursorNodeText = this.cursorNode_.textContent;
-  if (this.cursorOffset_ < cursorNodeText.length - 1) {
-    this.cursorNode_.textContent = cursorNodeText.substr(
-        0, this.cursorOffset_ + 1);
+  if (this.isWcNode(this.cursorNode_))
+    width = lib.wcswidth(this.cursorNode_);
+  else
+    this.cursorNode_.textContent.length;
+
+  if (this.cursorOffset_ < width - 1) {
+    this.cursorNode_.textContent = lib.wcsubstr(
+        cursorNodeText, 0, this.cursorOffset_ + 1);
   }
 
   // Remove all nodes after the cursor.
@@ -435,121 +460,146 @@ hterm.Screen.prototype.maybeClipCurrentRow = function() {
  * using hterm.Screen..commitLineOverflow().
  */
 hterm.Screen.prototype.insertString = function(str) {
-  var cursorNode = this.cursorNode_;
-  var cursorNodeText = cursorNode.textContent;
-
   this.cursorRowNode_.removeAttribute('line-overflow');
-
-  // We may alter the length of the string by prepending some missing
-  // whitespace, so we need to record the string length ahead of time.
-  var strLength = str.length;
 
   // No matter what, before this function exits the cursor column will have
   // moved this much.
-  this.cursorPosition.column += strLength;
+  this.cursorPosition.column += lib.wcswidth(str);
 
-  // Local cache of the cursor offset.
-  var offset = this.cursorOffset_;
+  var createdNodes = this.textAttributes.createContainer(str);
+  for (var i = 0; i < createdNodes.length; i++) {
+    var newNode = createdNodes[i];
 
-  // Reverse offset is the offset measured from the end of the string.
-  // Zero implies that the cursor is at the end of the cursor node.
-  var reverseOffset = cursorNodeText.length - offset
+    var cursorNode = this.cursorNode_;
+    var cursorNodeText = cursorNode.textContent;
 
-  if (reverseOffset < 0) {
-    // A negative reverse offset means the cursor is positioned past the end
-    // of the characters on this line.  We'll need to insert the missing
-    // whitespace.
-    var ws = lib.f.getWhitespace(-reverseOffset);
+    // Local cache of the cursor offset.
+    var offset = this.cursorOffset_;
 
-    // This whitespace should be completely unstyled.  Underline and background
-    // color would be visible on whitespace, so we can't use one of those
-    // spans to hold the text.
-    if (!(this.textAttributes.underline || this.textAttributes.background)) {
-      // Best case scenario, we can just pretend the spaces were part of the
-      // original string.
-      str = ws + str;
-    } else if (cursorNode.nodeType == 3 ||
-               !(cursorNode.style.textDecoration ||
-                 cursorNode.style.backgroundColor)) {
-      // Second best case, the current node is able to hold the whitespace.
-      cursorNode.textContent = (cursorNodeText += ws);
+    // Reverse offset is the offset measured from the end of the string.
+    // Zero implies that the cursor is at the end of the cursor node.
+    var reverseOffset;
+    if (this.isWcNode(cursorNode))
+      reverseOffset = lib.wcswidth(cursorNodeText) - offset;
+    else
+      reverseOffset = cursorNodeText.length - offset;
+
+    if (reverseOffset < 0) {
+      // A negative reverse offset means the cursor is positioned past the end
+      // of the characters on this line.  We'll need to insert the missing
+      // whitespace.
+      var ws = lib.f.getWhitespace(-reverseOffset);
+
+      // This whitespace should be completely unstyled.  Underline and background
+      // color would be visible on whitespace, so we can't use one of those
+      // spans to hold the text.
+      if (!(this.textAttributes.underline || this.textAttributes.background) &&
+          !this.isWcNode(newNode)) {
+        // Best case scenario, we can just pretend the spaces were part of the
+        // original string.
+        newNode.textContent = ws + newNode.textContent;
+      } else if (cursorNode.nodeType == 3 ||
+                 !(this.isWcNode(cursorNode) ||
+                   cursorNode.style.textDecoration ||
+                   cursorNode.style.backgroundColor)) {
+        // Second best case, the current node is able to hold the whitespace.
+        cursorNode.textContent = (cursorNodeText += ws);
+      } else {
+        // Worst case, we have to create a new node to hold the whitespace.
+        var wsNode = cursorNode.ownerDocument.createTextNode(ws);
+        this.cursorRowNode_.insertBefore(wsNode, cursorNode.nextSibling);
+        this.cursorNode_ = cursorNode = wsNode;
+        this.cursorOffset_ = offset = -reverseOffset;
+        cursorNodeText = ws;
+      }
+
+      // We now know for sure that we're at the last character of the cursor node.
+      reverseOffset = 0;
+    }
+
+    var newNodeText = newNode.textContent;
+    var newNodeTextWidth;
+    if (this.isWcNode(newNode))
+      newNodeTextWidth = lib.wcswidth(newNodeText);
+    else
+      newNodeTextWidth = newNodeText.length;
+
+    if (this.isWcNode(newNode) || this.isWcNode(cursorNode)) {
+      // Wide character nodes cannot merge with other nodes.
+      if (reverseOffset == 0)
+        this.cursorRowNode_.insertBefore(newNode, cursorNode.nextSibling);
+      else if (offset == 0)
+        this.cursorRowNode_.insertBefore(newNode, cursorNode);
+      else {
+        this.splitNode_(cursorNode, offset);
+        this.cursorRowNode_.insertBefore(newNode, cursorNode.nextSibling);
+      }
+      this.cursorNode_ = newNode;
+      this.cursorOffset_ = newNodeTextWidth;
     } else {
-      // Worst case, we have to create a new node to hold the whitespace.
-      var wsNode = cursorNode.ownerDocument.createTextNode(ws);
-      this.cursorRowNode_.insertBefore(wsNode, cursorNode.nextSibling);
-      this.cursorNode_ = cursorNode = wsNode;
-      this.cursorOffset_ = offset = -reverseOffset;
-      cursorNodeText = ws;
+      if (this.textAttributes.matchesContainer(cursorNode)) {
+        // The new text can be placed directly in the cursor node.
+        if (reverseOffset == 0) {
+          cursorNode.textContent = cursorNodeText + newNodeText;
+        } else if (offset == 0) {
+          cursorNode.textContent = newNodeText + cursorNodeText;
+        } else {
+          cursorNode.textContent = lib.wcsubstr(cursorNodeText, 0, offset) +
+              newNodeText + lib.wcsubstr(cursorNodeText, offset);
+        }
+
+        this.cursorOffset_ += newNodeTextWidth;
+        continue;
+      }
+
+      // The cursor node is the wrong style for the new text.  If we're at the
+      // beginning or end of the cursor node, then the adjacent node is also a
+      // potential candidate.
+
+      if (offset == 0) {
+        // At the beginning of the cursor node, the check the previous sibling.
+        var previousSibling = cursorNode.previousSibling;
+        if (previousSibling &&
+            this.textAttributes.matchesContainer(previousSibling)) {
+          previousSibling.textContent += newNodeText;
+          this.cursorNode_ = previousSibling;
+          this.cursorOffset_ = lib.wcswidth(previousSibling.textContent);
+          continue;
+        }
+
+        this.cursorRowNode_.insertBefore(newNode, cursorNode);
+        this.cursorNode_ = newNode;
+        this.cursorOffset_ = newNodeTextWidth;
+        continue;
+      }
+
+      if (reverseOffset == 0) {
+        // At the end of the cursor node, the check the next sibling.
+        var nextSibling = cursorNode.nextSibling;
+        if (nextSibling &&
+            this.textAttributes.matchesContainer(nextSibling)) {
+          nextSibling.textContent = newNodeText + nextSibling.textContent;
+          this.cursorNode_ = nextSibling;
+          this.cursorOffset_ = newNodeTextWidth;
+          continue;
+        }
+
+        this.cursorRowNode_.insertBefore(newNode, nextSibling);
+        this.cursorNode_ = newNode;
+        // We specifically need to include any missing whitespace here, since it's
+        // going in a new node.
+        this.cursorOffset_ = newNodeTextWidth;
+        continue;
+      }
+
+      // Worst case, we're somewhere in the middle of the cursor node.  We'll
+      // have to split it into two nodes and insert our new container in between.
+      this.splitNode_(cursorNode, offset);
+      this.cursorRowNode_.insertBefore(newNode, cursorNode.nextSibling);
+      this.cursorNode_ = newNode;
+      this.cursorOffset_ = newNodeTextWidth;
     }
-
-    // We now know for sure that we're at the last character of the cursor node.
-    reverseOffset = 0;
   }
-
-  if (this.textAttributes.matchesContainer(cursorNode)) {
-    // The new text can be placed directly in the cursor node.
-    if (reverseOffset == 0) {
-      cursorNode.textContent = cursorNodeText + str;
-    } else if (offset == 0) {
-      cursorNode.textContent = str + cursorNodeText;
-    } else {
-      cursorNode.textContent = cursorNodeText.substr(0, offset) + str +
-          cursorNodeText.substr(offset);
-    }
-
-    this.cursorOffset_ += strLength;
-    return;
-  }
-
-  // The cursor node is the wrong style for the new text.  If we're at the
-  // beginning or end of the cursor node, then the adjacent node is also a
-  // potential candidate.
-
-  if (offset == 0) {
-    // At the beginning of the cursor node, the check the previous sibling.
-    var previousSibling = cursorNode.previousSibling;
-    if (previousSibling &&
-        this.textAttributes.matchesContainer(previousSibling)) {
-      previousSibling.textContent += str;
-      this.cursorNode_ = previousSibling;
-      this.cursorOffset_ = previousSibling.textContent.length;
-      return;
-    }
-
-    var newNode = this.textAttributes.createContainer(str);
-    this.cursorRowNode_.insertBefore(newNode, cursorNode);
-    this.cursorNode_ = newNode;
-    this.cursorOffset_ = strLength;
-    return;
-  }
-
-  if (reverseOffset == 0) {
-    // At the end of the cursor node, the check the next sibling.
-    var nextSibling = cursorNode.nextSibling;
-    if (nextSibling &&
-        this.textAttributes.matchesContainer(nextSibling)) {
-      nextSibling.textContent = str + nextSibling.textContent;
-      this.cursorNode_ = nextSibling;
-      this.cursorOffset_ = strLength;
-      return;
-    }
-
-    var newNode = this.textAttributes.createContainer(str);
-    this.cursorRowNode_.insertBefore(newNode, nextSibling);
-    this.cursorNode_ = newNode;
-    // We specifically need to include any missing whitespace here, since it's
-    // going in a new node.
-    this.cursorOffset_ = str.length;
-    return;
-  }
-
-  // Worst case, we're somewhere in the middle of the cursor node.  We'll
-  // have to split it into two nodes and insert our new container in between.
-  this.splitNode_(cursorNode, offset);
-  var newNode = this.textAttributes.createContainer(str);
-  this.cursorRowNode_.insertBefore(newNode, cursorNode.nextSibling);
-  this.cursorNode_ = newNode;
-  this.cursorOffset_ = strLength;
 };
 
 /**
@@ -566,15 +616,16 @@ hterm.Screen.prototype.overwriteString = function(str) {
   if (!maxLength)
     return [str];
 
-  if ((this.cursorNode_.textContent.substr(this.cursorOffset_) == str) &&
-      this.textAttributes.matchesContainer(this.cursorNode_)) {
+  var width = lib.wcswidth(str);
+  if (this.textAttributes.matchesContainer(this.cursorNode_) &&
+      lib.wcsubstr(this.cursorNode_.textContent, this.cursorOffset_) == str) {
     // This overwrite would be a no-op, just move the cursor and return.
-    this.cursorOffset_ += str.length;
-    this.cursorPosition.column += str.length;
+    this.cursorOffset_ += width;
+    this.cursorPosition.column += width;
     return;
   }
 
-  this.deleteChars(Math.min(str.length, maxLength));
+  this.deleteChars(Math.min(width, maxLength));
   this.insertString(str);
 };
 
@@ -599,14 +650,20 @@ hterm.Screen.prototype.deleteChars = function(count) {
     return 0;
 
   var rv = count;
+  var startLength, endLength;
 
   while (node && count) {
-    var startLength = textContent.length;
-
-    textContent = textContent.substr(0, offset) +
-        textContent.substr(offset + count);
-
-    var endLength = textContent.length;
+    if (node.className == 'wc-node') {
+      startLength = lib.wcswidth(textContent);
+      textContent = lib.wcsubstr(textContent, 0, offset) +
+          lib.wcsubstr(textContent, offset + count);
+      endLength = lib.wcswidth(textContent);
+    } else {
+      startLength = textContent.length;
+      textContent = textContent.substr(0, offset) +
+          textContent.substr(offset + count);
+      endLength = textContent.length;
+    }
     count -= startLength - endLength;
 
     if (endLength == 0 && node != this.cursorNode_) {
@@ -622,6 +679,25 @@ hterm.Screen.prototype.deleteChars = function(count) {
       textContent = node.textContent;
 
     offset = 0;
+  }
+
+  // Remove this.cursorNode_ if it is an empty 'wc-node'.
+  if (this.cursorNode_.className == 'wc-node' &&
+      this.cursorNode_.textContent == '') {
+    var cursorNode = this.cursorNode_;
+    if (cursorNode.previousSibling) {
+      this.cursorNode_ = cursorNode.previousSibling;
+      this.cursorOffset_ = lib.wcswidth(cursorNode.previousSibling.textContent);
+    } else if (cursorNode.nextSibling) {
+      this.cursorNode_ = cursorNode.nextSibling;
+      this.cursorOffset_ = 0;
+    } else {
+      var empty_node = this.textAttributes.createContainer()[0];
+      this.cursorRowNode_.appendChild(empty_node);
+      this.cursorNode_ = empty_node;
+      this.cursorOffset_ = 0;
+    }
+    this.cursorRowNode_.removeChild(cursorNode);
   }
 
   return rv;
@@ -695,7 +771,7 @@ hterm.Screen.prototype.getPositionWithOverflow_ = function(row, node, offset) {
     return -1;
   var position = 0;
   while (ancestorRow != row) {
-    position += row.textContent.length;
+    position += lib.wcswidth(row.textContent);
     if (row.hasAttribute('line-overflow') && row.nextSibling) {
       row = row.nextSibling;
     } else {
@@ -724,7 +800,10 @@ hterm.Screen.prototype.getPositionWithinRow_ = function(row, node, offset) {
     var currentNode = row.childNodes[i];
     if (currentNode == node)
       return position + offset;
-    position += currentNode.textContent.length;
+    if (currentNode.className == 'wc-node')
+      position += lib.wcswidth(currentNode.textContent);
+    else
+      position += currentNode.textContent.length;
   }
   return -1;
 };
@@ -738,9 +817,9 @@ hterm.Screen.prototype.getPositionWithinRow_ = function(row, node, offset) {
  * @return {Array} Two element array containing node and offset respectively.
  **/
 hterm.Screen.prototype.getNodeAndOffsetWithOverflow_ = function(row, position) {
-  while (row && position > row.textContent.length) {
+  while (row && position > lib.wcswidth(row.textContent)) {
     if (row.hasAttribute('line-overflow') && row.nextSibling) {
-      position -= row.textContent.length;
+      position -= lib.wcswidth(row.textContent);
       row = row.nextSibling;
     } else {
       return -1;
@@ -760,7 +839,12 @@ hterm.Screen.prototype.getNodeAndOffsetWithOverflow_ = function(row, position) {
 hterm.Screen.prototype.getNodeAndOffsetWithinRow_ = function(row, position) {
   for (var i = 0; i < row.childNodes.length; i++) {
     var node = row.childNodes[i];
-    if (position <= node.textContent.length) {
+    var nodeTextWidth;
+    if (node.className == 'wc-node')
+      nodeTextWidth = lib.wcswidth(node.textContent);
+    else
+      nodeTextWidth = node.textContent.length;
+    if (position <= nodeTextWidth) {
       if (node.nodeName === 'SPAN') {
         /** Drill down to node contained by SPAN. **/
         return this.getNodeAndOffsetWithinRow_(node, position);
@@ -768,7 +852,7 @@ hterm.Screen.prototype.getNodeAndOffsetWithinRow_ = function(row, position) {
         return [node, position];
       }
     }
-    position -= node.textContent.length;
+    position -= nodeTextWidth;
   }
   return null;
 };
@@ -831,19 +915,20 @@ hterm.Screen.prototype.expandSelection = function(selection) {
 
   //Move start to the left.
   var rowText = this.getLineText_(row);
-  var lineUpToRange = rowText.substring(0, endPosition);
+  var lineUpToRange = lib.wcsubstring(rowText, 0, endPosition);
   var leftRegularExpression = new RegExp(outsideMatch + insideMatch + "$");
   var expandedStart = lineUpToRange.search(leftRegularExpression);
   if (expandedStart == -1 || expandedStart > startPosition)
     return;
 
   //Move end to the right.
-  var lineFromRange = rowText.substring(startPosition, rowText.length);
+  var lineFromRange = lib.wcsubstring(rowText, startPosition,
+                                      lib.wcswidth(rowText));
   var rightRegularExpression = new RegExp("^" + insideMatch + outsideMatch);
   var found = lineFromRange.match(rightRegularExpression);
   if (!found)
     return;
-  var expandedEnd = startPosition + found[0].length;
+  var expandedEnd = startPosition + lib.wcswidth(found[0]);
   if (expandedEnd == -1 || expandedEnd < endPosition)
     return;
 
