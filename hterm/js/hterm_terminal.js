@@ -543,6 +543,13 @@ hterm.Terminal.prototype.setFontSize = function(px) {
     px = this.prefs_.get('font-size');
 
   this.scrollPort_.setFontSize(px);
+  if (this.wcStyle_)
+    this.wcStyle_.textContent =
+        ('.wc-node {' +
+         '  display: inline-block;' +
+         '  text-align: center;' +
+         '  width: ' + this.scrollPort_.characterSize.width * 2 + 'px;' +
+         '}');
 };
 
 /**
@@ -1082,6 +1089,15 @@ hterm.Terminal.prototype.decorate = function(div) {
        '}');
   this.document_.head.appendChild(style);
 
+  this.wcStyle_ = this.document_.createElement('style');
+  this.wcStyle_.textContent =
+      ('.wc-node {' +
+       '  display: inline-block;' +
+       '  text-align: center;' +
+       '  width: ' + this.scrollPort_.characterSize.width * 2 + 'px;' +
+       '}');
+  this.document_.head.appendChild(this.wcStyle_);
+
   this.cursorNode_ = this.document_.createElement('div');
   this.cursorNode_.className = 'cursor-node';
   this.cursorNode_.style.cssText =
@@ -1324,13 +1340,15 @@ hterm.Terminal.prototype.renumberRows_ = function(start, end, opt_screen) {
 hterm.Terminal.prototype.print = function(str) {
   var startOffset = 0;
 
-  while (startOffset < str.length) {
+  var strWidth = lib.wcswidth(str);
+
+  while (startOffset < strWidth) {
     if (this.options_.wraparound && this.screen_.cursorPosition.overflow) {
       this.screen_.commitLineOverflow();
       this.newLine();
     }
 
-    var count = str.length - startOffset;
+    var count = strWidth - startOffset;
     var didOverflow = false;
     var substr;
 
@@ -1343,11 +1361,11 @@ hterm.Terminal.prototype.print = function(str) {
       // If the string overflowed the line but wraparound is off, then the
       // last printed character should be the last of the string.
       // TODO: This will add to our problems with multibyte UTF-16 characters.
-      substr = str.substr(startOffset, count - 1) +
-          str.substr(str.length - 1);
-      count = str.length;
+      substr = lib.wcsubstr(str, startOffset, count - 1) +
+          lib.wcsubstr(str, strWidth - 1);
+      count = strWidth;
     } else {
-      substr = str.substr(startOffset, count);
+      substr = lib.wcsubstr(str, startOffset, count);
     }
 
     if (this.options_.insertMode) {
@@ -1537,7 +1555,7 @@ hterm.Terminal.prototype.eraseToRight = function(opt_count) {
   if (this.screen_.textAttributes.background ===
       this.screen_.textAttributes.DEFAULT_COLOR) {
     var cursorRow = this.screen_.rowsArray[this.screen_.cursorPosition.row];
-    if (cursorRow.textContent.length <=
+    if (lib.wcswidth(cursorRow.textContent) <=
         this.screen_.cursorPosition.column + count) {
       this.screen_.deleteChars(count);
       this.clearCursorOverflow();
@@ -2437,12 +2455,13 @@ hterm.Terminal.prototype.getSelectionText = function() {
 
     while (node.previousSibling) {
       node = node.previousSibling;
-      startOffset += node.textContent.length;
+      startOffset += lib.wcswidth(node.textContent);
     }
   }
 
   // End offset measures from the end of the line.
-  var endOffset = selection.endNode.textContent.length - selection.endOffset;
+  var endOffset = (lib.wcswidth(selection.endNode.textContent) -
+                   selection.endOffset);
   var node = selection.endNode;
 
   if (node.nodeName != 'X-ROW') {
@@ -2457,13 +2476,13 @@ hterm.Terminal.prototype.getSelectionText = function() {
 
     while (node.nextSibling) {
       node = node.nextSibling;
-      endOffset += node.textContent.length;
+      endOffset += lib.wcswidth(node.textContent);
     }
   }
 
   var rv = this.getRowsText(selection.startRow.rowIndex,
                             selection.endRow.rowIndex + 1);
-  return rv.substring(startOffset, rv.length - endOffset);
+  return lib.wcsubstring(rv, startOffset, lib.wcswidth(rv) - endOffset);
 };
 
 /**
