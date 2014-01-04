@@ -132,6 +132,12 @@ hterm.Keyboard = function(terminal) {
    * E.g. "Back" will be mapped to F1. If false, Chrome will handle the keys.
    */
   this.mediaKeysAreFKeys = false;
+
+  /**
+   * If true, don't send Ctrl-V to the host, but instead paste the contents of
+   * the clipboard.
+   */
+  this.pasteOnCtrlV = false;
 };
 
 /**
