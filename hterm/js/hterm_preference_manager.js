@@ -249,6 +249,12 @@ hterm.PreferenceManager = function(profileId) {
     ['pass-meta-number', null],
 
     /**
+     * Ctrl+V pastes if true, sent to host if false.
+     * Ctrl+Shift+V sends a ^V to host if true, pastes if false.
+     */
+    ['paste-on-ctrl-v', false],
+
+    /**
      * Set the expected encoding for data received from the host.
      *
      * Valid values are 'utf-8' and 'raw'.
