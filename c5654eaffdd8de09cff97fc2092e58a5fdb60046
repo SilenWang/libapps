@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d2b69c2_9d4153c6",
+        "filename": "hterm/js/hterm_keyboard.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-01-07T22:13:40Z",
+      "side": 1,
+      "message": "This is pretty much the same pattern as homeKeysScroll and pageKeysScroll.  Please move this initialization below pageKeysScroll (line 57), and update the comment to include the behavior of the shift key.\n\nAnd please rename to \"ctrlVPaste\" to fit with the existing naming scheme.",
+      "revId": "c5654eaffdd8de09cff97fc2092e58a5fdb60046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d2b69c2_5da99b2f",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-01-07T22:13:40Z",
+      "side": 1,
+      "message": "\u0027ctrl-v-paste\u0027, please, to better match the existing prefs.",
+      "revId": "c5654eaffdd8de09cff97fc2092e58a5fdb60046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d2b69c2_bd8d37da",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-01-07T22:13:40Z",
+      "side": 1,
+      "message": "ctrl-v-paste",
+      "revId": "c5654eaffdd8de09cff97fc2092e58a5fdb60046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
