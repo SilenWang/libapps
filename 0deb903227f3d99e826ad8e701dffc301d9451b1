@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdcac190_76038ed6",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-01-08T23:11:43Z",
+      "side": 1,
+      "message": "This got renamed to ctrlVPaste.",
+      "revId": "0deb903227f3d99e826ad8e701dffc301d9451b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdcac190_d6b4a2db",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-01-08T23:11:43Z",
+      "side": 1,
+      "message": "ctrlVPaste",
+      "revId": "0deb903227f3d99e826ad8e701dffc301d9451b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
