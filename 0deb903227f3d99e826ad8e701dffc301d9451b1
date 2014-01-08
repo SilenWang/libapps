@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ad0e6db3_aafe4fd6",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1107629
+      },
+      "writtenOn": "2014-01-08T23:19:06Z",
+      "side": 1,
+      "message": "Sorry, I\u0027ve been having a hard time with git. Fixed now.",
+      "parentUuid": "cdcac190_76038ed6",
+      "revId": "0deb903227f3d99e826ad8e701dffc301d9451b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdcac190_d6b4a2db",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2014-01-08T23:11:43Z",
       "side": 1,
       "message": "ctrlVPaste",
+      "revId": "0deb903227f3d99e826ad8e701dffc301d9451b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad0e6db3_8a038b26",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1107629
+      },
+      "writtenOn": "2014-01-08T23:19:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdcac190_d6b4a2db",
       "revId": "0deb903227f3d99e826ad8e701dffc301d9451b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
