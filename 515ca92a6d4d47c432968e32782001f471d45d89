@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdcac190_bc50e521",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1000232
+      },
+      "writtenOn": "2014-01-09T02:59:14Z",
+      "side": 0,
+      "message": "can\u0027t we reach this with click event?",
+      "revId": "515ca92a6d4d47c432968e32782001f471d45d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
