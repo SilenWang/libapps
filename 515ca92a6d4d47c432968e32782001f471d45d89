@@ -34,6 +34,24 @@
       "revId": "515ca92a6d4d47c432968e32782001f471d45d89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0dd1393f_4a50df44",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1000232
+      },
+      "writtenOn": "2014-01-09T22:10:49Z",
+      "side": 0,
+      "message": "cool, thanks for the explanation, this is much clearer now :)\n\nthough, given that this observes \u0027click\u0027 and \u0027dblclick\u0027 events, we there should probably be\ncase \u0027click\u0027:\ncase \u0027dblclick\u0027:\n  break;\nso we don\u0027t hit the default case handler.",
+      "parentUuid": "2dd43d2d_7d5c88d8",
+      "revId": "515ca92a6d4d47c432968e32782001f471d45d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
