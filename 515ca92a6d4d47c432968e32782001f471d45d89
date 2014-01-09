@@ -16,6 +16,24 @@
       "revId": "515ca92a6d4d47c432968e32782001f471d45d89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2dd43d2d_7d5c88d8",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-01-09T21:55:51Z",
+      "side": 0,
+      "message": "The current version sends a mouse-down+mouse-up report when the click or dblclick fires, but only when we\u0027ve been asked to report clicks-not-drags.  If we\u0027ve been asked to report drags, then it reports mouse-down on mousedown and mouse-up on mouseup.\n\nThe trouble is that tmux expects to hear the mouse-down report before the button is released, so that it can switch from DECSET 1000 (clicks-not-drags) to DECSET 1002 (drags).\n\nThe refactored code simplifies things so that we always report mouse-down on mousedown, and mouse-up on mouseup.\n\nThere was an addition issue with the \"scroll blocker\" node.  This is a node we move under the mouse cursor on mouse-down, so that the user can select text, but selection does not cause the viewport to scroll.  In the tmux use case, we don\u0027t know we want to block scrolling until AFTER mousedown, and by then it\u0027s too late for the scrollBlocker trick, so we degrade to just canceling the event.  That will block selection AND scrolling, which is close enough for this case.",
+      "parentUuid": "cdcac190_bc50e521",
+      "revId": "515ca92a6d4d47c432968e32782001f471d45d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
