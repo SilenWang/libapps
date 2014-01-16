@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4d8a519e_ff255f3e",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-16T17:37:49Z",
+      "side": 1,
+      "message": "Moved to hterm.TextAttributes.node* static methods.",
+      "parentUuid": "6de9d52a_a6e01241",
+      "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6de9d52a_a6093249",
         "filename": "hterm/js/hterm_screen.js",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2014-01-16T01:01:20Z",
       "side": 1,
       "message": "It might be slightly faster to set a \"wc-node\" attribute on the node to change a linear-search of the class list into an attribute has lookup.\n\nOr, better still, set the CSS class for styling reasons, and add a node.wcNode property for the JS side.  This will save a round-trip through the DOM when testing if a node is wide.",
+      "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d8a519e_df209b31",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-16T17:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6de9d52a_a6093249",
       "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "4d8a519e_3fe6e7d0",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-16T17:37:49Z",
+      "side": 1,
+      "message": "I\u0027m trying to update the .wc-node CSS class here. Is there a way to access the CSS class directly in JS? I found that this.wcStyle_.width does not change the width of .wc-node class.",
+      "parentUuid": "0df0590e_6c18a3cb",
+      "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d0d29ec_7f9e87d1",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 5
@@ -64,6 +118,24 @@
       "writtenOn": "2014-01-16T01:01:20Z",
       "side": 1,
       "message": "if the node isn\u0027t double-width then we can fall back to node.textContent.length.\n\nProbably the hterm.Screen.prototype.nodeWidth method I suggested in hterm_screen.js should actually be a static hterm.Screen.nodeWidth... or moved out into hterm.TextAttributes.nodeWidth, since it\u0027s not really owned by hterm.Screen.\n\nSimilar nodeSubstr/nodeSubstring methods could be used to short-circuit to the built-in versions of these functions for \"narrow\" nodes.",
+      "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d8fddae_3ef5093a",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 2458,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-16T17:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d0d29ec_7f9e87d1",
       "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "2d8fddae_2176c867",
+        "filename": "hterm/js/hterm_text_attributes.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-16T17:37:49Z",
+      "side": 1,
+      "message": "I\u0027ve modified the code to do the string splitting in Terminal.prototype.print() and add a wcNode property to hterm.TextAttributes. This function does pretty much the same thing as before in my latest patch set.\n\nI need to put every widechar in a span because on Chrome OS there\u0027s no monospace font for Chinese (I haven\u0027t tested other widechar fonts like Japanese or Korean, but I have a feeling that they are not monospace either). On my Pixel a Chinese character is slightly thinner than two ASCII characters. I need the span trick to make it exactly two ASCII characters wide to correctly align all characters in the terminal.\n\nOn Mac or Windows where monospace fonts for wide characters are available, I think we probably don\u0027t need the inline-block spans and can just let the browser determine the correct width.",
+      "parentUuid": "8d0d29ec_3f46cf95",
+      "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2df35d1c_fefe21d7",
         "filename": "libdot/js/lib_wc.js",
         "patchSetId": 5
@@ -98,6 +188,24 @@
       "writtenOn": "2014-01-16T01:01:20Z",
       "side": 1,
       "message": "lib.wc \u003d {};\n\nlib.wc.nul \u003d 0;\n\n...etc, please.",
+      "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d8fddae_9e47fde4",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-16T17:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2df35d1c_fefe21d7",
       "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "6d855589_e0edc276",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-16T17:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2df35d1c_1e166d62",
+      "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4deed135_9f7c339a",
         "filename": "libdot/js/lib_wc.js",
         "patchSetId": 5
@@ -132,6 +258,24 @@
       "writtenOn": "2014-01-16T01:01:20Z",
       "side": 1,
       "message": "controlWidth... except I\u0027m concerned about the way this is used.  If we attempt to display a control character that the terminal doesn\u0027t interpret, the line length will be off.\n\nI\u0027ve been poking around in hterm, trying to get it to display one of these, but haven\u0027t had luck yet.  I\u0027m not sure why though, and I\u0027d like to.",
+      "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d855589_00f38659",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-16T17:37:49Z",
+      "side": 1,
+      "message": "-1 was the default value from the original wcwidth library. We can set it to 0 here.",
+      "parentUuid": "4deed135_9f7c339a",
       "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "2d8fddae_fe2f210b",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-16T17:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4deed135_7f77afe9",
+      "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0df0590e_9d356360",
         "filename": "libdot/js/lib_wc.js",
         "patchSetId": 5
@@ -166,6 +328,24 @@
       "writtenOn": "2014-01-16T01:01:20Z",
       "side": 1,
       "message": "The code seems to allow this to be either a string or an integer.  It\u0027d be better to pick one and stick to it.  I\u0027d suggest integer.",
+      "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d8fddae_9e30dd70",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-16T17:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0df0590e_9d356360",
       "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "4d8a519e_bfb037c7",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-16T17:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0df0590e_ddc40be0",
+      "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4deed135_bfde57a4",
         "filename": "libdot/js/lib_wc.js",
         "patchSetId": 5
@@ -200,6 +398,24 @@
       "writtenOn": "2014-01-16T01:01:20Z",
       "side": 1,
       "message": "I think we can drop these asserts.",
+      "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d8a519e_ffbabfa2",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-16T17:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4deed135_bfde57a4",
       "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "2d8fddae_3e4269c9",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-16T17:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0df0590e_7d133772",
+      "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0df0590e_5d959bda",
         "filename": "libdot/js/lib_wc.js",
         "patchSetId": 5
@@ -234,6 +468,24 @@
       "writtenOn": "2014-01-16T01:01:20Z",
       "side": 1,
       "message": "@param {integer} ucs A unicode character code.",
+      "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d855589_e006a276",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-16T17:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0df0590e_5d959bda",
       "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "4d8a519e_1fc04318",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-16T17:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdf9e1ff_81fcde54",
+      "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0df0590e_7d985714",
         "filename": "libdot/js/lib_wc.js",
         "patchSetId": 5
@@ -268,6 +538,24 @@
       "writtenOn": "2014-01-16T01:01:20Z",
       "side": 1,
       "message": "Redundant comment.",
+      "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d8fddae_dea34552",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-16T17:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0df0590e_7d985714",
       "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -291,6 +579,24 @@
     },
     {
       "key": {
+        "uuid": "2d8fddae_fea8012f",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-16T17:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0df0590e_5d6e3b46",
+      "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4deed135_c260a4eb",
         "filename": "libdot/js/lib_wc.js",
         "patchSetId": 5
@@ -302,6 +608,24 @@
       "writtenOn": "2014-01-16T01:01:20Z",
       "side": 1,
       "message": "Integers only.",
+      "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d8fddae_1e8e8dd4",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-16T17:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4deed135_c260a4eb",
       "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -325,6 +649,24 @@
     },
     {
       "key": {
+        "uuid": "6d855589_000c6693",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-16T17:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d0d29ec_ffd8d7b9",
+      "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6de9d52a_c660b6eb",
         "filename": "libdot/js/lib_wc.js",
         "patchSetId": 5
@@ -336,6 +678,24 @@
       "writtenOn": "2014-01-16T01:01:20Z",
       "side": 1,
       "message": "Missing braces... but this method should only accept strings anyway.",
+      "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d8a519e_3fbd0799",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-16T17:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6de9d52a_c660b6eb",
       "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -359,6 +719,24 @@
     },
     {
       "key": {
+        "uuid": "2d8fddae_5e981514",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-16T17:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d02b5bc_013730c6",
+      "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2df35d1c_5e2f5571",
         "filename": "libdot/js/lib_wc.js",
         "patchSetId": 5
@@ -376,6 +754,24 @@
     },
     {
       "key": {
+        "uuid": "6d855589_20216a01",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-16T17:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2df35d1c_5e2f5571",
+      "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d0d29ec_dfdd13a8",
         "filename": "libdot/js/lib_wc.js",
         "patchSetId": 5
@@ -387,6 +783,24 @@
       "writtenOn": "2014-01-16T01:01:20Z",
       "side": 1,
       "message": "lib.wc.substring.",
+      "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d855589_401e6eba",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-16T17:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d0d29ec_dfdd13a8",
       "revId": "68440a06e6055b55adbf05351496d7afd8e56013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
