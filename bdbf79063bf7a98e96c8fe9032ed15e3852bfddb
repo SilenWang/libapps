@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd43a132_2ba4f9ce",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-01-17T20:55:01Z",
+      "side": 1,
+      "message": "Can you use nodeSubstr here?",
+      "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d37e9c2_09be69e6",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-01-17T20:55:01Z",
+      "side": 1,
+      "message": "Yeah, the code in the comment *looks* correct to me... I think you just found a bug.",
+      "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d37e9c2_dd640bad",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-01-17T20:55:01Z",
+      "side": 1,
+      "message": "Won\u0027t this always be cursorNode.previousSibling.textContent.length, regardless of the visual width of the string?\n\nI\u0027d assume cursorOffset_ should always be an offset into the string data, rather than a visual column.",
+      "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd43a132_6b1281de",
+        "filename": "hterm/js/hterm_screen_tests.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-01-17T20:55:01Z",
+      "side": 1,
+      "message": "Missing semicolon.",
+      "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d23f98e_948192eb",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-01-17T20:55:01Z",
+      "side": 1,
+      "message": "Sorry, I meant this.wcStyle_.style.width here.",
+      "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d23f98e_f4d3a6ea",
+        "filename": "hterm/js/hterm_text_attributes.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-01-17T20:55:01Z",
+      "side": 1,
+      "message": "Doesn\u0027t this need to be XOR?  Otherwise if both are wcnodes the test will fail.\n\nAh, but we never want to put multiple wide characters in the same container, right?  A comment explaining this here would be nice.\n\nA general comment somewhere about why we\u0027re not supposed to put multiple wilde characters in a single container would be good too.",
+      "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d37e9c2_b8b76505",
+        "filename": "hterm/js/hterm_text_attributes.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-01-17T20:55:01Z",
+      "side": 1,
+      "message": "No parens needed for two-line if statement.",
+      "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d37e9c2_5832e9da",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-01-17T20:55:01Z",
+      "side": 1,
+      "message": "Missing semicolon;",
+      "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d37e9c2_983c61ab",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-01-17T20:55:01Z",
+      "side": 1,
+      "message": "Not used anymore.",
+      "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d23f98e_34e61ed1",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-01-17T20:55:01Z",
+      "side": 1,
+      "message": "Not used anymore.",
+      "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
