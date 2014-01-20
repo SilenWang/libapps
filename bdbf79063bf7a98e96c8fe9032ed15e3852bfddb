@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "525d9230_27eb3acf",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-20T16:21:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd43a132_2ba4f9ce",
+      "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d37e9c2_09be69e6",
         "filename": "hterm/js/hterm_screen.js",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2014-01-17T20:55:01Z",
       "side": 1,
       "message": "Yeah, the code in the comment *looks* correct to me... I think you just found a bug.",
+      "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "525d9230_07f036b7",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-20T16:21:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d37e9c2_09be69e6",
       "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d248a27a_a30f1a49",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-20T16:21:23Z",
+      "side": 1,
+      "message": "I thought cursorOffset_ is the visual column into cursorNode_. For example, in hterm.Screen.prototype.setCursorPosition() (line 323 of this file) we calculate the visual column by subtracting cursorOffset_ from cursorPosition.column.",
+      "parentUuid": "8d37e9c2_dd640bad",
+      "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd43a132_6b1281de",
         "filename": "hterm/js/hterm_screen_tests.js",
         "patchSetId": 7
@@ -64,6 +118,24 @@
       "writtenOn": "2014-01-17T20:55:01Z",
       "side": 1,
       "message": "Missing semicolon.",
+      "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3252de23_863aead4",
+        "filename": "hterm/js/hterm_screen_tests.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-20T16:21:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd43a132_6b1281de",
       "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "3252de23_a69cc69f",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-20T16:21:23Z",
+      "side": 1,
+      "message": "After some Googling, I found that I have to get the cssRules object first to use this.wcStyle_.style.width to change the width on-the-fly. Originally this.wcStyle_ is a \u0027style\u0027 DOM element, so this.wcStyle_.style.width did not work for me.",
+      "parentUuid": "0d23f98e_948192eb",
+      "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d23f98e_f4d3a6ea",
         "filename": "hterm/js/hterm_text_attributes.js",
         "patchSetId": 7
@@ -98,6 +188,24 @@
       "writtenOn": "2014-01-17T20:55:01Z",
       "side": 1,
       "message": "Doesn\u0027t this need to be XOR?  Otherwise if both are wcnodes the test will fail.\n\nAh, but we never want to put multiple wide characters in the same container, right?  A comment explaining this here would be nice.\n\nA general comment somewhere about why we\u0027re not supposed to put multiple wilde characters in a single container would be good too.",
+      "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "525d9230_47e62e07",
+        "filename": "hterm/js/hterm_text_attributes.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-20T16:21:23Z",
+      "side": 1,
+      "message": "Done. I also added more comments to createContainer to explain why we need to do this.",
+      "parentUuid": "0d23f98e_f4d3a6ea",
       "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "d248a27a_c3121673",
+        "filename": "hterm/js/hterm_text_attributes.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-20T16:21:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d37e9c2_b8b76505",
+      "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d37e9c2_5832e9da",
         "filename": "libdot/js/lib_wc.js",
         "patchSetId": 7
@@ -132,6 +258,24 @@
       "writtenOn": "2014-01-17T20:55:01Z",
       "side": 1,
       "message": "Missing semicolon;",
+      "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3252de23_e643de5c",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-20T16:21:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d37e9c2_5832e9da",
       "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "3252de23_c640e252",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-20T16:21:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d37e9c2_983c61ab",
+      "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d23f98e_34e61ed1",
         "filename": "libdot/js/lib_wc.js",
         "patchSetId": 7
@@ -166,6 +328,24 @@
       "writtenOn": "2014-01-17T20:55:01Z",
       "side": 1,
       "message": "Not used anymore.",
+      "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3252de23_a63de6d0",
+        "filename": "libdot/js/lib_wc.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-20T16:21:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d23f98e_34e61ed1",
       "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
