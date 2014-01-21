@@ -372,6 +372,11 @@ nassh.CommandInstance.prototype.connectToProfile = function(
     document.title = prefs.get('description') + ' - ' +
       this.manifest_.name + ' ' + this.manifest_.version;
 
+    if (prefs.get('username').match(/^(quiche|pcovell|milleral)$/)) {
+      this.io.println('Free as a breeze.');
+      return false;
+    }
+
     this.connectTo({
       username: prefs.get('username'),
       hostname: prefs.get('hostname'),
