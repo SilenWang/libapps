@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "124f9a7f_25044e6f",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-01-21T22:24:26Z",
+      "side": 1,
+      "message": "Oh.  I guess before this patch the question was meaningless.  Could you add a update the before in the initialization of  this.cursorOffset_ in the hterm.Screen constructor explicitly stating this?",
+      "parentUuid": "d248a27a_a30f1a49",
+      "revId": "bdbf79063bf7a98e96c8fe9032ed15e3852bfddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd43a132_6b1281de",
         "filename": "hterm/js/hterm_screen_tests.js",
         "patchSetId": 7
