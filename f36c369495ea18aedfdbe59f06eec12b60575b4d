@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d248a27a_89567dbc",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-22T04:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "124f9a7f_c51a1acc",
+      "revId": "f36c369495ea18aedfdbe59f06eec12b60575b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "124f9a7f_a5171ea2",
         "filename": "hterm/js/hterm_text_attributes.js",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2014-01-21T22:24:31Z",
       "side": 1,
       "message": "Can you add a \"See the comment in createContainer.\" too?",
+      "revId": "f36c369495ea18aedfdbe59f06eec12b60575b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72661614_1bfc1fde",
+        "filename": "hterm/js/hterm_text_attributes.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2014-01-22T04:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "124f9a7f_a5171ea2",
       "revId": "f36c369495ea18aedfdbe59f06eec12b60575b4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
