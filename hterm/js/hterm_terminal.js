@@ -2626,8 +2626,7 @@ hterm.Terminal.prototype.onPaste_ = function(e) {
  * React when the user tries to copy from the scrollPort.
  */
 hterm.Terminal.prototype.onCopy_ = function(e) {
-  e.preventDefault();
-  this.copySelectionToClipboard();
+  e.clipboardData.setData('text/plain', this.getSelectionText());
 };
 
 /**

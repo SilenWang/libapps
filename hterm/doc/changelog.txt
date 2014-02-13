@@ -1,3 +1,9 @@
+1.28, 2014-02-13, Fix recursive "copy".
+
+* BUG=chromium:340699: Auto copy doesn't work.
+  Use e.clipboardData.setData, rather than causing a recursive
+  document.execCommand("copy").
+
 1.27, 2014-01-28, Add fullwidth support.
 
 * Teaches hterm about the difference between halfwidth and fullwidth characters.
