@@ -36,8 +36,8 @@ lib.wam.ChromePortTransport = function(port) {
   this.port_.onMessage.addListener(function(msg) {
       // Chrome message ports eat exceptions, so we break them off into
       // a setTimeout :/
-
-      setTimeout(this.onMessage.bind(this.onMessage, msg), 0);
+      //setTimeout(this.onMessage.bind(this.onMessage, msg), 0);
+      this.onMessage(msg);
     }.bind(this));
   this.port_.onDisconnect.addListener(this.onDisconnect);
 };
