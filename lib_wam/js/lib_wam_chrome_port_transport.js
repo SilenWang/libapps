@@ -36,8 +36,8 @@ lib.wam.ChromePortTransport = function(port) {
   this.port_.onMessage.addListener(function(msg) {
       // Chrome message ports eat exceptions, so we break them off into
       // a setTimeout :/
-
-      setTimeout(this.onMessage.bind(this.onMessage, msg), 0);
+      //setTimeout(this.onMessage.bind(this.onMessage, msg), 0);
+      this.onMessage(msg);
     }.bind(this));
   this.port_.onDisconnect.addListener(this.onDisconnect);
 };
@@ -111,7 +111,7 @@ lib.wam.ChromePortTransport.onConnectExternal_ = function(port) {
   }
 
   var transport = new lib.wam.ChromePortTransport(port);
-  lib.wam.ChromePortTransport.onListenCallback_(transport);
+  lib.wam.ChromePortTransport.onConnectCallback_(transport);
 
   transport.send('accepted');
 };
@@ -129,7 +129,7 @@ lib.wam.ChromePortTransport.listen = function(whitelist, onConnect) {
     if (!lib.wam.ChromePortTransport.onConnectCallback_)
       throw 'lib.wam.ChromePortTransport is not listening.';
 
-    lib.wam.ChromePortTransport.onListenCallback_ = null;
+    lib.wam.ChromePortTransport.onConnectCallback_ = null;
     lib.wam.ChromePortTransport.connectWhitelist_ = null;
     chrome.runtime.onConnectExternal.removeListener(
         lib.wam.ChromePortTransport.onConnectExternal_);
@@ -138,7 +138,7 @@ lib.wam.ChromePortTransport.listen = function(whitelist, onConnect) {
     if (lib.wam.ChromePortTransport.onConnectCallback_)
       throw 'lib.wam.ChromePortTransport is already listening.';
 
-    lib.wam.ChromePortTransport.onListenCallback_ = onConnect;
+    lib.wam.ChromePortTransport.onConnectCallback_ = onConnect;
     lib.wam.ChromePortTransport.connectWhitelist_ = whitelist;
     chrome.runtime.onConnectExternal.addListener(
         lib.wam.ChromePortTransport.onConnectExternal_);
