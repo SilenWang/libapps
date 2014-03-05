@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dc76f9c4_32ed79e3",
+        "filename": "libdot/js/lib_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-03-05T00:32:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c66ed13_5221142b",
+      "revId": "2d8d38a2cc1b44f4c733972e0678d00511535b28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c66ed13_12ecfca2",
         "filename": "libdot/js/lib_preference_manager.js",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "dc76f9c4_52b595f5",
+        "filename": "libdot/js/lib_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-03-05T00:32:42Z",
+      "side": 1,
+      "message": "typeof will always return a string literal, so coercion never happens.  I guess !\u003d\u003d would skip the \"do I need to coerce\" check though.  Ok.",
+      "parentUuid": "7c66ed13_12ecfca2",
+      "revId": "2d8d38a2cc1b44f4c733972e0678d00511535b28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc76f9c4_828a0497",
         "filename": "libdot/js/lib_preference_manager.js",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2014-03-04T18:18:22Z",
       "side": 1,
       "message": "Any particular reason for the void construct here?\nIs this not equivalent to currentValue \u003d undefined?\nEasier to read, no?",
+      "revId": "2d8d38a2cc1b44f4c733972e0678d00511535b28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc76f9c4_92e80dd5",
+        "filename": "libdot/js/lib_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-03-05T00:32:42Z",
+      "side": 1,
+      "message": "In JS some implementations, \"undefined\" was assignable.  I\u0027ve just always used \"(void 0)\" to mean undefined to avoid accidents.",
+      "parentUuid": "dc76f9c4_828a0497",
       "revId": "2d8d38a2cc1b44f4c733972e0678d00511535b28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
