@@ -5,6 +5,10 @@
 
 cd "$(readlink -f "$(dirname "$0")/..")"
 
+if [ -z "$DISPLAY" ]; then
+  export DISPLAY=":0.0"
+fi
+
 if [ -z "$CHROME_TEST_PROFILE" ]; then
   CHROME_TEST_PROFILE=$HOME/.config/google-chrome-run_local
 fi
