@@ -100,7 +100,7 @@ lib.wash.Readline.defaultBindings = {
   '%(DELETE)': 'delete-char',
 
   '%ctrl("A")': 'beginning-of-line',
-  '%ctrl("D")': 'delete-char',
+  '%ctrl("D")': 'delete-char-or-eof',
   '%ctrl("E")': 'end-of-line',
   '%ctrl("H")': 'backward-delete-char',
   '%ctrl("K")': 'kill-line',
@@ -472,6 +472,10 @@ lib.wash.Readline.prototype.commands['self-insert'] = function(string) {
   this.dispatch('redraw-line');
 };
 
+lib.wash.Readline.prototype.commands['abort-line'] = function() {
+  this.onComplete_();
+};
+
 lib.wash.Readline.prototype.commands['accept-line'] = function() {
   this.historyIndex_ = 0;
   if (this.line && this.line != this.history_[1])
@@ -565,7 +569,13 @@ lib.wash.Readline.prototype.commands['yank-last-arg'] = function() {
     this.dispatch('self-insert', last.substr(i));
 };
 
-lib.wash.Readline.prototype.commands['delete-char'] = function() {
+lib.wash.Readline.prototype.commands['delete-char-or-eof'] = function() {
+  if (!this.line.length) {
+    this.line = null;
+    this.dispatch('abort-line');
+    return;
+  }
+
   if (this.linePosition < this.line.length) {
     this.line = (this.line.substr(0, this.linePosition) +
                  this.line.substr(this.linePosition + 1));

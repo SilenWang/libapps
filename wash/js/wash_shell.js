@@ -10,7 +10,8 @@
  * This is exposed as a lib.wam.fs.Executable from wash.Commands.
  *
  * @param {wash.App} app The application that owns this object.
- * @param {lib.wam.Message} execMsg The 'execute' message that invoked the shell.
+ * @param {lib.wam.Message} execMsg The 'execute' message that invoked the
+ *     shell.
  */
 wash.Shell = function(app, execMsg) {
   this.app = app;
@@ -283,15 +284,20 @@ wash.Shell.prototype.repl = function() {
 
   readline.onClose.addListener
   (function() {
-    console.log('readline done');
-
     if (readline.finalMsg.name != 'ok') {
       this.strout('Error from readline: ' + readline.finalMsg.name + ': ' +
                   JSON.stringify(readline.finalMsg.arg) + '\n');
       return;
     }
 
+    if (readline.finalMsg.arg == null) {
+      this.strout('EOF\n');
+      this.execMsg.closeOk(null);
+      return;
+    }
+
     var line = readline.finalMsg.arg.trim();
+
     if (!line) {
       this.repl();
       return;
