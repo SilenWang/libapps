@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cd6d13f_0d29f1b1",
+        "filename": "lib_wam/js/lib_wam_message.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1110029
+      },
+      "writtenOn": "2014-03-14T20:43:04Z",
+      "side": 0,
+      "message": "This method no longer makes sense now \u0027error\u0027 replies are always final, so you should probably remove it?",
+      "revId": "1611085541998e0729db7e1bc28eae1b5c711623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
