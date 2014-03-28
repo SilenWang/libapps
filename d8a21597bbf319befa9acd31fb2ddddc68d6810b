@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f94bcf71_c74580d5",
+        "filename": "nassh/concat/nassh_deps.concat",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-03-28T20:00:24Z",
+      "side": 1,
+      "message": "This should go after the @include lines, since the js files are concatenated in the order they appear in this file, and lib_fs.js requires the \"lib\" object to exist at parse-time.",
+      "revId": "d8a21597bbf319befa9acd31fb2ddddc68d6810b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
