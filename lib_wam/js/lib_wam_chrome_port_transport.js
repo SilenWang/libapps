@@ -42,8 +42,10 @@ lib.wam.ChromePortTransport = function(port) {
   this.port_.onDisconnect.addListener(this.onDisconnect);
 };
 
-lib.wam.ChromePortTransport.prototype.send = function(value) {
+lib.wam.ChromePortTransport.prototype.send = function(value, opt_onSend) {
   this.port_.postMessage(value);
+  if (opt_onSend)
+    lib.wam.setImmediate(opt_onSend);
 };
 
 lib.wam.ChromePortTransport.prototype.disconnect = function() {
@@ -52,7 +54,7 @@ lib.wam.ChromePortTransport.prototype.disconnect = function() {
 
 lib.wam.ChromePortTransport.connect = function(extensionId, onComplete) {
   var port = chrome.runtime.connect(
-      extensionId, {name: 'lib.wam.ChromePortTransport/1.0'});
+      extensionId, {name: 'wam.ChromePortTransport/1.0'});
 
   window.p_ = port;
 
@@ -62,7 +64,7 @@ lib.wam.ChromePortTransport.connect = function(extensionId, onComplete) {
   }
 
   var onDisconnect = function(e) {
-    console.log('lib.wam.ChromePortTransport.connect: disconnect');
+    console.log('ChromePortTransport.connect: disconnect');
     port.onMessage.removeListener(onMessage);
     port.onDisconnect.removeListener(onDisconnect);
     onComplete(null);
@@ -95,7 +97,7 @@ lib.wam.ChromePortTransport.onConnectCallback_ = null;
  * Invoked when an foreign extension attempts to connect while we're listening.
  */
 lib.wam.ChromePortTransport.onConnectExternal_ = function(port) {
-  console.log('lib.wam.ChromePortTransport.onConnectExternal_: connect');
+  console.log('ChromePortTransport.onConnectExternal_: connect');
 
   var whitelist = lib.wam.ChromePortTransport.connectWhitelist_
   if (whitelist && whitelist.indexOf(port.sender.id) == -1) {
@@ -104,7 +106,7 @@ lib.wam.ChromePortTransport.onConnectExternal_ = function(port) {
     return;
   }
 
-  if (port.name != 'lib.wam.ChromePortTransport/1.0') {
+  if (port.name != 'wam.ChromePortTransport/1.0') {
     console.log('Ignoring unknown connection: ' + port.name);
     port.disconnect();
     return;
@@ -127,7 +129,7 @@ lib.wam.ChromePortTransport.onConnectExternal_ = function(port) {
 lib.wam.ChromePortTransport.listen = function(whitelist, onConnect) {
   if (onConnect == null) {
     if (!lib.wam.ChromePortTransport.onConnectCallback_)
-      throw 'lib.wam.ChromePortTransport is not listening.';
+      throw 'ChromePortTransport is not listening.';
 
     lib.wam.ChromePortTransport.onListenCallback_ = null;
     lib.wam.ChromePortTransport.connectWhitelist_ = null;
@@ -136,7 +138,7 @@ lib.wam.ChromePortTransport.listen = function(whitelist, onConnect) {
 
   } else {
     if (lib.wam.ChromePortTransport.onConnectCallback_)
-      throw 'lib.wam.ChromePortTransport is already listening.';
+      throw 'ChromePortTransport is already listening.';
 
     lib.wam.ChromePortTransport.onListenCallback_ = onConnect;
     lib.wam.ChromePortTransport.connectWhitelist_ = whitelist;

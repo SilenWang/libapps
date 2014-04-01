@@ -15,306 +15,293 @@ lib.wam.Channel.Tests = new lib.TestManager.Suite('lib.wam.Channel.Tests');
  * Run before each test to reset the state.
  */
 lib.wam.Channel.Tests.prototype.preamble = function(cx) {
-    var ta = new lib.wam.DirectTransport('parent');
-    var tb = new lib.wam.DirectTransport('child');
-    ta.connect(tb);
+    this.transportA = new lib.wam.DirectTransport('A');
+    this.transportB = new lib.wam.DirectTransport('B');
+    this.transportA.connect(this.transportB);
 
-    window.parent = this.parent = new lib.wam.Channel(ta);
-    window.parent.name = 'parent';
+    window.channelA = this.channelA = new lib.wam.Channel(this.transportA);
+    window.channelA.name = 'A-to-B';
 
-    window.child = this.child = new lib.wam.Channel(tb);
-    window.child.name = 'child';
+    window.channelB = this.channelB = new lib.wam.Channel(this.transportB);
+    window.channelB.name = 'B-to-A';
+
+    if (true) {
+      this.channelA.verbose =
+          this.channelB.verbose = (lib.wam.Channel.verbosity.OUT |
+                                   lib.wam.Channel.verbosity.SYNTHETIC);
+    }
 };
 
 /**
- * Cause the parent channel to offer a handshake to the child.
+ * Set up a handshake from channel A to channel B.
  *
- * The test will fail if the handshake does not succeed.
+ * The callback is invoked from the onHandshakeOffered event of channel B,
+ * before the ready reply has been sent.
  *
- * The onHandshakeReady(hsOfferMsg, hsReadyMsg) callback happens when the
- * handshake completes, and is passed two lib.wam.Message objects:
- *
- *   hsOfferMsg: The handshake offer message ('handshake') as received by the
- *               client.
- *   hsReplyMsg: The handshake reply message ('ready') as received by the
- *               parent.
- *
- * You can close the handshake by calling either hsReplyMsg.closeOk(null) or
- * hsOfferMsg.closeOk(null).  Once the handshake close successfully cleans
- * up the handhsake messages the onAllClosed function is called.
- *
- * @param {lib.TestManager.Result} result A pending test result object, used to
- *     fail the test if things don't go well.
- * @param {*} payload The payload value to send with the handshake offer.
- * @param {function(lib.wam.Message, lib.wam.Message)} onHandshakeReady The
- *     callback to invoke once the handshake succeeds on both ends.
- * @param {function()} onAllClosed The callback to invoke when all of the
- *     handshake related messages have closed.
+ * This has the side-effect of setting this.handshakeReady to an object with
+ * 'sender' and 'receiver' properties, for the lib.wam.ready.Sender and
+ * lib.wam.ready.Receiver instances used on either end of this handshake.
  */
 lib.wam.Channel.Tests.prototype.setupHandshake = function(
-    result, payload, onHandshakeReady, onAllClosed) {
+    opt_callback, opt_offerPayload, opt_acceptPayload) {
+  var offerPayload = opt_offerPayload || 'TEST PAYLOAD';
+  var acceptPayload = opt_acceptPayload || offerPayload;
 
-  var hsMsg = null;
+  this.handshakeReady = {sender: null, receiver: null};
 
-  // Verify that all of the openMessage on both channels have actually gone
-  // away.  If this botches, someone somewhere is not closing a message.
-  // Turn on logging of one of the channels, and examine the keys of the
-  // openMessages to find the culprit.
-  var assertClosed = function() {
-    result.assertEQ(Object.keys(this.child.openMessages).length, 0);
-    result.assertEQ(Object.keys(this.parent.openMessages).length, 0);
-    onAllClosed();
-  }.bind(this);
+  this.channelB.onHandshakeOffered.addListener(
+      function(readySender, payload) {
+        this.handshakeReady.sender = readySender;
 
-  // Ding once for each message close.
-  var ding = function(src, msg) {
-    --ding.expected;
-    //console.log('ding: ' + src + ': ' + msg.subject + ': ' + ding.expected);
+        if (opt_callback)
+          opt_callback(this.handshakeReady);
 
-    if (ding.expected == 0) {
-      assertClosed();
-    } else if (ding.expected < 0) {
-      result.fail('Too many messages closed: ' + ding.expected);
-    }
-  };
+        if (payload == acceptPayload)
+          readySender.sendReady();
+      }.bind(this));
 
-  // We expect this many dings.
-  ding.expected = 4;
+  this.handshakeReady.receiver = this.channelA.offerHandshake(offerPayload);
 
-  // Child rejected the offer, that shouldn't happen.
-  this.child.onHandshakeReject.addListener(function(hsMsg, msg) {
-      request.fail('Handshake rejected');
-    })
-
-  // Child accepted, as expected.
-  this.child.onHandshakeAccept.addListener(function(hsMsg_, readyMsg) {
-    // Save the handshake message for later.
-    hsMsg = hsMsg_;
-
-    // And track the close events.
-    hsMsg_.onClose.addListener(ding.bind(null, 'child', hsMsg));
-    readyMsg.onClose.addListener(ding.bind(null, 'child', readyMsg));
-  }.bind(this));
-
-  // Parent offers child a handshake.
-  var offerMsg = this.parent.offerHandshake(
-      null,
-      function onReply(msg) {
-        if (msg.name == 'ready') {
-          // Offer was accepted, track the close of the accept.
-          msg.onClose.addListener(ding.bind(null, 'parent', msg));
-          // And notify our caller.
-          onHandshakeReady(hsMsg, msg);
-        }
-      },
-      function onError(msg) {
-        result.fail('Handshake rejected');
-      }
-  );
-
-  // Track the close of our offer.
-  offerMsg.onClose.addListener(ding.bind(null, 'parent', offerMsg));
+  return this.handshakeReady;
 };
 
 /**
- * Test that a plain vanilla handshake succeeds on both sides, can be
- * closed from the parent side, and teardown does not leave open messages.
+ * Asserts that channel A and channel B and the underlying transports are open.
  */
-lib.wam.Channel.Tests.addTest('handshake', function(result, cx) {
-    this.setupHandshake(
-        result, null,
-        function onHandshakeReady(hsOfferMsg, hsReadyMsg) {
-          hsReadyMsg.closeOk(null);
-        },
-        function onAllClosed() {
-          result.pass();
-        });
+lib.wam.Channel.Tests.prototype.assertChannelOpen = function(result) {
+  result.assert(this.transportA.isConnected, 'transport a open');
+  result.assert(this.transportB.isConnected, 'transport b open');
+
+  result.assert(this.channelA.isConnected, 'channel a open');
+  result.assert(this.channelB.isConnected, 'channel b open');
+};
+
+/**
+ * Asserts that channel A and channel B and the underlying transports are NOT
+ * open, and that there are no open messages.
+ */
+lib.wam.Channel.Tests.prototype.assertChannelClosed = function(result) {
+  result.assert(!this.transportA.isConnected, 'transport a disco');
+  result.assert(!this.transportB.isConnected, 'transport b disco');
+
+  result.assert(!this.channelA.isConnected, 'channel a disco');
+  result.assert(!this.channelB.isConnected, 'channel b disco');
+
+  result.assertEQ(Object.keys(this.channelA.openMessages_).length,
+                  0, 'channel a all closed');
+  result.assertEQ(Object.keys(this.channelB.openMessages_).length,
+                  0, 'channel b all closed');
+};
+
+/**
+ * Asserts that the handshake is properly closed on both ends.
+ */
+lib.wam.Channel.Tests.prototype.assertHandshakeClosed = function(result) {
+  var ready = this.handshakeReady;
+  result.assert(!!ready, 'handshakeReady exists');
+
+  result.assert(!ready.receiver.outMessage.isOpen,
+                'receiver: outMessage !isOpen');
+  result.assert(!ready.receiver.inReady.isOpen,
+                'receiver: inReady !isOpen');
+
+  result.assert(!ready.sender.inMessage.isOpen,
+                'sender: inMessage !isOpen');
+  result.assert(!ready.sender.outReady.isOpen,
+                'sender: outReady !isOpen');
+
+  result.assertEQ(ready.sender.state, lib.wam.ready.state.CLOSED,
+                  'ready sender CLOSED');
+  result.assertEQ(ready.receiver.state, lib.wam.ready.state.CLOSED,
+                  'ready receiver CLOSED');
+};
+
+/**
+ * Test that a plain vanilla handshake succeeds on both sides.
+ */
+lib.wam.Channel.Tests.addTest('handshake-ready', function(result, cx) {
+    this.setupHandshake(function(ready) {
+        result.assert(!!ready.receiver, 'ready.receiver exists');
+        result.assert(!!ready.sender, 'ready.sender exists');
+
+        ready.sender.onReady.addListener(function() {
+            result.assertEQ(ready.sender.state, lib.wam.ready.state.READY,
+                            'ready.sender is READY');
+          });
+
+        ready.receiver.onReady.addListener(function() {
+            result.assertEQ(ready.receiver.state, lib.wam.ready.state.READY,
+                            'ready.receiver is READY');
+            result.pass();
+          });
+      }.bind(this));
 
     result.requestTime(1000);
   });
 
 /**
- * Test that a plain vanilla handshake succeeds on both sides, can be
- * closed from the *child* side, and teardown does not leave open messages.
+ * Test that an unknown payload causes a failed handshake on both sides.
  */
-lib.wam.Channel.Tests.addTest('handshake-child-close', function(result, cx) {
-    this.setupHandshake(
-        result, null,
-        function onHandshakeReady(hsOfferMsg, hsReadyMsg) {
-          hsOfferMsg.closeOk(null);
-        },
-        function onAllClosed() {
-          result.pass();
-        });
+lib.wam.Channel.Tests.addTest('handshake-error', function(result, cx) {
+    this.setupHandshake(function(ready) {
+        result.assert(!!ready.receiver, 'ready.receiver exists');
+        result.assert(!!ready.sender, 'ready.sender exists');
+
+        ready.sender.onError.addListener(function() {
+            result.assertEQ(ready.sender.state, lib.wam.ready.state.ERROR,
+                            'ready.sender is ERROR');
+          });
+
+        ready.receiver.onError.addListener(function() {
+            result.assertEQ(ready.receiver.state, lib.wam.ready.state.ERROR,
+                            'ready.receiver is ERROR');
+            result.pass();
+          });
+      }, 'PAYLOAD A', 'PAYLOAD B');
 
     result.requestTime(1000);
   });
 
 /**
- * Test that closing the parent transport causes both ends to see the
- * onDisconnect.
+ * Test that a disconnect commend ends the handshake and leaves no
+ * open messages on either end.
  */
-lib.wam.Channel.Tests.addTest
-('handshake-transport-close', function(result, cx) {
-  var allClosed = false;
+lib.wam.Channel.Tests.addTest('channel-a-disco', function(result, cx) {
+    // When the handshake completes, disconnect the channel.
+    this.setupHandshake(function() {
+        this.handshakeReady.receiver.onReady.addListener(function() {
+            this.channelA.disconnect('bye bye');
+          }.bind(this));
+      }.bind(this));
 
-  this.setupHandshake(
-      result, null,
-      function onHandshakeReady(hsOfferMsg, hsReadyMsg) {
-        this.parent.transport_.disconnect();
-      }.bind(this),
-      function onAllClosed() {
-        allClosed = true;
-      });
-
-  this.parent.onDisconnect.addListener(function(source, arg) {
-      result.assertEQ(source, lib.wam.Channel.source.TRANSPORT);
-    }.bind(this));
-
-  this.child.onDisconnect.addListener(function(source, reason) {
-      result.assertEQ(source, lib.wam.Channel.source.TRANSPORT);
-      result.assert(allClosed);
-      result.pass();
-    }.bind(this));
-
-  result.requestTime(1000);
-});
-
-/**
- * Test that closing the child transport causes both ends to see the
- * onDisconnect with the correct source.
- */
-lib.wam.Channel.Tests.addTest
-('disconnect-child-transport', function(result, cx) {
-  var allClosed = false;
-
-  this.setupHandshake(
-      result, null,
-      function onHandshakeReady(hsOfferMsg, hsReadyMsg) {
-        this.child.transport_.disconnect();
-      }.bind(this),
-      function onAllClosed() {
-        allClosed = true;
-      });
-
-  this.parent.onDisconnect.addListener(function(source, arg) {
-      result.assertEQ(source, lib.wam.Channel.source.TRANSPORT);
-      result.assert(allClosed);
-      result.pass();
-    });
-
-  this.child.onDisconnect.addListener(function(source, reason) {
-      result.assertEQ(source, lib.wam.Channel.source.TRANSPORT);
-    });
-
-  result.requestTime(1000);
-});
-
-/**
- * Test that closing the parent channel causes both ends to see the
- * onDisconnect with a the correct source and the expected reason string.
- */
-lib.wam.Channel.Tests.addTest
-('disconnect-parent-channel', function(result, cx) {
-  var discoReason = 'planned disconnect';
-    var allClosed = false;
-
-    this.setupHandshake(
-        result, null,
-        function onHandshakeReady(hsOfferMsg, hsReadyMsg) {
-          setTimeout(function() {
-              this.parent.disconnect(discoReason);
-            }.bind(this), 100);
-        }.bind(this),
-        function onAllClosed() {
-          allClosed = true;
-        });
-
-    var parentCount = 0;
-    this.parent.onDisconnect.addListener(function(source, arg) {
-        result.assertEQ(source, lib.wam.Channel.source.LOCAL);
-        result.assertEQ(arg, discoReason);
-        result.assertEQ(parentCount++, 0);
-    }.bind(this));
-
-    var childCount = 0;
-    this.child.onDisconnect.addListener(function(source, arg) {
-        result.assertEQ(source, lib.wam.Channel.source.REMOTE);
-        result.assertEQ(arg, discoReason);
-        result.assertEQ(childCount++, 0);
-        result.assert(allClosed);
-        result.pass();
-    }.bind(this));
-
-    result.requestTime(1000);
-  });
-
-/**
- * Test that closing the child channel causes both ends to see the
- * onDisconnect with a the correct source and the expected reason string.
- */
-lib.wam.Channel.Tests.addTest
-('disconnect-child-channel', function(result, cx) {
-  var discoReason = 'planned disconnect';
-  var allClosed = false;
-
-  this.setupHandshake(
-      result, null,
-      function onHandshakeReady(hsOfferMsg, hsReadyMsg) {
+    // When channel B sees the disconnect, wait 100ms for the state to settle,
+    // then check for a proper shutdown.
+    this.transportB.onDisconnect.addListener(function(source, arg) {
         setTimeout(function() {
-            this.child.disconnect(discoReason);
+            this.assertHandshakeClosed(result);
+            this.assertChannelClosed(result);
+            result.pass();
           }.bind(this), 100);
-      }.bind(this),
-      function onAllClosed() {
-        allClosed = true;
-      });
+      }.bind(this));
 
-  var parentCount = 0;
-  this.parent.onDisconnect.addListener(function(source, arg) {
-      result.assertEQ(source, lib.wam.Channel.source.REMOTE);
-      result.assertEQ(arg, discoReason);
-      result.assertEQ(parentCount++, 0);
-      result.assert(allClosed);
-      result.pass();
-    }.bind(this));
-
-  var childCount = 0;
-  this.child.onDisconnect.addListener(function(source, arg) {
-      result.assertEQ(source, lib.wam.Channel.source.LOCAL);
-      result.assertEQ(arg, discoReason);
-      result.assertEQ(childCount++, 0);
-    }.bind(this));
-
-  result.requestTime(1000);
-});
+    result.requestTime(1000);
+  });
 
 /**
- * Tests that a botched handshake offer fails on both sides.
+ * Test that a disconnect commend ends the handshake and leaves no
+ * open messages on either end.
  */
-lib.wam.Channel.Tests.addTest
-('handshake-fail', function(result, cx) {
-  var rejectMsg = null;
+lib.wam.Channel.Tests.addTest('channel-b-disco', function(result, cx) {
+    // When the handshake completes, disconnect the channel.
+    this.setupHandshake(function() {
+        this.handshakeReady.receiver.onReady.addListener(function() {
+            this.channelB.disconnect('bye bye');
+          }.bind(this));
+      }.bind(this));
 
-  this.child.onHandshakeReject.addListener(function(hsMsg, msg) {
-      rejectMsg = msg;
-      result.assertEQ(hsMsg.subject, offerMsg.subject);
-      result.assertEQ(rejectMsg.regarding, offerMsg.subject);
-    }.bind(this));
+    // When channel B sees the disconnect, wait 100ms for the state to settle,
+    // then check for a proper shutdown.
+    this.transportA.onDisconnect.addListener(function(source, arg) {
+        setTimeout(function() {
+            this.assertHandshakeClosed(result);
+            this.assertChannelClosed(result);
+            result.pass();
+          }.bind(this), 100);
+      }.bind(this));
 
-  this.child.onHandshakeAccept.addListener(function(hsMsg, msg) {
-      result.fail('Handshake accepted');
-    });
+    result.requestTime(1000);
+  });
 
-  var offerMsg = this.parent.offerHandshake(
-      'Bogus payload!',
-      function onReply(msg) {
-        result.fail('Handshake rejected');
-      },
-      function onError(msg) {
-        result.assertEQ(msg.subject, rejectMsg.subject);
-        result.pass();
-      }
-  );
+/**
+ * Test that a transport disconnect breaks the handshake and leaves no
+ * open messages on either end.
+ */
+lib.wam.Channel.Tests.addTest('transport-a-fail', function(result, cx) {
+    // When the handshake completes, disconnect the transport with prejudice.
+    this.setupHandshake(function() {
+        this.handshakeReady.receiver.onReady.addListener(function() {
+            this.transportA.disconnect();
+          }.bind(this));
+      }.bind(this));
 
-  result.requestTime(1000);
-});
+    // When transport B sees the disconnect, wait 100ms for the state to settle,
+    // then check for a proper shutdown.
+    this.transportB.onDisconnect.addListener(function(source, arg) {
+        setTimeout(function() {
+            this.assertHandshakeClosed(result);
+            this.assertChannelClosed(result);
+            result.pass();
+          }.bind(this), 100);
+      }.bind(this));
+
+    result.requestTime(1000);
+  });
+
+/**
+ * Test that a transport disconnect breaks the handshake and leaves no
+ * open messages on either end.
+ */
+lib.wam.Channel.Tests.addTest('transport-b-fail', function(result, cx) {
+    // When the handshake completes, disconnect the transport with prejudice.
+    this.setupHandshake(function() {
+        this.handshakeReady.receiver.onReady.addListener(function() {
+            this.transportB.disconnect();
+          }.bind(this));
+      }.bind(this));
+
+    // When transport A sees the disconnect, wait 100ms for the state to settle,
+    // then check for a proper shutdown.
+    this.transportA.onDisconnect.addListener(function(source, arg) {
+        setTimeout(function() {
+            this.assertHandshakeClosed(result);
+            this.assertChannelClosed(result);
+            result.pass();
+          }.bind(this), 100);
+      }.bind(this));
+
+    result.requestTime(1000);
+  });
+
+/**
+ * Test that the "offerrer" can close the handshake and leave no open messages
+ * on either end.
+ */
+lib.wam.Channel.Tests.addTest('handshake-offerrer-close', function(result, cx) {
+    // When the handshake completes, disconnect the channel.
+    this.setupHandshake(function() {
+        this.handshakeReady.receiver.onReady.addListener(function() {
+            this.handshakeReady.receiver.closeOk(null);
+          }.bind(this));
+
+        this.handshakeReady.receiver.onClose.addListener(function() {
+            this.assertHandshakeClosed(result);
+            this.assertChannelOpen(result);
+            result.pass();
+          }.bind(this));
+
+      }.bind(this));
+
+    result.requestTime(1000);
+  });
+
+/**
+ * Test that the "accepter" can close the handshake and leave no open messages
+ * on either end.
+ */
+lib.wam.Channel.Tests.addTest('handshake-accepter-close', function(result, cx) {
+    // When the handshake completes, disconnect the channel.
+    this.setupHandshake(function() {
+        this.handshakeReady.sender.onReady.addListener(function() {
+            this.handshakeReady.sender.closeOk(null);
+          }.bind(this));
+
+        this.handshakeReady.sender.onClose.addListener(function() {
+            this.assertHandshakeClosed(result);
+            this.assertChannelOpen(result);
+            result.pass();
+          }.bind(this));
+
+      }.bind(this));
+
+    result.requestTime(1000);
+  });

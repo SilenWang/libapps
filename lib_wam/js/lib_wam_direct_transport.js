@@ -74,17 +74,35 @@ lib.wam.DirectTransport.prototype.service_ = function() {
   for (var i = 0; i < this.queue_.length; i++) {
     var ary = this.queue_[i];
     var method = ary[0];
-    this[method].apply(this, ary[1]);
+    this[method].call(this, ary[1]);
+    if (ary[2])
+      lib.wam.setImmediate(ary[2]);
   }
 
   this.queue_.length = 0;
 };
 
-lib.wam.DirectTransport.prototype.push_ = function(name, args) {
-  if (!this.queue_.length)
-    this.servicePromise_.then(this.boundServiceMethod_);
+lib.wam.DirectTransport.prototype.push_ = function(name, args, opt_onSend) {
+  if (!this.queue_.length) {
+    this.servicePromise_
+        .then(this.boundServiceMethod_)
+        .catch(function(ex) {
+            if ('message' in ex && 'stack' in ex) {
+              console.warn(ex.message, ex.stack);
+            } else {
+              if (lib && lib.TestManager &&
+                  ex instanceof lib.TestManager.Result.TestComplete) {
+                // Tests throw this non-error when they complete, we don't want
+                // to log it.
+                return;
+              }
 
-  this.queue_.push([name, [args]]);
+              console.warn(ex);
+            }
+          });
+  }
+
+  this.queue_.push([name, args, opt_onSend]);
 };
 
 /**

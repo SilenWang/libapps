@@ -15,6 +15,25 @@ lib.wam.error = {
   CHANNEL_DISCONNECT: 'CHANNEL_DISCONNECT',
 };
 
+lib.wam.setImmediate = function(f) {
+  var p = new Promise(function(resolve) { resolve() });
+  p.then(f)
+   .catch(function(ex) {
+       if ('message' in ex && 'stack' in ex) {
+         console.warn(ex.message, ex.stack);
+       } else {
+         if (lib && lib.TestManager &&
+             ex instanceof lib.TestManager.Result.TestComplete) {
+           // Tests throw this non-error when they complete, we don't want
+           // to log it.
+           return;
+         }
+
+         console.warn(ex);
+       }
+     });
+};
+
 /**
  * Make a globally unique id.
  *
