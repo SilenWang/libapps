@@ -10,75 +10,27 @@ lib.rtdep('lib.f.Sequence');
  * The singleton app instance for the nassh packaged app, created by the
  * background page.
  */
-wash.App = function(manifest) {
-  this.manifest = manifest;
+wash.App = function() {
   this.wm = new wash.WindowManager();
 
   this.onInit = new lib.Event(this.onInit_.bind(this));
 
-  this.commands = new wash.Commands(this);
-
-  this.fileSystem = new lib.wam.fs.Directory();
+  this.fileSystem = new lib.wam.fs.FileSystem();
   this.initFileSystem(this.onInit);
-
-  // The handshake reply message received on the app channel.
-  this.hsReplyMsg_ = null;
 };
 
 /**
  * Initialize the lib.wam.fs.Directory we plan on exporting.
  */
 wash.App.prototype.initFileSystem = function(onInit) {
-  var fs = this.fileSystem;
-
   var sequence = new lib.f.Sequence
   (this,
    [function mkdirs(cx) {
-      // Create these directories first.
-      var initialDirs = ['/mnt', '/tmp', '/exe'];
-      cx.expected = initialDirs.length;
-
-      initialDirs.forEach(function(path) {
-          console.log('initFileSystem: Creating: ' + path);
-          fs.link(
-              path, new lib.wam.fs.Directory(),
-              cx.next,
-              lib.fs.err('Initial directory failed:', cx.next));
-        });
+      this.fileSystem.makePaths(['/mnt', '/exe'], cx.next, cx.error);
     },
 
     function commands(cx) {
-      // Install our wash.Commands into the /exe directory.
-      console.log('initFileSystem: Installing commands.');
-      this.commands.install('/exe', cx.next, cx.error);
-    },
-
-    function channels(cx) {
-      // Create a channel between the app and our internal filesystem using
-      // a lib.wam.DirectTransport.
-      console.log('initFileSystem: Creating channel.');
-      lib.wam.DirectTransport.createChannelPair(
-          function onHandshakeSuccess(hsOfferMsg, hsReplyMsg) {
-            console.log('Channels are happy');
-
-            hsOfferMsg.channel.name = 'filesystem';
-
-            hsReplyMsg.channel.name = 'wash-app';
-            // Uncomment for some debug logs.
-            // hsReplyMsg.channel.verbose = true;
-
-            this.hsReplyMsg_ = hsReplyMsg;
-
-            hsOfferMsg.meta.onInput.addListener(function(msg) {
-              this.fileSystem.dispatchMessage('/', msg);
-            }.bind(this));
-
-            cx.next();
-          }.bind(this),
-          function onHandshakeError(msg) {
-            console.warn('Handshake failed: ', msg);
-            cx.error();
-          });
+      this.fileSytem.makeEntries('/exe', this.commands.exes, cx.next, cx.error);
     }]);
 
   sequence.run(onInit, lib.fs.err('initFileSystem: Error', onInit));

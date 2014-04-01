@@ -10,17 +10,16 @@
  * This is exposed as a lib.wam.fs.Executable from wash.Commands.
  *
  * @param {wash.App} app The application that owns this object.
- * @param {lib.wam.Message} execMsg The 'execute' message that invoked the shell.
+ * @param {lib.wam.Message} execMsg The 'execute' message that invoked the
+ * shell.
  */
-wash.Shell = function(app, execMsg) {
-  this.app = app;
-  this.execMsg = execMsg;
+wash.Shell = function(executeResponse) {
+  this.executeResponse = executeResponse;
 
   this.searchPath = ['/exe'];
   this.env = {TERM: 'xterm-256color'};
 
-  // Route incoming messages to our onInput handler.
-  execMsg.meta.onInput.addListener(this.onInput_, this);
+  executeResponse.onStdIn.addListener(this.onStdIn_.bind(this));
 
   // The list of currently active jobs.
   this.jobs_ = [];
@@ -39,106 +38,15 @@ wash.Shell = function(app, execMsg) {
 
   // TODO(rginda): We don't actually need async init right now, but we used to,
   // and we may again, so we'll continue to fire onInit for now.
-  setTimeout(function() { this.onInit() }.bind(this), 0);
+  lib.wam.setImmediate(this.onInit);
 };
 
 /**
  * The main entrypoint when invoked as a lib.wam.fs.Executable.
  */
-wash.Shell.main = function(app, execMsg) {
-  var shell = new wash.Shell(app, execMsg);
+wash.Shell.main = function(executeResponse) {
+  var shell = new wash.Shell(executeResponse);
   shell.repl();
-};
-
-/**
- * Search a list of paths for a file.
- *
- * If found, the file will be executed and the onReply callback will be
- * connected to the open message.
- *
- * If not found, the onError callback will be the error message returned by
- * the an attempt to execute via the final search path.
- */
-wash.Shell.prototype.findAndExecute = function(path, arg, onReply, onError) {
-  this.find('execute', path, arg, onReply, onError);
-};
-
-/**
- * Search a list of paths for a file.
- *
- * If found, the file will be opened and the onReply callback will be connected
- * to the open message.
- *
- * If not found, the onError callback will be the error message returned by
- * the an attempt to open via the final search path.
- */
-wash.Shell.prototype.findAndOpen = function(path, arg, onReply, onError) {
-  this.find('open', path, arg, onReply, onError);
-};
-
-/**
- * Search a list of paths for a file.
- *
- * The search happens by sending a message with a given name repeatedly, once
- * for each string in searchPath, or until the first successful waitReady.
- *
- * If called, the onReply callback will be associated with the first successful
- * waitReady's onReply callback.
- *
- * If called, the onError callback will be associated with the last failed
- * waitReady's onError callback.
- */
-wash.Shell.prototype.find = function(messageName, path, arg, onReply, onError) {
-  arg = arg || {};
-
-  if (path.substr(0, 1) == '/') {
-    arg.path = path;
-    var outboundMsg = this.app.waitReady
-        (messageName, arg,
-         function(msg) { onReply(msg, outboundMsg) },
-         function(msg) { onError(msg, outboundMsg) });
-
-  } else if (this.pwdReadyReply_ && path.substr(0, 2) == './') {
-    // TODO: pwd things.
-    throw new Error('so pwd                 much not implemented');
-    //arg.path = path.substr(2);
-    //this.pwdReadyReply_.waitReady(messageName, arg, onReply, onError);
-  } else {
-    // Copy search path to make it async-safe.
-    var pwd = this.pwd;
-    var searchPath = [].concat(this.searchPath);
-    var tryIndex = function(i) {
-      arg.path = searchPath[i] + '/' + path;
-      var outboundMsg = this.app.waitReady
-      (messageName, arg,
-       function(msg) { onReply(msg, outboundMsg) },
-       function(msg) {
-         if (i < searchPath.length - 1) {
-           tryIndex(i + 1);
-         } else {
-           onError(msg, outboundMsg);
-         }
-       });
-    }.bind(this);
-
-    tryIndex(0);
-  }
-};
-
-wash.Shell.Job = function(argv, env) {
-  this.argv = argv;
-  this.env = env;
-
-  this.path = null;
-
-  this.execMsg = null;
-  this.readyMsg = null;
-  this.finalMsg = null;
-  this.errorMsg = null;
-
-  this.onClose = new lib.Event();
-  this.onReply = new lib.Event();
-  this.onError = new lib.Event();
 };
 
 /**
@@ -367,7 +275,7 @@ wash.Shell.prototype.onInit_ = function() {
 /**
  * Hooked up to the onInput event of the message that started the shell.
  */
-wash.Shell.prototype.onInput_ = function(msg) {
+wash.Shell.prototype.onStdIn_ = function(msg) {
   if (msg.name == 'strin' || msg.name == 'tty-resize') {
     if (this.foregroundJob_) {
       if (this.foregroundJob_.readyMsg) {

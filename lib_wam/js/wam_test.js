@@ -8,9 +8,7 @@ var testManager;
 var testRun;
 
 window.onload = function() {
-  lib.rtdep('lib.wam.Channel.Tests', 'lib.wam.fs.Tests');
-
-  lib.init(lib.f.alarm(function() {
+  lib.init(function() {
     testManager = new lib.TestManager();
     testRun = testManager.createTestRun({window: window});
 
@@ -21,5 +19,5 @@ window.onload = function() {
     testRun.selectPattern(testRun.ALL_TESTS);
     testRun.run();
 
-  }), console.log.bind(console));
+  }, console.log.bind(console));
 };

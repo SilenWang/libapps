@@ -6,100 +6,34 @@
 
 /**
  * The list of commands we want to export as lib.wam.fs.Executables in our
- * '/exe' directory.
- *
- * See wash.App..initFileSystem.
  */
 wash.Commands = function(app) {
   this.app = app;
+
+  this.exes = {};
+  for (var key in wash.Commands.callbacks) {
+    this.exes[key] = new lib.wam.fs.JSExecutables
+        wash.Commands.callbacks[key].bind(this));
+  }
 };
 
-/**
- * Install our commands at the provided path in this.app.fileSystem.
- *
- * @param {string} path The path to install.  Must be an existing directory.
- * @param {function()} onSuccess The function to invoke when installation
- *     succeeds.
- * @param {function(name, arg)} onError The function to invoke when an
- *     error occurs.
- */
-wash.Commands.prototype.install = function(path, onSuccess, onError) {
-  var onResolveSuccess = function(entry) {
-    if (entry.type != lib.wam.fs.entryType.DIRECTORY) {
-      onError(lib.wam.error.FS_NOT_A_DIRECTORY, path);
-      return;
-    }
-
-    var sequence = new lib.f.Sequence
-    (this,
-     [function(cx) {
-        cx.expected = Object.keys(wash.Commands.on).length;
-
-        for (var key in wash.Commands.on) {
-          var executable = new lib.wam.fs.Executable(
-              wash.Commands.on[key].bind(this));
-
-          entry.link(key, executable, cx.next, cx.error);
-        }
-       }
-     ]);
-
-    sequence.run(onSuccess, onError);
-  }.bind(this);
-
-  var onResolveError = function(code, reason) {
-    console.warn('Error installing commands: ' + code + ': ' + reason);
-    onError(code, reason);
-  };
-
-  this.app.fileSystem.resolvePath(path, onResolveSuccess, onResolveError);
-};
-
-/**
- * The list of callbacks for the executables.
- *
- * These will be bound to a wash.Commands instance.
- *
- * Each of these functions get a reference to the inbound 'execute' message
- * that spawned it.
- *
- * The can communicate back to the shell with execMsg.strout/strerr/reply
- * and any other reply method from lib.wam.Message.prototype.
- *
- * They can subscribe to input from the shell via execMsg.meta.onInput, which
- * is a lib.Event instance.
- *
- * Each function MUST call execMsg.closeOk or execMsg.closeError exactly once
- * to indicate that it has completed.
- */
-wash.Commands.on = {};
+wash.Commands.callbacks = {};
 
 /**
  * Echo.
  *
  * echo.
  */
-wash.Commands.on['echo'] = function(execMsg) {
-  execMsg.strout(execMsg.arg.argv + '\n');
+wash.Commands.callbacks['echo'] = function(executeResponse) {
+  executeResponse.sendStdOut(executeResponse.arg.argv + '\n');
   execMsg.closeOk(null);
 };
 
 /**
  * Launch an instance of lib.wash.Readline, yay!
  */
-wash.Commands.on['readline'] = function(execMsg) {
-  if (!lib.wash.Readline.history_) {
-    lib.wash.Readline.history_ =
-    ['',
-     ('/mnt/okddffdblfhhnmhodogpojmfkjmhinfp/exe/nassh ' +
-      '["rginda@rginda-620.mtv"]'),
-     'ls {"path": "/mnt/okddffdblfhhnmhodogpojmfkjmhinfp"}',
-     'ls {"path": "/mnt"}',
-     'mount.chrome {"extensionId": "okddffdblfhhnmhodogpojmfkjmhinfp"}'
-     ];
-  }
-
-  lib.wash.Readline.main(this.app, execMsg);
+wash.Commands.callbacks['readline'] = function(executeResponse) {
+  lib.wash.Readline.main(executeResponse);
 };
 
 /**

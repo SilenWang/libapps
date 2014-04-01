@@ -8,12 +8,8 @@ lib.rtdep('lib.wash.Termcap');
 
 /**
  * A partial clone of GNU readline.
- *
- * Can be called directly, or used as a lib.wam.fs.Executable.
  */
-lib.wash.Readline = function(onSend, opt_tc) {
-  this.onSendCallback_ = onSend;
-
+lib.wash.Readline = function() {
   this.line = '';
   this.linePosition = 0;
 
@@ -22,8 +18,6 @@ lib.wash.Readline = function(onSend, opt_tc) {
 
   // Cursor position after printing the prompt.
   this.cursorPrompt_ = null;
-
-  this.onCompleteCallback_ = null;
 
   this.verbose = false;
 
@@ -42,41 +36,57 @@ lib.wash.Readline = function(onSend, opt_tc) {
 
   this.pendingESC_ = false;
 
-  this.tc_ = opt_tc || new lib.wash.Termcap();
+  this.tc_ = new lib.wash.Termcap();
 
   this.rows = 0;
   this.columns = 0;
 
   this.bindings = {};
   this.addBindings(lib.wash.Readline.defaultBindings);
+
+  this.onStdOut = new lib.Event();
+  this.onComplete = new lib.Event(this.onComplete_.bind(this));
 };
 
-lib.wash.Readline.main = function(app, execMsg) {
-  if (typeof execMsg.arg != 'object' ||
-      !('promptString' in execMsg.arg.argv)) {
-    execMsg.closeError(lib.wam.error.MISSING_PARAM, 'promptString');
+lib.wash.Readline.main = function(executeResponse) {
+  if (typeof executeResponse.execArg != 'object') {
+    executeResponse.closeError('wam.FileSystem.Error.UnexpectedArgvType',
+                            'object');
     return;
   }
 
-  if (!lib.wash.Readline.tc_)
-    lib.wash.Readline.tc_ = new lib.wash.Termcap();
+  if (!('promptString' in executeResponse.execArg)) {
+    executeResponse.closeError('wam.FileSystem.Error.ExecArgument',
+                            'promptString');
+    return;
+  }
 
-  var rl = new lib.wash.Readline(execMsg.reply.bind(execMsg),
-                                 lib.wash.Readline.tc_);
+  var rl = new lib.wash.Readline();
 
-  rl.setPrompt(execMsg.arg.argv.promptString || '', {});
+  rl.setPrompt(executeResponse.execArg.promptString || '', {});
 
-  // TODO(rginda): better history management.
-  if (!lib.wash.Readline.history_)
-    lib.wash.Readline.history_ = [];
-  rl.history_ = lib.wash.Readline.history_;
-
-  execMsg.meta.onInput.addListener(function(msg) {
-      rl.dispatchMessage(msg);
+  rl.onComplete.addListener(function(line) {
+      if (executeResponse.isReady()) {
+        executeResponse.closeOk(line);
+      }
     });
 
-  rl.read(function(line) {
-      execMsg.closeOk(line);
+  rl.onStdOut.addListener(function(value) {
+      if (executeResponse.isReady()) {
+        executeResponse.sendStdOut(value);
+      }
+    });
+
+  executeResponse.onTTYChanged.addListener(function() {
+      rl.setTTY(executeResponse.tty.rows, executeResponse.tty.columns);
+    });
+
+  executeResponse.onStdIn.addListener(function(inMessage) {
+      if (inMessage.isOpen)
+        inMessage.replyOk(null);
+
+      if (typeof inMessage.arg == 'string')
+        rl.stdin(inMessage.arg);
     });
 };
 
@@ -138,7 +148,7 @@ lib.wash.Readline.defaultBindings = {
  * @param {function(string)} onComplete The function to invoke when the user
  *     presses ENTER.
  */
-lib.wash.Readline.prototype.read = function(onComplete) {
+lib.wash.Readline.prototype.read = function() {
   if (this.isBusy)
     throw new Error('read() already pending');
 
@@ -154,23 +164,6 @@ lib.wash.Readline.prototype.read = function(onComplete) {
   this.cursorPrompt_ = null;
 
   this.previousLineHeight_ = 0;
-
-  this.onCompleteCallback_ = onComplete;
-
-  this.send('isatty', null, function(msg) {
-      msg.parent.close();
-
-      if (msg.name != 'ok') {
-        console.warn('lib.wash.Readline: Not connected to a tty');
-        onComplete(null);
-        return;
-      }
-
-      this.rows = msg.arg.rows;
-      this.columns = msg.arg.columns;
-
-      this.print('%get-row-column()');
-    }.bind(this));
 };
 
 /**
@@ -227,7 +220,7 @@ lib.wash.Readline.prototype.addRawBinding = function(bytes, commandName) {
 };
 
 lib.wash.Readline.prototype.print = function(str, opt_vars) {
-  this.send('strout', this.tc_.output(str, opt_vars || {}));
+  this.onStdOut(this.tc_.output(str, opt_vars || {}));
 }
 
 /**
@@ -237,7 +230,7 @@ lib.wash.Readline.prototype.send = function(name, arg, opt_onReply) {
   if (!this.isBusy)
     throw new Error('Not busy');
 
-  this.onSendCallback_(name, arg, opt_onReply);
+  this.onSend(name, arg, opt_onReply);
 };
 
 lib.wash.Readline.prototype.setPrompt = function(str, vars) {
@@ -313,19 +306,12 @@ lib.wash.Readline.prototype.onCursorReport = function(row, column) {
   return;
 };
 
-/**
- * Messages we want to act on.
- */
-lib.wash.Readline.on = {};
-
-lib.wash.Readline.on['tty-resize'] = function(msg) {
-  this.rows = msg.arg.rows;
-  this.columns = msg.arg.columns;
+lib.wash.Readline.setTTY = function(rows, columns) {
+  this.rows = rows;
+  this.columns = columns;
 };
 
-lib.wash.Readline.on['strin'] = function(msg) {
-  var string = msg.arg;
-
+lib.wash.Readline.stdin = function(string) {
   var ary = string.match(/^\x1b\[(\d+);(\d+)R$/);
   if (ary) {
     this.onCursorReport(parseInt(ary[1]), parseInt(ary[2]));
@@ -477,7 +463,7 @@ lib.wash.Readline.prototype.commands['accept-line'] = function() {
   if (this.line && this.line != this.history_[1])
     this.history_.splice(1, 0, this.line);
   this.print('\r\n');
-  this.onComplete_();
+  this.onComplete(this.line);
 };
 
 lib.wash.Readline.prototype.commands['beginning-of-history'] = function() {
@@ -651,8 +637,4 @@ lib.wash.Readline.prototype.commands['undo'] = function() {
 
 lib.wash.Readline.prototype.onComplete_ = function() {
   this.isBusy = false;
-  var cb = this.onCompleteCallback_;
-  this.onCompleteCallback_= null;
-
-  cb(this.line);
 };

@@ -10,5 +10,5 @@ fi
 
 cd "$(readlink -f "$(dirname "$0")/..")"
 
-../libdot/bin/concat.sh $1 -i ./concat/lib_wam_deps.concat \
-  -o ./js/lib_wam_deps.concat.js
+../libdot/bin/concat.sh $1 -i ./concat/wam_test_deps.concat \
+  -o ./js/wam_test_deps.concat.js

@@ -566,7 +566,8 @@ lib.TestManager.TestRun.prototype.onUncaughtException_ = function(
     message, file, line) {
 
   if (message.indexOf('Uncaught lib.TestManager.Result.TestComplete') == 0 ||
-      message.indexOf('status: passed') != -1) {
+      message.indexOf('status: passed') != -1 ||
+      (message == 'Script error.' && line == 0)) {
     // This is a result.pass() or result.fail() call from a callback.  We're
     // already going to deal with it as part of the completeTest_() call
     // that raised it.  We can safely squelch this error message.
@@ -1079,12 +1080,7 @@ lib.TestManager.Result.prototype.fail = function(opt_message) {
  * Mark a passed test and exit out of the rest of the test.
  *
  * This will throw a TestCompleted exception, causing the current test to stop.
- *
- * @param {string} opt_message Optional message to add to the log.
  */
-lib.TestManager.Result.prototype.pass  = function(opt_message) {
-  if (arguments.length)
-    this.println(opt_message);
-
+lib.TestManager.Result.prototype.pass = function() {
   this.completeTest_(this.PASSED, true);
 };
