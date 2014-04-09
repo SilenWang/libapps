@@ -49,7 +49,9 @@ lib.wam.errorManager.defineErrors(
     ['wam.Error.HandshakeDeclined', ['reason']],
     ['wam.Error.InvalidChannelProtocol', ['channelProtocol']],
     ['wam.Error.InvalidChannelVersion', ['channelVersion']],
+    ['wam.Error.ReadyAbort', ['abortErrorArg']],
     ['wam.Error.MissingParameter', ['name']],
     ['wam.Error.UnknownMessage', ['name']],
+    ['wam.Error.UnexpectedMessage', ['name']],
     ['wam.Error.UnknownPayload', []],
     ['wam.Error.UnknownSubject', ['subject']]);

@@ -273,42 +273,146 @@ lib.wam.Channel.Tests.addTest('transport-b-fail', function(result, cx) {
  * Test that the "offerrer" can close the handshake and leave no open messages
  * on either end.
  */
-lib.wam.Channel.Tests.addTest('handshake-offerrer-close', function(result, cx) {
-    // When the handshake completes, disconnect the channel.
-    this.setupHandshake(function() {
-        this.handshake.request.onReady.addListener(function() {
-            this.handshake.request.closeOk(null);
-          }.bind(this));
+lib.wam.Channel.Tests.addTest
+('handshake-request-close-ok', function(result, cx) {
+  // When the handshake completes, disconnect the channel.
+  this.setupHandshake(function() {
+      this.handshake.request.onReady.addListener(function() {
+          this.handshake.request.closeOk(null);
+        }.bind(this));
 
-        this.handshake.request.onClose.addListener(function() {
-            this.assertHandshakeClosed(result);
-            this.assertChannelOpen(result);
-            result.pass();
-          }.bind(this));
+      this.handshake.response.onClose.addListener(function() {
+          result.assertEQ(this.handshake.response.inFinal.name, 'ok');
+        }.bind(this));
 
-      }.bind(this));
+      this.handshake.request.onClose.addListener(function() {
+          this.assertHandshakeClosed(result);
+          this.assertChannelOpen(result);
+          result.pass();
+        }.bind(this));
 
-    result.requestTime(1000);
-  });
+    }.bind(this));
+
+  result.requestTime(1000);
+});
+
+/**
+ * Test that the "offerrer" can close the handshake and leave no open messages
+ * on either end.
+ */
+lib.wam.Channel.Tests.addTest
+('handshake-request-close-error', function(result, cx) {
+  // When the handshake completes, disconnect the channel.
+  this.setupHandshake(function() {
+      var responseClosed = false;
+
+      this.handshake.request.onReady.addListener(function() {
+          this.handshake.request.closeError('wam.Error.MissingParameter',
+                                            ['foo']);
+        }.bind(this));
+
+      this.handshake.response.onClose.addListener(function() {
+          responseClosed = true;
+          var inFinal = this.handshake.response.inFinal;
+          result.assertEQ(inFinal.name, 'error');
+          result.assertEQ(inFinal.arg.errorName,
+                          'wam.Error.MissingParameter');
+          result.assertEQ(inFinal.arg.errorArg.name, 'foo');
+        }.bind(this));
+
+      this.handshake.request.onClose.addListener(function() {
+          result.assert(responseClosed);
+          var inFinal = this.handshake.request.inFinal;
+          result.assertEQ(inFinal.name, 'error');
+          result.assertEQ(inFinal.arg.errorName,
+                          'wam.Error.ReadyAbort');
+          result.assertEQ(inFinal.arg.errorArg.abortErrorArg.errorName,
+                          'wam.Error.MissingParameter');
+          result.assertEQ(inFinal.arg.errorArg.abortErrorArg.errorArg.name,
+                          'foo');
+          this.assertHandshakeClosed(result);
+          this.assertChannelOpen(result);
+          result.pass();
+        }.bind(this));
+
+    }.bind(this));
+
+  result.requestTime(1000);
+});
 
 /**
  * Test that the "accepter" can close the handshake and leave no open messages
  * on either end.
  */
-lib.wam.Channel.Tests.addTest('handshake-accepter-close', function(result, cx) {
-    // When the handshake completes, disconnect the channel.
-    this.setupHandshake(function() {
-        this.handshake.response.onReady.addListener(function() {
-            this.handshake.response.closeOk(null);
-          }.bind(this));
+lib.wam.Channel.Tests.addTest
+('handshake-response-close-ok', function(result, cx) {
+  // When the handshake completes, disconnect the channel.
+  this.setupHandshake(function() {
+      var requestClosed = false;
 
-        this.handshake.response.onClose.addListener(function() {
-            this.assertHandshakeClosed(result);
-            this.assertChannelOpen(result);
-            result.pass();
-          }.bind(this));
+      this.handshake.response.onReady.addListener(function() {
+          this.handshake.response.closeOk(null);
+        }.bind(this));
 
-      }.bind(this));
 
-    result.requestTime(1000);
-  });
+      this.handshake.request.onClose.addListener(function() {
+          requestClosed = true;
+          var inFinal = this.handshake.request.inFinal;
+          result.assertEQ(inFinal.name, 'ok');
+        }.bind(this));
+
+      this.handshake.response.onClose.addListener(function() {
+          result.assert(requestClosed);
+          this.assertHandshakeClosed(result);
+          this.assertChannelOpen(result);
+          result.pass();
+        }.bind(this));
+
+    }.bind(this));
+
+  result.requestTime(1000);
+});
+
+/**
+ * Test that the "accepter" can close the handshake and leave no open messages
+ * on either end.
+ */
+lib.wam.Channel.Tests.addTest
+('handshake-response-close-error', function(result, cx) {
+  // When the handshake completes, disconnect the channel.
+  this.setupHandshake(function() {
+      var requestClosed = false;
+
+      this.handshake.response.onReady.addListener(function() {
+          this.handshake.response.closeError('wam.Error.MissingParameter',
+                                             ['foo']);
+        }.bind(this));
+
+      this.handshake.request.onClose.addListener(function() {
+          requestClosed = true;
+          var inFinal = this.handshake.request.inFinal;
+          result.assertEQ(inFinal.name, 'error');
+          result.assertEQ(inFinal.arg.errorName,
+                          'wam.Error.MissingParameter');
+          result.assertEQ(inFinal.arg.errorArg.name, 'foo');
+        }.bind(this));
+
+      this.handshake.response.onClose.addListener(function() {
+          result.assert(requestClosed);
+          var inFinal = this.handshake.response.inFinal;
+          result.assertEQ(inFinal.name, 'error');
+          result.assertEQ(inFinal.arg.errorName,
+                          'wam.Error.ReadyAbort');
+          result.assertEQ(inFinal.arg.errorArg.abortErrorArg.errorName,
+                          'wam.Error.MissingParameter');
+          result.assertEQ(inFinal.arg.errorArg.abortErrorArg.errorArg.name,
+                          'foo');
+          this.assertHandshakeClosed(result);
+          this.assertChannelOpen(result);
+          result.pass();
+        }.bind(this));
+
+    }.bind(this));
+
+  result.requestTime(1000);
+});

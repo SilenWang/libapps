@@ -130,7 +130,7 @@ lib.wam.ready.Request.prototype.closeError = function(
   if (this.readyState != lib.wam.ready.state.READY)
     throw new Error('Request isn\'t ready: ' + this.readyState);
 
-  return this.inReady.replyOk(errorName, argList, opt_onReply);
+  return this.inReady.replyError(errorName, argList, opt_onReply);
 };
 
 /**
@@ -163,11 +163,11 @@ lib.wam.ready.Request.prototype.onInReadyClose_ = function() {
     setTimeout(function() {
         if (this.outMessage.isOpen) {
           console.warn('Request: Manually closing "' +
-                       this.outMessage + '" message.');
+                       this.outMessage.name + '" message.');
           this.outMessage.channel.injectMessage(
               'error',
               lib.wam.errorManager.createMessageArg(
-                  'wam.Error.CloseTimeout', []).
+                  'wam.Error.CloseTimeout', []),
               this.outMessage.subject);
         }
       }.bind(this), lib.wam.ready.closeTimeoutMs);
@@ -185,7 +185,11 @@ lib.wam.ready.Request.prototype.onOutMessageClose_ = function() {
   if (this.inReady && this.inReady.isOpen) {
     // If we haven't already closed our end, then we'll do it now.
     if (this.inReady.channel.isConnected) {
-      this.inReady.replyOk(null);
+      if (this.inFinal.name == 'ok') {
+        this.inReady.replyOk(null);
+      } else {
+        this.inReady.replyError('wam.Error.ReadyAbort', [this.inFinal.arg]);
+      }
     } else {
       this.inReady.onClose();
     }
@@ -273,7 +277,7 @@ lib.wam.ready.Response = function(inMessage) {
    * Fired for replies to our 'ready' message, including any final 'ok' or
    * 'error' reply.
    */
-  this.onMessage = new lib.Event(this.onOutReadyReply_);
+  this.onMessage = new lib.Event();
 
   /**
    * Called when the context is closed.
@@ -322,7 +326,9 @@ lib.wam.ready.Response.prototype.replyReady = function(arg) {
   if (this.readyState != lib.wam.ready.state.WAIT)
     throw new Error('Response is already ready');
 
-  this.outReady = this.inMessage.reply('ready', arg, this.onMessage.bind(this));
+  this.outReady = this.inMessage.reply('ready', arg,
+                                       this.onOutReadyReply_.bind(this));
+
   this.outReady.onClose.addListener(this.onOutReadyClose_.bind(this));
   this.readyState = lib.wam.ready.state.READY;
 
@@ -347,7 +353,7 @@ lib.wam.ready.Response.prototype.closeOk = function(arg, opt_onReply) {
  */
 lib.wam.ready.Response.prototype.closeError = function(
     errorName, argList, opt_onReply) {
-  if (this.readyState = lib.wam.ready.state.WAIT) {
+  if (this.readyState == lib.wam.ready.state.WAIT) {
     lib.wam.setImmediate(this.onError.bind(this));
   } else if (this.readyState != lib.wam.ready.state.READY) {
     throw new Error('Response isn\'t ready: ' + this.readyState);
@@ -398,6 +404,21 @@ lib.wam.ready.Response.prototype.onInMessageClose_ = function() {
   }
 };
 
+lib.wam.ready.Response.prototype.onOutReadyReply_ = function(inMessage) {
+  if (this.readyState != lib.wam.ready.state.READY) {
+    console.log('ready.Response: Got reply, but not ready: ' +
+                this.readyState);
+    if (inMessage.subject)
+      inMessage.closeError('wam.Error.UnexpectedMessage', [inMessage.name]);
+    return;
+  }
+
+  if (inMessage.isFinalReply)
+    this.inFinal = inMessage;
+
+  this.onMessage(inMessage);
+};
+
 /**
  * The outReady message is closed after the remote sends its final reply.
  *
@@ -406,7 +427,11 @@ lib.wam.ready.Response.prototype.onInMessageClose_ = function() {
 lib.wam.ready.Response.prototype.onOutReadyClose_ = function() {
   if (this.inMessage.isOpen) {
     if (this.inMessage.channel.isConnected) {
-      this.inMessage.replyOk(null);
+      if (this.inFinal.name == 'ok') {
+        this.inMessage.replyOk(null);
+      } else {
+        this.inMessage.replyError('wam.Error.ReadyAbort', [this.inFinal.arg]);
+      }
     } else {
       this.inMessage.onClose();
     }

@@ -51,9 +51,9 @@ lib.wam.fs.Tests.prototype.setupHandshake = function(callback) {
           console.log('handshake didn\'t match');
           return;
         }
-
-        this.handshake.response = new lib.wam.fs.handshake.Response(
+        offerEvent.response = new lib.wam.fs.handshake.Response(
             offerEvent.inMessage);
+        this.handshake.response = offerEvent.response;
         this.handshake.response.replyReady();
       }.bind(this));
 
@@ -64,6 +64,8 @@ lib.wam.fs.Tests.prototype.setupHandshake = function(callback) {
 
 lib.wam.fs.Tests.addTest('stat', function(result, cx) {
     this.setupHandshake(function() {
+        var gotStat = false;
+
         this.handshake.response.onStat.addListener(function(inMessage) {
             result.assertEQ(inMessage.arg.path, '/test/stat');
             inMessage.replyOk(
@@ -74,10 +76,16 @@ lib.wam.fs.Tests.addTest('stat', function(result, cx) {
           });
 
         this.handshake.request.sendStat('/test/stat', function(inMessage) {
+            gotStat = true;
             result.assertEQ(inMessage.name, 'ok');
             result.assertEQ(inMessage.arg.type, 'data');
             result.assertEQ(inMessage.arg.size, 10);
             result.assertEQ(inMessage.arg.mtime, 20);
+            this.handshake.request.closeOk(null);
+          }.bind(this));
+
+        this.handshake.request.onClose.addListener(function() {
+            result.assert(gotStat);
             result.pass();
           });
       }.bind(this));
@@ -121,8 +129,13 @@ lib.wam.fs.Tests.addTest('open', function(result, cx) {
 
         openRequest.onClose.addListener(function() {
             result.assertEQ(openRequest.readyRequest.inFinal.name, 'ok');
+            handshake.request.closeOk(null);
+          });
+
+        this.handshake.request.onClose.addListener(function() {
             result.pass();
           });
+
       }.bind(this));
 
     result.requestTime(1000);
