@@ -4,7 +4,7 @@
 
 'use strict';
 
-lib.rtdep('lib.wam.errorManager', 'lib.wam.ready.Receiver');
+lib.rtdep('lib.wam.errorManager');
 
 /**
  * Create a new outbound message for the given channel.
@@ -13,6 +13,9 @@ lib.rtdep('lib.wam.errorManager', 'lib.wam.ready.Receiver');
  * @param {Object} value The value received on the channel.
  */
 lib.wam.OutMessage = function(channel, name, arg, opt_regardingMessage) {
+  if (!(channel instanceof lib.wam.Channel))
+    throw new Error('Invalid channel');
+
   this.channel = channel;
   this.name = name;
   this.arg = arg;
@@ -64,29 +67,14 @@ lib.wam.OutMessage.prototype.send = function() {
     this.channel.openMessage(this);
   }
 
-  if (this.isFinalReply) {
-    if (!this.regardingMessage) {
-      console.warn('Final reply without a regardingMessage?');
-    } else if (!this.regardingMessage.isOpen) {
-      console.warn('Final reply on a closed regardingMessage?');
-    } else {
-      this.regardingMessage.onClose();
-    }
-  }
+  if (this.regardingMessage && !this.regardingMessage.isOpen)
+    throw new Error('Reply to a closed message.');
+
+  if (this.isFinalReply)
+    this.regardingMessage.onClose();
 
   var onSend = this.onSend.observers > 0 ? this.onSend.bind(this) : null;
   this.channel.sendMessage(this, onSend);
-};
-
-/**
- * Convenience method to send this message and wait for a 'ready' reply.
- *
- * @return {lib.wam.ready.Receiver} A new ready.Receiver context.
- */
-lib.wam.OutMessage.prototype.waitReady = function() {
-  var readyReceiver = new lib.wam.ready.Receiver(this);
-  this.send();
-  return readyReceiver;
 };
 
 /**

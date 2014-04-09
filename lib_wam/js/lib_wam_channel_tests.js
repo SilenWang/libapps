@@ -38,31 +38,34 @@ lib.wam.Channel.Tests.prototype.preamble = function(cx) {
  * The callback is invoked from the onHandshakeOffered event of channel B,
  * before the ready reply has been sent.
  *
- * This has the side-effect of setting this.handshakeReady to an object with
- * 'sender' and 'receiver' properties, for the lib.wam.ready.Sender and
- * lib.wam.ready.Receiver instances used on either end of this handshake.
+ * This has the side-effect of setting this.handshake to an object with
+ * 'response' and 'request' properties, for the lib.wam.ready.Response and
+ * lib.wam.ready.Request instances used on either end of this handshake.
  */
 lib.wam.Channel.Tests.prototype.setupHandshake = function(
     opt_callback, opt_offerPayload, opt_acceptPayload) {
   var offerPayload = opt_offerPayload || 'TEST PAYLOAD';
   var acceptPayload = opt_acceptPayload || offerPayload;
 
-  this.handshakeReady = {sender: null, receiver: null};
+  this.handshake = {response: null, request: null};
 
   this.channelB.onHandshakeOffered.addListener(
-      function(readySender, payload) {
-        this.handshakeReady.sender = readySender;
+      function(offerEvent) {
+        var readyResponse = new lib.wam.ready.Response(offerEvent.inMessage);
+        this.handshake.response = readyResponse;
 
         if (opt_callback)
-          opt_callback(this.handshakeReady);
+          opt_callback(this.handshake);
 
-        if (payload == acceptPayload)
-          readySender.sendReady();
+        if (offerEvent.inMessage.arg.payload == acceptPayload) {
+          readyResponse.replyReady();
+          offerEvent.response = readyResponse;
+        }
       }.bind(this));
 
-  this.handshakeReady.receiver = this.channelA.offerHandshake(offerPayload);
-
-  return this.handshakeReady;
+  var readyRequest = new lib.wam.ready.Request();
+  readyRequest.sendRequest(this.channelA.createHandshakeMessage(offerPayload));
+  this.handshake.request = readyRequest;
 };
 
 /**
@@ -97,23 +100,23 @@ lib.wam.Channel.Tests.prototype.assertChannelClosed = function(result) {
  * Asserts that the handshake is properly closed on both ends.
  */
 lib.wam.Channel.Tests.prototype.assertHandshakeClosed = function(result) {
-  var ready = this.handshakeReady;
-  result.assert(!!ready, 'handshakeReady exists');
+  var handshake = this.handshake;
+  result.assert(!!handshake, 'handshake exists');
 
-  result.assert(!ready.receiver.outMessage.isOpen,
-                'receiver: outMessage !isOpen');
-  result.assert(!ready.receiver.inReady.isOpen,
-                'receiver: inReady !isOpen');
+  result.assert(!handshake.request.outMessage.isOpen,
+                'request: outMessage !isOpen');
+  result.assert(!handshake.request.inReady.isOpen,
+                'request: inReady !isOpen');
 
-  result.assert(!ready.sender.inMessage.isOpen,
-                'sender: inMessage !isOpen');
-  result.assert(!ready.sender.outReady.isOpen,
-                'sender: outReady !isOpen');
+  result.assert(!handshake.response.inMessage.isOpen,
+                'response: inMessage !isOpen');
+  result.assert(!handshake.response.outReady.isOpen,
+                'response: outReady !isOpen');
 
-  result.assertEQ(ready.sender.state, lib.wam.ready.state.CLOSED,
-                  'ready sender CLOSED');
-  result.assertEQ(ready.receiver.state, lib.wam.ready.state.CLOSED,
-                  'ready receiver CLOSED');
+  result.assertEQ(handshake.response.readyState, lib.wam.ready.state.CLOSED,
+                  'ready response CLOSED');
+  result.assertEQ(handshake.request.readyState, lib.wam.ready.state.CLOSED,
+                  'ready request CLOSED');
 };
 
 /**
@@ -121,17 +124,19 @@ lib.wam.Channel.Tests.prototype.assertHandshakeClosed = function(result) {
  */
 lib.wam.Channel.Tests.addTest('handshake-ready', function(result, cx) {
     this.setupHandshake(function(ready) {
-        result.assert(!!ready.receiver, 'ready.receiver exists');
-        result.assert(!!ready.sender, 'ready.sender exists');
+        result.assert(!!ready.request, 'ready.request exists');
+        result.assert(!!ready.response, 'ready.response exists');
 
-        ready.sender.onReady.addListener(function() {
-            result.assertEQ(ready.sender.state, lib.wam.ready.state.READY,
-                            'ready.sender is READY');
+        ready.response.onReady.addListener(function() {
+            result.assertEQ(ready.response.readyState,
+                            lib.wam.ready.state.READY,
+                            'ready.response is READY');
           });
 
-        ready.receiver.onReady.addListener(function() {
-            result.assertEQ(ready.receiver.state, lib.wam.ready.state.READY,
-                            'ready.receiver is READY');
+        ready.request.onReady.addListener(function() {
+            result.assertEQ(ready.request.readyState,
+                            lib.wam.ready.state.READY,
+                            'ready.request is READY');
             result.pass();
           });
       }.bind(this));
@@ -144,17 +149,19 @@ lib.wam.Channel.Tests.addTest('handshake-ready', function(result, cx) {
  */
 lib.wam.Channel.Tests.addTest('handshake-error', function(result, cx) {
     this.setupHandshake(function(ready) {
-        result.assert(!!ready.receiver, 'ready.receiver exists');
-        result.assert(!!ready.sender, 'ready.sender exists');
+        result.assert(!!ready.request, 'ready.request exists');
+        result.assert(!!ready.response, 'ready.response exists');
 
-        ready.sender.onError.addListener(function() {
-            result.assertEQ(ready.sender.state, lib.wam.ready.state.ERROR,
-                            'ready.sender is ERROR');
+        ready.response.onError.addListener(function() {
+            result.assertEQ(ready.response.readyState,
+                            lib.wam.ready.state.ERROR,
+                            'ready.response is ERROR');
           });
 
-        ready.receiver.onError.addListener(function() {
-            result.assertEQ(ready.receiver.state, lib.wam.ready.state.ERROR,
-                            'ready.receiver is ERROR');
+        ready.request.onError.addListener(function() {
+            result.assertEQ(ready.request.readyState,
+                            lib.wam.ready.state.ERROR,
+                            'ready.request is ERROR');
             result.pass();
           });
       }, 'PAYLOAD A', 'PAYLOAD B');
@@ -169,7 +176,7 @@ lib.wam.Channel.Tests.addTest('handshake-error', function(result, cx) {
 lib.wam.Channel.Tests.addTest('channel-a-disco', function(result, cx) {
     // When the handshake completes, disconnect the channel.
     this.setupHandshake(function() {
-        this.handshakeReady.receiver.onReady.addListener(function() {
+        this.handshake.request.onReady.addListener(function() {
             this.channelA.disconnect('bye bye');
           }.bind(this));
       }.bind(this));
@@ -194,7 +201,7 @@ lib.wam.Channel.Tests.addTest('channel-a-disco', function(result, cx) {
 lib.wam.Channel.Tests.addTest('channel-b-disco', function(result, cx) {
     // When the handshake completes, disconnect the channel.
     this.setupHandshake(function() {
-        this.handshakeReady.receiver.onReady.addListener(function() {
+        this.handshake.request.onReady.addListener(function() {
             this.channelB.disconnect('bye bye');
           }.bind(this));
       }.bind(this));
@@ -219,7 +226,7 @@ lib.wam.Channel.Tests.addTest('channel-b-disco', function(result, cx) {
 lib.wam.Channel.Tests.addTest('transport-a-fail', function(result, cx) {
     // When the handshake completes, disconnect the transport with prejudice.
     this.setupHandshake(function() {
-        this.handshakeReady.receiver.onReady.addListener(function() {
+        this.handshake.request.onReady.addListener(function() {
             this.transportA.disconnect();
           }.bind(this));
       }.bind(this));
@@ -244,7 +251,7 @@ lib.wam.Channel.Tests.addTest('transport-a-fail', function(result, cx) {
 lib.wam.Channel.Tests.addTest('transport-b-fail', function(result, cx) {
     // When the handshake completes, disconnect the transport with prejudice.
     this.setupHandshake(function() {
-        this.handshakeReady.receiver.onReady.addListener(function() {
+        this.handshake.request.onReady.addListener(function() {
             this.transportB.disconnect();
           }.bind(this));
       }.bind(this));
@@ -269,11 +276,11 @@ lib.wam.Channel.Tests.addTest('transport-b-fail', function(result, cx) {
 lib.wam.Channel.Tests.addTest('handshake-offerrer-close', function(result, cx) {
     // When the handshake completes, disconnect the channel.
     this.setupHandshake(function() {
-        this.handshakeReady.receiver.onReady.addListener(function() {
-            this.handshakeReady.receiver.closeOk(null);
+        this.handshake.request.onReady.addListener(function() {
+            this.handshake.request.closeOk(null);
           }.bind(this));
 
-        this.handshakeReady.receiver.onClose.addListener(function() {
+        this.handshake.request.onClose.addListener(function() {
             this.assertHandshakeClosed(result);
             this.assertChannelOpen(result);
             result.pass();
@@ -291,11 +298,11 @@ lib.wam.Channel.Tests.addTest('handshake-offerrer-close', function(result, cx) {
 lib.wam.Channel.Tests.addTest('handshake-accepter-close', function(result, cx) {
     // When the handshake completes, disconnect the channel.
     this.setupHandshake(function() {
-        this.handshakeReady.sender.onReady.addListener(function() {
-            this.handshakeReady.sender.closeOk(null);
+        this.handshake.response.onReady.addListener(function() {
+            this.handshake.response.closeOk(null);
           }.bind(this));
 
-        this.handshakeReady.sender.onClose.addListener(function() {
+        this.handshake.response.onClose.addListener(function() {
             this.assertHandshakeClosed(result);
             this.assertChannelOpen(result);
             result.pass();

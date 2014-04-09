@@ -44,7 +44,8 @@ lib.wam.fs.Directory.prototype.link = function(
 
   var onResolve = function(dirEntry) {
     if (dirEntry.type != lib.wam.fs.entryType.DIRECTORY) {
-      onError(lib.wam.fs.error.NOT_A_DIRECTORY, path);
+      onError(lib.wam.errorManager.createMessageArg(
+          'wam.FileSystem.Error.NotADirectory', [path]);
       return;
     }
 
@@ -108,17 +109,13 @@ lib.wam.fs.Directory.prototype.resolveName = function(name) {
  */
 lib.wam.fs.Directory.prototype.resolvePath = function(
     path, onSuccess, onError) {
-  var async = function(f, arg1, arg2) {
-    setTimeout(f.bind(null, arg1, arg2), 0);
-  };
-
-  if (!onSuccess || !onError) {
-    console.log(lib.f.getStack());
+  if (!onSuccess || !onError)
     throw new Error('Missing onSuccess or onError');
-  }
 
-  if (!path || path == '/')
-    return async(onSuccess, this);
+  if (!path || path == '/') {
+    lib.wam.setImmediate(onSuccess.bind(null, this));
+    return;
+  }
 
   var ary = path.match(/^\/?([^/]+)(.*)/);
   if (!ary)

@@ -35,12 +35,13 @@ lib.wam.Channel = function(transport) {
   this.onDisconnect = new lib.Event(this.onDisconnect_.bind(this));
 
   /**
-   * Called when the remote end offers a handshake.
+   * Called when the remote end requests a handshake.
    *
-   * The event handler will be passed a lib.wam.ReadySender, and should call
-   * its sendReady method to accept the handshake.  Use the closeError method
-   * to reject the handshake with a specific reason, or do nothing and the
-   * handshake will be fail by default with a wam.Error.HandshakeDeclined error.
+   * The event handler will be passed a lib.wam.ReadyResponse, and should
+   * call its replyReady method to accept the handshake.  Use the closeError
+   * method to reject the handshake with a specific reason, or do nothing and
+   * the handshake will be fail by default with a wam.Error.HandshakeDeclined
+   * error.
    *
    * By the time this event is invoked the channel has already checked the
    * channelProtocol name and version.
@@ -126,20 +127,21 @@ lib.wam.Channel.protocolVersion = '1.0';
  * Return a summary of the given message for logging purposes.
  */
 lib.wam.Channel.prototype.summarize_ = function(message) {
-  var rv = '"' + message.name + '"';
+  var rv = message.name;
+
+  if (message.subject)
+    rv += '@' + message.subject.substr(0, 5);
 
   if (message.regardingSubject) {
     rv += ', re:';
     if (message.regardingMessage) {
-      rv += message.regardingMessage.name + '/';
+      rv += message.regardingMessage.name + '@';
     } else {
-      rv += '???/';
+      rv += '???@';
     }
     rv += message.regardingSubject.substr(0, 5);
   }
 
-  if (message.subject)
-    rv += ', subject:' + message.subject.substr(0, 5);
 
   return rv;
 };
@@ -182,16 +184,17 @@ lib.wam.Channel.prototype.injectMessage = function(
 };
 
 /**
- * Initiate a handshake with the remote end.
+ * Create the argument for a handshake message.
  *
  * @param {*} payload Any "transportable" value.  This is sent to the remote end
  *     to help it decide whether or not to accept the handshake, and how to
  *     deal with subsequent messages.  The current implementation expects a
  *     `null` payload, and assumes that means you want to talk directly to
  *     a lib.wam.fs.Directory.
+ * @return {lib.wam.ReadyRequest}
  */
-lib.wam.Channel.prototype.offerHandshake = function(payload) {
-  var handshakeMessage = new lib.wam.OutMessage
+lib.wam.Channel.prototype.createHandshakeMessage = function(payload) {
+  return new lib.wam.OutMessage
   (this, 'handshake',
    { channelProtocol: {
        name: lib.wam.Channel.protocolName,
@@ -199,8 +202,6 @@ lib.wam.Channel.prototype.offerHandshake = function(payload) {
      },
      payload: payload
    });
-
-  return handshakeMessage.waitReady();
 };
 
 /**
@@ -392,11 +393,15 @@ lib.wam.Channel.on['handshake'] = function(inMessage) {
     return;
   }
 
-  var readySender = new lib.wam.ready.Sender(inMessage);
-  this.onHandshakeOffered(readySender, inMessage.arg.payload);
+  var offerEvent = {
+    inMessage: inMessage,
+    response: null
+  };
 
-  if (readySender.state == lib.wam.ready.state.WAIT) {
-    readySender.closeError('wam.Error.HandshakeDeclined',
-                           ['Declined by default.']);
+  this.onHandshakeOffered(offerEvent);
+
+  if (!offerEvent.response) {
+    inMessage.replyError('wam.Error.HandshakeDeclined',
+                         ['Declined by default.']);
   }
 };

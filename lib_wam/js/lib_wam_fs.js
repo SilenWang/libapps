@@ -6,7 +6,21 @@
 
 lib.wam.fs = {};
 
-lib.wam.fs.error = {
+lib.wam.errorManager.defineErrors(
+    [['lib.wam.FileSystem.Error.PermissionDenied', []],
+     ['lib.wam.FileSystem.Error.ResultTooLarge', ['maxSize', 'resultSize']],
+     ['lib.wam.FileSystem.Error.NotFound', ['target']],
+     ['lib.wam.FileSystem.Error.NotAnExecutable', ['path']],
+     ['lib.wam.FileSystem.Error.OperationTimedOut', []],
+     ['lib.wam.FileSystem.Error.EndOfFile', []]]);
+
+/**
+ * The amount of time we should wait for an open or execute operation to respond
+ * 'ready' before we abort with an OpertaionTimeout error.
+ */
+lib.wam.fs.operationTimeoutMs = 5000;
+
+/**
   NO_FILESYSTEM: 'NO_FILESYSTEM',
   REMOTE_DISCONNECTED: 'REMOTE_DISCONNECTED',
   NOT_FOUND: 'NOT_FOUND',
@@ -17,7 +31,7 @@ lib.wam.fs.error = {
   UNKNOWN_OPERATION: 'UNKNOWN_OPERATION',
   INVALID_OPERATION: 'INVALID_OPERATION',
   FILE_EXISTS: 'FILE_EXISTS'
-};
+*/
 
 /**
  * List of possible entry types.
@@ -25,9 +39,9 @@ lib.wam.fs.error = {
  * This would probably be better as capabilities rather than a hard category.
  */
 lib.wam.fs.entryType = {
-  DIRECTORY: 'DIR',
+  DIR: 'DIR',
   DATA: 'DATA',
-  EXECUTABLE: 'EXE'
+  EXE: 'EXE'
 };
 
 /**

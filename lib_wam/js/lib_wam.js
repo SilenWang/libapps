@@ -6,15 +6,6 @@
 
 lib.wam = {};
 
-lib.wam.error = {
-  UNEXPECTED_ERROR: 'UNEXPECTED_ERROR',
-  UNEXPECTED_MESSAGE: 'UNEXPECTED_MESSAGE',
-  UNKNOWN_SUBJECT: 'UNKNOWN_SUBJECT',
-  MISSING_PARAM: 'MISSING_PARAM',
-  INVALID_PARAM: 'INVALID_PARAM',
-  CHANNEL_DISCONNECT: 'CHANNEL_DISCONNECT',
-};
-
 lib.wam.setImmediate = function(f) {
   var p = new Promise(function(resolve) { resolve() });
   p.then(f)

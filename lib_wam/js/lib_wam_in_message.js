@@ -35,7 +35,22 @@ lib.wam.InMessage = function(channel, value) {
 };
 
 /**
- * Reply to this message.
+ * Create a lib.wam.OutMessage which is a reply to this message.
+ *
+ * @param {string} name  The name of the message to reply with.
+ * @param {*} arg  The message arg for the reply.
+ * @param {function(lib.wam.InMessage)} opt_onReply  The callback to invoke
+ *     with message replies.
+ */
+lib.wam.InMessage.prototype.createReply = function(name, arg) {
+  if (!this.isOpen)
+    throw new Error('Attempt to reply to closed message.');
+
+  return new lib.wam.OutMessage(this.channel, name, arg, this);
+};
+
+/**
+ * Send a reply to this message.
  *
  * If you're expecting a reply to this message you *must* provide a callback
  * function to opt_onReply, otherwise the reply will not get a 'subject' and
@@ -50,10 +65,7 @@ lib.wam.InMessage = function(channel, value) {
  *     with message replies.
  */
 lib.wam.InMessage.prototype.reply = function(name, arg, opt_onReply) {
-  if (!this.isOpen)
-    throw new Error('Attempt to reply to closed message.');
-
-  var outMessage = new lib.wam.OutMessage(this.channel, name, arg, this);
+  var outMessage = this.createReply(name, arg);
   if (opt_onReply)
     outMessage.onReply.addListener(opt_onReply);
 
@@ -119,7 +131,7 @@ lib.wam.InMessage.prototype.dispatch = function(obj, handlers) {
     } else {
       console.log('Unknown Message: ' + name);
       if (this.isOpen)
-        this.replyError('wam.Error.UnexpectedMessage', [name]);
+        this.replyError('wam.Error.UnknownMessage', [name]);
 
       return false;
     }

@@ -15,176 +15,176 @@ lib.wam.fs.Tests = new lib.TestManager.Suite('lib.wam.fs.Tests');
  * Run before each test to reset the state.
  */
 lib.wam.fs.Tests.prototype.preamble = function(cx) {
-    var ta = new lib.wam.DirectTransport('parent');
-    var tb = new lib.wam.DirectTransport('child');
-    ta.connect(tb);
+    this.transportA = new lib.wam.DirectTransport('A');
+    this.transportB = new lib.wam.DirectTransport('B');
+    this.transportA.connect(this.transportB);
 
-    window.parent = this.parent = new lib.wam.Channel(ta);
-    window.parent.name = 'parent';
+    window.channelA = this.channelA = new lib.wam.Channel(this.transportA);
+    window.channelA.name = 'A-to-B';
 
-    window.child = this.child = new lib.wam.Channel(tb);
-    window.child.name = 'child';
+    window.channelB = this.channelB = new lib.wam.Channel(this.transportB);
+    window.channelB.name = 'B-to-A';
 
-    this.childFileSystem = new lib.wam.fs.Directory();
+    if (true) {
+      this.channelA.verbose =
+          this.channelB.verbose = (lib.wam.Channel.verbosity.OUT |
+                                   lib.wam.Channel.verbosity.SYNTHETIC);
+    }
 };
 
 /**
- * Same as lib.wam.Channel.prototype.setupHandshake, except automatically
- * route handshake-ready replies to the this.childFileSystem.
+ * Set up a wam.FileSystem handshake from channel A to channel B.
+ *
+ * The callback is invoked once the handshake is ready for use.
+ *
+ * This has the side-effect of setting this.handshake to an object with
+ * 'request' and 'response' properties, for the lib.wam.fs.handshake.Request
+ * and lib.wam.fs.handshake.Response instances used on either end of this
+ * handshake.
  */
-lib.wam.fs.Tests.prototype.setupHandshake = function(
-    result, payload, onHandshakeReady, onAllClosed) {
+lib.wam.fs.Tests.prototype.setupHandshake = function(callback) {
+  this.handshake = {request: null, response: null};
 
-  lib.wam.Channel.Tests.prototype.setupHandshake.call(
-      this, result, payload,
-      function(hsOfferMsg, hsReadyMsg) {
-        // Route ready replies to the filesystem.
-        hsOfferMsg.meta.onInput.addListener(function(msg) {
-            this.childFileSystem.dispatchMessage('/', msg);
-          }.bind(this));
+  this.channelB.onHandshakeOffered.addListener(
+      function(offerEvent) {
+        if (!lib.wam.fs.handshake.testOffer(offerEvent.inMessage)) {
+          console.log('handshake didn\'t match');
+          return;
+        }
 
-        onHandshakeReady(hsOfferMsg, hsReadyMsg);
-      }.bind(this),
-      onAllClosed);
+        this.handshake.response = new lib.wam.fs.handshake.Response(
+            offerEvent.inMessage);
+        this.handshake.response.replyReady();
+      }.bind(this));
+
+  this.handshake.request = new lib.wam.fs.handshake.Request(this.channelA);
+  this.handshake.request.onReady.addListener(callback);
+  this.handshake.request.sendRequest();
 };
 
-/**
- * Open a directory across a channel, read it, close it, verify teardown.
- */
-lib.wam.fs.Tests.addTest('open-read-close', function(result, cx) {
-    var readHappened = false;
+lib.wam.fs.Tests.addTest('stat', function(result, cx) {
+    this.setupHandshake(function() {
+        this.handshake.response.onStat.addListener(function(inMessage) {
+            result.assertEQ(inMessage.arg.path, '/test/stat');
+            inMessage.replyOk(
+                {type: 'data',
+                 size: 10,
+                 mtime: 20
+                });
+          });
 
-    var onHandshakeReady = function(hsOfferMsg, hsReadyMsg) {
-      var openMsg = hsReadyMsg.waitReady
-      ('open', {path: '/test-directory'},
-       function onSuccess(openReadyMsg) {
-         if (openReadyMsg.name != 'ready')
-           return;
-
-         openReadyMsg.reply('read', null, function(msg) {
-             msg.parent.close();
-
-             result.assertEQ(msg.name, 'ok');
-             result.assertEQ(typeof msg.arg, 'object');
-             result.assertEQ(typeof msg.arg.entries, 'object');
-             result.assertEQ(Object.keys(msg.arg.entries).length, 0);
-
-             openReadyMsg.closeOk(null);
-
-             readHappened = true;
-           });
-       },
-       function onError(msg) {
-         result.fail('Error opening: ' + msg.arg.name + ': ' +
-                     msg.arg.arg);
-       });
-
-      openMsg.onClose.addListener(function() { hsOfferMsg.closeOk(null) });
-    };
-
-    var onLinkSuccess = function() {
-      this.setupHandshake(
-          result, null,
-          onHandshakeReady,
-          function onAllClosed() {
-            result.assert(readHappened);
+        this.handshake.request.sendStat('/test/stat', function(inMessage) {
+            result.assertEQ(inMessage.name, 'ok');
+            result.assertEQ(inMessage.arg.type, 'data');
+            result.assertEQ(inMessage.arg.size, 10);
+            result.assertEQ(inMessage.arg.mtime, 20);
             result.pass();
           });
-    }.bind(this);
-
-    this.childFileSystem.link(
-        'test-directory', new lib.wam.fs.Directory,
-        onLinkSuccess,
-        function onError() {
-          result.fail('Link failed');
-        });
+      }.bind(this));
 
     result.requestTime(1000);
   });
 
-/**
- * Execute a command across a channel, read some output, send some input,
- * watch it exit and verify the teardown.
- */
-lib.wam.fs.Tests.addTest('execute-and-stuff', function(result, cx) {
-    var execClosed = false;
+lib.wam.fs.Tests.addTest('open', function(result, cx) {
+    this.setupHandshake(function() {
+        var handshake = this.handshake;
 
-    // This is the function we're going to try to execute.
-    var test = function(execMsg) {
-      var argv = execMsg.arg.argv;
+        handshake.response.onOpen.addListener(function(openResponse) {
+            result.assertEQ(openResponse.inMessage.name, 'open');
+            result.assertEQ(openResponse.inMessage.arg.path, '/test/open');
 
-      // Check the initial conditions.
-      result.assertEQ(execMsg.arg.path, '/test');
-      result.assertEQ(typeof argv, 'object');
-      result.assertEQ(Object.keys(argv).length, 1);
-      result.assertEQ(argv['hello'], 'world');
+            openResponse.onRead.addListener(function(inMessage) {
+                result.assertEQ(inMessage.name, 'read');
+                result.assertEQ(inMessage.arg.encoding, 'utf8-string');
+                result.assertEQ(inMessage.arg.start, 0);
+                result.assertEQ(inMessage.arg.count, 10);
+                inMessage.replyOk('1234567890');
+              });
 
-      // Set up a callback to listen for additional input.
-      execMsg.meta.onInput.addListener(function(msg) {
-          if (msg.name == 'test-closeme')
-            execMsg.closeOk(null);
-        });
+            openResponse.replyReady({type: 'data', size: 10, mtime: 20});
+          });
 
-      // Send a reply to the caller.
-      execMsg.reply('strout', 'hello yourself');
-    };
+        var openRequest = handshake.request.createOpenRequest();
+        openRequest.sendRequest('/test/open');
+        openRequest.onReady.addListener(function(inMessage) {
+            result.assertEQ(inMessage.name, 'ready');
+            result.assertEQ(inMessage.arg.stat.type, 'data');
+            result.assertEQ(inMessage.arg.stat.size, 10);
+            result.assertEQ(inMessage.arg.stat.mtime, 20);
 
-    var execReadyMsg = null;
+            openRequest.sendRead('utf8-string', 0, 10, function(inMessage) {
+                result.assertEQ(inMessage.name, 'ok');
+                result.assertEQ(inMessage.arg, '1234567890');
+                openRequest.closeOk(null);
+              });
+          });
 
-    // This is called when our 'execute' message receives a reply.
-    var onExecuteReply = function(msg) {
-      if (msg.name == 'ready') {
-        // The first reply, 'ready', just means our execute message was properly
-        // routed.  Additional input can be sent as a reply to this message.
-        execReadyMsg = msg;
-
-      } else if (msg.name == 'strout') {
-        // This is the message we expect to hear back from the executable.
-        result.assertEQ(msg.arg, 'hello yourself');
-
-        // Send this made-up message to the executable.  It should exit when
-        // it receives the message.
-        execReadyMsg.reply('test-closeme', null);
-
-      } else if (msg.isFinalReply) {
-        // Ensure that the command exited cleanly.
-        execClosed = true;
-      }
-    };
-
-    var onHandshakeReady = function(hsOfferMsg, hsReadyMsg) {
-      // Execute '/test', wait for the 'ready' message, and pass it and all
-      // subsequent replies to onExecuteReply.
-      var execMsg = hsReadyMsg.waitReady
-      ('execute', {path: '/test', argv: {'hello': 'world'}},
-       onExecuteReply,
-       function onError(name, arg) {
-         result.fail('Execute failed: ' + name + ': ' + arg);
-       }
-      );
-
-      execMsg.onClose.addListener(function() {
-          hsReadyMsg.closeOk(null);
-        });
-    }.bind(this);
-
-    var onLinkSuccess = function() {
-      this.setupHandshake(
-          result, null,
-          onHandshakeReady,
-          function onAllClosed() {
-            result.assert(execClosed);
+        openRequest.onClose.addListener(function() {
+            result.assertEQ(openRequest.readyRequest.inFinal.name, 'ok');
             result.pass();
           });
-    }.bind(this);
+      }.bind(this));
 
-    this.childFileSystem.link(
-        '/test',
-        new lib.wam.fs.Executable(test),
-        onLinkSuccess,
-        function onError(name, arg) {
-          result.fail('Error linking executable: ' + name + ': ' + arg);
-        });
+    result.requestTime(1000);
+  });
+
+lib.wam.fs.Tests.addTest('execute', function(result, cx) {
+    this.setupHandshake(function() {
+        var handshake = this.handshake;
+
+        handshake.response.onExecute.addListener(function(execResponse) {
+            result.assertEQ(execResponse.inMessage.name, 'execute');
+            var arg = execResponse.inMessage.arg;
+            result.assertEQ(arg.path, '/test/execute');
+            result.assertEQ(arg.execArg, 'argstr');
+            result.assertEQ(typeof arg.execEnv, 'object');
+            result.assertEQ(arg.execEnv.TERM, 'hterm');
+            result.assertEQ(typeof arg.tty, 'object');
+            result.assertEQ(arg.tty.isatty, true);
+            result.assertEQ(arg.tty.rows, 24);
+            result.assertEQ(arg.tty.columns, 80);
+
+            execResponse.onStdIn.addListener(function(inMessage) {
+                result.assertEQ(inMessage.name, 'stdin');
+                if (inMessage.arg == 'test-stdout') {
+                  execResponse.sendStdOut('hello stdout!');
+                } else if (inMessage.arg == 'test-stderr') {
+                  execResponse.sendStdErr('hello stderr!');
+                } else {
+                  result.fail('unknown stdin: ' + iMessage.arg);
+                }
+              });
+
+            execResponse.replyReady({isatty: false});
+          });
+
+        var execRequest = handshake.request.createExecuteRequest();
+        execRequest.setTTY(true, 24, 80);
+        execRequest.sendRequest('/test/execute', 'argstr', {TERM: 'hterm'});
+
+        execRequest.onReady.addListener(function(inMessage) {
+            result.assertEQ(inMessage.name, 'ready');
+            execRequest.sendStdIn('test-stdout');
+          });
+
+        execRequest.onClose.addListener(function() {
+            result.assertEQ(execRequest.readyRequest.inFinal.name, 'ok');
+            result.pass();
+          });
+
+        execRequest.onStdOut.addListener(function(inMessage) {
+            result.assertEQ(inMessage.name, 'stdout');
+            result.assertEQ(inMessage.arg, 'hello stdout!');
+            execRequest.sendStdIn('test-stderr');
+          });
+
+        execRequest.onStdErr.addListener(function(inMessage) {
+            result.assertEQ(inMessage.name, 'stderr');
+            result.assertEQ(inMessage.arg, 'hello stderr!');
+            execRequest.closeOk();
+          });
+
+      }.bind(this));
 
     result.requestTime(1000);
   });
