@@ -90,9 +90,9 @@ lib.wam.Channel.Tests.prototype.assertChannelClosed = function(result) {
   result.assert(!this.channelA.isConnected, 'channel a disco');
   result.assert(!this.channelB.isConnected, 'channel b disco');
 
-  result.assertEQ(Object.keys(this.channelA.openMessages_).length,
+  result.assertEQ(Object.keys(this.channelA.openOutMessages_).length,
                   0, 'channel a all closed');
-  result.assertEQ(Object.keys(this.channelB.openMessages_).length,
+  result.assertEQ(Object.keys(this.channelB.openOutMessages_).length,
                   0, 'channel b all closed');
 };
 
@@ -412,6 +412,34 @@ lib.wam.Channel.Tests.addTest
           result.pass();
         }.bind(this));
 
+    }.bind(this));
+
+  result.requestTime(1000);
+});
+
+/**
+ * Test that dangling messages are cleaned up if a handshake is closed.
+ */
+lib.wam.Channel.Tests.addTest
+('handshake-close-cleanup', function(result, cx) {
+  // When the handshake completes, disconnect the channel.
+  this.setupHandshake(function() {
+      this.handshake.request.onReady.addListener(function() {
+          this.handshake.request.send('test', null, function(inMessage) {
+              result.assertEQ(inMessage.name, 'error');
+              result.assertEQ(inMessage.arg.errorName,
+                              'wam.Error.ParentMessageClosed');
+              result.pass();
+            }.bind(this));
+        }.bind(this));
+
+      this.handshake.response.onMessage.addListener(function(inMessage) {
+          if (inMessage.name == 'test') {
+            this.handshake.response.closeOk(null);
+          } else if (inMessage.name != 'ok') {
+            result.fail('Unexpected message: ' + inMessage.name);
+          }
+        }.bind(this));
     }.bind(this));
 
   result.requestTime(1000);

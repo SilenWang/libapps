@@ -26,13 +26,30 @@ lib.wam.OutMessage = function(channel, name, arg, opt_regardingMessage) {
     this.regardingSubject = opt_regardingMessage.subject;
   }
 
+  /**
+   * True if this is the final reply we're going to send.
+   */
   this.isFinalReply = (name == 'ok' || name == 'error');
 
+  /**
+   * True if we're expecting replies.
+   */
   this.isOpen = false;
 
-  this.onClose = new lib.Event(this.onClose_.bind(this));
+  /**
+   * Invoked when we receive a reply to this message.
+   */
   this.onReply = new lib.Event();
+
+  /**
+   * Invoked when this message is actually sent over the wire.
+   */
   this.onSend = new lib.Event();
+
+  /**
+   * Invoked when the message has received its last reply.
+   */
+  this.onClose = new lib.Event(this.onClose_.bind(this));
 };
 
 /**
@@ -64,7 +81,7 @@ lib.wam.OutMessage.prototype.send = function() {
   if (this.onReply.observers.length && !this.subject) {
     this.subject = lib.wam.guid();
     this.isOpen = true;
-    this.channel.openMessage(this);
+    this.channel.registerOpenOutMessage(this);
   }
 
   if (this.regardingMessage && !this.regardingMessage.isOpen)
@@ -72,6 +89,9 @@ lib.wam.OutMessage.prototype.send = function() {
 
   if (this.isFinalReply)
     this.regardingMessage.onClose();
+
+  if (this.regardingMessage)
+    this.regardingMessage.onReply(this);
 
   var onSend = this.onSend.observers > 0 ? this.onSend.bind(this) : null;
   this.channel.sendMessage(this, onSend);
@@ -82,5 +102,4 @@ lib.wam.OutMessage.prototype.send = function() {
  */
 lib.wam.OutMessage.prototype.onClose_ = function() {
   this.isOpen = false;
-  this.channel.closeMessage(this);
 };

@@ -51,6 +51,7 @@ lib.wam.errorManager.defineErrors(
     ['wam.Error.InvalidChannelVersion', ['channelVersion']],
     ['wam.Error.ReadyAbort', ['abortErrorArg']],
     ['wam.Error.MissingParameter', ['name']],
+    ['wam.Error.ParentMessageClosed', []],
     ['wam.Error.UnknownMessage', ['name']],
     ['wam.Error.UnexpectedMessage', ['name']],
     ['wam.Error.UnknownPayload', []],

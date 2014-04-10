@@ -49,9 +49,9 @@ lib.wam.Channel = function(transport) {
   this.onHandshakeOffered = new lib.Event();
 
   /**
-   * Messages with pending replies, keyed by message subject.
+   * Messages we sent that are expecting replies, keyed by message subject.
    */
-  this.openMessages_ = {};
+  this.openOutMessages_ = {};
 
   /**
    * Bitfield of verbosity.
@@ -233,40 +233,32 @@ lib.wam.Channel.prototype.disconnect = function(arg) {
 };
 
 /**
- * Record the fact that the given message as open.
+ * Register an OutMessage that is expecting replies.
  *
  * Any incoming messages that are 'regarding' the outMessage.subject will
  * be routed to the onReply event of outMessage.
  *
+ * When the message is closed it will automatically be unregistered.
+ *
  * @param {lib.wam.OutMessage} The message to mark as open.
  */
-lib.wam.Channel.prototype.openMessage = function(outMessage) {
+lib.wam.Channel.prototype.registerOpenOutMessage = function(outMessage) {
   var subject = outMessage.subject;
 
   if (!outMessage.isOpen || !subject)
-    throw new Error('Message isn\'t ready to be open.');
+    throw new Error('Message has no subject.');
 
-  if (subject in this.openMessages_)
+  if (subject in this.openOutMessages_)
     throw new Error('Subject already open: ' + subject);
 
-  this.openMessages_[subject] = outMessage;
-};
+  outMessage.onClose.addListener(function() {
+      if (!(subject in this.openOutMessages_))
+        throw new Error('OutMessage not found.');
 
-/**
- * Marked a given message as closed.
- *
- * @param {lib.wam.OutMessage} The message to mark as closed.
- */
-lib.wam.Channel.prototype.closeMessage = function(outMessage) {
-  var subject = outMessage.subject;
+      delete this.openOutMessages_[subject];
+    }.bind(this));
 
-  if (outMessage.isOpen || !subject)
-    throw new Error('Message isn\'t ready to be closed.');
-
-  if (!(subject in this.openMessages_))
-    throw new Error('Attempt to close unknown subject: ' + subject);
-
-  delete this.openMessages_[subject];
+  this.openOutMessages_[subject] = outMessage;
 };
 
 /**
@@ -274,11 +266,11 @@ lib.wam.Channel.prototype.closeMessage = function(outMessage) {
  *
  * @return {lib.wam.OutMessage} The open message.
  */
-lib.wam.Channel.prototype.getOpenMessage = function(subject) {
-  if (!(subject in this.openMessages_))
+lib.wam.Channel.prototype.getOpenOutMessage = function(subject) {
+  if (!(subject in this.openOutMessages_))
     return null;
 
-  return this.openMessages_[subject];
+  return this.openOutMessages_[subject];
 };
 
 /**
@@ -353,7 +345,7 @@ lib.wam.Channel.prototype.onDisconnect_ = function(source, arg) {
     this.transport_.disconnect();
 
   // Construct synthetic 'error' messages to close out any orphans.
-  for (var subject in this.openMessages_) {
+  for (var subject in this.openOutMessages_) {
     this.injectMessage('error',
                        lib.wam.errorManager.createMessageArg(
                            'wam.Error.ChannelDisconnect', [this.name]),

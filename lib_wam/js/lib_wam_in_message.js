@@ -24,13 +24,26 @@ lib.wam.InMessage = function(channel, value) {
 
   if (value.regarding) {
     this.regardingSubject = value.regarding || null;
-    this.regardingMessage = channel.getOpenMessage(value.regarding);
+    this.regardingMessage = channel.getOpenOutMessage(value.regarding);
   }
 
   this.isFinalReply = !!(value.name == 'ok' || value.name == 'error');
 
+  /**
+   * True if this message did not actually arrive on the transport.  Indicates
+   * it was created locally because we can't on the remote end to send some
+   * required final reply.
+   */
   this.isSynthetic = false;
 
+  /**
+   * Invoked when we send any reply to this message.
+   */
+  this.onReply = new lib.Event();
+
+  /**
+   * Invoked when we send our final reply to this message.
+   */
   this.onClose = new lib.Event(this.onClose_.bind(this));
 };
 

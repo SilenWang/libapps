@@ -70,6 +70,14 @@ lib.wam.ready.Request = function() {
    * messages.
    */
   this.onMessage = new lib.Event();
+
+  /**
+   * Messages we've sent that are still awaiting replies.
+   *
+   * If the remote end closes out this ready context, we close these out with
+   * synthetic error replies to clean up.
+   */
+  this.openOutMessages_ = {};
 };
 
 /**
@@ -134,11 +142,66 @@ lib.wam.ready.Request.prototype.closeError = function(
 };
 
 /**
+ * Internal handler for replies to the outMessage.
+ */
+lib.wam.ready.Request.prototype.onOutMessageReply_ = function(inMessage) {
+  if (inMessage.isFinalReply)
+    this.inFinal = inMessage;
+
+  if (this.readyState == lib.wam.ready.state.WAIT) {
+    if (inMessage.name == 'ready') {
+      this.inReady = inMessage;
+      this.inReady.onClose.addListener(this.onInReadyClose_.bind(this));
+      this.inReady.onReply.addListener(function(outMessage) {
+          // Track our outbound open replies to the 'ready' message, so that we
+          // can clean them up in the event that the ready context is closed
+          // before they are.
+          if (outMessage.subject) {
+            this.openOutMessages_[outMessage.subject] = outMessage;
+            outMessage.onClose.addListener(function() {
+                delete this.openOutMessages_[outMessage.subject];
+              }.bind(this));
+          }
+        }.bind(this));
+
+      this.readyState = lib.wam.ready.state.READY;
+      this.onReady(inMessage);
+
+    } else {
+      this.inFinal = inMessage;
+      this.readyState = lib.wam.ready.state.ERROR;
+
+      if (inMessage.isOpen) {
+        if (inMessage.name == 'error') {
+          inMessage.replyOk();
+        } else {
+          inMessage.replyError('wam.Error.UnknownMessage',
+                               [inMessage.name]);
+        }
+      }
+
+      this.onError(inMessage);
+    }
+
+  } else if (this.readyState == lib.wam.ready.state.READY) {
+    this.onMessage(inMessage);
+  }
+};
+
+/**
  * Private handler for the onClose event of this ready.Request.
  *
  * Called after both the outMessage and inReady are closed.
  */
 lib.wam.ready.Request.prototype.onClose_ = function() {
+  for (var subject in this.openOutMessages_) {
+    var outMessage = this.openOutMessages_[subject];
+    this.outMessage.channel.injectMessage
+    ('error',
+     lib.wam.errorManager.createMessageArg('wam.Error.ParentMessageClosed', []),
+     subject);
+  }
+
   if (this.readyState == lib.wam.ready.state.WAIT) {
     this.readyState = lib.wam.ready.state.ERROR;
   } else if (this.readyState != lib.wam.ready.state.ERROR) {
@@ -200,41 +263,6 @@ lib.wam.ready.Request.prototype.onOutMessageClose_ = function() {
 };
 
 /**
- * Internal handler for replies to the outMessage.
- */
-lib.wam.ready.Request.prototype.onOutMessageReply_ = function(inMessage) {
-  if (inMessage.isFinalReply)
-    this.inFinal = inMessage;
-
-  if (this.readyState == lib.wam.ready.state.WAIT) {
-    if (inMessage.name == 'ready') {
-      this.inReady = inMessage;
-      this.inReady.onClose.addListener(this.onInReadyClose_.bind(this));
-      this.readyState = lib.wam.ready.state.READY;
-      this.onReady(inMessage);
-
-    } else {
-      this.inFinal = inMessage;
-      this.readyState = lib.wam.ready.state.ERROR;
-
-      if (inMessage.isOpen) {
-        if (inMessage.name == 'error') {
-          inMessage.replyOk();
-        } else {
-          inMessage.replyError('wam.Error.UnknownMessage',
-                               [inMessage.name]);
-        }
-      }
-
-      this.onError(inMessage);
-    }
-
-  } else if (this.readyState == lib.wam.ready.state.READY) {
-    this.onMessage(inMessage);
-  }
-};
-
-/**
  * A ready context from the perspective of code that is expected to send a
  * 'ready' reply.
  *
@@ -247,6 +275,17 @@ lib.wam.ready.Response = function(inMessage) {
    */
   this.inMessage = inMessage;
   this.inMessage.onClose.addListener(this.onInMessageClose_.bind(this));
+  this.inMessage.onReply.addListener(function(outMessage) {
+      // Track our outbound open replies to the inMessage, so that we
+      // can clean them up in the event that the ready context is closed before
+      // they are.
+      if (outMessage.subject) {
+        this.openOutMessages_[outMessage.subject] = outMessage;
+        outMessage.onClose.addListener(function() {
+            delete this.openOutMessages_[outMessage.subject];
+          }.bind(this));
+      }
+    }.bind(this));
 
   /**
    * Our 'ready' reply.
@@ -283,6 +322,14 @@ lib.wam.ready.Response = function(inMessage) {
    * Called when the context is closed.
    */
   this.onClose = new lib.Event(this.onClose_.bind(this));
+
+  /**
+   * Messages we've sent that are still awaiting replies.
+   *
+   * If the remote end closes out this ready context, we close these out with
+   * synthetic error replies to clean up.
+   */
+  this.openOutMessages_ = {};
 };
 
 /**
@@ -340,32 +387,39 @@ lib.wam.ready.Response.prototype.replyReady = function(arg) {
 /**
  * Close this context with an 'ok' reply.
  */
-lib.wam.ready.Response.prototype.closeOk = function(arg, opt_onReply) {
+lib.wam.ready.Response.prototype.closeOk = function(arg) {
   if (this.readyState != lib.wam.ready.state.READY) {
     throw new Error('Response isn\'t ready: ' + this.readyState);
   }
 
-  return this.send('ok', arg, opt_onReply);
+  return this.send('ok', arg);
 };
 
 /**
  * Close this context with an 'error' reply.
  */
-lib.wam.ready.Response.prototype.closeError = function(
-    errorName, argList, opt_onReply) {
+lib.wam.ready.Response.prototype.closeError = function(errorName, argList) {
   if (this.readyState == lib.wam.ready.state.WAIT) {
     lib.wam.setImmediate(this.onError.bind(this));
   } else if (this.readyState != lib.wam.ready.state.READY) {
     throw new Error('Response isn\'t ready: ' + this.readyState);
   }
 
-  return this.inMessage.replyError(errorName, argList, opt_onReply);
+  return this.inMessage.replyError(errorName, argList);
 };
 
 /**
  * Internal bookkeeping needed when the context is closed.
  */
 lib.wam.ready.Response.prototype.onClose_ = function() {
+  for (var subject in this.openOutMessages_) {
+    var outMessage = this.openOutMessages_[subject];
+    this.outMessage.channel.injectMessage
+    ('error',
+     lib.wam.errorManager.createMessageArg('wam.Error.ParentMessageClosed', []),
+     subject);
+  }
+
   if (this.readyState == lib.wam.ready.state.WAIT) {
     this.readyState = lib.wam.ready.state.ERROR;
   } else if (this.readyState != lib.wam.ready.state.ERROR) {
