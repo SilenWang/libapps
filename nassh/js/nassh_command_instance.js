@@ -716,17 +716,30 @@ nassh.CommandInstance.prototype.onPlugin_.openFile = function(fd, path, mode) {
 
 nassh.CommandInstance.prototype.onPlugin_.openSocket = function(
     fd, host, port) {
-  if (!this.relay_) {
-    this.sendToPlugin_('onOpenSocket', [fd, false]);
-    return;
-  }
-
   var self = this;
-  var stream = this.relay_.openSocket(
-      fd, host, port,
-      function onOpen(success) {
-        self.sendToPlugin_('onOpenSocket', [fd, success]);
-      });
+  var stream = null;
+
+  // Note: magic string. Keep in sync with //ssh_client/src/file_system.cc
+  if (host == './ssh-agent' && port == 0) {
+    // Request for ssh-agent connection.
+    stream = nassh.Stream.openStream(nassh.Stream.SSHAgentRelay,
+        fd, {agentId: this.environment_.SSH_AUTH_SOCK},
+        function onOpen(success) {
+          self.sendToPlugin_('onOpenSocket', [fd, success]);
+        });
+  } else {
+    // Regular relay connection request.
+    if (!this.relay_) {
+      this.sendToPlugin_('onOpenSocket', [fd, false]);
+      return;
+    }
+
+    stream = this.relay_.openSocket(
+        fd, host, port,
+        function onOpen(success) {
+          self.sendToPlugin_('onOpenSocket', [fd, success]);
+        });
+  }
 
   stream.onDataAvailable = function(data) {
     self.sendToPlugin_('onRead', [fd, data]);
