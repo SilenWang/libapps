@@ -36,6 +36,42 @@
     },
     {
       "key": {
+        "uuid": "e5aa4352_3fb6b7ca",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1002815
+      },
+      "writtenOn": "2014-04-22T19:05:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45b4efaf_9190fe86",
+      "revId": "a2452dde492dbd4852f87d4a453706632a3df02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5aa4352_dfba03ad",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1002815
+      },
+      "writtenOn": "2014-04-22T19:05:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5aa4352_1963db21",
+      "revId": "a2452dde492dbd4852f87d4a453706632a3df02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5aa4352_b953a748",
         "filename": "nassh/js/nassh_stream_sshagent_relay.js",
         "patchSetId": 6
@@ -47,6 +83,24 @@
       "writtenOn": "2014-04-22T17:10:04Z",
       "side": 1,
       "message": "new code should use function expressions rather than nested lexical functions, and bind() rather than var self \u003d this:\n\n  var onError \u003d function() {\n    console.error(\u0027Failed to contact \u0027 + this.agentId_);\n    ...\n  }.bind(this);",
+      "revId": "a2452dde492dbd4852f87d4a453706632a3df02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5a4cb87_ece87a8c",
+        "filename": "nassh/js/nassh_stream_sshagent_relay.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002815
+      },
+      "writtenOn": "2014-04-22T19:05:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5aa4352_b953a748",
       "revId": "a2452dde492dbd4852f87d4a453706632a3df02f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "45b4efaf_fd3a6b53",
+        "filename": "nassh/js/nassh_stream_sshagent_relay.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002815
+      },
+      "writtenOn": "2014-04-22T19:05:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5aa4352_393fb7f8",
+      "revId": "a2452dde492dbd4852f87d4a453706632a3df02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5a4cb87_dd7c4b43",
         "filename": "nassh/js/nassh_stream_sshagent_relay.js",
         "patchSetId": 6
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "45b4efaf_5d785708",
+        "filename": "nassh/js/nassh_stream_sshagent_relay.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002815
+      },
+      "writtenOn": "2014-04-22T19:05:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5a4cb87_dd7c4b43",
+      "revId": "a2452dde492dbd4852f87d4a453706632a3df02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5a4cb87_bdd5cfee",
         "filename": "nassh/js/nassh_stream_sshagent_relay.js",
         "patchSetId": 6
@@ -98,6 +188,24 @@
       "writtenOn": "2014-04-22T17:10:04Z",
       "side": 1,
       "message": "This can go too.",
+      "revId": "a2452dde492dbd4852f87d4a453706632a3df02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5a4cb87_acdb62fa",
+        "filename": "nassh/js/nassh_stream_sshagent_relay.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002815
+      },
+      "writtenOn": "2014-04-22T19:05:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5a4cb87_bdd5cfee",
       "revId": "a2452dde492dbd4852f87d4a453706632a3df02f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
