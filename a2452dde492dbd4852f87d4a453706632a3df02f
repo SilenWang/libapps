@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45b4efaf_9190fe86",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1002815
+      },
+      "writtenOn": "2014-04-22T03:59:46Z",
+      "side": 1,
+      "message": "Note this little member\u0027s assignment here. We need this value later when auth-agent requests come in.",
+      "revId": "a2452dde492dbd4852f87d4a453706632a3df02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
