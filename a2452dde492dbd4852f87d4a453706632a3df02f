@@ -16,6 +16,91 @@
       "revId": "a2452dde492dbd4852f87d4a453706632a3df02f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5aa4352_1963db21",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-04-22T17:10:04Z",
+      "side": 1,
+      "message": "Needs proper camelCaps and it should be initialized to null/commented in the nassh.CommandInstance constructor.",
+      "revId": "a2452dde492dbd4852f87d4a453706632a3df02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5aa4352_b953a748",
+        "filename": "nassh/js/nassh_stream_sshagent_relay.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-04-22T17:10:04Z",
+      "side": 1,
+      "message": "new code should use function expressions rather than nested lexical functions, and bind() rather than var self \u003d this:\n\n  var onError \u003d function() {\n    console.error(\u0027Failed to contact \u0027 + this.agentId_);\n    ...\n  }.bind(this);",
+      "revId": "a2452dde492dbd4852f87d4a453706632a3df02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5aa4352_393fb7f8",
+        "filename": "nassh/js/nassh_stream_sshagent_relay.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-04-22T17:10:04Z",
+      "side": 1,
+      "message": "I don\u0027t think this needs to be here.",
+      "revId": "a2452dde492dbd4852f87d4a453706632a3df02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5a4cb87_dd7c4b43",
+        "filename": "nassh/js/nassh_stream_sshagent_relay.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-04-22T17:10:04Z",
+      "side": 1,
+      "message": "new code should use `function (rs) { ... }.bind(this)` instead.",
+      "revId": "a2452dde492dbd4852f87d4a453706632a3df02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5a4cb87_bdd5cfee",
+        "filename": "nassh/js/nassh_stream_sshagent_relay.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-04-22T17:10:04Z",
+      "side": 1,
+      "message": "This can go too.",
+      "revId": "a2452dde492dbd4852f87d4a453706632a3df02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
