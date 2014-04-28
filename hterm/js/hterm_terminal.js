@@ -413,6 +413,15 @@ hterm.Terminal.prototype.setProfile = function(profileId, opt_callback) {
   }.bind(this));
 };
 
+
+/**
+ * Returns the preferences manager used for configuring this terminal.
+ */
+hterm.Terminal.prototype.getPrefs = function() {
+  return this.preffs_;
+};
+
+
 /**
  * Set the color for the cursor.
  *
@@ -504,6 +513,7 @@ hterm.Terminal.prototype.runCommandClass = function(commandClass, argString) {
   var self = this;
   this.command = new commandClass(
       { argString: argString || '',
+        terminal: this,
         io: this.io.push(),
         environment: environment,
         onExit: function(code) {
@@ -2455,8 +2465,12 @@ hterm.Terminal.prototype.copyStringToClipboard = function(str) {
 
   hterm.copySelectionToClipboard(this.document_);
 
-  selection.collapse(anchorNode, anchorOffset);
-  selection.extend(focusNode, focusOffset);
+  // IE doesn't support selection.extend. This means that the selection
+  // won't return on IE.
+  if (selection.extend) {
+    selection.collapse(anchorNode, anchorOffset);
+    selection.extend(focusNode, focusOffset);
+  }
 
   copySource.parentNode.removeChild(copySource);
 };
