@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c5fc5fef_3fbb63b3",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1110242
+      },
+      "writtenOn": "2014-04-28T23:03:14Z",
+      "side": 1,
+      "message": "Yeah. The comments on the other methods mention changing setting through the prefs_ object, which is a private variable (well, the _ gives the impression that it is).",
+      "parentUuid": "05f3d71b_410814f7",
+      "revId": "cefc918df6549868db364f779d15471242b6f417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8508a7da_bda14b9c",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-04-28T22:20:54Z",
       "side": 1,
       "message": "The commandClass stuff was intended to create a boundary between the Terminal instance and the command.  The idea was that it would keep commands at arms-length, so that they could eventually be moved to a separate process (via postMessage).\n\nThe idea is a bit dated now.  I\u0027m still working on a scheme for commands-via-postMessage, but it\u0027s outside of the scope of hterm.\n\nI\u0027d actually suggest avoiding runCommandClass entirely.  Just call io.push() and installKeyboard() yourself in the onTerminalReady event.\n\n(See thread here: https://groups.google.com/a/google.com/d/msgid/chrome-hterm/CAMk5LLmX6vjMQVw%2BBSffyQXjXDTHP2FPCoOSgUZii1S98moW3Q%40mail.gmail.com)",
+      "revId": "cefc918df6549868db364f779d15471242b6f417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05f3d71b_615ef0a3",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1110242
+      },
+      "writtenOn": "2014-04-28T23:03:14Z",
+      "side": 1,
+      "message": "Ah interesting, I hadn\u0027t seen that pattern.  Reverted.",
+      "parentUuid": "8508a7da_bda14b9c",
       "revId": "cefc918df6549868db364f779d15471242b6f417",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
