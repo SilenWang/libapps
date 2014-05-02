@@ -48,13 +48,14 @@ Crosh.init = function() {
   var profileName = lib.f.parseQuery(document.location.search)['profile'];
   var terminal = new hterm.Terminal(profileName);
 
-  if (chrome.runtime.id != Crosh.croshBuiltinId) {
+  terminal.decorate(document.querySelector('#terminal'));
+  terminal.onTerminalReady = function() {
     // We want to override the Ctrl-Shift-N keystroke so it opens nassh.html,
     // and its connection dialog, rather than reloading crosh.html.
     //
     // The builtin version of crosh does not come with nassh, so it won't work
     // from there.
-    terminal.onTerminalReady = function() {
+    if (chrome.runtime.id != Crosh.croshBuiltinId) {
       var openSecureShell = function() {
           window.open('/html/nassh.html', '',
                       'chrome=no,close=yes,resize=yes,scrollbars=yes,' +
@@ -76,21 +77,24 @@ Crosh.init = function() {
 
         return hterm.Keyboard.KeyActions.DEFAULT;
       };
-    };
-  }
+    }
 
-  terminal.decorate(document.querySelector('#terminal'));
+    // If the keyboard character encoding is 'utf-8', strings passed to
+    // |io.onVTKeystroke| will be converted from UTF-16 to UTF-8 encoding. This
+    // is undesirable as this input gets passed to chrome.terminalPrivate API
+    // and, since extension system assumes UTF-16 encoding, and it converts it
+    // to UTF-8 again, which corrupts non-ASCII input. To avoid this, make
+    // keyboard always use 'raw' encoding.
+    terminal.keyboard.characterEncoding = 'raw';
+    terminal.keyboard.characterEncodingLocked = true;
+
+    terminal.setCursorPosition(0, 0);
+    terminal.setCursorVisible(true);
+    terminal.runCommandClass(Crosh, document.location.hash.substr(1));
+  };
 
   // Useful for console debugging.
   window.term_ = terminal;
-
-  // Looks like there is a race between this and terminal initialization, thus
-  // adding timeout.
-  setTimeout(function() {
-      terminal.setCursorPosition(0, 0);
-      terminal.setCursorVisible(true);
-      terminal.runCommandClass(Crosh, document.location.hash.substr(1));
-    }, 500);
   return true;
 };
 

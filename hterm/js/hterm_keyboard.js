@@ -95,6 +95,11 @@ hterm.Keyboard = function(terminal) {
   this.characterEncoding = 'utf-8';
 
   /**
+   * Whether further changes to keyboard character encoding are allowed.
+   */
+  this.characterEncodingLocked = false;
+
+  /**
    * Set whether the meta key sends a leading escape or not.
    */
   this.metaSendsEscape = true;
