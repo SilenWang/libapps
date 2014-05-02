@@ -26,6 +26,7 @@ window.onload = function() {
 function Crosh(argv) {
   this.argv_ = argv;
   this.io = null;
+  this.keyboard_ = null;
   this.pid_ = -1;
 };
 
@@ -79,18 +80,11 @@ Crosh.init = function() {
       };
     }
 
-    // If the keyboard character encoding is 'utf-8', strings passed to
-    // |io.onVTKeystroke| will be converted from UTF-16 to UTF-8 encoding. This
-    // is undesirable as this input gets passed to chrome.terminalPrivate API
-    // and, since extension system assumes UTF-16 encoding, and it converts it
-    // to UTF-8 again, which corrupts non-ASCII input. To avoid this, make
-    // keyboard always use 'raw' encoding.
-    terminal.keyboard.characterEncoding = 'raw';
-    terminal.keyboard.characterEncodingLocked = true;
-
     terminal.setCursorPosition(0, 0);
     terminal.setCursorVisible(true);
     terminal.runCommandClass(Crosh, document.location.hash.substr(1));
+
+    terminal.command.keyboard_ = terminal.keyboard;
   };
 
   // Useful for console debugging.
@@ -140,8 +134,8 @@ Crosh.prototype.run = function() {
     return;
   }
 
-  this.io.onVTKeystroke = this.sendString_.bind(this);
-  this.io.sendString = this.sendString_.bind(this);
+  this.io.onVTKeystroke = this.sendString_.bind(this, true /* fromKeyboard */);
+  this.io.sendString = this.sendString_.bind(this, false /* fromKeyboard */);
 
   var self = this;
   this.io.onTerminalResize = this.onTerminalResize_.bind(this);
@@ -178,14 +172,40 @@ Crosh.prototype.onBeforeUnload_ = function(e) {
 };
 
 /**
+ * Used by {@code this.sendString_} to determine if a string should be UTF-8
+ * decoded to UTF-16 before sending it to {@code chrome.terminalPrivate}.
+ * The string should be decoded if it came from keyboard with 'utf-8' character
+ * encoding. The reason is that the extension system expects strings it handles
+ * to be UTF-16 encoded.
+ *
+ * @private
+ *
+ * @param {boolean} fromKeyboard Whether the string came from keyboard.
+ * @param {string} string A string that may be UTF-8 encoded.
+ *
+ * @return {string} If decoding is needed, the decoded string, otherwise the
+ *     original string.
+ */
+Crosh.prototype.decodeUTF8IfNeeded_ = function(fromKeyboard, string) {
+  if (fromKeyboard &&
+      this.keyboard_ && this.keyboard_.characterEncoding == 'utf-8') {
+    return lib.decodeUTF8(string);
+  }
+  return string;
+};
+
+/**
  * Send a string to the crosh process.
  *
+ * @param {boolean} fromKeyborad Whether the string originates from keyboard.
  * @param {string} string The string to send.
  */
-Crosh.prototype.sendString_ = function(string) {
+Crosh.prototype.sendString_ = function(fromKeyboard, string) {
   if (this.pid_ == -1)
     return;
-  chrome.terminalPrivate.sendInput(this.pid_, string);
+  chrome.terminalPrivate.sendInput(
+      this.pid_,
+      this.decodeUTF8IfNeeded_(fromKeyboard, string));
 };
 
 /**

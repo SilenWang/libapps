@@ -393,11 +393,6 @@ hterm.Terminal.prototype.setProfile = function(profileId, opt_callback) {
          v = 'utf-8';
        }
 
-       if (terminal.keyboard.characterEncodingLocked) {
-         console.warn(
-             'Changing "send-encoding" not allowed for current terminal.');
-         return;
-       }
        terminal.keyboard.characterEncoding = v;
     },
 
