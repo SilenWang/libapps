@@ -16,6 +16,24 @@
       "revId": "5be82a6373d4d139fd2912373788f424cf551d4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eaaa1052_ab37cdf9",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1002815
+      },
+      "writtenOn": "2014-05-05T21:36:06Z",
+      "side": 1,
+      "message": "ah yes, well obviously i did get to run this just yet. Also lost/left my pixel at the airport last week, which hampers testing a bit :-(\n\nBut the alt() construction etc. is to your liking?",
+      "parentUuid": "8aba749a_9478e9d7",
+      "revId": "5be82a6373d4d139fd2912373788f424cf551d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
