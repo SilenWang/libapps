@@ -1,3 +1,9 @@
+1.9, 2014-04-06, Accept 'Script Error.' as a test pass.
+
+* In some test suites, and some chrome profiles (but not all), the TestComplete
+  except appears to onerror as a general 'Script Error.'  This hack adds
+  'Script Error.' to the list of onerror messages that are ignored.
+
 1.8, 2014-04-05, Remove option parameter from result.pass()
 
 * lib.TestManager.Result.prototype.pass took an optional parameter, a message
