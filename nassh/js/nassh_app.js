@@ -16,7 +16,7 @@ nassh.App = function(manifest) {
   this.prefs = new nassh.PreferenceManager();
   this.prefs.addObservers(null, {
       'enable-wam': function(v) {
-        if (!this.localFS)
+        if (!this.jsfs)
           return;
 
         if (v) {
@@ -28,10 +28,7 @@ nassh.App = function(manifest) {
   });
 
   this.prefs.readStorage(function() {
-      this.localFS = new wam.binding.fs.FileSystem();
       this.jsfs = new wam.jsfs.FileSystem();
-      this.jsfs.addBinding(this.localFS);
-      this.localFS.ready();
       this.initFileSystem_(this.onInit);
     }.bind(this));
 };
@@ -59,12 +56,10 @@ nassh.App.prototype.initFileSystem_ = function(onInit) {
 };
 
 nassh.App.prototype.stopWam = function() {
-  console.log('Ignoring WAM connections.');
   wam.transport.ChromePort.listen(null, null);
 };
 
 nassh.App.prototype.startWam = function() {
-  console.log('Accepting WAM connections via ChromePortTransport.');
   wam.transport.ChromePort.listen(this.prefs.get('wam-whitelist'),
                                   this.onConnect.bind(this));
 };
@@ -74,19 +69,9 @@ nassh.App.prototype.startWam = function() {
  */
 nassh.App.prototype.onConnect = function(transport) {
   var channel = new wam.Channel(transport);
-  channel.name = 'nassh';
   //channel.verbose = wam.Channel.verbosity.ALL;
 
-  channel.onHandshakeOffered.addListener(function(offerEvent) {
-      if (!wam.remote.fs.testOffer(offerEvent.inMessage))
-        return;
-
-      this.handshakeResponse = new wam.remote.fs.handshake.Response(
-          offerEvent.inMessage, this.localFS);
-
-      this.handshakeResponse.sendReady();
-      offerEvent.response = this.handshakeResponse;
-    }.bind(this));
+  this.jsfs.publishOn(channel);
 };
 
 /**
