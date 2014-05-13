@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2aeee834_85398660",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1002815
+      },
+      "writtenOn": "2014-05-13T21:38:07Z",
+      "side": 1,
+      "message": "750 is crazy long, no? onMetaC (OSX) only does 50.\nSeems reasonable to remove selection asap once user did explicit \u0027copy now\u0027?",
+      "revId": "23a2b63e6665f0c614f45d96e76fecdb37867405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ae46051_87034ad9",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1002815
+      },
+      "writtenOn": "2014-05-13T21:38:07Z",
+      "side": 1,
+      "message": "Why not PASS?\nOn chrome linux at least, shift-ctrl-c opens some debugger view.",
+      "revId": "23a2b63e6665f0c614f45d96e76fecdb37867405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2aeee834_e577b214",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1002815
+      },
+      "writtenOn": "2014-05-13T21:38:07Z",
+      "side": 1,
+      "message": "no setTimeout(selection.collapseToEnd.bind(selection), 50); ?",
+      "revId": "23a2b63e6665f0c614f45d96e76fecdb37867405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
