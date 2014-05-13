@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6ae46051_15f644b3",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-05-13T23:44:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aeee834_85398660",
+      "revId": "23a2b63e6665f0c614f45d96e76fecdb37867405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ae46051_87034ad9",
         "filename": "hterm/js/hterm_keyboard_keymap.js",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "2aeee834_b34690dc",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-05-13T23:44:05Z",
+      "side": 1,
+      "message": "Opening the JS Console seems too jarring, and gnome-terminal and xterm send ^C for Ctrl-Shift-C.",
+      "parentUuid": "6ae46051_87034ad9",
+      "revId": "23a2b63e6665f0c614f45d96e76fecdb37867405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2aeee834_e577b214",
         "filename": "hterm/js/hterm_keyboard_keymap.js",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2014-05-13T21:38:07Z",
       "side": 1,
       "message": "no setTimeout(selection.collapseToEnd.bind(selection), 50); ?",
+      "revId": "23a2b63e6665f0c614f45d96e76fecdb37867405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ae95c2a_eceb10c9",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-05-13T23:44:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aeee834_e577b214",
       "revId": "23a2b63e6665f0c614f45d96e76fecdb37867405",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
