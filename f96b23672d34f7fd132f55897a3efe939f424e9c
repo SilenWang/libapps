@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ae95c2a_72dd1626",
+        "filename": "nassh/js/nassh_nassh.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1002815
+      },
+      "writtenOn": "2014-05-14T00:08:47Z",
+      "side": 1,
+      "message": "s/0/nassh.Nassh.STDIN/",
+      "revId": "f96b23672d34f7fd132f55897a3efe939f424e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
