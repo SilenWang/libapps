@@ -16,6 +16,8 @@ wam.jsfs.FileSystem.prototype.addBinding = function(binding) {
   binding.onList.addListener(this.onList_, this);
   binding.onExecuteContextCreated.addListener(
       this.onExecuteContextCreated_, this);
+  binding.onOpenContextCreated.addListener(
+      this.onOpenContextCreated_, this);
 
   binding.onClose.addListener(this.removeBinding.bind(this, binding));
 };
@@ -25,6 +27,8 @@ wam.jsfs.FileSystem.prototype.removeBinding = function(binding) {
   binding.onList.removeListener(this.onStat_, this);
   binding.onExecuteContextCreated.removeListener(
       this.onExecuteContextCreated_, this);
+  binding.onOpenContextCreated.removeListener(
+      this.onOpenContextCreated_, this);
 };
 
 wam.jsfs.FileSystem.prototype.publishOn = function(channel, name) {
@@ -254,11 +258,11 @@ wam.jsfs.FileSystem.prototype.onList_ = function(arg, onSuccess, onError) {
   this.partialResolve(arg.path, onPartialResolve, onError);
 };
 
-wam.jsfs.FileSystem.prototype.onOpen_ = function(arg, onSuccess, onError) {
-  // TODO: implement.
-};
-
 wam.jsfs.FileSystem.prototype.onExecuteContextCreated_ = function(
     executeContext) {
   new wam.jsfs.ExecuteContext(this, executeContext);
+};
+
+wam.jsfs.FileSystem.prototype.onOpenContextCreated_ = function(openContext) {
+  new wam.jsfs.OpenContext(this, openContext);
 };

@@ -4,7 +4,7 @@
 
 'use strict';
 
-wam.jsfs.DOMFileSystem = function(opt_capacity) {
+wam.jsfs.dom.FileSystem = function(opt_capacity) {
   wam.jsfs.Entry.call(this);
 
   this.capacity_ = opt_capacity || 16 * 1024 * 1024;
@@ -31,9 +31,10 @@ wam.jsfs.DOMFileSystem = function(opt_capacity) {
             onFileSystemFound, onFileSystemError);
 };
 
-wam.jsfs.DOMFileSystem.prototype = wam.jsfs.Entry.subclass(['FORWARD', 'LIST']);
+wam.jsfs.dom.FileSystem.prototype =
+    wam.jsfs.Entry.subclass(['FORWARD', 'LIST']);
 
-wam.jsfs.DOMFileSystem.prototype.getStat = function(onSuccess, onError) {
+wam.jsfs.dom.FileSystem.prototype.getStat = function(onSuccess, onError) {
   wam.async(onSuccess,
             [null,
              { abilities: this.abilities,
@@ -43,7 +44,7 @@ wam.jsfs.DOMFileSystem.prototype.getStat = function(onSuccess, onError) {
              }]);
 };
 
-wam.jsfs.DOMFileSystem.prototype.doOrQueue_ = function(callback, onError) {
+wam.jsfs.dom.FileSystem.prototype.doOrQueue_ = function(callback, onError) {
   if (this.readyBinding.isReadyState('READY')) {
     callback();
   } else {
@@ -51,40 +52,14 @@ wam.jsfs.DOMFileSystem.prototype.doOrQueue_ = function(callback, onError) {
   }
 };
 
-wam.jsfs.DOMFileSystem.prototype.statEntry_ = function(
-    entry, onSuccess, onError) {
-  var onMetadata = function(entry, metadata) {
-    if (entry.isFile) {
-      onSuccess({
-        source: 'domfs',
-        abilities: ['OPEN'],
-        mtime: new Date(metadata.modificationTime).getTime(),
-        size: metadata.size
-      });
-    } else {
-      onSuccess({
-        source: 'domfs',
-        abilities: ['LIST'],
-        mtime: new Date(metadata.modificationTime).getTime(),
-      });
-    }
-  };
-
-  if ('getMetadata' in entry) {
-    entry.getMetadata(onMetadata.bind(null, entry), onError);
-  } else {
-    onSuccess({abilities: [], source: 'domfs'});
-  }
-};
-
-wam.jsfs.DOMFileSystem.prototype.forwardStat = function(
+wam.jsfs.dom.FileSystem.prototype.forwardStat = function(
     arg, onSuccess, onError) {
   var onRuntimeError = function(error) {
     onError(wam.mkerr('wam.FileSystem.Error.RuntimeError', [String(error)]));
   };
 
   var onFileFound = function(entry) {
-    this.statEntry_(entry, onSuccess, onRuntimeError)
+    wam.jsfs.dom.statEntry(entry, onSuccess, onRuntimeError);
   }.bind(this);
 
   var onFileError = function(error) {
@@ -99,7 +74,7 @@ wam.jsfs.DOMFileSystem.prototype.forwardStat = function(
   }.bind(this);
 
   var onDirFound = function(entry) {
-    this.statEntry_(entry, onSuccess, onRuntimeError);
+    wam.jsfs.dom.statEntry(entry, onSuccess, onRuntimeError);
   }.bind(this);
 
   var stat = function() {
@@ -110,7 +85,7 @@ wam.jsfs.DOMFileSystem.prototype.forwardStat = function(
   this.doOrQueue_(stat, onError);
 };
 
-wam.jsfs.DOMFileSystem.prototype.forwardList = function(
+wam.jsfs.dom.FileSystem.prototype.forwardList = function(
     arg, onSuccess, onError) {
   var entries = [];
   var rv = {};
@@ -134,9 +109,9 @@ wam.jsfs.DOMFileSystem.prototype.forwardList = function(
       }
 
       for (var i = 0; i < entries.length; i++) {
-        this.statEntry_(entries[i],
-                        onStat.bind(null, entries[i].name),
-                        onRuntimeError);
+        wam.jsfs.dom.statEntry(entries[i],
+                               onStat.bind(null, entries[i].name),
+                               onRuntimeError);
       }
     } else {
       entries = entries.concat(results);
@@ -158,19 +133,28 @@ wam.jsfs.DOMFileSystem.prototype.forwardList = function(
   this.doOrQueue_(list, onError);
 };
 
-wam.jsfs.DOMFileSystem.prototype.forwardExecute = function(arg) {
-  arg.executeRequest.closeError(
-      'wam.FileSystem.Error.OperationNotSupported', []);
+wam.jsfs.dom.FileSystem.prototype.forwardExecute = function(arg) {
+  arg.executeContext.closeError('wam.FileSystem.Error.NotExecutable', []);
 };
 
-wam.jsfs.DOMFileSystem.prototype.onBindingReady_ = function() {
+wam.jsfs.dom.FileSystem.prototype.forwardOpen = function(arg) {
+  var open = function() {
+    arg.openContext.path = arg.forwardPath;
+    var domoc = new wam.jsfs.dom.OpenContext(this.domfs_, arg.openContext);
+    domoc.onOpen_({path: arg.forwardPath, arg: arg.arg});
+  }.bind(this);
+
+  this.doOrQueue_(open, function(value) { arg.openContext.closeError(value) });
+};
+
+wam.jsfs.dom.FileSystem.prototype.onBindingReady_ = function() {
   while (this.pendingOperations_.length) {
     var onSuccess = this.pendingOperations_.shift()[0];
     onSuccess();
   }
 };
 
-wam.jsfs.DOMFileSystem.prototype.onBindingClose_ = function(reason, value) {
+wam.jsfs.dom.FileSystem.prototype.onBindingClose_ = function(reason, value) {
   if (reason == 'error') {
     while (this.pendingOperations_.length) {
       var onError = this.pendingOperations_.shift()[1];

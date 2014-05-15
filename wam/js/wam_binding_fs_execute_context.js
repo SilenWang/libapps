@@ -4,15 +4,13 @@
 
 'use strict';
 
-wam.binding.fs.ExecuteContext = function(fileSystem, opt_parentContext) {
+wam.binding.fs.ExecuteContext = function(fileSystem) {
   wam.binding.Ready.call(this);
 
   this.fileSystem = fileSystem;
   this.dependsOn(this.fileSystem);
 
   this.callee = null;
-
-  this.parentContext = opt_parentContext || null;
 
   this.onExecute = new wam.Event(function() {
       this.didExecute = true;
@@ -113,6 +111,12 @@ wam.binding.fs.ExecuteContext.prototype.setTTY = function(tty) {
     this.callee.setTTY(tty);
 };
 
+wam.binding.fs.ExecuteContext.prototype.createOpenContext = function() {
+  var ocx = this.fileSystem.createOpenContext();
+  ocx.dependsOn(this);
+  return ocx;
+};
+
 wam.binding.fs.ExecuteContext.prototype.requestTTY = function(tty) {
   this.assertReadyState('READY');
 
@@ -170,12 +174,20 @@ wam.binding.fs.ExecuteContext.prototype.signal = function(name, value) {
 };
 
 wam.binding.fs.ExecuteContext.prototype.stdout = function(value, opt_onAck) {
-  this.assertReady();
+  if (!this.isReadyState('READY')) {
+    console.warn('Dropping stdout to closed execute context:', value);
+    return;
+  }
+
   this.onStdOut(value, opt_onAck);
 };
 
 wam.binding.fs.ExecuteContext.prototype.stderr = function(value, opt_onAck) {
-  this.assertReady();
+  if (!this.isReadyState('READY')) {
+    console.warn('Dropping stderr to closed execute context:', value);
+    return;
+  }
+
   this.onStdErr(value, opt_onAck);
 };
 

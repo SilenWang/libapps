@@ -10,6 +10,7 @@ wam.binding.fs.FileSystem = function() {
   this.onStat = new wam.Event();
   this.onList = new wam.Event();
   this.onExecuteContextCreated = new wam.Event();
+  this.onOpenContextCreated = new wam.Event();
 };
 
 wam.binding.fs.FileSystem.prototype = Object.create(
@@ -31,4 +32,12 @@ wam.binding.fs.FileSystem.prototype.createExecuteContext = function() {
   executeContext.dependsOn(this);
   this.onExecuteContextCreated(executeContext);
   return executeContext;
+};
+
+wam.binding.fs.FileSystem.prototype.createOpenContext = function() {
+  this.assertReady();
+  var openContext = new wam.binding.fs.OpenContext(this);
+  openContext.dependsOn(this);
+  this.onOpenContextCreated(openContext);
+  return openContext;
 };

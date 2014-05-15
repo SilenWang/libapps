@@ -15,7 +15,8 @@ wam.jsfs.Entry.ability = {
   'LIST': ['addEntry', 'getStat', 'listEntryStats', 'partialResolve'],
   'OPEN': ['getStat', 'open'],
   'EXECUTE': ['getStat', 'execute'],
-  'FORWARD': ['getStat', 'forwardStat', 'forwardList', 'forwardExecute']
+  'FORWARD': ['getStat', 'forwardStat', 'forwardList', 'forwardExecute',
+              'forwardOpen']
 };
 
 wam.jsfs.Entry.subclass = function(abilities) {

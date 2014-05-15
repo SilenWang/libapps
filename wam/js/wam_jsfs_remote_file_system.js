@@ -145,3 +145,16 @@ wam.jsfs.RemoteFileSystem.prototype.forwardExecute = function(arg) {
       arg.executeContext.closeError(value);
     });
 };
+
+wam.jsfs.RemoteFileSystem.prototype.forwardOpen = function(arg) {
+  var open = function() {
+    arg.openContext.path = arg.forwardPath;
+    var openRequest = new wam.remote.fs.open.Request(
+        this.handshakeRequest_, arg.openContext);
+    openRequest.onOpen_();
+  }.bind(this);
+
+  this.doOrQueue_(open, function(value) {
+      arg.openContext.closeError(value);
+    });
+};

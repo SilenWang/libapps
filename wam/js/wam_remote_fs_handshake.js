@@ -22,6 +22,8 @@ wam.remote.fs.handshake.Request = function(channel) {
   this.fileSystem.onList.addListener(this.onList_.bind(this));
   this.fileSystem.onExecuteContextCreated.addListener(
       this.onExecuteContextCreated_.bind(this));
+  this.fileSystem.onOpenContextCreated.addListener(
+      this.onOpenContextCreated_.bind(this));
 
   this.readyRequest = new wam.remote.ready.Request(this.fileSystem);
 };
@@ -68,6 +70,11 @@ wam.remote.fs.handshake.Request.prototype.onExecuteContextCreated_ = function(
   new wam.remote.fs.execute.Request(this, executeContext);
 };
 
+wam.remote.fs.handshake.Request.prototype.onOpenContextCreated_ = function(
+    openContext) {
+  new wam.remote.fs.open.Request(this, openContext);
+};
+
 /**
  *
  */
@@ -109,6 +116,13 @@ wam.remote.fs.handshake.Response.prototype.onMessage_ = function(inMessage) {
       executeContext.setEnvs(inMessage.arg.execEnv);
       executeContext.setTTY(inMessage.arg.tty || {});
       executeContext.execute(inMessage.arg.path, inMessage.arg.execArg);
+      break;
+
+    case 'open':
+      var openContext = this.fileSystem.createOpenContext();
+      var openReply = new wam.remote.fs.open.Response(
+          inMessage, openContext);
+      openContext.open(inMessage.arg.path, inMessage.arg.openArg);
       break;
   }
 };

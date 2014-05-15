@@ -21,6 +21,72 @@ wash.executables.install = function(jsfs, path, onSuccess, onError) {
 
 wash.executables.callbacks = {};
 
+wash.executables.callbacks['cat'] = function(executeContext) {
+  executeContext.ready();
+
+  if (!executeContext.arg instanceof Array) {
+    executeContext.closeError('wam.FileSystem.Error.UnexpectedArgvType',
+                              ['array']);
+    return;
+  }
+
+  var openContext = null;
+  var path = null;
+  var i = 0;
+
+  var onOpenClosed = function(reason, value) {
+    if (reason == 'error')
+      onReadError(value);
+  };
+
+  var onReadError = function(value) {
+    executeContext.stderr('cat: ' + path + ': ' + JSON.stringify(value) + '\n');
+    catNextArg();
+  };
+
+  var onReadSuccess = function(result) {
+    var output;
+    if (result.dataType == 'blob:arraybuffer') {
+      output = wash.arrayBufferToUTF8(data);
+    } else if (result.dataType == 'blob:base64-string') {
+      output = atob(result.data);
+    } else if (result.dataType == 'blob:utf8-string') {
+      output = result.data;
+    } else {
+      output = JSON.stringify(result.data, null, '  ');
+    }
+
+    if (output.substr(output.length - 1) != '\n')
+      output += '\n';
+
+    executeContext.stdout(output);
+
+    openContext.closeOk(null);
+    catNextArg();
+  };
+
+  var catNextArg = function() {
+    if (i == executeContext.arg.length) {
+      executeContext.closeOk(null);
+      return;
+    }
+
+    path = executeContext.arg[i];
+    i++;
+
+    openContext = executeContext.createOpenContext();
+    openContext.onReady.addListener(function() {
+        openContext.onClose.removeListener(onOpenClosed);
+        openContext.read({dataType: 'blob:utf8-string'},
+                         onReadSuccess, onReadError);
+      });
+    openContext.onClose.addListener(onOpenClosed);
+    openContext.open(path, {});
+  };
+
+  catNextArg();
+};
+
 /**
  * Echo.
  *
