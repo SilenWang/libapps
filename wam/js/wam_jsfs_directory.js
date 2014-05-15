@@ -32,6 +32,17 @@ wam.jsfs.Directory.prototype.addEntry = function(
     }.bind(this));
 };
 
+wam.jsfs.Directory.prototype.doUnlink = function(name, onSuccess, onError) {
+  wam.async(function() {
+      if (name in this.entries_) {
+        delete this.entries_[name];
+        onSuccess(null);
+      } else {
+        onError(wam.mkerror('wam.FileSystem.Error.NotFound', [name]));
+      }
+    }.bind(this));
+};
+
 wam.jsfs.Directory.prototype.listEntryStats = function(onSuccess) {
   var rv = {};
 

@@ -21,6 +21,144 @@ wash.executables.install = function(jsfs, path, onSuccess, onError) {
 
 wash.executables.callbacks = {};
 
+wash.executables.callbacks['cat'] = function(executeContext) {
+  executeContext.ready();
+
+  if (!(executeContext.arg instanceof Array)) {
+    executeContext.closeError('wam.FileSystem.Error.UnexpectedArgvType',
+                              ['array']);
+    return;
+  }
+
+  var pwd = executeContext.getEnv('PWD', '/');
+  var openContext = null;
+  var path = null;
+  var i = 0;
+
+  var onOpenClosed = function(reason, value) {
+    if (reason == 'error')
+      onReadError(value);
+  };
+
+  var onReadError = function(value) {
+    executeContext.stderr('cat: ' + path + ': ' + JSON.stringify(value) + '\n');
+    catNextArg();
+  };
+
+  var onReadSuccess = function(result) {
+    var output = result.data;
+    if (output.substr(output.length - 1) != '\n')
+      output += '\n';
+
+    executeContext.stdout(output);
+    openContext.closeOk(null);
+    catNextArg();
+  };
+
+  var catNextArg = function() {
+    if (i == executeContext.arg.length) {
+      executeContext.closeOk(null);
+      return;
+    }
+
+    path = wam.binding.fs.absPath(pwd, executeContext.arg[i]);
+    i++;
+
+    openContext = executeContext.createOpenContext();
+    openContext.onReady.addListener(function() {
+        openContext.onClose.removeListener(onOpenClosed);
+        openContext.read({dataType: 'utf8-string'},
+                         onReadSuccess, onReadError);
+      });
+    openContext.onClose.addListener(onOpenClosed);
+    openContext.open(path, {});
+  };
+
+  catNextArg();
+};
+
+wash.executables.callbacks['cp'] = function(executeContext) {
+  executeContext.ready();
+
+  var arg = executeContext.arg;
+  if (!(arg instanceof Array)) {
+    executeContext.closeError('wam.FileSystem.Error.UnexpectedArgvType',
+                              ['array']);
+    return;
+  }
+
+  if (arg.length < 2) {
+    executeContext.closeError('wam.FileSystem.Error.RuntimeError',
+                              ['Usage: cp <source> ... <destination>']);
+    return;
+  }
+
+  var pwd = executeContext.getEnv('PWD', '/');
+  var targetPath = wam.binding.fs.absPath(pwd, arg.pop());
+  var targetIsDirectory = false;
+
+  var copyNextSource = function() {
+    if (arg.length == 0) {
+      executeContext.closeOk(null);
+      return;
+    }
+
+    var sourcePath = wam.binding.fs.absPath(pwd, arg.shift());
+    var path = (targetIsDirectory ?
+                targetPath + '/' + wam.binding.fs.baseName(sourcePath) :
+                targetPath);
+
+    executeContext.stdout('cp: ' + sourcePath + ' -> ' + path + '\n');
+    executeContext.copyFile(sourcePath,
+                            path,
+                            copyNextSource,
+                            function(value) {
+                              console.log('error', value);
+                              executeContext.closeErrorValue(value);
+                            });
+  };
+
+  var onTargetStatSuccess = function(statResult) {
+
+    if (statResult.abilities.indexOf('LIST') != -1) {
+      targetIsDirectory = true;
+
+    } else if (statResult.abilities.indexOf('OPEN') != -1) {
+      if (arg.length > 1) {
+        executeContext.closeError(
+            'wam.FileSystem.Error.RuntimeError',
+            ['Multiple sources, but destination is not a directory']);
+        return;
+      }
+
+      targetIsDirectory = false;
+    }
+
+    copyNextSource();
+  };
+
+  var onTargetStatError = function(value) {
+    console.log('tse:', value);
+    if (value.errorName != 'wam.FileSystem.Error.NotFound') {
+      executeContext.closeErrorValue(value);
+      return;
+    }
+
+    if (arg.length > 1) {
+      executeContext.closeError(
+          'wam.FileSystem.Error.RuntimeError',
+          ['Multiple sources, but destination is not a directory']);
+      return;
+    }
+
+    targetIsDirectory = false;
+    copyNextSource();
+  };
+
+  executeContext.fileSystem.stat({path: targetPath},
+                                 onTargetStatSuccess, onTargetStatError);
+};
+
 /**
  * Echo.
  *
@@ -30,27 +168,6 @@ wash.executables.callbacks['echo'] = function(executeContext) {
   executeContext.ready();
   executeContext.stdout(executeContext.arg);
   executeContext.closeOk(null);
-};
-
-/**
- * Launch an instance of lib.wash.Readline, yay!
- */
-wash.executables.callbacks['readline'] = function(executeContext) {
-  lib.wash.Readline.main(executeContext);
-};
-
-/**
- * Launch the shell.
- */
-wash.executables.callbacks['wash'] = function(executeContext) {
-  wash.Shell.main(executeContext);
-};
-
-wash.executables.callbacks['stty'] = function(executeContext) {
-  executeContext.ready();
-  executeContext.stdout(JSON.stringify(executeContext.getTTY(), null, '  '));
-  executeContext.stdout('\n');
-  executeContext.closeOk();
 };
 
 wash.executables.callbacks['ls'] = function(executeContext) {
@@ -139,4 +256,55 @@ wash.executables.callbacks['ls'] = function(executeContext) {
        executeContext.closeErrorValue(value);
      }
    });
+};
+
+/**
+ * Launch an instance of lib.wash.Readline, yay!
+ */
+wash.executables.callbacks['readline'] = function(executeContext) {
+  lib.wash.Readline.main(executeContext);
+};
+
+wash.executables.callbacks['rm'] = function(executeContext) {
+  executeContext.ready();
+
+  var arg = executeContext.arg || [];
+
+  if (!arg instanceof Array || arg.length == 0) {
+    executeContext.closeError('wam.FileSystem.Error.BadOrMissingArgument',
+                              ['argv', '[path, ...]']);
+    return;
+  }
+
+  var pwd = executeContext.getEnv('PWD', '/');
+
+  var unlinkNextFile = function() {
+    if (!arg.length) {
+      executeContext.closeOk(null);
+      return;
+    }
+
+    executeContext.fileSystem.unlink(
+        {path: wam.binding.fs.absPath(pwd, arg.shift())},
+        unlinkNextFile,
+        function(value) {
+          executeContext.closeErrorValue(value);
+        });
+  };
+
+  unlinkNextFile();
+};
+
+wash.executables.callbacks['stty'] = function(executeContext) {
+  executeContext.ready();
+  executeContext.stdout(JSON.stringify(executeContext.getTTY(), null, '  '));
+  executeContext.stdout('\n');
+  executeContext.closeOk();
+};
+
+/**
+ * Launch the shell.
+ */
+wash.executables.callbacks['wash'] = function(executeContext) {
+  wash.Shell.main(executeContext);
 };
