@@ -1,3 +1,14 @@
+1.37, 2014-05-15, fix selection collapse.
+
+* s/selection.collapse()/selection.collapseToEnd().  The former now throws an
+  exception in Chrome if called with no arguments, which breaks our attempts
+  to block local selection when vt mouse is enabled.
+
+1.37, 2014-05-14, Add 'pass-meta-v' preference.
+
+* Add 'pass-meta-v' preference so Mac users can decide between Meta-V and
+  Meta-Shift-V for paste.
+
 1.36, 2014-05-13, Add 'ctrl-c-copy' preference.
 
 * Add a 'ctrl-c-copy' preference.  When this is set to false, the default
