@@ -33,14 +33,14 @@ wash.executables.chrome.callbacks['mount.chrome'] = function(
 
   var id = arg.id;
   if (!id || typeof id != 'string') {
-    executeContext.closeError('wam.FileSystem.Error.MissingOrBadArgument',
+    executeContext.closeError('wam.FileSystem.Error.BadOrMissingArgument',
                               ['id', 'string']);
     return;
   }
 
   var path = arg.path;
   if (path && typeof path != 'string') {
-    executeContext.closeError('wam.FileSystem.Error.MissingOrBadArgument',
+    executeContext.closeError('wam.FileSystem.Error.BadOrMissingArgument',
                               ['id', 'string']);
     return;
   }
@@ -88,7 +88,7 @@ wash.executables.chrome.callbacks['mount.chrome'] = function(
     transport.readyBinding.onReady.removeListener(onTransportReady);
 
     var channel = new wam.Channel(transport, 'crx:' + id);
-    //channel.verbose = wam.Channel.verbosity.ALL;
+    channel.verbose = wam.Channel.verbosity.ALL;
     rfs = new wam.jsfs.RemoteFileSystem(channel);
     rfs.onReady.addListener(onFileSystemReady);
     rfs.onClose.addListener(onFileSystemClose);
