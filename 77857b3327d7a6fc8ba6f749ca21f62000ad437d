@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a4e2058_48a2119e",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1112164
+      },
+      "writtenOn": "2014-05-16T03:17:29Z",
+      "side": 1,
+      "message": "I think this should be terminal.keyboard.passMetaV - which fixes it for me.",
+      "revId": "77857b3327d7a6fc8ba6f749ca21f62000ad437d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
