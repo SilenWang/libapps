@@ -4,15 +4,15 @@
 
 'use strict';
 
-wam.remote.fs.handshake.Tests = new lib.TestManager.Suite(
-    'wam.remote.fs.handshake.Tests');
+wam.remote.fs.fileSystem.Tests = new lib.TestManager.Suite(
+    'wam.remote.fs.fileSystem.Tests');
 
-wam.remote.fs.handshake.Tests.prototype.verbose = false;
+wam.remote.fs.fileSystem.Tests.prototype.verbose = false;
 
 /**
  * Run before each test to reset the state.
  */
-wam.remote.fs.handshake.Tests.prototype.preamble = function(cx) {
+wam.remote.fs.fileSystem.Tests.prototype.preamble = function(cx) {
   this.transports = wam.transport.Direct.createPair();
   this.channelA = new wam.Channel(this.transports[0], 'A-to-B');
   this.channelB = new wam.Channel(this.transports[1], 'B-to-A');
@@ -29,25 +29,25 @@ wam.remote.fs.handshake.Tests.prototype.preamble = function(cx) {
   this.remoteFS = null;
 };
 
-wam.remote.fs.handshake.Tests.prototype.setupHandshake = function(callback) {
+wam.remote.fs.fileSystem.Tests.prototype.setupHandshake = function(callback) {
   this.channelB.onHandshakeOffered.addListener(function(offerEvent) {
       if (!wam.remote.fs.testOffer(offerEvent.inMessage))
         return;
 
-      this.handshakeResponse = new wam.remote.fs.handshake.Response(
+      this.handshakeResponse = new wam.remote.fs.fileSystem.Response(
           offerEvent.inMessage, this.localFS);
 
       this.handshakeResponse.sendReady();
       offerEvent.response = this.handshakeResponse;
     }.bind(this));
 
-  this.handshakeRequest = new wam.remote.fs.handshake.Request(this.channelA);
+  this.handshakeRequest = new wam.remote.fs.fileSystem.Request();
   this.remoteFS = this.handshakeRequest.fileSystem;
   this.remoteFS.onReady.addListener(callback);
-  this.handshakeRequest.sendRequest();
+  this.handshakeRequest.sendHandshakeRequest(this.channelA);
 };
 
-wam.remote.fs.handshake.Tests.addTest
+wam.remote.fs.fileSystem.Tests.addTest
 ('handshake-accept', function(result, cx) {
   this.setupHandshake(function() {
       result.assert(this.remoteFS.isReadyState('READY'));
@@ -58,7 +58,7 @@ wam.remote.fs.handshake.Tests.addTest
   result.requestTime(1000);
 });
 
-wam.remote.fs.handshake.Tests.addTest
+wam.remote.fs.fileSystem.Tests.addTest
 ('stat', function(result, cx) {
   var expectPath = '/foo';
   var expectResult = {a:1, b:2};
@@ -84,7 +84,7 @@ wam.remote.fs.handshake.Tests.addTest
   result.requestTime(1000);
 });
 
-wam.remote.fs.handshake.Tests.addTest
+wam.remote.fs.fileSystem.Tests.addTest
 ('stat-fail', function(result, cx) {
   var expectPath = '/foo';
   var expectError = 'wam.FileSystem.Error.NotFound';
@@ -110,7 +110,7 @@ wam.remote.fs.handshake.Tests.addTest
   result.requestTime(1000);
 });
 
-wam.remote.fs.handshake.Tests.addTest
+wam.remote.fs.fileSystem.Tests.addTest
 ('list', function(result, cx) {
   var expectPath = '/foo';
   var expectResult = {a:1, b:2};
@@ -136,7 +136,7 @@ wam.remote.fs.handshake.Tests.addTest
   result.requestTime(1000);
 });
 
-wam.remote.fs.handshake.Tests.addTest
+wam.remote.fs.fileSystem.Tests.addTest
 ('list-fail', function(result, cx) {
   var expectPath = '/foo';
   var expectError = 'wam.FileSystem.Error.NotFound';

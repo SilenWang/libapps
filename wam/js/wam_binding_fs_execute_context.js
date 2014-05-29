@@ -9,21 +9,28 @@
  * FileSystem.
  *
  * You should only create an ExecuteContext by calling an instance of
- * wam.binding.fs.FileSystem..createExecuteContext().
+ * wam.binding.fs.FileSystem..createExecuteContext(...).
  *
- * @param {wam.binding.fs.FileSystem} The parent file system.
+ * @param {wam.binding.fs.FileSystem} localFileSystem The parent file system.
+ * @param {string} The path to execute.
+ * @param {*} The arg to pass to the executable.
  */
-wam.binding.fs.ExecuteContext = function(fileSystem) {
+wam.binding.fs.ExecuteContext = function(localFileSystem, path, arg) {
   // We're a 'subclass' of wam.binding.Ready.
   wam.binding.Ready.call(this);
 
   /**
-   * Parent file system.
+   * The local file system that hosts this execute context.
    */
-  this.fileSystem = fileSystem;
+  this.localFileSystem = localFileSystem;
 
   // If the parent file system is closed, we close too.
-  this.dependsOn(this.fileSystem);
+  this.dependsOn(this.localFileSystem);
+
+  /**
+   * The file system shared between the caller and callee.
+   */
+  this.sharedFileSystem = new wam.binding.fs.FileSystem();
 
   /**
    * The wam.binding.fs.ExecuteContext we're currently calling out to, if any.
@@ -57,13 +64,14 @@ wam.binding.fs.ExecuteContext = function(fileSystem) {
   this.didExecute_ = false;
 
   /**
-   * The path provided to the execute() method of this ExecuteContext.
+   * The path to the executecutable.
    */
-  this.path = null;
+  this.path = path;
+
   /**
-   * The arg provided to the execute() method of this ExecuteContext.
+   * The arg to pass to the executable.
    */
-  this.arg = null;
+  this.arg = arg;
 
   // The environtment variables for this execute context.
   this.env_ = {};
@@ -122,8 +130,8 @@ wam.binding.fs.ExecuteContext.prototype.setCallee = function(executeContext) {
  * execute it with the given path and arg.
  */
 wam.binding.fs.ExecuteContext.prototype.call = function(path, arg) {
-  this.setCallee(this.fileSystem.createExecuteContext());
-  this.callee.execute(path, arg);
+  this.setCallee(this.fileSystem.createExecuteContext(path, arg));
+  this.callee.execute();
   return this.callee;
 };
 
@@ -262,8 +270,9 @@ wam.binding.fs.ExecuteContext.prototype.setEnv = function(name, value) {
  * Create a new open context using the wam.binding.fs.FileSystem for this
  * execute context, bound to the lifetime of this context.
  */
-wam.binding.fs.ExecuteContext.prototype.createOpenContext = function() {
-  var ocx = this.fileSystem.createOpenContext();
+wam.binding.fs.ExecuteContext.prototype.createOpenContext = function(
+    path, arg) {
+  var ocx = this.fileSystem.createOpenContext(path, arg);
   ocx.dependsOn(this);
   return ocx;
 };
@@ -327,18 +336,12 @@ wam.binding.fs.ExecuteContext.prototype.writeFile = function(
  *
  * The onClose event of this binding will fire when the context is closed,
  * regardless of which side of the context initiated the close.
- *
- * @param {string} The path to execute.
- * @param {*} The arg to pass to the executable.
  */
-wam.binding.fs.ExecuteContext.prototype.execute = function(path, arg) {
+wam.binding.fs.ExecuteContext.prototype.execute = function() {
   this.assertReadyState('WAIT');
 
   if (this.didExecute_)
     throw new Error('Already executed on this context');
-
-  this.path = path;
-  this.arg = arg;
 
   this.onExecute();
 };

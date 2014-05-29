@@ -10,10 +10,10 @@ wam.remote.fs.execute.Tests = new lib.TestManager.Suite(
 wam.remote.fs.execute.Tests.prototype.verbose = false;
 
 wam.remote.fs.execute.Tests.prototype.preamble =
-    wam.remote.fs.handshake.Tests.prototype.preamble;
+    wam.remote.fs.fileSystem.Tests.prototype.preamble;
 
 wam.remote.fs.execute.Tests.prototype.setupHandshake =
-    wam.remote.fs.handshake.Tests.prototype.setupHandshake;
+    wam.remote.fs.fileSystem.Tests.prototype.setupHandshake;
 
 wam.remote.fs.execute.Tests.addTest
 ('execute', function(result, cx) {
@@ -41,7 +41,7 @@ wam.remote.fs.execute.Tests.addTest
     });
 
   this.setupHandshake(function() {
-      var ex = this.remoteFS.createExecuteContext();
+      var ex = this.remoteFS.createExecuteContext(expectPath, expectArg);
       ex.onClose.addListener(function(reason, value) {
           result.assertEQ(reason, 'ok');
           result.assertEQ(value, expectResult);
@@ -50,7 +50,7 @@ wam.remote.fs.execute.Tests.addTest
 
       ex.setEnvs(expectEnv);
       ex.setTTY(expectTTY);
-      ex.execute(expectPath, expectArg);
+      ex.execute();
     }.bind(this));
 
   setTimeout(function() {

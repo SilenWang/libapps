@@ -18,7 +18,7 @@ wam.jsfs.RemoteFileSystem = function(channel) {
 
   this.remoteName = null;
 
-  this.handshakeRequest_ = null;
+  this.fileSystemRequest_ = null;
   this.remoteFileSystem_ = null;
 
   this.pendingOperations_ = [];
@@ -90,11 +90,11 @@ wam.jsfs.RemoteFileSystem.prototype.offerHandshake = function() {
         this.onFileSystemReady_, this);
   }
 
-  this.handshakeRequest_ = new wam.remote.fs.handshake.Request(this.channel);
-  this.remoteFileSystem_ = this.handshakeRequest_.fileSystem;
+  this.fileSystemRequest_ = new wam.remote.fs.fileSystem.Request();
+  this.remoteFileSystem_ = this.fileSystemRequest_.fileSystem;
   this.remoteFileSystem_.onReady.addListener(this.onFileSystemReady_, this);
   this.remoteFileSystem_.onClose.addListener(this.onFileSystemClose_, this);
-  this.handshakeRequest_.sendRequest();
+  this.fileSystemRequest_.sendHandshakeRequest(this.channel);
 };
 
 /**
@@ -129,7 +129,7 @@ wam.jsfs.RemoteFileSystem.prototype.onFileSystemClose_ = function(
 
   this.onClose(reason, value);
 
-  this.handshakeRequest_ = null;
+  this.fileSystemRequest_ = null;
   this.remoteFileSystem_ = null;
 
   if (reason == 'error') {
@@ -205,7 +205,7 @@ wam.jsfs.RemoteFileSystem.prototype.forwardExecute = function(arg) {
   this.doOrQueue_(function() {
       arg.executeContext.path = arg.forwardPath;
       var executeRequest = new wam.remote.fs.execute.Request(
-          this.handshakeRequest_, arg.executeContext);
+          this.fileSystemRequest_, arg.executeContext);
       executeRequest.onExecute_();
     }.bind(this),
     function(value) { arg.executeContext.closeError(value) });
@@ -220,7 +220,7 @@ wam.jsfs.RemoteFileSystem.prototype.forwardOpen = function(arg) {
   this.doOrQueue_(function() {
       arg.openContext.path = arg.forwardPath;
       var openRequest = new wam.remote.fs.open.Request(
-          this.handshakeRequest_, arg.openContext);
+          this.fileSystemRequest_, arg.openContext);
       openRequest.onOpen_();
     }.bind(this),
     function(value) { arg.openContext.closeError(value) });

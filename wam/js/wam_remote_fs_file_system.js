@@ -7,21 +7,21 @@
 /**
  * Request/Response classes to connect a wam.binding.fs.FileSystem over a wam
  * channel.
+ *
+ * This class is used to handle top-level file system acquired via a 'handshake'
+ * message, and the shared file system provided as part of an 'execute' message.
  */
-wam.remote.fs.handshake = {};
+wam.remote.fs.fileSystem = {};
 
 /**
- * Back a wam.binding.fs.FileSystem binding with a wam.FileSystem handshake
- * request.
+ * Back a wam.binding.fs.FileSystem binding with a wam request.
  *
- * Events sourced by the wam.binding.fs.FileSystem will become messages sent
- * regarding a wam.FileSystem handshake on the given channel.
+ * Events sourced by the wam.binding.fs.FileSystem will become wam.FileSystem
+ * messages.
  */
-wam.remote.fs.handshake.Request = function(channel) {
-  this.channel = channel;
-
-  this.fileSystem = new wam.binding.fs.FileSystem();
-  this.fileSystem.dependsOn(channel.readyBinding);
+wam.remote.fs.fileSystem.Request = function(
+    opt_readyRequest, opt_fileSystemBinding) {
+  this.fileSystem = opt_fileSystemBinding || new wam.binding.fs.FileSystem();
 
   this.fileSystem.onStat.addListener(
       this.proxySingleMessage_.bind(this, 'stat'));
@@ -35,17 +35,20 @@ wam.remote.fs.handshake.Request = function(channel) {
   this.fileSystem.onOpenContextCreated.addListener(
       this.onOpenContextCreated_.bind(this));
 
-  this.readyRequest = new wam.remote.ready.Request(this.fileSystem);
+  this.readyRequest = (opt_readyRequest ||
+                       new wam.remote.ready.Request(this.fileSystem));
+  this.fileSystem.dependsOn(this.readyRequest.readyBinding);
 };
 
 /**
- * Send the handshake offer message.
+ * Start this off as a handshake offer message.
  */
-wam.remote.fs.handshake.Request.prototype.sendRequest = function() {
+wam.remote.fs.fileSystem.Request.prototype.sendHandshakeRequest = function(
+    channel) {
   if (!wam.changelogVersion)
     throw new Error('Unknown changelog version');
 
-  var outMessage = this.channel.createHandshakeMessage
+  var outMessage = channel.createHandshakeMessage
   ({ protocol: wam.remote.fs.protocolName,
      version: wam.changelogVersion
    });
@@ -57,7 +60,7 @@ wam.remote.fs.handshake.Request.prototype.sendRequest = function() {
  * Proxy a wam.binding.fs.FileSystem event which maps to a single wam
  * message that expects an immediate 'ok' or 'error' reply.
  */
-wam.remote.fs.handshake.Request.prototype.proxySingleMessage_ = function(
+wam.remote.fs.fileSystem.Request.prototype.proxySingleMessage_ = function(
     name, arg, onSuccess, onError) {
   this.readyRequest.send(name, {path: arg.path}, function(inMessage) {
       if (inMessage.name == 'ok') {
@@ -72,7 +75,7 @@ wam.remote.fs.handshake.Request.prototype.proxySingleMessage_ = function(
  * Create a wam.remote.fs.execute.Request instance to handle the proxying of an
  * execute context.
  */
-wam.remote.fs.handshake.Request.prototype.onExecuteContextCreated_ = function(
+wam.remote.fs.fileSystem.Request.prototype.onExecuteContextCreated_ = function(
     executeContext) {
   new wam.remote.fs.execute.Request(this, executeContext);
 };
@@ -81,25 +84,27 @@ wam.remote.fs.handshake.Request.prototype.onExecuteContextCreated_ = function(
  * Create a wam.remote.fs.open.Request instance to handle the proxying of an
  * open context.
  */
-wam.remote.fs.handshake.Request.prototype.onOpenContextCreated_ = function(
+wam.remote.fs.fileSystem.Request.prototype.onOpenContextCreated_ = function(
     openContext) {
   new wam.remote.fs.open.Request(this, openContext);
 };
 
 /**
- * Front a wam.binding.fs.FileSystem binding with a wam.FileSystem handshake
- * response.
+ * Front a wam.binding.fs.FileSystem binding with a wam response.
  *
- * Inbound messages to the handshake will raise events on the binding.
+ * Inbound file system messages will raise events on the binding.
  *
- * @param {wam.InMessage} inMessage The inbound 'handshake' message.
+ * @param {wam.InMessage} inMessage The inbound message requesting a file
+ *   system.
  * @param {wam.binding.fs.FileSystem} The binding to excite.
  */
-wam.remote.fs.handshake.Response = function(inMessage, fileSystem) {
+wam.remote.fs.fileSystem.Response = function(
+    inMessage, fileSystem, opt_readyResponse) {
   this.inMessage = inMessage;
   this.fileSystem = fileSystem;
 
-  this.readyResponse = new wam.remote.ready.Response(inMessage);
+  this.readyResponse = (opt_readyResponse ||
+                        new wam.remote.ready.Response(inMessage));
   this.readyResponse.readyBinding.dependsOn(fileSystem);
   this.readyResponse.onMessage.addListener(this.onMessage_.bind(this));
 
@@ -112,14 +117,14 @@ wam.remote.fs.handshake.Response = function(inMessage, fileSystem) {
  * @param {Object} value The ready value to provide.  This may be an object
  *   with a 'name' property, suggesting a short name for this file system.
  */
-wam.remote.fs.handshake.Response.prototype.sendReady = function(value) {
+wam.remote.fs.fileSystem.Response.prototype.sendReady = function(value) {
   this.readyResponse.readyBinding.ready(value || null);
 };
 
 /**
- * Handle inbound messages regarding the handshake.
+ * Handle inbound messages regarding the file system.
  */
-wam.remote.fs.handshake.Response.prototype.onMessage_ = function(inMessage) {
+wam.remote.fs.fileSystem.Response.prototype.onMessage_ = function(inMessage) {
   switch (inMessage.name) {
     case 'stat':
       this.fileSystem.stat(
@@ -143,12 +148,13 @@ wam.remote.fs.handshake.Response.prototype.onMessage_ = function(inMessage) {
       break;
 
     case 'execute':
-      var executeContext = this.fileSystem.createExecuteContext();
+      var executeContext = this.fileSystem.createExecuteContext(
+          inMessage.arg.path, inMessage.arg.execArg);
       var executeReply = new wam.remote.fs.execute.Response(
           inMessage, executeContext);
       executeContext.setEnvs(inMessage.arg.execEnv);
       executeContext.setTTY(inMessage.arg.tty || {});
-      executeContext.execute(inMessage.arg.path, inMessage.arg.execArg);
+      executeContext.execute();
       break;
 
     case 'open':

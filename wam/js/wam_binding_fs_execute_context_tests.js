@@ -12,8 +12,6 @@ wam.binding.fs.ExecuteContext.Tests.addTest
   var fs = new wam.binding.fs.FileSystem();
   fs.ready();
 
-  var ex = fs.createExecuteContext();
-
   var didExe = false;
   var didClose = false;
 
@@ -22,6 +20,8 @@ wam.binding.fs.ExecuteContext.Tests.addTest
   var expectArg = '[1,2,3]';
   var expectEnv = '{"TERM":"xterm"}';
   var expectTTY = {isatty: true, rows: 24, columns: 80, interrupt: '\x03'};
+
+  var ex = fs.createExecuteContext(expectPath, JSON.parse(expectArg));
 
   ex.onExecute.addListener(function() {
       result.assertEQ(ex.path, expectPath);
@@ -39,7 +39,7 @@ wam.binding.fs.ExecuteContext.Tests.addTest
 
   ex.setEnvs(JSON.parse(expectEnv));
   ex.setTTY(expectTTY);
-  ex.execute(expectPath, JSON.parse(expectArg));
+  ex.execute();
   result.assert(didExe);
 
   ex.ready();
@@ -54,13 +54,13 @@ wam.binding.fs.ExecuteContext.Tests.addTest
   var fs = new wam.binding.fs.FileSystem();
   fs.ready();
 
-  var ex = fs.createExecuteContext();
+  var ex = fs.createExecuteContext('bar', null);
   ex.execute('foo', null);
 
   var didThrow = false;
 
   try {
-    ex.execute('bar', null);
+    ex.execute();
   } catch (err) {
     didThrow = true;
   }
@@ -75,13 +75,13 @@ wam.binding.fs.ExecuteContext.Tests.addTest
   fs.ready(null);
   fs.assertReady();
 
-  var ex = fs.createExecuteContext();
+  var ex = fs.createExecuteContext('bar', null);
   fs.closeOk(null);
 
   var didThrow = false;
 
   try {
-    ex.execute('bar', null);
+    ex.execute();
   } catch (err) {
     didThrow = true;
   }

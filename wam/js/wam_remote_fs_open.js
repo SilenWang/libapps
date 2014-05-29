@@ -13,20 +13,20 @@ wam.remote.fs.open = {};
 /**
  * Install event listeners on the supplied wam.binding.fs.OpenContext so that
  * requests for open/seek/read/write are send over the an established
- * wam.remote.fs.handshake.Request.
+ * wam.remote.fs.fileSystem.Request.
  *
- * @param {wam.remote.fs.handshake.Request} handshakeRequest An established
- *   'wam.FileSystem' handshake which should service the open context.
+ * @param {wam.remote.fs.fileSystem.Request} fileSystemRequest An established
+ *   wam.FileSystem which should service the open context.
  * @param {wam.binding.fs.OpenContext} openContext
  */
-wam.remote.fs.open.Request = function(handshakeRequest, openContext) {
-  this.handshakeRequest = handshakeRequest;
+wam.remote.fs.open.Request = function(fileSystemRequest, openContext) {
+  this.fileSystemRequest = fileSystemRequest;
   this.openContext = openContext;
 
   this.readyRequest = new wam.remote.ready.Request(openContext);
   this.readyRequest.onMessage.addListener(this.onMessage_.bind(this));
 
-  openContext.dependsOn(handshakeRequest.readyRequest.readyBinding);
+  openContext.dependsOn(fileSystemRequest.readyRequest.readyBinding);
   openContext.onOpen.addListener(this.onOpen_.bind(this));
   openContext.onSeek.addListener(this.onSeek_.bind(this));
   openContext.onRead.addListener(this.onRead_.bind(this));
@@ -37,7 +37,7 @@ wam.remote.fs.open.Request = function(handshakeRequest, openContext) {
  * Handle the wam.binding.fs.OpenContext onOpen event.
  */
 wam.remote.fs.open.Request.prototype.onOpen_ = function() {
-  var outMessage = this.handshakeRequest.readyRequest.createMessage(
+  var outMessage = this.fileSystemRequest.readyRequest.createMessage(
       'open',
       {'path': this.openContext.path,
        'openArg': {
@@ -115,7 +115,7 @@ wam.remote.fs.open.Request.prototype.onMessage_ = function(inMessage) {
  * fire onSeek/Read/Write on the OpenContext binding.
  *
  * @param {wam.InMessage} inMessage An 'open' message received in the context
- *   of a wam.FileSystem handshake.
+ *   of a wam.FileSystem.
  * @param {wam.binding.fs.OpenContext} openContext
  */
 wam.remote.fs.open.Response = function(inMessage, openContext) {

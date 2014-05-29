@@ -80,11 +80,13 @@ wam.binding.fs.FileSystem.Tests.addTest
 
   fs.onExecuteContextCreated.addListener(function(ec) {
       result.assert(ec instanceof wam.binding.fs.ExecuteContext);
+      result.assertEQ(ec.path, '/path/');
+      result.assertEQ(ec.arg, 'arg');
       didEC = true;
     });
 
   fs.ready();
-  var ec = fs.createExecuteContext();
+  var ec = fs.createExecuteContext('/path/', 'arg');
   result.assert(didEC);
   result.assert(ec instanceof wam.binding.fs.ExecuteContext);
   result.pass();

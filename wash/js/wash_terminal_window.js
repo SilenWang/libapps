@@ -80,7 +80,8 @@ wash.TerminalWindow.prototype.println = function(str) {
  * Window initialization is done.
  */
 wash.TerminalWindow.prototype.onInit_ = function() {
-  this.executeContext = this.app.jsfs.defaultBinding.createExecuteContext();
+  this.executeContext = this.app.jsfs.defaultBinding.createExecuteContext(
+      this.commandPath, this.commandArg);
   this.executeContext.setEnvs(this.defaultEnv);
   this.executeContext.onClose.addListener(this.onExecuteClose_, this);
   this.executeContext.onStdOut.addListener(this.onStdOut_, this);
@@ -101,7 +102,7 @@ wash.TerminalWindow.prototype.onInit_ = function() {
     });
 
   console.log('TerminalWindow: execute: ' + this.commandPath);
-  this.executeContext.execute(this.commandPath, this.commandArg);
+  this.executeContext.execute();
 };
 
 /**

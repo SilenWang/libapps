@@ -78,11 +78,9 @@ wam.jsfs.FileSystem.prototype.publishOn = function(channel, name) {
         return;
       }
 
-      this.handshakeResponse = new wam.remote.fs.handshake.Response(
+      offerEvent.response = new wam.remote.fs.fileSystem.Response(
           offerEvent.inMessage, this.defaultBinding);
-
-      this.handshakeResponse.sendReady(readyValue);
-      offerEvent.response = this.handshakeResponse;
+      offerEvent.response.sendReady(readyValue);
     }.bind(this));
 };
 

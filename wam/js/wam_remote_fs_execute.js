@@ -22,6 +22,13 @@ wam.remote.fs.execute.Request = function(handshakeRequest, executeContext) {
   executeContext.onTTYChange.addListener(this.onTTYChange_.bind(this));
   executeContext.onStdIn.addListener(this.onStdIn_.bind(this));
   executeContext.onSignal.addListener(this.onSignal_.bind(this));
+
+  this.readyRequest.readyBinding.onReady.addListener(function() {
+      new wam.remote.fs.fileSystem.Response(null,
+                                            executeContext.sharedFileSystem,
+                                            this.readyRequest);
+      executeContext.sharedFileSystem.ready(null);
+    }.bind(this));
 };
 
 wam.remote.fs.execute.Request.prototype.onExecute_ = function() {
@@ -66,15 +73,6 @@ wam.remote.fs.execute.Request.prototype.onMessage_ = function(inMessage) {
 
   } else if (inMessage.name == 'tty-request') {
     this.executeContext.requestTTY(inMessage.arg);
-
-  } else if (inMessage.name != 'stdout' && inMessage.name != 'stderr' &&
-             !inMessage.isFinalReply) {
-    console.warn('remote execute request received unexpected message: ' +
-                 inMessage.name, inMessage.arg);
-    if (inMessage.isOpen) {
-      inMessage.replyError('wam.UnexpectedMessage',
-                           [inMessage.name, inMessage.arg]);
-    }
   }
 };
 
@@ -91,6 +89,10 @@ wam.remote.fs.execute.Response = function(inMessage, executeContext) {
 
   this.readyResponse = new wam.remote.ready.Response(inMessage, executeContext);
   this.readyResponse.onMessage.addListener(this.onMessage_.bind(this));
+
+  new wam.remote.fs.fileSystem.Request(
+      this.readyResponse, this.executeContext.sharedFileSystem);
+  this.executeContext.sharedFileSystem.ready(null);
 };
 
 wam.remote.fs.execute.Response.prototype.onMessage_ = function(inMessage) {

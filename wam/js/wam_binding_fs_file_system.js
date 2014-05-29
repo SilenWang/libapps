@@ -72,9 +72,9 @@ wam.binding.fs.FileSystem.prototype.list = function(arg, onSuccess, onError) {
 /**
  * Create an execute context associated with this file system.
  */
-wam.binding.fs.FileSystem.prototype.createExecuteContext = function() {
+wam.binding.fs.FileSystem.prototype.createExecuteContext = function(path, arg) {
   this.assertReady();
-  var executeContext = new wam.binding.fs.ExecuteContext(this);
+  var executeContext = new wam.binding.fs.ExecuteContext(this, path, arg);
   executeContext.dependsOn(this);
   this.onExecuteContextCreated(executeContext);
   return executeContext;
@@ -83,9 +83,9 @@ wam.binding.fs.FileSystem.prototype.createExecuteContext = function() {
 /**
  * Create an open context associated with this file system.
  */
-wam.binding.fs.FileSystem.prototype.createOpenContext = function() {
+wam.binding.fs.FileSystem.prototype.createOpenContext = function(path, arg) {
   this.assertReady();
-  var openContext = new wam.binding.fs.OpenContext(this);
+  var openContext = new wam.binding.fs.OpenContext(this, path, arg);
   openContext.dependsOn(this);
   this.onOpenContextCreated(openContext);
   return openContext;
@@ -137,7 +137,7 @@ wam.binding.fs.FileSystem.prototype.copyFile = function(
  */
 wam.binding.fs.FileSystem.prototype.readFile = function(
     path, openArg, readArg, onSuccess, onError) {
-  var ocx = this.createOpenContext();
+  var ocx = this.createOpenContext(path, openArg);
 
   ocx.onClose.addListener(function(value) {
       if (!ocx.readyValue)
@@ -157,7 +157,7 @@ wam.binding.fs.FileSystem.prototype.readFile = function(
           });
     });
 
-  ocx.open(path, openArg);
+  ocx.open();
   return ocx;
 };
 
@@ -184,7 +184,7 @@ wam.binding.fs.FileSystem.prototype.readFile = function(
  */
 wam.binding.fs.FileSystem.prototype.writeFile = function(
     path, openArg, writeArg, onSuccess, onError) {
-  var ocx = this.createOpenContext();
+  var ocx = this.createOpenContext(path, openArg);
 
   ocx.onClose.addListener(function(value) {
       if (!ocx.readyValue)
@@ -212,6 +212,6 @@ wam.binding.fs.FileSystem.prototype.writeFile = function(
 
   openArg.mode.write = true;
 
-  ocx.open(path, openArg);
+  ocx.open();
   return ocx;
 };

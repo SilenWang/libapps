@@ -10,9 +10,23 @@
  * You should only create an OpenContext by calling an instance of
  * wam.binding.fs.FileSystem..createOpenContext().
  *
+ * The arg parameter should be an object.  The only recognized property
+ * is 'mode', and may contain one or more of the following properties to
+ * override the default open mode.
+ *
+ *   mode {
+ *     create: false, True to create the file if it doesn't exist,
+ *     exclusive: false, True to fail if create && file exists.
+ *     truncate: false, True to empty the file after opening.
+ *     read: true, True to enable read operations.
+ *     write: false, True to enable write operations.
+ *   }
+ *
  * @param {wam.binding.fs.FileSystem} The parent file system.
+ * @param {string} path The path to open.
+ * @param {Object} arg The open arguments.
  */
-wam.binding.fs.OpenContext = function(fileSystem) {
+wam.binding.fs.OpenContext = function(fileSystem, path, arg) {
   // We're a 'subclass' of wam.binding.Ready.
   wam.binding.Ready.call(this);
 
@@ -46,7 +60,18 @@ wam.binding.fs.OpenContext = function(fileSystem) {
   /**
    * That path that this OpenContext was opened for.
    */
-  this.path = null;
+  this.path = path;
+
+  if (arg && arg.mode && typeof arg.mode == 'object') {
+    this.mode.create = !!arg.mode.create;
+    this.mode.exclusive = !!arg.mode.exclusive;
+    this.mode.truncate = !!arg.mode.truncate;
+    this.mode.read = !!arg.mode.read;
+    this.mode.write = !!arg.mode.write;
+  } else {
+    this.mode.read = true;
+  }
+
   /**
    * The wam stat result we received when the file was opened.
    */
@@ -135,38 +160,12 @@ wam.binding.fs.OpenContext.dataTypes = [
  *
  * If the open fails, the onClose event of this binding will fire and will
  * include a wam error value.
- *
- * The arg parameter should be an object.  The only recognized property
- * is 'mode', and may contain one or more of the following properties to
- * override the default open mode.
- *
- *   mode {
- *     create: false, True to create the file if it doesn't exist,
- *     exclusive: false, True to fail if create && file exists.
- *     truncate: false, True to empty the file after opening.
- *     read: true, True to enable read operations.
- *     write: false, True to enable write operations.
- *   }
- *
- * @param {string} path The path to open.
- * @param {Object} arg The open arguments.
  */
-wam.binding.fs.OpenContext.prototype.open = function(path, arg) {
+wam.binding.fs.OpenContext.prototype.open = function() {
   this.assertReadyState('WAIT');
 
   if (this.didOpen_)
     throw new Error('Already opened on this context');
-
-  this.path = path;
-  if (arg && arg.mode && typeof arg.mode == 'object') {
-    this.mode.create = !!arg.mode.create;
-    this.mode.exclusive = !!arg.mode.exclusive;
-    this.mode.truncate = !!arg.mode.truncate;
-    this.mode.read = !!arg.mode.read;
-    this.mode.write = !!arg.mode.write;
-  } else {
-    this.mode.read = true;
-  }
 
   this.onOpen();
 };

@@ -7,16 +7,16 @@
 wam.jsfs.Tests = new lib.TestManager.Suite(
     'wam.jsfs.Tests');
 
-wam.jsfs.Tests.prototype.verbose = false;
+wam.jsfs.Tests.prototype.verbose = true;
 
 wam.jsfs.Tests.prototype.preamble = function() {
-  wam.remote.fs.handshake.Tests.prototype.preamble.apply(this);
+  wam.remote.fs.fileSystem.Tests.prototype.preamble.apply(this);
   this.jsfs = new wam.jsfs.FileSystem();
   this.jsfs.addBinding(this.localFS);
 };
 
 wam.jsfs.Tests.prototype.setupHandshake =
-    wam.remote.fs.handshake.Tests.prototype.setupHandshake;
+    wam.remote.fs.fileSystem.Tests.prototype.setupHandshake;
 
 wam.jsfs.Tests.addTest
 ('execute', function(result, cx) {
@@ -32,13 +32,43 @@ wam.jsfs.Tests.addTest
   var onHandshake = function() {
     result.assert(this.remoteFS.isReadyState('READY'));
 
-    var ec = this.remoteFS.createExecuteContext();
+    var ec = this.remoteFS.createExecuteContext('/exe/test', expectArg);
     ec.onClose.addListener(function(reason, value) {
         result.assertEQ(reason, 'ok', JSON.stringify(value));
         wam.async(result.pass, [result]);
       });
 
-    ec.execute('/exe/test', expectArg);
+    ec.execute();
+  }.bind(this);
+
+  this.jsfs.makeEntries(
+      '/exe/', {test: new wam.jsfs.Executable(executeCallback)},
+      this.setupHandshake.bind(this, onHandshake),
+      function(value) { result.fail(JSON.stringify(value)) });
+
+  result.requestTime(1000);
+});
+
+wam.jsfs.Tests.addTest
+('sharedfs', function(result, cx) {
+  var executeCallback = function(executeContext) {
+    executeContext.ready();
+    executeContext.sharedFileSystem.stat(
+        {path: '/exe/test'},
+        function(statResult) {
+          result.assertEQ(statResult.abilities.length, 1);
+          result.assertEQ(statResult.abilities[0], 'EXECUTE');
+          wam.async(result.pass, [result]);
+        },
+        function(value) {
+          result.fail('shared stat failed: ' + JSON.stringify(value));
+        });
+  };
+
+  var onHandshake = function() {
+    var ec = this.remoteFS.createExecuteContext('/exe/test', null);
+    this.jsfs.addBinding(ec.sharedFileSystem);
+    ec.execute();
   }.bind(this);
 
   this.jsfs.makeEntries(

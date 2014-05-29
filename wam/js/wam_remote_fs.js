@@ -37,7 +37,7 @@ wam.remote.fs.testOffer = function(inMessage) {
  * Context for a wam.FileSystem handshake request.
  */
 wam.remote.fs.mount = function(channel) {
-  var handshakeRequest = new wam.remote.fs.handshake.Request(channel);
-  handshakeRequest.sendRequest();
-  return handshakeRequest.fileSystem;
+  var fileSystemRequest = new wam.remote.fs.fileSystem.Request();
+  fileSystemRequest.sendHandshakeRequest(channel);
+  return fileSystemRequest.fileSystem;
 };
