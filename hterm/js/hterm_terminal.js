@@ -124,6 +124,9 @@ hterm.Terminal = function(opt_profileId) {
   this.copyOnSelect = null;
   this.mousePasteButton = null;
 
+  // Whether to use the default copy behaviour.
+  this.useDefaultWindowCopy = false;
+
   this.realizeSize_(80, 24);
   this.setDefaultTabStops();
 
@@ -259,6 +262,10 @@ hterm.Terminal.prototype.setProfile = function(profileId, opt_callback) {
 
     'copy-on-select': function(v) {
       terminal.copyOnSelect = !!v;
+    },
+
+    'use-default-window-copy': function(v) {
+      terminal.useDefaultWindowCopy = !!v;
     },
 
     'ctrl-plus-minus-zero-zoom': function(v) {
@@ -2695,8 +2702,10 @@ hterm.Terminal.prototype.onPaste_ = function(e) {
  * React when the user tries to copy from the scrollPort.
  */
 hterm.Terminal.prototype.onCopy_ = function(e) {
-  e.preventDefault();
-  setTimeout(this.copySelectionToClipboard.bind(this), 0);
+  if (!this.useDefaultWindowCopy) {
+    e.preventDefault();
+    setTimeout(this.copySelectionToClipboard.bind(this), 0);
+  }
 };
 
 /**

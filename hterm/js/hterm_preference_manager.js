@@ -111,6 +111,11 @@ hterm.PreferenceManager = function(profileId) {
     ['copy-on-select', true],
 
     /**
+     * Use the default window copy behavior.
+     */
+    ['use-default-window-copy', true],
+
+    /**
      * If true, Ctrl-Plus/Minus/Zero controls zoom.
      * If false, Ctrl-Shift-Plus/Minus/Zero controls zoom, Ctrl-Minus sends ^_,
      * Ctrl-Plus/Zero do nothing.
