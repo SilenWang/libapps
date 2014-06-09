@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3fe9cc2b_e0b322d6",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1112747
+      },
+      "writtenOn": "2014-06-09T21:45:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f33447f_1482fd77",
+      "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf505ca5_a2e0c8ac",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2014-06-09T16:49:48Z",
       "side": 1,
       "message": "Notification doesn\u0027t exist on IE yet, this should probably be\n\n  (Notification \u0026\u0026 Notification.permission ...)\n\nAlso, hterm convention is single quotes around strings.",
+      "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfefd030_7d3cd7dc",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1112747
+      },
+      "writtenOn": "2014-06-09T21:45:36Z",
+      "side": 1,
+      "message": "Done and done. (Sorry for not checking the quote convention!)",
+      "parentUuid": "bf505ca5_a2e0c8ac",
       "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3fe9cc2b_800cd6cb",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1112747
+      },
+      "writtenOn": "2014-06-09T21:45:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f646c99_88de1774",
+      "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f646c99_48e9ff1f",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2014-06-09T16:49:48Z",
       "side": 1,
       "message": "IE guard and single quotes here too...\n\n  if (Notification \u0026\u0026 ... ) {",
+      "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fe9cc2b_6038b2c0",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1112747
+      },
+      "writtenOn": "2014-06-09T21:45:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f646c99_48e9ff1f",
       "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "fff2d415_beee59db",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1112747
+      },
+      "writtenOn": "2014-06-09T21:45:36Z",
+      "side": 1,
+      "message": "I agree. I moved it into its own function solely so I could test some of the new logic (the parts internal to hterm, not including permissions and UI stuff).\n\nI can inline the code into ringBell(), but I\u0027m honestly not sure how to test it in that case. (Though you could easily argue the existing test doesn\u0027t exercise the interesting logic anyway.)",
+      "parentUuid": "1f696874_a7354afc",
+      "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f696874_070a1640",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 3
@@ -98,6 +188,24 @@
       "writtenOn": "2014-06-09T16:49:48Z",
       "side": 1,
       "message": "This will need some provisions for i18n.  I\u0027ve tried to keep the display strings to a minimum so far, and the ones that are there as universal as possible.  See zoomWarningMessage and notifyCopyMessage in hterm.js.\n\nFor this I\u0027d suggest something like...\n\nhterm.js:\n  // Text shown in a desktop notification for the terminal\n  // bell.  \\u226a is a unicode EIGHTH NOTE, %(title) will\n  // be replaced by the terminal title.\n  hterm.desktopNotificationTitle \u003d \"\\u266A %(title) \\u266A\"\n\nhere:\n  var n \u003d new Notification(lib.f.replaceVars(hterm.desktopNotificationTitle,\n                                     window.document.title || \u0027hterm\u0027)",
+      "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fff2d415_fe7aa194",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 2103,
+      "author": {
+        "id": 1112747
+      },
+      "writtenOn": "2014-06-09T21:45:36Z",
+      "side": 1,
+      "message": "Done. Using the unicode character is much nicer.",
+      "parentUuid": "1f696874_070a1640",
       "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "3fe9cc2b_e0420221",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 2105,
+      "author": {
+        "id": 1112747
+      },
+      "writtenOn": "2014-06-09T21:45:36Z",
+      "side": 1,
+      "message": "Ack. (Should I just remove the TODO?)",
+      "parentUuid": "3f646c99_080a2740",
+      "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff5d74d3_c6fba2e2",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 3
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "3fe9cc2b_c0eededc",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 2817,
+      "author": {
+        "id": 1112747
+      },
+      "writtenOn": "2014-06-09T21:45:36Z",
+      "side": 1,
+      "message": "Done. (I was looking for a way to do that!)",
+      "parentUuid": "ff5d74d3_c6fba2e2",
+      "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f696874_a74c6a86",
         "filename": "hterm/js/hterm_terminal_tests.js",
         "patchSetId": 3
@@ -149,6 +293,24 @@
       "writtenOn": "2014-06-09T16:49:48Z",
       "side": 1,
       "message": "This will need to do something besides fail if notifications aren\u0027t allowed or aren\u0027t supported by the current browser.\n\nSomething like...\n\n  result.log(\u0027Notifications not allowed, skipping\u0027);\n  result.pass();",
+      "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfefd030_7d985795",
+        "filename": "hterm/js/hterm_terminal_tests.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1112747
+      },
+      "writtenOn": "2014-06-09T21:45:36Z",
+      "side": 1,
+      "message": "I\u0027ve added this. I\u0027m not sure how to get the most benefit from this test, though: as long as \"new Notification(...)\" doesn\u0027t crash, this test can run, since it specifically just tests hterm\u0027s internal state.\n\nUnder Chrome, the test itself doesn\u0027t display notifications because it doesn\u0027t have notification permission. Under Firefox, it does. So the way it is now, this test won\u0027t do anything under Chrome, but will test notifications under Firefox. (It all works just fine in an extension that uses hterm, which was my manual integration test.)\n\nDo you have any suggestions?\n\n(FWIW, I expanded the comment around the preference option to mention the permission requirements.)",
+      "parentUuid": "1f696874_a74c6a86",
       "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
