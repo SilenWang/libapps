@@ -104,7 +104,8 @@ hterm.Terminal = function(opt_profileId) {
   this.bellNotificationList_ = [];
 
   // Whether we have permission to display notifications.
-  this.notificationPermission_ = (Notification.permission === "granted");
+  this.notificationPermission_ = (Notification &&
+                                  Notification.permission === 'granted');
 
   // Cursor position and attributes saved with DECSC.
   this.savedOptions_ = {};
@@ -136,10 +137,6 @@ hterm.Terminal = function(opt_profileId) {
 
   this.setProfile(opt_profileId || 'default',
                   function() { this.onTerminalReady() }.bind(this));
-
-  // Whether we have focus. We will get events that will quickly override this
-  // default.
-  this.haveFocus_ = true;
 };
 
 /**
@@ -211,13 +208,13 @@ hterm.Terminal.prototype.setProfile = function(profileId, opt_callback) {
       }
     },
 
-    'notification-bell': function(v) {
+    'desktop-notification-bell': function(v) {
       // If we are running as a Chrome extension, we have permission by
       // default, but other situations may be different.
       if (v) {
-        if (Notification.permission !== "granted") {
+        if (Notification && Notification.permission !== 'granted') {
           Notification.requestPermission(function(permission) {
-              terminal.notificationPermission_ = (permission === "granted");
+              terminal.notificationPermission_ = (permission === 'granted');
             });
         } else {
           terminal.notificationPermission_ = true;
@@ -2087,8 +2084,9 @@ hterm.Terminal.prototype.ringBell = function() {
     delete this.bellSquelchTimeout_;
   }
 
-  if (!!this.prefs_.get('notification-bell') && this.notificationPermission_ &&
-      !this.haveFocus_)
+  if (!!this.prefs_.get('desktop-notification-bell') &&
+      this.notificationPermission_ &&
+      !this.document_.hasFocus_())
     this.ringNotificationBell_();
 };
 
@@ -2100,7 +2098,9 @@ hterm.Terminal.prototype.ringBell = function() {
  */
 hterm.Terminal.prototype.ringNotificationBell_ = function() {
   var self = this;
-  var n = new Notification('Bell in ' + window.document.title, {});
+  var n = new Notification(
+      lib.f.replaceVars(hterm.desktopNotificationTitle,
+                        {'title': window.document.title || 'hterm'}));
   this.bellNotificationList_.push(n);
   // TODO: Should we try to raise the window here?
   n.onclick = function() { self.closeBellNotifications_(); };
@@ -2720,7 +2720,6 @@ hterm.Terminal.prototype.onFocusChange_ = function(focused) {
   this.restyleCursor_();
   if (focused === true)
     this.closeBellNotifications_();
-  this.haveFocus_ = focused;
 };
 
 /**
@@ -2814,5 +2813,5 @@ hterm.Terminal.prototype.closeBellNotifications_ = function() {
   this.bellNotificationList_.forEach(function(n) {
       n.close();
     });
-  this.bellNotificationList_ = [];
+  this.bellNotificationList_.length = 0;
 };

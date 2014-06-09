@@ -160,10 +160,15 @@ hterm.Terminal.Tests.addTest('plaintext-stress-insert',
   });
 
 /**
- * This tests notifcationBell_() instead of ringBell() because it bypasses preference and UI checks.
+ * This tests notifcationBell_() instead of ringBell() because it bypasses
+ * preference and UI checks.
  */
-hterm.Terminal.Tests.addTest('notification-bell-test',
+hterm.Terminal.Tests.addTest('desktop-notification-bell-test',
                              function(result, cx) {
+    if (!Notification || Notification.permission !== 'granted') {
+      console.warn('Notifications not allowed, skipping');
+      result.pass();
+    }
     // Gaining focus closes all bells.
     result.assertEQ(0, this.terminal.bellNotificationList_.length);
     this.terminal.ringNotificationBell_();
