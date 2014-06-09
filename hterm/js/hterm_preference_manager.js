@@ -44,6 +44,12 @@ hterm.PreferenceManager = function(profileId) {
     ['audible-bell-sound', 'lib-resource:hterm/audio/bell'],
 
     /**
+     * If true, terminal bells in the background will create a Web
+     * Notification. http://www.w3.org/TR/notifications/
+     */
+    ['notification-bell', false],
+
+    /**
      * The background color for text with no other color attributes.
      */
     ['background-color', 'rgb(16, 16, 16)'],

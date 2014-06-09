@@ -99,6 +99,13 @@ hterm.Terminal = function(opt_profileId) {
   this.bellAudio_ = this.document_.createElement('audio');
   this.bellAudio_.setAttribute('preload', 'auto');
 
+  // All terminal bell notifications that have been generated (not necessarily
+  // shown).
+  this.bellNotificationList_ = [];
+
+  // Whether we have permission to display notifications.
+  this.notificationPermission_ = (Notification.permission === "granted");
+
   // Cursor position and attributes saved with DECSC.
   this.savedOptions_ = {};
 
@@ -129,6 +136,10 @@ hterm.Terminal = function(opt_profileId) {
 
   this.setProfile(opt_profileId || 'default',
                   function() { this.onTerminalReady() }.bind(this));
+
+  // Whether we have focus. We will get events that will quickly override this
+  // default.
+  this.haveFocus_ = true;
 };
 
 /**
@@ -197,6 +208,20 @@ hterm.Terminal.prototype.setProfile = function(profileId, opt_callback) {
                                          lib.resource.getDataUrl(ary[1]));
       } else {
         terminal.bellAudio_.setAttribute('src', v);
+      }
+    },
+
+    'notification-bell': function(v) {
+      // If we are running as a Chrome extension, we have permission by
+      // default, but other situations may be different.
+      if (v) {
+        if (Notification.permission !== "granted") {
+          Notification.requestPermission(function(permission) {
+              terminal.notificationPermission_ = (permission === "granted");
+            });
+        } else {
+          terminal.notificationPermission_ = true;
+        }
       }
     },
 
@@ -2049,18 +2074,36 @@ hterm.Terminal.prototype.ringBell = function() {
       self.cursorNode_.style.backgroundColor = self.prefs_.get('cursor-color');
     }, 200);
 
+  // bellSquelchTimeout_ affects both audio and notification bells.
+  if (this.bellSquelchTimeout_)
+    return;
+
   if (this.bellAudio_.getAttribute('src')) {
-    if (this.bellSquelchTimeout_)
-      return;
-
     this.bellAudio_.play();
-
     this.bellSequelchTimeout_ = setTimeout(function() {
         delete this.bellSquelchTimeout_;
       }.bind(this), 500);
   } else {
     delete this.bellSquelchTimeout_;
   }
+
+  if (!!this.prefs_.get('notification-bell') && this.notificationPermission_ &&
+      !this.haveFocus_)
+    this.ringNotificationBell_();
+};
+
+/**
+ * Display a bell in the form of a web notifications.
+ *
+ * This is a helper function for ringBell() that does not perform any
+ * preference or UI checks.
+ */
+hterm.Terminal.prototype.ringNotificationBell_ = function() {
+  var self = this;
+  var n = new Notification('Bell in ' + window.document.title, {});
+  this.bellNotificationList_.push(n);
+  // TODO: Should we try to raise the window here?
+  n.onclick = function() { self.closeBellNotifications_(); };
 };
 
 /**
@@ -2675,6 +2718,9 @@ hterm.Terminal.prototype.onMouse = function(e) { };
 hterm.Terminal.prototype.onFocusChange_ = function(focused) {
   this.cursorNode_.setAttribute('focus', focused);
   this.restyleCursor_();
+  if (focused === true)
+    this.closeBellNotifications_();
+  this.haveFocus_ = focused;
 };
 
 /**
@@ -2759,4 +2805,14 @@ hterm.Terminal.prototype.onCursorBlink_ = function() {
  */
 hterm.Terminal.prototype.setScrollbarVisible = function(state) {
   this.scrollPort_.setScrollbarVisible(state);
+};
+
+/**
+ * Close all web notifications created by terminal bells.
+ */
+hterm.Terminal.prototype.closeBellNotifications_ = function() {
+  this.bellNotificationList_.forEach(function(n) {
+      n.close();
+    });
+  this.bellNotificationList_ = [];
 };
