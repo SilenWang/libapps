@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f33447f_1482fd77",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-06-09T16:49:48Z",
+      "side": 1,
+      "message": "The name is a bit ambiguous, how about \u0027dekstop-notification-bell\u0027?",
+      "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf505ca5_a2e0c8ac",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-06-09T16:49:48Z",
+      "side": 1,
+      "message": "Notification doesn\u0027t exist on IE yet, this should probably be\n\n  (Notification \u0026\u0026 Notification.permission ...)\n\nAlso, hterm convention is single quotes around strings.",
+      "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f646c99_88de1774",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-06-09T16:49:48Z",
+      "side": 1,
+      "message": "Can we use this.document_.hasFocus() instead?",
+      "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f646c99_48e9ff1f",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-06-09T16:49:48Z",
+      "side": 1,
+      "message": "IE guard and single quotes here too...\n\n  if (Notification \u0026\u0026 ... ) {",
+      "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f696874_a7354afc",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-06-09T16:49:48Z",
+      "side": 1,
+      "message": "I\u0027m not sure this deserves its own function.",
+      "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f696874_070a1640",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 2103,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-06-09T16:49:48Z",
+      "side": 1,
+      "message": "This will need some provisions for i18n.  I\u0027ve tried to keep the display strings to a minimum so far, and the ones that are there as universal as possible.  See zoomWarningMessage and notifyCopyMessage in hterm.js.\n\nFor this I\u0027d suggest something like...\n\nhterm.js:\n  // Text shown in a desktop notification for the terminal\n  // bell.  \\u226a is a unicode EIGHTH NOTE, %(title) will\n  // be replaced by the terminal title.\n  hterm.desktopNotificationTitle \u003d \"\\u266A %(title) \\u266A\"\n\nhere:\n  var n \u003d new Notification(lib.f.replaceVars(hterm.desktopNotificationTitle,\n                                     window.document.title || \u0027hterm\u0027)",
+      "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f646c99_080a2740",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 2105,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-06-09T16:49:48Z",
+      "side": 1,
+      "message": "I think that makes sense, but it\u0027s not a feature I\u0027d use so I\u0027m willing to wait for feedback.",
+      "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff5d74d3_c6fba2e2",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 2817,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-06-09T16:49:48Z",
+      "side": 1,
+      "message": "nit: this.bellNotificationList_.length \u003d 0;\n\nClears out the array without tossing the whole thing out and changing its identity.",
+      "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f696874_a74c6a86",
+        "filename": "hterm/js/hterm_terminal_tests.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-06-09T16:49:48Z",
+      "side": 1,
+      "message": "This will need to do something besides fail if notifications aren\u0027t allowed or aren\u0027t supported by the current browser.\n\nSomething like...\n\n  result.log(\u0027Notifications not allowed, skipping\u0027);\n  result.pass();",
+      "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
