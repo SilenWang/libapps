@@ -158,3 +158,26 @@ hterm.Terminal.Tests.addTest('plaintext-stress-insert',
 
     test(0);
   });
+
+/**
+ * This tests notifcationBell_() instead of ringBell() because it bypasses preference and UI checks.
+ */
+hterm.Terminal.Tests.addTest('notification-bell-test',
+                             function(result, cx) {
+    // Gaining focus closes all bells.
+    result.assertEQ(0, this.terminal.bellNotificationList_.length);
+    this.terminal.ringNotificationBell_();
+    this.terminal.ringNotificationBell_();
+    result.assertEQ(2, this.terminal.bellNotificationList_.length);
+    this.terminal.onFocusChange_(true);
+    result.assertEQ(0, this.terminal.bellNotificationList_.length);
+
+    // A user click closes all bells.
+    this.terminal.ringNotificationBell_();
+    this.terminal.ringNotificationBell_();
+    result.assertEQ(2, this.terminal.bellNotificationList_.length);
+    this.terminal.bellNotificationList_[0].onclick(null);
+    result.assertEQ(0, this.terminal.bellNotificationList_.length);
+
+    result.pass();
+  });
