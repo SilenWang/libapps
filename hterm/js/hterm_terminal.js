@@ -2086,7 +2086,7 @@ hterm.Terminal.prototype.ringBell = function() {
 
   if (!!this.prefs_.get('desktop-notification-bell') &&
       this.notificationPermission_ &&
-      !this.document_.hasFocus_())
+      !this.document_.hasFocus())
     this.ringNotificationBell_();
 };
 
