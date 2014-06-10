@@ -124,7 +124,7 @@ hterm.Terminal = function(opt_profileId) {
   this.copyOnSelect = null;
   this.mousePasteButton = null;
 
-  // Whether to use the default copy behaviour.
+  // Whether to use the default window copy behaviour.
   this.useDefaultWindowCopy = false;
 
   this.realizeSize_(80, 24);
