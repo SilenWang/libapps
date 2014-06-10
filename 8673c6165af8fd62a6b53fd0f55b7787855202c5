@@ -177,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "bffcdced_dc8882a7",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-06-10T19:45:02Z",
+      "side": 1,
+      "message": "One option is to create a mock Notification object, force the pref to true in the test, and then stick with hterm.Terminal..ringBell in the test.",
+      "parentUuid": "fff2d415_beee59db",
+      "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f696874_070a1640",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 3
