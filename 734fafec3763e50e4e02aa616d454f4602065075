@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff5d74d3_52d761cb",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-06-10T19:45:08Z",
+      "side": 1,
+      "message": "This is a little weird if there\u0027s no Notification implementation.  terminal.notificatinPermission_ will be true, but we don\u0027t actually have the ability to show notifications.\n\nIt might be better to change terminal.notificationPermission_ to terminal.desktopNotificationBell_.  Set it to true if the pref is true and if we appear to have permission to show desktop notifications, false otherwise.\n\nWhen deciding whether or not to show a notification you can check this.desktopNotificationBell_ directly rather than the pref.",
+      "revId": "734fafec3763e50e4e02aa616d454f4602065075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
