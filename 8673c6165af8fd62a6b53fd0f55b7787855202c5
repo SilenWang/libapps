@@ -195,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "ffc9f4e9_262896ec",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1112747
+      },
+      "writtenOn": "2014-06-11T03:28:07Z",
+      "side": 1,
+      "message": "It does make more sense to test ringBell()... I\u0027ve nixed ringNotificationBell_().\n\nI wasn\u0027t sure whether my short MockNotification class should go in its own file. The only other Mock* helper I saw was MockRowProvider, and since that\u0027s in its own file, I put MockNotification in its own file as well. I\u0027m happy to inline it in hterm_terminal_test.js if you prefer. (It is short.)\n\nAlso, instead of switching the preference value in the test, I changed the new desktopNotificationBell_ field. This is because, AIUI, the observer functions that run when a pref value is changed are asynchronous. (And in fact I consistently saw the observer running after the test.)",
+      "parentUuid": "bffcdced_dc8882a7",
+      "revId": "8673c6165af8fd62a6b53fd0f55b7787855202c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f696874_070a1640",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 3
