@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bfc3fcc9_d9fd1f8d",
+        "filename": "hterm/js/hterm_keyboard.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1110242
+      },
+      "writtenOn": "2014-06-13T22:08:10Z",
+      "side": 1,
+      "message": "The difference is in Chrome a keypress event isn\u0027t fired for ctrl-c events, while there is in FF.  They both get handled by the key map.\n\nSo in firefox, when pressing ctrl-c, a \"c\" character would be sent to the terminal, which we don\u0027t want.",
+      "parentUuid": "bf713c8e_deaed2bb",
+      "revId": "e6a000c941375da2a0db9231dff2b11e13f684f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf713c8e_7e985e95",
         "filename": "hterm/js/hterm_keyboard_keymap.js",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2014-06-13T17:03:54Z",
       "side": 1,
       "message": "I don\u0027t understand the point of useDefaultWindowCopy.  When ctrl-c-copy pref is true, we already let the browser handle ctrl-c as copy.",
+      "revId": "e6a000c941375da2a0db9231dff2b11e13f684f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfc3fcc9_99f3a7c1",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1110242
+      },
+      "writtenOn": "2014-06-13T22:08:10Z",
+      "side": 1,
+      "message": "Yeah, its here to prevent the collapsing of the selection, as I found the experience strange.  I could rename the property, or just remove it if you feel strongly about it.",
+      "parentUuid": "bf713c8e_7e985e95",
       "revId": "e6a000c941375da2a0db9231dff2b11e13f684f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
