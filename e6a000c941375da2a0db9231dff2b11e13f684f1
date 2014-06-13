@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf713c8e_deaed2bb",
+        "filename": "hterm/js/hterm_keyboard.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-06-13T17:03:54Z",
+      "side": 1,
+      "message": "I\u0027m concerned about the hardcoded handling (and aliasing) of ctrl/meta-c/v here.\n\nIsn\u0027t this already handled in hterm_keyboard_keymap.js?  Depending on the ctrl-c-copy pref, we should PASS to the browser either on ctrl-c or ctrl-shift-c.",
+      "revId": "e6a000c941375da2a0db9231dff2b11e13f684f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf713c8e_7e985e95",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-06-13T17:03:54Z",
+      "side": 1,
+      "message": "I don\u0027t understand the point of useDefaultWindowCopy.  When ctrl-c-copy pref is true, we already let the browser handle ctrl-c as copy.",
+      "revId": "e6a000c941375da2a0db9231dff2b11e13f684f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
