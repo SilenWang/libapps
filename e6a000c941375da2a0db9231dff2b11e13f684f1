@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "04fbdd34_deb1e5e6",
+        "filename": "hterm/js/hterm_keyboard.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1110242
+      },
+      "writtenOn": "2014-06-16T23:20:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f3264d4_c4527221",
+      "revId": "e6a000c941375da2a0db9231dff2b11e13f684f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf713c8e_7e985e95",
         "filename": "hterm/js/hterm_keyboard_keymap.js",
         "patchSetId": 3
@@ -108,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "24f6214a_df079be7",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1110242
+      },
+      "writtenOn": "2014-06-16T23:20:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f3264d4_39fe1b17",
+      "revId": "e6a000c941375da2a0db9231dff2b11e13f684f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f3264d4_e4de9674",
         "filename": "hterm/js/hterm_scrollport.js",
         "patchSetId": 3
@@ -119,6 +155,24 @@
       "writtenOn": "2014-06-16T22:53:15Z",
       "side": 1,
       "message": "Please rename focusOnPaste_ to onBodyKeyPress_",
+      "revId": "e6a000c941375da2a0db9231dff2b11e13f684f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4f7a945_bd8dff6f",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1110242
+      },
+      "writtenOn": "2014-06-16T23:20:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f3264d4_e4de9674",
       "revId": "e6a000c941375da2a0db9231dff2b11e13f684f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -142,6 +196,24 @@
     },
     {
       "key": {
+        "uuid": "24f6214a_bf04d7e3",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1110242
+      },
+      "writtenOn": "2014-06-16T23:20:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f3264d4_a4701eb7",
+      "revId": "e6a000c941375da2a0db9231dff2b11e13f684f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f3264d4_646626f8",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 3
@@ -153,6 +225,24 @@
       "writtenOn": "2014-06-16T22:53:15Z",
       "side": 1,
       "message": "Is this necessary?",
+      "revId": "e6a000c941375da2a0db9231dff2b11e13f684f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04fbdd34_5e8f151c",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 2705,
+      "author": {
+        "id": 1110242
+      },
+      "writtenOn": "2014-06-16T23:20:12Z",
+      "side": 1,
+      "message": "Yes, because otherwise the event is prevented and the browser doesn\u0027t copy.  Also the copySelectionToClipboard method has a number of side effects that we don\u0027t want if we want the default behaviour.",
+      "parentUuid": "7f3264d4_646626f8",
       "revId": "e6a000c941375da2a0db9231dff2b11e13f684f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
