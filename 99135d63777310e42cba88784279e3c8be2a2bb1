@@ -16,6 +16,24 @@
       "revId": "99135d63777310e42cba88784279e3c8be2a2bb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4f7a945_5dc71b7d",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1110242
+      },
+      "writtenOn": "2014-06-16T23:35:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f439833_bf5f3f51",
+      "revId": "99135d63777310e42cba88784279e3c8be2a2bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
