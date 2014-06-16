@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7f3264d4_c4527221",
+        "filename": "hterm/js/hterm_keyboard.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-06-16T22:53:15Z",
+      "side": 1,
+      "message": "Oh, I see.  Can you add something like \"... key press (not key down) event...\"?",
+      "parentUuid": "bfc3fcc9_d9fd1f8d",
+      "revId": "e6a000c941375da2a0db9231dff2b11e13f684f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf713c8e_7e985e95",
         "filename": "hterm/js/hterm_keyboard_keymap.js",
         "patchSetId": 3
@@ -66,6 +84,75 @@
       "side": 1,
       "message": "Yeah, its here to prevent the collapsing of the selection, as I found the experience strange.  I could rename the property, or just remove it if you feel strongly about it.",
       "parentUuid": "bf713c8e_7e985e95",
+      "revId": "e6a000c941375da2a0db9231dff2b11e13f684f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f3264d4_39fe1b17",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-06-16T22:53:15Z",
+      "side": 1,
+      "message": "Ok, how about renaming this to \u0027clear-selection-after-copy\u0027 then, and check it check it in the ctrl-shift-c case below too.",
+      "parentUuid": "bfc3fcc9_99f3a7c1",
+      "revId": "e6a000c941375da2a0db9231dff2b11e13f684f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f3264d4_e4de9674",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-06-16T22:53:15Z",
+      "side": 1,
+      "message": "Please rename focusOnPaste_ to onBodyKeyPress_",
+      "revId": "e6a000c941375da2a0db9231dff2b11e13f684f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f3264d4_a4701eb7",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-06-16T22:53:15Z",
+      "side": 1,
+      "message": "I tested this out on Chrome and it seems to work there too.  Let\u0027s take out the moz check and just do this everywhere.",
+      "revId": "e6a000c941375da2a0db9231dff2b11e13f684f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f3264d4_646626f8",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 2705,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-06-16T22:53:15Z",
+      "side": 1,
+      "message": "Is this necessary?",
       "revId": "e6a000c941375da2a0db9231dff2b11e13f684f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
