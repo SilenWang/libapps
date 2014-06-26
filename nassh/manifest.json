@@ -17,6 +17,7 @@
   "permissions": [
     "clipboardRead",
     "clipboardWrite",
+    "notifications",
     "unlimitedStorage",
     "storage",
     "terminalPrivate"
