@@ -53,11 +53,12 @@ lib.rtdep = function(var_args) {
     throw new Error();
   } catch (ex) {
     var stackArray = ex.stack.split('\n');
-    var userAgent = navigator.userAgent.toLowerCase();
-    if (userAgent.search('safari') > 0 && userAgent.search('chrome') == -1) {
-      source = stackArray[1].replace(/^\s*global code@/, '');
-    } else {
+    // In Safari, the resulting stackArray will only have 2 elements and the
+    // individual strings are formatted differently.
+    if (stackArray.length >= 3) {
       source = stackArray[2].replace(/^\s*at\s+/, '');
+    } else {
+      source = stackArray[1].replace(/^\s*global code@/, '');
     }
   }
 
