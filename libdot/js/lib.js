@@ -53,7 +53,12 @@ lib.rtdep = function(var_args) {
     throw new Error();
   } catch (ex) {
     var stackArray = ex.stack.split('\n');
-    source = stackArray[2].replace(/^\s*at\s+/, '');
+    var userAgent = navigator.userAgent.toLowerCase();
+    if (userAgent.search('safari') > 0 && userAgent.search('chrome') == -1) {
+      source = stackArray[1].replace(/^\s*global code@/, '');
+    } else {
+      source = stackArray[2].replace(/^\s*at\s+/, '');
+    }
   }
 
   for (var i = 0; i < arguments.length; i++) {
