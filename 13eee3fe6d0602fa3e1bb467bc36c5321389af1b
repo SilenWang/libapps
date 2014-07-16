@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "590860ab_68b98304",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-07-16T23:43:48Z",
+      "side": 1,
+      "message": "Please wrap at 80 columns and change bug reference to BUG\u003dchromium:390357",
+      "revId": "13eee3fe6d0602fa3e1bb467bc36c5321389af1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d965302b_d7ebbe7e",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-07-16T23:43:48Z",
+      "side": 1,
+      "message": "nit: no braces needed here.",
+      "revId": "13eee3fe6d0602fa3e1bb467bc36c5321389af1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
