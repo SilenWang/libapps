@@ -2064,6 +2064,11 @@ hterm.Terminal.prototype.cursorDown = function(count) {
 hterm.Terminal.prototype.cursorLeft = function(count) {
   count = count || 1;
 
+  if (this.screen_.cursorPosition.overflow) {
+    count--;
+    this.clearCursorOverflow();
+  }
+
   if (count < 1)
     return;
 
@@ -2072,9 +2077,7 @@ hterm.Terminal.prototype.cursorLeft = function(count) {
   if (newColumn < 0) {
     if (this.options_.reverseWraparound) {
       var currentRow = this.screen_.cursorPosition.row;
-      if (currentRow > 0 &&
-          this.screen_.rowsArray[currentRow - 1].getAttribute(
-              'line-overflow')) {
+      if (currentRow > 0) {
         this.setCursorPosition(currentRow - 1, this.screenSize.width - 1);
         if (count - currentColumn - 1)
           this.cursorLeft(count - currentColumn - 1);
