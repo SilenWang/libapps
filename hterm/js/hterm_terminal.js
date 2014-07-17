@@ -2064,32 +2064,35 @@ hterm.Terminal.prototype.cursorDown = function(count) {
 hterm.Terminal.prototype.cursorLeft = function(count) {
   count = count || 1;
 
-  if (this.screen_.cursorPosition.overflow) {
-    count--;
-    this.clearCursorOverflow();
-  }
-
   if (count < 1)
     return;
 
   var currentColumn = this.screen_.cursorPosition.column;
-  var newColumn = currentColumn - count;
-  if (newColumn < 0) {
-    if (this.options_.reverseWraparound) {
-      var currentRow = this.screen_.cursorPosition.row;
-      if (currentRow > 0) {
-        this.setCursorPosition(currentRow - 1, this.screenSize.width - 1);
-        if (count - currentColumn - 1)
-          this.cursorLeft(count - currentColumn - 1);
+  if (this.options_.reverseWraparound) {
+    if (this.screen_.cursorPosition.overflow) {
+      // If this cursor is in the right margin, consume one count to get it
+      // back to the last column.  This only applies when we're in reverse
+      // wraparound mode.
+      count--;
+      this.clearCursorOverflow();
+
+      if (!count)
         return;
-      }
     }
 
-    newColumn = 0;
-  }
+    var newRow = this.screen_.cursorPosition.row;
+    var newColumn = currentColumn - count;
+    if (newColumn < 0) {
+      newRow = newRow - Math.floor(count / this.screenSize.width) - 1;
+      newColumn = this.screenSize.width + newColumn % this.screenSize.width;
+    }
 
-  this.setCursorColumn(newColumn);
-  return;
+    this.setCursorPosition(Math.max(newRow, 0), newColumn);
+
+  } else {
+    var newColumn = Math.max(currentColumn - count, 0);
+    this.setCursorColumn(newColumn);
+  }
 };
 
 /**
