@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9123c0c_47e77e46",
+        "filename": "hterm/js/hterm_vt_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1002815
+      },
+      "writtenOn": "2014-07-21T20:29:09Z",
+      "side": 1,
+      "message": "str;",
+      "revId": "95f203e28fbb460ad84a5ab874ac49d4445a42df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
