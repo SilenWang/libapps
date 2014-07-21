@@ -16,6 +16,24 @@
       "revId": "95f203e28fbb460ad84a5ab874ac49d4445a42df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d91530f5_c376e0af",
+        "filename": "hterm/js/hterm_vt_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-07-21T20:42:27Z",
+      "side": 1,
+      "message": "WAI.\n\nI always omit the inside semicolon on single-line function expressions.  I didn\u0027t realize until just now that the style guide takes a strict \"Always use semicolons\" stance.  Though it doesn\u0027t explicitly mention single-line expressions.",
+      "parentUuid": "b9123c0c_47e77e46",
+      "revId": "95f203e28fbb460ad84a5ab874ac49d4445a42df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
