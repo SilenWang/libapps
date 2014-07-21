@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d91530f5_c3ab80a6",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1002815
+      },
+      "writtenOn": "2014-07-21T20:43:39Z",
+      "side": 1,
+      "message": "window.hasOwnProperty(\u0027mozInnerScreenX\u0027) ?",
+      "revId": "844217715365395fb7c71a488db5268c4a376e1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
