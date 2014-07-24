@@ -335,10 +335,11 @@ hterm.ScrollPort.prototype.decorate = function(div) {
   this.pasteTarget_.style.cssText = (
     'position: absolute;' +
     'height: 5px;' +
-    'bottom: -999px');
+    'bottom: 20px;' +
+    'z-index: -999');
   this.pasteTarget_.contentEditable = true;
 
-  this.screen_.appendChild(this.pasteTarget_);
+  doc.body.appendChild(this.pasteTarget_);
   this.pasteTarget_.addEventListener(
       'textInput', this.handlePasteTargetTextInput_.bind(this));
 
