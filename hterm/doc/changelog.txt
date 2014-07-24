@@ -1,3 +1,9 @@
+1.47, 2014-07-24, Move default preferences to a property.
+
+* Moved the definition of the default preferences to a property on
+  hterm.PreferenceManager rather than an object literal in the constructor.
+  This lets embedders adjust default values before the terminal is initialized.
+
 1.46, 2014-07-24, Fix right-click paste issues.
 
 * Version 1.44 introduced an issue with right-click paste where focusing the
