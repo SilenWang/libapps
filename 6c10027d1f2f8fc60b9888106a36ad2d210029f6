@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "193d089f_0e73c066",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1110242
+      },
+      "writtenOn": "2014-07-24T17:35:30Z",
+      "side": 1,
+      "message": "Hm, did you try this out on Firefox?  I believe I moved this here so that the events on the pasteTarget would bubble up through the x-screen.  However, that my no longer be needed with other changes you\u0027ve made.",
+      "revId": "6c10027d1f2f8fc60b9888106a36ad2d210029f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
