@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "1624f7a2_0a093d4b",
+        "filename": "nassh/html/nassh.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001508
+      },
+      "writtenOn": "2014-07-31T00:17:57Z",
+      "side": 1,
+      "message": "Chrome itself uses green, yellowish orange, then red coloring of the hotdogs depending on how long it\u0027s been since the update of the chrome binary became available. You might consider using green or yellowish orange here instead of red, to be less \"alarming\".",
+      "revId": "7168a0785cb0bee8ed646af85ca43b0fbc2e5700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16295785_4e91b342",
+        "filename": "nassh/js/nassh_app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001508
+      },
+      "writtenOn": "2014-07-31T00:17:57Z",
+      "side": 1,
+      "message": "I think there is a brief window of time here where a tab could be removed after your call to chrome.tabs.query, but before your call to install your onRemoved listener makes it over to the browser process from this callback.\n\nMaybe instead of adding the listener inside the callback here, you should do it just before calling checkTabs down on line 106?",
+      "revId": "7168a0785cb0bee8ed646af85ca43b0fbc2e5700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16295785_4e4bf3e9",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001508
+      },
+      "writtenOn": "2014-07-31T00:17:57Z",
+      "side": 1,
+      "message": "What\u0027s the advantage of having both a local |app| variable declared in the scope of the onload function as well as the global |app_| you\u0027re assigning here? I don\u0027t see you using window.app_ anywhere (a similarly named app_ in the background page does seem to be used), but maybe I\u0027m missing something?",
+      "revId": "7168a0785cb0bee8ed646af85ca43b0fbc2e5700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "563f4fb5_b65070eb",
         "filename": "nassh/manifest.json",
         "patchSetId": 2
