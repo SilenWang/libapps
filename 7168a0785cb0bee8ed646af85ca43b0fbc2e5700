@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "1624f7a2_19a99910",
+        "filename": "nassh/js/nassh_app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-07-31T16:41:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16295785_4e91b342",
+      "revId": "7168a0785cb0bee8ed646af85ca43b0fbc2e5700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16295785_4e4bf3e9",
         "filename": "nassh/js/nassh_main.js",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2014-07-31T00:17:57Z",
       "side": 1,
       "message": "What\u0027s the advantage of having both a local |app| variable declared in the scope of the onload function as well as the global |app_| you\u0027re assigning here? I don\u0027t see you using window.app_ anywhere (a similarly named app_ in the background page does seem to be used), but maybe I\u0027m missing something?",
+      "revId": "7168a0785cb0bee8ed646af85ca43b0fbc2e5700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16295785_02501a43",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-07-31T16:41:35Z",
+      "side": 1,
+      "message": "That\u0027s there for js console based debugging.  I\u0027ve added a comment explaining it.\n\nI also renamed window.app_ to window.app on the background page (and updated the comment), since that\u0027s now more than just a console debugging thing.",
+      "parentUuid": "16295785_4e4bf3e9",
       "revId": "7168a0785cb0bee8ed646af85ca43b0fbc2e5700",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
