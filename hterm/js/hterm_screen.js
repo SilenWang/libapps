@@ -476,12 +476,14 @@ hterm.Screen.prototype.insertString = function(str) {
     // color would be visible on whitespace, so we can't use one of those
     // spans to hold the text.
     if (!(this.textAttributes.underline || this.textAttributes.background ||
+          this.textAttributes.extraClass ||
           this.textAttributes.wcNode)) {
       // Best case scenario, we can just pretend the spaces were part of the
       // original string.
       str = ws + str;
     } else if (cursorNode.nodeType == 3 ||
                !(cursorNode.wcNode ||
+                 cursorNode.extraClass ||
                  cursorNode.style.textDecoration ||
                  cursorNode.style.backgroundColor)) {
       // Second best case, the current node is able to hold the whitespace.
