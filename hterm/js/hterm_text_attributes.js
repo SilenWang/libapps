@@ -40,6 +40,7 @@ hterm.TextAttributes = function(document) {
   this.inverse = false;
   this.invisible = false;
   this.wcNode = false;
+  this.extraClass = "";
 
   this.colorPalette = null;
   this.resetColorPalette();
@@ -131,6 +132,7 @@ hterm.TextAttributes.prototype.isDefault = function() {
           !this.underline &&
           !this.inverse &&
           !this.invisible &&
+          !this.extraClass &&
           !this.wcNode);
 };
 
@@ -183,6 +185,11 @@ hterm.TextAttributes.prototype.createContainer = function(opt_textContent) {
     span.wcNode = true;
   }
 
+  if (this.extraClass) {
+    span.className += " " + this.extraClass;
+    span.extraClass = this.extraClass;
+  }
+
   if (opt_textContent)
     span.textContent = opt_textContent;
 
@@ -211,6 +218,7 @@ hterm.TextAttributes.prototype.matchesContainer = function(obj) {
   // We don't want to put multiple wide characters in a wcNode. See the comment
   // in createContainer.
   return (!(this.wcNode || obj.wcNode) &&
+          !(this.extraClass || obj.extraClass) &&
           this.foreground == style.color &&
           this.background == style.backgroundColor &&
           (this.enableBold && this.bold) == !!style.fontWeight &&
