@@ -644,7 +644,8 @@ hterm.ScrollPort.prototype.measureCharacterSize = function(opt_weight) {
   // We add one to the height here to compensate, and have to add a bottom
   // border to text with a background color over in text_attributes.js.
   var size = new hterm.Size(rulerSize.width / this.ruler_.textContent.length,
-                            rulerSize.height + 1);
+                            rulerSize.height);
+  if (!hterm.disableUnderscoreFix) size.height++;
 
   this.ruler_.appendChild(this.rulerBaseline_);
   size.baseline = this.rulerBaseline_.offsetTop;
