@@ -639,8 +639,9 @@ hterm.ScrollPort.prototype.measureCharacterSize = function(opt_weight) {
   // In some fonts, underscores actually show up below the reported height.
   // We add one to the height here to compensate, and have to add a bottom
   // border to text with a background color over in text_attributes.js.
-  var size = new hterm.Size(rulerSize.width / this.ruler_.textContent.length,
-                            rulerSize.height + 1);
+  if (!hterm.disableUnderscoreFix)
+    var size = new hterm.Size(rulerSize.width / this.ruler_.textContent.length,
+                              rulerSize.height + 1);
 
   this.ruler_.appendChild(this.rulerBaseline_);
   size.baseline = this.rulerBaseline_.offsetTop;
