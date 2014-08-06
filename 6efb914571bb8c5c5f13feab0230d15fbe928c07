@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3692db12_d4167024",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-08-06T23:58:54Z",
+      "side": 1,
+      "message": "Please drop the parenthetical :)",
+      "revId": "6efb914571bb8c5c5f13feab0230d15fbe928c07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16f157a2_2e5f4722",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-08-06T23:58:54Z",
+      "side": 1,
+      "message": "It\u0027s sort of a hack to just comment out this one line and let firefox win the battle for keycode 173.  This keyboard map code needs some refactoring to handle cross browser and cross keyboard locale issues.\n\nIn the mean time, it turns out MUTE/VOL-/VOL+ are trapped by the Chrome OS window manager these days.\n\nRather than leave in commented code, please say something like...\n\n  // 173 MUTE, 174 VOL-, and 175 VOL+ are trapped by the Chrome OS window manager, so we\u0027ll never see them.\n\nand remove the code.",
+      "revId": "6efb914571bb8c5c5f13feab0230d15fbe928c07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
