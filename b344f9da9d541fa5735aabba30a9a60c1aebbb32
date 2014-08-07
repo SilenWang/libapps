@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "360c9b77_63b16acd",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-08-07T15:46:16Z",
+      "side": 1,
+      "message": "Thanks, one last nit.  We use /** ... */ for js doc and // for internal comments.  /* ... */ isn\u0027t used.  Please change to //.",
+      "revId": "b344f9da9d541fa5735aabba30a9a60c1aebbb32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
