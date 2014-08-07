@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16f157a2_0e1feb50",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-08-07T00:05:22Z",
+      "side": 1,
+      "message": "Boolean flags should always be positive to avoid double negatives, so hterm.enableUnderscoreFix, defaulted to true.\n\nThere should also be a newline before `size.height++;`\n\nAnd ideally this would be an instance property of hterm.Terminal, passed on to the scrollport instance.",
+      "revId": "c3bbc3d3def791237d2bff7207bf469b79235d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
