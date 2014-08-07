@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96b467df_bd6febc4",
+        "filename": "hterm/js/hterm_text_attributes.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1114615
+      },
+      "writtenOn": "2014-08-07T22:32:47Z",
+      "side": 1,
+      "message": "oh god what is this im not good with computers",
+      "revId": "1289a7cd5b416db0a5717da9dab7ebeed5334fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
