@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6dbe336_57a79492",
+        "filename": "hterm/js/hterm_text_attributes.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-08-07T23:41:35Z",
+      "side": 1,
+      "message": "tileData and null for no-value, please.",
+      "revId": "d108c888249aed0966b78bc04f98a387a2b3812b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6dbe336_1787cc01",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 2355,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-08-07T23:41:35Z",
+      "side": 1,
+      "message": "Newline before the return here and below please.",
+      "revId": "d108c888249aed0966b78bc04f98a387a2b3812b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
