@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6ca4b8f_53b8a4c6",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1002815
+      },
+      "writtenOn": "2014-08-11T18:40:12Z",
+      "side": 1,
+      "message": "don\u0027t you want that dot taken literally? Thus \\\\.",
+      "revId": "bf29ca5e06913b06793e31790ecb781d0a3dfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
