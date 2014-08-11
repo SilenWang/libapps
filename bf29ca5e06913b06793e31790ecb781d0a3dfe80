@@ -16,6 +16,24 @@
       "revId": "bf29ca5e06913b06793e31790ecb781d0a3dfe80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76ea93f0_d715b418",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-08-11T20:41:13Z",
+      "side": 1,
+      "message": "Dots are always taken literally inside a character class.",
+      "parentUuid": "b6ca4b8f_53b8a4c6",
+      "revId": "bf29ca5e06913b06793e31790ecb781d0a3dfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
