@@ -335,8 +335,10 @@ nassh.CommandInstance.prototype.removeKnownHostByIndex = function(index) {
 };
 
 nassh.CommandInstance.prototype.promptForDestination_ = function(opt_default) {
+  var connectURL = '/html/nassh_connect_dialog.html';
+  if(nassh.v2) connectURL = chrome.runtime.getURL('/html/nassh_connect_dialog');
   var connectDialog = this.io.createFrame(
-      lib.f.getURL('/html/nassh_connect_dialog.html'), null);
+      lib.f.getURL(connectURL), null);
 
   connectDialog.onMessage = function(event) {
     event.data.argv.unshift(connectDialog);
