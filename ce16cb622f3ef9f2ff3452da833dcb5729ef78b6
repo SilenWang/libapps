@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7637f3c3_3e7d1d37",
+        "filename": "nassh/manifest_v2.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-08-18T20:31:32Z",
+      "side": 1,
+      "message": "How soon till we\u0027re on the new socket API?  I\u0027d prefer to have a new ID for this.",
+      "revId": "ce16cb622f3ef9f2ff3452da833dcb5729ef78b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7637f3c3_de6ec17b",
+        "filename": "nassh/manifest_v2.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-08-18T20:31:32Z",
+      "side": 1,
+      "message": "Let\u0027s call this \"Secure Shell 2 (tot)\"",
+      "revId": "ce16cb622f3ef9f2ff3452da833dcb5729ef78b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7637f3c3_fe738564",
+        "filename": "nassh/manifest_v2.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-08-18T20:31:32Z",
+      "side": 1,
+      "message": "\"2.0.1\"",
+      "revId": "ce16cb622f3ef9f2ff3452da833dcb5729ef78b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
