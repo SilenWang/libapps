@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1626b79c_009b9a62",
+        "filename": "nassh/manifest_v2.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001508
+      },
+      "writtenOn": "2014-08-18T18:17:27Z",
+      "side": 1,
+      "message": "I\u0027m not sure if we need this offline_enabled line.\n\nFor background, this is a way that we added of letting apps declare that when the OS has no network connectivity, the app is still usable. So on the chrome://apps page, apps that *haven\u0027t* indicated they are available offline will have their icon show greyed out, but ones that have it will still show up in regular color. \n\nFor v2 apps, I can\u0027t remember if we just presumed that they are always available offline. You might try a quick test of removing this from the manifest, disabling your network connection, and then seeing if the icon gets greyed out or not.",
+      "revId": "f215c0224d218b341fd77b78ca965dff9669ce21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
