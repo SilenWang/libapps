@@ -97,21 +97,25 @@ nassh.ConnectDialog.prototype.onPreferencesReady_ = function() {
     // Just one profile record?  It's the "New..." profile, focus the form.
     this.$f('description').focus();
 
+    self.shortcutList_.setActiveIndex(profileIndex);
+    self.setCurrentProfileRecord(self.profileList_[profileIndex]);
+    nassh.getFileSystem(self.onFileSystemFound_.bind(self));
+
   } else {
     this.shortcutList_.focus();
 
-    var lastProfileId = window.localStorage.getItem(
-        '/nassh/connectDialog/lastProfileId');
+    var self = this;
+    chrome.storage.local.get('/nassh/connectDialog/lastProfileId', function(items) {
+      var lastProfileId = items['/nassh/connectDialog/lastProfileId'];
+      if (lastProfileId)
+        profileIndex = Math.max(0, self.getProfileIndex_(lastProfileId));
 
-    if (lastProfileId)
-      profileIndex = Math.max(0, this.getProfileIndex_(lastProfileId));
+      self.shortcutList_.setActiveIndex(profileIndex);
+      self.setCurrentProfileRecord(self.profileList_[profileIndex]);
+      nassh.getFileSystem(self.onFileSystemFound_.bind(self));
+    });
+    return;
   }
-
-  this.shortcutList_.setActiveIndex(profileIndex);
-  // The shortcut list will eventually do this async, but we want it now...
-  this.setCurrentProfileRecord(this.profileList_[profileIndex]);
-
-  nassh.getFileSystem(this.onFileSystemFound_.bind(this));
 };
 
 /**
@@ -375,8 +379,8 @@ nassh.ConnectDialog.prototype.connect = function(name, argv) {
   this.maybeCopyPlaceholders_();
   this.save();
 
-  window.localStorage.setItem('/nassh/connectDialog/lastProfileId',
-                              this.currentProfileRecord_.id);
+  var items = { '/nassh/connectDialog/lastProfileId': this.currentProfileRecord_.id };
+  chrome.storage.local.set(items);
 
   if (this.form_.checkValidity())
     this.postMessage('connectToProfile', [this.currentProfileRecord_.id]);
