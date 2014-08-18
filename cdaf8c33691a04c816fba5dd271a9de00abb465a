@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7637f3c3_b2b78174",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-08-18T21:36:25Z",
+      "side": 1,
+      "message": "keyPair sounds like something from asymmetric crypto land.  The chrome documentation calls it \"items\", let\u0027s just go with that.",
+      "revId": "cdaf8c33691a04c816fba5dd271a9de00abb465a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b31a5d65_53f82459",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-08-18T21:36:25Z",
+      "side": 1,
+      "message": "No need to do this again.",
+      "revId": "cdaf8c33691a04c816fba5dd271a9de00abb465a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7637f3c3_52a9e50f",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-08-18T21:36:25Z",
+      "side": 1,
+      "message": "Use an object literal here instead please.",
+      "revId": "cdaf8c33691a04c816fba5dd271a9de00abb465a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
