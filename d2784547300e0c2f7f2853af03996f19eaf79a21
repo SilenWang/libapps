@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3344ad56_490ac588",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-08-19T20:53:20Z",
+      "side": 1,
+      "message": "Trailing whitespace.",
+      "revId": "d2784547300e0c2f7f2853af03996f19eaf79a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3344ad56_e9205900",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-08-19T20:53:20Z",
+      "side": 1,
+      "message": "No harm in doing this unconditionally.",
+      "revId": "d2784547300e0c2f7f2853af03996f19eaf79a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
