@@ -258,17 +258,20 @@ hterm.TextAttributes.prototype.syncColors = function() {
   var defaultForeground = this.DEFAULT_COLOR;
   var defaultBackground = this.DEFAULT_COLOR;
 
+  if (this.enableBoldAsBright && this.bold) {
+    if (foregroundIndex != null)
+      foregroundIndex = getBrightIndex(foregroundIndex);
+    else
+      // Turn "gray" (colorless) into white.
+      foregroundIndex = getBrightIndex(7);
+  }
+
   if (this.inverse) {
     foregroundIndex = this.backgroundIndex;
     backgroundIndex = this.foregroundIndex;
     // We can't inherit the container's color anymore.
     defaultForeground = this.defaultBackground;
     defaultBackground = this.defaultForeground;
-  }
-
-  if (this.enableBoldAsBright && this.bold) {
-    if (foregroundIndex != null)
-      foregroundIndex = getBrightIndex(foregroundIndex);
   }
 
   if (this.invisible)
