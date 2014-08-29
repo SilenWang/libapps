@@ -624,8 +624,14 @@ nassh.CommandInstance.prototype.exit = function(code) {
       this.reconnect(document.location.hash.substr(1));
 
     if (ch == 'c' || ch == '\x12' /* ctrl-r */) {
-      document.location.hash = '';
-      document.location.reload();
+      if (!nassh.v2) {
+        document.location.hash = '';
+        document.location.reload();
+      } else {
+        chrome.runtime.getBackgroundPage(function(bgPage) {
+          bgPage.reloadWindow(chrome.app.window.current());
+        });
+      }
       return;
     }
 
