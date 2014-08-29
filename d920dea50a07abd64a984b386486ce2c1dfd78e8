@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13a1690c_aea3b79f",
+        "filename": "nassh/js/nassh_app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002730
+      },
+      "writtenOn": "2014-08-29T23:23:10Z",
+      "side": 1,
+      "message": "Why 800/500? If there isn\u0027t a specific reason, let\u0027s go with either a more common ratio (2:1 or 3:2), or else something resembling a common monitor resolution (800x480).",
+      "revId": "d920dea50a07abd64a984b386486ce2c1dfd78e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3a7bd22_6bc54171",
+        "filename": "nassh/js/nassh_background.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002730
+      },
+      "writtenOn": "2014-08-29T23:23:10Z",
+      "side": 1,
+      "message": "No trailing whitespace",
+      "revId": "d920dea50a07abd64a984b386486ce2c1dfd78e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13a1690c_f125a232",
+        "filename": "nassh/js/nassh_background.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002730
+      },
+      "writtenOn": "2014-08-29T23:23:10Z",
+      "side": 1,
+      "message": "This line is mysterious. How about a comment explaining why we do it?",
+      "revId": "d920dea50a07abd64a984b386486ce2c1dfd78e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3a7bd22_2e534750",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1002730
+      },
+      "writtenOn": "2014-08-29T23:23:10Z",
+      "side": 1,
+      "message": "Prefer spelling out variable names (https://google-styleguide.googlecode.com/svn/trunk/javascriptguide.xml?showone\u003dNaming#Naming).",
+      "revId": "d920dea50a07abd64a984b386486ce2c1dfd78e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
