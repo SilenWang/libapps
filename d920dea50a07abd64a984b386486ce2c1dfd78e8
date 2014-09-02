@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "b395fdbe_559f0c82",
+        "filename": "nassh/js/nassh_background.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-09-02T16:40:20Z",
+      "side": 1,
+      "message": "Whitespace here too.",
+      "revId": "d920dea50a07abd64a984b386486ce2c1dfd78e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13a1690c_f125a232",
         "filename": "nassh/js/nassh_background.js",
         "patchSetId": 1
