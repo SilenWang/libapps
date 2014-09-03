@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f04e8b81_f9249f16",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 2835,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-09-03T20:42:34Z",
+      "side": 1,
+      "message": "This should probably go between the var and the if, since we\u0027re never going to want to munge the bracketed paste escape sequences.  (Also your indentation is off.)",
+      "revId": "493d1a54c8d66ad0c2e51b9153a4dc19cb35a44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
