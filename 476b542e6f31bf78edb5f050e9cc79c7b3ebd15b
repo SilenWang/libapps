@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f04e8b81_ff723f1e",
+        "filename": "nassh/js/nassh_background.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-09-03T22:14:20Z",
+      "side": 1,
+      "message": "80 columns",
+      "revId": "476b542e6f31bf78edb5f050e9cc79c7b3ebd15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50583741_97ba0ea2",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-09-03T22:14:20Z",
+      "side": 1,
+      "message": "Let\u0027s put this entire if .. else block in nassh.js in a function called nassh.reloadWindow().",
+      "revId": "476b542e6f31bf78edb5f050e9cc79c7b3ebd15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50583741_17c85e33",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-09-03T22:14:20Z",
+      "side": 1,
+      "message": "...and include the reloadWindow function inline here.",
+      "revId": "476b542e6f31bf78edb5f050e9cc79c7b3ebd15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f04e8b81_df378315",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-09-03T22:14:20Z",
+      "side": 1,
+      "message": "looks like you\u0027ll end up calling lib.init() twice.\n\nLets run this getBackgroundPage block regardless of nassh.v2, and make only the onUpdateAvailable registration contingent on the v2 flag.",
+      "revId": "476b542e6f31bf78edb5f050e9cc79c7b3ebd15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
