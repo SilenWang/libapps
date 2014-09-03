@@ -2832,6 +2832,7 @@ hterm.Terminal.prototype.onPaste_ = function(e) {
   var data = e.text.replace(/\n/mg, '\r');
   if (this.options_.bracketedPaste)
     data = '\x1b[200~' + data + '\x1b[201~';
+    data = this.keyboard.encode(data);
 
   this.io.sendString(data);
 };
