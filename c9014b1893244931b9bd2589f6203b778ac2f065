@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f38bf5a0_ecc13313",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-09-03T19:29:01Z",
+      "side": 1,
+      "message": "Do we ever disable this button?",
+      "revId": "c9014b1893244931b9bd2589f6203b778ac2f065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
