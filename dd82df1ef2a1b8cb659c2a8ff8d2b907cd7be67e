@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30e023af_7850d51d",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-09-04T19:48:33Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this check if (!nassh.v2) as well?",
+      "revId": "dd82df1ef2a1b8cb659c2a8ff8d2b907cd7be67e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
