@@ -274,10 +274,23 @@ hterm.TextAttributes.prototype.syncColors = function() {
   if (this.invisible)
     foregroundIndex = backgroundIndex;
 
-  this.foreground = ((foregroundIndex == null) ? defaultForeground :
-                     this.colorPalette[foregroundIndex]);
-  this.background = ((backgroundIndex == null) ? defaultBackground :
-                     this.colorPalette[backgroundIndex]);
+  if (foregroundIndex == null) {
+    this.foreground = defaultForeground;
+  } else if (foregroundIndex < this.colorPalette.length) {
+    this.foreground = this.colorPalette[foregroundIndex];
+  } else {
+    var c = foregroundIndex - this.colorPalette.length;
+    this.foreground = '#' + ('000000' + c.toString(16)).slice(-6);
+  }
+
+  if (backgroundIndex == null) {
+    this.background = defaultBackground;
+  } else if (backgroundIndex < this.colorPalette.length) {
+    this.background = this.colorPalette[backgroundIndex];
+  } else {
+    var c = backgroundIndex - this.colorPalette.length;
+    this.background = '#' + ('000000' + c.toString(16)).slice(-6);
+  }
 };
 
 /**
