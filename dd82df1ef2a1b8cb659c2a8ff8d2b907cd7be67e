@@ -16,6 +16,24 @@
       "revId": "dd82df1ef2a1b8cb659c2a8ff8d2b907cd7be67e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50dbd705_569604fd",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115384
+      },
+      "writtenOn": "2014-09-04T19:50:07Z",
+      "side": 1,
+      "message": "Of course, overlooked it.",
+      "parentUuid": "30e023af_7850d51d",
+      "revId": "dd82df1ef2a1b8cb659c2a8ff8d2b907cd7be67e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
