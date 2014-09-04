@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10807fc3_1368836d",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-09-04T19:52:50Z",
+      "side": 1,
+      "message": "trailing whitespace.",
+      "revId": "1019abc0c61a79413b3760bdb78653a0335688f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
