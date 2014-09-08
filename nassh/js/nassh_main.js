@@ -28,10 +28,21 @@ window.onload = function() {
     var terminal = new hterm.Terminal(profileName);
     terminal.decorate(document.querySelector('#terminal'));
     terminal.onTerminalReady = function() {
-        terminal.setCursorPosition(0, 0);
-        terminal.setCursorVisible(true);
-        terminal.runCommandClass(nassh.CommandInstance,
-                                 document.location.hash.substr(1));
+      //Intercepts calls to onCtrlN in hterm and opens a new v2 app window
+      if (nassh.v2) {
+        term_.keyboard.keyMap.keyDefs[78].control = function() {
+          chrome.app.window.create('/html/nassh.html', {
+            'bounds': {
+              'width': 900,
+              'height': 600
+            },
+          });
+        }
+      }
+      terminal.setCursorPosition(0, 0);
+      terminal.setCursorVisible(true);
+      terminal.runCommandClass(nassh.CommandInstance,
+                               document.location.hash.substr(1));
     };
 
     // Useful for console debugging.
