@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0b427fe_c514f0da",
+        "filename": "hterm/js/hterm_text_attributes.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-09-16T17:57:45Z",
+      "side": 1,
+      "message": "Missing braces.",
+      "revId": "3424032d4d3c6a3e4a3f94744118bebbbdcc3d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
