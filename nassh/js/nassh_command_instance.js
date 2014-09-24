@@ -1,6 +1,10 @@
 // Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
+// ver 6 Chrome 64 Bit contributed by EFB @ sysV.com  enhanced format ssh://name@[ipv4oripv6.domain]:port&opt=xxx....
+//    Example-1 IPv6: chrome-extension://pnhechapfaindjhompbnflcldabbghjo/html/nassh.html#ssh://goofy@[fd00::5426:5fdf:fe74:2f50]:22&argstr=-D%201080
+//      Connect to IPv6 IP address on port 20 and pass ssh the args "-D 1080" to act as a proxy
+//    Example-2 IPv4: chrome-extension://pnhechapfaindjhompbnflcldabbghjo/html/nassh.html#ssh://goofy@192.168.1.1:22
 
 'use strict';
 
@@ -407,28 +411,82 @@ nassh.CommandInstance.prototype.connectToDestination = function(destination) {
     return true;
   }
 
-  var ary = destination.match(
-      /^([^@]+)@([^:@]+)(?::(\d+))?(?:@([^:]+)(?::(\d+))?)?$/);
+  var relayOptions = '';
+  var username = '';
+  var hostname = '';
+  var port = '';
+  var argstr = '';
+  var ary = destination.match(/^(ssh:\/\/)([^@]+)@([^@]+)$/);
 
-  if (!ary)
-    return false;
+  if(ary) { // Try enhanced format ssh://name@[ipv4oripv6.domain]:port&opt=xxx....
+    // Skip ssh:// protocol marker
+    username = ary[2];
+    hostname = ary[3];
+    // Check hostname for [] ipv6 -6 and port and & argstr
+    var url_args = hostname.split("&"); 
+    hostname = url_args[0]; // Split Off var length args
+    var host_port = hostname.match(/^\[([^\]]+)\](?::?(\d*))$/);
+    if(host_port) { // [Ipv6 host] + opt port
+        hostname = host_port[1]; // Hostname may contain ::
+        port = host_port[2]; // May be Blank
+        argstr = '-6'; // IPv6 protocol
+    }else{ // ipv4 + opt port
+        host_port = hostname.match(/^([^:]+)(?::?(\d*))$/);
+        if(!host_port)
+          return false;
+        hostname = host_port[1]; // Hostname may NOT contain :: but may have .
+        port = host_port[2]; // May be Blank
+    }
+    // Note index 0 is host - already processed above
+    for(var i = 1; i < url_args.length; i++) {
+        var arg = url_args[i];
+        var name_val = arg.match(/^([^=]+)=(.*)$/);
+        if(!name_val) {
+            alert("Ignoring INVALID arg:" + arg);
+            continue;
+        }else{
+            name_val[2] = decodeURIComponent(name_val[2]); // Replace %20 with SPACE etc..
+            // alert("DEBUG: Processing arg: " + arg + " name: " + name_val[1] + " value: " + name_val[2]);
+        }
+        // FIX_ME url encoding? %XX
+        switch(name_val[1]) {
+            case "argstr":
+                // Append to possible -6 above
+                argstr = argstr + " " + name_val[2];
+                argstr = argstr.trim();
+                break;
+            case "proxy":
+                // eg. --proxy-host=xxx --proxy-port=22
+                relayOptions = name_val[2];
+                break;
+            default:
+                alert("Ignoring unknown option: " + arg);
+                break;
+        }
+    }
+  }else{ // Original
+      ary = destination.match(/^([^@]+)@([^:@]+)(?::(\d+))?(?:@([^:]+)(?::(\d+))?)?$/);
+      if (!ary)
+        return false;
+      username = ary[1];
+      hostname = ary[2];
+      port = ary[3];
+      if (ary[4]) {
+        relayOptions = '--proxy-host=' + ary[4];
+        if (ary[5])
+          relayOptions += ' --proxy-port=' + ary[5];
+      }
+  }
 
   // We have to set the url here rather than in connectToArgString, because
   // some callers may come directly to connectToDestination.
   document.location.hash = destination;
-
-  var relayOptions = '';
-  if (ary[4]) {
-    relayOptions = '--proxy-host=' + ary[4];
-
-    if (ary[5])
-      relayOptions += ' --proxy-port=' + ary[5];
-  }
-
+  // alert("DEBUG: SSH using destination: " + destination + " username: " + username + " hostname: " + hostname + " port: " + port + " argstr: " + argstr + " relayOptions: " + relayOptions);
   return this.connectTo({
-      username: ary[1],
-      hostname: ary[2],
-      port: ary[3],
+      username: username,
+      hostname: hostname,
+      port: port,
+      argstr: argstr,
       relayOptions: relayOptions
   });
 };
@@ -527,7 +585,6 @@ nassh.CommandInstance.prototype.connectTo = function(params) {
   this.initPlugin_(function() {
       if (!nassh.v2)
         window.onbeforeunload = self.onBeforeUnload_.bind(self);
-
       self.sendToPlugin_('startSession', [argv]);
     });
 
