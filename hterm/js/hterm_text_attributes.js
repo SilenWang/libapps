@@ -24,6 +24,8 @@ hterm.TextAttributes = function(document) {
   this.document_ = document;
   this.foregroundIndex = null;
   this.backgroundIndex = null;
+  this.foregroundTrueColor = false;
+  this.backgroundTrueColor = false;
 
   // These properties cache the value in the color table, but foregroundIndex
   // and backgroundIndex contain the canonical values.
@@ -100,6 +102,8 @@ hterm.TextAttributes.prototype.clone = function() {
 hterm.TextAttributes.prototype.reset = function() {
   this.foregroundIndex = null;
   this.backgroundIndex = null;
+  this.foregroundTrueColor = false;
+  this.backgroundTrueColor = false;
   this.foreground = this.DEFAULT_COLOR;
   this.background = this.DEFAULT_COLOR;
   this.bold = false;
@@ -127,6 +131,8 @@ hterm.TextAttributes.prototype.resetColorPalette = function() {
 hterm.TextAttributes.prototype.isDefault = function() {
   return (this.foregroundIndex == null &&
           this.backgroundIndex == null &&
+          !this.foregroundTrueColor &&
+          !this.backgroundTrueColor &&
           !this.bold &&
           !this.italic &&
           !this.blink &&
@@ -257,10 +263,14 @@ hterm.TextAttributes.prototype.syncColors = function() {
   var backgroundIndex = this.backgroundIndex;
   var defaultForeground = this.DEFAULT_COLOR;
   var defaultBackground = this.DEFAULT_COLOR;
+  var foregroundTrueColor = this.foregroundTrueColor;
+  var backgroundTrueColor = this.backgroundTrueColor;
 
   if (this.inverse) {
     foregroundIndex = this.backgroundIndex;
     backgroundIndex = this.foregroundIndex;
+    foregroundTrueColor = this.backgroundTrueColor;
+    backgroundTrueColor = this.foregroundTrueColor;
     // We can't inherit the container's color anymore.
     defaultForeground = this.defaultBackground;
     defaultBackground = this.defaultForeground;
@@ -274,10 +284,15 @@ hterm.TextAttributes.prototype.syncColors = function() {
   if (this.invisible)
     foregroundIndex = backgroundIndex;
 
-  this.foreground = ((foregroundIndex == null) ? defaultForeground :
-                     this.colorPalette[foregroundIndex]);
-  this.background = ((backgroundIndex == null) ? defaultBackground :
-                     this.colorPalette[backgroundIndex]);
+  // If not true colors, then retrieve colors from palette, if applicable
+  if(!foregroundTrueColor) {
+    this.foreground = ((foregroundIndex == null) ? defaultForeground :
+        this.colorPalette[foregroundIndex]);
+  }
+  if(!backgroundTrueColor) {
+    this.background = ((backgroundIndex == null) ? defaultBackground :
+        this.colorPalette[backgroundIndex]);
+  }
 };
 
 /**
