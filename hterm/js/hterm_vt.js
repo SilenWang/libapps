@@ -1985,6 +1985,10 @@ hterm.VT.CSI['?l'] = function(parseState) {
  *  38 ; 5 ; P Set foreground color to P.
  *  48 ; 5 ; P Set background color to P.
  *
+ *  For true color (24-bit) support, the following apply.
+ *  38 ; 2 ; R ; G ; B Set foreground color to rgb(R,G,B)
+ *  48 ; 2 ; R ; G ; B Set background color to rgb(R,G,B)
+ *
  * Note that most terminals consider "bold" to be "bold and bright".  In
  * some documents the bold state is even referred to as bright.  We interpret
  * bold as bold-bright here too, but only when the "bold" setting comes before
@@ -1996,6 +2000,16 @@ hterm.VT.CSI['m'] = function(parseState) {
       return null;
 
     return parseState.iarg(i + 2, 0);
+  }
+
+  function getTrueColor(i) {
+    if (parseState.args.length < i + 5 || parseState.args[i + 1] != '2')
+      return null;
+    var r = parseState.iarg(i + 2, 0);
+    var g = parseState.iarg(i + 3, 0);
+    var b = parseState.iarg(i + 4, 0);
+
+    return 'rgb('+r+','+g+','+b+')';
   }
 
   var attrs = this.terminal.getTextAttributes();
@@ -2044,16 +2058,27 @@ hterm.VT.CSI['m'] = function(parseState) {
         attrs.foregroundIndex = arg - 30;
 
       } else if (arg == 38) {
-        var c = get256(i);
-        if (c == null)
-          break;
+        // First check for true color definition
+        var true_color = getTrueColor(i);
+        if(true_color != null ) {
+          attrs.foregroundTrueColor = true;
+          attrs.foreground = true_color;
 
-        i += 2;
+          i += 5;
+        } else {
+          attrs.foregroundTrueColor = false;
+          // Check for 256 color
+          var c = get256(i);
+          if (c == null)
+            break;
 
-        if (c >= attrs.colorPalette.length)
-          continue;
+          i += 2;
 
-        attrs.foregroundIndex = c;
+          if (c >= attrs.colorPalette.length)
+            continue;
+
+          attrs.foregroundIndex = c;
+        }
 
       } else if (arg == 39) {
         attrs.foregroundIndex = null;
@@ -2062,16 +2087,28 @@ hterm.VT.CSI['m'] = function(parseState) {
         attrs.backgroundIndex = arg - 40;
 
       } else if (arg == 48) {
-        var c = get256(i);
-        if (c == null)
-          break;
+        // First check for true color definition
+        var true_color = getTrueColor(i);
+        if(true_color != null ) {
+          attrs.backgroundTrueColor = true;
+          attrs.background = true_color;
 
-        i += 2;
+          i += 5;
+        } else {
+          attrs.backgroundTrueColor = false;
+          // Check for 256 color
 
-        if (c >= attrs.colorPalette.length)
-          continue;
+          var c = get256(i);
+          if (c == null)
+            break;
 
-        attrs.backgroundIndex = c;
+          i += 2;
+
+          if (c >= attrs.colorPalette.length)
+            continue;
+
+          attrs.backgroundIndex = c;
+        }
       } else {
         attrs.backgroundIndex = null;
       }
