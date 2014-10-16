@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90ee3033_2207d03e",
+        "filename": "hterm/js/hterm_text_attributes.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-10-16T16:51:44Z",
+      "side": 1,
+      "message": "Adding two more flags to the four current-color related properties \nwe already have seems messy.\n\nLet\u0027s combine the ideas from Edoardo and your patches by renaming foregroundIndex/backgroundIndex to foregroundSource/backgroundSource.\n\nIf the fore/back color was set as a true-color, the value of fore/backgroundSource is the string \u0027rgb\u0027 (which we\u0027d refer to via a SRC_RGB constant) and this.foreground or this.background contains the color.\n\nIf the fore/back color was set as a palette index, then fore/backgroundSource contains an integer palette index.\n\nAfter this change, foregroundSource and backgroundSource should take \u0027rgb\u0027 as their default value, in place of null, and comments that reference \"foregroundIndex\" and \"backgroundIndex\" should be fixed up.",
+      "revId": "8a19944ec9699c2e87fe168e9010f57295dd5268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0e42853_f52c8089",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 2012,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-10-16T16:51:44Z",
+      "side": 1,
+      "message": "Spaces around operators please,\n\n  return \u0027rgb(\u0027 + \u0027 r + ...",
+      "revId": "8a19944ec9699c2e87fe168e9010f57295dd5268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70f37c1b_9ec39d15",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-10-16T16:51:44Z",
+      "side": 1,
+      "message": "s/true_color/trueColor/",
+      "revId": "8a19944ec9699c2e87fe168e9010f57295dd5268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70f37c1b_fec8e132",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 2063,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-10-16T16:51:44Z",
+      "side": 1,
+      "message": "space before open paren, no space before the close paren.",
+      "revId": "8a19944ec9699c2e87fe168e9010f57295dd5268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90ee3033_622f18a9",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-10-16T16:51:44Z",
+      "side": 1,
+      "message": "space fixups here too.",
+      "revId": "8a19944ec9699c2e87fe168e9010f57295dd5268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
