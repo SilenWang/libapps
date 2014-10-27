@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5d6dada_60ed7c4d",
+        "filename": "hterm/js/hterm_text_attributes.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2014-10-27T16:13:38Z",
+      "side": 1,
+      "message": "The fix is hiding in this line, s/defaultForeground/defaultBackground/",
+      "revId": "9f90ec7b56fd0248ba748ec1b408a14d6b52f5bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
