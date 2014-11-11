@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a4f777e_d3853767",
+        "filename": "nassh/doc/changelog.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1120214
+      },
+      "writtenOn": "2014-11-11T21:59:42Z",
+      "side": 1,
+      "message": "Should we mention -A when --config\u003dgoogle?",
+      "revId": "85b71d6a17aabeaa979ee9d4eb090db553461402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
