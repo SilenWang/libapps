@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57ae7766_86d44ac3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-01-28T20:35:40Z",
+      "side": 1,
+      "message": "Commit message should start with a short summary (\u003c70 chars), followed by a blank line and then the longer form description.",
+      "revId": "9016788abb284714690e2e5101e04e236d9746ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97b46fb1_2b3be5fb",
+        "filename": "libdot/js/lib_f.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-01-28T20:35:40Z",
+      "side": 1,
+      "message": "I can\u0027t tell for sure from this new diff UI, but I think there may be a trailing space here.",
+      "revId": "9016788abb284714690e2e5101e04e236d9746ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
