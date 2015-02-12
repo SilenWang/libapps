@@ -379,6 +379,7 @@ nassh.ConnectDialog.prototype.save = function() {
  * Save any changes and connect if the form validates.
  */
 nassh.ConnectDialog.prototype.connect = function(name, argv) {
+  _gaq.push(['_trackEvent', 'connect', 'clicked']);
   this.maybeCopyPlaceholders_();
   this.save();
 
