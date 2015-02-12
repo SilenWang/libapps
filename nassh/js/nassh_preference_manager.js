@@ -24,6 +24,10 @@ nassh.PreferenceManager = function(opt_storage) {
     // other apps.
     ['enable-wam', enableWam],
 
+    // Has the user opted in for analytics?  "true" if yes, "false" if no,
+    // and "unknown" if they haven't responded
+    ['analytics-opt', 'unknown'],
+
     // Array of extension ids that are allowed to make wam connections
     // if wam is enabled.
     ['wam-whitelist', ['kofmkpnkfdcaogpcodpmlcpfghkkkoda' /* wash tot */,
