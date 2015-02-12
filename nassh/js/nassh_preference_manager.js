@@ -18,6 +18,13 @@ nassh.PreferenceManager = function(opt_storage) {
   // Wam enabled by default in "Secure Shell (dev)" only.
   var enableWam = (chrome.runtime.id == 'okddffdblfhhnmhodogpojmfkjmhinfp');
 
+  this.definePreferences
+  ([
+    // Has the user opted in for analytics?  true if yes, false if no,
+    // and null if they haven't responded
+    ['analytics-opt-in', null],
+   ]);
+
   this.defineChildren('profile-ids', function(parent, id) {
     return new nassh.ProfilePreferenceManager(parent, id);
   });

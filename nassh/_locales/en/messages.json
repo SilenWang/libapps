@@ -379,10 +379,19 @@
     "description": "Message displayed after a file system is mounted"
   },
 
-
   "ALREADY_MOUNTED_MESSAGE": {
     "message": "File system is already mounted!",
     "description": "Message displayed after an existing file system tries to mount again"
+  },
+
+  "ANALYTICS_MESSAGE": {
+    "message": "Help make Secure Shell better by automatically sending usage statistics to Google?",
+    "description": "Message displayed to ask user if they want to opt-in to sending usage statistics to Google"
+  },
+
+  "ANALYTICS_MESSAGE_PROMPT": {
+    "message": "(Y)es or (N)o?",
+    "description": "Response prompt for ANALYTICS_MESSAGE"
   },
 
   "PREFERENCES_HEADER": {

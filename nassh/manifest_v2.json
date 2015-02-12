@@ -12,6 +12,7 @@
   },
   "description": "Terminal emulator and SSH client.",
   "permissions": [
+    "https://www.google-analytics.com/",
     "clipboardRead",
     "clipboardWrite",
     "notifications",
