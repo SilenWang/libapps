@@ -267,7 +267,7 @@ lib.PreferenceManager.prototype.definePreferences = function(defaults) {
  *     child ids.  It is also used in get/add/remove operations to identify the
  *     list of children to operate on.
  * @param {function} childFactory A function that will be used to generate
- *     instances of these childred.  The factory function will receive the
+ *     instances of these children.  The factory function will receive the
  *     parent lib.PreferenceManager object and a unique id for the new child
  *     preferences.
  */
