@@ -354,6 +354,11 @@
     "description": "Message displayed after a connection closes"
   },
 
+  "ANALYTICS_MESSAGE": {
+    "message": "Help make Secure Shell better by automatically sending usage statistics to Google?\r\n(Y)es, (N)o?",
+    "description": "Message displayed to ask user if they want to opt-in to sending usage statistics to Google"
+  },
+
   "PREFERENCES_HEADER": {
     "message": "Profile Settings",
     "description": "Friendly message shown on options page"

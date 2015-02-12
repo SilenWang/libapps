@@ -55,6 +55,9 @@ nassh.CommandInstance = function(argv) {
 
   // Prevent us from reporting an exit twice.
   this.exited_ = false;
+
+  // Whether or not to track analytics (or null if unknown)
+  this.trackAnalytics_ = null;
 };
 
 /**
@@ -694,9 +697,86 @@ nassh.CommandInstance.prototype.onConnectDialog_.connectToProfile = function(
     dialogFrame, profileID) {
   dialogFrame.close();
 
-  if (!this.connectToProfile(profileID))
-    this.promptForDestination_();
+  // Remove to enable opt-in:
+  this.setAnalyticsOpt_(false);
+
+  if (this.hasOptedAnalytics_()) {
+    if (this.getAnalyticsOpt_()) this.setupTracker_();
+    this.onAdvised_(profileID);
+  } else {
+    this.io.println(nassh.msg('ANALYTICS_MESSAGE'));
+
+    var handleAnalyticsResponse = function(string) {
+      var ch = string.toLowerCase();
+      if (ch == 'y') {
+        this.setAnalyticsOpt_(true);
+        this.trackAppView_('first-time');
+      } else if (ch == 'n') {
+        this.setAnalyticsOpt_(false);
+      } else {
+        this.io.println('(Y)es or (N)o?');
+        this.io.onVTKeystroke = handleAnalyticsResponse;
+        return
+      }
+      this.onAdvised_(profileID);
+    }.bind(this);
+
+    this.io.onVTKeystroke = handleAnalyticsResponse;
+  }
+}
+
+/**
+ * Set the value of analytics opt-in
+ * @param {Bool} optIn
+ */
+nassh.CommandInstance.prototype.setAnalyticsOpt_ = function(optIn) {
+  if (optIn) this.setupTracker_();
+
+  this.prefs_.set('analytics-opt', optIn.toString());
+}
+
+/**
+ * Get the value of analytics opt-in
+ */
+nassh.CommandInstance.prototype.getAnalyticsOpt_ = function() {
+  return this.prefs_.get('analytics-opt') == "true" ? true : false;
+}
+
+/**
+ * Has the user decided to opt-in or not to analytics
+ */
+nassh.CommandInstance.prototype.hasOptedAnalytics_ = function() {
+  return this.prefs_.get('analytics-opt') != "unknown" ? true : false;
+}
+
+/**
+ * Setup the analytics tracker if it has not already been setup.
+ */
+nassh.CommandInstance.prototype.setupTracker_ = function() {
+  if (!window.tracker) {
+    var service = analytics.getService('SecureShell');
+    window.tracker = service.getTracker('UA-59672308-2');
+  }
+}
+
+/**
+ * Fired when connecting to profile, once advised of analytics /
+ * response gathered.
+ */
+nassh.CommandInstance.prototype.onAdvised_ = function(profileID) {
+  this.trackAppView_('connecting');
+  if (!this.connectToProfile(profileID)) this.promptForDestination_();
 };
+
+/**
+ * Track app view if tracking is enabled (user has opted-in).
+ * @param {string} id The id of this view
+ */
+nassh.CommandInstance.prototype.trackAppView_ = function(id) {
+  if (this.getAnalyticsOpt_()) {
+    window.tracker.sendAppView(id);
+  }
+}
 
 /**
  * Plugin message handlers.
