@@ -38,6 +38,10 @@ window.onload = function() {
     window.term_ = terminal;
   }
 
+  var service = analytics.getService('SecureShell');
+  window.tracker = service.getTracker('UA-59672308-2');
+  window.tracker.sendAppView("window.onLoad");
+
   if (!nassh.v2) {
     var onUpdateAvailable = function() {
       updateNotification.style.display = '';

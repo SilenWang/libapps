@@ -15,6 +15,7 @@
   "offline_enabled": true,
   "options_page": "html/nassh_preferences_editor.html",
   "permissions": [
+    "https://www.google-analytics.com/",
     "clipboardRead",
     "clipboardWrite",
     "notifications",
