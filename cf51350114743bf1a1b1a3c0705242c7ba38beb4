@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb4948a5_fbfeaf32",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-02-14T00:19:37Z",
+      "side": 1,
+      "message": "I think this is better off in nassh.CommandInstance, and it\u0027ll have to be contingent on some kind of user acceptance.  We could print some version of the usual \"Would you like to help improve...\" question in the terminal and wait for a y/n from the user as a start.",
+      "revId": "cf51350114743bf1a1b1a3c0705242c7ba38beb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
