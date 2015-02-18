@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b6398c4_5752acd3",
+        "filename": "nassh/js/google-analytics-bundle.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-02-18T20:52:24Z",
+      "side": 1,
+      "message": "This should go in a nassh/third_party directory.",
+      "revId": "4bad846277c8392503215f2ed9be697d89604a7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b6398c4_f73ca05f",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-02-18T20:52:24Z",
+      "side": 1,
+      "message": "These accessors can go away in favor of just testing the preference value.  (See the note about preference types below.)",
+      "revId": "4bad846277c8392503215f2ed9be697d89604a7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb95c8bd_febd5db2",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-02-18T20:52:24Z",
+      "side": 1,
+      "message": "Newline between the if and then, please.",
+      "revId": "4bad846277c8392503215f2ed9be697d89604a7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b6398c4_b7ff8803",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-02-18T20:52:24Z",
+      "side": 1,
+      "message": "This is an awkward control flow.  connectToProfile just sets up analytics, and calls onAdvised_, which does what connectToProfile used to do.\n\nLet\u0027s put this analytics initialization code in its own function with a completion callback as a parameter, and call that from connectToProfile.",
+      "revId": "4bad846277c8392503215f2ed9be697d89604a7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb95c8bd_1ec3e92f",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-02-18T20:52:24Z",
+      "side": 1,
+      "message": "Should be localized.",
+      "revId": "4bad846277c8392503215f2ed9be697d89604a7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b6398c4_d7607c72",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-02-18T20:52:24Z",
+      "side": 1,
+      "message": "Preferences don\u0027t need to be strings.  We already have a convention for tri-state booleans that uses null to indicate the \"default\" state, and true/false for an explicit selection.\n\nI\u0027m not sure these accessors are necessary.",
+      "revId": "4bad846277c8392503215f2ed9be697d89604a7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b993cf9_1fd7674d",
+        "filename": "nassh/js/nassh_preference_manager.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-02-18T20:52:24Z",
+      "side": 1,
+      "message": "Let\u0027s call this \u0027analytics-opt-in\u0027, with a default value of null.",
+      "revId": "4bad846277c8392503215f2ed9be697d89604a7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb95c8bd_5e7bb153",
+        "filename": "nassh/manifest.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-02-18T20:52:24Z",
+      "side": 1,
+      "message": "Is this still required?",
+      "revId": "4bad846277c8392503215f2ed9be697d89604a7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
