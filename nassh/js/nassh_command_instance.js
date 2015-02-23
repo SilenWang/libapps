@@ -407,6 +407,11 @@ nassh.CommandInstance.prototype.connectToDestination = function(destination) {
     return true;
   }
 
+  if (destination == 'hterm') {
+    document.location = '/html/hterm.html'
+    return true;
+  }
+
   var ary = destination.match(
       /^([^@]+)@([^:@]+)(?::(\d+))?(?:@([^:]+)(?::(\d+))?)?$/);
 
@@ -450,6 +455,13 @@ nassh.CommandInstance.prototype.connectTo = function(params) {
     // TODO: This will need to be done better.  document.location changes don't
     // work in v2 apps.
     document.location = 'crosh.html';
+    return;
+  }
+
+  if (params.hostname == '>hterm') {
+    // TODO: This will need to be done better.  document.location changes don't
+    // work in v2 apps.
+    document.location = '/html/hterm.html';
     return;
   }
 

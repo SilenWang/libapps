@@ -4,7 +4,7 @@
 
 'use strict';
 
-lib.rtdep('lib.Event', 'lib.f.Sequence');
+lib.rtdep('lib.Event');
 
 /**
  * The singleton app instance for the nassh packaged app, created by the
@@ -18,6 +18,13 @@ nassh.App = function(manifest) {
 
   chrome.runtime.onUpdateAvailable.addListener(this.onUpdateAvailable);
 
+  this.jsfs = new axiom.fs.js.file_system.JsFileSystem();
+  this.jsfs.rootDirectory.mkdir('exe').then(
+    function(jsdir) {
+      jsdir.install(wash.exe_modules.dir);
+      jsdir.install(nassh.exe);
+      this.onInit();
+    }.bind(this));
 };
 
 nassh.App.prototype.installHandlers = function(runtime) {

@@ -11,3 +11,9 @@ cd "$(readlink -f "$(dirname "$0")/..")"
 
 ../libdot/bin/concat.sh -i ./concat/nassh_deps.concat \
   -o ./js/nassh_deps.concat.js $@
+
+AXIOM_SRC_PATH=${AXIOM_SRC_PATH:-"$HOME/src/axiom/"}
+
+cp -v "$AXIOM_SRC_PATH/dist/axiom_base/axiom_base.amd.concat.js" \
+  "$AXIOM_SRC_PATH/dist/wash/wash.amd.concat.js" \
+  ./js/
