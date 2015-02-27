@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "12141632_b9a63fbb",
+        "filename": "hterm/js/hterm_keyboard.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-02-27T22:34:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85b7dd4b_f0292080",
+      "revId": "ea0eefd7ed1b9bf6059fc698db75c5ace5b5ac18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22f0e70e_ddcecbb8",
         "filename": "hterm/js/hterm_keyboard.js",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "32111a43_7a07799b",
+        "filename": "hterm/js/hterm_keyboard.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-02-27T22:34:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22f0e70e_ddcecbb8",
+      "range": {
+        "startLine": 359,
+        "startChar": 9,
+        "endLine": 359,
+        "endChar": 22
+      },
+      "revId": "ea0eefd7ed1b9bf6059fc698db75c5ace5b5ac18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85b7dd4b_507aac4d",
         "filename": "hterm/js/hterm_preference_manager.js",
         "patchSetId": 1
@@ -53,6 +95,24 @@
       "writtenOn": "2015-02-27T00:09:24Z",
       "side": 1,
       "message": ".locale? seems undefined for me.\n.language says \"en-us\"",
+      "revId": "ea0eefd7ed1b9bf6059fc698db75c5ace5b5ac18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92f6464a_00012831",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-02-27T22:34:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85b7dd4b_507aac4d",
       "revId": "ea0eefd7ed1b9bf6059fc698db75c5ace5b5ac18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
