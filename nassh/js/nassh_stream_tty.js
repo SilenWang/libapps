@@ -3,45 +3,104 @@
 // found in the LICENSE file.
 
 
-// TODO(binji): document
-nassh.InputBuffer = function(onDataAvailable) {
+/**
+ * The buffer for input from a terminal.
+ *
+ * This is necessary when /dev/tty and stdin can be separate streams. In that
+ * case, the input from the user must be buffered, and data must only be given
+ * to the first stream that reads it.
+ */
+nassh.InputBuffer = function() {
+  // The buffered data.
   this.data_ = '';
+
+  // The queue of readers that are waiting for data. Readers are only queued
+  // when they attempt to read and there is no data available.
+  this.pendingReaders_ = [];
+
+  // This event is fired with the value true when there is data available to be
+  // read, and false when the buffer is empty. It is only fired when this
+  // status changes.
   this.onDataAvailable = new lib.Event();
-  this.wasAvailable = false;
 };
 
+/**
+ * Write data to the input buffer.
+ *
+ * This may call callbacks for pending readers.
+ */
 nassh.InputBuffer.prototype.write = function(data) {
+  var wasAvailable = this.data_.length != 0;
   this.data_ += data;
 
-  if (this.data_ && !this.wasAvailable) {
-    this.wasAvailable = true;
+  // First, send data to the pending readers.
+  for (var i = 0; i < this.pendingReaders_.length; i++) {
+    var onRead = this.pendingReaders_[i].onRead;
+    var size = this.pendingReaders_[i].size;
+
+    if (size > this.data_.length) {
+      size = this.data_.length;
+    }
+
+    if (size == 0) {
+      break;
+    }
+
+    var rv = this.data_.slice(0, size);
+    if (onRead(rv)) {
+      this.data_ = this.data_.slice(size);
+    }
+
+    this.pendingReaders_.shift();
+  }
+
+  // Now, if data is still available, notify.
+  if (this.data_.length > 0 && !wasAvailable) {
     this.onDataAvailable(true);
   }
 };
 
-nassh.InputBuffer.prototype.read = function(size) {
+/**
+ * Read data from the input buffer.
+ *
+ * If there is no data available to be read, this read will be queued, and
+ * onRead will be later called when data is written to the input buffer.
+ *
+ * This only happens if there is no data available in the buffer. If there is
+ * not enough data available, onRead is called with all of the data in the
+ * buffer.
+ */
+nassh.InputBuffer.prototype.read = function(size, onRead) {
   var avail = this.data_.length;
   var rv;
+
+  if (avail == 0) {
+    // No data is available. Wait for data to be available and send it to the
+    // queued readers.
+    this.pendingReaders_.push({size: size, onRead: onRead});
+    return;
+  }
 
   if (size > avail) {
     size = avail;
   }
 
   var rv = this.data_.slice(0, size);
-  this.data_ = this.data_.slice(size);
-
-  if (!this.data_ && this.wasAvailable) {
-    this.wasAvailable = false;
-    this.onDataAvailable(false);
+  if (onRead(rv)) {
+    this.data_ = this.data_.slice(size);
   }
 
-  return rv;
+  if (this.data_.length == 0) {
+    this.onDataAvailable(false);
+  }
 }
 
 /**
  * The /dev/tty stream.
  *
- * TODO(binji): document
+ * This stream allows reads (from an nassh.InputBuffer) and writes (to a
+ * hterm.Terminal.IO). It is used for /dev/tty, as well as stdin, stdout and
+ * stderr when they are reading from/writing to a terminal.
  */
 nassh.Stream.Tty = function(fd, info) {
   nassh.Stream.apply(this, [fd]);
@@ -57,7 +116,6 @@ nassh.Stream.Tty.prototype.asyncOpen_ = function(info, onOpen) {
   this.inputBuffer_ = info.inputBuffer;
   this.io_ = info.io;
   this.acknowledgeCount_ = 0;
-  this.activeListeners_ = [];
 
   setTimeout(function() { onOpen(true) }, 0);
 };
@@ -71,37 +129,15 @@ nassh.Stream.Tty.prototype.asyncRead = function(size, onRead) {
   if (!self.allowRead_)
     throw nassh.Stream.ERR_STREAM_CANT_READ;
 
-  var data = self.inputBuffer_.read(size);
-  if (!data) {
-    // The file is open, but we didn't get any data. We can't return 0 because
-    // that signifies EOF. So we need to wait until some data is available.
-    var onDataAvailable = function(isAvailable) {
-      if (!isAvailable) {
-        return;
-      }
+  self.inputBuffer_.read(size, function(data) {
+    if (!self.open) {
+      return false;
+    }
 
-      var data = self.inputBuffer_.read(size);
-      if (!data) {
-        // Still no data, someone else got it first. Keep waiting.
-        return;
-      }
-
-      self.inputBuffer_.onDataAvailable.removeListener(onDataAvailable);
-      self.activeListeners_.splice(
-          self.activeListeners_.indexOf(onDataAvailable), 1);
-
-      // Got some data, return it.
-      var b64bytes = btoa(data);
-      setTimeout(function() { onRead(b64bytes); }, 0);
-    };
-
-    self.activeListeners_.push(onDataAvailable);
-    self.inputBuffer_.onDataAvailable.addListener(onDataAvailable);
-  } else {
     var b64bytes = btoa(data);
-
     setTimeout(function() { onRead(b64bytes); }, 0);
-  }
+    return true;
+  });
 };
 
 nassh.Stream.Tty.prototype.asyncWrite = function(data, onSuccess) {
@@ -119,11 +155,4 @@ nassh.Stream.Tty.prototype.asyncWrite = function(data, onSuccess) {
   self.io_.writeUTF8(string);
 
   setTimeout(function() { onSuccess(self.acknowledgeCount_); }, 0);
-};
-
-nassh.Stream.Tty.prototype.onClose = function(reason) {
-  for (var i = 0; i < this.activeListeners_; i++) {
-    this.inputBuffer_.onDataAvailable.removeListener(this.activeListeners_[i]);
-  }
-  this.activeListeners_= [];
 };

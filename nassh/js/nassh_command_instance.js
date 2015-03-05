@@ -52,7 +52,7 @@ nassh.CommandInstance = function(argv) {
   // Prevent us from reporting an exit twice.
   this.exited_ = false;
 
-  // TODO(binji): document
+  // Buffer for data coming from the terminal.
   this.inputBuffer_ = new nassh.InputBuffer();
 };
 
@@ -597,14 +597,23 @@ nassh.CommandInstance.prototype.initPlugin_ = function(onComplete) {
 };
 
 /**
- * TODO(binji): document
+ * Callback when the user types into the terminal.
+ *
+ * @param {string} data The input from the terminal.
  */
 nassh.CommandInstance.prototype.onVTKeystroke_ = function(data) {
   this.inputBuffer_.write(data);
 };
 
 /**
- * TODO(binji): document
+ * Helper function to create a TTY stream.
+ *
+ * @param {integer} fd The file descriptor index.
+ * @param {boolean} allowRead True if this stream can be read from.
+ * @param {boolean} allowWrite True if this stream can be written to.
+ * @param {function} onOpen Callback to call when the stream is opened.
+ *
+ * @return {Object} The newly created stream.
  */
 nassh.CommandInstance.prototype.createTtyStream = function(
     fd, allowRead, allowWrite, onOpen) {
@@ -627,12 +636,7 @@ nassh.CommandInstance.prototype.createTtyStream = function(
 
     self.inputBuffer_.onDataAvailable.addListener(onDataAvailable);
 
-    var onClose = stream.onClose;
     stream.onClose = function(reason) {
-      if (onClose) {
-        onClose();
-      }
-
       self.inputBuffer_.onDataAvailable.removeListener(onDataAvailable);
       self.sendToPlugin_('onClose', [fd, reason]);
     };
@@ -879,7 +883,7 @@ nassh.CommandInstance.prototype.onPlugin_.read = function(fd, size) {
 };
 
 /**
- * TODO(binji): document
+ * Notify the plugin that data is available to read.
  */
 nassh.CommandInstance.prototype.onPlugin_.isReadReady = function(fd) {
   var self = this;
