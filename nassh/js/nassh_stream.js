@@ -4,6 +4,58 @@
 
 'use strict';
 
+nassh.StreamManager = function() {
+  this.openStreams_ = {};
+};
+
+/**
+ * Look up a stream instance.
+ */
+nassh.StreamManager.prototype.getStreamByFd = function(fd) {
+  return this.openStreams_[fd];
+};
+
+/**
+ * Open a new stream of a given class.
+ */
+nassh.StreamManager.prototype.openStream = function(streamClass, fd, arg,
+                                                    onOpen) {
+  var self = this;
+
+  if (fd in self.openStreams_)
+    throw nassh.Stream.ERR_FD_IN_USE;
+
+  var stream = new streamClass(self, fd, arg);
+
+  stream.asyncOpen_(arg, function(success) {
+      if (success) {
+        self.openStreams_[fd] = stream;
+        stream.open = true;
+      }
+
+      onOpen(success);
+    });
+
+  return stream;
+};
+
+
+/**
+ * TODO(binji): document
+ */
+nassh.StreamManager.prototype.closeStream = function(stream) {
+  delete this.openStreams_[stream.fd_];
+};
+
+/**
+ * TODO(binji): document
+ */
+nassh.StreamManager.prototype.closeAllStreams = function() {
+  for (var fd in this.openStreams_) {
+    this.openStreams_[fd].close();
+  }
+};
+
 /**
  * @fileoverview: The NaCl plugin leans on its host to provide some basic
  * stream-like objects for /dev/random. The interface is likely to change
@@ -13,7 +65,8 @@
 /**
  * Base class for streams required by the plugin.
  */
-nassh.Stream = function(fd, path) {
+nassh.Stream = function(manager, fd, path) {
+  this.manager_ = manager;
   this.fd_ = fd;
   this.path = path;
   this.open = false;
@@ -30,47 +83,11 @@ nassh.Stream.ERR_STREAM_CANT_READ = 'Stream has no read permission';
 nassh.Stream.ERR_STREAM_CANT_WRITE = 'Stream has no write permission';
 
 /**
- * Collection of currently open stream instances.
- */
-nassh.Stream.openStreams_ = {};
-
-/**
- * Look up a stream instance.
- */
-nassh.Stream.getStreamByFd = function(fd) {
-  return this.openStreams_[fd];
-};
-
-/**
- * Open a new stream of a given class.
- */
-nassh.Stream.openStream = function(streamClass, fd, arg, onOpen) {
-  if (fd in this.openStreams_)
-    throw nassh.Stream.ERR_FD_IN_USE;
-
-  var stream = new streamClass(fd, arg);
-  var self = this;
-
-  stream.asyncOpen_(arg, function(success) {
-      if (success) {
-        self.openStreams_[fd] = stream;
-        stream.open = true;
-      }
-
-      onOpen(success);
-    });
-
-  return stream;
-};
-
-/**
  * Clean up after a stream is closed.
  */
 nassh.Stream.onClose_ = function(stream) {
   if (stream.open)
     throw nassh.Stream.ERR_STREAM_OPENED;
-
-  delete this.openStreams_[stream.fd_];
 };
 
 /**
@@ -106,7 +123,7 @@ nassh.Stream.prototype.close = function(reason) {
   if (this.onClose)
     this.onClose(reason || 'closed');
 
-  nassh.Stream.onClose_(this);
+  this.manager_.closeStream(this);
 };
 
 /**
@@ -114,8 +131,8 @@ nassh.Stream.prototype.close = function(reason) {
  *
  * This special case stream just returns random bytes when read.
  */
-nassh.Stream.Random = function(fd) {
-  nassh.Stream.apply(this, [fd]);
+nassh.Stream.Random = function(manager, fd) {
+  nassh.Stream.apply(this, [manager, fd]);
 };
 
 nassh.Stream.Random.prototype = {
