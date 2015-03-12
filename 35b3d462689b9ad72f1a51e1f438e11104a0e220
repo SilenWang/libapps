@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81c436d3_e482fa52",
+        "filename": "hterm/js/hterm_text_attributes.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-03-12T18:03:43Z",
+      "side": 1,
+      "message": "This is a pretty hot function, and adding two regex tests worries me.  Style property access may also be expensive enough to justify a temp var.\n\nCan you use the js profiler and aafire (sudo apt-get install aalib-bin) to see if there\u0027s a noticable perf impact?",
+      "revId": "35b3d462689b9ad72f1a51e1f438e11104a0e220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
