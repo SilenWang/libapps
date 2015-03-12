@@ -10,7 +10,7 @@ lib.rtdep('lib.colors');
  * Constructor for TextAttribute objects.
  *
  * These objects manage a set of text attributes such as foreground/
- * background color, bold, italic, blink and underline.
+ * background color, bold, italic, blink, underline, and strikethrough.
  *
  * TextAttribute instances can be used to construct a DOM container implementing
  * the current attributes, or to test an existing DOM container for
@@ -41,6 +41,7 @@ hterm.TextAttributes = function(document) {
   this.italic = false;
   this.blink = false;
   this.underline = false;
+  this.strikethrough = false;
   this.inverse = false;
   this.invisible = false;
   this.wcNode = false;
@@ -122,6 +123,7 @@ hterm.TextAttributes.prototype.reset = function() {
   this.italic = false;
   this.blink = false;
   this.underline = false;
+  this.strikethrough = false;
   this.inverse = false;
   this.invisible = false;
   this.wcNode = false;
@@ -147,6 +149,7 @@ hterm.TextAttributes.prototype.isDefault = function() {
           !this.italic &&
           !this.blink &&
           !this.underline &&
+          !this.strikethrough &&
           !this.inverse &&
           !this.invisible &&
           !this.wcNode &&
@@ -193,6 +196,14 @@ hterm.TextAttributes.prototype.createContainer = function(opt_textContent) {
   if (this.underline)
     style.textDecoration = 'underline';
 
+  if (this.strikethrough) {
+    if (style.textDecoration) {
+      style.textDecoration += ' line-through';
+    } else {
+      style.textDecoration = 'line-through';
+    }
+  }
+
   if (this.wcNode) {
     span.className = 'wc-node';
     span.wcNode = true;
@@ -237,7 +248,8 @@ hterm.TextAttributes.prototype.matchesContainer = function(obj) {
           this.background == style.backgroundColor &&
           (this.enableBold && this.bold) == !!style.fontWeight &&
           (this.blink || this.italic) == !!style.fontStyle &&
-          this.underline == !!style.textDecoration);
+          this.underline == /underline/.test(style.textDecoration) &&
+          this.strikethrough == /line-through/.test(style.textDecoration));
 };
 
 hterm.TextAttributes.prototype.setDefaults = function(foreground, background) {
