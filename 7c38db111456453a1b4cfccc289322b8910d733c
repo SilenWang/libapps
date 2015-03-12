@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e18892a6_9f1d331c",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1125909
+      },
+      "writtenOn": "2015-03-12T18:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81c436d3_64b8ca58",
+      "revId": "7c38db111456453a1b4cfccc289322b8910d733c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81c436d3_a4a2c227",
         "filename": "hterm/js/hterm_vt.js",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-03-12T17:57:42Z",
       "side": 1,
       "message": "I\u0027d prefer to avoid delete in new code, and favor previousAltSendsWhat \u003d null instead.",
+      "revId": "7c38db111456453a1b4cfccc289322b8910d733c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81c436d3_244ff2c1",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1125909
+      },
+      "writtenOn": "2015-03-12T18:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81c436d3_a4a2c227",
       "revId": "7c38db111456453a1b4cfccc289322b8910d733c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
