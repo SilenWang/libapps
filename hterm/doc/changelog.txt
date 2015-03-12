@@ -1,3 +1,30 @@
+1.54, 2015-03-12, Add 'character-map-overrides' preference, several fixes
+
+* Add 'character-map-overrides' preference.  It's specified as an object.  It
+  is a sparse array, where each property is the character set code and the value
+  is an object that is a sparse array itself.  In that sparse array, each
+  property is the received character and the value is the displayed character.
+
+  For example, the override could be set to the following:
+
+  {"0":{"+":"\u2192",",":"\u2190","-":"\u2191",".":"\u2193","0":"\u2588",
+  "h":"\u2591","i":"\u256c","~":"\u2022"}}
+
+  This would modify character set "0" in the following way:
+  * Add codes for "+", ",", "-", and "." to display arrows pointing right, left,
+    up, and down, respectively.  (Used in curses.)
+  * Add code for "0" to display a solid square block.  (Used in curses.)
+  * Change code for "h" to display a light shade.  (Used in curses as "board of
+    squares.")
+  * Change code for "i" to display a box drawing character with double vertical
+    and horizontal lines.  (Used in curses as "lantern symbol".)
+  * Change code for "~" to display a bullet, which is larger than the default.
+
+* Fix DECSET 1039 to actually affect what Alt sends.
+* Fix concealed/invisible text when the background color is the default.
+* Fix transition from blinking cursor to invisible cursor.
+* Add key code for right Command key on Mac keyboard.
+
 1.53, 2015-02-26, Add 'alt-gr-mode' preference.
 
 * Add a preference to select the preferred AltGr heuristic.  This replaces the
