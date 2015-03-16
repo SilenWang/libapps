@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0653fc55_3830291b",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-03-16T16:55:19Z",
+      "side": 1,
+      "message": "There\u0027s a lib.f.zpad function that can zero-pad a string to a given length.",
+      "revId": "cbab3778ea221c9908f5413af331d45b18dcb43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
