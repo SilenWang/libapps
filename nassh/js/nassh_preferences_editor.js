@@ -29,6 +29,13 @@ window.onload = function() {
 
     var prefsEditor = new nassh.PreferencesEditor();
 
+    var a = document.querySelector('a.backup');
+    a.download = nassh.msg('PREF_BACKUP_FILENAME');
+    a.onclick = prefsEditor.onBackupClick.bind(prefsEditor);
+
+    a = document.querySelector('a.restore');
+    a.onclick = prefsEditor.onRestoreClick.bind(prefsEditor);
+
     // Set up labels.
     var eles = document.querySelectorAll('[i18n-content]');
     for (var i = 0; i < eles.length; ++i) {
@@ -119,6 +126,45 @@ nassh.PreferencesEditor.prototype.selectProfile = function(profileId) {
       prefs.notifyAll();
       prefsEditor.syncPage();
     });
+};
+
+nassh.PreferencesEditor.prototype.onBackupClick = function(e) {
+  if (e.synthetic)
+    return;
+
+  e.preventDefault();
+  var a = e.target;
+  nassh.exportPreferences(function(value) {
+    a.href = 'data:text/json,' + JSON.stringify(value);
+    var event = document.createEvent("MouseEvents");
+    event.initMouseEvent(
+        "click", true, false, window, 0, 0, 0, 0, 0
+        , false, false, false, false, 0, null
+        );
+    event.synthetic = true;
+    a.dispatchEvent(event);
+  });
+};
+
+nassh.PreferencesEditor.prototype.onRestoreClick = function(e) {
+  e.preventDefault();
+  var input = document.querySelector('input.restore');
+  input.onchange = function() {
+    if (input.files.length != 1)
+      return;
+
+    var reader = new FileReader();
+    reader.onloadend = function() {
+      var obj = JSON.parse(reader.result);
+      nassh.importPreferences(obj, function() {
+        document.location.reload();
+      });
+    }.bind(this);
+
+    reader.readAsText(input.files[0]);
+  }.bind(this);
+
+  input.click();
 };
 
 /**
@@ -295,8 +341,9 @@ nassh.PreferencesEditor.prototype.syncPage = function() {
     'boolean': 'checkbox',
     'number': 'number',
     'object': 'textarea',
-    'string': 'text',
+    'string': 'text'
   };
+
   for (var key in this.prefs_.prefRecords_) {
     var input = document.createElement('input');
     var pref = this.prefs_.get(key);
@@ -318,7 +365,7 @@ nassh.PreferencesEditor.prototype.syncPage = function() {
       };
     var oninput = null;
 
-    var keyParts = key.split('-')
+    var keyParts = key.split('-');
     if (key == 'enable-bold' ||
         key == 'mouse-paste-button') {
       input.indeterminate = true;
