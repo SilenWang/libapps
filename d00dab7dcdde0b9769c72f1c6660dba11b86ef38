@@ -1,0 +1,204 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed42494b_f590301c",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2015-05-07T04:00:41Z",
+      "side": 1,
+      "message": "\"restore\"",
+      "range": {
+        "startLine": 374,
+        "startChar": 78,
+        "endLine": 374,
+        "endChar": 84
+      },
+      "revId": "d00dab7dcdde0b9769c72f1c6660dba11b86ef38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed42494b_556b7c9f",
+        "filename": "nassh/html/nassh_preferences_editor.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2015-05-07T04:00:41Z",
+      "side": 1,
+      "message": "missing opening quote on i18n-content ?",
+      "range": {
+        "startLine": 51,
+        "startChar": 58,
+        "endLine": 51,
+        "endChar": 60
+      },
+      "revId": "d00dab7dcdde0b9769c72f1c6660dba11b86ef38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d338df4_4fcd3136",
+        "filename": "nassh/html/nassh_preferences_editor.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2015-05-07T04:00:41Z",
+      "side": 1,
+      "message": "missing closing quote on href ?",
+      "range": {
+        "startLine": 51,
+        "startChar": 45,
+        "endLine": 51,
+        "endChar": 46
+      },
+      "revId": "d00dab7dcdde0b9769c72f1c6660dba11b86ef38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d338df4_6fc8ed27",
+        "filename": "nassh/html/nassh_preferences_editor.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2015-05-07T04:00:41Z",
+      "side": 1,
+      "message": "we look up the elements by id rather than class ... same applies for the a/input below",
+      "range": {
+        "startLine": 51,
+        "startChar": 17,
+        "endLine": 51,
+        "endChar": 31
+      },
+      "revId": "d00dab7dcdde0b9769c72f1c6660dba11b86ef38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed42494b_3570f887",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2015-05-07T04:00:41Z",
+      "side": 1,
+      "message": "comment above missing doc on the |onComplete| arg",
+      "range": {
+        "startLine": 132,
+        "startChar": 35,
+        "endLine": 132,
+        "endChar": 45
+      },
+      "revId": "d00dab7dcdde0b9769c72f1c6660dba11b86ef38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_51f5d498",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2015-05-07T04:00:41Z",
+      "side": 1,
+      "message": "missing comment string explaining this func and its api",
+      "revId": "d00dab7dcdde0b9769c72f1c6660dba11b86ef38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed42494b_1575f477",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2015-05-07T04:00:41Z",
+      "side": 1,
+      "message": "maybe include the version you want and the one you got ?",
+      "revId": "d00dab7dcdde0b9769c72f1c6660dba11b86ef38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_11962c49",
+        "filename": "nassh/js/nassh_preferences_editor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2015-05-07T04:00:41Z",
+      "side": 1,
+      "message": "be nice to have a comment above it like the other funcs describing use/api/etc...",
+      "revId": "d00dab7dcdde0b9769c72f1c6660dba11b86ef38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed42494b_756680db",
+        "filename": "nassh/js/nassh_preferences_editor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2015-05-07T04:00:41Z",
+      "side": 1,
+      "message": "normally this is unindented to the level of the caller ?  i.e. delete 4 spaces\n\nalthough maybe this is inconsistent already",
+      "revId": "d00dab7dcdde0b9769c72f1c6660dba11b86ef38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed42494b_d58d2c04",
+        "filename": "nassh/js/nassh_preferences_editor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2015-05-07T04:00:41Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "d00dab7dcdde0b9769c72f1c6660dba11b86ef38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
