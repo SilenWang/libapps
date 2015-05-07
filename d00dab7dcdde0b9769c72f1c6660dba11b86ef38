@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cd24a5a6_ad994352",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-05-07T20:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed42494b_f590301c",
+      "range": {
+        "startLine": 374,
+        "startChar": 78,
+        "endLine": 374,
+        "endChar": 84
+      },
+      "revId": "d00dab7dcdde0b9769c72f1c6660dba11b86ef38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed42494b_556b7c9f",
         "filename": "nassh/html/nassh_preferences_editor.html",
         "patchSetId": 1
@@ -94,6 +118,78 @@
     },
     {
       "key": {
+        "uuid": "8d1e2d58_43dcbb0c",
+        "filename": "nassh/html/nassh_preferences_editor.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-05-07T20:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d338df4_4fcd3136",
+      "range": {
+        "startLine": 51,
+        "startChar": 45,
+        "endLine": 51,
+        "endChar": 46
+      },
+      "revId": "d00dab7dcdde0b9769c72f1c6660dba11b86ef38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24a5a6_edd5fbe0",
+        "filename": "nassh/html/nassh_preferences_editor.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-05-07T20:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d338df4_6fc8ed27",
+      "range": {
+        "startLine": 51,
+        "startChar": 17,
+        "endLine": 51,
+        "endChar": 31
+      },
+      "revId": "d00dab7dcdde0b9769c72f1c6660dba11b86ef38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d8435cc_b68b8bef",
+        "filename": "nassh/html/nassh_preferences_editor.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-05-07T20:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed42494b_556b7c9f",
+      "range": {
+        "startLine": 51,
+        "startChar": 58,
+        "endLine": 51,
+        "endChar": 60
+      },
+      "revId": "d00dab7dcdde0b9769c72f1c6660dba11b86ef38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed42494b_3570f887",
         "filename": "nassh/js/nassh.js",
         "patchSetId": 1
@@ -134,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "cd24a5a6_4ddcefe5",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-05-07T20:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d2e5992_51f5d498",
+      "revId": "d00dab7dcdde0b9769c72f1c6660dba11b86ef38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed42494b_1575f477",
         "filename": "nassh/js/nassh.js",
         "patchSetId": 1
@@ -145,6 +259,24 @@
       "writtenOn": "2015-05-07T04:00:41Z",
       "side": 1,
       "message": "maybe include the version you want and the one you got ?",
+      "revId": "d00dab7dcdde0b9769c72f1c6660dba11b86ef38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d1e2d58_03e363a3",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-05-07T20:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed42494b_1575f477",
       "revId": "d00dab7dcdde0b9769c72f1c6660dba11b86ef38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -168,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "cd24a5a6_1eb3bfdb",
+        "filename": "nassh/js/nassh_preferences_editor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-05-07T20:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d2e5992_11962c49",
+      "revId": "d00dab7dcdde0b9769c72f1c6660dba11b86ef38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed42494b_756680db",
         "filename": "nassh/js/nassh_preferences_editor.js",
         "patchSetId": 1
@@ -179,6 +329,24 @@
       "writtenOn": "2015-05-07T04:00:41Z",
       "side": 1,
       "message": "normally this is unindented to the level of the caller ?  i.e. delete 4 spaces\n\nalthough maybe this is inconsistent already",
+      "revId": "d00dab7dcdde0b9769c72f1c6660dba11b86ef38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d1e2d58_373a1546",
+        "filename": "nassh/js/nassh_preferences_editor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-05-07T20:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed42494b_756680db",
       "revId": "d00dab7dcdde0b9769c72f1c6660dba11b86ef38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
