@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 width="512px" height="512px" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve">
+<path fill="#606972" fill-rule="evenodd" clip-rule="evenodd" d="M256,512C114.625,512,0,397.391,0,256C0,114.625,114.625,0,256,0
+	s256,114.625,256,256C512,397.391,397.375,512,256,512z M256,64C149.969,64,64,149.969,64,256s85.969,192,192,192
+	s192-85.969,192-192S362.031,64,256,64z"/>
+<path fill="#606972" fill-rule="evenodd" clip-rule="evenodd" d="M256,128c-53.031,0-96,42.984-96,96h64c0-17.672,14.312-32,32-32s32,14.328,32,32
+	s-14.312,32-32,32c-1.225,0-5.108,0-16,0c-8.844,0-16,7.172-16,16v48h64v-5.875c37.188-13.219,64-48.391,64-90.125
+	C352,170.984,309.031,128,256,128z"/>
+<polygon fill="#606972" fill-rule="evenodd" clip-rule="evenodd" points="256,352 224,352 224,384 256,384 288,384 288,352 "/>
+</svg>
