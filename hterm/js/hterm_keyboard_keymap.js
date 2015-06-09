@@ -98,11 +98,21 @@ hterm.Keyboard.KeyMap.prototype.addKeyDefs = function(var_args) {
   }
 };
 
-/**
- * Inherit from hterm.Keyboard.KeyMap, as defined in keyboard.js.
- */
-hterm.Keyboard.KeyMap.prototype = {
-  __proto__: hterm.Keyboard.KeyMap.prototype
+hterm.Keyboard.KeyMap.prototype.getKeyCode = function(keyCap) {
+  var isMnemonic = keyCap.substr(0, 1) == '[';
+
+  for (var keyCode in this.keyDefs) {
+    var def = this.keyDefs[keyCode];
+    if (isMnemonic) {
+      if (keyCap == def.keyCap)
+        return parseInt(keyCode);
+    } else if (def.keyCap.substr(0, 1) != '[' &&
+        def.keyCap.indexOf(keyCap) != -1) {
+      return parseInt(keyCode);
+    }
+  }
+
+  return null;
 };
 
 /**
