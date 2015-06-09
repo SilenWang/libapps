@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d902ac8c_69e861a3",
+        "filename": "nassh/js/nassh_config_defs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-06-09T23:05:37Z",
+      "side": 1,
+      "message": "This should replace hterm.PreferenceManager.defaultPreferences, rather than live in nassh.",
+      "revId": "48bad56e4dc61d44e378b892d9f62c30cb12125d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d902ac8c_698ce1ba",
+        "filename": "nassh/js/nassh_preferences_editor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-06-09T23:05:37Z",
+      "side": 1,
+      "message": "Let\u0027s drop the svg icon and go to back to a title attribute on the label.  Only, add a tabindex\u003d0 attribute to the label so that users with screen readers can tab to the label and hear the title attribute read.",
+      "revId": "48bad56e4dc61d44e378b892d9f62c30cb12125d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
