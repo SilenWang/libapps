@@ -33,6 +33,41 @@
       "revId": "48bad56e4dc61d44e378b892d9f62c30cb12125d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99fcb4c6_a7d7a431",
+        "filename": "nassh/js/nassh_preferences_editor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-06-09T23:13:11Z",
+      "side": 1,
+      "message": "...or as discussed, put the title on the outermost label.",
+      "parentUuid": "d902ac8c_698ce1ba",
+      "revId": "48bad56e4dc61d44e378b892d9f62c30cb12125d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5934fc65_0531942a",
+        "filename": "nassh/js/nassh_preferences_editor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-06-09T23:13:11Z",
+      "side": 1,
+      "message": "I think this should be a \u003clabel\u003e, again for the screen reader users.",
+      "revId": "48bad56e4dc61d44e378b892d9f62c30cb12125d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
