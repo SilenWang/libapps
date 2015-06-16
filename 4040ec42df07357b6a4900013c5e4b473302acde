@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f95690ec_d24322e3",
+        "filename": "hterm/js/hterm_parser.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002504
+      },
+      "writtenOn": "2015-06-16T18:23:20Z",
+      "side": 1,
+      "message": "only?",
+      "revId": "4040ec42df07357b6a4900013c5e4b473302acde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "594a3c43_e7edc0b5",
+        "filename": "hterm/js/hterm_parser.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002504
+      },
+      "writtenOn": "2015-06-16T18:23:20Z",
+      "side": 1,
+      "message": "Extra semi colon at end?",
+      "revId": "4040ec42df07357b6a4900013c5e4b473302acde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "597cfc56_b9d5a52f",
+        "filename": "hterm/js/hterm_parser_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002504
+      },
+      "writtenOn": "2015-06-16T18:23:20Z",
+      "side": 1,
+      "message": "Not related to this change, but I don\u0027t see any test for the \"*\" placeholder.",
+      "revId": "4040ec42df07357b6a4900013c5e4b473302acde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
