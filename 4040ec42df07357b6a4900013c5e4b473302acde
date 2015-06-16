@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "594a3c43_e7d060c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002815
+      },
+      "writtenOn": "2015-06-16T18:46:18Z",
+      "side": 1,
+      "message": "floating",
+      "range": {
+        "startLine": 10,
+        "startChar": 44,
+        "endLine": 10,
+        "endChar": 51
+      },
+      "revId": "4040ec42df07357b6a4900013c5e4b473302acde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f95690ec_d24322e3",
         "filename": "hterm/js/hterm_parser.js",
         "patchSetId": 2
