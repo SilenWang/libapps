@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56c22158_14e8b4aa",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2015-10-24T06:02:43Z",
+      "side": 1,
+      "message": "i dislike this assumption.  maybe creating an element, setting the image as the source, detecting its height/width, and then using a center point based on that wouldn\u0027t be so bad ?",
+      "revId": "eed5ec891b79554679b19d3892091dd7e578157c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
