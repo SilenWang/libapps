@@ -163,6 +163,16 @@ hterm.PreferenceManager.defaultPreferences = {
    'color',
    'The color of the visible cursor.'],
 
+  'mouse-cursor':
+  [hterm.PreferenceManager.categories.Appearance, none, 'string',
+   'CSS style for the mouse cursor.\n' +
+   'By default, the image is assumed to be 25x25 with a hot point (center) at' +
+   '12x12.\n' +
+   '\n' +
+   'Example setting:\n' +
+   '  https://example.com/cursor.png\n' +
+   '  url(https://example.com/cursor.png) 12 12'],
+
   'color-palette-overrides':
   [hterm.PreferenceManager.categories.Appearance, null, 'value',
    'Override colors in the default palette.\n' +

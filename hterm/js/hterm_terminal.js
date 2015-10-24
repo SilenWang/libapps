@@ -313,6 +313,18 @@ hterm.Terminal.prototype.setProfile = function(profileId, opt_callback) {
       terminal.setCursorColor(v);
     },
 
+    'mouse-cursor': function(v) {
+      if (v.startsWith('//')) {
+        // Use the // prefix to indicate a bundled file.
+        v = chrome.runtime.getURL(v.substr(2));
+      }
+      if (!v.startsWith('url')) {
+        // Assume they gave us a plain URL which needs css wrapping.
+        v = 'url(' + v + ') 12 12';
+      }
+      terminal.scrollPort_.setMouseCursor(v);
+    }
+
     'color-palette-overrides': function(v) {
       if (!(v == null || v instanceof Object || v instanceof Array)) {
         console.warn('Preference color-palette-overrides is not an array or ' +
@@ -1212,6 +1224,7 @@ hterm.Terminal.prototype.decorate = function(div) {
   this.scrollPort_.setBackgroundSize(this.prefs_.get('background-size'));
   this.scrollPort_.setBackgroundPosition(
       this.prefs_.get('background-position'));
+  this.scrollPort_.setMouseCursor(this.prefs_.get('mouse-cursor'));
   this.scrollPort_.setUserCss(this.prefs_.get('user-css'));
 
   this.div_.focus = this.focus.bind(this);
