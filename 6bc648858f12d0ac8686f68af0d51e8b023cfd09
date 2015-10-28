@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56c4e1d1_2a0dfb0b",
+        "filename": "hterm/etc/osc52.el",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-10-28T21:24:02Z",
+      "side": 1,
+      "message": "s/works/work/",
+      "revId": "6bc648858f12d0ac8686f68af0d51e8b023cfd09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56ab01f0_2f822546",
+        "filename": "hterm/etc/osc52.el",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2015-10-28T21:24:02Z",
+      "side": 1,
+      "message": "Update docstring.",
+      "revId": "6bc648858f12d0ac8686f68af0d51e8b023cfd09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
