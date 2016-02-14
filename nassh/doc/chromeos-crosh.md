@@ -1,5 +1,4 @@
-
-
+```
                             .--~~~~~~~~~~~~~------.
                            /--===============------\
                            | |```````````````|     |
@@ -14,13 +13,10 @@
                           [-------------------------]
                           \_________________________/
 
-
-                            hterm and  Secure Shell
+                            hterm and Secure Shell
                           Additional information  for
                          Chrom(e|ium) OS 'crosh' Users
-
-                                April 25,  2012
-
+```
 
 This document explains in a little more detail how hterm relates to and
 interacts with the "crosh" command on Chrome OS and Chromium OS.
