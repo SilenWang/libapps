@@ -1,5 +1,4 @@
-
-
+```
                             .--~~~~~~~~~~~~~------.
                            /--===============------\
                            | |```````````````|     |
@@ -14,13 +13,10 @@
                           [-------------------------]
                           \_________________________/
 
-
-                            hterm and  Secure Shell
+                            hterm and Secure Shell
                           Additional information  for
                          Chrom(e|ium) OS 'crosh' Users
-
-                                April 25,  2012
-
+```
 
 This document explains in a little more detail how hterm relates to and
 interacts with the "crosh" command on Chrome OS and Chromium OS.
@@ -29,7 +25,7 @@ From here on, this document will only mention Chrome OS.  You can assume
 that it applies to Chromium OS as well.
 
 
-1. The "crosh" shell
+## The "crosh" shell
 
    Chrome OS comes with a small set of command line commands accessible from
    the "crosh" shell.  You can open a new crosh instance with the Ctrl-Alt-T
@@ -51,7 +47,7 @@ that it applies to Chromium OS as well.
    migrate to the new "Secure Shell" application instead.
 
 
-2. The "Secure Shell" application.
+## The "Secure Shell" application.
 
    The Secure Shell application is a dedicated ssh client that works on Chrome
    OS as well as Chrome on other platforms.
@@ -65,7 +61,7 @@ that it applies to Chromium OS as well.
    Once installed you should see a new "Secure Shell" icon in your application
    launcher.
 
-   You can get to crosh from Secure Shell by typing ">crosh" as the host name.
+   You can get to crosh from Secure Shell by typing `>crosh` as the host name.
    (This won't work on non-Chrome OS systems, of course.)
 
    If Chrome OS notices that you have installed Secure Shell, it'll launch that
