@@ -1,5 +1,4 @@
-
-
+```
                             .--~~~~~~~~~~~~~------.
                            /--===============------\
                            | |```````````````|     |
@@ -15,11 +14,8 @@
                           \_________________________/
 
 
-
                           Secure Shell Developer Guide
-
-                              November 1,  2012
-
+```
 
 # Introduction
 
@@ -27,7 +23,7 @@ Secure Shell is a Chrome App (currently a "v1.5" app, soon to become a "v2" or
 Platform App) that combines hterm with a NaCl build of OpenSSH to provide
 a PuTTY-like app for Chrome users.
 
-See ../../HACK.md for general information about working with the source
+See [/HACK.md](/HACK.md) for general information about working with the source
 control setup.
 
 # Building the dependencies.
