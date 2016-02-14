@@ -1,5 +1,4 @@
-
-
+```
                             .--~~~~~~~~~~~~~------.
                            /--===============------\
                            | |```````````````|     |
@@ -15,11 +14,8 @@
                           \_________________________/
 
 
-
                             hterm Developer Guide
-
-                              November 1,  2012
-
+```
 
 # Introduction
 
@@ -27,7 +23,7 @@ hterm is a JavaScript based terminal emulator that can be embeded in Chrome
 web applications.  It almost works in Firefox, but depends on a small number
 of changes that haven't been merged yet.
 
-See ../../HACK.md for general information about working with the source
+See [HACK.md](/HACK.md) for general information about working with the source
 control setup.
 
 # Building the distributables
