@@ -71,14 +71,16 @@ lib.rtdep('lib.f');
 nassh.GoogleRelay = function(io, optionString) {
   this.io = io;
   this.options = nassh.GoogleRelay.parseOptionString(optionString);
+  this.method = this.options['--method'] || 'js-redirect';
   this.proxyHost = this.options['--proxy-host'];
   this.proxyPort = this.options['--proxy-port'] || 8022;
-  this.useSecure = this.options['--use-ssl'];
-  this.useWebsocket = !this.options['--use-xhr'];
   this.reportAckLatency = this.options['--report-ack-latency'];
   this.reportConnectAttempts = this.options['--report-connect-attempts'];
   this.relayServer = null;
   this.relayServerSocket = null;
+  this.useSecure = this.options['--use-ssl'];
+  this.useWebsocket = !this.options['--use-xhr'];
+  this.version = this.options['--version'] || 2;
 };
 
 nassh.GoogleRelay.parseOptionString = function(optionString) {
@@ -128,7 +130,7 @@ nassh.GoogleRelay.parseOptionString = function(optionString) {
  */
 nassh.GoogleRelay.prototype.cookieServerPattern =
     '%(protocol)://%(host):%(port)/cookie?ext=%encodeURIComponent(return_to)' +
-    '&path=html/nassh_google_relay.html';
+    '&method=%(method)&path=html/nassh_google_relay.html&version=%(version)';
 
 /**
  * The pattern for XHR relay server's url.
@@ -149,11 +151,13 @@ nassh.GoogleRelay.prototype.redirect = function(opt_resumePath) {
   document.location = lib.f.replaceVars(
       this.cookieServerPattern,
       { host: this.proxyHost,
+        method: this.method,
         port: this.proxyPort,
         protocol: this.useSecure ? 'https' : 'http',
         // This returns us to nassh_google_relay.html so we can pick the relay
         // host out of the reply.  From there we continue on to the resumePath.
-        return_to:  document.location.host
+        return_to:  document.location.host,
+        version: this.version
       });
 };
 
