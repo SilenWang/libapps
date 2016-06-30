@@ -9,7 +9,9 @@
 // forbid it.
 
 window.onload = function() {
-  var ary = document.location.hash.match(/@([^:]+)(?::(\d+))?/);
+  var hash = unescape(document.location.hash.slice(1));
+  var args = JSON.parse(hash);
+  var ary = args.endpoint.match(/endpoint=([^:]+)(?::(\d+))?/);
   sessionStorage.setItem('googleRelay.relayHost', ary[1]);
   sessionStorage.setItem('googleRelay.relayPort', ary[2] || '');
 
