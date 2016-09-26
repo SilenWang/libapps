@@ -1,0 +1,2399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Class: Keyboard</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Class: Keyboard</h1>
+
+    
+
+
+
+
+<section>
+
+<header>
+    
+        <h2>Keyboard</h2>
+        
+    
+</header>
+
+<article>
+    <div class="container-overview">
+    
+        
+
+    
+
+    <h4 class="name" id="Keyboard"><span class="type-signature"></span>new Keyboard<span class="signature">(The)</span><span class="type-signature"></span></h4>
+
+    
+
+
+
+<div class="description">
+    Keyboard handler.
+
+Consumes onKey* events and invokes onVTKeystroke on the associated
+hterm.Terminal object.
+
+See also: [XTERM] as referenced in vt.js.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>The</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type"><a href="hterm.html#.Terminal">hterm.Terminal</a></span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Terminal object associated with this keyboard.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line20">line 20</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    </div>
+
+    
+
+    
+
+    
+        <h3 class="subsection-title">Classes</h3>
+
+        <dl>
+            <dt><a href="hterm.Keyboard.Bindings.html">Bindings</a></dt>
+            <dd></dd>
+        </dl>
+    
+
+     
+
+    
+
+    
+        <h3 class="subsection-title">Members</h3>
+
+        
+            
+<h4 class="name" id=".KeyActions"><span class="type-signature">(static) </span>KeyActions<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    Special handling for keyCodes in a keyboard layout.
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line184">line 184</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+            
+<h4 class="name" id="altBackspaceIsMetaBackspace"><span class="type-signature"></span>altBackspaceIsMetaBackspace<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    If true, tries to detect DEL key events that are from alt-backspace on
+Chrome OS vs from a true DEL key press.
+
+Background: At the time of writing, on Chrome OS, alt-backspace is mapped
+to DEL. Some users may be happy with this, but others may be frustrated
+that it's impossible to do meta-backspace. If the user enables this pref,
+we use a trick to tell a true DEL keypress from alt-backspace: on
+alt-backspace, we will see the alt key go down, then get a DEL keystroke
+that indicates that alt is not pressed. See http://crbug.com/174410 .
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line157">line 157</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+            
+<h4 class="name" id="altGrMode"><span class="type-signature"></span>altGrMode<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    none: Disable any AltGr related munging.
+ctrl-alt: Assume Ctrl+Alt means AltGr.
+left-alt: Assume left Alt means AltGr.
+right-alt: Assume right Alt means AltGr.
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line50">line 50</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+            
+<h4 class="name" id="altIsMeta"><span class="type-signature"></span>altIsMeta<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    Set whether the alt key acts as a meta key, instead of producing 8-bit
+characters.
+
+True to enable, false to disable, null to autodetect based on platform.
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line144">line 144</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+            
+<h4 class="name" id="altKeyPressed"><span class="type-signature"></span>altKeyPressed<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    Used to keep track of the current alt-key state, which is necessary for
+the altBackspaceIsMetaBackspace preference above and for the altGrMode
+preference.  This is a bitmap with where bit positions correspond to the
+"location" property of the key event.
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line165">line 165</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+            
+<h4 class="name" id="altSendsWhat"><span class="type-signature"></span>altSendsWhat<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    Controls how the alt key is handled.
+
+ escape....... Send an ESC prefix.
+ 8-bit........ Add 128 to the unshifted character as in xterm.
+ browser-key.. Wait for the keypress event and see what the browser says.
+               (This won't work well on platforms where the browser
+                performs a default action for some alt sequences.)
+
+This setting only matters when alt is distinct from meta (altIsMeta is
+false.)
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line136">line 136</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+            
+<h4 class="name" id="applicationCursor"><span class="type-signature"></span>applicationCursor<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    Enable/disable the application cursor mode.
+
+This changes the way cursor keys are sent from the keyboard.
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line101">line 101</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+            
+<h4 class="name" id="applicationKeypad"><span class="type-signature"></span>applicationKeypad<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    Enable/disable application keypad.
+
+This changes the way numeric keys are sent from the keyboard.
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line94">line 94</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+            
+<h4 class="name" id="backspaceSendsBackspace"><span class="type-signature"></span>backspaceSendsBackspace<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    If true, the backspace should send BS ('\x08', aka ^H).  Otherwise
+the backspace key should send '\x7f'.
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line107">line 107</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+            
+<h4 class="name" id="characterEncoding"><span class="type-signature"></span>characterEncoding<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    The encoding method for data sent to the host.
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line112">line 112</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+            
+<h4 class="name" id="ctrlCCopy"><span class="type-signature"></span>ctrlCCopy<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    Ctrl+C copies if true, sends ^C to host if false.
+Ctrl+Shift+C sends ^C to host if true, copies if false.
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line81">line 81</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+            
+<h4 class="name" id="ctrlPlusMinusZeroZoom"><span class="type-signature"></span>ctrlPlusMinusZeroZoom<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    If true, Ctrl-Plus/Minus/Zero controls zoom.
+If false, Ctrl-Shift-Plus/Minus/Zero controls zoom, Ctrl-Minus sends ^_,
+Ctrl-Plus/Zero do nothing.
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line75">line 75</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+            
+<h4 class="name" id="ctrlVPaste"><span class="type-signature"></span>ctrlVPaste<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    Ctrl+V pastes if true, sends ^V to host if false.
+Ctrl+Shift+V sends ^V to host if true, pastes if false.
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line87">line 87</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+            
+<h4 class="name" id="homeKeysScroll"><span class="type-signature"></span>homeKeysScroll<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    If true, home/end will control the terminal scrollbar and shift home/end
+will send the VT keycodes.  If false then home/end sends VT codes and
+shift home/end scrolls.
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line63">line 63</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+            
+<h4 class="name" id="keyMap"><span class="type-signature"></span>keyMap<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    The current key map.
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line40">line 40</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+            
+<h4 class="name" id="mediaKeysAreFKeys"><span class="type-signature"></span>mediaKeysAreFKeys<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    If true, Chrome OS media keys will be mapped to their F-key equivalent.
+E.g. "Back" will be mapped to F1. If false, Chrome will handle the keys.
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line171">line 171</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+            
+<h4 class="name" id="metaSendsEscape"><span class="type-signature"></span>metaSendsEscape<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    Set whether the meta key sends a leading escape or not.
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line117">line 117</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+            
+<h4 class="name" id="pageKeysScroll"><span class="type-signature"></span>pageKeysScroll<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    Same as above, except for page up/page down.
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line68">line 68</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+            
+<h4 class="name" id="passMetaV"><span class="type-signature"></span>passMetaV<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    Set whether meta-V gets passed to host.
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line122">line 122</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+            
+<h4 class="name" id="previousAltSendsWhat_"><span class="type-signature"></span>previousAltSendsWhat_<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    Holds the previous setting of altSendsWhat when DECSET 1039 is used. When
+DECRST 1039 is used, altSendsWhat is changed back to this and this is
+nulled out.
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line178">line 178</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+            
+<h4 class="name" id="shiftInsertPaste"><span class="type-signature"></span>shiftInsertPaste<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    If true, Shift-Insert will fall through to the browser as a paste.
+If false, the keystroke will be sent to the host.
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line56">line 56</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+    
+
+    
+        <h3 class="subsection-title">Methods</h3>
+
+        
+            
+
+    
+
+    <h4 class="name" id=".KeyMap"><span class="type-signature">(static) </span>KeyMap<span class="signature">()</span><span class="type-signature"></span></h4>
+
+    
+
+
+
+<div class="description">
+    The default key map for hterm.
+
+Contains a mapping of keyCodes to keyDefs (aka key definitions).  The key
+definition tells the hterm.Keyboard class how to handle keycodes.
+
+This should work for most cases, as the printable characters get handled
+in the keypress event.  In that case, even if the keycap is wrong in the
+key map, the correct character should be sent.
+
+Different layouts, such as Dvorak should work with this keymap, as those
+layouts typically move keycodes around on the keyboard without disturbing
+the actual keycaps.
+
+There may be issues with control keys on non-US keyboards or with keyboards
+that very significantly from the expectations here, in which case we may
+have to invent new key maps.
+
+The sequences defined in this key map come from [XTERM] as referenced in
+vt.js, starting with the section titled "Alt and Meta Keys".
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard_keymap.js.html">hterm_keyboard_keymap.js</a>, <a href="hterm_keyboard_keymap.js.html#line30">line 30</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    <h4 class="name" id=".KeyPattern"><span class="type-signature">(static) </span>KeyPattern<span class="signature">()</span><span class="type-signature"></span></h4>
+
+    
+
+
+
+<div class="description">
+    A record of modifier bits and keycode used to define a key binding.
+
+The modifier names are enumerated in the static KeyPattern.modifiers
+property below.  Each modifier can be true, false, or "*".  True means
+the modifier key must be present, false means it must not, and "*" means
+it doesn't matter.
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard_keypattern.js.html">hterm_keyboard_keypattern.js</a>, <a href="hterm_keyboard_keypattern.js.html#line15">line 15</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    <h4 class="name" id="encode"><span class="type-signature"></span>encode<span class="signature">()</span><span class="type-signature"></span></h4>
+
+    
+
+
+
+<div class="description">
+    Encode a string according to the 'send-encoding' preference.
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line237">line 237</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    <h4 class="name" id="installKeyboard"><span class="type-signature"></span>installKeyboard<span class="signature">(element)</span><span class="type-signature"></span></h4>
+
+    
+
+
+
+<div class="description">
+    Capture keyboard events sent to the associated element.
+
+This enables the keyboard.  Captured events are consumed by this class
+and will not perform their default action or bubble to other elements.
+
+Passing a null element will uninstall the keyboard handlers.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>element</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">HTMLElement</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">The element whose events should be captured, or
+    null to disable the keyboard.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line255">line 255</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    <h4 class="name" id="onKeyDown_"><span class="type-signature"></span>onKeyDown_<span class="signature">()</span><span class="type-signature"></span></h4>
+
+    
+
+
+
+<div class="description">
+    Handle onKeyDown events.
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line363">line 363</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    <h4 class="name" id="onKeyPress_"><span class="type-signature"></span>onKeyPress_<span class="signature">()</span><span class="type-signature"></span></h4>
+
+    
+
+
+
+<div class="description">
+    Handle onKeyPress events.
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line299">line 299</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    <h4 class="name" id="onTextInput_"><span class="type-signature"></span>onTextInput_<span class="signature">()</span><span class="type-signature"></span></h4>
+
+    
+
+
+
+<div class="description">
+    Handle onTextInput events.
+
+We're not actually supposed to get these, but we do on the Mac in the case
+where a third party app sends synthetic keystrokes to Chrome.
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line289">line 289</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    <h4 class="name" id="preventChromeAppNonCtrlShiftDefault_"><span class="type-signature"></span>preventChromeAppNonCtrlShiftDefault_<span class="signature">()</span><span class="type-signature"></span></h4>
+
+    
+
+
+
+<div class="description">
+    Prevent default handling for non-ctrl-shifted event.
+
+When combined with Chrome permission 'app.window.fullscreen.overrideEsc',
+and called for both key down and key up events,
+the ESC key remains usable within fullscreen Chrome app windows.
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line341">line 341</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    <h4 class="name" id="uninstallKeyboard"><span class="type-signature"></span>uninstallKeyboard<span class="signature">()</span><span class="type-signature"></span></h4>
+
+    
+
+
+
+<div class="description">
+    Disable keyboard event capture.
+
+This will allow the browser to process key events normally.
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="hterm_keyboard.js.html">hterm_keyboard.js</a>, <a href="hterm_keyboard.js.html#line279">line 279</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+    
+
+    
+
+    
+</article>
+
+</section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="hterm.Keyboard.html">Keyboard</a></li><li><a href="hterm.Keyboard.Bindings.html">Bindings</a></li><li><a href="hterm.Options.html">Options</a></li><li><a href="hterm.Parser.html">Parser</a></li><li><a href="hterm.TextAttributes.html">TextAttributes</a></li></ul><h3>Global</h3><ul><li><a href="global.html#MockNotification">MockNotification</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 3.4.1</a> on Thu Sep 29 2016 17:57:44 GMT-0400 (EDT)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>
