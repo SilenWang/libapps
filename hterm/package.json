@@ -1,0 +1,22 @@
+{
+  "name": "hterm",
+  "version": "1.60.0",
+  "description": "JS library that provides a terminal emulator",
+  "main": "js/hterm.js",
+  "repository": {
+    "type": "git",
+    "url": "https://chromium.googlesource.com/apps/libapps.git"
+  },
+  "author": "Chromium authors",
+  "license": "BSD-3-Clause",
+  "files": [
+    "README.md"
+  ],
+  "devDependencies": {},
+  "dependencies": {},
+  "bugs": {
+    "url": "https://crbug.com/new",
+    "email": "chromium-hterm@chromium.org"
+  },
+  "homepage": "https://chromium.googlesource.com/apps/libapps/+/HEAD/hterm"
+}
