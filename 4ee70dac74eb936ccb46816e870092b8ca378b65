@@ -70,6 +70,30 @@
       "revId": "4ee70dac74eb936ccb46816e870092b8ca378b65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5350f64_22384ed6",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2016-09-27T04:06:52Z",
+      "side": 1,
+      "message": "thanks, i\u0027ll take a look.  the jsdoc generated output was not as full as i had hoped it would be, so i\u0027ll have to spend time on comment strings already.",
+      "parentUuid": "45bd33e5_400c449c",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 22
+      },
+      "revId": "4ee70dac74eb936ccb46816e870092b8ca378b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
