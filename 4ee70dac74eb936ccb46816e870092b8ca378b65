@@ -46,6 +46,30 @@
       "revId": "4ee70dac74eb936ccb46816e870092b8ca378b65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45bd33e5_400c449c",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2016-09-27T04:03:22Z",
+      "side": 1,
+      "message": "I had converted hterm over to closure and es5 at one point, in https://github.com/chromium/hterm/tree/v2.x-dev\n\nUnfortunately, the es5 stuff was taking things a bit too far.  You could do just the closure parts and get some amount of linting and static type checking.",
+      "parentUuid": "a5350f64_623e56c7",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 22
+      },
+      "revId": "4ee70dac74eb936ccb46816e870092b8ca378b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
