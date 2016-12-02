@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dedc706_b6da3005",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2016-12-02T20:48:50Z",
+      "side": 1,
+      "message": "This doesn\u0027t appear to be accurate anymore.",
+      "revId": "975525eda7951ef8f190ad5fa9f6cb9cc3a3c9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
