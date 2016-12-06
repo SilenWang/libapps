@@ -553,6 +553,7 @@ hterm.Terminal.prototype.getPrefs = function() {
 
 /**
  * Enable or disable bracketed paste mode.
+ *
  * @param {boolean} state The value to set.
  */
 hterm.Terminal.prototype.setBracketedPaste = function(state) {
@@ -2075,6 +2076,8 @@ hterm.Terminal.prototype.setCursorPosition = function(row, column) {
 };
 
 /**
+ * Move the cursor relative to its current position.
+ *
  * @param {number} row
  * @param {number} column
  */
@@ -2086,6 +2089,8 @@ hterm.Terminal.prototype.setRelativeCursorPosition = function(row, column) {
 };
 
 /**
+ * Move the cursor to the specified position.
+ *
  * @param {number} row
  * @param {number} column
  */
