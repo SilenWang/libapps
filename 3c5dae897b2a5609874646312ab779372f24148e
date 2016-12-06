@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2dd66f37_8adf1bc4",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2016-12-06T14:36:12Z",
+      "side": 1,
+      "message": "should there be a blank line above this ?",
+      "revId": "3c5dae897b2a5609874646312ab779372f24148e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2dd66f37_6adcbfce",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2016-12-06T14:36:12Z",
+      "side": 1,
+      "message": "should be easy to add a one line description for this function\n\n Move the cursor relative to its current position.",
+      "revId": "3c5dae897b2a5609874646312ab779372f24148e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2dd66f37_4ad903dd",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 2088,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2016-12-06T14:36:12Z",
+      "side": 1,
+      "message": "Move the cursor to the specified position.",
+      "revId": "3c5dae897b2a5609874646312ab779372f24148e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
