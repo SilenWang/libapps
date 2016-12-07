@@ -39,7 +39,7 @@ if [ -z "${CHROME_BIN}" ]; then
   echo "Running tests against ${CHROME_BIN}; set CHROME_BIN to use a diff browser"
 fi
 
-${CHROME_BIN} \
+"${CHROME_BIN}" \
   "file:///$(pwd)/html/hterm_test.html" \
   --allow-file-access-from-files \
   --unlimited-quota-for-files \
