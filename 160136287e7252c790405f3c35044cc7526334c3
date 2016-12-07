@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad6c1f82_cd517df6",
+        "filename": "hterm/bin/load_tests.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2016-12-07T16:30:42Z",
+      "side": 1,
+      "message": "i added more details for the CHROME_BIN change in CL:417901, so let\u0027s land that there",
+      "revId": "160136287e7252c790405f3c35044cc7526334c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
