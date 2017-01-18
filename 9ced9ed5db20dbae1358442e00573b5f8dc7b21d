@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "039421c0_1b45bbad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-01-18T09:07:37Z",
+      "side": 1,
+      "message": "please describe in detail the actual problem and how you fixed it",
+      "revId": "9ced9ed5db20dbae1358442e00573b5f8dc7b21d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "039421c0_7bf5df57",
+        "filename": "libdot/js/lib_preference_manager_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-01-18T09:07:37Z",
+      "side": 1,
+      "message": "all files need a header.  please copy it from another _tests.js file.",
+      "revId": "9ced9ed5db20dbae1358442e00573b5f8dc7b21d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "039421c0_9b50eb75",
+        "filename": "libdot/js/lib_preference_manager_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-01-18T09:07:37Z",
+      "side": 1,
+      "message": "\"the the\" typo",
+      "revId": "9ced9ed5db20dbae1358442e00573b5f8dc7b21d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "039421c0_bb55a764",
+        "filename": "libdot/js/lib_preference_manager_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-01-18T09:07:37Z",
+      "side": 1,
+      "message": "period at the end please",
+      "revId": "9ced9ed5db20dbae1358442e00573b5f8dc7b21d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "039421c0_fb5f2f80",
+        "filename": "libdot/js/lib_storage_local.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-01-18T09:07:37Z",
+      "side": 1,
+      "message": "i know we use (void 0) below, but let\u0027s go with undefined here instead.  it\u0027s more readable imo.",
+      "revId": "9ced9ed5db20dbae1358442e00573b5f8dc7b21d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
