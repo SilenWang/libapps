@@ -40,6 +40,9 @@ nassh.CommandInstance = function(argv) {
   // The HTML5 persistent FileSystem instance for this extension.
   this.fileSystem_ = null;
 
+  // Collection of currently open stream instances.
+  this.openStreams_ = {};
+
   // An HTML5 DirectoryEntry for /.ssh/.
   this.sshDirectoryEntry_ = null;
 
@@ -580,7 +583,7 @@ nassh.CommandInstance.prototype.createTtyStream = function(
   };
 
   var streamClass = nassh.Stream.Tty;
-  var stream = nassh.Stream.openStream(streamClass, fd, arg, onOpen);
+  var stream = nassh.Stream.openStream(self, streamClass, fd, arg, onOpen);
   if (allowRead) {
     var onDataAvailable = function(isAvailable) {
       // Send current read status to plugin.
@@ -590,6 +593,7 @@ nassh.CommandInstance.prototype.createTtyStream = function(
     self.inputBuffer_.onDataAvailable.addListener(onDataAvailable);
 
     stream.onClose = function(reason) {
+      delete self.openStreams_[fd];
       self.inputBuffer_.onDataAvailable.removeListener(onDataAvailable);
       self.sendToPlugin_('onClose', [fd, reason]);
     };
@@ -638,9 +642,9 @@ nassh.CommandInstance.prototype.exit = function(code) {
 
   // Close the std* files on exit. Without this, fd 0-2 are still referenced by
   // nassh.Stream.
-  nassh.Stream.getStreamByFd(0).close();
-  nassh.Stream.getStreamByFd(1).close();
-  nassh.Stream.getStreamByFd(2).close();
+  this.getStreamByFd(0).close();
+  this.getStreamByFd(1).close();
+  this.getStreamByFd(2).close();
 
   this.io.println(nassh.msg('DISCONNECT_MESSAGE', [code]));
   this.io.println(nassh.msg('RECONNECT_MESSAGE'));
@@ -748,8 +752,9 @@ nassh.CommandInstance.prototype.onPlugin_.openFile = function(fd, path, mode) {
 
   if (path == '/dev/random') {
     var streamClass = nassh.Stream.Random;
-    var stream = nassh.Stream.openStream(streamClass, fd, path, onOpen);
+    var stream = nassh.Stream.openStream(self, streamClass, fd, path, onOpen);
     stream.onClose = function(reason) {
+      delete self.openStreams_[fd];
       self.sendToPlugin_('onClose', [fd, reason]);
     };
   } else if (path == DEV_TTY || path == DEV_STDIN || path == DEV_STDOUT ||
@@ -770,7 +775,7 @@ nassh.CommandInstance.prototype.onPlugin_.openSocket = function(
 
   if (port == 0 && host == this.authAgentAppID_) {
     // Request for auth-agent connection.
-    stream = nassh.Stream.openStream(nassh.Stream.SSHAgentRelay,
+    stream = nassh.Stream.openStream(self, nassh.Stream.SSHAgentRelay,
         fd, {authAgentAppID: this.authAgentAppID_},
         function onOpen(success) {
           self.sendToPlugin_('onOpenSocket', [fd, success, false]);
@@ -794,7 +799,7 @@ nassh.CommandInstance.prototype.onPlugin_.openSocket = function(
   };
 
   stream.onClose = function(reason) {
-    console.log('close: ' + fd);
+    delete self.openStreams_[fd];
     self.sendToPlugin_('onClose', [fd, reason]);
   };
 };
@@ -806,7 +811,7 @@ nassh.CommandInstance.prototype.onPlugin_.openSocket = function(
  */
 nassh.CommandInstance.prototype.onPlugin_.write = function(fd, data) {
   var self = this;
-  var stream = nassh.Stream.getStreamByFd(fd);
+  var stream = self.getStreamByFd(fd);
 
   if (!stream) {
     console.warn('Attempt to write to unknown fd: ' + fd);
@@ -823,7 +828,7 @@ nassh.CommandInstance.prototype.onPlugin_.write = function(fd, data) {
  */
 nassh.CommandInstance.prototype.onPlugin_.read = function(fd, size) {
   var self = this;
-  var stream = nassh.Stream.getStreamByFd(fd);
+  var stream = self.getStreamByFd(fd);
 
   if (!stream) {
     console.warn('Attempt to read from unknown fd: ' + fd);
@@ -840,7 +845,7 @@ nassh.CommandInstance.prototype.onPlugin_.read = function(fd, size) {
  */
 nassh.CommandInstance.prototype.onPlugin_.isReadReady = function(fd) {
   var self = this;
-  var stream = nassh.Stream.getStreamByFd(fd);
+  var stream = self.getStreamByFd(fd);
 
   if (!stream) {
     console.warn('Attempt to call isReadReady from unknown fd: ' + fd);
@@ -856,7 +861,7 @@ nassh.CommandInstance.prototype.onPlugin_.isReadReady = function(fd) {
  */
 nassh.CommandInstance.prototype.onPlugin_.close = function(fd) {
   var self = this;
-  var stream = nassh.Stream.getStreamByFd(fd);
+  var stream = self.getStreamByFd(fd);
   if (!stream) {
     console.warn('Attempt to close unknown fd: ' + fd);
     return;
@@ -864,3 +869,10 @@ nassh.CommandInstance.prototype.onPlugin_.close = function(fd) {
 
   stream.close();
 };
+
+/**
+ * Look up a stream instance.
+ */
+nassh.CommandInstance.prototype.getStreamByFd = function(fd) {
+  return this.openStreams_[fd];
+}
