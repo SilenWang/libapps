@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "53226f01_605fed91",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-01-26T23:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 19
+      },
+      "revId": "452a190d6bab475c4af885cb3b6b79b3505397fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e429cc8_b3375e5f",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 2
@@ -36,6 +59,29 @@
       "writtenOn": "2017-01-26T19:19:56Z",
       "side": 1,
       "message": "you can use `this` here.  Self is captured for use in the asyncRead callback.",
+      "range": {
+        "startLine": 835,
+        "startChar": 15,
+        "endLine": 835,
+        "endChar": 19
+      },
+      "revId": "452a190d6bab475c4af885cb3b6b79b3505397fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2947ad3a_64f3bf16",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-01-26T23:38:58Z",
+      "side": 1,
+      "message": "Done",
       "range": {
         "startLine": 835,
         "startChar": 15,
@@ -71,6 +117,29 @@
     },
     {
       "key": {
+        "uuid": "85577a11_a9790c85",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-01-26T23:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "range": {
+        "startLine": 852,
+        "startChar": 15,
+        "endLine": 852,
+        "endChar": 19
+      },
+      "revId": "452a190d6bab475c4af885cb3b6b79b3505397fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c625ea0b_0ee5c674",
         "filename": "nassh/js/nassh_stream.js",
         "patchSetId": 2
@@ -82,6 +151,29 @@
       "writtenOn": "2017-01-26T19:19:56Z",
       "side": 1,
       "message": "Looks like the future to me.\n\nI\u0027m worried we may need to avoid this notation for some compatibility issue or something, but let\u0027s go with it until we find a reason not to.",
+      "range": {
+        "startLine": 41,
+        "startChar": 35,
+        "endLine": 41,
+        "endChar": 38
+      },
+      "revId": "452a190d6bab475c4af885cb3b6b79b3505397fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ecc27682_4d278a76",
+        "filename": "nassh/js/nassh_stream.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-01-26T23:38:58Z",
+      "side": 1,
+      "message": "sgtm :)",
       "range": {
         "startLine": 41,
         "startChar": 35,
