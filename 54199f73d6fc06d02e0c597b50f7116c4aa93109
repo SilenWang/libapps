@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "51e72109_52952c08",
+        "filename": "libdot/js/lib_preference_manager_tests.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-01-26T03:20:48Z",
+      "side": 1,
+      "message": "drop the (c) and use 2017",
+      "revId": "54199f73d6fc06d02e0c597b50f7116c4aa93109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3e2a636_9857d476",
+        "filename": "libdot/js/lib_preference_manager_tests.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-01-26T03:20:48Z",
+      "side": 1,
+      "message": "trim trailing lines please",
+      "revId": "54199f73d6fc06d02e0c597b50f7116c4aa93109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d9fd338_0b2ef2b0",
         "filename": "libdot/js/lib_storage_local.js",
         "patchSetId": 3
