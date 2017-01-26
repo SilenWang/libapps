@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "5beea604_7a8bd07f",
+        "filename": "libdot/js/lib_preference_manager_tests.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1180144
+      },
+      "writtenOn": "2017-01-26T18:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "54199f73d6fc06d02e0c597b50f7116c4aa93109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3e2a636_9857d476",
         "filename": "libdot/js/lib_preference_manager_tests.js",
         "patchSetId": 3
@@ -36,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "638939e2_14737490",
+        "filename": "libdot/js/lib_preference_manager_tests.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1180144
+      },
+      "writtenOn": "2017-01-26T18:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "54199f73d6fc06d02e0c597b50f7116c4aa93109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d9fd338_0b2ef2b0",
         "filename": "libdot/js/lib_storage_local.js",
         "patchSetId": 3
@@ -47,6 +81,23 @@
       "writtenOn": "2017-01-26T03:20:29Z",
       "side": 1,
       "message": "what if the oldvalue is an empty string ?  seems like we need a helper function here to deal with \"\", null, undefined, and everything else (for json).",
+      "revId": "54199f73d6fc06d02e0c597b50f7116c4aa93109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b7ac915_5bec8049",
+        "filename": "libdot/js/lib_storage_local.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1180144
+      },
+      "writtenOn": "2017-01-26T18:25:19Z",
+      "side": 1,
+      "message": "What if we return oldValue if it is falsey. I think that will address this.\n`e.oldValue ? JSON.parse(e.oldValue) : e.oldValue;`",
       "revId": "54199f73d6fc06d02e0c597b50f7116c4aa93109",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
