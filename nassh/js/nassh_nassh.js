@@ -196,21 +196,19 @@ nassh.Nassh.prototype.onPlugin_.exit = function(code) {
  * the HTML5 filesystem, but now NaCl can get there directly.
  */
 nassh.Nassh.prototype.onPlugin_.write = function(fd, data) {
-  var self = this;
-
   if (fd != nassh.Nassh.STDOUT && fd != nassh.Nassh.STDERR) {
     console.warn('Attempt to write to unknown fd: ' + fd);
     return;
   }
 
   var string = atob(data);
-  this.print(string, function() {
+  this.print(string, () => {
       var ackCount = (fd == nassh.Nassh.STDOUT ?
                       this.stdoutAcknowledgeCount_ += string.length :
                       this.stderrAcknowledgeCount_ += string.length);
       if (this.plugin_) {
         // After exit, the last ack comes after the plugin has been destroyed.
-        self.sendToPlugin_('onWriteAcknowledge', [fd, ackCount]);
+        this.sendToPlugin_('onWriteAcknowledge', [fd, ackCount]);
       }
     }.bind(this));
 };
