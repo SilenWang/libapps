@@ -45,7 +45,6 @@ nassh.Stream.GoogleRelay.prototype.asyncOpen_ = function(args, onComplete) {
   this.host_ = args.host;
   this.port_ = args.port;
 
-  var self = this;
   var sessionRequest = new XMLHttpRequest();
 
   function onError() {
@@ -60,8 +59,8 @@ nassh.Stream.GoogleRelay.prototype.asyncOpen_ = function(args, onComplete) {
     if (sessionRequest.status != 200)
       return onError();
 
-    self.sessionID_ = this.responseText;
-    self.resumeRead_();
+    this.sessionID_ = this.responseText;
+    this.resumeRead_();
     onComplete(true);
   }
 

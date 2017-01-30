@@ -232,12 +232,12 @@ nassh.CommandInstance.prototype.removeFile = function(fullPath) {
  */
 nassh.CommandInstance.prototype.removeDirectory = function(fullPath) {
   this.fileSystem_.root.getDirectory(
-      fullPath, {},
-      function (f) {
-        f.removeRecursively(lib.fs.log('Removed: ' + fullPath),
-                            lib.fs.err('Error removing' + fullPath));
-      },
-      lib.fs.log('Error finding: ' + fullPath)
+    fullPath, {},
+    function (f) {
+      f.removeRecursively(lib.fs.log('Removed: ' + fullPath),
+                          lib.fs.err('Error removing' + fullPath));
+    },
+    lib.fs.log('Error finding: ' + fullPath)
   );
 };
 
@@ -271,18 +271,13 @@ nassh.CommandInstance.prototype.removeAllKnownHosts = function() {
  */
 nassh.CommandInstance.prototype.removeKnownHostByIndex = function(index) {
   var onError = lib.fs.log('Error accessing /.ssh/known_hosts');
-  var self = this;
 
-  lib.fs.readFile(
-      self.fileSystem_.root, '/.ssh/known_hosts',
-      function(contents) {
-        var ary = contents.split('\n');
-        ary.splice(index - 1, 1);
-        lib.fs.overwriteFile(self.fileSystem_.root, '/.ssh/known_hosts',
-                             ary.join('\n'),
-                             lib.fs.log('done'),
-                             onError);
-      }, onError);
+  lib.fs.readFile(this.fileSystem_.root, '/.ssh/known_hosts', (contents) => {
+    var ary = contents.split('\n');
+    ary.splice(index - 1, 1);
+    lib.fs.overwriteFile(this.fileSystem_.root, '/.ssh/known_hosts',
+                         ary.join('\n'), lib.fs.log('done'), onError);
+  }, onError);
 };
 
 nassh.CommandInstance.prototype.promptForDestination_ = function(opt_default) {
@@ -494,12 +489,11 @@ nassh.CommandInstance.prototype.connectTo = function(params) {
   if (commandArgs)
     argv.arguments.push(commandArgs);
 
-  var self = this;
-  this.initPlugin_(function() {
+  this.initPlugin_(() => {
       if (!nassh.v2)
-        window.onbeforeunload = self.onBeforeUnload_.bind(self);
+        window.onbeforeunload = this.onBeforeUnload_.bind(this);
 
-      self.sendToPlugin_('startSession', [argv]);
+      this.sendToPlugin_('startSession', [argv]);
     });
 
   document.querySelector('#terminal').focus();
@@ -520,12 +514,6 @@ nassh.CommandInstance.prototype.dispatchMessage_ = function(
 };
 
 nassh.CommandInstance.prototype.initPlugin_ = function(onComplete) {
-  var self = this;
-  function onPluginLoaded() {
-    self.io.println(nassh.msg('PLUGIN_LOADING_COMPLETE'));
-    onComplete();
-  };
-
   this.io.print(nassh.msg('PLUGIN_LOADING'));
 
   this.plugin_ = window.document.createElement('embed');
@@ -539,11 +527,14 @@ nassh.CommandInstance.prototype.initPlugin_ = function(onComplete) {
 
   this.plugin_.setAttribute('src', pluginURL);
   this.plugin_.setAttribute('type', 'application/x-nacl');
-  this.plugin_.addEventListener('load', onPluginLoaded);
+  this.plugin_.addEventListener('load', () => {
+    this.io.println(nassh.msg('PLUGIN_LOADING_COMPLETE'));
+    onComplete();
+  });
   this.plugin_.addEventListener('message', this.onPluginMessage_.bind(this));
   this.plugin_.addEventListener('crash', function (ev) {
     console.log('plugin crashed');
-    self.exit(-1);
+    this.exit(-1);
   });
 
   document.body.insertBefore(this.plugin_, document.body.firstChild);
@@ -570,28 +561,27 @@ nassh.CommandInstance.prototype.onVTKeystroke_ = function(data) {
  */
 nassh.CommandInstance.prototype.createTtyStream = function(
     fd, allowRead, allowWrite, onOpen) {
-  var self = this;
   var arg = {
     fd: fd,
     allowRead: allowRead,
     allowWrite: allowWrite,
-    inputBuffer: self.inputBuffer_,
-    io: self.io
+    inputBuffer: this.inputBuffer_,
+    io: this.io
   };
 
   var streamClass = nassh.Stream.Tty;
   var stream = nassh.Stream.openStream(streamClass, fd, arg, onOpen);
   if (allowRead) {
-    var onDataAvailable = function(isAvailable) {
+    var onDataAvailable = (isAvailable) => {
       // Send current read status to plugin.
-      self.sendToPlugin_('onReadReady', [fd, isAvailable]);
+      this.sendToPlugin_('onReadReady', [fd, isAvailable]);
     };
 
-    self.inputBuffer_.onDataAvailable.addListener(onDataAvailable);
+    this.inputBuffer_.onDataAvailable.addListener(onDataAvailable);
 
-    stream.onClose = function(reason) {
-      self.inputBuffer_.onDataAvailable.removeListener(onDataAvailable);
-      self.sendToPlugin_('onClose', [fd, reason]);
+    stream.onClose = (reason) => {
+      this.inputBuffer_.onDataAvailable.removeListener(onDataAvailable);
+      this.sendToPlugin_('onClose', [fd, reason]);
     };
   }
 
@@ -735,10 +725,9 @@ nassh.CommandInstance.prototype.onPlugin_.exit = function(code) {
  * In the future, the plugin may handle its own files.
  */
 nassh.CommandInstance.prototype.onPlugin_.openFile = function(fd, path, mode) {
-  var self = this;
   var isAtty = false;
-  function onOpen(success) {
-    self.sendToPlugin_('onOpenFile', [fd, success, isAtty]);
+  var onOpen = (success) => {
+    this.sendToPlugin_('onOpenFile', [fd, success, isAtty]);
   }
 
   var DEV_TTY = '/dev/tty';
@@ -749,31 +738,30 @@ nassh.CommandInstance.prototype.onPlugin_.openFile = function(fd, path, mode) {
   if (path == '/dev/random') {
     var streamClass = nassh.Stream.Random;
     var stream = nassh.Stream.openStream(streamClass, fd, path, onOpen);
-    stream.onClose = function(reason) {
-      self.sendToPlugin_('onClose', [fd, reason]);
+    stream.onClose = (reason) => {
+      this.sendToPlugin_('onClose', [fd, reason]);
     };
   } else if (path == DEV_TTY || path == DEV_STDIN || path == DEV_STDOUT ||
              path == DEV_STDERR) {
     var allowRead = path == DEV_STDIN || path == DEV_TTY;
     var allowWrite = path == DEV_STDOUT || path == DEV_STDERR || path == DEV_TTY;
-    var stream = self.createTtyStream(fd, allowRead, allowWrite, onOpen);
+    var stream = this.createTtyStream(fd, allowRead, allowWrite, onOpen);
     isAtty = true;
   } else {
-    self.sendToPlugin_('onOpenFile', [fd, false, false]);
+    this.sendToPlugin_('onOpenFile', [fd, false, false]);
   }
 };
 
 nassh.CommandInstance.prototype.onPlugin_.openSocket = function(
     fd, host, port) {
-  var self = this;
   var stream = null;
 
   if (port == 0 && host == this.authAgentAppID_) {
     // Request for auth-agent connection.
     stream = nassh.Stream.openStream(nassh.Stream.SSHAgentRelay,
         fd, {authAgentAppID: this.authAgentAppID_},
-        function onOpen(success) {
-          self.sendToPlugin_('onOpenSocket', [fd, success]);
+        (success) => {
+          this.sendToPlugin_('onOpenSocket', [fd, success]);
         });
   } else {
     // Regular relay connection request.
@@ -782,20 +770,18 @@ nassh.CommandInstance.prototype.onPlugin_.openSocket = function(
       return;
     }
 
-    stream = this.relay_.openSocket(
-        fd, host, port,
-        function onOpen(success) {
-          self.sendToPlugin_('onOpenSocket', [fd, success]);
-        });
+    stream = this.relay_.openSocket(fd, host, port, (success) => {
+      this.sendToPlugin_('onOpenSocket', [fd, success]);
+    });
   }
 
-  stream.onDataAvailable = function(data) {
-    self.sendToPlugin_('onRead', [fd, data]);
+  stream.onDataAvailable = (data) => {
+    this.sendToPlugin_('onRead', [fd, data]);
   };
 
-  stream.onClose = function(reason) {
+  stream.onClose = (reason) => {
     console.log('close: ' + fd);
-    self.sendToPlugin_('onClose', [fd, reason]);
+    this.sendToPlugin_('onClose', [fd, reason]);
   };
 };
 
@@ -805,7 +791,6 @@ nassh.CommandInstance.prototype.onPlugin_.openSocket = function(
  * This is used to write to HTML5 Filesystem files.
  */
 nassh.CommandInstance.prototype.onPlugin_.write = function(fd, data) {
-  var self = this;
   var stream = nassh.Stream.getStreamByFd(fd);
 
   if (!stream) {
@@ -813,16 +798,15 @@ nassh.CommandInstance.prototype.onPlugin_.write = function(fd, data) {
     return;
   }
 
-  stream.asyncWrite(data, function(writeCount) {
-      self.sendToPlugin_('onWriteAcknowledge', [fd, writeCount]);
-    }, 100);
+  stream.asyncWrite(data, (writeCount) => {
+    this.sendToPlugin_('onWriteAcknowledge', [fd, writeCount]);
+  }, 100);
 };
 
 /**
  * Plugin wants to read from a fd.
  */
 nassh.CommandInstance.prototype.onPlugin_.read = function(fd, size) {
-  var self = this;
   var stream = nassh.Stream.getStreamByFd(fd);
 
   if (!stream) {
@@ -830,16 +814,15 @@ nassh.CommandInstance.prototype.onPlugin_.read = function(fd, size) {
     return;
   }
 
-  stream.asyncRead(size, function(b64bytes) {
-      self.sendToPlugin_('onRead', [fd, b64bytes]);
-    });
+  stream.asyncRead(size, (b64bytes) => {
+    this.sendToPlugin_('onRead', [fd, b64bytes]);
+  });
 };
 
 /**
  * Notify the plugin that data is available to read.
  */
 nassh.CommandInstance.prototype.onPlugin_.isReadReady = function(fd) {
-  var self = this;
   var stream = nassh.Stream.getStreamByFd(fd);
 
   if (!stream) {
@@ -848,14 +831,13 @@ nassh.CommandInstance.prototype.onPlugin_.isReadReady = function(fd) {
   }
 
   var rv = stream.isReadReady();
-  self.sendToPlugin_('onIsReadReady', [fd, rv]);
+  this.sendToPlugin_('onIsReadReady', [fd, rv]);
 };
 
 /**
  * Plugin wants to close a file descriptor.
  */
 nassh.CommandInstance.prototype.onPlugin_.close = function(fd) {
-  var self = this;
   var stream = nassh.Stream.getStreamByFd(fd);
   if (!stream) {
     console.warn('Attempt to close unknown fd: ' + fd);
