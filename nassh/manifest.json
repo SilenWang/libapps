@@ -19,7 +19,6 @@
     "clipboardWrite",
     "notifications",
     "storage",
-    "terminalPrivate",
     "unlimitedStorage"
   ],
   "web_accessible_resources": [
