@@ -30,6 +30,49 @@ nassh.Stream.ERR_STREAM_CANT_READ = 'Stream has no read permission';
 nassh.Stream.ERR_STREAM_CANT_WRITE = 'Stream has no write permission';
 
 /**
+ * Collection of currently open stream instances.
+ */
+nassh.Stream.openStreams_ = {};
+
+/**
+ * Look up a stream instance.
+ */
+nassh.Stream.getStreamByFd = function(fd) {
+  return this.openStreams_[fd];
+};
+
+/**
+ * Open a new stream of a given class.
+ */
+nassh.Stream.openStream = function(streamClass, fd, arg, onOpen) {
+  if (fd in this.openStreams_)
+    throw nassh.Stream.ERR_FD_IN_USE;
+
+  var stream = new streamClass(fd, arg);
+
+  stream.asyncOpen_(arg, (success) => {
+      if (success) {
+        this.openStreams_[fd] = stream;
+        stream.open = true;
+      }
+
+      onOpen(success);
+    });
+
+  return stream;
+};
+
+/**
+ * Clean up after a stream is closed.
+ */
+nassh.Stream.onClose_ = function(stream) {
+  if (stream.open)
+    throw nassh.Stream.ERR_STREAM_OPENED;
+
+  delete this.openStreams_[stream.fd_];
+};
+
+/**
  * Open a stream, calling back when complete.
  */
 nassh.Stream.prototype.asyncOpen_ = function(path, onOpen) {
