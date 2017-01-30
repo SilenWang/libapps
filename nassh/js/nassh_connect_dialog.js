@@ -101,15 +101,13 @@ nassh.ConnectDialog.prototype.onPreferencesReady_ = function() {
   } else {
     this.shortcutList_.focus();
 
-    var self = this;
-    chrome.storage.local.get('/nassh/connectDialog/lastProfileId',
-                             function(items) {
+    chrome.storage.local.get('/nassh/connectDialog/lastProfileId', (items) => {
       var lastProfileId = items['/nassh/connectDialog/lastProfileId'];
       if (lastProfileId)
-        profileIndex = Math.max(0, self.getProfileIndex_(lastProfileId));
+        profileIndex = Math.max(0, this.getProfileIndex_(lastProfileId));
 
-      self.shortcutList_.setActiveIndex(profileIndex);
-      self.setCurrentProfileRecord(self.profileList_[profileIndex]);
+      this.shortcutList_.setActiveIndex(profileIndex);
+      this.setCurrentProfileRecord(this.profileList_[profileIndex]);
     });
   }
 
