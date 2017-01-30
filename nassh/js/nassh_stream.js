@@ -49,11 +49,10 @@ nassh.Stream.openStream = function(streamClass, fd, arg, onOpen) {
     throw nassh.Stream.ERR_FD_IN_USE;
 
   var stream = new streamClass(fd, arg);
-  var self = this;
 
-  stream.asyncOpen_(arg, function(success) {
+  stream.asyncOpen_(arg, (success) => {
       if (success) {
-        self.openStreams_[fd] = stream;
+        this.openStreams_[fd] = stream;
         stream.open = true;
       }
 
