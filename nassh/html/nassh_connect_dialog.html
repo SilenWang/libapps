@@ -52,9 +52,8 @@
           <input type="file" multiple id='import-file-input' tabindex="-1">
         </x-hbox>
         <x-hbox x-align='baseline'>
-          <a x-box href='../plugin/docs/ssh.1.html' target='_blank'
-             i18n='{"_": "SSH_ARGSTR_LABEL"}'
-             >SSH ARGUMENTS</a>:&nbsp;
+          <div x-box i18n='{"_": "SSH_ARGSTR_LABEL"}'
+               >SSH ARGUMENTS</div>:&nbsp;
           <input x-box id='field-argstr' x-flex='1' type='text'
                  i18n='{"aria-label": "$id", "placeholder": "$id"}'>
         </x-hbox>
@@ -80,6 +79,9 @@
           ><span class='label' i18n='{"_": "OPTIONS_BUTTON_LABEL"}'
               >OPTIONS</span></div>
       <div x-box x-flex='1'></div>
+      <div x-box id='mount' role='button' tabindex='0'
+           ><span class='label' i18n='{"_": "MOUNT_BUTTON_LABEL"}'
+              >MOUNT</span></div>
       <div x-box id='connect' role='button' tabindex='0'
            ><span class='key' i18n='{"_": "ENTER_KEYCAP"}'>[ENTER]</span>&nbsp;
         <span class='label' i18n='{"_": "CONNECT_BUTTON_LABEL"}'

@@ -68,8 +68,8 @@ lib.rtdep('lib.f');
  * 6. Writes are queued up and sent to /write.
  */
 
-nassh.GoogleRelay = function(io, optionString) {
-  this.io = io;
+nassh.GoogleRelay = function(opt_io, optionString) {
+  this.io = opt_io || null;
   this.options = nassh.GoogleRelay.parseOptionString(optionString);
   this.proxyHost = this.options['--proxy-host'];
   this.proxyPort = this.options['--proxy-port'] || 8022;
@@ -173,7 +173,7 @@ nassh.GoogleRelay.prototype.init = function(opt_resumePath) {
   // if we succeed at finding a relay host.
   var relayHost = sessionStorage.getItem('googleRelay.relayHost');
   var relayPort = sessionStorage.getItem('googleRelay.relayPort') ||
-      this.proxyPort;
+    (this.useXHR ? 8023 : 8022);
 
   if (relayHost) {
     var relayPrefixField = parseInt(this.options['--relay-prefix-field']);

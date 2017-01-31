@@ -1,4 +1,4 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright (c) 2017 The Chromium OS Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -22,14 +22,14 @@ lib.rtdep('lib.f', 'lib.fs',
  * @param {Object} argv The argument object passed in from the Terminal.
  */
 nassh.CommandInstance = function(argv) {
+  // hterm.Terminal.IO instance.
+  this.io = null;
+  
   // Command arguments.
   this.argv_ = argv;
 
   // Command environment.
   this.environment_ = argv.environment || {};
-
-  // hterm.Terminal.IO instance.
-  this.io = null;
 
   // Relay manager.
   this.relay_ = null;
@@ -48,6 +48,9 @@ nassh.CommandInstance = function(argv) {
 
   // Application ID of auth agent.
   this.authAgentAppID_ = null;
+
+  // Background page of app
+  this.backgroundPage_ = chrome.extension.getBackgroundPage();
 
   // Root preference manager.
   this.prefs_ = new nassh.PreferenceManager();
@@ -313,6 +316,56 @@ nassh.CommandInstance.prototype.connectToArgString = function(argstr) {
 };
 
 /**
+ * Mount a remote host given a profile id.
+ */
+nassh.CommandInstance.prototype.mountProfile = function(
+    profileID, querystr) {
+
+  var onReadStorage = function() {
+    // TODO(rginda): Soft fail on unknown profileID.
+    var prefs = this.prefs_.getProfile(profileID);
+      
+    document.querySelector('#terminal').focus();
+    
+    if (this.backgroundPage_.sftpClients.get(prefs.id)) {
+      this.io.println(nassh.msg('ALREADY_MOUNTED_MESSAGE'));
+      this.issftp = true;
+      this.exit(1);
+      return;
+    }
+
+    document.location.hash = 'profile-id:' + profileID;
+    document.title = prefs.get('description') + ' - ' +
+      this.manifest_.name + ' ' + this.manifest_.version;
+    
+    var args = {
+      terminalWindow: window,
+      terminalIo: this.io,
+      terminalLocation: document.location,
+      options: {
+        id: prefs.id,
+        desc: prefs.get('description'),
+        username: prefs.get('username'),
+        hostname: prefs.get('hostname'),
+        port: prefs.get('port'),
+        relayOptions: prefs.get('relay-options'),
+        identity: prefs.get('identity'),
+        argstr: prefs.get('argstr'),
+        terminalProfile: prefs.get('terminal-profile'),
+        authAgentAppID: prefs.get('auth-agent-appid')
+      }
+    };
+    
+    this.backgroundPage_.connectSftpInstance(args);
+  }.bind(this);
+
+  // Re-read prefs from storage in case they were just changed in the connect
+  // dialog.
+  this.prefs_.readStorage(onReadStorage);
+  return true;
+};
+
+/**
  * Initiate a connection to a remote host given a profile id.
  */
 nassh.CommandInstance.prototype.connectToProfile = function(
@@ -357,7 +410,7 @@ nassh.CommandInstance.prototype.connectToProfile = function(
  */
 nassh.CommandInstance.prototype.connectToDestination = function(destination) {
   if (destination == 'crosh') {
-    document.location = 'crosh.html'
+    document.location = 'crosh.html';
     return true;
   }
 
@@ -446,7 +499,7 @@ nassh.CommandInstance.prototype.connectTo = function(params) {
   }
 
   this.authAgentAppID_ = params.authAgentAppID;
-
+  
   this.io.setTerminalProfile(params.terminalProfile || 'default');
 
   // TODO(rginda): The "port" parameter was removed from the CONNECTING message
@@ -455,10 +508,12 @@ nassh.CommandInstance.prototype.connectTo = function(params) {
   this.io.println(nassh.msg('CONNECTING',
                             [params.username + '@' + params.hostname,
                              (params.port || '??')]));
+
+  
   this.io.onVTKeystroke = this.onVTKeystroke_.bind(this);
   this.io.sendString = this.sendString_.bind(this);
   this.io.onTerminalResize = this.onTerminalResize_.bind(this);
-
+  
   var argv = {};
   argv.terminalWidth = this.io.terminal_.screenSize.width;
   argv.terminalHeight = this.io.terminal_.screenSize.height;
@@ -476,7 +531,7 @@ nassh.CommandInstance.prototype.connectTo = function(params) {
   // Disable IP address check for connection through proxy.
   if (argv.useJsSocket)
     argv.arguments.push("-o CheckHostIP=no");
-
+  
   var commandArgs;
   if (params.argstr) {
     var ary = params.argstr.match(/^(.*?)(?:(?:^|\s+)(?:--\s+(.*)))?$/);
@@ -494,18 +549,28 @@ nassh.CommandInstance.prototype.connectTo = function(params) {
     argv.arguments.push('-p' + params.port);
 
   argv.arguments.push(params.username + '@' + params.hostname);
+
+  if (this.issftp) {
+    argv.arguments.push('-s', 'sftp');
+  }
+  
   if (commandArgs)
     argv.arguments.push(commandArgs);
 
-  var self = this;
-  this.initPlugin_(function() {
+  this.initPlugin_(() => {
       if (!nassh.v2)
-        window.onbeforeunload = self.onBeforeUnload_.bind(self);
+        window.onbeforeunload = this.onBeforeUnload_.bind(this);
 
-      self.sendToPlugin_('startSession', [argv]);
+      this.sendToPlugin_('startSession', [argv]);
+      if (this.issftp) {
+        this.isSftpInitialized = false;
+        this.sftpClient.init();
+      }
     });
-
-  document.querySelector('#terminal').focus();
+  
+  if (!this.issftp) {
+    document.querySelector('#terminal').focus();
+  }
 
   return true;
 };
@@ -530,17 +595,19 @@ nassh.CommandInstance.prototype.initPlugin_ = function(onComplete) {
   };
 
   this.io.print(nassh.msg('PLUGIN_LOADING'));
-
-  this.plugin_ = window.document.createElement('embed');
-  this.plugin_.style.cssText =
-      ('position: absolute;' +
-       'top: -99px' +
-       'width: 0;' +
-       'height: 0;');
-
-  var pluginURL = '../plugin/pnacl/ssh_client.nmf';
-
-  this.plugin_.setAttribute('src', pluginURL);
+  
+  if (this.issftp) {
+    this.plugin_ = this.backgroundPage_.document.createElement('embed');
+  } else {
+    this.plugin_ = window.document.createElement('embed');
+    this.plugin_.style.cssText =
+        ('position: absolute;' +
+         'top: -99px' +
+         'width: 0;' +
+         'height: 0;');
+  }
+  
+  this.plugin_.setAttribute('src', '../plugin/pnacl/ssh_client.nmf');
   this.plugin_.setAttribute('type', 'application/x-nacl');
   this.plugin_.addEventListener('load', onPluginLoaded);
   this.plugin_.addEventListener('message', this.onPluginMessage_.bind(this));
@@ -637,33 +704,71 @@ nassh.CommandInstance.prototype.onTerminalResize_ = function(width, height) {
 nassh.CommandInstance.prototype.exit = function(code) {
   if (!nassh.v2)
     window.onbeforeunload = null;
+    
+  var connectOrExitInput = (string) => {
+    var ch = string.toLowerCase();
+    if (ch == 'c' || ch == '\x12' /* ctrl-r */) {
+      if (document) {
+        document.location.hash = '';
+        document.location.reload();
+      } else {
+        this.terminalLocation.hash = '';
+        this.terminalLocation.reload();
+      }
+      
+    } else if (ch == 'e' || ch == 'x' || ch == '\x1b' /* ESC */ ||
+        ch == '\x17' /* C-w */) {
+      if (document) {
+        window.close();
+      } else {
+        this.terminalWindow.close();
+      }
+    }
+  };
+  
+  var reconnectInput = (string) => {
+    var ch = string.toLowerCase();
+    if (ch == 'r' || ch == ' ' || ch == '\x0d' /* enter */) {
+      this.reconnect(document.location.hash.substr(1));
+      
+    } else if (ch == 'c' || ch == '\x12' /* ctrl-r */) {
+      nassh.reloadWindow();
+      
+    } else if (ch == 'e' || ch == 'x' || ch == '\x1b' /* ESC */ ||
+        ch == '\x17' /* C-w */) {
+      if (this.exited_) {
+        return;
+      }
+
+      this.exited_ = true;
+      this.io.pop();
+      if (this.argv_.onExit) {
+        this.argv_.onExit(code);
+      }
+    }
+  };
 
   // Close all streams upon exit.
   this.streams_.closeAllStreams();
 
   this.io.println(nassh.msg('DISCONNECT_MESSAGE', [code]));
-  this.io.println(nassh.msg('RECONNECT_MESSAGE'));
-  this.io.onVTKeystroke = function(string) {
-    var ch = string.toLowerCase();
-    if (ch == 'r' || ch == ' ' || ch == '\x0d' /* enter */)
-      this.reconnect(document.location.hash.substr(1));
-
-    if (ch == 'c' || ch == '\x12' /* ctrl-r */) {
-      nassh.reloadWindow();
+  
+  if (this.issftp) {
+    if (this.sftpOptions && sftpClients.get(this.sftpOptions.fileSystemId)) {
+      sftpClients.delete(this.sftpOptions.fileSystemId);
+    }
+    
+    if (!(this.io instanceof hterm.Terminal.IO)) {
       return;
     }
-
-    if (ch == 'e' || ch == 'x' || ch == '\x1b' /* ESC */ ||
-        ch == '\x17' /* C-w */) {
-      if (this.exited_)
-        return;
-
-      this.exited_ = true;
-      this.io.pop();
-      if (this.argv_.onExit)
-        this.argv_.onExit(code);
-    }
-  }.bind(this);
+    
+    this.io.println(nassh.msg('CONNECT_OR_EXIT_MESSAGE'));
+    this.io.onVTKeystroke = connectOrExitInput;
+    
+  } else {
+    this.io.println(nassh.msg('RECONNECT_MESSAGE'));
+    this.io.onVTKeystroke = reconnectInput;
+  }
 };
 
 nassh.CommandInstance.prototype.onBeforeUnload_ = function(e) {
@@ -694,7 +799,18 @@ nassh.CommandInstance.prototype.onPluginMessage_ = function(e) {
 nassh.CommandInstance.prototype.onConnectDialog_ = {};
 
 /**
- * Sent from the dialog when the user chooses a profile.
+ * Sent from the dialog when the user chooses to mount a profile.
+ */
+nassh.CommandInstance.prototype.onConnectDialog_.mountProfile = function(
+    dialogFrame, profileID) {
+  dialogFrame.close();
+
+  if (!this.mountProfile(profileID))
+    this.promptForDestination_();
+};
+
+/**
+ * Sent from the dialog when the user chooses to connect to a profile.
  */
 nassh.CommandInstance.prototype.onConnectDialog_.connectToProfile = function(
     dialogFrame, profileID) {
@@ -735,7 +851,7 @@ nassh.CommandInstance.prototype.onPlugin_.exit = function(code) {
  */
 nassh.CommandInstance.prototype.onPlugin_.openFile = function(fd, path, mode) {
   var self = this;
-  var isAtty = false;
+  var isAtty = true;
   function onOpen(success) {
     self.sendToPlugin_('onOpenFile', [fd, success, isAtty]);
   }
@@ -755,7 +871,9 @@ nassh.CommandInstance.prototype.onPlugin_.openFile = function(fd, path, mode) {
              path == DEV_STDERR) {
     var allowRead = path == DEV_STDIN || path == DEV_TTY;
     var allowWrite = path == DEV_STDOUT || path == DEV_STDERR || path == DEV_TTY;
-    isAtty = true;
+    if (self.issftp && path != DEV_TTY) {
+      isAtty = false;
+    }
     var stream = self.createTtyStream(fd, allowRead, allowWrite, onOpen);
   } else {
     self.sendToPlugin_('onOpenFile', [fd, false, false]);
@@ -801,18 +919,51 @@ nassh.CommandInstance.prototype.onPlugin_.openSocket = function(fd, host, port) 
  * This is used to write to HTML5 Filesystem files.
  */
 nassh.CommandInstance.prototype.onPlugin_.write = function(fd, data) {
-  var self = this;
+  if (this.issftp && !this.isSftpInitialized && isSftpInitResponse(data)) {
+    this.isSftpInitialized = true;
+    
+    this.io.onVTKeystroke = function(string) {
+      var ch = string.toLowerCase();
+      if (ch == 'c' || ch == '\x12' /* ctrl-r */) {
+        this.terminalLocation.hash = '';
+        this.terminalLocation.reload();
+        return;
+      }
+  
+      if (ch == 'x' || ch == '\x1b' /* ESC */ || ch == '\x17' /* C-w */) {
+        this.terminalWindow.close();
+      }
+    }.bind(this);
+  
+    chrome.fileSystemProvider.mount(this.sftpOptions);
+    
+    this.io.println(nassh.msg('MOUNTED_MESSAGE'));
+    this.io.println(nassh.msg('CONNECT_OR_EXIT_MESSAGE'));
+    
+    // change IO to SftpBuffer and update the std streams
+    this.io = new nassh.SftpBuffer(this.sftpClient);
+    this.streams_.getStreamByFd(0).setIo(this.io);
+    this.streams_.getStreamByFd(1).setIo(this.io);
+    this.streams_.getStreamByFd(2).setIo(this.io);
+  }
+  
   var stream = this.streams_.getStreamByFd(fd);
-
+  
   if (!stream) {
     console.warn('Attempt to write to unknown fd: ' + fd);
     return;
   }
-
-  stream.asyncWrite(data, function(writeCount) {
-      self.sendToPlugin_('onWriteAcknowledge', [fd, writeCount]);
-    }, 100);
+  
+  stream.asyncWrite(data, (writeCount) => {
+    this.sendToPlugin_('onWriteAcknowledge', [fd, writeCount]);
+  }, 100);
 };
+
+function isSftpInitResponse(data) {
+  var packet = new nassh.Packet(atob(data));
+  var byteArray = packet.toByteArray();
+  return byteArray[3] == byteArray.length - 4 && byteArray[4] == 2;
+}
 
 /**
  * Plugin wants to read from a fd.
@@ -851,7 +1002,6 @@ nassh.CommandInstance.prototype.onPlugin_.isReadReady = function(fd) {
  */
 nassh.CommandInstance.prototype.onPlugin_.close = function(fd) {
   var stream = this.streams_.getStreamByFd(fd);
-
   if (!stream) {
     console.warn('Attempt to close unknown fd: ' + fd);
     return;
@@ -859,3 +1009,8 @@ nassh.CommandInstance.prototype.onPlugin_.close = function(fd) {
 
   this.streams_.closeStream(fd);
 };
+
+function stackTrace() {
+    var err = new Error();
+    return err.stack;
+}

@@ -45,3 +45,17 @@
     window.app = app;
   }, console.log.bind(console));
 })();
+  
+// var sftpInstance = new nassh.CommandInstance({environment: ''}, new nassh.FileIO());
+// sftpInstance.testConnect({
+//       username: 'mcdermottm',
+//       hostname: 'mcdermottm.syd.corp.google.com',
+//       port: '',
+//       relayOptions: '--config=google --no-proxy-host',
+//       identity: '',
+//       argstr: '-s sftp',
+//       terminalProfile: '',
+//       authAgentAppID: null
+//     });
+// sftpInstance.sendString_(atob("AAAABQEAAAAD")); // init packet
+// sftpInstance.sendString_("\r");

@@ -156,3 +156,7 @@ nassh.Stream.Tty.prototype.asyncWrite = function(data, onSuccess) {
 
   setTimeout(function() { onSuccess(self.acknowledgeCount_); }, 0);
 };
+
+nassh.Stream.Tty.prototype.setIo = function(io) {
+  this.io_ = io;
+};
