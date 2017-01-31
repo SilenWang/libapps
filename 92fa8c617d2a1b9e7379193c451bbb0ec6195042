@@ -16,6 +16,23 @@
       "revId": "92fa8c617d2a1b9e7379193c451bbb0ec6195042",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cfde04f6_3b9ce170",
+        "filename": "nassh/manifest.json",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-01-31T23:10:37Z",
+      "side": 0,
+      "message": "oops, good catch!",
+      "revId": "92fa8c617d2a1b9e7379193c451bbb0ec6195042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
