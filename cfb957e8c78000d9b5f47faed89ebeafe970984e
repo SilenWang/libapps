@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c3356c6_d82144e7",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-01-31T10:05:40Z",
+      "side": 1,
+      "message": "don\u0027t we want a trailing semi-colon here ?  this comes up many times in this CL.",
+      "revId": "cfb957e8c78000d9b5f47faed89ebeafe970984e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

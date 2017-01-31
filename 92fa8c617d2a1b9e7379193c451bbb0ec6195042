@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cdf8ddd_37b90aab",
+        "filename": "nassh/manifest.json",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-01-31T10:05:40Z",
+      "side": 0,
+      "message": "did you mean to include this ?  pretty sure you didn\u0027t and it\u0027s not what we want cause you\u0027ll break stuff ;).",
+      "revId": "92fa8c617d2a1b9e7379193c451bbb0ec6195042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
