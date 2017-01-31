@@ -68,8 +68,9 @@ lib.rtdep('lib.f');
  * 6. Writes are queued up and sent to /write.
  */
 
-nassh.GoogleRelay = function(io, optionString) {
+nassh.GoogleRelay = function(io, optionString, optionalLocation) {
   this.io = io;
+  this.optionalLocation = optionalLocation || null; // for alternate window locations
   this.options = nassh.GoogleRelay.parseOptionString(optionString);
   this.proxyHost = this.options['--proxy-host'];
   this.proxyPort = this.options['--proxy-port'] || 8022;
@@ -139,14 +140,33 @@ nassh.GoogleRelay.prototype.relayServerPattern =
     '%(protocol)://%(host):%(port)/';
 
 nassh.GoogleRelay.prototype.redirect = function(opt_resumePath) {
-  var resumePath = opt_resumePath ||
+  var resumePath;
+  if (this.optionalLocation) {
+    resumePath = opt_resumePath ||
+      this.optionalLocation.href.substr(this.optionalLocation.origin.length);
+
+  } else {
+    resumePath = opt_resumePath ||
       document.location.href.substr(document.location.origin.length);
+  }
 
   // Save off our destination in session storage before we leave for the
   // proxy page.
   sessionStorage.setItem('googleRelay.resumePath', resumePath);
 
-  document.location = lib.f.replaceVars(
+  if (this.optionalLocation) {
+    this.optionalLocation.href = lib.f.replaceVars(
+      this.cookieServerPattern,
+      { host: this.proxyHost,
+        port: this.proxyPort,
+        protocol: this.useSecure ? 'https' : 'http',
+        // This returns us to nassh_google_relay.html so we can pick the relay
+        // host out of the reply.  From there we continue on to the resumePath.
+        return_to:  this.optionalLocation.host
+      });
+    
+  } else {
+    document.location = lib.f.replaceVars(
       this.cookieServerPattern,
       { host: this.proxyHost,
         port: this.proxyPort,
@@ -155,6 +175,7 @@ nassh.GoogleRelay.prototype.redirect = function(opt_resumePath) {
         // host out of the reply.  From there we continue on to the resumePath.
         return_to:  document.location.host
       });
+  }
 };
 
 /**
@@ -166,8 +187,15 @@ nassh.GoogleRelay.prototype.redirect = function(opt_resumePath) {
  * If we have just come back from the cookie server, then we'll return true.
  */
 nassh.GoogleRelay.prototype.init = function(opt_resumePath) {
-  var resumePath = opt_resumePath ||
+  var resumePath;
+  if (this.optionalLocation) {
+    resumePath = opt_resumePath ||
+      this.optionalLocation.href.substr(this.optionalLocation.origin.length);
+    
+  } else {
+    resumePath = opt_resumePath ||
       document.location.href.substr(document.location.origin.length);
+  }
 
   // This session storage item is created by /html/nassh_google_relay.html
   // if we succeed at finding a relay host.
