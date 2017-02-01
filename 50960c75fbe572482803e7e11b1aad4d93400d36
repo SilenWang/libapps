@@ -121,6 +121,23 @@
     },
     {
       "key": {
+        "uuid": "a92e9977_6257af1e",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Removed from instance, used locally now :)",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2c68926_f61575e6",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 3
@@ -132,6 +149,23 @@
       "writtenOn": "2017-01-31T05:31:23Z",
       "side": 1,
       "message": "Mention that for SFTP connections, this runs in the foreground page",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36523756_497f25dc",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Done",
       "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -161,6 +195,29 @@
     },
     {
       "key": {
+        "uuid": "48a36893_ed28f626",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Done",
+      "range": {
+        "startLine": 324,
+        "startChar": 20,
+        "endLine": 324,
+        "endChar": 21
+      },
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6cac5734_b6a90345",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 3
@@ -172,6 +229,23 @@
       "writtenOn": "2017-01-31T05:48:56Z",
       "side": 1,
       "message": "What\u0027s this for?  Seems odd to set and then exit right away.",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f549a6cf_b348efe5",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Was prototyping ways I could trigger restarts-- removed for now until we work out a nicer way after the new design changes",
       "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -212,6 +286,23 @@
     },
     {
       "key": {
+        "uuid": "f807e280_4c0b5d08",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a43dbf0_465951b2",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 3
@@ -223,6 +314,23 @@
       "writtenOn": "2017-01-31T05:31:23Z",
       "side": 1,
       "message": "window.addEventListener(\"beforeunload\", ...) is preferred to onbeforeunload",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d72931bf_8e6b6264",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Done",
       "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -246,6 +354,23 @@
     },
     {
       "key": {
+        "uuid": "0deb447f_6b8b0355",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b17f2f6_1b03d92e",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 3
@@ -257,6 +382,23 @@
       "writtenOn": "2017-01-31T05:31:23Z",
       "side": 1,
       "message": "This should already be executing in the background page.  This whole block can be reverted.",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f761df06_6d547295",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Done",
       "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -314,6 +456,23 @@
     },
     {
       "key": {
+        "uuid": "68c3769f_9cc031b5",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Was prototyping ways I could trigger restarts-- removed for now until we work out a nicer way after the new design changes",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fc97a65_8ef5c9a1",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 3
@@ -325,6 +484,23 @@
       "writtenOn": "2017-01-31T05:48:56Z",
       "side": 1,
       "message": "This too?",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "deb12f7f_bef3a32e",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "As above",
       "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -388,6 +564,29 @@
     },
     {
       "key": {
+        "uuid": "55c1f000_b34e747d",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "if the instance isSftp, it is running in the background, which has a global sftpClients (now sftpInstances) in nassh_sftp_fs.js",
+      "range": {
+        "startLine": 756,
+        "startChar": 28,
+        "endLine": 756,
+        "endChar": 39
+      },
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6964d59_e023d8f2",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 3
@@ -411,6 +610,29 @@
     },
     {
       "key": {
+        "uuid": "de256c89_4fac40f9",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "delete() is the standard way of deleting from a Map object-- but this has now been changed to a standard object so all good :)",
+      "range": {
+        "startLine": 757,
+        "startChar": 18,
+        "endLine": 757,
+        "endChar": 24
+      },
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d2d55ad_cb824753",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 3
@@ -422,6 +644,23 @@
       "writtenOn": "2017-01-31T05:48:56Z",
       "side": 1,
       "message": "What\u0027s this test about?",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a4e2b2a_39e76f37",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "if the IO is not hterm, I don\u0027t want to add VT listeners and print out reconnect option-- but I\u0027ve changed things now so that an isSftp instance should never care about reconnections, so this is no longer needed.",
       "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -473,6 +712,29 @@
       "writtenOn": "2017-01-31T05:48:56Z",
       "side": 1,
       "message": "This deserves its own function... onSftpConnectSuccess or similar.",
+      "range": {
+        "startLine": 922,
+        "startChar": 1,
+        "endLine": 947,
+        "endChar": 3
+      },
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2aceb80d_92a0b752",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Done",
       "range": {
         "startLine": 922,
         "startChar": 1,
@@ -690,6 +952,46 @@
     },
     {
       "key": {
+        "uuid": "551d7745_852be86c",
+        "filename": "nassh/js/nassh_packet.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ca23f98_23ac558e",
+        "filename": "nassh/js/nassh_packet.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Done",
+      "range": {
+        "startLine": 1,
+        "startChar": 6,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0817b42_c97c4e0c",
         "filename": "nassh/js/nassh_packet.js",
         "patchSetId": 3
@@ -707,6 +1009,23 @@
     },
     {
       "key": {
+        "uuid": "c0313cb5_782aba89",
+        "filename": "nassh/js/nassh_packet.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Currently there is no need for a NoCheck method, but an error is now thrown when an int is not safe (\u003e 2^53 - 1)",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b81078b5_ae26536d",
         "filename": "nassh/js/nassh_packet.js",
         "patchSetId": 3
@@ -718,6 +1037,23 @@
       "writtenOn": "2017-01-31T05:31:23Z",
       "side": 1,
       "message": "JavaScript can\u0027t do bitwise operators on \u003e32 bits.  See http://www.ecma-international.org/ecma-262/7.0/index.html#sec-left-shift-operator-runtime-semantics-evaluation",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d90192fc_31c10165",
+        "filename": "nassh/js/nassh_packet.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Done",
       "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1081,6 +1417,23 @@
     },
     {
       "key": {
+        "uuid": "ede4eec3_52bd57bb",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "I rejigged some stuff and that cleaned it up a lot :) See what you think",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95ec82d3_437f3229",
         "filename": "nassh/js/nassh_sftp_client.js",
         "patchSetId": 3
@@ -1098,6 +1451,23 @@
     },
     {
       "key": {
+        "uuid": "08264d0c_41c4f55e",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b6b0bf8_323172de",
         "filename": "nassh/js/nassh_sftp_client.js",
         "patchSetId": 3
@@ -1109,6 +1479,23 @@
       "writtenOn": "2017-01-31T05:48:56Z",
       "side": 1,
       "message": "I don\u0027t see callers for the functions in this file.  Are they called by the FSP API?",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "665054f2_95372036",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "They are called in nassh_sftp_fs.js :)",
       "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1155,6 +1542,23 @@
     },
     {
       "key": {
+        "uuid": "9c4341b2_8f156b31",
+        "filename": "nassh/js/nassh_sftp_fs.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c12346e_0d5a30ee",
         "filename": "nassh/js/nassh_sftp_fs.js",
         "patchSetId": 3
@@ -1166,6 +1570,23 @@
       "writtenOn": "2017-01-31T05:31:23Z",
       "side": 1,
       "message": "This should be isSftp.  Perhaps have two booleans - one for the background page instance, one for the foreground page instance?",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41f83964_8028353a",
+        "filename": "nassh/js/nassh_sftp_fs.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Two booleans doesn\u0027t seem to be necessary with the changes to design, but have changed to camel case :)",
       "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1189,6 +1610,23 @@
     },
     {
       "key": {
+        "uuid": "dfebd163_78d81979",
+        "filename": "nassh/js/nassh_sftp_fs.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6429bc78_31a10aaa",
         "filename": "nassh/js/nassh_sftp_fs.js",
         "patchSetId": 3
@@ -1200,6 +1638,23 @@
       "writtenOn": "2017-01-31T05:31:23Z",
       "side": 1,
       "message": "Maybe rename \u0027response\u0027 to \u0027handle\u0027 here",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14ecf703_0f1abd1a",
+        "filename": "nassh/js/nassh_sftp_fs.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Done",
       "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1223,6 +1678,23 @@
     },
     {
       "key": {
+        "uuid": "34f3421b_3e426841",
+        "filename": "nassh/js/nassh_sftp_fs.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Good catch-- was just missing the enclosing brackets :)",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c840ade5_f58fff20",
         "filename": "nassh/js/nassh_sftp_fs.js",
         "patchSetId": 3
@@ -1234,6 +1706,23 @@
       "writtenOn": "2017-01-31T05:31:23Z",
       "side": 1,
       "message": "Maybe call onSuccess this in the chrome.fileSystemProvider.unmount callback?",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0589171f_046ce850",
+        "filename": "nassh/js/nassh_sftp_fs.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "something weird about the FSP API requires onSuccess to be called first, or else unmount says the file system does not exist :\\",
       "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1257,6 +1746,23 @@
     },
     {
       "key": {
+        "uuid": "f1f8d746_4fc86c29",
+        "filename": "nassh/js/nassh_sftp_packets.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "104b3714_dd88eba1",
         "filename": "nassh/js/nassh_sftp_packets.js",
         "patchSetId": 3
@@ -1268,6 +1774,23 @@
       "writtenOn": "2017-01-31T05:31:23Z",
       "side": 1,
       "message": "This shouldn\u0027t be valid javascript...",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a02891f1_94f7e3f5",
+        "filename": "nassh/js/nassh_sftp_packets.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Done",
       "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1291,6 +1814,23 @@
     },
     {
       "key": {
+        "uuid": "08a045de_0f47d6c0",
+        "filename": "nassh/js/nassh_sftp_packets.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50df159a_a6b8fe7b",
         "filename": "nassh/js/nassh_sftp_status.js",
         "patchSetId": 3
@@ -1302,6 +1842,23 @@
       "writtenOn": "2017-01-31T05:48:56Z",
       "side": 1,
       "message": "nassh.sftp.Status.",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20db0a66_01db2695",
+        "filename": "nassh/js/nassh_sftp_status.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-01T07:42:29Z",
+      "side": 1,
+      "message": "Done",
       "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
