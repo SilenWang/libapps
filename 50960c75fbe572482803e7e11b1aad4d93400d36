@@ -1879,6 +1879,23 @@
       "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6e393fc_2a336470",
+        "filename": "nassh/manifest.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-02T02:34:15Z",
+      "side": 1,
+      "message": "Secure Shell recently increased its minimum supported version of chrome to 41, and the File System Provider API is available from Chrome 40-- so we\u0027re covered :)",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
