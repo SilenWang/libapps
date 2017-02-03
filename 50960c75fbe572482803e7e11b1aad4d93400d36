@@ -269,6 +269,24 @@
     },
     {
       "key": {
+        "uuid": "6c424be1_c224a5bd",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-03T03:15:08Z",
+      "side": 1,
+      "message": "At the moment this does not run in the foreground page :)",
+      "parentUuid": "ce60fddf_24e322c8",
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d82a8e2_22282ccf",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 3
@@ -1519,6 +1537,24 @@
         "endLine": 75,
         "endChar": 7
       },
+      "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "491677bf_49b27b80",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1176019
+      },
+      "writtenOn": "2017-02-03T03:15:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6319a82a_07a3b739",
       "revId": "50960c75fbe572482803e7e11b1aad4d93400d36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
