@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfa62d45_9c585cf7",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1180729
+      },
+      "writtenOn": "2017-02-03T05:07:23Z",
+      "side": 1,
+      "message": "So this would allow a remote SFTP server to call builtin functions in Object\u0027s prototype, which may be unsafe.\n\nIt would be safer to use .hasOwnProperty in the if statement.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 43
+      },
+      "revId": "cf3090e68d26aa5ed91cecfbfec767885e4a5a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "454a4871_c4f6e93d",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1180729
+      },
+      "writtenOn": "2017-02-03T05:07:23Z",
+      "side": 1,
+      "message": "This line doesn\u0027t do anything",
+      "revId": "cf3090e68d26aa5ed91cecfbfec767885e4a5a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0a8e596_86b35cbb",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1180729
+      },
+      "writtenOn": "2017-02-03T05:07:23Z",
+      "side": 1,
+      "message": "This doesn\u0027t do anything",
+      "revId": "cf3090e68d26aa5ed91cecfbfec767885e4a5a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c47f4e7c_bab20a0a",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1180729
+      },
+      "writtenOn": "2017-02-03T05:07:23Z",
+      "side": 1,
+      "message": "This doesn\u0027t do anything",
+      "revId": "cf3090e68d26aa5ed91cecfbfec767885e4a5a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fa76143_f156ce88",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1180729
+      },
+      "writtenOn": "2017-02-03T05:07:23Z",
+      "side": 1,
+      "message": "This doesn\u0027t do anything",
+      "revId": "cf3090e68d26aa5ed91cecfbfec767885e4a5a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "044d8a26_8c1e7909",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1180729
+      },
+      "writtenOn": "2017-02-03T05:07:23Z",
+      "side": 1,
+      "message": "This doesn\u0027t do anything",
+      "revId": "cf3090e68d26aa5ed91cecfbfec767885e4a5a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "515a1b77_34834d0e",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1180729
+      },
+      "writtenOn": "2017-02-03T05:07:23Z",
+      "side": 1,
+      "message": "this doesn\u0027t do anything",
+      "revId": "cf3090e68d26aa5ed91cecfbfec767885e4a5a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
