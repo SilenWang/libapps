@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c2b022c_64da3338",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2017-02-06T18:08:36Z",
+      "side": 1,
+      "message": "Where did this come from?",
+      "range": {
+        "startLine": 56,
+        "startChar": 41,
+        "endLine": 56,
+        "endChar": 55
+      },
+      "revId": "df9bf671b4aa5cd33099a3cc666b3dc4fe9acb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b841b107_7cc230e5",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2017-02-06T18:08:36Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me how this gets set.  It also should be init\u0027d and documented in the ctor.",
+      "range": {
+        "startLine": 471,
+        "startChar": 38,
+        "endLine": 471,
+        "endChar": 59
+      },
+      "revId": "df9bf671b4aa5cd33099a3cc666b3dc4fe9acb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2ebebed_40f870c2",
+        "filename": "nassh/js/nassh_google_relay.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2017-02-06T18:08:36Z",
+      "side": 1,
+      "message": "Let\u0027s remove the || and make this a required parameter.",
+      "revId": "df9bf671b4aa5cd33099a3cc666b3dc4fe9acb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "656d5672_68d1dcbc",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2017-02-06T18:08:36Z",
+      "side": 1,
+      "message": "This looks much better.",
+      "revId": "df9bf671b4aa5cd33099a3cc666b3dc4fe9acb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f8a1588_796de6f0",
+        "filename": "nassh/js/nassh_sftp_fs.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2017-02-06T18:08:36Z",
+      "side": 1,
+      "message": "These should all be properties of nassh.sftp.fs, so we don\u0027t pollute the global namespace.",
+      "range": {
+        "startLine": 27,
+        "startChar": 9,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "df9bf671b4aa5cd33099a3cc666b3dc4fe9acb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db9bb88c_78ed6ea9",
+        "filename": "nassh/js/nassh_sftp_fs.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2017-02-06T18:08:36Z",
+      "side": 1,
+      "message": "If you stick all of these functions on a nassh.sftp.fs.provider object, then you can do a for..in to register all of the callbacks.",
+      "revId": "df9bf671b4aa5cd33099a3cc666b3dc4fe9acb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc0e1c1c_e54f7c3b",
+        "filename": "nassh/js/nassh_sftp_packet.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2017-02-06T18:08:36Z",
+      "side": 1,
+      "message": "whitespace",
+      "revId": "df9bf671b4aa5cd33099a3cc666b3dc4fe9acb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbf6186b_9dab0994",
+        "filename": "nassh/js/nassh_sftp_packet_types.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2017-02-06T18:08:36Z",
+      "side": 1,
+      "message": "namespace",
+      "revId": "df9bf671b4aa5cd33099a3cc666b3dc4fe9acb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04312106_900d3f55",
+        "filename": "nassh/js/nassh_sftp_packet_types.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2017-02-06T18:08:36Z",
+      "side": 1,
+      "message": "Why the square brackets?",
+      "revId": "df9bf671b4aa5cd33099a3cc666b3dc4fe9acb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
