@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ec82358_05c686dd",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 43
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2017-02-07T17:58:30Z",
+      "side": 1,
+      "message": "Please call this window.sessionStorage to make it a bit clearer about where it\u0027s coming from.",
+      "range": {
+        "startLine": 62,
+        "startChar": 41,
+        "endLine": 62,
+        "endChar": 55
+      },
+      "revId": "3ae7a82ce27a79e5e33518ed3cf3fb36bdd9dfea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "485652f3_9360621d",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 43
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2017-02-07T17:58:30Z",
+      "side": 1,
+      "message": "move this dot to the previous line.",
+      "range": {
+        "startLine": 530,
+        "startChar": 4,
+        "endLine": 530,
+        "endChar": 5
+      },
+      "revId": "3ae7a82ce27a79e5e33518ed3cf3fb36bdd9dfea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
