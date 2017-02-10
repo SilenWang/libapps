@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c31cc27_79d7f9cf",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2017-02-10T04:38:50Z",
+      "side": 1,
+      "message": "This function should be namespaced.",
+      "revId": "c93647dc3f50df4feb7db3692824aac9c25c33ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
