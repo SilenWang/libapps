@@ -109,11 +109,11 @@ nassh.GoogleRelay.parseOptionString = function(optionString) {
 
   if (rv['--config'] == 'google') {
     if (!('--proxy-host' in rv))
-      rv['--proxy-host'] = 'r.ext.google.com';
+      rv['--proxy-host'] = 'ssh-relay.corp.google.com';
+    if (!('--proxy-port' in rv))
+      rv['--proxy-port'] = '443';
     if (!('--use-ssl' in rv))
       rv['--use-ssl'] = true;
-    if (!('--relay-prefix-field' in rv))
-      rv['--relay-prefix-field'] = '2';
     if (!('--report-ack-latency' in rv))
       rv['--report-ack-latency'] = true;
     if (!('--report-connect-attempts' in rv))
@@ -129,7 +129,9 @@ nassh.GoogleRelay.parseOptionString = function(optionString) {
  * The pattern for the cookie server's url.
  */
 nassh.GoogleRelay.prototype.cookieServerPattern =
-    '%(protocol)://%(host):%(port)/cookie?ext=%encodeURIComponent(return_to)' +
+    '%(protocol)://%(host):%(port)/cookie?version=2' + 
+    '&method=js-redirect' +
+    '&ext=%encodeURIComponent(return_to)' +
     '&path=html/nassh_google_relay.html';
 
 /**
