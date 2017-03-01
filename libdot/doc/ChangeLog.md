@@ -1,3 +1,8 @@
+# 1.10, 2017-03-01, Migrate away from FileError
+
+* Since Chrome 53, the FileError interface has been removed.
+  All FS functions work with DOMError objects now.
+
 # 1.9, 2014-05-27, Add "@eval" directive to bin/concat.sh
 
 * Add an "@eval" directive which evaluates its operand with bash's eval
