@@ -22,6 +22,30 @@
       "revId": "5162fccd14657dfbd9c50cc1057d92368a4659b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc6230fe_0f18b01e",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-03-02T04:35:02Z",
+      "side": 0,
+      "message": "i did not test that angle ... i was just looking at words.  let me test it out and make sure we don\u0027t regress behavior.\n\ni couldn\u0027t find much info in the CL or commit message or help string, so i\u0027m glad you\u0027re still here to provide context :).  if we do keep this code, i\u0027d like to fill out the help text a bit more.",
+      "parentUuid": "40cbd713_8d32b768",
+      "range": {
+        "startLine": 188,
+        "startChar": 23,
+        "endLine": 188,
+        "endChar": 30
+      },
+      "revId": "5162fccd14657dfbd9c50cc1057d92368a4659b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
