@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40cbd713_8d32b768",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1110242
+      },
+      "writtenOn": "2017-03-02T03:44:09Z",
+      "side": 0,
+      "message": "A problem with the default window copy behavior is that it doesn\u0027t handle wrapped lines very well.  If a long string wraps a line, and you copy it, it will preserve the wrapped line. Using ctrl-shift-c doesn\u0027t have the issue.\n\nDoes this CL address this issue?  We could probably do that if a follow up CL if needed.",
+      "range": {
+        "startLine": 188,
+        "startChar": 23,
+        "endLine": 188,
+        "endChar": 30
+      },
+      "revId": "5162fccd14657dfbd9c50cc1057d92368a4659b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
