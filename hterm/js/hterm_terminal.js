@@ -50,7 +50,6 @@ hterm.Terminal = function(opt_profileId) {
   this.scrollPort_.subscribe('resize', this.onResize_.bind(this));
   this.scrollPort_.subscribe('scroll', this.onScroll_.bind(this));
   this.scrollPort_.subscribe('paste', this.onPaste_.bind(this));
-  this.scrollPort_.onCopy = this.onCopy_.bind(this);
 
   // The div that contains this terminal.
   this.div_ = null;
@@ -136,9 +135,6 @@ hterm.Terminal = function(opt_profileId) {
 
   this.copyOnSelect = null;
   this.mousePasteButton = null;
-
-  // Whether to use the default window copy behaviour.
-  this.useDefaultWindowCopy = false;
 
   this.clearSelectionAfterCopy = true;
 
@@ -344,10 +340,6 @@ hterm.Terminal.prototype.setProfile = function(profileId, opt_callback) {
 
     'copy-on-select': function(v) {
       terminal.copyOnSelect = !!v;
-    },
-
-    'use-default-window-copy': function(v) {
-      terminal.useDefaultWindowCopy = !!v;
     },
 
     'clear-selection-after-copy': function(v) {
@@ -3046,18 +3038,6 @@ hterm.Terminal.prototype.onPaste_ = function(e) {
     data = '\x1b[200~' + data + '\x1b[201~';
 
   this.io.sendString(data);
-};
-
-/**
- * React when the user tries to copy from the scrollPort.
- *
- * @param {Event} e The DOM copy event.
- */
-hterm.Terminal.prototype.onCopy_ = function(e) {
-  if (!this.useDefaultWindowCopy) {
-    e.preventDefault();
-    setTimeout(this.copySelectionToClipboard.bind(this), 0);
-  }
 };
 
 /**

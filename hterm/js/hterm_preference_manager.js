@@ -183,10 +183,6 @@ hterm.PreferenceManager.defaultPreferences = {
   [hterm.PreferenceManager.categories.CopyPaste, true, 'bool',
    'Automatically copy mouse selection to the clipboard.'],
 
-  'use-default-window-copy':
-  [hterm.PreferenceManager.categories.CopyPaste, false, 'bool',
-   'Whether to use the default window copy behaviour'],
-
   'clear-selection-after-copy':
   [hterm.PreferenceManager.categories.CopyPaste, true, 'bool',
    'Whether to clear the selection after copying.'],
