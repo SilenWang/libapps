@@ -43,6 +43,13 @@ hterm.ScrollPort = function(rowProvider) {
 
   this.selection = new hterm.ScrollPort.Selection(this);
 
+  // Flag to avoid recursive copy calls.  We listen for CTRL+C because the
+  // window's view of selected content doesn't handle long wrapped lines --
+  // it'll insert the newlines when we want just one long one.  However, when
+  // we trigger the copy operation ourselves, our handler is called again, so
+  // we need to avoid recursive calls.
+  this.handlingCopy_ = false;
+
   // A map of rowIndex => rowNode for each row that is drawn as part of a
   // pending redraw_() call.  Null if there is no pending redraw_ call.
   this.currentRowNodeCache_ = null;
@@ -1301,6 +1308,10 @@ hterm.ScrollPort.prototype.onCopy = function(e) { };
  * of the "select bags" with the missing text.
  */
 hterm.ScrollPort.prototype.onCopy_ = function(e) {
+  if (this.handlingCopy_)
+    return;
+  this.handlingCopy_ = true;
+
   this.onCopy(e);
 
   if (e.defaultPrevented)
@@ -1311,6 +1322,7 @@ hterm.ScrollPort.prototype.onCopy_ = function(e) {
 
   if (!this.selection.startRow ||
       this.selection.endRow.rowIndex - this.selection.startRow.rowIndex < 2) {
+    this.handlingCopy_ = false;
     return;
   }
 
@@ -1352,6 +1364,8 @@ hterm.ScrollPort.prototype.onCopy_ = function(e) {
         startBackfillIndex, this.selection.endRow.rowIndex);
     this.rowNodes_.insertBefore(this.bottomSelectBag_, this.selection.endRow);
   }
+
+  this.handlingCopy_ = false;
 };
 
 /**
