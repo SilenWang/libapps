@@ -20,8 +20,14 @@
     "notifications",
     "storage",
     "terminalPrivate",
-    "unlimitedStorage"
+    "unlimitedStorage",
+    "fileSystemProvider"
   ],
+  "file_system_provider_capabilities": {
+    "source": "network",
+    "multiple_mounts": true,
+    "configurable": false
+  },
   "web_accessible_resources": [
     "html/crosh.html",
     "html/nassh.html",
