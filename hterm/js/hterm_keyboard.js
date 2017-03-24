@@ -265,6 +265,12 @@ hterm.Keyboard.prototype.installKeyboard = function(element) {
     } else {
       this.keyboardElement_.removeEventListener(handler[0], handler[1]);
     }
+    if (handler[0] === 'blur' && element) {
+      var screens = element.getElementsByTagName('x-screen');
+      if (screens && screens.length && screens[0]) {
+        screens[0].addEventListener(handler[0], handler[1]);
+      }
+    }
   }
 
   this.keyboardElement_ = element;
