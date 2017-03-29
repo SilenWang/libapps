@@ -22,6 +22,30 @@
       "revId": "55d29da3e4ec30c36ee6ad02c2346d12e1d60539",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1713451_15baef9f",
+        "filename": "nassh/doc/FAQ.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-03-29T20:29:20Z",
+      "side": 1,
+      "message": "looks like the discrepancies are:\n\n* user is not optional: we already know about this limitation elsewhere (chromium:609303)\n* [;fingerprint\u003d\u003ckey\u003e] is not supported: we could strip that to ignore it at least.  it would mean that people can\u0027t use \";\" in usernames, but i guess IANA already discussed that and they don\u0027t care.  we don\u0027t currently support plumbing down the fingerprint, but that\u0027s something we could add too i think.  filed chromium:706536 to track.\n* [@proxyhost:proxyport] extends the syntax: it\u0027s not incompatible with the current form since hosts \u0026 ports cannot have @ characters in them, but it might be incompatible in the future.  considering the spec was last updated 4+ years ago, i think we can live with that possibility.",
+      "parentUuid": "9a3dbbbb_8c1af51f",
+      "range": {
+        "startLine": 257,
+        "startChar": 50,
+        "endLine": 257,
+        "endChar": 0
+      },
+      "revId": "55d29da3e4ec30c36ee6ad02c2346d12e1d60539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
