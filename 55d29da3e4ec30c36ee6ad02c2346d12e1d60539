@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a3dbbbb_8c1af51f",
+        "filename": "nassh/doc/FAQ.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-03-29T20:04:15Z",
+      "side": 1,
+      "message": "We probably don\u0027t care, but this isn\u0027t strictly compliant with the provisional URL sheme here:\n\nhttp://www.iana.org/assignments/uri-schemes/prov/ssh",
+      "range": {
+        "startLine": 257,
+        "startChar": 50,
+        "endLine": 257,
+        "endChar": 0
+      },
+      "revId": "55d29da3e4ec30c36ee6ad02c2346d12e1d60539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
