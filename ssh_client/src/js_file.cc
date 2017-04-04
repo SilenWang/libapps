@@ -14,6 +14,21 @@
 #include "file_system.h"
 #include "proxy_stream.h"
 
+namespace {
+
+int JsFileStat(nacl_abi_stat* out) {
+  memset(out, 0, sizeof(*out));
+
+  out->nacl_abi_st_dev = FileSystem::kStatFsDev;
+  // Use the values under Linux for fun.
+  out->nacl_abi_st_rdev = 0x0500;
+  out->nacl_abi_st_mode = S_IFCHR | 0666;
+
+  return 0;
+}
+
+}
+
 termios JsFile::tio_ = {};
 
 JsFileHandler::JsFileHandler(OutputInterface* out)
@@ -56,8 +71,7 @@ FileStream* JsFileHandler::open(int fd, const char* pathname, int oflag,
 }
 
 int JsFileHandler::stat(const char* pathname, nacl_abi_stat* out) {
-  memset(out, 0, sizeof(nacl_abi_stat));
-  return 0;
+  return JsFileStat(out);
 }
 
 //------------------------------------------------------------------------------
@@ -263,11 +277,14 @@ int JsFile::write(const char* buf, size_t count, size_t* nwrote) {
 }
 
 int JsFile::fstat(nacl_abi_stat* out) {
-  memset(out, 0, sizeof(nacl_abi_stat));
+  JsFileStat(out);
+
   // openssl uses st_ino and st_dev to distinguish random sources and doesn't
   // expect 0 there.
-  out->nacl_abi_st_ino = fd_;
-  out->nacl_abi_st_dev = fd_;
+  // TODO: Should devise a better way of calculating stable/unique inode values
+  // that also work with the stat variant.
+  out->nacl_abi_st_ino = out->nacl_abi_st_rdev;
+
   return 0;
 }
 
