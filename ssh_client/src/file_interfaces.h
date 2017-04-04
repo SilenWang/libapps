@@ -32,7 +32,10 @@ class FileStream {
                    nacl_abi_off_t* new_offset) {
     return ESPIPE;
   }
-  virtual int fstat(nacl_abi_stat* out) = 0;
+  virtual int fstat(nacl_abi_stat* out) {
+    memset(out, 0, sizeof(nacl_abi_stat));
+    return 0;
+  }
 
   virtual int isatty() {
     errno = EINVAL;

@@ -43,7 +43,6 @@ class UDPSocket : public FileStream {
   virtual int read(char* buf, size_t count, size_t* nread);
   virtual int write(const char* buf, size_t count, size_t* nwrote);
 
-  virtual int fstat(nacl_abi_stat* out);
   virtual int fcntl(int cmd, va_list ap);
 
   virtual bool is_read_ready();

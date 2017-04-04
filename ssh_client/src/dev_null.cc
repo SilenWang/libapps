@@ -7,23 +7,6 @@
 #include <assert.h>
 #include <string.h>
 
-#include "file_system.h"
-
-namespace {
-
-int DevNullStat(nacl_abi_stat* out) {
-  memset(out, 0, sizeof(*out));
-
-  out->nacl_abi_st_dev = FileSystem::kStatFsDev;
-  // Use the values under Linux for fun.
-  out->nacl_abi_st_rdev = 0x0103;
-  out->nacl_abi_st_mode = S_IFCHR | 0666;
-
-  return 0;
-}
-
-}
-
 DevNullHandler::DevNullHandler() : ref_(1) {
 }
 
@@ -46,7 +29,8 @@ FileStream* DevNullHandler::open(int fd, const char* pathname, int oflag,
 }
 
 int DevNullHandler::stat(const char* pathname, nacl_abi_stat* out) {
-  return DevNullStat(out);
+  memset(out, 0, sizeof(nacl_abi_stat));
+  return 0;
 }
 
 //------------------------------------------------------------------------------
@@ -83,18 +67,6 @@ int DevNull::read(char* buf, size_t count, size_t* nread) {
 
 int DevNull::write(const char* buf, size_t count, size_t* nwrote) {
   *nwrote = count;
-  return 0;
-}
-
-int DevNull::fstat(nacl_abi_stat* out) {
-  DevNullStat(out);
-
-  // openssl uses st_ino and st_dev to distinguish random sources and doesn't
-  // expect 0 there.
-  // TODO: Should devise a better way of calculating stable/unique inode values
-  // that also work with the stat variant.
-  out->nacl_abi_st_ino = fd_;
-
   return 0;
 }
 

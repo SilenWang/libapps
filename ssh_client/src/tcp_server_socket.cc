@@ -58,20 +58,6 @@ void TCPServerSocket::close() {
   }
 }
 
-int TCPServerSocket::fstat(nacl_abi_stat* out) {
-  memset(out, 0, sizeof(*out));
-
-  out->nacl_abi_st_dev = FileSystem::kStatFsDev;
-  out->nacl_abi_st_mode = S_IFSOCK | 0666;
-  // openssl uses st_ino and st_dev to distinguish random sources and doesn't
-  // expect 0 there.
-  // TODO: Should devise a better way of calculating stable/unique inode values
-  // that also work with the stat variant.
-  out->nacl_abi_st_ino = fd_;
-
-  return 0;
-}
-
 int TCPServerSocket::fcntl(int cmd,  va_list ap) {
   if (cmd == F_GETFL) {
     return oflag_;

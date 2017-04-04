@@ -107,10 +107,6 @@ class FileSystem {
   void ExitCodeAcked();
   void ReadPassResult(const std::string pass);
 
-  // Any value here will do as long as it's not zero as some software (like
-  // openssl) really don't like it.  Using the same fs everywhere is fine.
-  static const uint16_t kStatFsDev = 0xface;
-
  private:
   typedef std::map<int, FileStream*> FileStreamMap;
   typedef std::map<std::string, PathHandler*> PathHandlerMap;

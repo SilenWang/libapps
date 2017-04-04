@@ -27,13 +27,8 @@ class PepperFileHandler : public PathHandler {
   virtual int stat(const char* pathname, nacl_abi_stat* out);
 
  private:
-  void Stat(int32_t result, const char* pathname, int32_t* pres);
-  void OnStat(int32_t result, PP_FileInfo& file_info, int32_t* pres);
-
   int ref_;
-  pp::CompletionCallbackFactory<PepperFileHandler> factory_;
   pp::FileSystem* file_system_;
-  PP_FileInfo file_info_;
 
   DISALLOW_COPY_AND_ASSIGN(PepperFileHandler);
 };

@@ -8,23 +8,6 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "file_system.h"
-
-namespace {
-
-int DevRandomStat(nacl_abi_stat* out) {
-  memset(out, 0, sizeof(*out));
-
-  out->nacl_abi_st_dev = FileSystem::kStatFsDev;
-  // Use the values under Linux for fun.
-  out->nacl_abi_st_rdev = 0x0108;
-  out->nacl_abi_st_mode = S_IFCHR | 0666;
-
-  return 0;
-}
-
-}
-
 DevRandomHandler::DevRandomHandler(
     int (*get_random_bytes)(void* buf, size_t count, size_t* nread))
     : ref_(1), get_random_bytes_(get_random_bytes) {
@@ -50,7 +33,8 @@ FileStream* DevRandomHandler::open(int fd, const char* pathname, int oflag,
 }
 
 int DevRandomHandler::stat(const char* pathname, nacl_abi_stat* out) {
-  return DevRandomStat(out);
+  memset(out, 0, sizeof(nacl_abi_stat));
+  return 0;
 }
 
 //------------------------------------------------------------------------------
@@ -90,14 +74,11 @@ int DevRandom::write(const char* buf, size_t count, size_t* nwrote) {
 }
 
 int DevRandom::fstat(nacl_abi_stat* out) {
-  DevRandomStat(out);
-
+  memset(out, 0, sizeof(nacl_abi_stat));
   // openssl uses st_ino and st_dev to distinguish random sources and doesn't
   // expect 0 there.
-  // TODO: Should devise a better way of calculating stable/unique inode values
-  // that also work with the stat variant.
   out->nacl_abi_st_ino = fd_;
-
+  out->nacl_abi_st_dev = fd_;
   return 0;
 }
 
