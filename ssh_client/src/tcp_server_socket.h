@@ -31,6 +31,7 @@ class TCPServerSocket : public FileStream {
   virtual int write(const char* buf, size_t count, size_t* nwrote);
   virtual void close();
 
+  virtual int fstat(nacl_abi_stat* out);
   virtual int fcntl(int cmd,  va_list ap);
 
   virtual bool is_read_ready();
