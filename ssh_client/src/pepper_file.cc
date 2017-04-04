@@ -15,8 +15,36 @@
 
 const size_t PepperFile::kBufSize;
 
+namespace {
+
+int PepperFileStat(const PP_FileInfo& file_info, nacl_abi_stat* out) {
+  memset(out, 0, sizeof(*out));
+
+  out->nacl_abi_st_dev = FileSystem::kStatFsDev;
+
+  switch (file_info.type) {
+  case PP_FILETYPE_REGULAR:
+    out->nacl_abi_st_mode = S_IFREG | 0600;
+    break;
+  case PP_FILETYPE_DIRECTORY:
+    out->nacl_abi_st_mode = S_IFDIR | 0700;
+    break;
+  case PP_FILETYPE_OTHER:
+    break;
+  }
+
+  out->nacl_abi_st_size = file_info.size;
+  out->nacl_abi_st_ctime = file_info.creation_time;
+  out->nacl_abi_st_atime = file_info.last_access_time;
+  out->nacl_abi_st_mtime = file_info.last_modified_time;
+
+  return 0;
+}
+
+}
+
 PepperFileHandler::PepperFileHandler(pp::FileSystem* file_system)
-    : ref_(1), file_system_(file_system) {
+    : ref_(1), factory_(this), file_system_(file_system), file_info_() {
   assert(file_system);
 }
 
@@ -47,8 +75,35 @@ FileStream* PepperFileHandler::open(int fd, const char* pathname, int oflag,
 }
 
 int PepperFileHandler::stat(const char* pathname, nacl_abi_stat* out) {
-  memset(out, 0, sizeof(nacl_abi_stat));
-  return 0;
+  int32_t result = PP_OK_COMPLETIONPENDING;
+  pp::Module::Get()->core()->CallOnMainThread(0,
+      factory_.NewCallback(&PepperFileHandler::Stat, pathname, &result));
+  FileSystem* sys = FileSystem::GetFileSystem();
+  while (result == PP_OK_COMPLETIONPENDING)
+    sys->cond().wait(sys->mutex());
+
+  if (result == PP_OK)
+    PepperFileStat(file_info_, out);
+
+  return result;
+}
+
+void PepperFileHandler::Stat(int32_t result, const char *pathname,
+                             int32_t* pres) {
+  FileSystem* sys = FileSystem::GetFileSystem();
+  Mutex::Lock lock(sys->mutex());
+  pp::FileRef file_ref(*file_system_, pathname);
+
+  *pres = file_ref.Query(
+      factory_.NewCallbackWithOutput(&PepperFileHandler::OnStat, pres));
+}
+
+void PepperFileHandler::OnStat(int32_t result, PP_FileInfo& file_info,
+                               int32_t* pres) {
+  FileSystem* sys = FileSystem::GetFileSystem();
+  Mutex::Lock lock(sys->mutex());
+  file_info_ = file_info;
+  sys->cond().broadcast();
 }
 
 //------------------------------------------------------------------------------
@@ -184,8 +239,14 @@ int PepperFile::seek(nacl_abi_off_t offset, int whence,
 }
 
 int PepperFile::fstat(nacl_abi_stat* out) {
-  memset(out, 0, sizeof(nacl_abi_stat));
-  out->nacl_abi_st_size = file_info_.size;
+  PepperFileStat(file_info_, out);
+
+  // openssl uses st_ino and st_dev to distinguish random sources and doesn't
+  // expect 0 there.
+  // TODO: Should devise a better way of calculating stable/unique inode values
+  // that also work with the stat variant.
+  out->nacl_abi_st_ino = fd_;
+
   return 0;
 }
 
