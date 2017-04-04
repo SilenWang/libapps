@@ -15,6 +15,34 @@
 
 const size_t PepperFile::kBufSize;
 
+namespace {
+
+int PepperFileStat(const PP_FileInfo& file_info, nacl_abi_stat* out) {
+  memset(out, 0, sizeof(*out));
+
+  out->nacl_abi_st_dev = FileSystem::kStatFsDev;
+
+  switch (file_info.type) {
+  case PP_FILETYPE_REGULAR:
+    out->nacl_abi_st_mode = S_IFREG | 0600;
+    break;
+  case PP_FILETYPE_DIRECTORY:
+    out->nacl_abi_st_mode = S_IFDIR | 0700;
+    break;
+  case PP_FILETYPE_OTHER:
+    break;
+  }
+
+  out->nacl_abi_st_size = file_info.size;
+  out->nacl_abi_st_ctime = file_info.creation_time;
+  out->nacl_abi_st_atime = file_info.last_access_time;
+  out->nacl_abi_st_mtime = file_info.last_modified_time;
+
+  return 0;
+}
+
+}
+
 PepperFileHandler::PepperFileHandler(pp::FileSystem* file_system)
     : ref_(1), file_system_(file_system) {
   assert(file_system);
@@ -184,8 +212,14 @@ int PepperFile::seek(nacl_abi_off_t offset, int whence,
 }
 
 int PepperFile::fstat(nacl_abi_stat* out) {
-  memset(out, 0, sizeof(nacl_abi_stat));
-  out->nacl_abi_st_size = file_info_.size;
+  PepperFileStat(file_info_, out);
+
+  // openssl uses st_ino and st_dev to distinguish random sources and doesn't
+  // expect 0 there.
+  // TODO: Should devise a better way of calculating stable/unique inode values
+  // that also work with the stat variant.
+  out->nacl_abi_st_ino = fd_;
+
   return 0;
 }
 
