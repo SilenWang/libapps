@@ -44,7 +44,7 @@ int PepperFileStat(const PP_FileInfo& file_info, nacl_abi_stat* out) {
 }
 
 PepperFileHandler::PepperFileHandler(pp::FileSystem* file_system)
-    : ref_(1), file_system_(file_system) {
+    : ref_(1), factory_(this), file_system_(file_system) {
   assert(file_system);
 }
 
@@ -75,8 +75,33 @@ FileStream* PepperFileHandler::open(int fd, const char* pathname, int oflag,
 }
 
 int PepperFileHandler::stat(const char* pathname, nacl_abi_stat* out) {
-  memset(out, 0, sizeof(nacl_abi_stat));
-  return 0;
+  int32_t result = PP_OK_COMPLETIONPENDING;
+  pp::Module::Get()->core()->CallOnMainThread(0,
+      factory_.NewCallback(&PepperFileHandler::Stat, pathname, out, &result));
+  FileSystem* sys = FileSystem::GetFileSystem();
+  while (result == PP_OK_COMPLETIONPENDING)
+    sys->cond().wait(sys->mutex());
+  return result;
+}
+
+void PepperFileHandler::Stat(int32_t result, const char *pathname,
+                             nacl_abi_stat* out, int32_t* pres) {
+  FileSystem* sys = FileSystem::GetFileSystem();
+  Mutex::Lock lock(sys->mutex());
+  pp::FileRef file_ref(*file_system_, pathname);
+
+  *pres = file_ref.Query(
+      factory_.NewCallbackWithOutput(&PepperFileHandler::OnStat, out, pres));
+}
+
+void PepperFileHandler::OnStat(int32_t result, const PP_FileInfo& file_info,
+                               nacl_abi_stat* out, int32_t* pres) {
+  FileSystem* sys = FileSystem::GetFileSystem();
+  Mutex::Lock lock(sys->mutex());
+  if (result == PP_OK)
+    PepperFileStat(file_info, out);
+  *pres = result;
+  sys->cond().broadcast();
 }
 
 //------------------------------------------------------------------------------
