@@ -81,7 +81,7 @@ int PepperFileHandler::stat(const char* pathname, nacl_abi_stat* out) {
   FileSystem* sys = FileSystem::GetFileSystem();
   while (result == PP_OK_COMPLETIONPENDING)
     sys->cond().wait(sys->mutex());
-  return result;
+  return nacl_io::PPErrorToErrno(result);
 }
 
 void PepperFileHandler::Stat(int32_t result, const char *pathname,
