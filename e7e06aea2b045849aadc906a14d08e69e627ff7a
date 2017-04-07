@@ -22,6 +22,30 @@
       "revId": "e7e06aea2b045849aadc906a14d08e69e627ff7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95c169a5_62d1b9bd",
+        "filename": "project.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-04-07T17:20:08Z",
+      "side": 1,
+      "message": "i didn\u0027t fully audit the history to see if it applies in this specific case, but i would need this if gerrit produced a merge commit.\n\nhttps://chromium.googlesource.com/apps/unpacker/+/0c2f07a24a3e4acbbbf0a6b747a0123c2c1b6bca\n\nif gerrit hasn\u0027t done that, then this permission isn\u0027t needed, but it doesn\u0027t harm otherwise.  i guess you\u0027re trusting me to not generate a fake commit and use the gerrit name as the committer :).  doesn\u0027t seem like a big deal.",
+      "parentUuid": "0d02cb7f_ba609b3b",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 23
+      },
+      "revId": "e7e06aea2b045849aadc906a14d08e69e627ff7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
