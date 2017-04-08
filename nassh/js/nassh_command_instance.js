@@ -435,13 +435,14 @@ nassh.CommandInstance.prototype.connectToProfile = function(
 };
 
 /**
- * Initiate a connection to a remote host given a destination string.
+ * Parse the destination string.
  *
  * @param {string} destination A string of the form username@host[:port].
- * @return {boolean} True if we were able to parse the destination string,
- *     false otherwise.
+ * @return {boolean|Object} True if we parsed, but don't want the caller to do
+ *     anything.  False if we couldn't parse the destination.  An object if we
+ *     were able to parse out the connect settings.
  */
-nassh.CommandInstance.prototype.connectToDestination = function(destination) {
+nassh.CommandInstance.prototype.parseDestination = function(destination) {
   if (destination == 'crosh') {
     this.terminalLocation.href = 'crosh.html';
     return true;
@@ -480,12 +481,27 @@ nassh.CommandInstance.prototype.connectToDestination = function(destination) {
       relayOptions += ' --proxy-port=' + ary[5];
   }
 
-  return this.connectTo({
+  return {
       username: ary[1],
       hostname: ary[2],
       port: ary[3],
       relayOptions: relayOptions
-  });
+  };
+};
+
+/**
+ * Initiate a connection to a remote host given a destination string.
+ *
+ * @param {string} destination A string of the form username@host[:port].
+ * @return {boolean} True if we were able to parse the destination string,
+ *     false otherwise.
+ */
+nassh.CommandInstance.prototype.connectToDestination = function(destination) {
+  var rv = this.parseDestination(destination);
+  if (rv === false || rv === true)
+    return rv;
+
+  return this.connectTo(rv);
 };
 
 /**
@@ -496,28 +512,9 @@ nassh.CommandInstance.prototype.connectToDestination = function(destination) {
  *     false otherwise.
  */
 nassh.CommandInstance.prototype.mountDestination = function(destination) {
-  if (destination == 'crosh') {
-    this.terminalLocation.href = 'crosh.html';
-    return true;
-  }
-
-  var ary = destination.match(
-      /^([^@]+)@([^:@]+)(?::(\d+))?(?:@([^:]+)(?::(\d+))?)?$/);
-
-  if (!ary)
-    return false;
-
-  // We have to set the url here rather than in connectToArgString, because
-  // some callers may come directly to connectToDestination.
-  this.terminalLocation.hash = destination;
-
-  var relayOptions = '';
-  if (ary[4]) {
-    relayOptions = '--proxy-host=' + ary[4];
-
-    if (ary[5])
-      relayOptions += ' --proxy-port=' + ary[5];
-  }
+  var rv = this.parseDestination(destination);
+  if (rv === false || rv === true)
+    return rv;
 
   var args = {
     argv: {
@@ -527,17 +524,12 @@ nassh.CommandInstance.prototype.mountDestination = function(destination) {
       terminalWindow: this.terminalWindow,
       isSftp: true,
       mountOptions: {
-        fileSystemId: ary[1] + ary[2],
-        displayName: ary[1] + ary[2],
+        fileSystemId: rv.username + rv.hostname,
+        displayName: rv.username + rv.hostname,
         writable: true
       }
     },
-    connectOptions: {
-      username: ary[1],
-      hostname: ary[2],
-      port: ary[3],
-      relayOptions: relayOptions
-    }
+    connectOptions: rv
   };
 
   return chrome.extension.getBackgroundPage().
