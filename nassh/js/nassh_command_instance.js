@@ -463,8 +463,10 @@ nassh.CommandInstance.prototype.parseDestination = function(destination) {
       destination = destination.substr(2);
   }
 
+  // Parse the connection string.
   var ary = destination.match(
-      /^([^@]+)@([^:@]+)(?::(\d+))?(?:@([^:]+)(?::(\d+))?)?$/);
+      //|user |@| [  ipv6       %zoneid   ]| host |   :port      @ relay options
+      /^([^@]+)@(\[[:0-9a-f]+(?:%[^\]]+)?\]|[^:@]+)(?::(\d+))?(?:@([^:]+)(?::(\d+))?)?$/);
 
   if (!ary)
     return false;
@@ -472,6 +474,14 @@ nassh.CommandInstance.prototype.parseDestination = function(destination) {
   // We have to set the url here rather than in connectToArgString, because
   // some callers may come directly to connectToDestination.
   this.terminalLocation.hash = destination;
+
+  var username = ary[1];
+  var hostname = ary[2];
+  var port = ary[3];
+
+  // If it's IPv6, remove the brackets.
+  if (hostname.startsWith('['))
+    hostname = hostname.substr(1, hostname.length - 2);
 
   var relayOptions = '';
   if (ary[4]) {
@@ -482,9 +492,9 @@ nassh.CommandInstance.prototype.parseDestination = function(destination) {
   }
 
   return {
-      username: ary[1],
-      hostname: ary[2],
-      port: ary[3],
+      username: username,
+      hostname: hostname,
+      port: port,
       relayOptions: relayOptions
   };
 };
