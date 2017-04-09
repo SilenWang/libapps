@@ -436,6 +436,22 @@ bool JsSocket::connect(const char* host, uint16_t port) {
   return true;
 }
 
+int JsSocket::fstat(nacl_abi_stat* out) {
+  memset(out, 0, sizeof(*out));
+
+  // Use the values under Linux for fun.
+  out->nacl_abi_st_dev = kStatSocketFsDev;
+  out->nacl_abi_st_mode = S_IFSOCK | 0666;
+
+  // openssl uses st_ino and st_dev to distinguish random sources and doesn't
+  // expect 0 there.
+  // TODO: Should devise a better way of calculating stable/unique inode values
+  // that also work with the stat variant.
+  out->nacl_abi_st_ino = fd_;
+
+  return 0;
+}
+
 int JsSocket::isatty() {
   return false;
 }
