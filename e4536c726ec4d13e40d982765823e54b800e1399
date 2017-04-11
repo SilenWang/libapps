@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2fd6252_f036ef93",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-04-11T18:26:55Z",
+      "side": 1,
+      "message": "Why are we using a CSS variable instead of injecting the value as in line #1321?\n\nI don\u0027t object to the approach, so LGTM, but I\u0027m curious about the difference.",
+      "range": {
+        "startLine": 1332,
+        "startChar": 66,
+        "endLine": 1332,
+        "endChar": 0
+      },
+      "revId": "e4536c726ec4d13e40d982765823e54b800e1399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
