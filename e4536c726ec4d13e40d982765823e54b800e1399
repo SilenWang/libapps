@@ -22,6 +22,30 @@
       "revId": "e4536c726ec4d13e40d982765823e54b800e1399",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19ebb159_83fff539",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-04-11T18:36:11Z",
+      "side": 1,
+      "message": "this way, when you toggle the option, it affects all existing text and not new text only.\n\nit\u0027s not a big deal, but i like polish :).",
+      "parentUuid": "c2fd6252_f036ef93",
+      "range": {
+        "startLine": 1332,
+        "startChar": 66,
+        "endLine": 1332,
+        "endChar": 0
+      },
+      "revId": "e4536c726ec4d13e40d982765823e54b800e1399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
