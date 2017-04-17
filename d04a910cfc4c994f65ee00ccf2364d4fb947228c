@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47f2731a_dbd934de",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2017-04-17T16:38:52Z",
+      "side": 1,
+      "message": "Causing a full-page redirect from something called parseDestination seems like a trap.  Move this into the relocated connectToDestination?",
+      "revId": "d04a910cfc4c994f65ee00ccf2364d4fb947228c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
