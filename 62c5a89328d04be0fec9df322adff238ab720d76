@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51c6bf9e_6f25042f",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-04-17T17:44:09Z",
+      "side": 0,
+      "message": "i\u0027ve left out the crosh logic from the sftp code path.  i think this should be fine ... we\u0027ll just throw an error now.",
+      "revId": "62c5a89328d04be0fec9df322adff238ab720d76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

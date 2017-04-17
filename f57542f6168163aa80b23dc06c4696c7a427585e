@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f36be1b_c41e1d3e",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-04-17T17:44:09Z",
+      "side": 1,
+      "message": "i pulled this back out from the parser function so it should be safe to call at any time",
+      "revId": "f57542f6168163aa80b23dc06c4696c7a427585e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
