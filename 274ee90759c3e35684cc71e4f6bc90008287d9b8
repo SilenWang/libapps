@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a99cae0d_cfc3c9bc",
+        "filename": "nassh/js/nassh_app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-04-17T17:31:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eb851ff_94a71454",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 81,
+        "endChar": 17
+      },
+      "revId": "274ee90759c3e35684cc71e4f6bc90008287d9b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "525d0a3f_1b147512",
         "filename": "nassh/js/nassh_app.js",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2017-04-17T16:17:29Z",
       "side": 1,
       "message": "whitespace",
+      "revId": "274ee90759c3e35684cc71e4f6bc90008287d9b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c03ad572_594782ff",
+        "filename": "nassh/js/nassh_app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-04-17T17:31:34Z",
+      "side": 1,
+      "message": "i meant to fix this before uploading :)",
+      "parentUuid": "525d0a3f_1b147512",
       "revId": "274ee90759c3e35684cc71e4f6bc90008287d9b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
