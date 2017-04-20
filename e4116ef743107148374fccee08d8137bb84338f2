@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63428056_09777f29",
+        "filename": "libdot/js/lib_preference_manager_tests.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-04-20T22:55:30Z",
+      "side": 1,
+      "message": "should s/PreferenceManagerTests/PreferenceManager.Tests/g in this file to match existing test style",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "e4116ef743107148374fccee08d8137bb84338f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c90d5dff_ccdcc1cc",
+        "filename": "libdot/js/lib_preference_manager_tests.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-04-20T22:55:30Z",
+      "side": 1,
+      "message": "for the test name, these are short ids like \u0027local-delete-default\u0027 rather than a description -- we save the comment block above for that",
+      "revId": "e4116ef743107148374fccee08d8137bb84338f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0560225a_044e56c2",
+        "filename": "libdot/js/lib_storage_local.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-04-20T22:55:30Z",
+      "side": 1,
+      "message": "not a new issue, but should change \"IE\" to \"JS\" ... JSON.parse(\u0027\u0027) will fail on Chrome too\n\nshould also add a comment explaining how your solution is addressing the edge case of null/undefined.  it\u0027s clever, but not immediately deducible from looking at this tertiary.",
+      "revId": "e4116ef743107148374fccee08d8137bb84338f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
