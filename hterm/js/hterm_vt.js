@@ -1245,7 +1245,7 @@ hterm.VT.ESC[']'] = function(parseState) {
     }
 
     // We're done.
-    var ary = parseState.args[0].match(/^(\d+);(.*)$/);
+    var ary = parseState.args[0].match(/^(\d+);([\s\S]*)$/m);
     if (ary) {
       parseState.args[0] = ary[2];
       this.dispatch('OSC', ary[1], parseState);
@@ -1628,6 +1628,54 @@ hterm.VT.OSC['52'] = function(parseState) {
   var data = window.atob(args[1]);
   if (data)
     this.terminal.copyStringToClipboard(this.decode(data));
+};
+
+hterm.VT.OSC['1337'] = function(parseState) {
+  // Args come in as a set of key value pairs followed by data.
+  // File=name=<base64>;size=123;inline=1:<base64 data>
+  var args = parseState.args[0].match(/^File=([^:]*):([\s\S]*)$/m);
+  if (!args)
+    return;
+
+  var obj = {
+    name: 'Unnamed file',
+    size: 0,
+    preserveAspectRatio: true,
+    inline: false,
+    data: args[2].replace(/[\n\r]+/gm, ''),
+  };
+  // Walk the "key=value;" sets.
+  args[1].split(';').forEach((ele) => {
+    var kv = ele.match(/^([^=]+)=(.*)$/m);
+    if (!kv)
+      return;
+
+    // Sanitize values nicely.
+    switch (kv[1]) {
+      case 'name':
+        obj.name = window.atob(kv[2]);
+        break;
+      case 'size':
+        obj.size = int(kv[2]);
+        break;
+      case 'width':
+        obj.width = kv[2];
+        break;
+      case 'height':
+        obj.height = kv[2];
+        break;
+      case 'preserveAspectRatio':
+        obj.preserveAspectRatio = !(kv[2] == '0');
+        break;
+      case 'inline':
+        obj.inline = !(kv[2] == '0');
+        break;
+      default:
+        // Ignore unknown keys.  Don't want remote stuffing our JS env.
+        break;
+    }
+  });
+  this.terminal.process1377(obj);
 };
 
 /**

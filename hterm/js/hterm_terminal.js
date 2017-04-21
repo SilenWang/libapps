@@ -2790,6 +2790,87 @@ hterm.Terminal.prototype.copyStringToClipboard = function(str) {
   copySource.parentNode.removeChild(copySource);
 };
 
+hterm.Terminal.prototype.process1377 = function(obj) {
+  if (obj.inline) {
+    var img = this.document_.createElement('img');
+    img.src = 'data:;base64,' + obj.data;
+    img.title = img.alt = obj.name;
+    if (obj.width != 'auto') {
+      if (obj.preserveAspectRatio)
+        img.style.maxWidth = obj.width;
+      else
+        img.style.width = obj.width;
+    }
+    if (obj.height != 'auto') {
+      if (obj.preserveAspectRatio)
+        img.style.maxHeight = obj.height;
+      else
+        img.style.height = obj.height;
+    }
+//    img.style.left = '0';
+
+/*
+    // Force the element to render first so the height is calculated.
+    var row = this.screen_.rowsArray[0];
+//img.style.display = 'none';
+//    img.style.zIndex = '-1';
+    row.appendChild(img);
+//this.document_.body.appendChild(img);
+    var height = img.clientHeight;
+//this.document_.body.removeChild(img);
+console.log('height is ' + height);
+debugger;
+    row.removeChild(img);
+
+    // Add enough rows to fill the gap for the image.
+    img.style.top = row.clientHeight - height;
+    while (height > 0) {
+      this.newLine();
+      height -= row.clientHeight;
+    }
+//row = this.scrollbackRows_.length +
+//      this.screen_.cursorPosition.row
+//    row = this.getRowNode(this.getCursorRow() - 1);
+    row = this.getRowNode(this.scrollbackRows_.length +
+                          this.screen_.cursorPosition.row - 1);
+    row.appendChild(img);
+*/
+    img.style.position = 'absolute';
+    img.style.visibility = 'hidden';
+    this.newLine();
+    
+    var row = this.getRowNode(this.scrollbackRows_.length +
+                              this.screen_.cursorPosition.row - 1);
+    row.style.position = 'relative';
+    var self = this;
+    row.appendChild(img);
+    img.onload = function() {
+      console.log(img.clientHeight, row);
+      var curr_row = self.getCursorRow();
+      var curr_col = self.getCursorColumn();
+//      self.setAbsoluteCursorPosition(row.rowIndex - 1, 0);
+      var height = img.clientHeight;
+      img.style.top = row.clientHeight - height;
+      height -= row.clientHeight;
+      var padcnt = Math.ceil(height / row.clientHeight);
+self.appendRows_(padcnt);
+self.moveRows_(self.screen_.rowsArray.length - padcnt, padcnt, row.rowIndex - 1);
+      self.setAbsoluteCursorPosition(curr_row, curr_col);
+      img.style.visibility = 'visible';
+    };
+//img.style.display = undefined;
+  } else {
+    // We can't use chrome.downloads.download as that requires "downloads"
+    // permissions, and that works only in extensions, not apps.
+    var a = this.document_.createElement('a');
+    a.href = 'data:application/octet-stream;base64,' + obj.data;
+    a.download = obj.name;
+    this.document_.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+};
+
 /**
  * Returns the selected text, or null if no text is selected.
  *
