@@ -2886,6 +2886,89 @@ hterm.Terminal.prototype.copyStringToClipboard = function(str) {
 };
 
 /**
+ * Display an image.
+ *
+ * @param {Object} options The image to display.
+ */
+hterm.Terminal.prototype.displayImage = function(options) {
+  // See if we should show this object directly, or download it.
+  if (options.inline) {
+    const io = this.io.push();
+    io.showOverlay(`Loading ${options.name} ...`, null);
+
+    // While we're loading the image, eat all the user's input.
+    io.onVTKeystroke = io.sendString = () => {};
+
+    // Initialize this new image.
+    const img = this.document_.createElement('img');
+    img.src = 'data:;base64,' + options.data;
+    img.title = img.alt = options.name;
+    if (options.width != 'auto') {
+      if (options.preserveAspectRatio)
+        img.style.maxWidth = options.width;
+      else
+        img.style.width = options.width;
+    }
+    if (options.height != 'auto') {
+      if (options.preserveAspectRatio)
+        img.style.maxHeight = options.height;
+      else
+        img.style.height = options.height;
+    }
+
+    // Attach the image to the page to let it load/render.  It won't stay here.
+    // This is needed so it's visible and the DOM can calculate the height.  If
+    // the image is hidden or not in the DOM, the height is always 0.
+    this.document_.body.appendChild(img);
+
+    // Wait for the image to finish loading before we try moving it to the
+    // right place in the terminal.
+    img.onload = () => {
+      // Figure out how many rows the image occupies, then add that many.
+      // This count will be inaccurate if the font size changes on us.
+      const padRows = Math.ceil(img.clientHeight /
+                                this.scrollPort_.characterSize.height);
+      for (let i = 0; i < padRows; ++i)
+        this.newLine();
+
+      // Move the image to the last row.  This way when we scroll up, it doesn't
+      // disappear when the first row gets clipped.  It will disappear when we
+      // scroll down and the last row is clipped ...
+      this.document_.body.removeChild(img);
+      // Create a wrapper node so we can do an absolute in a relative position.
+      // This helps with rounding errors between JS & CSS counts.
+      const div = this.document_.createElement('div');
+      div.style.position = 'relative';
+      div.style.textAlign = options.align;
+      img.style.position = 'absolute';
+      img.style.bottom = 'calc(0px - var(--hterm-charsize-height))';
+      div.appendChild(img);
+      const row = this.getRowNode(this.scrollbackRows_.length + this.getCursorRow() - 1);
+      row.appendChild(div);
+
+      io.hideOverlay();
+      io.pop();
+    };
+
+    // If we got a malformed image, give up.
+    img.onerror = (e) => {
+      this.document_.body.removeChild(img);
+      io.showOverlay('Displaying image failed ...');
+      io.pop();
+    };
+  } else {
+    // We can't use chrome.downloads.download as that requires "downloads"
+    // permissions, and that works only in extensions, not apps.
+    var a = this.document_.createElement('a');
+    a.href = 'data:application/octet-stream;base64,' + options.data;
+    a.download = options.name;
+    this.document_.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+};
+
+/**
  * Returns the selected text, or null if no text is selected.
  *
  * @return {string|null}
