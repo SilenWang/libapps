@@ -2881,6 +2881,86 @@ hterm.Terminal.prototype.copyStringToClipboard = function(str) {
   copySource.parentNode.removeChild(copySource);
 };
 
+hterm.Terminal.prototype.process1337 = function(obj) {
+  // See if we should show this object directly, or download it.
+  if (obj.inline) {
+    const io = this.io.push();
+    io.showOverlay(`Loading ${obj.name} ...`, null);
+
+    // While we're loading the image, eat all the user's input.
+    io.onVTKeystroke = io.sendString = () => {};
+
+    // Initialize this new image.
+    const img = this.document_.createElement('img');
+    img.src = 'data:;base64,' + obj.data;
+    img.title = img.alt = obj.name;
+    if (obj.width != 'auto') {
+      if (obj.preserveAspectRatio)
+        img.style.maxWidth = obj.width;
+      else
+        img.style.width = obj.width;
+    }
+    if (obj.height != 'auto') {
+      if (obj.preserveAspectRatio)
+        img.style.maxHeight = obj.height;
+      else
+        img.style.height = obj.height;
+    }
+    img.style.position = 'absolute';
+    img.style.visibility = 'hidden';
+
+    // Attach the image to the page to let it load/render.  It won't stay here.
+//this.screen_.cursorRowNode_.appendChild(img);
+//    this.div_.appendChild(img);
+    this.newLine();
+    var rrow = this.getRowNode(this.scrollbackRows_.length +
+                              this.screen_.cursorPosition.row - 1);
+rrow.appendChild(img);
+
+    // Wait for the image to finish loading before we try moving it to the
+    // right place in the terminal.
+    img.onload = () => {
+//      this.div_.removeChild(img);
+//this.screen_.cursorRowNode_.removeChild(img);
+rrow.removeChild(img);
+
+      // Figure out how many rows the image occupies, then add that many.
+      const row = this.getRowNode(0);
+      var height = img.clientHeight;
+      img.style.top = row.clientHeight - height;
+      height -= row.clientHeight;
+      const padRows = Math.ceil(height / row.clientHeight);
+      for (let i = 0; i < padRows; ++i)
+        this.newLine();
+
+      // Insert the image into the final row.
+      const newRow = this.screen_.cursorRowNode_;
+      newRow.appendChild(img);
+      newRow.style.position = 'relative';
+      img.style.visibility = 'visible';
+
+      io.hideOverlay();
+      io.pop();
+    };
+
+    // If we got a malformed image, give up.
+    img.onerror = (e) => {
+      this.div_.removeChild(img);
+      io.showOverlay('Displaying image failed ...');
+      io.pop();
+    };
+  } else {
+    // We can't use chrome.downloads.download as that requires "downloads"
+    // permissions, and that works only in extensions, not apps.
+    var a = this.document_.createElement('a');
+    a.href = 'data:application/octet-stream;base64,' + obj.data;
+    a.download = obj.name;
+    this.document_.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+};
+
 /**
  * Returns the selected text, or null if no text is selected.
  *
