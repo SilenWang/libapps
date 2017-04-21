@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c79b79d8_6c9f7e04",
+        "filename": "nassh/doc/FAQ.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-04-21T19:26:02Z",
+      "side": 1,
+      "message": "i rewrote this FAQ because most of the content didn\u0027t apply anymore",
+      "revId": "49b4bcb638ac508b89a6beae79997c56f83e56c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
