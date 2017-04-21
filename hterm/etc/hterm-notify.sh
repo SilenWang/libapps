@@ -10,35 +10,47 @@ die() {
   exit 1
 }
 
-# Send a notification running under tmux.
-# Usage: [title] [body]
-notify_tmux() {
-  local title="${1-}" body="${2-}"
-  printf '\033Ptmux;\033\033]777;notify;%s;%s\a\033\\' "${title}" "${body}"
+# Send a DCS sequence through tmux.
+# Usage: <sequence>
+tmux_dcs() {
+  printf '\033Ptmux;\033%s\033\\' "$1"
 }
 
-# Send a notification.
-# Usage: [title] [body]
-notify() {
-  local title="${1-}" body="${2-}"
+# Send a DCS sequence through screen.
+# Usage: <sequence>
+screen_dcs() {
+  printf '\033P\033%s\033\\' "$1"
+}
+
+# Send an escape sequence to hterm.
+# Usage: <sequence>
+print_seq() {
+  local seq="$1"
 
   case ${TERM-} in
   screen*)
     # Since tmux defaults to setting TERM=screen (ugh), we need to detect
     # it here specially.
     if [ -n "${TMUX-}" ]; then
-      notify_tmux "${title}" "${body}"
+      tmux_dcs "${seq}"
     else
-      printf '\033P\033\033]777;notify;%s;%s\a\033\\' "${title}" "${body}"
+      screen_dcs "${seq}"
     fi
     ;;
   tmux*)
-    notify_tmux "${title}" "${body}"
+    tmux_dcs "${seq}"
     ;;
   *)
-    printf '\033]777;notify;%s;%s\a' "${title}" "${body}"
+    echo "${seq}"
     ;;
   esac
+}
+
+# Send a notification.
+# Usage: [title] [body]
+notify() {
+  local title="${1-}" body="${2-}"
+  print_seq "$(printf '\033]777;notify;%s;%s\a' "${title}" "${body}")"
 }
 
 # Write tool usage and exit.
