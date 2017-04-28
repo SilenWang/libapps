@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf9d0b73_85157ce8",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-04-28T22:52:57Z",
+      "side": 1,
+      "message": "I\u0027m assuming no special handling is required for \"cancelled\" touches like reverting to previous scroll position?",
+      "range": {
+        "startLine": 1337,
+        "startChar": 10,
+        "endLine": 1337,
+        "endChar": 21
+      },
+      "revId": "92db5980c26f26c6f9d4d297413145f319f2a27a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
