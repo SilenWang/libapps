@@ -46,6 +46,30 @@
       "revId": "92db5980c26f26c6f9d4d297413145f319f2a27a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fabff8af_216e5b6b",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-04-28T23:00:58Z",
+      "side": 1,
+      "message": "yeah, when it comes to scrolling, we want them to be the same.  otherwise we\u0027d have to queue up all the scrolls and then send them in one go when the end event arrives which i think is not what users expect.  it\u0027d be like scrolling a web page on your phone, except that you\u0027d have to do the full swipe and pick your finger up before the page actually moved, and then it would be a jump rather than a scroll.\n\nfor other gestures (like moving text?), we\u0027d want to do something diff based on cancel/end.\n\noh, and i didn\u0027t mention in the commit message, but Chrome seems a bit buggy.  in my testing on my CrOS Pixel, sometimes the touch stream would work fine (start; lots of moves; end), but other times i would stop receiving move events and would never see an end or cancel.  it\u0027s a bit flaky to reproduce too :/.",
+      "parentUuid": "ab8ffeeb_0306e5c5",
+      "range": {
+        "startLine": 1337,
+        "startChar": 10,
+        "endLine": 1337,
+        "endChar": 21
+      },
+      "revId": "92db5980c26f26c6f9d4d297413145f319f2a27a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
