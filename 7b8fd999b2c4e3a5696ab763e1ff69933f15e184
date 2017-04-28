@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d72ad27_6715357e",
+        "filename": "nassh/doc/processes.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2017-04-28T17:10:38Z",
+      "side": 1,
+      "message": "This is where you\u0027re run mkzip again, against the dev channel zip file.  mkzip will munge the manifest and pop out a stable zip file.",
+      "revId": "7b8fd999b2c4e3a5696ab763e1ff69933f15e184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
