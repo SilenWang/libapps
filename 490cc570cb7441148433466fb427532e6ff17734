@@ -46,6 +46,30 @@
       "revId": "490cc570cb7441148433466fb427532e6ff17734",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3386c8a0_e3942d45",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1250,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-04-28T23:06:42Z",
+      "side": 1,
+      "message": "+1 to not breaking onScrollWheel users, ship it.",
+      "parentUuid": "2686c5c7_aa7e1fc8",
+      "range": {
+        "startLine": 1250,
+        "startChar": 29,
+        "endLine": 1250,
+        "endChar": 35
+      },
+      "revId": "490cc570cb7441148433466fb427532e6ff17734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
