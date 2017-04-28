@@ -117,6 +117,30 @@
       "revId": "fa60d2f4dde497c07e97e738fa4f3d5d4de16df3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b668e0e2_1db537eb",
+        "filename": "hterm/doc/ControlSequences.md",
+        "patchSetId": 21
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-04-28T23:14:01Z",
+      "side": 1,
+      "message": "oh, right.  i\u0027ll fix that.  i might have more to add here too as my steam stopped around CHA above ;).",
+      "parentUuid": "eaed3423_0e61763d",
+      "range": {
+        "startLine": 331,
+        "startChar": 75,
+        "endLine": 331,
+        "endChar": 82
+      },
+      "revId": "fa60d2f4dde497c07e97e738fa4f3d5d4de16df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
