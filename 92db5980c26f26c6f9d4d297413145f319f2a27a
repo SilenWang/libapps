@@ -70,6 +70,30 @@
       "revId": "92db5980c26f26c6f9d4d297413145f319f2a27a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc71ab41_111b0a6d",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-04-28T23:04:20Z",
+      "side": 1,
+      "message": "One adverse case I could imagine is long-pressing the screen to begin a copy and having things move around a bit before the browser fired a touchcancel, but hey it\u0027s on me to keep my finger steady :-)",
+      "parentUuid": "fabff8af_216e5b6b",
+      "range": {
+        "startLine": 1337,
+        "startChar": 10,
+        "endLine": 1337,
+        "endChar": 21
+      },
+      "revId": "92db5980c26f26c6f9d4d297413145f319f2a27a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
