@@ -93,6 +93,30 @@
       "revId": "fa60d2f4dde497c07e97e738fa4f3d5d4de16df3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eaed3423_0e61763d",
+        "filename": "hterm/doc/ControlSequences.md",
+        "patchSetId": 21
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-04-28T23:06:00Z",
+      "side": 1,
+      "message": "I just meant as above where **(1)** mapped to an ordered list below the table. It seems to imply subtext where non exists.",
+      "parentUuid": "93f9b53c_758a7b02",
+      "range": {
+        "startLine": 331,
+        "startChar": 75,
+        "endLine": 331,
+        "endChar": 82
+      },
+      "revId": "fa60d2f4dde497c07e97e738fa4f3d5d4de16df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
