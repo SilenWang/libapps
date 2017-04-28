@@ -94,6 +94,30 @@
       "revId": "92db5980c26f26c6f9d4d297413145f319f2a27a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "339e7536_8392fb76",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-04-28T23:12:35Z",
+      "side": 1,
+      "message": "actually scrolling+cancel might be feasible ... when we start the event, we\u0027d save the current position, and if cancel came in, we\u0027d reset to that.  but then it\u0027d still be dicey if the cancel event hit only one touch source -- do the other ones keep on scrolling ?  playing around with the browser, it seems like you get the raw stream of fingers, sometimes the events are coalesced, sometimes not, and the CrOS Pixel supports up to like 10 distinct inputs simultaneously.\n\nwrt long presses and being steady, i see that on my phone now and it\u0027s a bit annoying.  you could add delay/debounce logic and say they have to move beyond a certain distance before scrolling would start ... that\u0027d take care of the steady finger issue.\n\ni\u0027m trying hard here to not implement a gestures library :).  i see there are ones out there already though, so maybe if users want something fancier than \"just scroll the screen\", we can look at integrating those.",
+      "parentUuid": "fc71ab41_111b0a6d",
+      "range": {
+        "startLine": 1337,
+        "startChar": 10,
+        "endLine": 1337,
+        "endChar": 21
+      },
+      "revId": "92db5980c26f26c6f9d4d297413145f319f2a27a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
