@@ -22,6 +22,30 @@
       "revId": "490cc570cb7441148433466fb427532e6ff17734",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2686c5c7_aa7e1fc8",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1250,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-04-28T23:02:41Z",
+      "side": 1,
+      "message": "i thought about that a bit before posting the CL, but couldn\u0027t come up with non-bikeshed like arguments for either name.  i can go either way :).\n\nalthough, the one argument for not renaming is that it wouldn\u0027t break the exported API for existing hterm integrators (who set the onScrollWheel callback).  not that there are a lot of projects out there that this would impact.",
+      "parentUuid": "9cf256e4_9e117b86",
+      "range": {
+        "startLine": 1250,
+        "startChar": 29,
+        "endLine": 1250,
+        "endChar": 35
+      },
+      "revId": "490cc570cb7441148433466fb427532e6ff17734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
