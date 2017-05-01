@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c728214a_0f2c5e1f",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-05-01T15:20:26Z",
+      "side": 1,
+      "message": "Would you be opposed to \"parseInt(code, 10)\" ?\n\nIn the absence of the radix argument I had to go look up whether or not Javascript had magic octal leading zero handling",
+      "range": {
+        "startLine": 770,
+        "startChar": 10,
+        "endLine": 770,
+        "endChar": 24
+      },
+      "revId": "72d400b82580616cc6806353eaeb963c9078c94e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
