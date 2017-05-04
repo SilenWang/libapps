@@ -16,6 +16,24 @@
       "revId": "09ba3e537666f12a4ab800bef2abf551af0edcc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97eeb6ad_3f5b3901",
+        "filename": "libdot/js/lib_punycode.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-05-04T17:39:15Z",
+      "side": 1,
+      "message": "i followed the example of libdot/js/lib_wc.js.  how is this diff from that ?\n\ni\u0027ve made sure that the namespace export is clean ... things are only available via lib.punycode.xxx.",
+      "parentUuid": "f511bb02_72e35571",
+      "revId": "09ba3e537666f12a4ab800bef2abf551af0edcc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
