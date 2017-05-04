@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f511bb02_72e35571",
+        "filename": "libdot/js/lib_punycode.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2017-05-04T17:12:34Z",
+      "side": 1,
+      "message": "This doesn\u0027t look kosher to me.  The external code should be in a libapps/third_party/punycode directory.  Nassh could depend on it directly rather than via libdot, or punycode could become a dependency of, with libdot/js/lib_punycode.js could just exposing the third party code under the libdot namespace.",
+      "revId": "09ba3e537666f12a4ab800bef2abf551af0edcc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
