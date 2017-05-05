@@ -22,6 +22,30 @@
       "revId": "ba626968969409c6de75209f23665b494ce7edeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60c1bafe_7b2abab8",
+        "filename": "nassh/html/nassh_connect_dialog.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-05-05T22:46:26Z",
+      "side": 1,
+      "message": "hmm, throwing a regex at a user would be pretty hostile i think for most people.  especially if we showed the more complete ones :).\n\nwe probably should fill out the title\u003d field anyways as part of the aria-label localization logic.  it would need translation, but i think we already have those.  but the title field is simply tooltip text, and those are not user friendly either -- you have to hover your cursor over the field to see it.\n\ni like the idea of showing an error message in addition to highlighting the box/text in red.  i\u0027ll see about doing that.  https://crbug.com/719069",
+      "parentUuid": "465285a9_b6056f1c",
+      "range": {
+        "startLine": 31,
+        "startChar": 26,
+        "endLine": 31,
+        "endChar": 62
+      },
+      "revId": "ba626968969409c6de75209f23665b494ce7edeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
