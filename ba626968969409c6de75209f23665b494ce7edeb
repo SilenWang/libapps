@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "465285a9_b6056f1c",
+        "filename": "nassh/html/nassh_connect_dialog.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-05-05T22:39:23Z",
+      "side": 1,
+      "message": "Should we also set the \"title\" attribute to describe the valid values in case validation fails?\n\nRef https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#attr-pattern\n\nNot sure whether or not it would need localization or how that would function. Your discretion.",
+      "range": {
+        "startLine": 31,
+        "startChar": 26,
+        "endLine": 31,
+        "endChar": 62
+      },
+      "revId": "ba626968969409c6de75209f23665b494ce7edeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
