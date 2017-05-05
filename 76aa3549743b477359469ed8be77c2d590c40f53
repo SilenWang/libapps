@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f5326fa_daf8b91e",
+        "filename": "hterm/js/hterm_frame.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-05-05T22:41:13Z",
+      "side": 1,
+      "message": "I\u0027m going to admit to being confused.\n\nWhat\u0027s the intention of if (false) here?",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 14
+      },
+      "revId": "76aa3549743b477359469ed8be77c2d590c40f53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
