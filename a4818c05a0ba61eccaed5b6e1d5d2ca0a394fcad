@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f9c0e56_a646e11f",
+        "filename": "libdot/third_party/wcwidth/lib_wc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2017-05-05T16:32:01Z",
+      "side": 0,
+      "message": "In order to be compliant with google oss policy, the third_party directory needs to be at the root of the repository.",
+      "revId": "a4818c05a0ba61eccaed5b6e1d5d2ca0a394fcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
