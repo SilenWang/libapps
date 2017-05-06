@@ -70,6 +70,30 @@
       "revId": "ba626968969409c6de75209f23665b494ce7edeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ba321b3_d7cb7ab5",
+        "filename": "nassh/html/nassh_connect_dialog.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-05-06T04:15:47Z",
+      "side": 1,
+      "message": "that UI is good, but that isn\u0027t what title\u003d would get us.  title is standard tooltip text, and that shows up only when your cursor hovers over the field specifically.\n\nhttps://screenshot.googleplex.com/HvD4YG6eEig.png\n\ni\u0027ve done pop up elements like that UI before, but mine have always been kind of hacky/rough.  maybe i can figure out something smoother here.",
+      "parentUuid": "7ee49387_7f61556c",
+      "range": {
+        "startLine": 31,
+        "startChar": 26,
+        "endLine": 31,
+        "endChar": 62
+      },
+      "revId": "ba626968969409c6de75209f23665b494ce7edeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
