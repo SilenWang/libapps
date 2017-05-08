@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e29329d8_bc108a82",
+        "filename": "nassh/doc/hack.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2017-05-08T19:48:10Z",
+      "side": 1,
+      "message": "V1.5 apps normally can\u0027t use the fsp API.  We had to whitelist both nassh extension ids to circumvent this.",
+      "range": {
+        "startLine": 98,
+        "startChar": 28,
+        "endLine": 98,
+        "endChar": 38
+      },
+      "revId": "50a22b3133719304a61cf47b29dda6fad98aeac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
