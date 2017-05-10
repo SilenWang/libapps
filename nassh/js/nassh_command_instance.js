@@ -52,11 +52,12 @@ nassh.CommandInstance = function(argv) {
   // Whether the instance is a SFTP instance.
   this.isSftp = argv.isSftp || false;
 
-  // SFTP Client for SFTP instances.
-  this.sftpClient = (this.isSftp) ? new nassh.sftp.Client() : null;
-
   // Mount options for a SFTP instance.
   this.mountOptions = argv.mountOptions || null;
+
+  // SFTP Client for SFTP instances.
+  this.sftpClient = (this.isSftp) ?
+    new nassh.sftp.Client(this.mountOptions.basePath) : null;
 
   // Session storage (can accept another hterm tab's sessionStorage).
   this.storage = argv.terminalStorage || window.sessionStorage;
@@ -370,6 +371,7 @@ nassh.CommandInstance.prototype.mountProfile = function(
         isSftp: true,
         mountOptions: {
           fileSystemId: prefs.id,
+          basePath: prefs.get('mount-path'),
         }
       },
       connectOptions: {
