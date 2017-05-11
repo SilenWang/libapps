@@ -22,6 +22,30 @@
       "revId": "9a004eadde8868bf1d94d09baa382421240a96d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "885dc0fa_6964d270",
+        "filename": "libdot/js/lib_message_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-05-11T17:55:14Z",
+      "side": 1,
+      "message": "i usually try to leave existing code alone, but i change this too",
+      "parentUuid": "c40534cc_a2c0f224",
+      "range": {
+        "startLine": 228,
+        "startChar": 16,
+        "endLine": 228,
+        "endChar": 28
+      },
+      "revId": "9a004eadde8868bf1d94d09baa382421240a96d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
