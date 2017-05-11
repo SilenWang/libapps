@@ -55,6 +55,7 @@ nassh.ConnectDialog = function(messagePort) {
   this.form_ = document.querySelector('form');
   this.mountButton_ = document.querySelector('#mount');
   this.unmountButton_ = document.querySelector('#unmount');
+  this.sftpClientButton_ = document.querySelector('#sftp-client');
   this.connectButton_ = document.querySelector('#connect');
   this.deleteButton_ = document.querySelector('#delete');
   this.optionsButton_ = document.querySelector('#options');
@@ -204,6 +205,8 @@ nassh.ConnectDialog.prototype.installHandlers_ = function() {
                                      this.onUnmountClick_.bind(this));
   this.connectButton_.addEventListener('click',
                                        this.onConnectClick_.bind(this));
+  this.sftpClientButton_.addEventListener('click',
+                                          this.onSftpClientClick_.bind(this));
   this.deleteButton_.addEventListener('click',
                                       this.onDeleteClick_.bind(this));
   this.optionsButton_.addEventListener('click',
@@ -419,11 +422,14 @@ nassh.ConnectDialog.prototype.save = function() {
 };
 
 /**
- * Mount if the form validates.
+ * Helper for starting a connection.
  */
-nassh.ConnectDialog.prototype.mount = function() {
+nassh.ConnectDialog.prototype.startup_ = function(message, proto) {
   this.maybeCopyPlaceholders_();
   this.save();
+
+  // Since the user has initiated this connection, register the protocol.
+  nassh.registerProtocolHandler(proto);
 
   var items = {
     '/nassh/connectDialog/lastProfileId': this.currentProfileRecord_.id
@@ -431,7 +437,14 @@ nassh.ConnectDialog.prototype.mount = function() {
   chrome.storage.local.set(items);
 
   if (this.form_.checkValidity())
-    this.postMessage('mountProfile', [this.currentProfileRecord_.id]);
+    this.postMessage(message, [this.currentProfileRecord_.id]);
+};
+
+/**
+ * Mount the selected profile.
+ */
+nassh.ConnectDialog.prototype.mount = function() {
+  this.startup_('mountProfile', 'ssh');
 };
 
 /**
@@ -446,22 +459,18 @@ nassh.ConnectDialog.prototype.unmount = function() {
 };
 
 /**
- * Save any changes and connect if the form validates.
+ * Start a SFTP session with the selected profile.
  */
-nassh.ConnectDialog.prototype.connect = function(name, argv) {
-  this.maybeCopyPlaceholders_();
-  this.save();
+nassh.ConnectDialog.prototype.sftpConnect = function() {
+  // TODO: Switch to 'sftp' when available on the web.
+  this.startup_('sftpConnectToProfile', 'web+sftp');
+};
 
-  // Since the user has initiated this connection, register the protocol.
-  nassh.registerProtocolHandler('ssh');
-
-  var items = {
-    '/nassh/connectDialog/lastProfileId': this.currentProfileRecord_.id
-  };
-  chrome.storage.local.set(items);
-
-  if (this.form_.checkValidity())
-    this.postMessage('connectToProfile', [this.currentProfileRecord_.id]);
+/**
+ * Connect to the selected profile.
+ */
+nassh.ConnectDialog.prototype.connect = function() {
+  this.startup_('connectToProfile', 'ssh');
 };
 
 /**
@@ -638,7 +647,9 @@ nassh.ConnectDialog.prototype.syncButtons_ = function() {
       this.deleteButton_,
       document.activeElement.getAttribute('id') == 'shortcut-list');
 
-  this.enableButton_(this.connectButton_, this.form_.checkValidity());
+  const validForm = this.form_.checkValidity();
+  this.enableButton_(this.connectButton_, validForm);
+  this.enableButton_(this.sftpClientButton_, validForm);
   this.displayMountButton_(this.checkMountable_());
 };
 
@@ -922,7 +933,11 @@ nassh.ConnectDialog.prototype.onShortcutListKeyDown_ = function(e) {
     if (isNewConnection) {
       this.$f('description').focus();
     } else {
-      this.onConnectClick_();
+      if (e.ctrlKey) {
+        this.onSftpClientClick_();
+      } else {
+        this.onConnectClick_();
+      }
     }
   }
 };
@@ -972,6 +987,16 @@ nassh.ConnectDialog.prototype.onConnectClick_ = function(e) {
 };
 
 /**
+ * Someone clicked on the sftp client button.
+ */
+nassh.ConnectDialog.prototype.onSftpClientClick_ = function(e) {
+  if (this.sftpClientButton_.getAttribute('disabled'))
+    return;
+
+  this.sftpConnect();
+};
+
+/**
  * Someone clicked on the delete button.
  */
 nassh.ConnectDialog.prototype.onDeleteClick_ = function(e) {
@@ -996,7 +1021,11 @@ nassh.ConnectDialog.prototype.onOptionsClick_ = nassh.openOptionsPage;
  */
 nassh.ConnectDialog.prototype.onFormKeyUp_ = function(e) {
   if (e.keyCode == 13) {  // ENTER
-    this.connect();
+    if (e.ctrlKey) {
+      this.sftpConnect();
+    } else {
+      this.connect();
+    }
   } else if (e.keyCode == 27) {  // ESC
     this.syncForm_();
     this.shortcutList_.focus();
