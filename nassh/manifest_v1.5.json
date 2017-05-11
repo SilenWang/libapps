@@ -50,6 +50,7 @@
       "js/nassh_stream_sshagent_relay.js",
       "js/nassh_stream_google_relay.js",
       "js/nassh_google_relay.js",
+      "js/nassh_sftp.js",
       "js/nassh_sftp_client.js",
       "js/nassh_sftp_packet.js",
       "js/nassh_sftp_packet_types.js",
