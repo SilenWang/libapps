@@ -22,6 +22,30 @@
       "revId": "784c458d18f6442d68c1e99dc20c3212f7f56b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "609fafc4_464e359f",
+        "filename": "libdot/js/lib_f.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-05-11T18:22:08Z",
+      "side": 1,
+      "message": "i left the check in because it DTRT if you pass in a negative length.  the repeat func will throw a RangeError if you pass it negative values.",
+      "parentUuid": "3f02e869_70c3513c",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 26
+      },
+      "revId": "784c458d18f6442d68c1e99dc20c3212f7f56b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
