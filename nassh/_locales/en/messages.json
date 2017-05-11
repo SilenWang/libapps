@@ -743,6 +743,10 @@
 		"description": "Label for the link in the options page that lets the user restore their preferences (e.g. colors, font, etc...).",
 		"message": "Restore Backup"
 	},
+	"SFTP_CLIENT_BUTTON_LABEL": {
+		"description": "The label for the SFTP client button.",
+		"message": "SFTP"
+	},
 	"SHORTCUT_LIST_ARIA_LABEL": {
 		"description": "Text use as the aria-label for the 'shortcut-list'.",
 		"message": "saved connections"
