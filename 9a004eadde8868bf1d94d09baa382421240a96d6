@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c40534cc_a2c0f224",
+        "filename": "libdot/js/lib_message_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-05-11T16:45:12Z",
+      "side": 1,
+      "message": "Maybe use .startsWith as above for consistency?",
+      "range": {
+        "startLine": 228,
+        "startChar": 16,
+        "endLine": 228,
+        "endChar": 28
+      },
+      "revId": "9a004eadde8868bf1d94d09baa382421240a96d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
