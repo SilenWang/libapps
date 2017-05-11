@@ -4,8 +4,6 @@
 
 'use strict';
 
-nassh.sftp = {};
-
 /**
  * A SFTP Client that manages the sending and receiving of SFTP packets.
  *
