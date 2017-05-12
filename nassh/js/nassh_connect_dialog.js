@@ -488,7 +488,7 @@ nassh.ConnectDialog.prototype.maybeDirty_ = function(fieldName) {
  * to bulk-default.
  */
 nassh.ConnectDialog.prototype.maybeCopyPlaceholders_ = function() {
-  ['description', 'username', 'hostname', 'port'
+  ['description', 'username', 'hostname', 'port', 'relay-options',
   ].forEach(this.maybeCopyPlaceholder_.bind(this));
   this.syncButtons_();
 };
@@ -545,6 +545,11 @@ nassh.ConnectDialog.prototype.updateDetailPlaceholders_ = function() {
 
     this.$f(name, 'placeholder', value);
   });
+
+  // Google-specific relay hack.  This feels dirty.
+  if (!this.$f('relay-options').value &&
+      this.$f('hostname').placeholder.endsWith('.google.com'))
+    this.$f('relay-options', 'placeholder', '--config=google');
 };
 
 /**
