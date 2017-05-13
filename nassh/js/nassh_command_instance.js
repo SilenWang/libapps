@@ -370,8 +370,6 @@ nassh.CommandInstance.prototype.mountProfile = function(
         isSftp: true,
         mountOptions: {
           fileSystemId: prefs.id,
-          displayName: prefs.get('description'),
-          writable: true
         }
       },
       connectOptions: {
@@ -541,8 +539,6 @@ nassh.CommandInstance.prototype.mountDestination = function(destination) {
       isSftp: true,
       mountOptions: {
         fileSystemId: rv.username + rv.hostname,
-        displayName: rv.username + rv.hostname,
-        writable: true
       }
     },
     connectOptions: rv,
