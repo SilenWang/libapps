@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab53dc4a_db933cc0",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-05-17T18:05:09Z",
+      "side": 1,
+      "message": "it\u0027s 2017 and I can still never remember offhand when and where trailing commas are legal in JS",
+      "range": {
+        "startLine": 247,
+        "startChar": 45,
+        "endLine": 247,
+        "endChar": 46
+      },
+      "revId": "4905ca084986d5754c40fb152eb2fce917f84aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
