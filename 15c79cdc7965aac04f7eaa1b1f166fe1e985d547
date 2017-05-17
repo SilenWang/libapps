@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8a17370_2ab165aa",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2017-05-17T19:06:23Z",
+      "side": 1,
+      "message": "So it\u0027ll be super awkward to configure a connection to a google.com domain without also adding --config\u003dgoogle, is that ok?  I wonder if gcp hosts are on *.google.com.  I suggest restricting this to *.corp.google.com, and add a \"--config\u003ddefault\" or similar in order to defeat this behavior.\n\nFWIW, this won\u0027t catch the case of a Googler leaning on their default domain to specify a host of \"rginda-620.mtv\", for example.  I don\u0027t know how common that is, but personally that\u0027s how all my saved connections are spec\u0027d.",
+      "revId": "15c79cdc7965aac04f7eaa1b1f166fe1e985d547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
