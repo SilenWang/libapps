@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9e73d0d_71614920",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-05-17T17:52:02Z",
+      "side": 1,
+      "message": "Unicode Character \u0027CURRENCY SIGN\u0027 ?\n\nI\u0027ll allow it.",
+      "range": {
+        "startLine": 159,
+        "startChar": 45,
+        "endLine": 159,
+        "endChar": 51
+      },
+      "revId": "55bf2c5855c91300346f7f20d5d4a3c0ca067f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
