@@ -231,9 +231,7 @@ hterm.Parser.prototype.parseInteger = function() {
  * The current position should point at the initial quote character.  Single
  * quoted strings will be treated literally, double quoted will process escapes.
  *
- * TODO(rginda): Variable interpolation.
- *
- * @return {string}
+ * @return {string} The unquoted string.
  */
 hterm.Parser.prototype.parseString = function() {
   let result = '';
@@ -281,9 +279,9 @@ hterm.Parser.prototype.parseString = function() {
 
 /**
  * Parse an escape code from the current position (which should point to
- * the first character AFTER the leading backslash.)
+ * the first character AFTER the leading backslash).
  *
- * @return {string}
+ * @return {string} The parsed escape sequence.
  */
 hterm.Parser.prototype.parseEscape = function() {
   const map = {
@@ -351,7 +349,7 @@ hterm.Parser.prototype.parsePattern = function(pattern) {
 /**
  * Advance the current position.
  *
- * @param {number} count
+ * @param {number} count How many characters to advance.
  */
 hterm.Parser.prototype.advance = function(count) {
   this.pos += count;
@@ -361,7 +359,6 @@ hterm.Parser.prototype.advance = function(count) {
 /**
  * @param {string=} expect A list of valid non-whitespace characters to
  *   terminate on.
- * @return {void}
  */
 hterm.Parser.prototype.skipSpace = function(expect = undefined) {
   if (!/\s/.test(this.ch)) {

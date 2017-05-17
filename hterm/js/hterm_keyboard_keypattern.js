@@ -63,8 +63,7 @@ hterm.Keyboard.KeyPattern.sortCompare = function(a, b) {
  *
  * @param {!hterm.Keyboard.KeyDown} obj The object to match.
  * @param {boolean} exactMatch True if we should ignore wildcards.  Useful when
- *     you want
- *   to perform and exact match against another key pattern.
+ *     you want to perform and exact match against another key pattern.
  * @return {boolean}
  */
 hterm.Keyboard.KeyPattern.prototype.match_ = function(obj, exactMatch) {
