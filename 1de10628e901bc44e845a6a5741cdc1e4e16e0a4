@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fe69c32_4647d26f",
+        "filename": "nassh/js/nassh_sftp_fsp.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-05-17T18:14:27Z",
+      "side": 1,
+      "message": "I\u0027m unclear why we\u0027re using APPEND here, but it was an existing flag ...",
+      "range": {
+        "startLine": 473,
+        "startChar": 19,
+        "endLine": 473,
+        "endChar": 54
+      },
+      "revId": "1de10628e901bc44e845a6a5741cdc1e4e16e0a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
