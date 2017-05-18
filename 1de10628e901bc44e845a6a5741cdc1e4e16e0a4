@@ -22,6 +22,30 @@
       "revId": "1de10628e901bc44e845a6a5741cdc1e4e16e0a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71a6476b_84597100",
+        "filename": "nassh/js/nassh_sftp_fsp.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-05-18T02:05:31Z",
+      "side": 1,
+      "message": "that is weird and seems redundant.  i\u0027ll try and take a look.",
+      "parentUuid": "5fe69c32_4647d26f",
+      "range": {
+        "startLine": 473,
+        "startChar": 19,
+        "endLine": 473,
+        "endChar": 54
+      },
+      "revId": "1de10628e901bc44e845a6a5741cdc1e4e16e0a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
