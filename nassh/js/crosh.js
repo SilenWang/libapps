@@ -65,6 +65,11 @@ Crosh.init = function() {
 
   // Useful for console debugging.
   window.term_ = terminal;
+  console.log('Did you know there is a dedicated options page?\n' +
+              'No need to mess with term_ directly anymore!\n' +
+              'Press Ctrl-Shift-P to open it, or click:\n' +
+              lib.f.getURL('/html/nassh_preferences_editor.html'));
+
   return true;
 };
 
