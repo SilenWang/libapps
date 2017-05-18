@@ -68,6 +68,10 @@ hterm.PreferenceManager.defaultPreferences = {
    'If set, undoes the Chrome OS Alt-Backspace->DEL remap, so that ' +
    'alt-backspace indeed is alt-backspace.'],
 
+  'alt-enter-is-cancel':
+  [hterm.PreferenceManager.categories.Keyboard, true, 'bool',
+   'If false, sends Alt-Enter in hterm, rather than nothing (the default).'],
+
   'alt-is-meta':
   [hterm.PreferenceManager.categories.Keyboard, false, 'bool',
    'Set whether the alt key acts as a meta key or as a distinct alt key.'],

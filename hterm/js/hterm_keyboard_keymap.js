@@ -270,7 +270,7 @@ hterm.Keyboard.KeyMap.prototype.reset = function() {
     [76,  'lL',      DEFAULT, sh(ctl('L'), PASS),             DEFAULT, DEFAULT],
     [186, ';:',      DEFAULT, STRIP,                          DEFAULT, DEFAULT],
     [222, '\'"',     DEFAULT, STRIP,                          DEFAULT, DEFAULT],
-    [13,  '[ENTER]', '\r',    CANCEL,                         CANCEL,  DEFAULT],
+    [13,  '[ENTER]', '\r',    CANCEL,                         c('onKeyEnter_'),  DEFAULT],
 
     // Fifth row.  This includes the copy/paste shortcuts.  On some
     // platforms it's Ctrl-C/V, on others it's Meta-C/V.  We assume either
@@ -422,6 +422,19 @@ hterm.Keyboard.KeyMap.prototype.onKeyDel_ = function(e) {
       this.keyboard.altKeyPressed && !e.altKey)
     return '\x1b\x7f';
   return '\x1b[3~';
+};
+
+/**
+ * Either send Alt-Enter or retain the old behavior.
+ *
+ * Users of programs like emacs org-mode that use Alt-Enter frequently should
+ * set altEnterIsCancel to false.
+ */
+hterm.Keyboard.KeyMap.prototype.onKeyEnter_ = function(e) {
+  if (this.keyboard.altEnterIsCancel &&
+      this.keyboard.altKeyPressed && e.altKey)
+    return hterm.Keyboard.KeyActions.CANCEL;
+  return hterm.Keyboard.KeyActions.DEFAULT;
 };
 
 /**

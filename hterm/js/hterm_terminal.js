@@ -216,6 +216,10 @@ hterm.Terminal.prototype.setProfile = function(profileId, opt_callback) {
       terminal.keyboard.altBackspaceIsMetaBackspace = v;
     },
 
+    'alt-enter-is-cancel': function(v) {
+      terminal.keyboard.altEnterIsCancel = v;
+    },
+
     'alt-is-meta': function(v) {
       terminal.keyboard.altIsMeta = v;
     },

@@ -164,6 +164,11 @@ hterm.Keyboard = function(terminal) {
   this.altKeyPressed = 0;
 
   /**
+   * If false, sends Alt-Enter rather than nothing.
+   */
+  this.altEnterIsCancel = true;
+
+  /**
    * If true, Chrome OS media keys will be mapped to their F-key equivalent.
    * E.g. "Back" will be mapped to F1. If false, Chrome will handle the keys.
    */
