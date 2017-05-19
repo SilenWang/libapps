@@ -109,9 +109,16 @@ struct nacl_irt_fdio {
   int (*fstat)(int fd, struct stat* );
 };
 
-int libnacl_write(int fd, const void* buf, size_t count, size_t* nwrote) {
-  return __libnacl_irt_fdio.write(fd, buf, count, nwrote);
-}
+#define NACL_IRT_BASIC_v0_1     "nacl-irt-basic-0.1"
+extern struct nacl_irt_basic __libnacl_irt_basic;
+struct nacl_irt_basic {
+  void (*exit)(int status);
+  int (*gettod)(struct timeval *tv);
+  int (*clock)(clock_t *ticks);
+  int (*nanosleep)(const struct timespec *req, struct timespec *rem);
+  int (*sched_yield)(void);
+  int (*sysconf)(int name, int *value);
+};
 
 static int WRAP(write)(int fd, const void* buf, size_t count, size_t* nwrote) {
   if (fd != 1 && fd != 2)
@@ -244,7 +251,10 @@ void exit(int status) {
   LOG("exit: %d\n", status);
   g_exit_called = true;
   FileSystem::GetFileSystem()->exit(status);
-  abort();  // Can we chain to the real exit?
+#ifdef USE_NEWLIB
+  __libnacl_irt_basic.exit(status);
+#endif
+  abort();
 }
 
 void _exit(int status) {
@@ -256,7 +266,10 @@ void _exit(int status) {
   }
   g_exit_called = true;
   FileSystem::GetFileSystem()->exit(status);
-  abort();  // Can we chain to the real _exit?
+#ifdef USE_NEWLIB
+  __libnacl_irt_basic.exit(status);
+#endif
+  abort();
 }
 
 int seteuid(uid_t euid) {
