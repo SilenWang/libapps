@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58e63487_bec1c7b2",
+        "filename": "nassh/css/nassh_box.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-05-19T02:46:32Z",
+      "side": 0,
+      "message": "the 3 values of justify-content is correct here:\nhttps://www.w3.org/TR/css-flexbox-1/#justify-content-property",
+      "revId": "dbfc8854a898715da7cf38f9d75a2fe87538a891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
