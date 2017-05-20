@@ -1015,20 +1015,6 @@
 			}
 		}
 	},
-	"JSON_PARSE_ERROR": {
-		"description": "Error message shown when parsing JSON data failed. The $KEY$ is a preference name, and the quote style may be changed as needed. $ERROR$ is the failure message. Neither are translated currently.",
-		"message": "Could not parse JSON in '$KEY$': $ERROR$",
-		"placeholders": {
-			"ERROR": {
-				"content": "$2",
-				"example": "SyntaxError: Unexpected end of JSON input"
-			},
-			"KEY": {
-				"content": "$1",
-				"example": "cursor-blink"
-			}
-		}
-	},
 	"KNOWN_HOSTS_EMPTY": {
 		"description": "Message displayed when there are no hosts to delete.",
 		"message": "No known hosts, nothing to forget."
@@ -1830,6 +1816,24 @@
 	"PREFERENCES_HEADER_URI": {
 		"description": "Menu label to select the protocol handler registration page. This controls settings for e.g. ssh:// URIs.",
 		"message": "URI Handlers"
+	},
+	"PREFERENCE_PARSE_ERROR": {
+		"description": "Error message shown when validating new user settings. The KEY is the preference name.",
+		"message": "$KEY$: invalid $TYPE$: '$VALUE$'",
+		"placeholders": {
+			"key": {
+				"content": "$1",
+				"example": "enable-bold"
+			},
+			"type": {
+				"content": "$2",
+				"example": "boolean"
+			},
+			"value": {
+				"content": "$3",
+				"example": "something bad the user typed"
+			}
+		}
 	},
 	"PREFERENCES_RESET": {
 		"description": "Message displayed after all preferences (e.g. colors, fonts, etc...) are reset.",

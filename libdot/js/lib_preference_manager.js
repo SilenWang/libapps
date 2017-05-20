@@ -723,6 +723,20 @@ lib.PreferenceManager.prototype.changeDefaults = function(map) {
 };
 
 /**
+ * Validate the value is appropriate for this field.
+ *
+ * Largely meant for downstream managers to implement.  If validation fails,
+ * the callback should return false to silently ignore the request, or throw
+ * an exception to make it visible to the user.
+ *
+ * @param {string} name The preference to validate.
+ * @param {*} value The value to validate.
+ */
+lib.PreferenceManager.prototype.validate = function(name, value) {
+  return true;
+};
+
+/**
  * Set a preference to a specific value.
  *
  * This will dispatch the onChange handler if the preference value actually
@@ -743,6 +757,11 @@ lib.PreferenceManager.prototype.set = function(
   if (!record) {
     throw new Error('Unknown preference: ' + name);
   }
+
+  // Verify this new value is sane for this preference.  If validation fails,
+  // an exception is thrown, so we don't need
+  if (!this.validate(name, newValue))
+    return;
 
   const oldValue = record.get();
 

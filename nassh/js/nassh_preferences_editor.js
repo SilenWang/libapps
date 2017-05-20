@@ -345,48 +345,56 @@ PreferencesEditor.prototype.save = function(input) {
   const key = keys[0];
   const prefs = this.prefs_;
 
-  switch (this.getPreferenceType(key)) {
-    case 'bool':
-      prefs.set(key, input.checked);
-      break;
+  try {
+    switch (this.getPreferenceType(key)) {
+      case 'bool':
+        prefs.set(key, input.checked);
+        break;
 
-    case 'int':
-      prefs.set(key, input.value);
-      break;
+      case 'int':
+        prefs.set(key, input.value);
+        break;
 
-    case 'enum':
-      prefs.set(key, JSON.parse(input.value));
-      break;
+      case 'enum':
+        prefs.set(key, JSON.parse(input.value));
+        break;
 
-    case 'tristate':
-      prefs.set(key, JSON.parse(input.value));
-      break;
+      case 'tristate':
+        prefs.set(key, JSON.parse(input.value));
+        break;
 
-    case 'string':
-    case 'multiline-string':
-      prefs.set(key, input.value);
-      break;
+      case 'string':
+      case 'multiline-string':
+        prefs.set(key, input.value);
+        break;
 
-    case 'color':
-      this.colorSave(key);
-      break;
+      case 'color':
+        this.colorSave(key);
+        break;
 
-    case 'url':
-      prefs.set(key, input.value);
-      break;
+      case 'url':
+        prefs.set(key, input.value);
+        break;
 
-    case 'value':
-    default: {
-      let value = input.value || 'null';
-      try {
-        value = JSON.parse(value);
-      } catch (err) {
-        this.notify(localize('JSON_PARSE_ERROR', [key, err]), 5000);
-        value = prefs.get(key);
-      }
-      prefs.set(key, value);
-      break;
+      case 'value':
+      default:
+        prefs.set(key, JSON.parse(input.value || 'null'));
+        break;
     }
+  } catch (err) {
+    let ary;
+
+    console.warn('Error setting preference: ' + key + '\n', err);
+    if (err instanceof hterm.PreferenceManager.Error) {
+      const badValue = err.value.toString().replace(/\n/g, ' ');
+      ary = [err.name, err.expType, badValue];
+    } else {
+      // For JSON parser errors and all fallbacks.
+      ary = [key, this.getPreferenceType(key), input.value.replace(/\n/g, ' ')];
+    }
+
+    this.notify(localize('PREFERENCE_PARSE_ERROR', ary), 5000);
+    return;
   }
 
   console.log('New pref value for ' + key + ': ', prefs.get(key));

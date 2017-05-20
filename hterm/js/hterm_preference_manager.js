@@ -899,3 +899,60 @@ hterm.PreferenceManager.prototype.setProfile = function(profileId, callback) {
   lib.PreferenceManager.prototype.setPrefix.call(
       this, hterm.PreferenceManager.prefix_ + profileId, callback);
 };
+
+hterm.PreferenceManager.Error = function(name, value, expType) {
+  this.name = name;
+  this.value = value;
+  this.expType = expType;
+};
+
+hterm.PreferenceManager.Error.prototype = Object.create(Error.prototype);
+hterm.PreferenceManager.Error.constructor = hterm.PreferenceManager.Error;
+
+/**
+ * Validate our preferences before letting the user set them.
+ */
+hterm.PreferenceManager.prototype.validate = function(name, value) {
+  var def = hterm.PreferenceManager.defaultPreferences[name];
+  var defType = def[2];
+
+  // First we check the basic type.
+  switch (defType) {
+    case 'bool':
+      // Make it into a string (since all storage values are strings).
+      value = '' + value;
+      switch (value) {
+        case 'true':
+        case 'false':
+          return true;
+        default:
+          throw new hterm.PreferenceManager.Error(name, value, defType);
+      }
+      break;
+
+    case 'int':
+      if (!isFinite(parseInt(value, 10)))
+        throw new hterm.PreferenceManager.Error(name, value, defType);
+      break;
+
+    case 'string':
+    case 'multiline-string':
+    case 'url':
+      if (typeof value != 'string')
+        throw new hterm.PreferenceManager.Error(name, value, defType);
+      break;
+
+    case 'color':
+      break;
+
+    case 'enum':
+    case 'tristate':
+    case 'value':
+    default:
+      if (typeof value != 'object')
+        throw new hterm.PreferenceManager.Error(name, value, defType);
+      break;
+  }
+
+  return true;
+};
