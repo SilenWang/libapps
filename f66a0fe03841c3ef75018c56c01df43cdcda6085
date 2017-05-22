@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0183e162_94fbe6e0",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-05-22T20:30:49Z",
+      "side": 1,
+      "message": "This comment would be more useful with the character classes 2 levels of indirection away from here.",
+      "range": {
+        "startLine": 882,
+        "startChar": 2,
+        "endLine": 882,
+        "endChar": 66
+      },
+      "revId": "f66a0fe03841c3ef75018c56c01df43cdcda6085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
