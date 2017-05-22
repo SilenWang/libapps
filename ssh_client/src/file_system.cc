@@ -1001,15 +1001,23 @@ int FileSystem::sigaction(int signum,
 
 void FileSystem::exit(int status) {
   Mutex::Lock lock(mutex_);
+printf("%s: SendExitCode(%i)\n\r", __func__, status);
   output_->SendExitCode(status);
+printf("%s: wait forack\n\r", __func__);
   // Wait for the page to ACK it, so we can abort.
   while (!exit_code_acked_)
     cond_.wait(mutex_);
+printf("%s: done\n\r", __func__);
 }
 
 void FileSystem::ExitCodeAcked() {
+printf("%s: top acked\n\r", __func__);
   Mutex::Lock lock(mutex_);
+printf("%s: marking acked\n\r", __func__);
   exit_code_acked_ = true;
+printf("%s: done acked\n\r", __func__);
+  cond_.broadcast();
+printf("%s: done broad\n\r", __func__);
 }
 
 void FileSystem::MakeDirectory(int32_t result, const char* pathname,

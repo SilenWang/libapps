@@ -1296,6 +1296,7 @@ nassh.CommandInstance.prototype.exit = function(code, noReconnect) {
   }
 
   this.exited_ = true;
+return;
 
   if (!nassh.v2)
     this.terminalWindow.removeEventListener('beforeunload', this.onBeforeUnload_);
@@ -1371,6 +1372,7 @@ nassh.CommandInstance.prototype.onBeforeUnload_ = function(e) {
  * plugin message into something dispatchMessage_ can digest.
  */
 nassh.CommandInstance.prototype.onPluginMessage_ = function(e) {
+console.log('onPluginMessage_', e);
   // TODO: We should adjust all our callees to avoid this.
   e.data.argv = e.data.arguments;
   this.dispatchMessage_('plugin', this.onPlugin_, e.data);
@@ -1427,6 +1429,7 @@ nassh.CommandInstance.prototype.onPlugin_.printLog = function(str) {
  * Plugin has exited.
  */
 nassh.CommandInstance.prototype.onPlugin_.exit = function(code) {
+//debugger;
   console.log('plugin exit: ' + code);
   this.exit(code);
 };

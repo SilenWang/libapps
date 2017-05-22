@@ -129,15 +129,22 @@ void SshPluginInstance::PrintLog(const std::string& msg) {
 }
 
 void SshPluginInstance::SendExitCodeImpl(int32_t result, int error) {
+printf("%s: start: %i %i\n\r", __func__, result, error);
   pp::VarArray call_args;
   call_args.SetLength(1);
   call_args.Set(0, error);
+printf("%s: pre\n\r", __func__);
   InvokeJS(kExitMethodId, call_args);
+printf("%s: done\n\r", __func__);
 }
 
 void SshPluginInstance::SendExitCode(int error) {
+printf("%s: start: %i\n\r", __func__, error);
   core_->CallOnMainThread(0, factory_.NewCallback(
       &SshPluginInstance::SendExitCodeImpl, error));
+printf("%s: done\n\r", __func__);
+  if (openssh_thread_)
+    pthread_join(openssh_thread_, NULL);
   openssh_thread_ = NULL;
 }
 
@@ -435,7 +442,9 @@ void SshPluginInstance::OnResize(const pp::VarArray& args) {
 }
 
 void SshPluginInstance::OnExitAcknowledge(const pp::VarArray& args) {
+printf("%s: pre-acked!\n\r", __func__);
   file_system_.ExitCodeAcked();
+printf("%s: post-acked!\n\r", __func__);
 }
 
 //------------------------------------------------------------------------------

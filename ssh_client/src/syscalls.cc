@@ -244,6 +244,11 @@ int select(int nfds, fd_set* readfds, fd_set* writefds,
 
 //------------------------------------------------------------------------------
 
+typedef void (*TYPE_nacl_exit) (int status);
+#define NACL_SYSCALL(s) ((TYPE_nacl_ ## s) NACL_SYSCALL_ADDR(NACL_sys_ ## s))
+#define NACL_SYSCALL_ADDR(syscall_number) (0x10000 + (syscall_number) * 32)
+#define NACL_sys_exit                   30
+
 // Wrap exit and _exit so JavaScript gets our exit code. We don't wrap
 // abort so that we have something to chain to, but abort has no exit
 // code to report anyway.
@@ -251,9 +256,25 @@ void exit(int status) {
   LOG("exit: %d\n", status);
   g_exit_called = true;
   FileSystem::GetFileSystem()->exit(status);
+
+  printf("exit: going to pthread_exit\n");
+  sleep(3);
+  // No need to pass status up here as we already did above.
+  pthread_exit(NULL);
+
 #ifdef USE_NEWLIB
+  printf("exit: going to exit\n\r");
+  sleep(3);
+
+//  __nacl_irt_exit(status);
+  NACL_SYSCALL(exit)(status);
+
+  printf("exit: going to exit 22\n\r");
+  sleep(3);
   __libnacl_irt_basic.exit(status);
 #endif
+  printf("exit: going to abort\n\r");
+  sleep(3);
   abort();
 }
 
@@ -266,9 +287,24 @@ void _exit(int status) {
   }
   g_exit_called = true;
   FileSystem::GetFileSystem()->exit(status);
+
+  printf("exit: going to pthread_exit\n");
+  sleep(3);
+  // No need to pass status up here as we already did above.
+  pthread_exit(NULL);
+
 #ifdef USE_NEWLIB
+  printf("_exit: going to exit\n\r");
+  sleep(3);
+
+//  __nacl_irt_exit(status); //NACL_SYSCALL(exit)(status);
+
+  printf("_exit: going to exit2\n\r");
+  sleep(3);
   __libnacl_irt_basic.exit(status);
 #endif
+  printf("_exit: going to abort\n\r");
+  sleep(3);
   abort();
 }
 
