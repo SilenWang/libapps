@@ -22,6 +22,30 @@
       "revId": "e4e18047049a2482a4e4b25ba0a7fa355601a506",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a94972d2_41aaaec1",
+        "filename": "nassh/js/nassh_sftp_packet_types.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-05-22T20:11:39Z",
+      "side": 1,
+      "message": "i was trying to avoid confusing people by not mentioning UNIX here, but i can add an aside that it\u0027s the same thing",
+      "parentUuid": "cdc31e3f_0c132c23",
+      "range": {
+        "startLine": 228,
+        "startChar": 11,
+        "endLine": 228,
+        "endChar": 31
+      },
+      "revId": "e4e18047049a2482a4e4b25ba0a7fa355601a506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
