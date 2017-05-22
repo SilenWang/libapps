@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdc31e3f_0c132c23",
+        "filename": "nassh/js/nassh_sftp_packet_types.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-05-22T20:05:07Z",
+      "side": 1,
+      "message": "Fine as is, but I\u0027ll note that this turn of phrase made me wonder if there was some subtle difference from \"UNIX time\"\n\n(There isn\u0027t afaics)",
+      "range": {
+        "startLine": 228,
+        "startChar": 11,
+        "endLine": 228,
+        "endChar": 31
+      },
+      "revId": "e4e18047049a2482a4e4b25ba0a7fa355601a506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
