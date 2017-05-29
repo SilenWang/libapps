@@ -101,6 +101,9 @@ hterm.Terminal = function(opt_profileId) {
   // True if we should override mouse event reporting to allow local selection.
   this.defeatMouseReports_ = false;
 
+  // The last touch events we saw to support touch based scrolling.
+  this.scrollTouch_ = {};
+
   // Terminal bell sound.
   this.bellAudio_ = this.document_.createElement('audio');
   this.bellAudio_.setAttribute('preload', 'auto');
@@ -3042,8 +3045,20 @@ hterm.Terminal.prototype.onMouse_ = function(e) {
     }
 
     if (this.keyboard.applicationCursor) {
-      if (e.type == 'wheel') {
-        var delta = this.scrollPort_.scrollWheelDelta(e);
+      var delta = null;
+      switch (e.type) {
+        case 'wheel':
+          delta = this.scrollPort_.scrollWheelDelta(e);
+          break;
+        case 'touchstart':
+        case 'touchcancel':
+        case 'touchend':
+        case 'touchmove':
+          delta = this.scrollPort_.scrollTouchDelta(e, this.scrollTouch_);
+          break;
+      }
+
+      if (delta !== null) {
         var lines = lib.f.smartFloorDivide(
             Math.abs(delta), this.scrollPort_.characterSize.height);
 

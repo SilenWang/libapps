@@ -1326,6 +1326,38 @@ hterm.ScrollPort.prototype.onTouch_ = function(e) {
   if (e.defaultPrevented)
     return;
 
+  // Figure out how far this event wants us to scroll.
+  var delta = this.scrollTouchDelta(e, this.lastTouch_);
+  if (delta !== null) {
+    var top = this.screen_.scrollTop - delta;
+    if (top < 0)
+      top = 0;
+
+    var scrollMax = this.getScrollMax_();
+    if (top > scrollMax)
+      top = scrollMax;
+
+    if (top != this.screen_.scrollTop) {
+      // Moving scrollTop causes a scroll event, which triggers the redraw.
+      this.screen_.scrollTop = top;
+    }
+  }
+
+  // To disable gestures or anything else interfering with our scrolling.
+  e.preventDefault();
+};
+
+/**
+ * Calculate how far a touch event should scroll.
+ *
+ * This should be called for all touch events.  Many will not generate a delta
+ * by themselves, so callers should check whether the return is null.
+ *
+ * @param {TouchEvent} e The touch event to process.
+ * @param {Object} lastTouch The queue of recent touch events.
+ * @return {number?} How far (in pixels) to scroll.
+ */
+hterm.ScrollPort.prototype.scrollTouchDelta = function(e, lastTouch) {
   // Extract the fields from the Touch event that we need.  If we saved the
   // event directly, it has references to other objects (like x-row) that
   // might stick around for a long time.  This way we only have small objects
@@ -1344,16 +1376,16 @@ hterm.ScrollPort.prototype.onTouch_ = function(e) {
       // Save the current set of touches.
       for (i = 0; i < e.changedTouches.length; ++i) {
         touch = scrubTouch(e.changedTouches[i]);
-        this.lastTouch_[touch.id] = touch;
+        lastTouch[touch.id] = touch;
       }
-      break;
+      return null;
 
     case 'touchcancel':
     case 'touchend':
       // Throw away existing touches that we're finished with.
       for (i = 0; i < e.changedTouches.length; ++i)
-        delete this.lastTouch_[e.changedTouches[i].identifier];
-      break;
+        delete lastTouch[e.changedTouches[i].identifier];
+      return null;
 
     case 'touchmove':
       // Walk all of the touches in this one event and merge all of their
@@ -1361,27 +1393,14 @@ hterm.ScrollPort.prototype.onTouch_ = function(e) {
       var delta = 0;
       for (i = 0; i < e.changedTouches.length; ++i) {
         touch = scrubTouch(e.changedTouches[i]);
-        delta += (this.lastTouch_[touch.id].y - touch.y);
-        this.lastTouch_[touch.id] = touch;
+        delta += (lastTouch[touch.id].y - touch.y);
+        lastTouch[touch.id] = touch;
       }
 
-      var top = this.screen_.scrollTop - delta;
-      if (top < 0)
-        top = 0;
-
-      var scrollMax = this.getScrollMax_();
-      if (top > scrollMax)
-        top = scrollMax;
-
-      if (top != this.screen_.scrollTop) {
-        // Moving scrollTop causes a scroll event, which triggers the redraw.
-        this.screen_.scrollTop = top;
-      }
-      break;
+      return delta;
   }
 
-  // To disable gestures or anything else interfering with our scrolling.
-  e.preventDefault();
+  return null;
 };
 
 /**
