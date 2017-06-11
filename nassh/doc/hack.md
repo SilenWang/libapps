@@ -168,10 +168,23 @@ The vast majority of the code here lives under [js/].
   * [nassh_stream.js]: Basic class for implementing all `nassh.Stream` streams.
   * [nassh_stream_google_relay.js]: 
   * [nassh_stream_set.js]: 
+  * [nassh_stream_sshagent.js]:
+    SSH agent implementation using nassh.agent.Agent to relay requests to
+    backends.
   * [nassh_stream_sshagent_relay.js]:
     SSH Agent API for connecting to other extensions.  They provide key store
     backing (such as the [gnubbyd] extension).
   * [nassh_stream_tty.js]: Basic input/output tty streams.
+  * [nassh_agent.js]:
+    An SSH agent that aggregates responses from multiple dynamically loaded
+    backends.
+  * [nassh_agent_backend.js]:
+    A dummy backend for the SSH agent from which all other backends derive.
+  * [nassh_agent_message.js]:
+    General message handling in accordance with the SSH agent protocol.
+  * [nassh_agent_message_types.js]:
+    Code for dealing with the specific message types used in the SSH agent
+    protocol.
 
 There are a few specialized modules that are not relevant to the core
 Secure Shell logic.
