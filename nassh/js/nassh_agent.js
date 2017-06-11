@@ -1,0 +1,158 @@
+'use strict';
+
+/**
+ * Map backend IDs to the respective classes inheriting from
+ * nassh.agent.Backend. This is used for backends to register themselves to the
+ * agent.
+ *
+ * @type {{...: nassh.agent.Backend}}
+ */
+nassh.agent.registeredBackends = {};
+
+/**
+ * Manage multiples SSH agent backends and aggregates their results.
+ *
+ * @param {Array.<string>} backendIDs - An array of IDs of backends which should
+ *  be used by the agent to reply to incoming requests.
+ * @class
+ */
+nassh.agent.Agent = function(backendIDs) {
+  /**
+   * The collection of instantiated backends that the agent is using to respond
+   * to requests.
+   *
+   * @member {Array.<nassh.agent.Backend>}
+   * @private
+   */
+  this.backends_ = backendIDs.map(function(backendID) {
+    if (nassh.agent.registeredBackends.hasOwnProperty(backendID))
+      return new nassh.agent.registeredBackends[backendID];
+    else {
+      console.error(`agent.Agent: unregistered backend ID: ${backendID}`);
+      return null;
+    }
+  }).filter(backend => backend);
+  console.log(`agent.Agent: ${this.backends_.length} backends loaded:
+    ${this.backends_.map(backend => backend.BACKEND_ID).join(' ')}`);
+
+  /**
+   * Map backend IDs to the instantiated backend.
+   *
+   * @member {{string: nassh.agent.Backend}}
+   * @private
+   */
+  this.idToBackend_ = {};
+  for (const backend of this.backends_)
+    this.idToBackend_[backend.BACKEND_ID] = backend;
+
+  /**
+   * Map a string representaiton of an identity's key blob to the ID of the
+   * backend that provides it.
+   *
+   * @member {{string: string}}
+   * @private
+   */
+  this.identityToBackendID_ = {};
+};
+
+/**
+ * Initialize all backends by calling their ping function.
+ *
+ * @returns {Promise.<void>} A resolving promise if all backends initialized
+ *  successfully; a rejecting promise otherwise.
+ */
+nassh.agent.Agent.prototype.ping = function() {
+  if (!this.backends_)
+    return Promise.reject();
+
+  return Promise.all(this.backends_.map(backend => backend.ping()));
+};
+
+/**
+ * Delegate handling a raw SSH agent request to a registered request handler.
+ * @see https://tools.ietf.org/id/draft-miller-ssh-agent-00.html#rfc.section.3
+ *
+ * @param {Uint8Array} rawRequest - The bytes of a raw request.
+ *
+ * @returns {Promise.<nassh.agent.Message>} A Message object containing the
+ *  aggregate responses of all backends.
+ */
+nassh.agent.Agent.prototype.handleRequest = function(rawRequest) {
+  const request = nassh.agent.Message.fromRawMessage(rawRequest);
+  if (!request) {
+    console.error('Agent.handleRequest: invalid request', rawRequest);
+    return Promise.resolve(nassh.agent.messages.FAILURE);
+  } else
+    return this.handleRequest_(request);
+};
+
+/**
+ * Map message (request) types to handler functions.
+ *
+ * @type {{nassh.agent.messages.MessageNumbers: function}}
+ * @private
+ */
+nassh.agent.Agent.prototype.requestHandlers_ = {};
+nassh.agent.Agent.prototype.handleRequest_ = function(request) {
+  if (this.requestHandlers_.hasOwnProperty(request.type))
+    return this.requestHandlers_[request.type].call(this, request).
+        catch(function(e) {
+          console.error(e);
+          return nassh.agent.messages.FAILURE;
+        });
+  else {
+    console.error(
+        `Agent.handleRequest: message number ${request.type} not supported`);
+    return Promise.resolve(nassh.agent.messages.FAILURE);
+  }
+};
+
+/**
+ * Handle an SSH_AGENTC_REQUEST_IDENTITIES request by responding with an
+ * SSH_AGENT_IDENTITIES_ANSWER.
+ * @see https://tools.ietf.org/id/draft-miller-ssh-agent-00.html#rfc.section.4.4
+ *
+ * @returns {Promise.<nassh.agent.Message>}
+ */
+nassh.agent.Agent.prototype.requestHandlers_[nassh.agent.messages.MessageNumbers.SSH_AGENTC_REQUEST_IDENTITIES] = function() {
+  this.identityToBackendID_ = {};
+  // Request identities from all backends in "parallel" and concatenate
+  // the individual arrays of identities. If a backend fails, return an empty
+  // list of identities for it.
+  // @todo: Using Promise.race, one could set a timeout for the backends
+  return Promise.all(this.backends_.map(
+      backend => backend.requestIdentities().then(backendIdentities => {
+        for (const identity of backendIdentities)
+          this.identityToBackendID_[new TextDecoder('ascii').decode(
+              identity.keyBlob)] = backend.BACKEND_ID;
+        return backendIdentities;
+      }).catch(function(e) {
+        console.error(e);
+        return [];
+      }))).
+      then(arrayOfArrays => [].concat(...arrayOfArrays)).
+      then(identities => nassh.agent.messages.writeMessage(
+          nassh.agent.messages.MessageNumbers.SSH_AGENT_IDENTITIES_ANSWER,
+          identities));
+};
+
+/**
+ * Handle an SSH_AGENTC_SIGN_REQUEST request by responding with an
+ * SSH_AGENT_SIGN_RESPONSE.
+ *
+ * @param {nassh.agent.Message} request - The request as a Message object.
+ * @returns {Promise.<nassh.agent.Message>}
+ */
+nassh.agent.Agent.prototype.requestHandlers_[nassh.agent.messages.MessageNumbers.SSH_AGENTC_SIGN_REQUEST] = function(request) {
+  const keyBlobString = new TextDecoder('ascii').decode(request.fields.keyBlob);
+  if (!this.identityToBackendID_.hasOwnProperty(keyBlobString))
+    return Promise.reject(new Error(
+        'SSH_AGENTC_SIGN_REQUEST: keyBlob could not be mapped to a backend',
+    ));
+  const backendId = this.identityToBackendID_[keyBlobString];
+  return this.idToBackend_[backendId].signRequest(request.fields.keyBlob,
+      request.fields.data, request.fields.flags).
+      then(signature => nassh.agent.messages.writeMessage(
+          nassh.agent.messages.MessageNumbers.SSH_AGENT_SIGN_RESPONSE,
+          signature));
+};
