@@ -33,7 +33,7 @@ nassh.Stream.SSHAgentRelay.prototype.asyncOpen_ = function(args, onComplete) {
     if (msg.data) {
       // Prepare header.
       var size = msg.data.length;
-      var hdr = lib.array.uint32ToArray(size);
+      var hdr = lib.array.uint32ToArrayBigEndian(size);
       // Append body.
       var bData = hdr.concat(msg.data);
 
@@ -104,7 +104,7 @@ nassh.Stream.SSHAgentRelay.prototype.trySendPacket_ = function() {
   // Message header, 4 bytes of length.
   if (this.writeBuffer_.length < 4) return;
 
-  var size = lib.array.arrayToUint32(this.writeBuffer_);
+  var size = lib.array.arrayToUint32BigEndian(this.writeBuffer_);
 
   // Message body.
   if (this.writeBuffer_.length < 4 + size) return;

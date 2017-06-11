@@ -441,7 +441,7 @@ nassh.Stream.GoogleRelayWS.prototype.onSocketData_ = function(e) {
     return;
 
   var u8 = new Uint8Array(e.data);
-  var ack = lib.array.arrayToUint32(u8);
+  var ack = lib.array.arrayToUint32BigEndian(u8);
 
   // Acks are unsigned 24 bits. Negative means error.
   if (ack < 0) {
