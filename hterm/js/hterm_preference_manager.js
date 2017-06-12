@@ -954,5 +954,13 @@ hterm.PreferenceManager.prototype.validate = function(name, value) {
       break;
   }
 
+  // Now do some extended checking on the value.
+  switch (name) {
+    case 'character-map-overrides':
+      // This will throw an error for us.
+      hterm.VT.CharacterMaps.validate(value);
+      break;
+  }
+
   return true;
 };

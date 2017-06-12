@@ -5,6 +5,17 @@
 'use strict';
 
 /**
+ * @fileoverview All the VT character map logic.
+ *
+ * These are the character maps used to support G0/G1/G2/G3 codesets only.
+ * Any other general character parsing logic is not handled here.
+ *
+ * Here are the terms used in this file for consistency (and to try and align
+ * somewhat with the relevant standards):
+ * - 
+ */
+
+/**
  * Character map object.
  *
  * Mapping from received to display character, used depending on the active
@@ -16,7 +27,10 @@
  * @param {?Object} glmap The GL mapping from input to output characters.
  * @constructor
  */
-hterm.VT.CharacterMap = function(description, glmap) {
+hterm.VT.CharacterMap = function(description, glmap, opt_check=true) {
+  if (opt_check)
+    hterm.VT.CharacterMap.check(glmap);
+
   /**
    * Short description for this character set, useful for debugging.
    */
@@ -33,6 +47,42 @@ hterm.VT.CharacterMap = function(description, glmap) {
 
   // Now sync the internal state as needed.
   this.sync_();
+};
+
+/**
+ * Check whether a character map is valid for our needs.
+ *
+ * We support 96-char maps which means [0x20-0x7f].
+ */
+hterm.VT.CharacterMap.check = function(map) {
+console.log('check');
+  // A null map is valid, so check that early.
+  if (map === null)
+    return;
+
+  if (!(map instanceof Object))
+    throw Error('Character maps must be objects, not ' + typeof map);
+
+  for (var ch in map) {
+    if (typeof ch != 'string')
+      throw Error('Character inputs must be a string');
+
+    if (ch.length != 1)
+      throw Error('Character inputs must be one character, not ' + ch.length);
+
+    if (ch.codePointAt(0) >= 0x80)
+      throw Error('Character inputs must be 7-bit, not ' + ch.codePointAt(0));
+
+    if (ch.codePointAt(0) < 0x20)
+      throw Error('Character inputs must be 0x20+, not ' + ch.codePointAt(0));
+
+    var chOut = map[ch];
+    if (typeof chOut != 'string')
+      throw Error('Character outputs must be a string');
+
+    // Guess we can allow the outputs to be any length?  Otherwise we
+    // weed to consider how to handle combining & wide characters.
+  }
 };
 
 /**
@@ -109,13 +159,33 @@ hterm.VT.CharacterMap.prototype.clone = function() {
  * Table of character maps.
  *
  * @constructor
+ * @param {object} opt_maps The GL mapping from input characters to output
+ *     characters.  The GR mapping will be automatically created.
  */
-hterm.VT.CharacterMaps = function() {
-  this.maps_ = hterm.VT.CharacterMaps.DefaultMaps;
+hterm.VT.CharacterMaps = function(opt_maps) {
+  // Don't bother doing validation checks on our default maps.
+  if (opt_maps === undefined) {
+    this.maps_ = hterm.VT.CharacterMaps.DefaultMaps;
+  } else {
+    hterm.VT.CharacterMaps.check(opt_maps);
+    this.maps_ = opt_maps;
+  }
 
   // Always keep an unmodified reference to the map.
   // This allows us to sanely reset back to the original state.
   this.mapsBase_ = this.maps_;
+};
+
+/**
+ * Check whether a set of character maps is valid for our needs.
+ */
+hterm.VT.CharacterMaps.check = function(maps) {
+  for (var name in maps) {
+    if (name.length != 1)
+      throw Error('Map names must be one character, not "' + name + '"');
+
+    hterm.VT.CharacterMap.check(maps[name]);
+  }
 };
 
 /**
@@ -163,6 +233,8 @@ hterm.VT.CharacterMaps.prototype.reset = function() {
  * @param {!Object} maps A set of hterm.VT.CharacterMap objects.
  */
 hterm.VT.CharacterMaps.prototype.setOverrides = function(maps) {
+  hterm.VT.CharacterMaps.check(maps);
+
   if (this.maps_ === this.mapsBase_) {
     this.maps_ = Object.assign({}, this.mapsBase_);
   }
@@ -220,7 +292,7 @@ hterm.VT.CharacterMaps.DefaultMaps['0'] = new hterm.VT.CharacterMap(
       '\x7c':'\u2260',  // | -> not-equal
       '\x7d':'\u00a3',  // } -> british-pound
       '\x7e':'\u00b7',  // ~ -> dot
-    });
+    }, false);
 
 /**
  * British character map.
@@ -229,13 +301,13 @@ hterm.VT.CharacterMaps.DefaultMaps['0'] = new hterm.VT.CharacterMap(
 hterm.VT.CharacterMaps.DefaultMaps['A'] = new hterm.VT.CharacterMap(
     'british', {
       '\x23': '\u00a3',  // # -> british-pound
-    });
+    }, false);
 
 /**
  * US ASCII map, no changes.
  */
 hterm.VT.CharacterMaps.DefaultMaps['B'] = new hterm.VT.CharacterMap(
-    'us', null);
+    'us', null, false);
 
 /**
  * Dutch character map.
@@ -255,7 +327,7 @@ hterm.VT.CharacterMaps.DefaultMaps['4'] = new hterm.VT.CharacterMap(
       '\x7c': '\u0066',  // | -> f
       '\x7d': '\u00bc',  // } -> 1/4
       '\x7e': '\u00b4',  // ~ -> acute
-    });
+    }, false);
 
 /**
  * Finnish character map.
@@ -275,7 +347,7 @@ hterm.VT.CharacterMaps.DefaultMaps['5'] = new hterm.VT.CharacterMap(
       '\x7c': '\u00f6',  // | -> 'o' umlaut
       '\x7d': '\u00e5',  // } -> 'a' ring
       '\x7e': '\u00fc',  // ~ -> 'u' umlaut
-    });
+    }, false);
 
 /**
  * French character map.
@@ -295,7 +367,7 @@ hterm.VT.CharacterMaps.DefaultMaps['R'] = new hterm.VT.CharacterMap(
       '\x7c': '\u00f9',  // | -> 'u' grave
       '\x7d': '\u00e8',  // } -> 'e' grave
       '\x7e': '\u00a8',  // ~ -> umlaut
-    });
+    }, false);
 
 /**
  * French Canadian character map.
@@ -316,7 +388,7 @@ hterm.VT.CharacterMaps.DefaultMaps['Q'] = new hterm.VT.CharacterMap(
       '\x7c': '\u00f9',  // | -> 'u' grave
       '\x7d': '\u00e8',  // } -> 'e' grave
       '\x7e': '\u00fb',  // ~ -> 'u' circumflex
-    });
+    }, false);
 
 /**
  * German character map.
@@ -334,7 +406,7 @@ hterm.VT.CharacterMaps.DefaultMaps['K'] = new hterm.VT.CharacterMap(
       '\x7c': '\u00f6',  // | -> 'o' umlaut
       '\x7d': '\u00fc',  // } -> 'u' umlaut
       '\x7e': '\u00df',  // ~ -> eszett
-    });
+    }, false);
 
 /**
  * Italian character map.
@@ -356,7 +428,7 @@ hterm.VT.CharacterMaps.DefaultMaps['Y'] = new hterm.VT.CharacterMap(
       '\x7c': '\u00f2',  // | -> 'o' grave
       '\x7d': '\u00e8',  // } -> 'e' grave
       '\x7e': '\u00ec',  // ~ -> 'i' grave
-    });
+    }, false);
 
 /**
  * Norwegian/Danish character map.
@@ -378,7 +450,7 @@ hterm.VT.CharacterMaps.DefaultMaps['6'] = new hterm.VT.CharacterMap(
       '\x7c': '\u00f8',  // | -> 'o' stroke
       '\x7d': '\u00e5',  // } -> 'a' ring
       '\x7e': '\u00fc',  // ~ -> 'u' umlaut
-    });
+    }, false);
 
 /**
  * Spanish character map.
@@ -397,7 +469,7 @@ hterm.VT.CharacterMaps.DefaultMaps['Z'] = new hterm.VT.CharacterMap(
       '\x7b': '\u00b0',  // { -> ring
       '\x7c': '\u00f1',  // | -> 'n' tilde
       '\x7d': '\u00e7',  // } -> 'c' cedilla
-    });
+    }, false);
 
 /**
  * Swedish character map.
@@ -419,7 +491,7 @@ hterm.VT.CharacterMaps.DefaultMaps['H'] = new hterm.VT.CharacterMap(
       '\x7c': '\u00f6',  // | -> 'o' umlaut
       '\x7d': '\u00e5',  // } -> 'a' ring
       '\x7e': '\u00fc',  // ~ -> 'u' umlaut
-    });
+    }, false);
 
 /**
  * Swiss character map.
@@ -443,4 +515,4 @@ hterm.VT.CharacterMaps.DefaultMaps['='] = new hterm.VT.CharacterMap(
       '\x7c': '\u00f6',  // | -> 'o' umlaut
       '\x7d': '\u00fc',  // } -> 'u' umlaut
       '\x7e': '\u00fb',  // ~ -> 'u' circumflex
-    });
+    }, false);

@@ -399,14 +399,12 @@ hterm.Terminal.prototype.setProfile = function(
     },
 
     'character-map-overrides': (v) => {
-      if (!(v == null || v instanceof Object)) {
-        console.warn('Preference character-map-modifications is not an ' +
-                     'object: ' + v);
-        return;
-      }
-
       this.vt.characterMaps.reset();
-      this.vt.characterMaps.setOverrides(v);
+      try {
+        this.vt.characterMaps.setOverrides(v);
+      } catch (err) {
+        console.warn('Preference character-map-overrides is invalid:', err);
+      }
     },
 
     'cursor-blink': (v) => {
