@@ -57,6 +57,7 @@ nassh.agent.Agent = function(backendIDs) {
   console.log(
       `agent.Agent: ${numRegisteredBackends} backends registered: ${registeredBackendIDsString}`);
 
+  let loadedBackendIDsString = '';
   /**
    * The collection of instantiated backends that the agent is using to respond
    * to requests.
@@ -66,14 +67,14 @@ nassh.agent.Agent = function(backendIDs) {
    */
   this.backends_ = backendIDs.map(function(backendID) {
     if (nassh.agent.registeredBackends_.hasOwnProperty(backendID)) {
+      loadedBackendIDsString +=
+          nassh.agent.registeredBackends_[backendID].BACKEND_ID + ' ';
       return new nassh.agent.registeredBackends_[backendID];
     } else {
       console.error(`agent.Agent: unknown backend ID: ${backendID}`);
       return null;
     }
   }).filter(backend => backend);
-  const loadedBackendIDsString = this.backends_.map(
-      backend => backend.constructor.BACKEND_ID).join(' ');
   console.log(
       `agent.Agent: ${this.backends_.length} backends loaded: ${loadedBackendIDsString}`);
 
