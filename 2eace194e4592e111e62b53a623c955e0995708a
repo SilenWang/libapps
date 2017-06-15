@@ -22,6 +22,30 @@
       "revId": "2eace194e4592e111e62b53a623c955e0995708a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf855099_ff5ffd15",
+        "filename": "nassh/js/nassh_google_relay.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-06-15T17:33:25Z",
+      "side": 1,
+      "message": "the relay\u003c-\u003einstance API is a bit ad-hoc.  it\u0027s one of those things to polish at some point :).",
+      "parentUuid": "d75191bc_e87c725b",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 26
+      },
+      "revId": "2eace194e4592e111e62b53a623c955e0995708a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
