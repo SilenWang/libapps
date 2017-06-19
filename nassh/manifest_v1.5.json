@@ -14,6 +14,7 @@
   "description": "Terminal emulator and SSH client.",
   "offline_enabled": true,
   "options_page": "html/nassh_preferences_editor.html",
+  "devtools_page": "html/devtools.html",
   "permissions": [
     "clipboardRead",
     "clipboardWrite",
