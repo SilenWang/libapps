@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adc13a9b_6e9ad99b",
+        "filename": "hterm/doc/ControlSequences.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-06-19T18:43:20Z",
+      "side": 0,
+      "message": "oops!\n\nMissed this in the original review 😥",
+      "range": {
+        "startLine": 101,
+        "startChar": 33,
+        "endLine": 101,
+        "endChar": 37
+      },
+      "revId": "f2e195f4d9de13b41c5de32d89ad292b5839db42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
