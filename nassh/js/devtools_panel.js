@@ -95,12 +95,67 @@ function continuousSync() {
   setTimeout(continuousSync, 5000);
 }
 
-function buildField(sectionId, field, id, text, values) {
+function buildSwitch(id, opt_label) {
+  // <div class="mdc-switch">
+  var div = document.createElement('div');
+  div.className = 'mdc-switch';
+
+  //  <input type="checkbox" id="basic-switch" class="mdc-switch__native-control" />
+  var input = document.createElement('input');
+  input.type = 'checkbox';
+  input.id = id;
+  input.className = 'mdc-switch__native-control';
+  input.onchange = termToggle;
+  div.appendChild(input);
+
+  //  <div class="mdc-switch__background">
+  //   <div class="mdc-switch__knob"></div>
+  //  </div>
+  var divBg = document.createElement('div');
+  divBg.className = 'mdc-switch__background';
+  var divKnob = document.createElement('div');
+  divKnob.className = 'mdc-switch__knob';
+  divBg.appendChild(divKnob);
+  div.appendChild(divBg);
+
+  return {switch: div, input: input};
+      ele.appendChild(div);
+      var label = document.createElement('label');
+      label.for = fieldId;
+      label.className = 'mdc-switch-label';
+      label.innerText = text;
+}
+
+function buildField(listItem, sectionId, field, id, text, values) {
   var fieldId = sectionId + '.' + id;
   var ele;
 
   switch (field) {
     case 'button':
+      var span = document.createElement('span');
+      span.className = 'mdc-list-item__text';
+      span.innerText = text;
+      // Append detailed text here.
+      var spanDocs = document.createElement('span');
+      spanDocs.className = 'mdc-list-item__text__secondary';
+      spanDocs.innerText = 'This is what this stuff does';
+      span.appendChild(spanDocs);
+      listItem.appendChild(span);
+
+      ele = document.createElement('span');
+      ele.className = 'mdc-list-item__end-detail';
+
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'mdc-button mdc-button--raised mdc-button--primary'
+      button.id = fieldId;
+      button.innerText = 'Execute';
+      button.onclick = termCall;
+
+      ele.appendChild(button);
+      break;
+
+    case 'buttonf':
       ele = document.createElement('button');
       ele.type = 'button';
       ele.className = 'mdc-button mdc-button--raised mdc-button--primary'
@@ -110,6 +165,28 @@ function buildField(sectionId, field, id, text, values) {
       break;
 
     case 'switch':
+      var span = document.createElement('span');
+      span.className = 'mdc-list-item__text';
+      span.innerText = text;
+      // Append detailed text here.
+      var spanDocs = document.createElement('span');
+      spanDocs.className = 'mdc-list-item__text__secondary';
+      spanDocs.innerText = 'This is what this stuff does';
+      span.appendChild(spanDocs);
+      listItem.appendChild(span);
+
+      ele = document.createElement('span');
+      ele.className = 'mdc-list-item__end-detail';
+
+      var switchEle = buildSwitch(fieldId);
+      switchEle.input.setAttribute('nassh-var', values);
+      ele.appendChild(switchEle.switch);
+
+      if (values)
+        syncVars['switch'][fieldId] = switchEle.input;
+      break;
+
+    case 'switchf':
       ele = document.createElement('span');
       var div = document.createElement('div');
       div.className = 'mdc-switch';
@@ -184,12 +261,20 @@ function buildField(sectionId, field, id, text, values) {
 function buildSection(id, fields) {
   var section = document.getElementById(id);
   var list = document.createElement('ul');
-  list.className = 'mdc-list mdc-list--dense';
+  list.className = 'mdc-list mdc-list--two-line mdc-list--dense';
+  var sep = 0;
   fields.forEach((field) => {
     var li = document.createElement('li');
     li.className = 'mdc-list-item';
-    li.appendChild(buildField(id, ...field));
+    li.appendChild(buildField(li, id, ...field));
     list.appendChild(li);
+
+    if ((++sep % 3) == 0) {
+      li = document.createElement('li');
+      li.className = 'mdc-list-divider';
+      li.setAttribute('role', 'separator');
+      list.appendChild(li);
+    }
   });
   section.appendChild(list);
 }
