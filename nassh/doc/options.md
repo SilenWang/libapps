@@ -22,6 +22,21 @@ The port to connect to on the relay server.
 
 Whether to use HTTPS (the default) or HTTP.
 
+## `--use-xhr`
+
+Use XML HTTP requests (XHR) when communicating with the webserver instead of
+WebSockets.  Use of this depends on your relay server implementation.
+
+## `--report-ack-latency`
+
+Report ACK latency to the relay server.
+If you don't know what this is for, then just ignore it.
+
+## `--report-connect-attempts`
+
+Report connection attempt counts to the relay server.
+If you don't know what this is for, then just ignore it.
+
 ## `--ssh-agent=<extension id>`
 
 The extension to use as an ssh agent.  All auth requests will be forwarded
