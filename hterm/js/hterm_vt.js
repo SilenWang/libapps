@@ -2394,6 +2394,74 @@ hterm.VT.OSC['777'] = function(parseState) {
 };
 
 /**
+ * Custom hterm escape sequences all for ourselves!
+ *
+ * For URIs, allow both external and base64 inline.
+ *
+ * TODO: Figure out rendering of PDFs/JSON/XML/etc...
+ */
+hterm.VT.OSC['8888'] = function(parseState) {
+  const index = parseState.args[0].indexOf(';');
+  let hcmd;
+  let args = '';
+
+  if (index >= 0) {
+    hcmd = parseState.args[0].slice(0, index);
+    args = parseState.args[0].slice(index + 1);
+  } else {
+    hcmd = parseState.args[0];
+    args = '';
+  }
+
+  switch (hcmd) {
+    case 'profile':
+      console.profile(args);
+      break;
+    case 'profileEnd':
+      console.profileEnd(args);
+      break;
+    case 'badge':
+      // https://www.iterm2.com/documentation-badges.html
+      break;
+    case 'canvas':
+      // https://developer.mozilla.org/en-US/docs/Web/HTML/Element/canvas
+      break;
+    case 'svg':
+      // https://www.sitepoint.com/add-svg-to-web-page/
+      break;
+    case 'download':
+      break;
+    case 'focus':
+      // https://developer.mozilla.org/en-US/docs/Web/API/Window/focus
+      break;
+    case 'bgsound':
+      // Same format as 'audio' but applied in the background.
+      break;
+    case 'audio':
+      // Use key=value attributes.
+      // https://developer.mozilla.org/en-US/docs/Web/HTML/Element/audio
+      break;
+    case 'background':
+      // Same format as 'image' but applied to the background.
+      break;
+    case 'image':
+      // Use key=value attributes.
+      // https://developer.mozilla.org/en-US/docs/Web/HTML/Element/image
+      break;
+    case 'video':
+      // Use key=value attributes.
+      // https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video
+      break;
+    case 'html':
+      // Displayed in an iframe.
+      break;
+    default:
+      console.warn('Unknown hterm escape sequence:', parseState.args[0]);
+      break;
+  }
+};
+
+/**
  * Insert (blank) characters (ICH).
  *
  * @this {!hterm.VT}

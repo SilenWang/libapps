@@ -398,6 +398,7 @@ For example:
 |  119 | Reset highlight foreground color   | Ignored                 | ESC ] 119 ; \a |
 |  777 | rxvt-unicode (urxvt) modules       | Only "notify" supported | ESC ] 777 ; notify ; [title] ; [body] \a |
 |[1337]| iTerm2 sequences                   | Only "File" supported   | ESC ] 1337 ; File = [args] : [base64 data] \a |
+|[8888]| hterm sequences                    | Supported               | ESC ] 8888 ; ... \a |
 
 ### OSC+1337: iTerm2 sequences {#OSC-1337}
 
@@ -449,6 +450,8 @@ width greater than that will automatically be limited to 1000 pixels.
 
 For inline display, currently only images in formats Chrome itself understands
 are supported.
+
+### OSC+8888: hterm Specific Sequence {#OSC-8888}
 
 ## Control Sequence Introducer (CSI) {#CSI}
 
@@ -1103,6 +1106,7 @@ or has actively decided to drop support for it.
 [SM]: #SM
 
 [1337]: #OSC-1337
+[8888]: #OSC-8888
 
 [CMY]: https://en.wikipedia.org/wiki/CMYK_color_model
 [CMYK]: https://en.wikipedia.org/wiki/CMYK_color_model
