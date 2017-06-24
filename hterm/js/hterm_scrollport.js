@@ -325,10 +325,16 @@ hterm.ScrollPort.prototype.decorate = function(div) {
   // TODO(rginda): Sorry, this 'screen_' isn't the same thing as hterm.Screen
   // from screen.js.  I need to pick a better name for one of them to avoid
   // the collision.
+  // We make this field editable even though we don't actually allow anything
+  // to be edited here so that Chrome will do the right thing with virtual
+  // keyboards and IMEs.
   this.screen_ = doc.createElement('x-screen');
+  this.screen_.setAttribute('contenteditable', true);
+  this.screen_.setAttribute('spellcheck', false);
   this.screen_.setAttribute('role', 'textbox');
   this.screen_.setAttribute('tabindex', '-1');
   this.screen_.style.cssText = (
+      'caret-color: transparent;' +
       'display: block;' +
       'font-family: monospace;' +
       'font-size: 15px;' +
