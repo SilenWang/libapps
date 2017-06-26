@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5d80ecd_3eab26a5",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-06-26T21:30:59Z",
+      "side": 1,
+      "message": "These also help me:\n\n+  this.screen_.setAttribute(\u0027autocomplete\u0027, \u0027off\u0027);\n+  this.screen_.setAttribute(\u0027autocorrect\u0027, \u0027off\u0027);\n+  this.screen_.setAttribute(\u0027autocaptalize\u0027, \u0027off\u0027);\n\nAt least autocomplete seems to be HTML5 standard. Don\u0027t know about the others.",
+      "range": {
+        "startLine": 333,
+        "startChar": 2,
+        "endLine": 333,
+        "endChar": 49
+      },
+      "revId": "e6a8db31d2eb632c4f59b149a8bcdd0232851c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
