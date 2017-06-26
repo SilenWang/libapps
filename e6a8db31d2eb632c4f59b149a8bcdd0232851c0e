@@ -22,6 +22,30 @@
       "revId": "e6a8db31d2eb632c4f59b149a8bcdd0232851c0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6b29fb6_199346bf",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-06-26T22:30:21Z",
+      "side": 1,
+      "message": "the others aren\u0027t, they\u0027re specific to Safari(WebKit).  it\u0027s why i wanted to reproduce on a few more browsers before reviewing :).",
+      "parentUuid": "c5d80ecd_3eab26a5",
+      "range": {
+        "startLine": 333,
+        "startChar": 2,
+        "endLine": 333,
+        "endChar": 49
+      },
+      "revId": "e6a8db31d2eb632c4f59b149a8bcdd0232851c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
