@@ -127,6 +127,24 @@
     },
     {
       "key": {
+        "uuid": "3ce919b0_b37a3513",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-06-28T09:22:16Z",
+      "side": 1,
+      "message": "The if should log all unknown backend IDs that this filters out. Should we rather abort the instantiation of the agent if it encounters an unknown backend?",
+      "parentUuid": "5b4d0dde_d1fe73bc",
+      "revId": "bd6d453e8290f6529136a6b60020fa29f9287a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb813421_b1dadb0f",
         "filename": "nassh/js/nassh_agent.js",
         "patchSetId": 1
@@ -195,6 +213,30 @@
       "writtenOn": "2017-06-28T08:39:51Z",
       "side": 1,
       "message": "what are these comments covering ?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 3
+      },
+      "revId": "bd6d453e8290f6529136a6b60020fa29f9287a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fce27518_ab11a14a",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-06-28T09:22:16Z",
+      "side": 1,
+      "message": "They are JSDoc typedefs for the uintX types I use throughout the doc. They of course don\u0027t have a JavaScript representation and thus only show up in comments (and can be used for type checking). Should I keep them?",
+      "parentUuid": "8158947f_05a9a1df",
       "range": {
         "startLine": 4,
         "startChar": 0,
@@ -326,6 +368,24 @@
       "writtenOn": "2017-06-28T08:39:51Z",
       "side": 1,
       "message": "unwrap this.  i know some places in the code we do this, but we should fix those instead of adding more :).",
+      "revId": "bd6d453e8290f6529136a6b60020fa29f9287a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f729b073_43be7819",
+        "filename": "nassh/js/nassh_stream_sshagent.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-06-28T09:22:16Z",
+      "side": 1,
+      "message": "What do you mean by \"unwrap\", write on two lines?",
+      "parentUuid": "c8bc5f6f_7567e797",
       "revId": "bd6d453e8290f6529136a6b60020fa29f9287a98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
