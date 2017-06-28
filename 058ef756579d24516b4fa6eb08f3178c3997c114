@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb3866ab_256f343d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-06-28T08:13:41Z",
+      "side": 1,
+      "message": "add a message prefix here:\n\n nassh:",
+      "revId": "058ef756579d24516b4fa6eb08f3178c3997c114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c1de8cf_b91fb7ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-06-28T08:13:41Z",
+      "side": 1,
+      "message": "add a line here:\n\n BUG\u003dchromium:712699",
+      "revId": "058ef756579d24516b4fa6eb08f3178c3997c114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
