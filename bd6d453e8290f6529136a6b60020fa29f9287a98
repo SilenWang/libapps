@@ -162,6 +162,24 @@
     },
     {
       "key": {
+        "uuid": "95be9c86_8cb9eaf3",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-06-28T21:06:23Z",
+      "side": 1,
+      "message": "sorry, when i say \"silent\", i mean \"practically so\".  users don\u0027t check the JS console :).  we should throw errors in general so higher levels can catch and display in the UI.\n\nwe probably want to add a check function so the initial connect dialog can do sanity checking on it and display an error at that time rather than wait until we\u0027re pretty far along in the connection setup.",
+      "parentUuid": "3ce919b0_b37a3513",
+      "revId": "bd6d453e8290f6529136a6b60020fa29f9287a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb813421_b1dadb0f",
         "filename": "nassh/js/nassh_agent.js",
         "patchSetId": 1
@@ -226,6 +244,30 @@
     },
     {
       "key": {
+        "uuid": "cbe02ad4_04ca3452",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-06-28T21:06:23Z",
+      "side": 1,
+      "message": "which JS style guide ?  i\u0027m not seeing this being mentioned in the Chromium/Google guides, but i might be missing it.\n\nhttps://chromium.googlesource.com/chromium/src/+/master/styleguide/web/web.md#JavaScript\nhttps://google.github.io/styleguide/javascriptguide.xml\n\nin all our sftp code, we\u0027ve been writing \".then\".  you can see lots of examples in nassh_sftp_client.js.\n\ni know there are some places where we don\u0027t follow the guide, but it wasn\u0027t intentional ... we just haven\u0027t had formatting tools to pull it off.  i\u0027ll see if i can\u0027t get clang-format to DTRT.",
+      "parentUuid": "7afef35d_c4153e8b",
+      "range": {
+        "startLine": 98,
+        "startChar": 66,
+        "endLine": 98,
+        "endChar": 67
+      },
+      "revId": "bd6d453e8290f6529136a6b60020fa29f9287a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9527f4b_3184ef23",
         "filename": "nassh/js/nassh_agent_message.js",
         "patchSetId": 1
@@ -278,6 +320,30 @@
       "side": 1,
       "message": "They are JSDoc typedefs for the uintX types I use throughout the doc. They of course don\u0027t have a JavaScript representation and thus only show up in comments (and can be used for type checking). Should I keep them?",
       "parentUuid": "8158947f_05a9a1df",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 3
+      },
+      "revId": "bd6d453e8290f6529136a6b60020fa29f9287a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c87756a_49c41310",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-06-28T21:06:23Z",
+      "side": 1,
+      "message": "gotcha.  my eyes skipped over the \"@typedef\" and i was thinking @param or @type.\n\nif we start a new utils file, we can move these there.",
+      "parentUuid": "fce27518_ab11a14a",
       "range": {
         "startLine": 4,
         "startChar": 0,
@@ -427,6 +493,24 @@
       "side": 1,
       "message": "What do you mean by \"unwrap\", write on two lines?",
       "parentUuid": "c8bc5f6f_7567e797",
+      "revId": "bd6d453e8290f6529136a6b60020fa29f9287a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "081c13fa_5d85d2a1",
+        "filename": "nassh/js/nassh_stream_sshagent.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-06-28T21:06:23Z",
+      "side": 1,
+      "message": "yeah, uncuddle them\n\n if (...)\n   return;",
+      "parentUuid": "f729b073_43be7819",
       "revId": "bd6d453e8290f6529136a6b60020fa29f9287a98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
