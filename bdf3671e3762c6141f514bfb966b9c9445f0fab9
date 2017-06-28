@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "953227e0_3dc1dc75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-06-28T08:41:40Z",
+      "side": 1,
+      "message": "add a message prefix here:\n\n nassh:",
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "201d35c9_1858e908",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-06-28T08:41:40Z",
+      "side": 1,
+      "message": "add a line here:\n\n BUG\u003dchromium:712699",
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10fb7b7c_d2574b27",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-06-28T08:41:40Z",
+      "side": 1,
+      "message": "i don\u0027t think this has to be attached via the prototype does it ?  i.e. just delete \".prototype\" here.",
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
