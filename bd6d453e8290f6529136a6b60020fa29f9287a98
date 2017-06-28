@@ -70,6 +70,23 @@
     },
     {
       "key": {
+        "uuid": "f811c17f_c05bf7f3",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-06-28T17:05:56Z",
+      "side": 1,
+      "message": "maybe instead of hitting this directly, we make this registeredBackends_ and add a helper function for people to call.  that\u0027ll make it easier to line wrap and make the logic below for walking registeredBackends simpler since we can assume that it hasn\u0027t been messed with.",
+      "revId": "bd6d453e8290f6529136a6b60020fa29f9287a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d861056d_25d1c780",
         "filename": "nassh/js/nassh_agent.js",
         "patchSetId": 1
