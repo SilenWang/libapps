@@ -36,6 +36,29 @@
     },
     {
       "key": {
+        "uuid": "f9d24bcc_2e374300",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-28T11:24:41Z",
+      "side": 1,
+      "message": "nit: Typo.",
+      "range": {
+        "startLine": 12,
+        "startChar": 18,
+        "endLine": 12,
+        "endChar": 32
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "10fb7b7c_d2574b27",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -47,6 +70,414 @@
       "writtenOn": "2017-06-28T08:41:40Z",
       "side": 1,
       "message": "i don\u0027t think this has to be attached via the prototype does it ?  i.e. just delete \".prototype\" here.",
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "367cee1e_e89c115e",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-28T11:24:41Z",
+      "side": 1,
+      "message": "nit: I don\u0027t know whether \"libapps\" have differences in its Style Guide, but generally the source code has to be wrapped at 80 characters:\nhttps://google.github.io/styleguide/jsguide.html#formatting-column-limit",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 119
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "748f192c_7f95d05d",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-28T11:24:41Z",
+      "side": 1,
+      "message": "nit: Shouldn\u0027t this and many other type signatures in this file use \"!\" to mark that the type is non-nullable?",
+      "range": {
+        "startLine": 83,
+        "startChar": 11,
+        "endLine": 83,
+        "endChar": 21
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "568de3cc_e2748a68",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-28T11:24:41Z",
+      "side": 1,
+      "message": "Is \"Identity\" type defined somewhere? I cannot see it in the repo.",
+      "range": {
+        "startLine": 105,
+        "startChar": 29,
+        "endLine": 105,
+        "endChar": 37
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca3670af_b98038fd",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-28T11:24:41Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t have any background on nassh and how it backends are expected to work - but can\u0027t these changes interfere with interleaving calls of requestIdentities()?",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 29
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b51325b_d4fb10db",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-28T11:24:41Z",
+      "side": 1,
+      "message": "Will it be reasonable to have logError return the result instead of printing it directly, so that it can be incorporated into the contextual error messages?",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 76
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "838ac827_84449437",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-28T11:24:41Z",
+      "side": 1,
+      "message": "It\u0027s becoming hard to follow the logic here, under two-level-nested try-catch.\nWould it be possible to split this function into smaller blocks?",
+      "range": {
+        "startLine": 126,
+        "startChar": 6,
+        "endLine": 126,
+        "endChar": 11
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b5e056c_6a4af58a",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-28T11:24:41Z",
+      "side": 1,
+      "message": "nit: Please use curly braces for multi-line if\u0027s.\n(see https://google.github.io/styleguide/jsguide.html#formatting-braces and https://chromium.googlesource.com/chromium/src/+/master/styleguide/web/web.md#Style)",
+      "range": {
+        "startLine": 189,
+        "startChar": 2,
+        "endLine": 189,
+        "endChar": 59
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb72e61f_dd926536",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-28T11:24:41Z",
+      "side": 1,
+      "message": "Can we make this more explicit, without relying on the parameter type?",
+      "range": {
+        "startLine": 286,
+        "startChar": 3,
+        "endLine": 286,
+        "endChar": 76
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5482191c_7e95ba76",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-28T11:24:41Z",
+      "side": 1,
+      "message": "Is this logging message really helpful? It doesn\u0027t provide context (that it happened while pcsc_stringify_error()), and in any case the log will already contain the error code.",
+      "range": {
+        "startLine": 298,
+        "startChar": 6,
+        "endLine": 298,
+        "endChar": 23
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f9b2dee_b8b510b5",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-28T11:24:41Z",
+      "side": 1,
+      "message": "The comment above says \"8-character\". Either the comment or the constant here has to be updated, I guess.",
+      "range": {
+        "startLine": 337,
+        "startChar": 25,
+        "endLine": 337,
+        "endChar": 26
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67e9eb76_a09c2869",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-28T11:24:41Z",
+      "side": 1,
+      "message": "nit: Is there really such a type?",
+      "range": {
+        "startLine": 367,
+        "startChar": 11,
+        "endLine": 367,
+        "endChar": 16
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "152e019c_5a85f4b0",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-28T11:24:41Z",
+      "side": 1,
+      "message": "nit: Specifying end seems to be unnecessary here.",
+      "range": {
+        "startLine": 401,
+        "startChar": 57,
+        "endLine": 401,
+        "endChar": 70
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75dc6be1_7e1ebc4f",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-28T11:24:41Z",
+      "side": 1,
+      "message": "nit: Bitwise AND has lower priority than addition. Is that expected?\nIn any case, better to use brackets to make the intention explicit here.",
+      "range": {
+        "startLine": 511,
+        "startChar": 50,
+        "endLine": 511,
+        "endChar": 51
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "536cb7b4_8cb1de97",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-28T11:24:41Z",
+      "side": 1,
+      "message": "nit: The code will be easier to read if you invert the \"if\" condition, so that there\u0027s no need to indent the giant \"if\" body.",
+      "range": {
+        "startLine": 557,
+        "startChar": 4,
+        "endLine": 557,
+        "endChar": 25
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57d13525_3c958a51",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-28T11:24:41Z",
+      "side": 1,
+      "message": "Maybe use \"null\" for marking the value absence in a more explicit fashion? Same for cardHandle_, activeProtocol_.",
+      "range": {
+        "startLine": 624,
+        "startChar": 18,
+        "endLine": 624,
+        "endChar": 19
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cba681d_713e31dd",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-28T11:24:41Z",
+      "side": 1,
+      "message": "nit: Please document that the order here is important: the first match is always used.",
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f2f65d8_e55a18ed",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-28T11:24:41Z",
+      "side": 1,
+      "message": "May be a bit cleaner to add a fast exit route \"if (!this.connected_)\" instead of continuing and forcing an exception.",
+      "range": {
+        "startLine": 830,
+        "startChar": 2,
+        "endLine": 830,
+        "endChar": 5
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1d1b926_b810a291",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-28T11:24:41Z",
+      "side": 1,
+      "message": "Don\u0027t we have to zero out this.context_ if the context was established, but has become invalid?",
+      "range": {
+        "startLine": 1123,
+        "startChar": 4,
+        "endLine": 1123,
+        "endChar": 10
+      },
       "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
