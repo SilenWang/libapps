@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7889710c_0f9c4aa4",
+        "filename": "hterm/images/icon-96.png",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-06-29T19:06:02Z",
+      "side": 0,
+      "message": "My inability to actually view this diff is maddening.\n\nWait no, there we go, just had to download a zip file :-|",
+      "revId": "b1162cdb48e130268f9d82acd4442024b51a5b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
