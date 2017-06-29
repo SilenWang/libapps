@@ -169,6 +169,30 @@
     },
     {
       "key": {
+        "uuid": "2aad7f1a_98890f58",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-06-29T09:21:00Z",
+      "side": 1,
+      "message": "It\u0027s defined in \u0027nassh_agent_message_types.js\u0027 in CL:550115, where the SSH agent protocol is implemented.",
+      "parentUuid": "568de3cc_e2748a68",
+      "range": {
+        "startLine": 105,
+        "startChar": 29,
+        "endLine": 105,
+        "endChar": 37
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ca3670af_b98038fd",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -204,6 +228,30 @@
       "side": 1,
       "message": "we\u0027re in the process of defining the ssh agent backends right now :).  CL:550115 is the first one.",
       "parentUuid": "ca3670af_b98038fd",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 29
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdcb3580_7ce92e1c",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-06-29T09:21:00Z",
+      "side": 1,
+      "message": "Yes, that is indeed possible. A requestIdentities request is usually immediately followed by a signRequest, so this should at least be quite unlikely to happen (the user would have to remove a smart card right between the two requests). Whether the reader has still the correct key blob is checked again when the actual signing operation happens, so this shouldn\u0027t be a security issue. The two alternatives I see:\n * Query all the readers again for a signRequest: This would make the connection process slower and would still fail if the smart card for the requested key blob has been removed, just in a different place.\n * Use explicit SSH_AGENTC_ADD_SMARTCARD_KEY requests to add smart card keys instead of adding them implicitly: This would require more UI and make the process more complicated for the user, who I would expect to not use more than two smart cards simultaneously in 99% of the cases.\n\nI would be interested in your opinion, do you see a better trade-off?",
+      "parentUuid": "2ff359fa_d16060ba",
       "range": {
         "startLine": 110,
         "startChar": 2,
@@ -354,6 +402,30 @@
     },
     {
       "key": {
+        "uuid": "104e8f97_6fad6f60",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-06-29T09:21:00Z",
+      "side": 1,
+      "message": "In this case 8 hex characters correspond to 4 bytes. I will clarify this.",
+      "parentUuid": "2f9b2dee_b8b510b5",
+      "range": {
+        "startLine": 337,
+        "startChar": 25,
+        "endLine": 337,
+        "endChar": 26
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67e9eb76_a09c2869",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -365,6 +437,30 @@
       "writtenOn": "2017-06-28T11:24:41Z",
       "side": 1,
       "message": "nit: Is there really such a type?",
+      "range": {
+        "startLine": 367,
+        "startChar": 11,
+        "endLine": 367,
+        "endChar": 16
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4686798b_475bc742",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-06-29T09:21:00Z",
+      "side": 1,
+      "message": "Again, this is a custom (doc-only) type defined in \u0027nassh_agent_message_types.js\u0027 in CL:550115. Is there perhaps a clearer way to manage these typedefs?",
+      "parentUuid": "67e9eb76_a09c2869",
       "range": {
         "startLine": 367,
         "startChar": 11,
@@ -509,6 +605,30 @@
     },
     {
       "key": {
+        "uuid": "57ef8aad_9b3f1738",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-06-29T09:21:00Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand. Shouldn\u0027t this run without throwing an exception in the try-block in the case that this.connected_\u003d\u003d\u003dtrue? In that case the context should have been valid when connect was called.",
+      "parentUuid": "5f2f65d8_e55a18ed",
+      "range": {
+        "startLine": 830,
+        "startChar": 2,
+        "endLine": 830,
+        "endChar": 5
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1d1b926_b810a291",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -520,6 +640,30 @@
       "writtenOn": "2017-06-28T11:24:41Z",
       "side": 1,
       "message": "Don\u0027t we have to zero out this.context_ if the context was established, but has become invalid?",
+      "range": {
+        "startLine": 1123,
+        "startChar": 4,
+        "endLine": 1123,
+        "endChar": 10
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c537731_d4dbf629",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-06-29T09:21:00Z",
+      "side": 1,
+      "message": "I didn\u0027t know this could happen, can you say when it does?",
+      "parentUuid": "c1d1b926_b810a291",
       "range": {
         "startLine": 1123,
         "startChar": 4,
