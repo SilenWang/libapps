@@ -442,6 +442,30 @@
     },
     {
       "key": {
+        "uuid": "83447873_da916540",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-06-29T17:35:25Z",
+      "side": 1,
+      "message": "OK, if that\u0027s what the guide says, that\u0027s what you can do.  we\u0027ll adapt the other code to follow.",
+      "parentUuid": "5706c9c1_261dc195",
+      "range": {
+        "startLine": 98,
+        "startChar": 66,
+        "endLine": 98,
+        "endChar": 67
+      },
+      "revId": "bd6d453e8290f6529136a6b60020fa29f9287a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9527f4b_3184ef23",
         "filename": "nassh/js/nassh_agent_message.js",
         "patchSetId": 1
