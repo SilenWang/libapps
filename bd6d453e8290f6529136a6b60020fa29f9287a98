@@ -268,6 +268,30 @@
     },
     {
       "key": {
+        "uuid": "5706c9c1_261dc195",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-06-29T06:42:24Z",
+      "side": 1,
+      "message": "It\u0027s in \nhttps://google.github.io/styleguide/javascriptguide.xml?showone\u003dCode_formatting#Code_formatting\nunder \u0027Binary and Ternary Operators\u0027. I can change it easily in my formatting tool if you want me to remain consistent with the existing code.",
+      "parentUuid": "cbe02ad4_04ca3452",
+      "range": {
+        "startLine": 98,
+        "startChar": 66,
+        "endLine": 98,
+        "endChar": 67
+      },
+      "revId": "bd6d453e8290f6529136a6b60020fa29f9287a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9527f4b_3184ef23",
         "filename": "nassh/js/nassh_agent_message.js",
         "patchSetId": 1
