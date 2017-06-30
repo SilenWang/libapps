@@ -312,6 +312,24 @@
     },
     {
       "key": {
+        "uuid": "bade995a_0c0e3abd",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-06-30T07:13:29Z",
+      "side": 1,
+      "message": "I have implemented a check function. What is a good way to show an error in nassh_connect_dialog{.js, .html}?",
+      "parentUuid": "95be9c86_8cb9eaf3",
+      "revId": "bd6d453e8290f6529136a6b60020fa29f9287a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb813421_b1dadb0f",
         "filename": "nassh/js/nassh_agent.js",
         "patchSetId": 1
@@ -463,6 +481,30 @@
       "revId": "bd6d453e8290f6529136a6b60020fa29f9287a98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a8dfebc_555afad2",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-06-30T07:13:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83447873_da916540",
+      "range": {
+        "startLine": 98,
+        "startChar": 66,
+        "endLine": 98,
+        "endChar": 67
+      },
+      "revId": "bd6d453e8290f6529136a6b60020fa29f9287a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -903,6 +945,24 @@
       "revId": "bd6d453e8290f6529136a6b60020fa29f9287a98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e06923ab_d4b23e8c",
+        "filename": "nassh/js/nassh_stream_sshagent.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-06-30T07:13:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63063099_548798f9",
+      "revId": "bd6d453e8290f6529136a6b60020fa29f9287a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
