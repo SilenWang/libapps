@@ -193,6 +193,30 @@
     },
     {
       "key": {
+        "uuid": "bc393871_d4ccb7de",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-30T14:24:10Z",
+      "side": 1,
+      "message": "Thanks, OK.",
+      "parentUuid": "2aad7f1a_98890f58",
+      "range": {
+        "startLine": 105,
+        "startChar": 29,
+        "endLine": 105,
+        "endChar": 37
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca3670af_b98038fd",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -252,6 +276,30 @@
       "side": 1,
       "message": "Yes, that is indeed possible. A requestIdentities request is usually immediately followed by a signRequest, so this should at least be quite unlikely to happen (the user would have to remove a smart card right between the two requests). Whether the reader has still the correct key blob is checked again when the actual signing operation happens, so this shouldn\u0027t be a security issue. The two alternatives I see:\n * Query all the readers again for a signRequest: This would make the connection process slower and would still fail if the smart card for the requested key blob has been removed, just in a different place.\n * Use explicit SSH_AGENTC_ADD_SMARTCARD_KEY requests to add smart card keys instead of adding them implicitly: This would require more UI and make the process more complicated for the user, who I would expect to not use more than two smart cards simultaneously in 99% of the cases.\n\nI would be interested in your opinion, do you see a better trade-off?",
       "parentUuid": "2ff359fa_d16060ba",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 29
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bd3a691_beb7ebf8",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-30T14:24:10Z",
+      "side": 1,
+      "message": "I was more worried about this.keyBlobToReader_ being asynchronously modified (cleared and then gradually filled with data) in this method, possibly simultaneously with reading/writing to it from other calls of this method or signRequest(). It\u0027s becoming difficult to reason about the state of this.keyBlobToReader_ when this happens.\n\nSo would it be possible to change this method to write to this.keyBlobToReader_ only once - in the very end - and store the intermediate results in a local variable?",
+      "parentUuid": "cdcb3580_7ce92e1c",
       "range": {
         "startLine": 110,
         "startChar": 2,
@@ -473,6 +521,30 @@
     },
     {
       "key": {
+        "uuid": "eea0bf39_8a1432c8",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-30T14:24:10Z",
+      "side": 1,
+      "message": "I\u0027m not an expert in JS, but I don\u0027t think such type definitions would help - technically speaking (for instance, for the compiler\u0027s type checker), it\u0027s still a Number.\nIn my opinion, such constraint should be better documented in the variables\u0027 textual descriptions.",
+      "parentUuid": "4686798b_475bc742",
+      "range": {
+        "startLine": 367,
+        "startChar": 11,
+        "endLine": 367,
+        "endChar": 16
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "152e019c_5a85f4b0",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -629,6 +701,30 @@
     },
     {
       "key": {
+        "uuid": "68607067_7385954e",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-30T14:24:10Z",
+      "side": 1,
+      "message": "I meant the case when this.connected_\u003d\u003d\u003dfalse. Then it will attempt to call SCardIsValidContext with a zero context will result in some exception (and likely an unclear error logs). So it will be a bit cleaner just to exit fast from this function if this.connected_\u003d\u003d\u003dfalse.",
+      "parentUuid": "57ef8aad_9b3f1738",
+      "range": {
+        "startLine": 830,
+        "startChar": 2,
+        "endLine": 830,
+        "endChar": 5
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1d1b926_b810a291",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -664,6 +760,30 @@
       "side": 1,
       "message": "I didn\u0027t know this could happen, can you say when it does?",
       "parentUuid": "c1d1b926_b810a291",
+      "range": {
+        "startLine": 1123,
+        "startChar": 4,
+        "endLine": 1123,
+        "endChar": 10
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e17ae85_9707923a",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-06-30T14:24:10Z",
+      "side": 1,
+      "message": "First, if it can never become invalid, then why bother with SCardIsValidContext() - isn\u0027t checking this.connected_ enough?\nSecond, with the current Smart Card Connector\u0027s architecture, this can only happen if the Connector crashes and restarts itself. This should result in calling apiContextDisposedListener, but I don\u0027t think this listener stops all the asynchronous operations that are currently in flight in this code. So it can still make sense to think about this case in this class.",
+      "parentUuid": "9c537731_d4dbf629",
       "range": {
         "startLine": 1123,
         "startChar": 4,
