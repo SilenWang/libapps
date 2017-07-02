@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb2e9491_47798ea1",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-02T08:01:13Z",
+      "side": 1,
+      "message": "I have no experience with interacting smart card applications, do we lose or gain anything if we don\u0027t insist on exclusive access?",
+      "revId": "d8cd012d280e3a291652e93e06df9159749cfdb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

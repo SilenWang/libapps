@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "62d01bee_4497b329",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-02T08:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "953227e0_3dc1dc75",
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "201d35c9_1858e908",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a229c77_9d0fba5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-02T08:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "201d35c9_1858e908",
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "792ef8f9_e5236709",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-02T08:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9d24bcc_2e374300",
+      "range": {
+        "startLine": 12,
+        "startChar": 18,
+        "endLine": 12,
+        "endChar": 32
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10fb7b7c_d2574b27",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -73,6 +133,24 @@
       "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b9e0b1f_b1f200fa",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-02T08:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10fb7b7c_d2574b27",
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -123,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "fd04790e_61ec8bda",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-02T08:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d94ef01e_45408b77",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 119
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "748f192c_7f95d05d",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -143,6 +245,30 @@
       "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33f5a76d_00d7d340",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-02T08:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "748f192c_7f95d05d",
+      "range": {
+        "startLine": 83,
+        "startChar": 11,
+        "endLine": 83,
+        "endChar": 21
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -312,6 +438,30 @@
     },
     {
       "key": {
+        "uuid": "1176ac94_8ba2b914",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-02T08:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bd3a691_beb7ebf8",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 29
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b51325b_d4fb10db",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -332,6 +482,30 @@
       "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47ddc942_21bd5604",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-02T08:01:13Z",
+      "side": 1,
+      "message": "See changes to logError",
+      "parentUuid": "1b51325b_d4fb10db",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 76
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -358,6 +532,30 @@
     },
     {
       "key": {
+        "uuid": "fa9a1620_0454f3fd",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-02T08:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "838ac827_84449437",
+      "range": {
+        "startLine": 126,
+        "startChar": 6,
+        "endLine": 126,
+        "endChar": 11
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b5e056c_6a4af58a",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -378,6 +576,30 @@
       "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c5bd667_30817662",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-02T08:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b5e056c_6a4af58a",
+      "range": {
+        "startLine": 189,
+        "startChar": 2,
+        "endLine": 189,
+        "endChar": 59
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -404,6 +626,30 @@
     },
     {
       "key": {
+        "uuid": "18596443_9d723126",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-02T08:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb72e61f_dd926536",
+      "range": {
+        "startLine": 286,
+        "startChar": 3,
+        "endLine": 286,
+        "endChar": 76
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5482191c_7e95ba76",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -424,6 +670,30 @@
       "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b2d89b2_03886b5e",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-02T08:01:13Z",
+      "side": 1,
+      "message": "The function now turns a numerical error code into its textual representation followed by the error code. The output can then be prefixed with the current context before printing it on the console.",
+      "parentUuid": "5482191c_7e95ba76",
+      "range": {
+        "startLine": 298,
+        "startChar": 6,
+        "endLine": 298,
+        "endChar": 23
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -471,6 +741,30 @@
       "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5784184f_0d2a1ef0",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-02T08:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "104e8f97_6fad6f60",
+      "range": {
+        "startLine": 337,
+        "startChar": 25,
+        "endLine": 337,
+        "endChar": 26
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -545,6 +839,30 @@
     },
     {
       "key": {
+        "uuid": "91a7fb12_fd5fddd9",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-02T08:01:13Z",
+      "side": 1,
+      "message": "I guess I like the uint*_t types in C a bit too much :). I will replace them with \u0027number\u0027 and explain the restrictions on their sizes in the comments.",
+      "parentUuid": "eea0bf39_8a1432c8",
+      "range": {
+        "startLine": 367,
+        "startChar": 11,
+        "endLine": 367,
+        "endChar": 16
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "152e019c_5a85f4b0",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -565,6 +883,30 @@
       "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "836e8658_cbe4e510",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-02T08:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "152e019c_5a85f4b0",
+      "range": {
+        "startLine": 401,
+        "startChar": 57,
+        "endLine": 401,
+        "endChar": 70
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -591,6 +933,30 @@
     },
     {
       "key": {
+        "uuid": "ff68c706_7731d658",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-02T08:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75dc6be1_7e1ebc4f",
+      "range": {
+        "startLine": 511,
+        "startChar": 50,
+        "endLine": 511,
+        "endChar": 51
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "536cb7b4_8cb1de97",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -611,6 +977,30 @@
       "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16f99d5e_2a1202b7",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-02T08:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "536cb7b4_8cb1de97",
+      "range": {
+        "startLine": 557,
+        "startChar": 4,
+        "endLine": 557,
+        "endChar": 25
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -637,6 +1027,30 @@
     },
     {
       "key": {
+        "uuid": "4908b85b_59da4a49",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-02T08:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57d13525_3c958a51",
+      "range": {
+        "startLine": 624,
+        "startChar": 18,
+        "endLine": 624,
+        "endChar": 19
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2cba681d_713e31dd",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -651,6 +1065,24 @@
       "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f993caa3_5163a8b7",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-02T08:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cba681d_713e31dd",
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -725,6 +1157,30 @@
     },
     {
       "key": {
+        "uuid": "375e071f_6ba336ef",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-02T08:01:13Z",
+      "side": 1,
+      "message": "I think you mean this.context_ here, but yes, that makes sense to do.",
+      "parentUuid": "68607067_7385954e",
+      "range": {
+        "startLine": 830,
+        "startChar": 2,
+        "endLine": 830,
+        "endChar": 5
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1d1b926_b810a291",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -793,6 +1249,30 @@
       "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11a129a3_5bf10e53",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-02T08:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e17ae85_9707923a",
+      "range": {
+        "startLine": 1123,
+        "startChar": 4,
+        "endLine": 1123,
+        "endChar": 10
+      },
+      "revId": "bdf3671e3762c6141f514bfb966b9c9445f0fab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
