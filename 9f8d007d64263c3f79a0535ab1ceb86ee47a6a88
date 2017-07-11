@@ -46,6 +46,30 @@
       "revId": "9f8d007d64263c3f79a0535ab1ceb86ee47a6a88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14d2ca13_2861b453",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-11T20:38:03Z",
+      "side": 1,
+      "message": "how about we factor out the value into a variable ?\n\n let value \u003d this.msg(\u0027FIELD_RELAY_OPTIONS_PLACEHOLDER\u0027);\n if (!options) {\n   if (hostname.endsWith(\u0027.corp.google.com\u0027))\n     value \u003d \u0027--config\u003dgoogle\u0027;\n   else if (hostname.endsWith(\u0027.c.googlers.com\u0027))\n     value \u003d \u0027--config\u003dgoogle\u0027;\n }\n this.$f(\u0027relay-options\u0027, \u0027placeholder\u0027, value);\n\nyou could inline |options|, or leave it broken out as a sep var to help with readability ... i don\u0027t have an opinion in that regard.",
+      "parentUuid": "d80981b1_95431f63",
+      "range": {
+        "startLine": 554,
+        "startChar": 2,
+        "endLine": 554,
+        "endChar": 15
+      },
+      "revId": "9f8d007d64263c3f79a0535ab1ceb86ee47a6a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
