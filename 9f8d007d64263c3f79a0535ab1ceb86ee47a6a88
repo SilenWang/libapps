@@ -22,6 +22,30 @@
       "revId": "9f8d007d64263c3f79a0535ab1ceb86ee47a6a88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d80981b1_95431f63",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-07-11T20:15:41Z",
+      "side": 1,
+      "message": "It looks weird to me too because it\u0027s awful, but:\n\nhttps://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/switch#Can_I_use_switch_to_simplify_multiple_if\u0027s\n\nIt just seemed cleaner than a maze of if-else-if-else, but I\u0027m open to stylistic suggestions.",
+      "parentUuid": "4dbd24a3_ac13193a",
+      "range": {
+        "startLine": 554,
+        "startChar": 2,
+        "endLine": 554,
+        "endChar": 15
+      },
+      "revId": "9f8d007d64263c3f79a0535ab1ceb86ee47a6a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
