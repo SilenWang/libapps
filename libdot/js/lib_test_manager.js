@@ -1000,17 +1000,7 @@ lib.TestManager.Result.prototype.completeTest_ = function(status, opt_throw) {
  * Check that two arrays are equal.
  */
 lib.TestManager.Result.prototype.arrayEQ_ = function(actual, expected) {
-  if (!actual || !expected)
-    return (!actual && !expected);
-
-  if (actual.length != expected.length)
-    return false;
-
-  for (var i = 0; i < actual.length; ++i)
-    if (actual[i] != expected[i])
-      return false;
-
-  return true;
+  return lib.array.compare(actual, expected);
 };
 
 /**
