@@ -1,0 +1,414 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d938c70_83078642",
+        "filename": "nassh/doc/hack.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T06:42:38Z",
+      "side": 1,
+      "message": "trim the trailing whitespace from these new lines",
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5486b9a_5f0ff3ee",
+        "filename": "nassh/doc/hack.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T06:42:38Z",
+      "side": 1,
+      "message": "line wrap this to 80 cols",
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "940a8e5d_4bb50d9a",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T06:42:38Z",
+      "side": 1,
+      "message": "Object.values is new to ES2017, so we\u0027ll need a polyfill in libdot/js/lib_polyfill.js",
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df74b455_7519bba5",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T06:42:38Z",
+      "side": 1,
+      "message": "line wrap to 80 cols",
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87077609_c598f51b",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T06:42:38Z",
+      "side": 1,
+      "message": "wrap to 80 cols",
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5427fd2d_cbfeaebe",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T06:42:38Z",
+      "side": 1,
+      "message": "seems like this should be in the constructor ?  we require at least one valid backend object ...",
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36b18bfb_844861e4",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T06:42:38Z",
+      "side": 1,
+      "message": "the spec says keyBlob is \"wire encoding\" and refers to RFC4251, and all that seems to say is:\n\n When applicable, the character set for the data MUST be explicitly specified.  In most places, ISO-10646 UTF-8 encoding is used [RFC3629].\n\nso seems like this should be utf-8 instead of ascii ...",
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7dbf854_cf052596",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T06:42:38Z",
+      "side": 1,
+      "message": "same here ascii-vs-utf8",
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82bd77a6_56d2f57f",
+        "filename": "nassh/js/nassh_agent_message.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T06:42:38Z",
+      "side": 1,
+      "message": "would returning null in case of error be more coherent ?",
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3776115_ade08bff",
+        "filename": "nassh/js/nassh_agent_message.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T06:42:38Z",
+      "side": 1,
+      "message": "the idiom in all the read calls is to do:\n\n  try {\n    if (!message.eom())\n      throw new Error(\n          \u0027AGENTC_REQUEST_IDENTITIES: message body longer than expected\u0027);\n    message.valid \u003d true;\n  } catch (e) {\n    console.error(e);\n    message.valid \u003d false;\n  }\n\nwhat if we centralized the fallback and had all the readers return the message directly on success (and null otherwise) ?  seems like .valid is only used internally here.\n\n nassh.agent.Message.fromRawMessage \u003d function(rawMessage) {\n   ...existing logic...\n   return nassh.agent.messages.readMessage(message);\n }\n\n nassh.agent.messages.read \u003d function(message) {\n  if (nassh.agent.messages.readers_.hasOwnProperty(message.type)) {\n    try {\n      return nassh.agent.messages.readers_[message.type](message); \n    } catch (e) {\n      console.log(e);\n      return null;\n    }\n  } else {\n    ...\n    return null;\n  }\n }\n\nand then all of the reader callbacks wouldn\u0027t need to wrap their body with their own generic exception handler, and they could return the message directly when they\u0027re done with it.\n\nyou can do the same with nassh.agent.messages.write too, although returning nassh.agent.messages.FAILURE instead of null",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 17
+      },
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a440c9e8_94661594",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T06:42:38Z",
+      "side": 1,
+      "message": "create a new CL for libdot to start a libdot/js/lib_array.js and put these array helpers in there\n\n lib.array.arrayToUint32 \u003d ...\n\nthen you can convert the two users in nassh_stream_sshagent_relay.js and nassh_stream_google_relay.js to this new helper",
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e737eb6_ad0bbb82",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T06:42:38Z",
+      "side": 1,
+      "message": "this would then be lib.array.uint32ToArray\n\nthe 2nd param can be the exact type with the default being Array\n\n lib.array.uint32ToArray \u003d function(uint32, opt_type\u003dArray) {\n   return new opt_type([\n     .......,\n   ]);\n };",
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3de5f61_59ba65ef",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T06:42:38Z",
+      "side": 1,
+      "message": "this you could name lib.array.concat.  instead of hardcoding Uint8Array, you should be able to do something like:\n\n const result \u003d new arguments[0].constructor(resultLength);\n\nthen it would use the type of the first argument to automatically construct an appropriate return",
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cb17406_b8d9a0f7",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T06:42:38Z",
+      "side": 1,
+      "message": "name it \"arg\" again",
+      "range": {
+        "startLine": 84,
+        "startChar": 13,
+        "endLine": 84,
+        "endChar": 18
+      },
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de8bc249_fec876a6",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T06:42:38Z",
+      "side": 1,
+      "message": "this works for any array type, and we already have a (largely the same) implementation in libdot, albeit under lib.TestManager.  so you should create a lib.array.compare, merge the two implementations, and then replace the TestManager version with the new helper.",
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0528526b_14fc7f86",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T06:42:38Z",
+      "side": 1,
+      "message": "i think calling it \"readers_\" should be sufficient since it\u0027s already under the messages namespace",
+      "range": {
+        "startLine": 116,
+        "startChar": 21,
+        "endLine": 116,
+        "endChar": 36
+      },
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a303b25_f1eb1c14",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T06:42:38Z",
+      "side": 1,
+      "message": "and this can just be called \"read\"",
+      "range": {
+        "startLine": 124,
+        "startChar": 21,
+        "endLine": 124,
+        "endChar": 32
+      },
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df6e6da3_87a47711",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T06:42:38Z",
+      "side": 1,
+      "message": "add braces here since the else uses them",
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6bd2bf4_8a376828",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T06:42:38Z",
+      "side": 1,
+      "message": "for these really long lines, line wrap after the \u003d sign\n\n nassh.agent.messages.readers_[nassh.agent.messages.Numbers.AGENTC_REQUEST_IDENTITIES] \u003d\n     function(message) {\n   try {\n     ...",
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c3f4d56_9c2bde0b",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T06:42:38Z",
+      "side": 1,
+      "message": "\"writers\"",
+      "range": {
+        "startLine": 183,
+        "startChar": 21,
+        "endLine": 183,
+        "endChar": 36
+      },
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4f691e7_c4818a28",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T06:42:38Z",
+      "side": 1,
+      "message": "name it \"write\"",
+      "range": {
+        "startLine": 193,
+        "startChar": 21,
+        "endLine": 193,
+        "endChar": 33
+      },
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd891781_39ad9d15",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T06:42:38Z",
+      "side": 1,
+      "message": "add braces here",
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
