@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "420d7437_3efd50ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T20:07:19Z",
+      "side": 1,
+      "message": "write:\n\n hterm: open links on macOS via Cmd+Click",
+      "revId": "3cceb4e85dcae955509934e44f5e5b193e9bedbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c417e171_7343ca9d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T20:07:19Z",
+      "side": 1,
+      "message": "\"macOS\".  also note why (the OS captures ctrl+click for right clicking).",
+      "revId": "3cceb4e85dcae955509934e44f5e5b193e9bedbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80f9f8ea_beb053c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-12T20:07:19Z",
+      "side": 1,
+      "message": "add a line here like:\n\n BUG\u003db:16116293",
+      "revId": "3cceb4e85dcae955509934e44f5e5b193e9bedbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
