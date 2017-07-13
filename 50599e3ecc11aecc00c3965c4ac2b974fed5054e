@@ -52,6 +52,24 @@
       "revId": "50599e3ecc11aecc00c3965c4ac2b974fed5054e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "251f3016_2f6355e1",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 2931,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-13T22:47:33Z",
+      "side": 1,
+      "message": "i\u0027m aware js has short circuited logic, but that doesn\u0027t help here.  you can\u0027t test for undefined objects directly -- js throws an error.\n\n\"if (chrome)\" on non-Chrome browsers throws an exception, it doesn\u0027t short circuit into \"false\":\n\nnassh_deps.concat.js:13740 Uncaught ReferenceError: chrome is not defined\n    at hterm.Terminal.openUrl (nassh_deps.concat.js:13740)\n    at hterm.Terminal.openSelectedUrl_ (nassh_deps.concat.js:13780)",
+      "parentUuid": "6a040a06_02c9d43c",
+      "revId": "50599e3ecc11aecc00c3965c4ac2b974fed5054e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
