@@ -70,6 +70,24 @@
       "revId": "50599e3ecc11aecc00c3965c4ac2b974fed5054e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a66c53ac_a1f9d757",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 2931,
+      "author": {
+        "id": 1002815
+      },
+      "writtenOn": "2017-07-13T23:28:11Z",
+      "side": 1,
+      "message": "Ah, interesting. Clearly I need to use more browsers ;-)\n\nWhy did Chrome feel the need to be even more lenient? Old IE quirk compat?",
+      "parentUuid": "251f3016_2f6355e1",
+      "revId": "50599e3ecc11aecc00c3965c4ac2b974fed5054e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
