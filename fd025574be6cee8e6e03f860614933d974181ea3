@@ -212,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "04977555_4f5bb7bd",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-13T07:04:30Z",
+      "side": 1,
+      "message": "i can\u0027t think of a scenario where having an agent with no backends would be useful or desirable.  let\u0027s throw an error for now.  we can always revise later if the need comes up ... not like nassh is a library where we have to think long \u0026 hard about the exposed API.",
+      "parentUuid": "8eb3a246_b88a08b0",
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "36b18bfb_844861e4",
         "filename": "nassh/js/nassh_agent.js",
         "patchSetId": 5
@@ -434,6 +452,24 @@
     },
     {
       "key": {
+        "uuid": "c4c4cd7e_684bdaeb",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-13T07:04:30Z",
+      "side": 1,
+      "message": "that should be fine.  i don\u0027t think these are performance critical and require the lower level types (and possible array views).",
+      "parentUuid": "c6a01f52_283d7ad3",
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d3de5f61_59ba65ef",
         "filename": "nassh/js/nassh_agent_message_types.js",
         "patchSetId": 5
@@ -545,6 +581,24 @@
       "side": 1,
       "message": "The TestManager implementation is subtly different as it uses !\u003d to compare the array elements instead of !\u003d\u003d and does not distinguish between null and []. As I have also added a test suite for the new helper functions which relies on TestManager, should I just leave the TestManager compare function as is and rather use it to test the new helper functions?",
       "parentUuid": "de8bc249_fec876a6",
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4a57ad5_519bdd12",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-13T07:04:30Z",
+      "side": 1,
+      "message": "off the top of my head, the !\u003d vs !\u003d\u003d wasn\u0027t a hard requirement ... just what i threw together.  if the tests still pass, then i wouldn\u0027t worry about the slight differences.",
+      "parentUuid": "7de89cd7_c8687c09",
       "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
