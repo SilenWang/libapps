@@ -34,6 +34,24 @@
       "revId": "50599e3ecc11aecc00c3965c4ac2b974fed5054e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a040a06_02c9d43c",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 2931,
+      "author": {
+        "id": 1002815
+      },
+      "writtenOn": "2017-07-13T15:42:13Z",
+      "side": 1,
+      "message": "\u0026\u0026 is early out left to right, so if chrome is undefined then the expression fails, w/o error.\n\nbut yeah strange pattern to be explicitly namespaced in some and then later assume a global context.",
+      "parentUuid": "6baeb095_233fa3ec",
+      "revId": "50599e3ecc11aecc00c3965c4ac2b974fed5054e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
