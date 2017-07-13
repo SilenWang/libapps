@@ -16,6 +16,24 @@
       "revId": "50599e3ecc11aecc00c3965c4ac2b974fed5054e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6baeb095_233fa3ec",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 2931,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-13T07:07:56Z",
+      "side": 1,
+      "message": "because it\u0027s the pattern we use in the code base ;)\n\nor to flip the pov, we test window.chrome not because we want to but because we have to -- you can test for undefined members of a valid object, but you can\u0027t do that with the implicit global object.  so if we write:\n\n if (chrome \u0026\u0026 chrome.browser) {\n\nwe\u0027ll get a runtime error on non-Chrome browsers because \"chrome\" is undefined.",
+      "parentUuid": "aa072618_25d9261c",
+      "revId": "50599e3ecc11aecc00c3965c4ac2b974fed5054e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
