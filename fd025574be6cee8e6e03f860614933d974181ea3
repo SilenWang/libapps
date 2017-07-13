@@ -230,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "ed3f0388_998697b7",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-13T22:16:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04977555_4f5bb7bd",
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36b18bfb_844861e4",
         "filename": "nassh/js/nassh_agent.js",
         "patchSetId": 5
@@ -470,6 +488,24 @@
     },
     {
       "key": {
+        "uuid": "20b513a0_cf40f578",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-13T22:16:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4c4cd7e_684bdaeb",
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3de5f61_59ba65ef",
         "filename": "nassh/js/nassh_agent_message_types.js",
         "patchSetId": 5
@@ -599,6 +635,24 @@
       "side": 1,
       "message": "off the top of my head, the !\u003d vs !\u003d\u003d wasn\u0027t a hard requirement ... just what i threw together.  if the tests still pass, then i wouldn\u0027t worry about the slight differences.",
       "parentUuid": "7de89cd7_c8687c09",
+      "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcc58e3f_cf531805",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-13T22:16:08Z",
+      "side": 1,
+      "message": "The change actually breaks the \u0027crackRGB\u0027 test: The function returns an array with a mixture of strings and numbers, whereas the expected values in the tests are all numbers. I have made changes to the test and the function itself that I found to be the least intrusive.",
+      "parentUuid": "f4a57ad5_519bdd12",
       "revId": "fd025574be6cee8e6e03f860614933d974181ea3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
