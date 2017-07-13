@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1dedbf24_aa3bb036",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-13T07:04:38Z",
+      "side": 1,
+      "message": "BUG\u003dchromium:712699",
+      "revId": "d2f46c2ec2009c02def5590d11a0400613a22187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2e3531f_2c4d1fa6",
+        "filename": "libdot/js/lib_array.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-13T07:04:38Z",
+      "side": 1,
+      "message": "ah, endianness.  i forgot about that.\n\nhow about naming this beArrayToUint32 or something like that ?  that way it\u0027s always clear to the caller that they\u0027re reading a BE encoded value, and we can easily add a parallel leArrayToUint32 if needed.",
+      "revId": "d2f46c2ec2009c02def5590d11a0400613a22187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2288db52_c26d769d",
+        "filename": "libdot/js/lib_array.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-13T07:04:38Z",
+      "side": 1,
+      "message": "then this would be uint32ToArrayBe",
+      "revId": "d2f46c2ec2009c02def5590d11a0400613a22187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
