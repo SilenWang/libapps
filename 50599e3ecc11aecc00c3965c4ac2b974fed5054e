@@ -88,6 +88,24 @@
       "revId": "50599e3ecc11aecc00c3965c4ac2b974fed5054e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dee40b89_5f17b0a1",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 2931,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-14T06:02:22Z",
+      "side": 1,
+      "message": "it\u0027s the same in Chrome.  try running \"if (lakjdlfjsd) {}\".",
+      "parentUuid": "a66c53ac_a1f9d757",
+      "revId": "50599e3ecc11aecc00c3965c4ac2b974fed5054e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
