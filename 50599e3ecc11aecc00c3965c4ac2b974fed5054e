@@ -106,6 +106,24 @@
       "revId": "50599e3ecc11aecc00c3965c4ac2b974fed5054e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40ef9107_2ced3f31",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 2931,
+      "author": {
+        "id": 1002815
+      },
+      "writtenOn": "2017-07-14T06:51:21Z",
+      "side": 1,
+      "message": "I see I misinterpreted your comment as if it were chrome special behavior and the thread went off the rails ;-)\n\nOk, ship it.",
+      "parentUuid": "dee40b89_5f17b0a1",
+      "revId": "50599e3ecc11aecc00c3965c4ac2b974fed5054e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
