@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65d0f540_43a9392a",
+        "filename": "libdot/js/lib_array.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-14T06:54:33Z",
+      "side": 1,
+      "message": "the endian part should be attached to the \"array\" rather than the \"uint32\" since the endian is an aspect of the array and not the output ... the output is the \"native\" or \"cpu\" endian.",
+      "revId": "75f74397def2c8605b97eb1e932d489768f7e398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3b5073c_c8f1bb8e",
+        "filename": "nassh/js/nassh_stream_google_relay.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-14T06:54:33Z",
+      "side": 1,
+      "message": "i think all these call sites need name updates",
+      "revId": "75f74397def2c8605b97eb1e932d489768f7e398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

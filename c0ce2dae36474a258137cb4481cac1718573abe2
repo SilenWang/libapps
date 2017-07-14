@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e15ead5_939b6718",
+        "filename": "libdot/js/lib_test_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-14T06:54:33Z",
+      "side": 0,
+      "message": "this is the only call site for arrayEQ_, so just inline the compare call here and delete arrayEQ_ entirely",
+      "revId": "c0ce2dae36474a258137cb4481cac1718573abe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
