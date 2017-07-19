@@ -22,6 +22,30 @@
       "revId": "aedd47cb3ed0e12d08ef1c75d3f671a54a40285b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5537733f_56579091",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-19T18:23:09Z",
+      "side": 1,
+      "message": "this is just a misleading diff.  \"nassh/release/highlights\" isn\u0027t a new/changed name ... i\u0027m moving the load up from line ~158 below to here.",
+      "parentUuid": "f63d0b2d_980a4817",
+      "range": {
+        "startLine": 147,
+        "startChar": 52,
+        "endLine": 147,
+        "endChar": 62
+      },
+      "revId": "aedd47cb3ed0e12d08ef1c75d3f671a54a40285b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
