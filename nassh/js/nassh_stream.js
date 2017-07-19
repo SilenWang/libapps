@@ -52,9 +52,11 @@ nassh.Stream.prototype.asyncOpen_ = function(path, onOpen) {
 
 /**
  * Read from a stream, calling back with the result.
+ * The default implementation is a no-op and assumes that instead we push data
+ * to the client using the onDataAvailable event.
  */
 nassh.Stream.prototype.asyncRead = function(size, onRead) {
-  throw nassh.Stream.ERR_NOT_IMPLEMENTED;
+  setTimeout(function() { onRead('') }, 0);
 };
 
 /**
