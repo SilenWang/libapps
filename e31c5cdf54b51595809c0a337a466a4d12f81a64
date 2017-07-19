@@ -1,0 +1,351 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0ddf4d5_3f729851",
+        "filename": "libdot/js/lib_polyfill.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-19T21:12:38Z",
+      "side": 1,
+      "message": "should we also throw Object.entries in here too since they were introduced together as complementary features ?",
+      "revId": "e31c5cdf54b51595809c0a337a466a4d12f81a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf585a61_cded7dc1",
+        "filename": "nassh/doc/hack.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-19T21:12:38Z",
+      "side": 1,
+      "message": "check out the list of files/links at the bottom of this doc around line 300+.  you\u0027ll need to add entries that correspond to each of the new files you\u0027re adding.",
+      "revId": "e31c5cdf54b51595809c0a337a466a4d12f81a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f17e8bc_93674a9b",
+        "filename": "nassh/doc/hack.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-19T21:12:38Z",
+      "side": 1,
+      "message": "for the agent code, put it under a dedicated block rather than the stream io stuff.  so here, just add a line:\n\n * SSH Agent code",
+      "revId": "e31c5cdf54b51595809c0a337a466a4d12f81a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f228acb9_67ddc920",
+        "filename": "nassh/doc/options.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-19T21:12:38Z",
+      "side": 1,
+      "message": "lets not use \"native\" as that is a bit of an overloaded term -- it could be referring to the `ssh-agent` running in the OS itself\n\nhow about \"builtin JS\" or \"internal JS\" ?",
+      "range": {
+        "startLine": 45,
+        "startChar": 58,
+        "endLine": 45,
+        "endChar": 64
+      },
+      "revId": "e31c5cdf54b51595809c0a337a466a4d12f81a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aef39e20_d2cc7dec",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-19T21:12:38Z",
+      "side": 1,
+      "message": "the style guide says parens around the LHS are optional for single arguments.  looking at our code base, we use parens around the args all the time (ignoring the two SFTP files :D).  i mention it because i prefer it personally as my muscle memory is attuned to them.  how do you feel about switching to that everywhere ?",
+      "revId": "e31c5cdf54b51595809c0a337a466a4d12f81a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2144e9b6_3cf08dfe",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-19T21:12:38Z",
+      "side": 1,
+      "message": "these are generated only for the purpose of logging next right ?  i would just log the object directly to keep it simple.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 17
+      },
+      "revId": "e31c5cdf54b51595809c0a337a466a4d12f81a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1538cbc1_5085e916",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-19T21:12:38Z",
+      "side": 1,
+      "message": "should this be an arrow func too ?",
+      "range": {
+        "startLine": 71,
+        "startChar": 34,
+        "endLine": 71,
+        "endChar": 54
+      },
+      "revId": "e31c5cdf54b51595809c0a337a466a4d12f81a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04f9ac54_085f9bff",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-19T21:12:38Z",
+      "side": 1,
+      "message": "i think it\u0027s ok to just log directly here even it means we get multiple lines\n\n console.log(\u0027agent.Agent: loading backend ${backendID}`);\n\nthat way we can delete loadedBackendIDsString entirely",
+      "revId": "e31c5cdf54b51595809c0a337a466a4d12f81a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8f53488_cf02b7c1",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-19T21:12:38Z",
+      "side": 1,
+      "message": "\"backends\"",
+      "revId": "e31c5cdf54b51595809c0a337a466a4d12f81a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "350435c3_f7b35d25",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-19T21:12:38Z",
+      "side": 1,
+      "message": "how about adding a helper func for these wire\u003c-\u003edomstring translations like we have with asciiToBinary ?  call it arrayToString and stringToArray maybe ?\n\ni keep doing double takes on these two lines to remember why they\u0027re doing it.",
+      "revId": "e31c5cdf54b51595809c0a337a466a4d12f81a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46f56d9c_7bba7470",
+        "filename": "nassh/js/nassh_agent_backend.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-19T21:12:38Z",
+      "side": 1,
+      "message": "one fewer space here for indentation",
+      "revId": "e31c5cdf54b51595809c0a337a466a4d12f81a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60084e23_444fb9e0",
+        "filename": "nassh/js/nassh_agent_backend.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-19T21:12:38Z",
+      "side": 1,
+      "message": "do we need a diff message here ?  seems like the traceback will include all the details we really need ?\n\nin nassh.Stream, we have a single error we throw everywhere for not implemented.  so how about we do:\n\n nassh.agent.Backend.ERR_NOT_IMPLEMENTED \u003d Promise.reject(new Error(\u0027not implemented\u0027));\n\nand then we return that object here (and below)",
+      "revId": "e31c5cdf54b51595809c0a337a466a4d12f81a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "922e1679_c6c6476c",
+        "filename": "nassh/js/nassh_agent_message.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-19T21:12:38Z",
+      "side": 1,
+      "message": "while correct, a bit weird.  use \u003c and 4 here instead.\n\n  if (this.data_.length \u003c this.offset_ + 4)",
+      "revId": "e31c5cdf54b51595809c0a337a466a4d12f81a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05e54860_189108e5",
+        "filename": "nassh/js/nassh_agent_message.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-19T21:12:38Z",
+      "side": 1,
+      "message": "pretty sure this should be \u003c and not \u003c\u003d",
+      "revId": "e31c5cdf54b51595809c0a337a466a4d12f81a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8bef25b_86802cc6",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-19T21:12:38Z",
+      "side": 1,
+      "message": "downgrade this to a warning ?",
+      "revId": "e31c5cdf54b51595809c0a337a466a4d12f81a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89a833a4_a6048ab3",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-19T21:12:38Z",
+      "side": 1,
+      "message": "downgrade to a warning ?",
+      "revId": "e31c5cdf54b51595809c0a337a466a4d12f81a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da400a72_c08ad13a",
+        "filename": "nassh/js/nassh_stream_sshagent.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-19T21:12:38Z",
+      "side": 1,
+      "message": "we pretty much never want to access something directly through .prototype.  if you\u0027re doing that, it implies it\u0027s a utility function that shouldn\u0027t be attached to an object.\n\nfor now, we can probably promote these two helper funcs to nassh.Stream so they\u0027re available to all streams.  and turn the nested funcs into arrow funcs in the process :).\n\nyou can post that as a sep CL and i can merge that right away.",
+      "range": {
+        "startLine": 62,
+        "startChar": 54,
+        "endLine": 62,
+        "endChar": 63
+      },
+      "revId": "e31c5cdf54b51595809c0a337a466a4d12f81a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8a60c5f_36c8c1f8",
+        "filename": "nassh/js/nassh_stream_sshagent.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-19T21:12:38Z",
+      "side": 1,
+      "message": "same here as above",
+      "revId": "e31c5cdf54b51595809c0a337a466a4d12f81a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55540200_03b685ec",
+        "filename": "nassh/js/nassh_stream_sshagent.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-19T21:12:38Z",
+      "side": 1,
+      "message": "how about a sep CL that promotes this default asyncRead implementation to nassh.Stream and deletes nassh.Stream.GoogleRelay.prototype.asyncRead \u0026 nassh.Stream.SSHAgentRelay.prototype.asyncRead in favor of that ?",
+      "revId": "e31c5cdf54b51595809c0a337a466a4d12f81a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
