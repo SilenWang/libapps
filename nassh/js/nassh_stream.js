@@ -30,6 +30,20 @@ nassh.Stream.ERR_STREAM_CANT_READ = 'Stream has no read permission';
 nassh.Stream.ERR_STREAM_CANT_WRITE = 'Stream has no write permission';
 
 /**
+ * Convert binary byte array into base64 ascii.
+ */
+nassh.Stream.binaryToAscii = function(b) {
+  return btoa(b.map((byte) => String.fromCharCode(byte)).join(''));
+};
+
+/**
+ * Convert ascii base64 into binary byte array.
+ */
+nassh.Stream.asciiToBinary = function(a) {
+  return Array.prototype.map.call(atob(a), (char) => char.charCodeAt(0));
+};
+
+/**
  * Open a stream, calling back when complete.
  */
 nassh.Stream.prototype.asyncOpen_ = function(path, onOpen) {
