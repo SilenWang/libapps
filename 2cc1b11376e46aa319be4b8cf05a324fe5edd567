@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8def330f_7844dd61",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-07-19T10:36:45Z",
+      "side": 1,
+      "message": "nit: Not sure which specification you\u0027re using, but in Closure Compiler the \"string\" type is already non-nullable.\n(The same applies to other occurrences of \"!string\", \"!number\" across this file.)",
+      "range": {
+        "startLine": 33,
+        "startChar": 21,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "revId": "2cc1b11376e46aa319be4b8cf05a324fe5edd567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83a0fc1d_f4c85c6b",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-07-19T10:36:45Z",
+      "side": 1,
+      "message": "nit: Please add the doc for the function parameters.",
+      "range": {
+        "startLine": 128,
+        "startChar": 32,
+        "endLine": 128,
+        "endChar": 56
+      },
+      "revId": "2cc1b11376e46aa319be4b8cf05a324fe5edd567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5bf153a_bd2eff4a",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-07-19T10:36:45Z",
+      "side": 1,
+      "message": "nit: Maybe name it \"manager\", to be consistent with the analogous cases in the following methods?",
+      "range": {
+        "startLine": 130,
+        "startChar": 8,
+        "endLine": 130,
+        "endChar": 20
+      },
+      "revId": "2cc1b11376e46aa319be4b8cf05a324fe5edd567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "724d872d_77fdf64c",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-07-19T10:36:45Z",
+      "side": 1,
+      "message": "nit: The line is too long.",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 101
+      },
+      "revId": "2cc1b11376e46aa319be4b8cf05a324fe5edd567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e93c7e4c_78b10beb",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-07-19T10:36:45Z",
+      "side": 1,
+      "message": "nit: The line is too long.",
+      "range": {
+        "startLine": 232,
+        "startChar": 6,
+        "endLine": 232,
+        "endChar": 156
+      },
+      "revId": "2cc1b11376e46aa319be4b8cf05a324fe5edd567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be8de775_85ff1649",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-07-19T10:36:45Z",
+      "side": 1,
+      "message": "nit: Surround the condition body with curly brackets.",
+      "range": {
+        "startLine": 297,
+        "startChar": 6,
+        "endLine": 298,
+        "endChar": 73
+      },
+      "revId": "2cc1b11376e46aa319be4b8cf05a324fe5edd567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1928eaef_7e367ab4",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-07-19T10:36:45Z",
+      "side": 1,
+      "message": "nit: Three-level nesting (try\u003d\u003edo\u003d\u003etry) is IMHO already a bit too complex to read, so ideally the inner block could be extracted into a separate function (maybe a local \"lambda\"). That\u0027ll be especially useful if the error handling here will become more accurate and more wordy (see the comment below).",
+      "range": {
+        "startLine": 302,
+        "startChar": 6,
+        "endLine": 302,
+        "endChar": 11
+      },
+      "revId": "2cc1b11376e46aa319be4b8cf05a324fe5edd567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8861912f_f908e82f",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-07-19T10:36:45Z",
+      "side": 1,
+      "message": "Is this error message really correct? Looks like this \"catch\" block can be also triggered by a number of other errors (e.g. inside fetchPINVerificationTriesRemaining).",
+      "range": {
+        "startLine": 309,
+        "startChar": 37,
+        "endLine": 309,
+        "endChar": 68
+      },
+      "revId": "2cc1b11376e46aa319be4b8cf05a324fe5edd567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8421a910_f94feba9",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-07-19T10:36:45Z",
+      "side": 1,
+      "message": "nit: Surround the body with curly brackets.",
+      "range": {
+        "startLine": 633,
+        "startChar": 4,
+        "endLine": 636,
+        "endChar": 24
+      },
+      "revId": "2cc1b11376e46aa319be4b8cf05a324fe5edd567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fbf72c2_636efe69",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-07-19T10:36:45Z",
+      "side": 1,
+      "message": "nit: The line is too long - need to be wrapped at 80 characters.\nThe same applies to the rest of the file.",
+      "range": {
+        "startLine": 836,
+        "startChar": 0,
+        "endLine": 836,
+        "endChar": 85
+      },
+      "revId": "2cc1b11376e46aa319be4b8cf05a324fe5edd567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce92bd80_742d07ce",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-07-19T10:36:45Z",
+      "side": 1,
+      "message": "nit: Wrap the body with curly brackets.",
+      "range": {
+        "startLine": 841,
+        "startChar": 4,
+        "endLine": 842,
+        "endChar": 23
+      },
+      "revId": "2cc1b11376e46aa319be4b8cf05a324fe5edd567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51f8bcf1_511c7b95",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-07-19T10:36:45Z",
+      "side": 1,
+      "message": "nit: Wrap the body with curly brackets.",
+      "range": {
+        "startLine": 870,
+        "startChar": 4,
+        "endLine": 872,
+        "endChar": 80
+      },
+      "revId": "2cc1b11376e46aa319be4b8cf05a324fe5edd567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59afd9b9_3d333672",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-07-19T10:36:45Z",
+      "side": 1,
+      "message": "nit: Wrap the body and the else\u0027s body with curly brackets.",
+      "range": {
+        "startLine": 901,
+        "startChar": 4,
+        "endLine": 903,
+        "endChar": 19
+      },
+      "revId": "2cc1b11376e46aa319be4b8cf05a324fe5edd567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
