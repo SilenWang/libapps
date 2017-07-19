@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f63d0b2d_980a4817",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-07-19T15:53:03Z",
+      "side": 1,
+      "message": "Does this resource name change need to be reflected anywhere else?",
+      "range": {
+        "startLine": 147,
+        "startChar": 52,
+        "endLine": 147,
+        "endChar": 62
+      },
+      "revId": "aedd47cb3ed0e12d08ef1c75d3f671a54a40285b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
