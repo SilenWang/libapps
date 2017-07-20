@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc95e8e2_da8e0a8b",
+        "filename": "nassh/js/nassh_stream.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-20T04:05:17Z",
+      "side": 1,
+      "message": "this comment is incorrect ... the default implementation should work correctly",
+      "revId": "d69fc1dda0902c2f995dc814d15453d5ed970c1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4174612d_21c588e1",
+        "filename": "nassh/js/nassh_stream.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-20T04:05:17Z",
+      "side": 1,
+      "message": "use your arrow func style :)",
+      "revId": "d69fc1dda0902c2f995dc814d15453d5ed970c1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
