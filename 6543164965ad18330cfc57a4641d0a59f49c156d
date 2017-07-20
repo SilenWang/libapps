@@ -16,6 +16,24 @@
       "revId": "6543164965ad18330cfc57a4641d0a59f49c156d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3db23496_96f06d57",
+        "filename": "nassh/js/nassh_stream.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-07-20T08:05:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a544a13c_b00b5b9c",
+      "revId": "6543164965ad18330cfc57a4641d0a59f49c156d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
