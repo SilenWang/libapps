@@ -22,6 +22,30 @@
       "revId": "9e3e966e63512fd1eed0a4d3fcf4e259d23b4e0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a10ded03_b64b9324",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-07-28T19:26:01Z",
+      "side": 1,
+      "message": "you wrote an app that changed the character map (\"\\e(0\\x0e\") and then used things like printf(\"abcdefghijklmnopqrstuvwxyz\") in order to render characters like \"▒␉␌␍␊°±␤␋┘┐┌└┼⎺⎻─⎼⎽├┤┴┬│≤≥\" ?  and the only readable characters you used were ABCDEFGHIJKLMNOPQRSTUVWXYZ ?\n\nor you wrote an app that printed out the UTF-8 characters directly ?\n\ni\u0027m talking about the former here.",
+      "parentUuid": "fefbba11_ccf46048",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "9e3e966e63512fd1eed0a4d3fcf4e259d23b4e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
