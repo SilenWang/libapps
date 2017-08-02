@@ -159,6 +159,7 @@ hterm.TextAttributes.prototype.isDefault = function() {
           !this.invisible &&
           !this.wcNode &&
           this.asciiNode &&
+          this.glyphWidth === undefined &&
           this.tileData == null);
 };
 
@@ -218,9 +219,12 @@ hterm.TextAttributes.prototype.createContainer = function(opt_textContent) {
     style.textDecoration = textDecoration;
   }
 
-  if (this.wcNode) {
+  if (this.wcNode || this.glyphWidth == 2) {
     classes.push('wc-node');
     span.wcNode = true;
+    span.asciiNode = false;
+  } else if (this.glyphWidth == 1) {
+    classes.push('narrow-node');
     span.asciiNode = false;
   }
 
@@ -258,9 +262,12 @@ hterm.TextAttributes.prototype.matchesContainer = function(obj) {
 
   var style = obj.style;
 
-  // We don't want to put multiple characters in a wcNode or a tile.
+  // We don't want to put multiple characters in a wcNode or a tile or a narrow
+  // node.
   // See the comments in createContainer.
   return (!(this.wcNode || obj.wcNode) &&
+          this.glyphWidth === undefined &&
+          obj.glyphWidth === undefined &&
           this.asciiNode == this.asciiNode &&
           !(this.tileData != null || obj.tileNode) &&
           this.foreground == style.color &&
@@ -448,10 +455,11 @@ hterm.TextAttributes.nodeSubstring = function(node, start, end) {
  *     character, its wcNode property is set to true.  For objects that contain
  *     only ASCII content, its asciiNode property is set to true.
  */
-hterm.TextAttributes.splitWidecharString = function(str) {
+hterm.TextAttributes.splitWidecharString = function(str, metrics) {
   var rv = [];
   var base = 0, length = 0, wcStrWidth = 0, wcCharWidth;
   var asciiNode = true;
+  var fontMetric;
 
   for (var i = 0; i < str.length;) {
     var c = str.codePointAt(i);
@@ -463,7 +471,8 @@ hterm.TextAttributes.splitWidecharString = function(str) {
     } else {
       increment = (c <= 0xffff) ? 1 : 2;
       wcCharWidth = lib.wc.charWidth(c);
-      if (wcCharWidth <= 1) {
+      fontMetric = wcCharWidth == 0 ? undefined : metrics.getCodepointMode(c);
+      if (wcCharWidth == 0 || (wcCharWidth == 1 && fontMetric === undefined)) {
         wcStrWidth += wcCharWidth;
         length += increment;
         asciiNode = false;
@@ -479,9 +488,10 @@ hterm.TextAttributes.splitWidecharString = function(str) {
         }
         rv.push({
           str: str.substr(i, increment),
-          wcNode: true,
+          wcNode: wcCharWidth == 2,
           asciiNode: false,
-          wcStrWidth: 2,
+          wcStrWidth: wcCharWidth,
+          glyphWidth: fontMetric,
         });
         base = i + increment;
         length = 0;
@@ -499,4 +509,65 @@ hterm.TextAttributes.splitWidecharString = function(str) {
   }
 
   return rv;
+};
+
+hterm.TextAttributes.FontMetrics = function(document) {
+  this.document_ = document;
+
+  // Canvas objects used to calculate glyph width.
+  this.canvas_ = this.document_.createElement('canvas');
+  this.context_ = this.canvas_.getContext('2d');
+
+  // The current font settings we're using.  When it changes, we reset.
+  this.fontFamily_ = null;
+
+  // The active set of measured glyphs.
+  this.metrics_ = null;
+
+  // Precalculated baseline monospace glyph width.
+  this.baselineWidth_ = null;
+};
+
+hterm.TextAttributes.FontMetrics.prototype.setFontFamily = function(fontFamily) {
+  // If the family is unchanged, nothing to do.
+  if (this.fontFamily_ == fontFamily)
+    return;
+
+  // We only measure the font families.  The exact size doesn't matter as we
+  // care about the relative glyph sizes.
+  this.fontFamily_ = fontFamily;
+  this.context_.font = '20px ' + fontFamily;
+
+  // When we change fonts, throw away previous calculated metrics.  People
+  // don't really change the set while a session is active, so holding the
+  // full cache doesn't gain us anything.
+  this.metrics_ = {};
+
+  // We use X as it should be our ideal monospace width.
+  this.baselineWidth_ = this.measureCodepoint(88);  // 'X'
+};
+
+hterm.TextAttributes.FontMetrics.prototype.measureCodepoint = function(c) {
+  return this.context_.measureText(c).width;
+};
+
+hterm.TextAttributes.FontMetrics.prototype.getCodepointMode = function(c) {
+  if (this.metrics_.hasOwnProperty(c))
+    return this.metrics_[c];
+
+  const width = this.measureCodepoint(c);
+  const delta = width - this.baselineWidth_;
+
+  if (0 && delta > width) {
+    // This is a pretty wide char, so force it to be wc-node.
+    // Disabled: remote system has to agree on width of characters.
+    this.metrics_[c] = 2;
+  } else if (delta < -0.5) {
+    // A narrow glyph, so force it to be narrow-node.
+    this.metrics_[c] = 1;
+  } else if (delta > 0.5) {
+    // A wider glyph, so force it to be narrow-node.
+    this.metrics_[c] = 1;
+  }
+  return this.metrics_[c];
 };
