@@ -175,6 +175,7 @@ hterm.TextAttributes.prototype.isDefault = function() {
           !this.invisible &&
           !this.wcNode &&
           this.asciiNode &&
+          !this.glyphMetric &&
           this.tileData == null &&
           this.uri == null);
 };
@@ -245,8 +246,11 @@ hterm.TextAttributes.prototype.createContainer = function(opt_textContent) {
   if (this.wcNode) {
     classes.push('wc-node');
     span.wcNode = true;
+  } else if (this.glyphMetric) {
+    classes.push('narrow-node');
   }
   span.asciiNode = this.asciiNode;
+  span.glyphMetric = this.glyphMetric;
 
   if (this.tileData != null) {
     classes.push('tile');
@@ -289,12 +293,15 @@ hterm.TextAttributes.prototype.matchesContainer = function(obj) {
 
   var style = obj.style;
 
-  // We don't want to put multiple characters in a wcNode or a tile.
+  // We don't want to put multiple characters in a wcNode or a tile or a narrow
+  // node.
   // See the comments in createContainer.
   // For attributes that default to false, we do not require that obj have them
   // declared, so always normalize them using !! (to turn undefined into false)
   // in the compares below.
   return (!(this.wcNode || obj.wcNode) &&
+          !this.glyphMetric &&
+          !obj.glyphMetric &&
           this.asciiNode == obj.asciiNode &&
           !(this.tileData != null || obj.tileNode) &&
           this.uriId == obj.uriId &&
@@ -496,13 +503,14 @@ hterm.TextAttributes.nodeSubstring = function(node, start, end) {
  * characters and runs of double-width characters.
  *
  * @param {string} str The string to split.
+ * @param {hterm.TextAttributes.FontMetrics} metrics Font metrics state.
  * @return {Array} An array of objects that contain substrings of str, where
  *     each substring is either a contiguous runs of single-width characters
  *     or a double-width character.  For objects that contain a double-width
  *     character, its wcNode property is set to true.  For objects that contain
  *     only ASCII content, its asciiNode property is set to true.
  */
-hterm.TextAttributes.splitWidecharString = function(str) {
+hterm.TextAttributes.splitWidecharString = function(str, metrics) {
   const asciiRegex = new RegExp('^[\u0020-\u007f]*$');
 
   // Optimize for printable ASCII.  This should only take ~1ms/MB, but cuts out
@@ -527,6 +535,7 @@ hterm.TextAttributes.splitWidecharString = function(str) {
   let segment = it.next();
   while (!segment.done) {
     const grapheme = segment.value.segment;
+    const glyphMetric = metrics ? metrics.getGraphemeMode(grapheme) : 0;
     const isAscii = asciiRegex.test(grapheme);
     const strWidth = isAscii ? 1 : lib.wc.strWidth(grapheme);
     const isWideChar =
@@ -535,7 +544,7 @@ hterm.TextAttributes.splitWidecharString = function(str) {
     // Only merge non-wide characters together.  Every wide character needs to
     // be separate so it can get a unique container.
     const prev = rv[rv.length - 1];
-    if (prev && !isWideChar && !prev.wcNode) {
+    if (prev && !isWideChar && !prev.wcNode && glyphMetric == 0 && prev.glyphMetric == 0) {
       prev.str += grapheme;
       prev.wcStrWidth += strWidth;
       prev.asciiNode = prev.asciiNode && isAscii;
@@ -545,6 +554,7 @@ hterm.TextAttributes.splitWidecharString = function(str) {
         wcNode: isWideChar,
         asciiNode: isAscii,
         wcStrWidth: strWidth,
+        glyphMetric: glyphMetric,
       });
     }
 
@@ -552,4 +562,72 @@ hterm.TextAttributes.splitWidecharString = function(str) {
   }
 
   return rv;
+};
+
+hterm.TextAttributes.FontMetrics = function(document) {
+  this.document_ = document;
+
+  // Canvas objects used to calculate glyph width.
+  this.canvas_ = this.document_.createElement('canvas');
+  this.context_ = this.canvas_.getContext('2d');
+
+  // The current font settings we're using.  When it changes, we reset.
+  this.fontFamily_ = null;
+
+  // The active set of measured glyphs.
+  this.metrics_ = null;
+
+  // Precalculated baseline monospace glyph width.
+  this.baselineWidth_ = null;
+};
+
+hterm.TextAttributes.FontMetrics.prototype.setFontFamily = function(fontFamily) {
+  // If the family is unchanged, nothing to do.
+  if (this.fontFamily_ == fontFamily) {
+    return;
+  }
+
+  // We only measure the font families.  The exact size doesn't matter as we
+  // care about the relative glyph sizes.
+  this.fontFamily_ = fontFamily;
+  this.context_.font = `20px ${fontFamily}`;
+
+  // When we change fonts, throw away previous calculated metrics.  People
+  // don't really change the set while a session is active, so holding the
+  // full cache doesn't gain us anything.
+  this.metrics_ = new Map();
+
+  // We use X as it should be our ideal monospace width.
+  this.baselineWidth_ = this.measureGrapheme('X');
+};
+
+hterm.TextAttributes.FontMetrics.prototype.measureGrapheme = function(c) {
+  return this.context_.measureText(c).width;
+};
+
+hterm.TextAttributes.FontMetrics.prototype.getGraphemeMode = function(c) {
+  if (this.metrics_.has(c)) {
+    return this.metrics_.get(c);
+  }
+
+  const width = this.measureGrapheme(c);
+  const delta = width - this.baselineWidth_;
+
+  let mode;
+  if (0 && delta > width) {
+    // This is a pretty wide char, so force it to be wc-node.
+    // Disabled: remote system has to agree on width of characters.
+    mode = 2;
+  } else if (delta < -0.5) {
+    // A narrow glyph, so force it to be narrow-node.
+    mode = 1;
+  } else if (delta > 0.5) {
+    // A wider glyph, so force it to be narrow-node.
+    mode = 1;
+  } else {
+    // Allow the font to be used normally, but avoid recalculating again.
+    mode = 0;
+  }
+  this.metrics_.set(c, mode);
+  return mode;
 };
