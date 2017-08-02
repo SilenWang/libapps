@@ -40,6 +40,7 @@ hterm.ScrollPort = function(rowProvider) {
 
   // DOM node used for character measurement.
   this.ruler_ = null;
+  this.fontMetrics = null;
 
   this.selection = new hterm.ScrollPort.Selection(this);
 
@@ -299,6 +300,8 @@ hterm.ScrollPort.prototype.decorate = function(div) {
       '-webkit-user-select: none;' +
       '-moz-user-select: none;');
 
+  this.fontMetrics = new hterm.TextAttributes.FontMetrics(doc);
+
   if (this.DEBUG_) {
     // When we're debugging we add padding to the body so that the offscreen
     // elements are visible.
@@ -459,6 +462,8 @@ hterm.ScrollPort.prototype.setFontFamily = function(fontFamily, opt_smoothing) {
   } else {
     this.screen_.style.webkitFontSmoothing = '';
   }
+
+  this.fontMetrics.setFontFamily(fontFamily);
 
   this.syncCharacterSize();
 };

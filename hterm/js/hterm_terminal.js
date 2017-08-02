@@ -1373,6 +1373,12 @@ hterm.Terminal.prototype.decorate = function(div) {
        '  width: calc(var(--hterm-charsize-width) * 2);' +
        '  line-height: var(--hterm-charsize-height);' +
        '}' +
+       '.narrow-node {' +
+       '  display: inline-block;' +
+       '  text-align: center;' +
+       '  line-height: var(--hterm-charsize-height);' +
+       '  width: var(--hterm-charsize-width);' +
+       '}' +
        ':root {' +
        '  --hterm-charsize-width: ' + this.scrollPort_.characterSize.width + 'px;' +
        '  --hterm-charsize-height: ' + this.scrollPort_.characterSize.height + 'px;' +
@@ -1676,18 +1682,19 @@ hterm.Terminal.prototype.print = function(str) {
       substr = lib.wc.substr(str, startOffset, count);
     }
 
-    var tokens = hterm.TextAttributes.splitWidecharString(substr);
+    var tokens = hterm.TextAttributes.splitWidecharString(substr, this.scrollPort_.fontMetrics);
     for (var i = 0; i < tokens.length; i++) {
-      if (tokens[i].wcNode)
-        this.screen_.textAttributes.wcNode = true;
+      this.screen_.textAttributes.wcNode = tokens[i].wcNode;
+      this.screen_.textAttributes.glyphWidth = tokens[i].glyphWidth;
 
       if (this.options_.insertMode) {
           this.screen_.insertString(tokens[i].str);
       } else {
         this.screen_.overwriteString(tokens[i].str);
       }
-      this.screen_.textAttributes.wcNode = false;
     }
+    this.screen_.textAttributes.wcNode = false;
+    this.screen_.textAttributes.glyphWidth = undefined;
 
     this.screen_.maybeClipCurrentRow();
     startOffset += count;
