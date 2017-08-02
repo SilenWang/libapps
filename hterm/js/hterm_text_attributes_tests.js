@@ -10,6 +10,11 @@
 
 describe('hterm_text_attributes_tests.js', () => {
 
+hterm.TextAttributes.Tests.prototype.preamble = function(result, cx) {
+  this.fontMetrics = new hterm.TextAttributes.FontMetrics(cx.window.document);
+  this.fontMetrics.setFontFamily('monospace');
+};
+
 /**
  * Make sure isDefault works sanely.
  */
@@ -292,7 +297,7 @@ it('reset-color', () => {
 it('splitWidecharString-ascii', () => {
   var text = 'abcdefghijklmn';
 
-  var actual = hterm.TextAttributes.splitWidecharString(text);
+  var actual = hterm.TextAttributes.splitWidecharString(text, this.fontMetrics);
   assert.equal(actual.length, 1, "Normal text shouldn't be split.");
   assert.equal(actual[0].str, text,
                "The text doesn't have enough content.");
@@ -302,7 +307,7 @@ it('splitWidecharString-ascii', () => {
 it('splitWidecharString-wide', () => {
   var text = 'abcd\u3041\u3042def\u3043ghi';
 
-  var actual = hterm.TextAttributes.splitWidecharString(text);
+  var actual = hterm.TextAttributes.splitWidecharString(text, this.fontMetrics);
   assert.equal(actual.length, 6, 'Failed to split wide chars.');
   assert.equal(actual[0].str, 'abcd',
                'Failed to obtain the first segment');
@@ -327,7 +332,7 @@ it('splitWidecharString-wide', () => {
 it('splitWidecharString-surrogates', () => {
   var text = 'abc\uD834\uDD00\uD842\uDD9D';
 
-  var actual = hterm.TextAttributes.splitWidecharString(text);
+  var actual = hterm.TextAttributes.splitWidecharString(text, this.fontMetrics);
   assert.equal(actual.length, 2, 'Failed to split surrogate pairs.');
   assert.equal(actual[0].str, 'abc\uD834\uDD00',
                'Failed to obtain the first segment');
@@ -341,7 +346,7 @@ it('splitWidecharString-surrogates', () => {
 it('splitWidecharString-ccs', () => {
   var text = 'xA\u030Ax';
 
-  var actual = hterm.TextAttributes.splitWidecharString(text);
+  var actual = hterm.TextAttributes.splitWidecharString(text, this.fontMetrics);
   assert.equal(actual.length, 1, 'Failed to split combining sequences.');
   assert.equal(actual[0].str, text);
 });
