@@ -449,7 +449,7 @@ hterm.TextAttributes.splitWidecharString = function(str) {
   for (var i = 0; i < str.length;) {
     var c = str.codePointAt(i);
     var increment = (c <= 0xffff) ? 1 : 2;
-    if (c < 128 || lib.wc.charWidth(c) == 1) {
+    if (c < 128 || lib.wc.charWidth(c) <= 1) {
       length += increment;
     } else {
       if (length) {
