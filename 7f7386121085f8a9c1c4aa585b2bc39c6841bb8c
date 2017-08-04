@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "969ee287_62f0277f",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-08-04T02:19:01Z",
+      "side": 1,
+      "message": "Given the arg string \"-- hi\" this results in argv.arguments being initialized here as [\"\"]\n\nIs the empty string going to be a problem?",
+      "range": {
+        "startLine": 740,
+        "startChar": 8,
+        "endLine": 740,
+        "endChar": 75
+      },
+      "revId": "7f7386121085f8a9c1c4aa585b2bc39c6841bb8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
