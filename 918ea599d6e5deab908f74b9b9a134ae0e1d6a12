@@ -22,6 +22,30 @@
       "revId": "918ea599d6e5deab908f74b9b9a134ae0e1d6a12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94865c30_87718de0",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-09T18:41:00Z",
+      "side": 1,
+      "message": "i couldn\u0027t come up with a method that didn\u0027t involve maintaining state, or probing the limit (like starting at 1 and counting up until we got a missing error message), or doing a loop between two large regions and exiting only once we got a hit.\n\nhardcoding the current tip limit didn\u0027t seem as bad :/.",
+      "parentUuid": "c12b745a_b60d18e5",
+      "range": {
+        "startLine": 377,
+        "startChar": 3,
+        "endLine": 377,
+        "endChar": 0
+      },
+      "revId": "918ea599d6e5deab908f74b9b9a134ae0e1d6a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
