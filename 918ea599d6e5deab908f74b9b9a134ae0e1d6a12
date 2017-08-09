@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "55168fee_b8a7df8c",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1002815
+      },
+      "writtenOn": "2017-08-09T22:48:01Z",
+      "side": 1,
+      "message": "Only display when on CrOS? Also, no link to show how? Might be bit terse as is.",
+      "range": {
+        "startLine": 356,
+        "startChar": 14,
+        "endLine": 356,
+        "endChar": 34
+      },
+      "revId": "918ea599d6e5deab908f74b9b9a134ae0e1d6a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf48dffa_92365155",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1002815
+      },
+      "writtenOn": "2017-08-09T22:48:01Z",
+      "side": 1,
+      "message": "this one is missing a link?",
+      "range": {
+        "startLine": 364,
+        "startChar": 95,
+        "endLine": 364,
+        "endChar": 96
+      },
+      "revId": "918ea599d6e5deab908f74b9b9a134ae0e1d6a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c12b745a_b60d18e5",
         "filename": "nassh/_locales/en/messages.json",
         "patchSetId": 1
