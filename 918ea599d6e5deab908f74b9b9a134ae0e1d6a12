@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c12b745a_b60d18e5",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-08-09T17:15:50Z",
+      "side": 1,
+      "message": "It\u0027s a shame that we can\u0027t put a comment in JSON noting that additional tip indices need to be accounted in the randomInt call.",
+      "range": {
+        "startLine": 377,
+        "startChar": 3,
+        "endLine": 377,
+        "endChar": 0
+      },
+      "revId": "918ea599d6e5deab908f74b9b9a134ae0e1d6a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
