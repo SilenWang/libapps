@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "00608588_466288d5",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-09T23:21:29Z",
+      "side": 1,
+      "message": "i debated doing OS-specific tips, but it\u0027d require more code to pull it off that i didn\u0027t feel like writing, and it wouldn\u0027t help for the opposite case -- blacklisting tips on some OS\u0027s (think Ctrl-Click on non-macOS).\n\nso in the end, the complexity-vs-user-not-for-all-users trade off was \"let them wish they had a Chromebook\" :).\n\nthere currently isn\u0027t any documentation for how to do this.  you just have to notice the connection manager offers a \"SFTP Mount\" button.  maybe i\u0027ll try to wordsmith that in.",
+      "parentUuid": "55168fee_b8a7df8c",
+      "range": {
+        "startLine": 356,
+        "startChar": 14,
+        "endLine": 356,
+        "endChar": 34
+      },
+      "revId": "918ea599d6e5deab908f74b9b9a134ae0e1d6a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cf48dffa_92365155",
         "filename": "nassh/_locales/en/messages.json",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-09T22:48:01Z",
       "side": 1,
       "message": "this one is missing a link?",
+      "range": {
+        "startLine": 364,
+        "startChar": 95,
+        "endLine": 364,
+        "endChar": 96
+      },
+      "revId": "918ea599d6e5deab908f74b9b9a134ae0e1d6a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb43d867_ee3ddee3",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-09T23:21:29Z",
+      "side": 1,
+      "message": "the only docs we offer for SGR are a bit terse:\nhttps://chromium.googlesource.com/apps/libapps/+/master/hterm/doc/ControlSequences.md#SGR\n\ni was hoping to not duplicate/write docs that are general terminal features, but i guess if i want to show this to users i can try making something better.",
+      "parentUuid": "cf48dffa_92365155",
       "range": {
         "startLine": 364,
         "startChar": 95,
