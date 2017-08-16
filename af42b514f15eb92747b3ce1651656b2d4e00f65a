@@ -22,6 +22,30 @@
       "revId": "af42b514f15eb92747b3ce1651656b2d4e00f65a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "555b3390_2819baf8",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-16T19:08:08Z",
+      "side": 1,
+      "message": "i certainly cannot disagree :).  all of the code in this func is hairy though, and i\u0027d like to not mess with it too much w/out lots of unittests and edge cases.",
+      "parentUuid": "39c2fe5e_152b3700",
+      "range": {
+        "startLine": 505,
+        "startChar": 14,
+        "endLine": 507,
+        "endChar": 41
+      },
+      "revId": "af42b514f15eb92747b3ce1651656b2d4e00f65a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
