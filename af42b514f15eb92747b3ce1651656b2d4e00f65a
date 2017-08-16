@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39c2fe5e_152b3700",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-08-16T16:41:17Z",
+      "side": 1,
+      "message": "if true or (not true or (not true\n\nAGH\n\nI don\u0027t claim to understand the conditional enough to suggest a clearer structure, but this is tough to read.",
+      "range": {
+        "startLine": 505,
+        "startChar": 14,
+        "endLine": 507,
+        "endChar": 41
+      },
+      "revId": "af42b514f15eb92747b3ce1651656b2d4e00f65a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
