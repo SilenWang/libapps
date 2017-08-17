@@ -505,50 +505,80 @@ hterm.TextAttributes.nodeSubstring = function(node, start, end) {
  *     only ASCII content, its asciiNode property is set to true.
  */
 hterm.TextAttributes.splitWidecharString = function(str) {
-  var rv = [];
-  var base = 0, length = 0, wcStrWidth = 0, wcCharWidth;
-  var asciiNode = true;
+  // Optimize for printable ASCII.  This should only take ~1ms/MB, but cuts out
+  // 40ms+/MB when true.  If we're dealing with UTF8, then it's already slow.
+  if (/^[\x20-\x7e]*$/.test(str)) {
+    return [{
+      str: str,
+      wcNode: false,
+      asciiNode: true,
+      wcStrWidth: str.length,
+    }];
+  }
 
-  for (var i = 0; i < str.length;) {
-    var c = str.codePointAt(i);
-    var increment;
-    if (c < 128) {
+  var rv = [];
+  var it, base, start, end, slice;
+  var wcStrWidth, wcCharWidth;
+  var asciiNode;
+
+  // Iterate over each grapheme and merge them together in runs of similar
+  // strings.  We want to keep narrow and wide characters separate.
+  it = new lib.intl.breakIterator();
+  it.adoptText(str);
+  base = start = it.first();
+  wcStrWidth = 0;
+  asciiNode = true;
+  while (true) {
+    end = it.next();
+    if (end == -1)
+      break;
+
+    // Optimize for printable ASCII.
+    const c = str.codePointAt(start);
+    if (c >= 0x20 && c < 0x7f) {
+      // We'll pick this up next loop.
       wcStrWidth += 1;
-      length += 1;
-      increment = 1;
     } else {
-      increment = (c <= 0xffff) ? 1 : 2;
       wcCharWidth = lib.wc.charWidth(c);
       if (wcCharWidth <= 1) {
-        wcStrWidth += wcCharWidth;
-        length += increment;
+        // We'll pick this up next loop.
         asciiNode = false;
+        wcStrWidth += wcCharWidth;
       } else {
-        if (length) {
+        // We've got a wide character now.  It needs its own segment.
+
+        if (base != start) {
+          // If we had any chars before this point, push it out.
           rv.push({
-            str: str.substr(base, length),
+            str: str.slice(base, start),
+            wcNode: false,
             asciiNode: asciiNode,
             wcStrWidth: wcStrWidth,
           });
           asciiNode = true;
           wcStrWidth = 0;
         }
+
+        // Push the wide character by itself.
+        slice = str.slice(start, end),
         rv.push({
-          str: str.substr(i, increment),
+          str: slice,
           wcNode: true,
           asciiNode: false,
-          wcStrWidth: 2,
-        });
-        base = i + increment;
-        length = 0;
+          wcStrWidth: wcCharWidth,
+        })
+        base = end;
       }
     }
-    i += increment;
+
+    start = end;
   }
 
-  if (length) {
+  // If we had anything left after the loop above, push what's left.
+  if (base != start) {
     rv.push({
-      str: str.substr(base, length),
+      str: str.slice(base, start),
+      wcNode: false,
       asciiNode: asciiNode,
       wcStrWidth: wcStrWidth,
     });
