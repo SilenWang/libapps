@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "299c17e8_5d5a1208",
+        "filename": "libdot/js/lib_polyfill.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:17:18Z",
+      "side": 1,
+      "message": "these vars pollute the global object.  you\u0027ll want to put to declare a lib.polyfill \u003d {} at the top of this file and then put these helpers in there.",
+      "revId": "c78b83fd30d0055d6ca63b8eaf2d1929be1e7883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea4fa814_52242926",
+        "filename": "libdot/js/lib_polyfill.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:17:18Z",
+      "side": 1,
+      "message": "this one i don\u0027t think is useful to split out.  just inline it below",
+      "revId": "c78b83fd30d0055d6ca63b8eaf2d1929be1e7883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f32865e2_ed96f483",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:17:18Z",
+      "side": 1,
+      "message": "you could name this \"io\" to make it simpler",
+      "range": {
+        "startLine": 229,
+        "startChar": 8,
+        "endLine": 229,
+        "endChar": 17
+      },
+      "revId": "c78b83fd30d0055d6ca63b8eaf2d1929be1e7883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "531b1ae1_f69ef05c",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:17:18Z",
+      "side": 1,
+      "message": "should we support pasting of text ?\n\ni think you can do that with:\n\n  requestIO.io.sendString \u003d (string) \u003d\u003e input +\u003d string;",
+      "revId": "c78b83fd30d0055d6ca63b8eaf2d1929be1e7883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc68eb73_9c189a0b",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:17:18Z",
+      "side": 1,
+      "message": "prefer to write \\r",
+      "revId": "c78b83fd30d0055d6ca63b8eaf2d1929be1e7883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e34bb7c3_2e2d8cb0",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:17:18Z",
+      "side": 1,
+      "message": "prefer to write \\b",
+      "revId": "c78b83fd30d0055d6ca63b8eaf2d1929be1e7883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4ff1e56_e0aabb47",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:17:18Z",
+      "side": 1,
+      "message": "prefer to put a break after this",
+      "revId": "c78b83fd30d0055d6ca63b8eaf2d1929be1e7883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2b6c35d_2995a8a7",
+        "filename": "nassh/js/nassh_agent_message.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:17:18Z",
+      "side": 1,
+      "message": "our jsdoc style omits the - between the var name and the description",
+      "revId": "c78b83fd30d0055d6ca63b8eaf2d1929be1e7883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b9ae3c1_1031c639",
+        "filename": "nassh/js/nassh_agent_message.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:17:18Z",
+      "side": 1,
+      "message": "use ${uint32} in the error message ?",
+      "revId": "c78b83fd30d0055d6ca63b8eaf2d1929be1e7883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
