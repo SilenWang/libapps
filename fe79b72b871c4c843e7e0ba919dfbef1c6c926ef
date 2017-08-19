@@ -1,0 +1,435 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbe2e0b3_7575504e",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "\"backend\" is redundant here, so you can use \"GSC\" to keep the name a bit shorter",
+      "range": {
+        "startLine": 21,
+        "startChar": 21,
+        "endLine": 21,
+        "endChar": 31
+      },
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "569ddad9_eb0e1268",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "so i guess the life-cycle of this agent is per-runtime, not per-object.  might be worth noting in the @fileoverview as normally we strive for per-object",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb8a79c0_0a9adaaf",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "jsdoc comments should usually have a single line, then a blank line, then the main body of text\n\n /**\n  * Retrieve .....\n  *\n  * If the ......",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1973ac2c_7ef7887e",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "we write:\n\n // TODO: ...\n\nperiod at the end",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d22f0981_2ae153fd",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "period at the end",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8ebcd4c_2b2400a2",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "blank line after this",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b373c7c_4f2cb183",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "blank line",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a4dc593_64b5cb63",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "period at the end",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c71a3f8_963a0107",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "should be lined up with the ( above\n\n throw new Error(`........` +\n                 `.......);",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d96b0a7d_14da0033",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "TODO",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25e87d1a_11e3d690",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "period at the end",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b66e8878_9418a384",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "is 1 second too short ?  if the system is loaded, don\u0027t we run the risk of timeouts ?\n\nif the app doesn\u0027t exist, won\u0027t we get an error right away ?  so what is the timeout good for (at least having a low one) ?",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e5ce0af_919f1cc5",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "blank line after this",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21d11a0e_d17fba10",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "period at the end",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1464a073_2767664a",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "period at the end",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db9f7dc4_5ebda378",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "i think you want to use lib.f.zpad here instead of the \u00270\u0027 and .substr(-2)",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50f6c7f1_dbb2c299",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "when wrapping arg lists, they have to stay at the same indentation.  so you\u0027d write:\n\n asldjf.asdf.asdjf.foo(arg1, arg2,\n                       arg3, arg4);\n\nor:\n\n asldjf.asdf.asdjf.foo(\n     arg1, arg2, arg3, arg4);",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "852066d7_6ba83bab",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "for the sake of shorter names, i think \"SCM\" is permitable here.  up to you.",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e093a055_b71073ff",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "hanging indent here needs adjustment too",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c9165da_b79a470a",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "align with the ( above",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb2c2c88_da3c9b61",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "blank line after this",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f2f859b_3c177555",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "period at the end",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa1e336d_1f2681d2",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "indent incorrect",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d65d3e6a_f0b506cb",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "hanging indent incorrect",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48e3301e_80df317e",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-19T17:48:45Z",
+      "side": 1,
+      "message": "blank line after this",
+      "revId": "fe79b72b871c4c843e7e0ba919dfbef1c6c926ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
