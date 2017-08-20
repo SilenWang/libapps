@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9aa49859_dd188ba6",
+        "filename": "libdot/js/lib_polyfill.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-08-20T00:46:52Z",
+      "side": 1,
+      "message": "I think that const behaves differently than var here: the variables are confined to the scope of the if and don\u0027t get hoisted.",
+      "parentUuid": "299c17e8_5d5a1208",
+      "revId": "c78b83fd30d0055d6ca63b8eaf2d1929be1e7883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea4fa814_52242926",
         "filename": "libdot/js/lib_polyfill.js",
         "patchSetId": 11
@@ -33,6 +51,24 @@
       "revId": "c78b83fd30d0055d6ca63b8eaf2d1929be1e7883",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01cde7c0_cafd1e0f",
+        "filename": "libdot/js/lib_polyfill.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-08-20T00:46:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea4fa814_52242926",
+      "revId": "c78b83fd30d0055d6ca63b8eaf2d1929be1e7883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "51e80a37_49665fc8",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-08-20T00:46:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f32865e2_ed96f483",
+      "range": {
+        "startLine": 229,
+        "startChar": 8,
+        "endLine": 229,
+        "endChar": 17
+      },
+      "revId": "c78b83fd30d0055d6ca63b8eaf2d1929be1e7883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "531b1ae1_f69ef05c",
         "filename": "nassh/js/nassh_agent.js",
         "patchSetId": 11
@@ -73,6 +133,24 @@
       "revId": "c78b83fd30d0055d6ca63b8eaf2d1929be1e7883",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4a83234_bb45bd2d",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-08-20T00:46:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "531b1ae1_f69ef05c",
+      "revId": "c78b83fd30d0055d6ca63b8eaf2d1929be1e7883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "b70c25a3_257d9611",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-08-20T00:46:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc68eb73_9c189a0b",
+      "revId": "c78b83fd30d0055d6ca63b8eaf2d1929be1e7883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e34bb7c3_2e2d8cb0",
         "filename": "nassh/js/nassh_agent.js",
         "patchSetId": 11
@@ -107,6 +203,24 @@
       "revId": "c78b83fd30d0055d6ca63b8eaf2d1929be1e7883",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afd6ac80_cd94a69c",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-08-20T00:46:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e34bb7c3_2e2d8cb0",
+      "revId": "c78b83fd30d0055d6ca63b8eaf2d1929be1e7883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "d31120b6_9b45aaa2",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-08-20T00:46:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4ff1e56_e0aabb47",
+      "revId": "c78b83fd30d0055d6ca63b8eaf2d1929be1e7883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2b6c35d_2995a8a7",
         "filename": "nassh/js/nassh_agent_message.js",
         "patchSetId": 11
@@ -144,6 +276,24 @@
     },
     {
       "key": {
+        "uuid": "c8f30ef1_231e65d1",
+        "filename": "nassh/js/nassh_agent_message.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-08-20T00:46:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2b6c35d_2995a8a7",
+      "revId": "c78b83fd30d0055d6ca63b8eaf2d1929be1e7883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b9ae3c1_1031c639",
         "filename": "nassh/js/nassh_agent_message.js",
         "patchSetId": 11
@@ -158,6 +308,24 @@
       "revId": "c78b83fd30d0055d6ca63b8eaf2d1929be1e7883",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52b0fd8f_8d17a23c",
+        "filename": "nassh/js/nassh_agent_message.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-08-20T00:46:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b9ae3c1_1031c639",
+      "revId": "c78b83fd30d0055d6ca63b8eaf2d1929be1e7883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
