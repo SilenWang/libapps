@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e4ce85b_b6054040",
+        "filename": "ssh_client/cpplint.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-08-21T18:31:08Z",
+      "side": 1,
+      "message": "This only works if I invoke as \"/path/to/cpplint.sh\" right?\n\nWhy aren\u0027t we using the other idiom established in this repo? That being: $(dirname -- \"$0\")",
+      "range": {
+        "startLine": 8,
+        "startChar": 5,
+        "endLine": 8,
+        "endChar": 12
+      },
+      "revId": "8fb2c283fa9dbceb975d7525418739f2b4937a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5732c860_3e898465",
+        "filename": "ssh_client/cpplint.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-08-21T18:31:08Z",
+      "side": 1,
+      "message": "Of course, another shell trick I didn\u0027t know",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "8fb2c283fa9dbceb975d7525418739f2b4937a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
