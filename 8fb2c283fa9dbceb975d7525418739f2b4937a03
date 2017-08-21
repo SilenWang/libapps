@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "05020695_b85c81d1",
+        "filename": "ssh_client/cpplint.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-21T19:07:55Z",
+      "side": 1,
+      "message": "this whole script sucks.  it was something i hacked locally a long time ago and only now thought about adding.  lemme rewrite it using the same style we have in other scripts.",
+      "parentUuid": "7e4ce85b_b6054040",
+      "range": {
+        "startLine": 8,
+        "startChar": 5,
+        "endLine": 8,
+        "endChar": 12
+      },
+      "revId": "8fb2c283fa9dbceb975d7525418739f2b4937a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5732c860_3e898465",
         "filename": "ssh_client/cpplint.sh",
         "patchSetId": 1
