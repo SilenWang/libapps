@@ -22,6 +22,30 @@
       "revId": "437dc4161faf0bb5ef8a090000e094ac361a65a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3334333_b44e1dcf",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1674,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-22T17:22:08Z",
+      "side": 1,
+      "message": "there isn\u0027t a test case.  considering the semi-undefined behavior, i wasn\u0027t thinking i\u0027d add one, but i should to make sure we don\u0027t inadvertently regress.  i\u0027ll make it clear in the test that we have some flexibility in expected output in case we do change in someway.",
+      "parentUuid": "1dedfa71_9d8d7ed5",
+      "range": {
+        "startLine": 1674,
+        "startChar": 20,
+        "endLine": 1674,
+        "endChar": 69
+      },
+      "revId": "437dc4161faf0bb5ef8a090000e094ac361a65a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
