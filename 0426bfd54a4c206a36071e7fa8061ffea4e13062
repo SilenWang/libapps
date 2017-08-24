@@ -22,6 +22,30 @@
       "revId": "0426bfd54a4c206a36071e7fa8061ffea4e13062",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93855d1f_02e524dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-24T18:24:05Z",
+      "side": 1,
+      "message": "i actually found a linux screen capture program and ran it at 60fps with a few reloads to make sure i wasn\u0027t just making crap up ;).  i could not detect any frames that were white due to the html rendering pipeline [*].\n\n[*] i qualify this because the screen still does flash white, but it\u0027s out of my hands -- when Chrome launches an \"app\", it creates a generic new window that is fully white, and then initializes it with the app\u0027s code.\n\nthe end result is that, at least to my recording and my perception, the white flash is half as long or less, and seems to only show up on the initial window load.  for reconnects/refreshes, or for loading more windows, there is no white flash, or it\u0027s significantly reduced.\n\nreally i just hate loading Secure Shell at nite because the white flashes make me cringe ;).",
+      "parentUuid": "9acae3e6_31fc5fd5",
+      "range": {
+        "startLine": 9,
+        "startChar": 22,
+        "endLine": 9,
+        "endChar": 71
+      },
+      "revId": "0426bfd54a4c206a36071e7fa8061ffea4e13062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
