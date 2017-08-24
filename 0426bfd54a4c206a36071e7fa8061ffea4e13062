@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9acae3e6_31fc5fd5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-08-24T17:57:35Z",
+      "side": 1,
+      "message": "Won\u0027t this still happen until the CSS is loaded? 🤔",
+      "range": {
+        "startLine": 9,
+        "startChar": 22,
+        "endLine": 9,
+        "endChar": 71
+      },
+      "revId": "0426bfd54a4c206a36071e7fa8061ffea4e13062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
