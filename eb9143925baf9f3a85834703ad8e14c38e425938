@@ -16,6 +16,24 @@
       "revId": "eb9143925baf9f3a85834703ad8e14c38e425938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce19db17_537d9097",
+        "filename": "nassh/js/nassh_agent_message_tests.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-08-24T18:39:43Z",
+      "side": 1,
+      "message": "Yes, the formatter (and the style guide) prefer breaking before the arguments, which then forces a hanging indent. \nShould I disregard the style guide here in favor of a consistent indentation? The only other option that comes to my mind would be to choose shorter names for the tests or define a file-level shorthand for \"nassh.agent.Message.Tests\". What would you recommend?",
+      "parentUuid": "c52a0850_4a9f7068",
+      "revId": "eb9143925baf9f3a85834703ad8e14c38e425938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "6c64d573_57bbd0a0",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-08-24T18:39:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e66538db_b2f54ac7",
+      "revId": "329793f056669cffdaf48d69fbb14aa9d5e8489a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfd7e339_c15e5c8e",
         "filename": "nassh/js/nassh_agent.js",
         "patchSetId": 15
