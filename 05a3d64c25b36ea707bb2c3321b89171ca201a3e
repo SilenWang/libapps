@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82e40740_94321656",
+        "filename": "libdot/js/lib_array.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-24T01:52:49Z",
+      "side": 1,
+      "message": "we don\u0027t want to one line if statements.  i know the google style guide says it\u0027s OK, but i\u0027m updating our local one to say don\u0027t :).",
+      "revId": "05a3d64c25b36ea707bb2c3321b89171ca201a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
