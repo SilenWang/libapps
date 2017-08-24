@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "83697c7a_e1eb57c0",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-08-24T18:03:09Z",
+      "side": 1,
+      "message": "If you don\u0027t think that this is a big step in the wrong direction, I would prefer to use this style since it can be produced automatically using \u0027clang-format -style\u003dGoogle\u0027 and requires no manual tweaking. \nI actually also like that it aggressively wraps method chains, which makes it easier to track the control flow through anonymous methods.",
+      "parentUuid": "edd98038_183d9e34",
+      "revId": "329793f056669cffdaf48d69fbb14aa9d5e8489a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bfd7e339_c15e5c8e",
         "filename": "nassh/js/nassh_agent.js",
         "patchSetId": 15
@@ -33,6 +51,24 @@
       "revId": "329793f056669cffdaf48d69fbb14aa9d5e8489a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa7d56da_76a86b2a",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-08-24T18:03:09Z",
+      "side": 1,
+      "message": "see above",
+      "parentUuid": "bfd7e339_c15e5c8e",
+      "revId": "329793f056669cffdaf48d69fbb14aa9d5e8489a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2575c137_fe2e33a7",
+        "filename": "nassh/js/nassh_stream_sshagent.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-08-24T18:03:09Z",
+      "side": 1,
+      "message": "see above",
+      "parentUuid": "5780353f_859b76a6",
+      "revId": "329793f056669cffdaf48d69fbb14aa9d5e8489a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc1b1e65_aa4129e7",
         "filename": "nassh/js/nassh_tests.js",
         "patchSetId": 15
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "19efcb9e_8faac845",
+        "filename": "nassh/js/nassh_tests.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-08-24T18:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc1b1e65_aa4129e7",
+      "revId": "329793f056669cffdaf48d69fbb14aa9d5e8489a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e858a79_62253d5c",
         "filename": "nassh/js/nassh_tests.js",
         "patchSetId": 15
@@ -84,6 +156,24 @@
       "revId": "329793f056669cffdaf48d69fbb14aa9d5e8489a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf7aeb36_8e984ffa",
+        "filename": "nassh/js/nassh_tests.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-08-24T18:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e858a79_62253d5c",
+      "revId": "329793f056669cffdaf48d69fbb14aa9d5e8489a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
