@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "569dba66_2f4955fc",
+        "filename": "nassh/doc/options.md",
+        "patchSetId": 17
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-24T18:31:31Z",
+      "side": 1,
+      "message": "should we keep this list sorted alphabetically ?  i\u0027m not sure trying to maintain any hand sorting would gain us anything ?\n\n\u003c/adhd\u003e",
+      "revId": "66a268713901665658f46fd836e868e4833acac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ab0c5f6_632aef5c",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-24T18:31:31Z",
+      "side": 1,
+      "message": "how come some of these arrays are one-element-per-line and others are packed like this ?  in this case, seems like packing them all like this one is preferable as the content of the array is \"unreadable\" to humans, and it\u0027s going to remain a constant.",
+      "revId": "66a268713901665658f46fd836e868e4833acac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
