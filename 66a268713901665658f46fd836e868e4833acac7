@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "a28f0c40_875b651a",
+        "filename": "nassh/doc/options.md",
+        "patchSetId": 17
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-08-24T19:04:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e3cf72a_2200121c",
+      "revId": "66a268713901665658f46fd836e868e4833acac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ab0c5f6_632aef5c",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 17
@@ -87,6 +105,24 @@
       "revId": "66a268713901665658f46fd836e868e4833acac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9de1a8c8_6f8373e3",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-08-24T19:04:01Z",
+      "side": 1,
+      "message": "Done. I have also added // clang-format comments.",
+      "parentUuid": "da31cbb5_bc0cac98",
+      "revId": "66a268713901665658f46fd836e868e4833acac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
