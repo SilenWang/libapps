@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1dd51177_89e557a3",
+        "filename": "libdot/js/lib_polyfill.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-24T17:25:38Z",
+      "side": 1,
+      "message": "ah, you\u0027re right.  i\u0027m used to func scope only being the useful thing.",
+      "parentUuid": "9aa49859_dd188ba6",
+      "revId": "c78b83fd30d0055d6ca63b8eaf2d1929be1e7883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea4fa814_52242926",
         "filename": "libdot/js/lib_polyfill.js",
         "patchSetId": 11

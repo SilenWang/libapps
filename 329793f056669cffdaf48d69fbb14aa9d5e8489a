@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "edd98038_183d9e34",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-24T17:25:38Z",
+      "side": 1,
+      "message": "the way you had written this before (in PS11) was OK",
+      "revId": "329793f056669cffdaf48d69fbb14aa9d5e8489a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfd7e339_c15e5c8e",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-24T17:25:38Z",
+      "side": 1,
+      "message": "same here about style -- PS11 was OK",
+      "revId": "329793f056669cffdaf48d69fbb14aa9d5e8489a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5780353f_859b76a6",
+        "filename": "nassh/js/nassh_stream_sshagent.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-24T17:25:38Z",
+      "side": 1,
+      "message": "same here ... PS11 style was better imo",
+      "revId": "329793f056669cffdaf48d69fbb14aa9d5e8489a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc1b1e65_aa4129e7",
+        "filename": "nassh/js/nassh_tests.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-24T17:25:38Z",
+      "side": 1,
+      "message": "nassh_tests.js is just for nassh.js.  we put file-specific tests into a corresponding _tests.js file.  i.e. you\u0027ll want to create new nassh_agent_message_tests.js and nassh_agent_message_types_tests.js files.\n\nonce it\u0027s split up, you don\u0027t need to use the full name like this anymore ... you can just call it \u0027rawMessage\u0027.",
+      "revId": "329793f056669cffdaf48d69fbb14aa9d5e8489a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e858a79_62253d5c",
+        "filename": "nassh/js/nassh_tests.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-24T17:25:38Z",
+      "side": 1,
+      "message": "we\u0027ll prob want a sep test for each variant like this so a single test doesn\u0027t get too large",
+      "revId": "329793f056669cffdaf48d69fbb14aa9d5e8489a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
