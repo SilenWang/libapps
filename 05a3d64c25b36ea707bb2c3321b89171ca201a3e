@@ -16,6 +16,24 @@
       "revId": "05a3d64c25b36ea707bb2c3321b89171ca201a3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d683c9fe_ec4601ef",
+        "filename": "libdot/js/lib_array.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-08-24T07:05:33Z",
+      "side": 1,
+      "message": "Okay, I am now using braces and multi-line formatting with all ifs (hopefully). This should be in line with both our and the general style guide.",
+      "parentUuid": "82e40740_94321656",
+      "revId": "05a3d64c25b36ea707bb2c3321b89171ca201a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
