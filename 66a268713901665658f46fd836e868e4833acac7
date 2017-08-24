@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2e3cf72a_2200121c",
+        "filename": "nassh/doc/options.md",
+        "patchSetId": 17
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-08-24T18:46:26Z",
+      "side": 1,
+      "message": "My idea was to keep the \"real\" backends sorted alphabetically (well, there is only one so far...), but have the \"stub\" backend on top so that its special role becomes apparent.",
+      "parentUuid": "569dba66_2f4955fc",
+      "revId": "66a268713901665658f46fd836e868e4833acac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ab0c5f6_632aef5c",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 17
@@ -30,6 +48,24 @@
       "writtenOn": "2017-08-24T18:31:31Z",
       "side": 1,
       "message": "how come some of these arrays are one-element-per-line and others are packed like this ?  in this case, seems like packing them all like this one is preferable as the content of the array is \"unreadable\" to humans, and it\u0027s going to remain a constant.",
+      "revId": "66a268713901665658f46fd836e868e4833acac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6278d66d_75d84fa5",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-08-24T18:46:26Z",
+      "side": 1,
+      "message": "It seems like clang-format has heuristics in place that pack arrays once they reach \u003e 15 (maybe 16?) elements. I agree that keeping the arrays packed makes more sense here. Is that reason enough to introduce manual style tweaks?",
+      "parentUuid": "3ab0c5f6_632aef5c",
       "revId": "66a268713901665658f46fd836e868e4833acac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
