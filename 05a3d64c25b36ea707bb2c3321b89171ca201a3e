@@ -34,6 +34,24 @@
       "revId": "05a3d64c25b36ea707bb2c3321b89171ca201a3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30bac2a1_128723f3",
+        "filename": "libdot/js/lib_array.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-08-24T13:58:46Z",
+      "side": 1,
+      "message": "that\u0027s fine.  the Chromium style guide says braces may be omitted in cases like this, but we do both in the codebase.  i don\u0027t feel strongly about either method.",
+      "parentUuid": "d683c9fe_ec4601ef",
+      "revId": "05a3d64c25b36ea707bb2c3321b89171ca201a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
