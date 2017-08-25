@@ -467,8 +467,6 @@ hterm.Screen.prototype.insertString = function(str) {
   var cursorNode = this.cursorNode_;
   var cursorNodeText = cursorNode.textContent;
 
-  this.cursorRowNode_.removeAttribute('line-overflow');
-
   // We may alter the width of the string by prepending some missing
   // whitespaces, so we need to record the string width ahead of time.
   var strWidth = lib.wc.strWidth(str);
