@@ -1046,3 +1046,95 @@ it('set-profile', async function() {
 });
 
 });
+
+/**
+ * Make sure lines that are at the limit of the screen don't trigger a wrap.
+ */
+hterm.Terminal.Tests.addTest('no-wrap-lines', function(result, cx) {
+  const line = 'x'.repeat(this.visibleColumnCount);
+  let node;
+
+  this.terminal.interpret(
+      // One short of the width.
+      line.slice(0, -1) + '\r\n' +
+      // Exactly the width, and a newline.
+      line + '\r\n' +
+      // Exactly the width (sans newline).
+      line
+  );
+
+  node = this.terminal.getRowNode(0);
+  result.assertEQ(line.slice(0, -1), node.textContent);
+  result.assertEQ(null, node.getAttribute('line-overflow'));
+
+  node = this.terminal.getRowNode(1);
+  result.assertEQ(line, node.textContent);
+  result.assertEQ(null, node.getAttribute('line-overflow'));
+
+  node = this.terminal.getRowNode(2);
+  result.assertEQ(line, node.textContent);
+  result.assertEQ(null, node.getAttribute('line-overflow'));
+
+  result.pass();
+});
+
+/**
+ * Make sure long wrapped lines are marked as such.
+ */
+hterm.Terminal.Tests.addTest('wrap-long-line-forward', function(result, cx) {
+  const line = 'x'.repeat(this.visibleColumnCount);
+  let node;
+
+  this.terminal.interpret(line.repeat(2) + 'abc');
+
+  node = this.terminal.getRowNode(0);
+  result.assertEQ(line, node.textContent);
+  result.assertEQ('true', node.getAttribute('line-overflow'));
+
+  node = this.terminal.getRowNode(1);
+  result.assertEQ(line, node.textContent);
+  result.assertEQ('true', node.getAttribute('line-overflow'));
+
+  node = this.terminal.getRowNode(2);
+  result.assertEQ('abc', node.textContent);
+  result.assertEQ(null, node.getAttribute('line-overflow'));
+
+  result.pass();
+});
+
+/**
+ * Make sure long wrapped lines are marked as such when updated.
+ * This is how screen displays its scrollback.
+ */
+hterm.Terminal.Tests.addTest('wrap-long-line-update', function(result, cx) {
+  const colCount = this.visibleColumnCount;
+  let node;
+
+  // Move the cursor to the end of the first row, then write a string that
+  // wraps around to the next row to set the overflow flag.
+  this.terminal.screen_.setCursorPosition(0, colCount - 1);
+  this.terminal.interpret('abc');
+
+  node = this.terminal.getRowNode(0);
+  result.assertEQ(lib.f.getWhitespace(colCount - 1) + 'a', node.textContent);
+  result.assertEQ('true', node.getAttribute('line-overflow'));
+
+  node = this.terminal.getRowNode(1);
+  result.assertEQ('bc', node.textContent);
+  result.assertEQ(null, node.getAttribute('line-overflow'));
+
+  // Move back to the first row to update it.
+  this.terminal.screen_.setCursorPosition(0, 0);
+  this.terminal.interpret('xyz');
+
+  node = this.terminal.getRowNode(0);
+  result.assertEQ('xyz' + lib.f.getWhitespace(colCount - 4) + 'a',
+                  node.textContent);
+  result.assertEQ('true', node.getAttribute('line-overflow'));
+
+  node = this.terminal.getRowNode(1);
+  result.assertEQ('bc', node.textContent);
+  result.assertEQ(null, node.getAttribute('line-overflow'));
+
+  result.pass();
+});
