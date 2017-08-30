@@ -633,11 +633,18 @@ hterm.Screen.prototype.overwriteString = function(str, wcwidth = undefined) {
     wcwidth = lib.wc.strWidth(str);
   }
 
+  // TODO: The substr and cursorOffset_ calculation is probably incorrect, but
+  // still works.  Confuses codepoint counting with column width counting.
   if (this.textAttributes.matchesContainer(lib.notNull(this.cursorNode_)) &&
       this.cursorNode_.textContent.substr(this.cursorOffset_) ==
           str) {
     // This overwrite would be a no-op, just move the cursor and return.
     this.cursorOffset_ += wcwidth;
+    if (this.cursorNode_.nextSibling &&
+        this.cursorOffset_ == lib.wc.strWidth(this.cursorNode_.textContent)) {
+      this.cursorNode_ = this.cursorNode_.nextSibling;
+      this.cursorOffset_ = 0;
+    }
     this.cursorPosition.column += wcwidth;
     return;
   }

@@ -1839,6 +1839,7 @@ menuitem:hover {
   --hterm-charsize-width: ${this.scrollPort_.characterSize.width}px;
   --hterm-charsize-height: ${this.scrollPort_.characterSize.height}px;
   --hterm-blink-node-duration: 0.7s;
+  --hterm-cursor-width: 0;
   --hterm-mouse-cursor-default: default;
   --hterm-mouse-cursor-text: text;
   --hterm-mouse-cursor-pointer: pointer;
@@ -1882,6 +1883,7 @@ top: calc(var(--hterm-screen-padding-size) +
     var(--hterm-charsize-height) * var(--hterm-cursor-offset-row));
 display: ${this.options_.cursorVisible ? '' : 'none'};
 width: var(--hterm-charsize-width);
+width: calc(var(--hterm-charsize-width) * var(--hterm-cursor-width));
 height: var(--hterm-charsize-height);
 background-color: var(--hterm-cursor-color);
 border-color: var(--hterm-cursor-color);
@@ -3321,6 +3323,11 @@ hterm.Terminal.prototype.syncCursorPosition_ = function() {
       `${cursorRowIndex - topRowIndex} + ` +
       `${this.scrollPort_.visibleRowTopMargin}px`);
   this.setCssVar('cursor-offset-col', this.screen_.cursorPosition.column);
+
+  if (this.screen_.cursorNode_.wcNode && this.screen_.cursorOffset_ < 2)
+    this.setCssVar('cursor-width', '2');
+  else
+    this.setCssVar('cursor-width', '1');
 
   this.cursorNode_.setAttribute('title',
                                 '(' + this.screen_.cursorPosition.column +
