@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77a61922_530d42f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-08-31T11:27:26Z",
+      "side": 1,
+      "message": "nit: s/GSCBackend/GSC/",
+      "range": {
+        "startLine": 28,
+        "startChar": 23,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "8bf9da84fe05896c66d4ac5096d4188d02756b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8d795e1_80b2ca5d",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-08-31T11:27:26Z",
+      "side": 1,
+      "message": "nit: The indentation lacks one more space.",
+      "range": {
+        "startLine": 594,
+        "startChar": 22,
+        "endLine": 594,
+        "endChar": 23
+      },
+      "revId": "8bf9da84fe05896c66d4ac5096d4188d02756b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a2d46ac_63354f58",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-08-31T11:27:26Z",
+      "side": 1,
+      "message": "nit: Seems like this needs an update to the current signature of getData_.",
+      "range": {
+        "startLine": 1032,
+        "startChar": 22,
+        "endLine": 1032,
+        "endChar": 33
+      },
+      "revId": "8bf9da84fe05896c66d4ac5096d4188d02756b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "351386e3_aed95191",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-08-31T11:27:26Z",
+      "side": 1,
+      "message": "nit: Shouldn\u0027t it be s/getData_/execute_/?",
+      "range": {
+        "startLine": 1056,
+        "startChar": 37,
+        "endLine": 1056,
+        "endChar": 58
+      },
+      "revId": "8bf9da84fe05896c66d4ac5096d4188d02756b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a088ecbd_9a5e7aca",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-08-31T11:27:26Z",
+      "side": 1,
+      "message": "nit: Looks like it\u0027s nassh.agent.backends.GSC.StatusBytes now.",
+      "range": {
+        "startLine": 1058,
+        "startChar": 44,
+        "endLine": 1058,
+        "endChar": 59
+      },
+      "revId": "8bf9da84fe05896c66d4ac5096d4188d02756b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46a5436b_1c77dcb3",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-08-31T11:27:26Z",
+      "side": 1,
+      "message": "nit: I\u0027m not closely familiar with the smart card protocol, but is it always enough to do only *one* additional request?",
+      "range": {
+        "startLine": 1072,
+        "startChar": 26,
+        "endLine": 1073,
+        "endChar": 68
+      },
+      "revId": "8bf9da84fe05896c66d4ac5096d4188d02756b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf7dee28_83817a48",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-08-31T11:27:26Z",
+      "side": 1,
+      "message": "nit: Does it make sense to duplicate this check after the \"switch\" statement? The switch contains some asynchronous code, therefore it\u0027s theoretically possible that |this.appletSelected_| was modified before this function reached the assignment to it.",
+      "range": {
+        "startLine": 1100,
+        "startChar": 2,
+        "endLine": 1100,
+        "endChar": 30
+      },
+      "revId": "8bf9da84fe05896c66d4ac5096d4188d02756b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f767079f_55fc2fe9",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-08-31T11:27:26Z",
+      "side": 1,
+      "message": "nit: Would it help to include the error value too?",
+      "range": {
+        "startLine": 1233,
+        "startChar": 59,
+        "endLine": 1233,
+        "endChar": 65
+      },
+      "revId": "8bf9da84fe05896c66d4ac5096d4188d02756b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
