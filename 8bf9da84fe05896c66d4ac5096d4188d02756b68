@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "30755ef5_aacd59f6",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-08-31T14:05:13Z",
+      "side": 1,
+      "message": "Oh, my bad. I think I figured out this in the previous iterations, but have forgotten again :)\nMaybe leave a short comment that hints about the recursive processing here?",
+      "parentUuid": "6dba7ece_7a6701b0",
+      "range": {
+        "startLine": 1072,
+        "startChar": 26,
+        "endLine": 1073,
+        "endChar": 68
+      },
+      "revId": "8bf9da84fe05896c66d4ac5096d4188d02756b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cf7dee28_83817a48",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 19
