@@ -17,8 +17,8 @@
  * An SSH agent backend that uses the Google Smart Card Connector library to
  * perform SSH authentication using private keys stored on smart cards.
  *
- * @param {!nassh.agent.Agent.UserIO} userIO Used to prompt the user for the
- *     smart card PIN.
+ * @param {!nassh.agent.Agent.UserIO} userIO Reference to object with terminal
+ *     IO functions.
  * @constructor
  * @implements nassh.agent.Backend
  */
@@ -150,7 +150,14 @@ nassh.agent.backends.GSC.BYTES_SSH_RSA =
  *     initialization succeeded; a rejecting Promise otherwise.
  */
 nassh.agent.backends.GSC.prototype.ping = async function() {
-  return nassh.agent.backends.GSC.initializeAPIContext();
+  try {
+    await nassh.agent.backends.GSC.initializeAPIContext();
+  } catch (e) {
+    this.userIO_.showMessage(
+        nassh.agent.backends.GSC.BACKEND_ID,
+        nassh.msg('SMART_CARD_CONNECTOR_NOT_INSTALLED'));
+    throw e;
+  }
 };
 
 /**
