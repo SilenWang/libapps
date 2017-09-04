@@ -150,7 +150,15 @@ nassh.agent.backends.GSC.BYTES_SSH_RSA =
  *     initialization succeeded; a rejecting Promise otherwise.
  */
 nassh.agent.backends.GSC.prototype.ping = async function() {
-  return nassh.agent.backends.GSC.initializeAPIContext();
+  try {
+    await nassh.agent.backends.GSC.initializeAPIContext();
+  } catch (e) {
+    this.userIO_.showMessage(
+        nassh.agent.backends.GSC.BACKEND_ID,
+        'Please install the Smart Card Connector app from the Chrome Web' +
+        ' Store.');
+    throw e;
+  }
 };
 
 /**
