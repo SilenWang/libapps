@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "0e9ff0fa_76a7df0e",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-05T22:20:55Z",
+      "side": 1,
+      "message": "hmm, how about we attach it to the prototype object and let nassh.agent.registerBackend pull it out of that ?  that doesn\u0027t feel entirely kosher, but i think it\u0027s acceptable so we can access this.BACKEND_ID.  unless you have better ideas :).",
+      "parentUuid": "4d1dd315_e15f91cf",
+      "revId": "34c5f62076445a5d9c7c1e331247c1ea28f459ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1f38058_8c2e308a",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "c1f38058_8c2e308a",
+      "revId": "34c5f62076445a5d9c7c1e331247c1ea28f459ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "588b76a6_3b3233b0",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-05T22:20:55Z",
+      "side": 1,
+      "message": "this made me look more ... nassh.agent.backends.GSC.prototype.requestPIN should also be localized",
+      "parentUuid": "b7aab419_16a62a62",
       "revId": "34c5f62076445a5d9c7c1e331247c1ea28f459ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
