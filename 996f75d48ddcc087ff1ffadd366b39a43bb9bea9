@@ -22,6 +22,30 @@
       "revId": "996f75d48ddcc087ff1ffadd366b39a43bb9bea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "529f5c20_b767ff95",
+        "filename": "nassh/doc/options.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-09-05T21:15:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a14a0e4_39ec6a96",
+      "range": {
+        "startLine": 55,
+        "startChar": 71,
+        "endLine": 55,
+        "endChar": 91
+      },
+      "revId": "996f75d48ddcc087ff1ffadd366b39a43bb9bea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
