@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83d0b123_e11415f2",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-05T03:26:16Z",
+      "side": 1,
+      "message": "to stack this a bit more, shouldn\u0027t nassh.agent.Backend have a showMessage API that would chain to the user io object and pass in its current id ?",
+      "revId": "34c5f62076445a5d9c7c1e331247c1ea28f459ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1f38058_8c2e308a",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-05T03:26:16Z",
+      "side": 1,
+      "message": "this should be localized using nassh.msg\n\nalso, you should include a link to the actual app in the CWS.  we have its extension id already right ?",
+      "revId": "34c5f62076445a5d9c7c1e331247c1ea28f459ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
