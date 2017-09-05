@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a14a0e4_39ec6a96",
+        "filename": "nassh/doc/options.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-05T05:26:22Z",
+      "side": 1,
+      "message": "delete the short name to get a shorter URL\n\nhttps://chrome.google.com/webstore/detail/khpfeaanjngmcnplbdlpegiifgpfgdco",
+      "range": {
+        "startLine": 55,
+        "startChar": 71,
+        "endLine": 55,
+        "endChar": 91
+      },
+      "revId": "996f75d48ddcc087ff1ffadd366b39a43bb9bea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
