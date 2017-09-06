@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "13c58689_164acf77",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-09-06T21:42:29Z",
+      "side": 1,
+      "message": "This works and I haven\u0027t found any better solution. I have split off a CL that does this.",
+      "parentUuid": "0e9ff0fa_76a7df0e",
+      "revId": "34c5f62076445a5d9c7c1e331247c1ea28f459ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1f38058_8c2e308a",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 2
@@ -105,6 +123,24 @@
       "revId": "34c5f62076445a5d9c7c1e331247c1ea28f459ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc8db36b_34a6381f",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-09-06T21:42:29Z",
+      "side": 1,
+      "message": "I am now using locales also for the prompt message (see the split off CL).\nI can only confidently provide English and German versions of the messages. Are further translations needed?",
+      "parentUuid": "588b76a6_3b3233b0",
+      "revId": "34c5f62076445a5d9c7c1e331247c1ea28f459ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
