@@ -29,6 +29,11 @@ window.onerror = function(...args) {
 
 /** Run the test framework once everything is finished. */
 window.onload = async function() {
+  // Enable verbose logging.
+  lib.logger.captureCaller = true;
+  lib.logger.logToConsole = true;
+  lib.logger.setLevel(lib.log.levels.ALL);
+
   await lib.init();
   mocha.run();
 };
