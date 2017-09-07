@@ -58,7 +58,8 @@ export function checkBackendIDs(backendIDs) {
  * @constructor
  */
 export function Agent(backendIDs, term, isForwarded) {
-  console.log('agent.Agent: registered backends:', registeredBackends);
+  nassh.logger.attach(this, 'agent');
+  this.log('registered backends:', nassh.agent.registeredBackends_);
 
   /**
    * The collection of instantiated backends that the agent is using to respond
@@ -75,7 +76,7 @@ export function Agent(backendIDs, term, isForwarded) {
               return new registeredBackends[backendID](
                   new UserIO(term), isForwarded);
             } else {
-              console.error(`agent.Agent: unknown backend ID '${backendID}'`);
+              this.logger.error(`unknown backend ID '${backendID}'`);
               return null;
             }
           })

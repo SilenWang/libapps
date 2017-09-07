@@ -98,7 +98,7 @@ export function onGetMetadataRequested(options, onSuccess, onError) {
         onError(chrome.fileSystemProvider.ProviderError.NOT_FOUND);
         return;
       }
-      console.warn(response.name + ': ' + response.message);
+      nassh.logger.warn(`${response.name}: ${response.message}`);
       onError(chrome.fileSystemProvider.ProviderError.FAILED);
     });
 }
@@ -153,7 +153,7 @@ export function onReadDirectoryRequested(options, onSuccess, onError) {
     })
     .then((entries) => { onSuccess(entries, false); })
     .catch((response) => {
-      console.warn(response.name + ': ' + response.message);
+      nassh.logger.warn(`${response.name}: ${response.message}`);
       onError(chrome.fileSystemProvider.ProviderError.FAILED);
     })
     .finally(() => {
@@ -196,7 +196,7 @@ export function onWriteFileRequested(options, onSuccess, onError) {
   Promise.all(writePromises)
     .then(onSuccess)
     .catch((response) => {
-      console.warn(response.name + ': ' + response.message);
+      nassh.logger.warn(`${response.name}: ${response.message}`);
       onError(chrome.fileSystemProvider.ProviderError.FAILED);
     });
 }
@@ -226,7 +226,7 @@ export function onOpenFileRequested(options, onSuccess, onError) {
     .then((handle) => { client.openedFiles[options.requestId] = handle; })
     .then(onSuccess)
     .catch((response) => {
-      console.warn(response.name + ': ' + response.message);
+      nassh.logger.warn(`${response.name}: ${response.message}`);
       onError(chrome.fileSystemProvider.ProviderError.FAILED);
     });
 }
@@ -252,7 +252,7 @@ export function onCreateFileRequested(options, onSuccess, onError) {
     .then((handle) => { client.openedFiles[options.requestId] = handle; })
     .then(onSuccess)
     .catch((response) => {
-      console.warn(response.name + ': ' + response.message);
+      nassh.logger.warn(`${response.name}: ${response.message}`);
       onError(chrome.fileSystemProvider.ProviderError.FAILED);
     });
 }
@@ -278,7 +278,7 @@ export function onTruncateRequested(options, onSuccess, onError) {
     .then((handle) => client.closeFile(handle))
     .then(onSuccess)
     .catch((response) => {
-      console.warn(response.name + ': ' + response.message);
+      nassh.logger.warn(`${response.name}: ${response.message}`);
       onError(chrome.fileSystemProvider.ProviderError.FAILED);
     });
 }
@@ -324,7 +324,7 @@ export function onDeleteEntryRequested(options, onSuccess, onError) {
         onError(chrome.fileSystemProvider.ProviderError.NOT_FOUND);
         return;
       }
-      console.warn(response.name + ': ' + response.message);
+      nassh.logger.warn(`${response.name}: ${response.message}`);
       onError(chrome.fileSystemProvider.ProviderError.FAILED);
     });
 }
@@ -344,7 +344,7 @@ export function onCloseFileRequested(options, onSuccess, onError) {
 
   const client = fsp.sftpInstances[options.fileSystemId].sftpClient;
   if (!client.openedFiles[options.openRequestId]) {
-    console.warn('File handle not found');
+    nassh.logger.warn('File handle not found');
     onError(chrome.fileSystemProvider.ProviderError.INVALID_OPERATION);
     return;
   }
@@ -353,7 +353,7 @@ export function onCloseFileRequested(options, onSuccess, onError) {
     .then(() => { delete client.openedFiles[options.openRequestId]; })
     .then(onSuccess)
     .catch((response) => {
-      console.warn(response.name + ': ' + response.message);
+      nassh.logger.warn(`${response.name}: ${response.message}`);
       onError(chrome.fileSystemProvider.ProviderError.FAILED);
     });
 }
@@ -381,7 +381,7 @@ export function onCreateDirectoryRequested(options, onSuccess, onError) {
   client.makeDirectory(path)
     .then(onSuccess)
     .catch((response) => {
-      console.warn(response.name + ': ' + response.message);
+      nassh.logger.warn(`${response.name}: ${response.message}`);
       onError(chrome.fileSystemProvider.ProviderError.FAILED);
     });
 }
@@ -405,7 +405,7 @@ export function onMoveEntryRequested(options, onSuccess, onError) {
   client.renameFile(sourcePath, targetPath)
     .then(onSuccess)
     .catch((response) => {
-      console.warn(response.name + ': ' + response.message);
+      nassh.logger.warn(`${response.name}: ${response.message}`);
       onError(chrome.fileSystemProvider.ProviderError.FAILED);
     });
 }
@@ -433,7 +433,7 @@ export function onReadFileRequested(options, onSuccess, onError) {
                     options.offset, options.length)
     .then(() => onSuccess(new ArrayBuffer(0), false))
     .catch((response) => {
-      console.warn(response.name + ': ' + response.message);
+      nassh.logger.warn(`${response.name}: ${response.message}`);
       onError(chrome.fileSystemProvider.ProviderError.FAILED);
     });
 }
@@ -471,7 +471,7 @@ export function onCopyEntryRequested(options, onSuccess, onError) {
     })
     .then(onSuccess)
     .catch((response) => {
-      console.warn(response.name + ': ' + response.message);
+      nassh.logger.warn(`${response.name}: ${response.message}`);
       onError(chrome.fileSystemProvider.ProviderError.FAILED);
     });
 }
@@ -628,7 +628,7 @@ export function onUnmountRequested(options, onSuccess, onError) {
       {fileSystemId: options.fileSystemId}, () => {
         const err = lib.f.lastError();
         if (err) {
-          console.warn(err);
+          nassh.logger.warn(err);
           onError(chrome.fileSystemProvider.ProviderError.FAILED);
         } else {
           onSuccess();
@@ -668,7 +668,7 @@ export function onConfigureRequested(options, onSuccess, onError) {
  */
 export function checkInstanceExists(fsId, onError) {
   if (!fsp.sftpInstances[fsId]) {
-    console.warn('SFTP Instance for file system id "' + fsId + '" not found!');
+    nassh.logger.warn(`SFTP Instance for file system id "${fsId}" not found!`);
     onError(chrome.fileSystemProvider.ProviderError.FAILED);
     return false;
   }

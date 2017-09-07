@@ -14,6 +14,7 @@ import {Stream} from './nassh_stream.js';
  */
 export function SshAgentRelayStream(fd) {
   Stream.apply(this, [fd]);
+  this.logger.attach(this, 'SSHAgentRelay');
 
   this.authAgentAppID_ = null;
   this.port_ = null;
@@ -42,6 +43,7 @@ SshAgentRelayStream.prototype.asyncOpen = async function(settings, onComplete) {
   // The other extension (e.g. gnubby) sent us a raw ssh-agent message.
   // Forward it along to the ssh process.
   const normalOnMessage = (msg) => {
+    this.logger.debug('agent-->nassh', msg);
     if (msg.data) {
       // The ssh-agent protocol requires a 4-byte length header, so add that
       // to the buffer before sending to the ssh process.
@@ -133,6 +135,7 @@ SshAgentRelayStream.prototype.trySendPacket_ = function() {
 
   // The postMessage API only accepts JavaScript Arrays, so convert it.
   try {
+    this.logger.debug('nassh-->agent', reqData);
     this.port_.postMessage({
       'type': 'auth-agent@openssh.com',
       'data': Array.from(data),

@@ -384,7 +384,7 @@ PreferencesEditor.prototype.save = function(input) {
   } catch (err) {
     let ary;
 
-    console.warn('Error setting preference: ' + key + '\n', err);
+    nassh.logger.warn(`Error setting preference: ${key}`, err);
     if (err instanceof hterm.PreferenceManager.Error) {
       const badValue = err.value.toString().replace(/\n/g, ' ');
       ary = [err.name, err.expType, badValue];
@@ -397,7 +397,7 @@ PreferencesEditor.prototype.save = function(input) {
     return;
   }
 
-  console.log('New pref value for ' + key + ': ', prefs.get(key));
+  nassh.log(`New pref value for ${key}`, prefs.get(key));
   this.updateBackupLink();
 };
 
@@ -823,7 +823,7 @@ PreferencesEditor.prototype.getPreferenceEnumValues = function(key) {
     }
   }
 
-  console.warn('Pref. is not an enum', key);
+  nassh.logger.warn('Pref. is not an enum', key);
   return [];
 };
 

@@ -74,7 +74,7 @@ RelayCorpStream.prototype.asyncOpen = async function(settings, onComplete) {
   const sessionRequest = new XMLHttpRequest();
 
   const onError = () => {
-    console.error('Failed to get session id:', sessionRequest);
+    this.logger.error('Failed to get session id:', sessionRequest);
     onComplete(false, `${sessionRequest.status}: ${sessionRequest.statusText}`);
   };
 
@@ -190,8 +190,7 @@ RelayCorpStream.prototype.requestError_ = function(isRead) {
   }
 
   const requestType = isRead ? 'read' : 'write';
-  console.log('Error during ' + requestType +
-              ', backing off: ' + this.backoffMS_ + 'ms');
+  this.log(`Error during ${requestType}, backing off: ${this.backoffMS_}ms`);
 
   if (this.backoffMS_ >= 1000) {
     // Browser timeouts tend to have a wide margin for error.  We want to reduce
@@ -255,7 +254,7 @@ RelayCorpXhrStream.prototype.resumeRead_ = function() {
   }
 
   if (this.backoffTimeout_) {
-    console.warn('Attempt to read while backing off.');
+    this.logger.warn('Attempt to read while backing off.');
     return;
   }
 
@@ -278,7 +277,7 @@ RelayCorpXhrStream.prototype.sendWrite_ = function() {
   }
 
   if (this.backoffTimeout_) {
-    console.warn('Attempt to write while backing off.');
+    this.logger.warn('Attempt to write while backing off.');
     return;
   }
 
@@ -431,7 +430,7 @@ RelayCorpWsStream.prototype.maxMessageLength = 32 * 1024 - 4;
  */
 RelayCorpWsStream.prototype.resumeRead_ = function() {
   if (this.backoffTimeout_) {
-    console.warn('Attempt to read while backing off.');
+    this.logger.warn('Attempt to read while backing off.');
     return;
   }
 
@@ -555,7 +554,7 @@ RelayCorpWsStream.prototype.sendWrite_ = function() {
   }
 
   if (this.backoffTimeout_) {
-    console.warn('Attempt to write while backing off.');
+    this.logger.warn('Attempt to write while backing off.');
     return;
   }
 

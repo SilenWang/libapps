@@ -1393,10 +1393,11 @@ export function postProcessOptions(options, hostname, username, isMount) {
  * @param {!Object} msg
  */
 CommandInstance.prototype.dispatchMessage_ = function(desc, handlers, msg) {
+  nassh.logger.debug(`plugin-->JS: ${msg.name}`, msg.argv);
   if (msg.name in handlers) {
     handlers[msg.name].apply(this, msg.argv);
   } else {
-    console.log('Unknown "' + desc + '" message: ' + msg.name);
+    nassh.log('Unknown "' + desc + '" message: ' + msg.name);
   }
 };
 
@@ -1504,7 +1505,7 @@ CommandInstance.prototype.exit = function(code, noReconnect) {
       this.argv_.onExit(code);
     }
 
-    console.log(localize('DISCONNECT_MESSAGE', [code]));
+    nassh.log(localize('DISCONNECT_MESSAGE', [code]));
     return;
   }
   const container = document.createElement('div');

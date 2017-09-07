@@ -41,7 +41,7 @@ SshAgentStream.prototype.asyncOpen = async function(settings, onComplete) {
   try {
     this.authAgent_.ping().then(() => onComplete(true));
   } catch (e) {
-    console.log(e);
+    this.log(e);
     onComplete(false, e.toString());
   }
 };

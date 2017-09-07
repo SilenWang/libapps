@@ -15,6 +15,7 @@
  * @constructor
  */
 export function Stream(fd, path) {
+  nassh.logger.attach(this, 'stream');
   this.fd_ = fd;
   this.path = path;
   this.open = false;

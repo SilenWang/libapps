@@ -57,11 +57,11 @@ export function readMessage(message) {
     try {
       return readers[message.type](message);
     } catch (e) {
-      console.error(e);
+      nassh.logger.error(e);
       return null;
     }
   } else {
-    console.warn(`messages.read: message number ${message.type} not supported`);
+    nassh.logger.warn(`messages.read: message number ${message.type} not supported`);
     return null;
   }
 }

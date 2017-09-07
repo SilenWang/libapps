@@ -87,7 +87,7 @@ function ConnectDialog(messagePort) {
  */
 ConnectDialog.onWindowMessage = function(e) {
   if (e.data.name != 'ipc-init') {
-    console.warn('Unknown message from terminal:', e.data);
+    nassh.logger.warn('Unknown message from terminal', e.data);
     return;
   }
 
@@ -1207,7 +1207,7 @@ ConnectDialog.prototype.onMessage_ = function(e) {
   if (e.data.name in this.onMessageName_) {
     this.onMessageName_[e.data.name].apply(this, e.data.argv);
   } else {
-    console.warn('Unhandled message: ' + e.data.name, e.data);
+    nassh.error.warn(`Unhandled message: ${e.data.name}`, e.data);
   }
 };
 

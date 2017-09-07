@@ -199,7 +199,7 @@ GSC.prototype.requestReaderIdentities_ =
         await manager.selectApplet(applet);
         // Exclude blocked readers.
         if (await manager.fetchPINVerificationTriesRemaining() === 0) {
-          console.error(
+          this.logger.error(
               `GSC.requestIdentities: skipping blocked reader ${reader}`);
           return [];
         }
@@ -219,10 +219,9 @@ GSC.prototype.requestReaderIdentities_ =
     }
     return identities;
   } catch (e) {
-    console.error(e);
-    console.error(
-        `GSC.requestIdentities: failed to get public key ID from ` +
-        `reader ${reader}, skipping`);
+    this.logger.error(
+        `requestIdentities: failed to get public key ID from ` +
+        `reader ${reader}, skipping`, e);
     return [];
   } finally {
     await manager.disconnect();

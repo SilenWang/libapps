@@ -318,7 +318,7 @@ Client.prototype.init = async function() {
   // Get through the initial init handshake.
   await new Promise((resolve, reject) => {
     this.pendingRequests_['init'] = (packet) => {
-      console.log('init: SFTP');
+      nassh.log('init: SFTP');
       this.protocolServerVersion = packet.version;
       this.protocolServerExtensions = packet.extensions;
 
