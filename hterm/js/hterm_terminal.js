@@ -27,6 +27,8 @@
  * @implements {hterm.RowProvider}
  */
 hterm.Terminal = function(opt_profileId) {
+  hterm.logger.attach(this, 'terminal');
+
   this.profileId_ = null;
 
   /** @type {?hterm.PreferenceManager} */
@@ -268,8 +270,8 @@ hterm.Terminal.prototype.setProfile = function(profileId, opt_callback) {
           //
           // A way of working around this would be to display a dialog in the
           // terminal with a "click-to-request-permission" button.
-          console.warn('desktop-notification-bell is true but we do not have ' +
-                       'permission to display notifications.');
+          this.logger.warn(`desktop-notification-bell is true but we do not `
+                           `have permission to display notifications.`);
         }
       } else {
         terminal.desktopNotificationBell_ = false;
@@ -298,8 +300,7 @@ hterm.Terminal.prototype.setProfile = function(profileId, opt_callback) {
 
     'character-map-overrides': function(v) {
       if (!(v == null || v instanceof Object)) {
-        console.warn('Preference character-map-modifications is not an ' +
-                     'object: ' + v);
+        this.logger.warn(`Preference character-map-modifications is not an object: ${v}`);
         return;
       }
 
@@ -334,8 +335,8 @@ hterm.Terminal.prototype.setProfile = function(profileId, opt_callback) {
 
     'color-palette-overrides': function(v) {
       if (!(v == null || v instanceof Object || v instanceof Array)) {
-        console.warn('Preference color-palette-overrides is not an array or ' +
-                     'object: ' + v);
+        this.logger.warn(`Preference color-palette-overrides is not an `
+                         `array or object: ${v}`);
         return;
       }
 
@@ -345,7 +346,7 @@ hterm.Terminal.prototype.setProfile = function(profileId, opt_callback) {
         for (var key in v) {
           var i = parseInt(key, 10);
           if (isNaN(i) || i < 0 || i > 255) {
-            console.log('Invalid value in palette: ' + key + ': ' + v[key]);
+            this.log(`Invalid value in palette: ${key}`, v[key]);
             continue;
           }
 
@@ -430,7 +431,7 @@ hterm.Terminal.prototype.setProfile = function(profileId, opt_callback) {
     'font-size': function(v) {
       v = parseInt(v, 10);
       if (v <= 0) {
-        console.error(`Invalid font size: ${v}`);
+        this.logger.error(`Invalid font size: ${v}`);
         return;
       }
 
@@ -460,14 +461,14 @@ hterm.Terminal.prototype.setProfile = function(profileId, opt_callback) {
         return;
 
       if (!(v instanceof Object)) {
-        console.error('Error in keybindings preference: Expected object');
+        this.logger.error('Error in keybindings preference: Expected object');
         return;
       }
 
       try {
         terminal.keyboard.bindings.addBindings(v);
       } catch (ex) {
-        console.error('Error in keybindings preference: ' + ex);
+        this.logger.error(`Error in keybindings preference: ${ex}`);
       }
     },
 
@@ -527,7 +528,7 @@ hterm.Terminal.prototype.setProfile = function(profileId, opt_callback) {
 
     'receive-encoding': function(v) {
        if (!(/^(utf-8|raw)$/).test(v)) {
-         console.warn('Invalid value for "receive-encoding": ' + v);
+         this.logger.warn(`Invalid value for "receive-encoding": ${v}`);
          v = 'utf-8';
        }
 
@@ -884,9 +885,9 @@ hterm.Terminal.prototype.syncBoldSafeState = function() {
 
   var isBoldSafe = normalSize.equals(boldSize);
   if (!isBoldSafe) {
-    console.warn('Bold characters disabled: Size of bold weight differs ' +
-                 'from normal.  Font family is: ' +
-                 this.scrollPort_.getFontFamily());
+    this.logger.warn(`Bold characters disabled: Size of bold weight differs `
+                     `from normal.  Font family is: ` +
+                     this.scrollPort_.getFontFamily());
   }
 
   this.primaryScreen_.textAttributes.enableBold = isBoldSafe;
@@ -1466,8 +1467,10 @@ hterm.Terminal.prototype.interpret = function(str) {
 hterm.Terminal.prototype.decorate = function(div) {
   const charset = div.ownerDocument.characterSet.toLowerCase();
   if (charset != 'utf-8') {
-    console.warn(`Document encoding should be set to utf-8, not "${charset}";` +
-                 ` Add <meta charset='utf-8'/> to your HTML <head> to fix.`);
+    this.logger.warn(
+        `Document encoding should be set to utf-8, not "${charset}"; `
+        `Add <meta charset='utf-8'/> to your HTML <head> to fix.`
+    );
   }
 
   this.div_ = div;
@@ -3615,7 +3618,7 @@ hterm.Terminal.prototype.onMouse_ = function(e) {
       } else if (e.button == this.mousePasteButton ||
           (this.mouseRightClickPaste && e.button == 2 /* right button */)) {
         if (!this.paste())
-          console.warn('Could not paste manually due to web restrictions');
+          this.logger.warn('Could not paste manually due to web restrictions');
       }
     }
 

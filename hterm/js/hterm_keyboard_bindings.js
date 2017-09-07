@@ -109,7 +109,7 @@ hterm.Keyboard.Bindings.prototype.addBinding_ = function(keyPattern, action) {
  *   addBinding('Alt-D', hterm.Keyboard.KeyActions.CANCEL);
  *   // Will execute the code and return the action.
  *   addBinding('Ctrl-T', function() {
- *     console.log('Got a T!');
+ *     hterm.log('Got a T!');
  *     return hterm.Keyboard.KeyActions.PASS;
  *   });
  *
@@ -132,12 +132,12 @@ hterm.Keyboard.Bindings.prototype.addBinding = function(key, action) {
   try {
     sequence = p.parseKeySequence();
   } catch (ex) {
-    console.error(ex);
+    hterm.logger.error(ex);
     return;
   }
 
   if (!p.isComplete()) {
-    console.error(p.error('Expected end of sequence: ' + sequence));
+    hterm.logger.error(p.error(`Expected end of sequence: ${sequence}`));
     return;
   }
 
@@ -147,13 +147,13 @@ hterm.Keyboard.Bindings.prototype.addBinding = function(key, action) {
     try {
       action = p.parseKeyAction();
     } catch (ex) {
-      console.error(ex);
+      hterm.logger.error(ex);
       return;
     }
   }
 
   if (!p.isComplete()) {
-    console.error(p.error('Expected end of sequence: ' + sequence));
+    hterm.logger.error(p.error(`Expected end of sequence: ${sequence}`));
     return;
   }
 

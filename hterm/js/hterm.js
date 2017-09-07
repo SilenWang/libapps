@@ -15,6 +15,8 @@ if (typeof exports !== 'undefined') {
   module.exports = hterm;
 }
 
+lib.logger.attach(hterm, 'hterm');
+
 /**
  * The type of window hosting hterm.
  *

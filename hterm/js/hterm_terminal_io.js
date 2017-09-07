@@ -144,7 +144,7 @@ hterm.Terminal.IO.prototype.flush = function() {
  */
 hterm.Terminal.IO.prototype.sendString = function(string) {
   // Override this.
-  console.log('Unhandled sendString: ' + string);
+  hterm.log('Unhandled sendString', string);
 };
 
 /**
@@ -156,7 +156,7 @@ hterm.Terminal.IO.prototype.sendString = function(string) {
  */
 hterm.Terminal.IO.prototype.onVTKeystroke = function(string) {
   // Override this.
-  console.log('Unobserverd VT keystroke: ' + JSON.stringify(string));
+  hterm.log('Unobserverd VT keystroke', string);
 };
 
 /**
