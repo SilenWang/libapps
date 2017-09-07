@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "329da23f_eb120779",
+        "filename": "nassh/js/nassh_agent_backend.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-07T00:28:51Z",
+      "side": 1,
+      "message": "the only thing i can think of here is to force promptUser to be given a message id that way it\u0027s always clear we need the string to be translated.  it wouldn\u0027t block debugging as they could still use userIO_ directly.\n\n nassh.agent.Backend.prototype.promptUser \u003d async function(msgId, ...args) {\n   return this.userIO_.promptUser(this.BACKEND_ID, nassh.msg(msgId, args));\n };",
+      "revId": "727011f277750ef97fdd82120769671a3b92bd45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
