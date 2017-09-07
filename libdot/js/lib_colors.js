@@ -350,7 +350,7 @@ lib.colors.crackRGB = function(color) {
     }
   }
 
-  console.error('Couldn\'t crack: ' + color);
+  lib.logger.error(`Couldn't crack: ${color}`);
   return null;
 };
 

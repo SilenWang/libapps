@@ -199,7 +199,7 @@ lib.PreferenceManager.prototype.readStorage = function(opt_callback) {
   var keys = Object.keys(this.prefRecords_).map((el) => this.prefix + el);
 
   if (this.trace)
-    console.log('Preferences read: ' + this.prefix);
+    lib.log(`Preferences read: ${this.prefix}`);
 
   this.storage.getItems(keys, function(items) {
       var prefixLength = this.prefix.length;
@@ -488,7 +488,7 @@ lib.PreferenceManager.prototype.syncChildList = function(
     if (!this.childLists_[listName][id]) {
       var childManager = this.childFactories_[listName](this, id);
       if (!childManager) {
-        console.warn('Unable to restore child: ' + listName + ': ' + id);
+        lib.logger.warn(`Unable to restore child: ${listName}: ${id}`);
         continue;
       }
 

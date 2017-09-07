@@ -50,8 +50,7 @@ lib.Event = function(opt_firstCallback, opt_finalCallback) {
    */
   ep.addListener = function(callback, opt_obj) {
     if (!callback) {
-      console.error('Missing param: callback');
-      console.log(lib.f.getStack());
+      lib.logger.error('Missing param: callback', lib.f.getStack());
     }
 
     ep.observers.push([callback, opt_obj]);

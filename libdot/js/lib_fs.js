@@ -10,7 +10,7 @@
 lib.fs = {};
 
 /**
- * Returns a function that console.log()'s its arguments, prefixed by |msg|.
+ * Returns a function that logs its arguments, prefixed by |msg|.
  *
  * This is a useful utility function when working with the FileSystem's many
  * async, callbacktastic methods.
@@ -30,17 +30,17 @@ lib.fs = {};
  */
 lib.fs.log = function(msg, opt_callback) {
   return function(...args) {
-    console.log(msg + ': ' + args.join(', '));
+    lib.log(`${msg}: ${args.join(', ')`);
     if (opt_callback)
       opt_callback.apply(null, args);
   };
 };
 
 /**
- * Returns a function that console.error()'s its arguments, prefixed by |msg|.
+ * Returns a function that logs errors its arguments, prefixed by |msg|.
  *
- * This is exactly like fs.log(), except the message in the JS console will
- * be styled as an error.  See fs.log() for some use cases.
+ * This is exactly like fs.log(), except the message will be styled as an
+ * error and include a traceback.  See fs.log() for some use cases.
  *
  * @template T
  * @param {string} msg The message prefix to use in the log.
@@ -49,7 +49,7 @@ lib.fs.log = function(msg, opt_callback) {
  */
 lib.fs.err = function(msg, opt_callback) {
   return function(...args) {
-    console.error(msg + ': ' + args.join(', '), lib.f.getStack());
+    lib.logger.error(`${msg}: ${args.join(', ')}`, lib.f.getStack());
     if (opt_callback)
       opt_callback.apply(null, args);
   };

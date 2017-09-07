@@ -112,11 +112,12 @@ lib.Storage.Chrome.prototype.setItem = function(key, value, opt_callback) {
       // Doesn't seem to be any better way of handling this.
       // https://crbug.com/764759
       if (err.indexOf('MAX_WRITE_OPERATIONS')) {
-        console.warn(`Will retry save of ${key} after exceeding quota: ${err}`);
+        lib.logger.warn(
+            `Will retry save of ${key} after exceeding quota: ${err}`);
         setTimeout(() => this.setItem(key, value, onComplete), 1000);
         return;
       } else {
-        console.error(`Unknown runtime error: ${err}`);
+        log.logger.error(`Unknown runtime error: ${err}`);
       }
     }
 

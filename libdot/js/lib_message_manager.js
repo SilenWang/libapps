@@ -141,7 +141,7 @@ lib.MessageManager.prototype.get = function(msgname, opt_args, opt_default) {
     // Look it up in the registered cache next.
     message = this.messages_[msgname];
     if (!message) {
-      console.warn('Unknown message: ' + msgname);
+      lib.logger.warn(`Unknown message: ${msgname}`);
       message = opt_default === undefined ? msgname : opt_default;
       // Register the message with the default to avoid multiple warnings.
       this.messages_[msgname] = message;
@@ -202,7 +202,7 @@ lib.MessageManager.prototype.processI18nAttribute = function(node) {
   try {
     i18n = JSON.parse(i18n);
   } catch (ex) {
-    console.error('Can\'t parse ' + node.tagName + '#' + node.id + ': ' + i18n);
+    lib.logger.error(`Can't parse ${node.tagName}#${node.id}: ${i18n}`);
     throw ex;
   }
 

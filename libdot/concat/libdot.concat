@@ -12,6 +12,7 @@ libdot/js/lib_event.js
 libdot/js/lib_f.js
 libdot/js/lib_fs.js
 libdot/js/lib_i18n.js
+libdot/js/lib_log.js
 libdot/js/lib_message_manager.js
 libdot/js/lib_preference_manager.js
 libdot/js/lib_resource.js
