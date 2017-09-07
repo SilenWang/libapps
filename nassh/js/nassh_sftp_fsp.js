@@ -84,7 +84,7 @@ nassh.sftp.fsp.onGetMetadataRequested = function(options, onSuccess, onError) {
         onError('NOT_FOUND');
         return;
       }
-      console.warn(response.name + ': ' + response.message);
+      nassh.logger.warn(`${response.name}: ${response.message}`);
       onError('FAILED');
     });
 };
@@ -137,7 +137,7 @@ nassh.sftp.fsp.onReadDirectoryRequested = function(options, onSuccess, onError) 
     })
     .then(entries => { onSuccess(entries, false); })
     .catch(response => {
-      console.warn(response.name + ': ' + response.message);
+      nassh.logger.warn(`${response.name}: ${response.message}`);
       onError('FAILED');
     })
     .finally(() => {
@@ -179,7 +179,7 @@ nassh.sftp.fsp.onWriteFileRequested = function(options, onSuccess, onError) {
   Promise.all(writePromises)
     .then(onSuccess)
     .catch(response => {
-      console.warn(response.name + ': ' + response.message);
+      nassh.logger.warn(`${response.name}: ${response.message}`);
       onError('FAILED');
     });
 };
@@ -209,7 +209,7 @@ nassh.sftp.fsp.onOpenFileRequested = function(options, onSuccess, onError) {
     .then(handle => { client.openedFiles[options.requestId] = handle; })
     .then(onSuccess)
     .catch(response => {
-      console.warn(response.name + ': ' + response.message);
+      nassh.logger.warn(`${response.name}: ${response.message}`);
       onError('FAILED');
     });
 };
@@ -236,7 +236,7 @@ nassh.sftp.fsp.onCreateFileRequested = function(options, onSuccess, onError) {
     .then(handle => { client.openedFiles[options.requestId] = handle; })
     .then(onSuccess)
     .catch(response => {
-      console.warn(response.name + ': ' + response.message);
+      nassh.logger.warn(`${response.name}: ${response.message}`);
       onError('FAILED');
     });
 };
@@ -263,7 +263,7 @@ nassh.sftp.fsp.onTruncateRequested = function(options, onSuccess, onError) {
     .then((handle) => client.closeFile(handle))
     .then(onSuccess)
     .catch(response => {
-      console.warn(response.name + ': ' + response.message);
+      nassh.logger.warn(`${response.name}: ${response.message}`);
       onError('FAILED');
     });
 };
@@ -329,7 +329,7 @@ nassh.sftp.fsp.onCloseFileRequested = function(options, onSuccess, onError) {
 
   var client = nassh.sftp.fsp.sftpInstances[options.fileSystemId].sftpClient;
   if (!client.openedFiles[options.openRequestId]) {
-    console.warn('File handle not found');
+    nassh.logger.warn('File handle not found');
     onError('INVALID_OPERATION');
     return;
   }
@@ -338,7 +338,7 @@ nassh.sftp.fsp.onCloseFileRequested = function(options, onSuccess, onError) {
     .then(() => { delete client.openedFiles[options.openRequestId]; })
     .then(onSuccess)
     .catch(response => {
-      console.warn(response.name + ': ' + response.message);
+      nassh.logger.warn(`${response.name}: ${response.message}`);
       onError('FAILED');
     });
 };
@@ -366,7 +366,7 @@ nassh.sftp.fsp.onCreateDirectoryRequested = function(options, onSuccess, onError
   client.makeDirectory(path)
     .then(onSuccess)
     .catch(response => {
-      console.warn(response.name + ': ' + response.message);
+      nassh.logger.warn(`${response.name}: ${response.message}`);
       onError('FAILED');
     });
 };
@@ -390,7 +390,7 @@ nassh.sftp.fsp.onMoveEntryRequested = function(options, onSuccess, onError) {
   client.renameFile(sourcePath, targetPath)
     .then(onSuccess)
     .catch(response => {
-      console.warn(response.name + ': ' + response.message);
+      nassh.logger.warn(`${response.name}: ${response.message}`);
       onError('FAILED');
     });
 };
@@ -418,7 +418,7 @@ nassh.sftp.fsp.onReadFileRequested = function(options, onSuccess, onError) {
                     {offset: options.offset, length: options.length})
     .then(() => onSuccess(new ArrayBuffer(), false))
     .catch(response => {
-      console.warn(response.name + ': ' + response.message);
+      nassh.logger.warn(`${response.name}: ${response.message}`);
       onError('FAILED');
     });
 };
@@ -456,7 +456,7 @@ nassh.sftp.fsp.onCopyEntryRequested = function(options, onSuccess, onError) {
     })
     .then(onSuccess)
     .catch(response => {
-      console.warn(response.name + ': ' + response.message);
+      nassh.logger.warn(`${response.name}: ${response.message}`);
       onError('FAILED');
     });
 };
@@ -615,7 +615,7 @@ nassh.sftp.fsp.onUnmountRequested = function(options, onSuccess, onError) {
       {fileSystemId: options.fileSystemId}, () => {
         const err = lib.f.lastError();
         if (err) {
-          console.warn(err);
+          nassh.logger.warn(err);
           onError('FAILED');
         } else {
           onSuccess();
@@ -655,7 +655,7 @@ nassh.sftp.fsp.onConfigureRequested = function(options, onSuccess, onError) {
  */
 nassh.sftp.fsp.checkInstanceExists = function(fsId, onError) {
   if (!nassh.sftp.fsp.sftpInstances[fsId]) {
-    console.warn('SFTP Instance for file system id "' + fsId + '" not found!');
+    nassh.logger.warn(`SFTP Instance for file system id "${fsId}" not found!`);
     onError('FAILED');
     return false;
   }

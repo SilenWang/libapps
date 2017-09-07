@@ -19,6 +19,8 @@ nassh.agent.backends = {};
  * @interface
  */
 nassh.agent.Backend = function(userIO) {
+  nassh.logger.attach(this, 'agent.${this.BACKEND_ID}');
+
   /**
    * Reference to object with terminal IO functions.
    *

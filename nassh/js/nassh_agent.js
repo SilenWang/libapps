@@ -52,8 +52,8 @@ nassh.agent.checkBackendIDs = function(backendIDs) {
  * @constructor
  */
 nassh.agent.Agent = function(backendIDs, term, isForwarded) {
-  console.log(
-      'agent.Agent: registered backends:', nassh.agent.registeredBackends_);
+  nassh.logger.attach(this, 'agent');
+  this.log('registered backends:', nassh.agent.registeredBackends_);
 
   /**
    * The collection of instantiated backends that the agent is using to respond
@@ -66,11 +66,11 @@ nassh.agent.Agent = function(backendIDs, term, isForwarded) {
       backendIDs
           .map((backendID) => {
             if (nassh.agent.registeredBackends_.hasOwnProperty(backendID)) {
-              console.log(`agent.Agent: loading backend '${backendID}'`);
+              this.log(`loading backend '${backendID}'`);
               return new nassh.agent.registeredBackends_[backendID](
                   new nassh.agent.Agent.UserIO(term), isForwarded);
             } else {
-              console.error(`agent.Agent: unknown backend ID '${backendID}'`);
+              this.logger.error(`unknown backend ID '${backendID}'`);
               return null;
             }
           })
@@ -122,7 +122,7 @@ nassh.agent.Agent.prototype.ping = function() {
 nassh.agent.Agent.prototype.handleRequest = function(rawRequest) {
   const request = nassh.agent.Message.fromRawMessage(rawRequest);
   if (!request) {
-    console.error('Agent.handleRequest: invalid request', rawRequest);
+    this.logger.error('handleRequest: invalid request', rawRequest);
     return Promise.resolve(nassh.agent.messages.FAILURE);
   } else
     return this.handleRequest_(request);
@@ -148,12 +148,12 @@ nassh.agent.Agent.prototype.handleRequest_ = function(request) {
     return this.requestHandlers_[request.type]
         .call(this, request)
         .catch(function(e) {
-          console.error(e);
+          this.logger.error(e);
           return nassh.agent.messages.FAILURE;
         });
   } else {
-    console.error(
-        `Agent.handleRequest: message number ${request.type} not supported`);
+    this.logger.error(
+        `handleRequest: message number ${request.type} not supported`);
     return Promise.resolve(nassh.agent.messages.FAILURE);
   }
 };
@@ -215,7 +215,7 @@ nassh.agent.Agent.prototype
                              return backendIdentities;
                            })
                            .catch(function(e) {
-                             console.error(e);
+                             this.logger.error(e);
                              return [];
                            })))
       .then((arrayOfArrays) => [].concat(...arrayOfArrays))

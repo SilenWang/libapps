@@ -121,7 +121,7 @@ nassh.CommandInstance.prototype.run = function() {
   var ferr = (msg) => {
     return (err) => {
       var ary = Array.apply(null, arguments);
-      console.error(msg + ': ' + ary.join(', '));
+      nassh.logger.error(msg, ary);
 
       this.io.println(nassh.msg('UNEXPECTED_ERROR'));
       this.io.println(err);
@@ -1181,10 +1181,11 @@ nassh.CommandInstance.postProcessOptions = function(options, hostname='') {
  */
 nassh.CommandInstance.prototype.dispatchMessage_ = function(
     desc, handlers, msg) {
+  nassh.logger.debug(`plugin-->JS: ${msg.name}`, msg.argv);
   if (msg.name in handlers) {
     handlers[msg.name].apply(this, msg.argv);
   } else {
-    console.log('Unknown "' + desc + '" message: ' + msg.name);
+    nassh.log('Unknown "' + desc + '" message: ' + msg.name);
   }
 };
 
@@ -1216,7 +1217,7 @@ nassh.CommandInstance.prototype.initPlugin_ = function(onComplete) {
 
   var errorHandler = (ev) => {
     this.io.println(nassh.msg('PLUGIN_LOADING_FAILED'));
-    console.error('loading plugin failed', ev);
+    nassh.logger.error('loading plugin failed', ev);
     this.exit(nassh.CommandInstance.EXIT_INTERNAL_ERROR, true);
   };
   this.plugin_.addEventListener('crash', errorHandler);
@@ -1291,6 +1292,7 @@ nassh.CommandInstance.prototype.createTtyStream = function(
  * @param {!Array} args The message arguments.
  */
 nassh.CommandInstance.prototype.sendToPlugin_ = function(name, args) {
+  nassh.logger.debug(`JS-->plugin: ${name}`, args);
   try {
     this.plugin_.postMessage({name: name, arguments: args});
   } catch(e) {
@@ -1352,7 +1354,7 @@ nassh.CommandInstance.prototype.exit = function(code, noReconnect) {
       delete nassh.sftp.fsp.sftpInstances[this.mountOptions.fileSystemId];
     }
 
-    console.log(nassh.msg('DISCONNECT_MESSAGE', [code]));
+    nassh.log(nassh.msg('DISCONNECT_MESSAGE', [code]));
     return;
   } else {
     this.io.println(nassh.msg('DISCONNECT_MESSAGE', [code]));
@@ -1466,14 +1468,14 @@ nassh.CommandInstance.prototype.onPlugin_ = {};
  * Log a message from the plugin.
  */
 nassh.CommandInstance.prototype.onPlugin_.printLog = function(str) {
-  console.log('plugin log: ' + str);
+  nassh.log('plugin log: ' + str);
 };
 
 /**
  * Plugin has exited.
  */
 nassh.CommandInstance.prototype.onPlugin_.exit = function(code) {
-  console.log('plugin exit: ' + code);
+  nassh.log(`plugin exit: ${code}`);
   this.exit(code);
 };
 
@@ -1574,7 +1576,7 @@ nassh.CommandInstance.prototype.onPlugin_.write = function(fd, data) {
   var stream = this.streams_.getStreamByFd(fd);
 
   if (!stream) {
-    console.warn('Attempt to write to unknown fd: ' + fd);
+    nassh.logger.warn('Attempt to write to unknown fd', fd);
     return;
   }
 
@@ -1640,7 +1642,7 @@ nassh.CommandInstance.prototype.onPlugin_.read = function(fd, size) {
   var stream = this.streams_.getStreamByFd(fd);
 
   if (!stream) {
-    console.warn('Attempt to read from unknown fd: ' + fd);
+    nassh.logger.warn('Attempt to read from unknown fd', fd);
     return;
   }
 
@@ -1656,7 +1658,7 @@ nassh.CommandInstance.prototype.onPlugin_.isReadReady = function(fd) {
   var stream = this.streams_.getStreamByFd(fd);
 
   if (!stream) {
-    console.warn('Attempt to call isReadReady from unknown fd: ' + fd);
+    nassh.logger.warn('Attempt to call isReadReady from unknown fd', fd);
     return;
   }
 
@@ -1671,7 +1673,7 @@ nassh.CommandInstance.prototype.onPlugin_.close = function(fd) {
   var stream = this.streams_.getStreamByFd(fd);
 
   if (!stream) {
-    console.warn('Attempt to close unknown fd: ' + fd);
+    nassh.logger.warn('Attempt to close unknown fd', fd);
     return;
   }
 

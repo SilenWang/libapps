@@ -6,6 +6,8 @@
 
 var nassh = {};
 
+lib.logger.attach(nassh, 'nassh');
+
 /**
  * True if nassh is running as a v2 app.
  */

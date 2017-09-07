@@ -321,7 +321,7 @@ nassh.sftp.Client.prototype.init = function() {
   packet.setUint32(this.protocolClientVersion);
 
   this.pendingRequests_['init'] = (packet) => {
-    console.log('init: SFTP');
+    nassh.log('init: SFTP');
     this.onInit();
     this.protocolServerVersion = packet.version;
     this.protocolServerExtensions = packet.extensions;

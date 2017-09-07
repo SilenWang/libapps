@@ -190,7 +190,7 @@ nassh.agent.backends.GSC.prototype.requestReaderIdentities_ =
         await manager.selectApplet(applet);
         // Exclude blocked readers.
         if (await manager.fetchPINVerificationTriesRemaining() === 0) {
-          console.error(
+          this.logger.error(
               `GSC.requestIdentities: skipping blocked reader ${reader}`);
           return [];
         }
@@ -210,10 +210,9 @@ nassh.agent.backends.GSC.prototype.requestReaderIdentities_ =
     }
     return identities;
   } catch (e) {
-    console.error(e);
-    console.error(
-        `GSC.requestIdentities: failed to get public key ID from ` +
-        `reader ${reader}, skipping`);
+    this.logger.error(
+        `requestIdentities: failed to get public key ID from ` +
+        `reader ${reader}, skipping`, e);
     return [];
   } finally {
     await manager.disconnect();
@@ -449,7 +448,7 @@ nassh.agent.backends.GSC.prototype.signRequest =
  * Handler for the apiContextDisposed event.
  */
 nassh.agent.backends.GSC.apiContextDisposedListener = function() {
-  console.debug('GSC: API context disposed');
+  this.logger.debug('API context disposed');
   nassh.agent.backends.GSC.APIContext = null;
   nassh.agent.backends.GSC.API = null;
 };
@@ -885,6 +884,8 @@ nassh.agent.backends.GSC.StatusBytes.prototype.toString = function() {
  * @constructor
  */
 nassh.agent.backends.GSC.SmartCardManager = function() {
+  nassh.logger.attach(this, 'agent.GSC.SmartCardManager');
+
   /**
    * Whether the manager is connected to a reader.
    *
@@ -1228,9 +1229,8 @@ nassh.agent.backends.GSC.SmartCardManager.prototype.getData_ =
   } else if (
       statusBytes.value() !==
       nassh.agent.backends.GSC.SmartCardManager.StatusValues.COMMAND_CORRECT) {
-    console.warn(
-        'SmartCardManager.getData_: operation returned specific status bytes ' +
-        statusBytes);
+    this.logger.warn(
+        `getData_: operation returned specific status bytes ${statusBytes}`);
     throw statusBytes;
   }
   return data;

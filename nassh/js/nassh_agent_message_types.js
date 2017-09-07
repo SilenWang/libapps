@@ -62,11 +62,11 @@ nassh.agent.messages.read = function(message) {
     try {
       return nassh.agent.messages.readers_[message.type](message);
     } catch (e) {
-      console.error(e);
+      nassh.logger.error(e);
       return null;
     }
   } else {
-    console.warn(`messages.read: message number ${message.type} not supported`);
+    nassh.logger.warn(`messages.read: message number ${message.type} not supported`);
     return null;
   }
 };
@@ -188,11 +188,11 @@ nassh.agent.messages.write = function(type, ...args) {
     try {
       return nassh.agent.messages.writers_[type](...args);
     } catch (e) {
-      console.error(e);
+      nassh.logger.error(e);
       return nassh.agent.messages.FAILURE;
     }
   } else {
-    console.warn(`messages.write: message number ${type} not supported`);
+    nassh.logger.warn(`messages.write: message number ${type} not supported`);
     return nassh.agent.messages.FAILURE;
   }
 };

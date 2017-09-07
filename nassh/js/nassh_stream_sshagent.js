@@ -39,7 +39,7 @@ nassh.Stream.SSHAgent.prototype.asyncOpen_ = function(args, onComplete) {
   try {
     this.authAgent_.ping().then(() => onComplete(true));
   } catch (e) {
-    console.log(e);
+    this.log(e);
     onComplete(false, e.toString());
   }
 };

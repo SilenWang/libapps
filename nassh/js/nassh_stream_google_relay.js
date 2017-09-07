@@ -54,7 +54,7 @@ nassh.Stream.GoogleRelay.prototype.asyncOpen_ = function(args, onComplete) {
   var sessionRequest = new XMLHttpRequest();
 
   var onError = () => {
-    console.error('Failed to get session id:', sessionRequest);
+    this.logger.error('Failed to get session id:', sessionRequest);
     onComplete(false, `${sessionRequest.status}: ${sessionRequest.statusText}`);
   };
 
@@ -164,8 +164,7 @@ nassh.Stream.GoogleRelay.prototype.requestError_ = function(isRead) {
   }
 
   var requestType = isRead ? 'read' : 'write';
-  console.log('Error during ' + requestType +
-              ', backing off: ' + this.backoffMS_ + 'ms');
+  this.log(`Error during ${requestType}, backing off: ${this.backoffMS_}ms`);
 
   if (this.backoffMS_ >= 1000) {
     // Browser timeouts tend to have a wide margin for error.  We want to reduce
@@ -223,7 +222,7 @@ nassh.Stream.GoogleRelayXHR.prototype.resumeRead_ = function() {
   }
 
   if (this.backoffTimeout_) {
-    console.warn('Attempt to read while backing off.');
+    this.logger.warn('Attempt to read while backing off.');
     return;
   }
 
@@ -242,7 +241,7 @@ nassh.Stream.GoogleRelayXHR.prototype.sendWrite_ = function() {
   }
 
   if (this.backoffTimeout_) {
-    console.warn('Attempt to write while backing off.');
+    this.logger.warn('Attempt to write while backing off.');
     return;
   }
 
@@ -384,7 +383,7 @@ nassh.Stream.GoogleRelayWS.prototype.maxMessageLength = 32 * 1024 - 4;
 /** Resume read. */
 nassh.Stream.GoogleRelayWS.prototype.resumeRead_ = function() {
   if (this.backoffTimeout_) {
-    console.warn('Attempt to read while backing off.');
+    this.logger.warn('Attempt to read while backing off.');
     return;
   }
 
@@ -501,7 +500,7 @@ nassh.Stream.GoogleRelayWS.prototype.sendWrite_ = function() {
   }
 
   if (this.backoffTimeout_) {
-    console.warn('Attempt to write while backing off.');
+    this.logger.warn('Attempt to write while backing off.');
     return;
   }
 

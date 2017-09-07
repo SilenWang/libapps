@@ -141,7 +141,7 @@ nassh.App.prototype.omniboxOnInputEntered_ = function(text, disposition) {
   var url = chrome.runtime.getURL('/html/nassh.html#' + text);
   switch (disposition) {
     default:
-      console.warn('unknown disposition: ' + disposition);
+      nassh.logger.warn('unknown disposition', disposition);
     case 'currentTab':
       // Fired when pressing Enter.
       // Ideally we'd just call chrome.tabs.update, but that won't focus the

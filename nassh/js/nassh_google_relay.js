@@ -132,8 +132,8 @@ nassh.GoogleRelay.prototype.init = function(opt_resumePath) {
       // to do the same init.  (The first time would have redirected.)  If this
       // init specifies a different resumePath, then something is probably
       // wrong.
-      console.warn('Destination mismatch: ' + expectedResumePath + ' != ' +
-                   resumePath);
+      nassh.logger.warn(`Destination mismatch: ${expectedResumePath} != ` +
+                        resumePath);
       this.relayServer = null;
     }
   }

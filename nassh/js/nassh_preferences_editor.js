@@ -285,7 +285,7 @@ nassh.PreferencesEditor.prototype.save = function(input) {
       break;
   }
 
-  console.log('New pref value for ' + key + ': ', prefs.get(key));
+  nassh.log(`New pref value for ${key}`, prefs.get(key));
   this.updateBackupLink();
 };
 
@@ -677,7 +677,7 @@ nassh.PreferencesEditor.prototype.getPreferenceEnumValues = function(key) {
       return prefType;
   }
 
-  console.warn('Pref. is not an enum', key);
+  nassh.logger.warn('Pref. is not an enum', key);
   return [];
 };
 
