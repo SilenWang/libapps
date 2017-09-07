@@ -1576,7 +1576,7 @@ hterm.ScrollPort.prototype.drawVisibleRows_ = function(
       // We've hit the bottom fold, we need to insert a new row.
       const newNode = this.fetchRowNode_(rowIndex);
       if (!newNode) {
-        console.log("Couldn't fetch row index: " + rowIndex);
+        hterm.log(`Couldn't fetch row index: ${rowIndex}`);
         break;
       }
 
@@ -1611,7 +1611,7 @@ hterm.ScrollPort.prototype.drawVisibleRows_ = function(
       // yet.  Insert a new row instead.
       const newNode = this.fetchRowNode_(rowIndex);
       if (!newNode) {
-        console.log("Couldn't fetch row index: " + rowIndex);
+        hterm.log(`Couldn't fetch row index: ${rowIndex}`);
         break;
       }
 
@@ -1623,7 +1623,7 @@ hterm.ScrollPort.prototype.drawVisibleRows_ = function(
     // it with the node that should be here.
     const newNode = this.fetchRowNode_(rowIndex);
     if (!newNode) {
-      console.log("Couldn't fetch row index: " + rowIndex);
+      hterm.log(`Couldn't fetch row index: ${rowIndex}`);
       break;
     }
 

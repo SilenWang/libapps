@@ -46,6 +46,8 @@
  * @constructor
  */
 hterm.Screen = function(columnCount = 0) {
+  hterm.logger.attach(this, 'screen');
+
   /**
    * Public, read-only access to the rows in this screen.
    *
@@ -313,23 +315,23 @@ hterm.Screen.prototype.commitLineOverflow = function() {
  */
 hterm.Screen.prototype.setCursorPosition = function(row, column) {
   if (!this.rowsArray.length) {
-    console.warn('Attempt to set cursor position on empty screen.');
+    this.logger.warn('Attempt to set cursor position on empty screen.');
     return;
   }
 
   if (row >= this.rowsArray.length) {
-    console.error('Row out of bounds: ' + row);
+    this.logger.error(`Row out of bounds: ${row}`);
     row = this.rowsArray.length - 1;
   } else if (row < 0) {
-    console.error('Row out of bounds: ' + row);
+    this.logger.error(`Row out of bounds: ${row}`);
     row = 0;
   }
 
   if (column >= this.columnCount_) {
-    console.error('Column out of bounds: ' + column);
+    this.logger.error(`Column out of bounds: ${column}`);
     column = this.columnCount_ - 1;
   } else if (column < 0) {
-    console.error('Column out of bounds: ' + column);
+    this.logger.error(`Column out of bounds: ${column}`);
     column = 0;
   }
 
@@ -679,7 +681,7 @@ hterm.Screen.prototype.deleteChars = function(count) {
   while (node && count) {
     // Sanity check so we don't loop forever, but we don't also go quietly.
     if (count < 0) {
-      console.error(`Deleting ${rv} chars went negative: ${count}`);
+      this.logger.error(`Deleting ${rv} chars went negative: ${count}`);
       break;
     }
 

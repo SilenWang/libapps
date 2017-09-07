@@ -331,4 +331,14 @@ hterm.Parser.identifiers.actions = {
     terminal.softReset();
     return hterm.Keyboard.KeyActions.CANCEL;
   },
+
+  enableDebug: function(terminal) {
+    lib.logger.setLevel(lib.log.levels.ALL);
+    return hterm.Keyboard.KeyActions.CANCEL;
+  },
+
+  disableDebug: function(terminal) {
+    lib.logger.setLevel(lib.log.levels.WARN);
+    return hterm.Keyboard.KeyActions.CANCEL;
+  },
 };

@@ -10,6 +10,8 @@
  */
 const hterm = {};
 
+lib.logger.attach(hterm, 'hterm');
+
 /**
  * The type of window hosting hterm.
  *

@@ -17,6 +17,8 @@
  * @constructor
  */
 hterm.Keyboard = function(terminal) {
+  hterm.logger.attach(this, 'keyboard');
+
   // The parent vt interpreter.
   this.terminal = terminal;
 
@@ -377,7 +379,7 @@ hterm.Keyboard.prototype.onKeyDown_ = function(e) {
     // If this key hasn't been explicitly registered, fall back to the unknown
     // key mapping (keyCode == 0), and then automatically register it to avoid
     // any further warnings here.
-    console.warn(`No definition for key ${e.key} (keyCode ${e.keyCode})`);
+    this.logger.warn(`No definition for key ${e.key} (keyCode ${e.keyCode})`);
     keyDef = this.keyMap.keyDefs[0];
     this.keyMap.addKeyDef(e.keyCode, keyDef);
   }
@@ -553,7 +555,7 @@ hterm.Keyboard.prototype.onKeyDown_ = function(e) {
   }
 
   if (action !== DEFAULT && typeof action != 'string') {
-    console.warn('Invalid action: ' + JSON.stringify(action));
+    this.logger.warn('Invalid action', action);
     return;
   }
 

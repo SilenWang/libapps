@@ -105,7 +105,7 @@ hterm.Keyboard.KeyMap = function(keyboard) {
  */
 hterm.Keyboard.KeyMap.prototype.addKeyDef = function(keyCode, def) {
   if (keyCode in this.keyDefs) {
-    console.warn('Duplicate keyCode: ' + keyCode);
+    hterm.logger.warn('Duplicate keyCode: ' + keyCode);
   }
 
   this.keyDefs[keyCode] = def;

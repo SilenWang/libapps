@@ -19,6 +19,8 @@
  * @constructor
  */
 hterm.VT = function(terminal) {
+  terminal.logger.attach(this, 'vt');
+
   /**
    * The display terminal object associated with this virtual terminal.
    */
@@ -78,16 +80,6 @@ hterm.VT = function(terminal) {
    * Respect the host's attempt to clear the scrollback buffer using CSI-J-3.
    */
   this.enableCsiJ3 = true;
-
-  /**
-   * If true, emit warnings when we encounter a control character or escape
-   * sequence that we don't recognize or explicitly ignore.
-   *
-   * We disable this by default as the console logging can be expensive when
-   * dumping binary files (e.g. `cat /dev/zero`) to the point where you can't
-   * recover w/out restarting.
-   */
-  this.warnUnimplemented = false;
 
   /**
    * The set of available character maps (used by G0...G3 below).
@@ -534,7 +526,7 @@ hterm.VT.prototype.onTerminalMouse_ = function(e) {
       break;
 
     default:
-      console.error('Unknown mouse event: ' + e.type, e);
+      this.logger.error(`Unknown mouse event: ${e.type}`, e);
       break;
   }
 
@@ -550,6 +542,7 @@ hterm.VT.prototype.onTerminalMouse_ = function(e) {
  * @param {string} buf The buffer to interpret.
  */
 hterm.VT.prototype.interpret = function(buf) {
+  this.logger.debug('raw buffer', buf);
   this.parseState_.resetBuf(buf);
 
   while (!this.parseState_.isComplete()) {
@@ -574,7 +567,7 @@ hterm.VT.prototype.interpret = function(buf) {
 hterm.VT.prototype.setEncoding = function(encoding) {
   switch (encoding) {
     default:
-      console.warn('Invalid value for "terminal-encoding": ' + encoding);
+      this.logger.warn('Invalid value for "terminal-encoding"', encoding);
       // Fall through.
     case 'iso-2022':
       this.codingSystemUtf8_ = false;
@@ -924,10 +917,8 @@ hterm.VT.prototype.parseUntilStringTerminator_ = function(parseState) {
     }
 
     if (abortReason) {
-      if (this.warnUnimplemented) {
-        console.log('parseUntilStringTerminator_: aborting: ' + abortReason,
-                    args[0]);
-      }
+      this.log(`parseUntilStringTerminator_: aborting: ${abortReason}`,
+               args[0]);
       parseState.reset(args[0]);
       return false;
     }
@@ -955,22 +946,18 @@ hterm.VT.prototype.parseUntilStringTerminator_ = function(parseState) {
 hterm.VT.prototype.dispatch = function(type, code, parseState) {
   const handler = hterm.VT[type][code];
   if (!handler) {
-    if (this.warnUnimplemented) {
-      console.warn(`Unknown ${type} code: ${JSON.stringify(code)}`);
-    }
+    this.logger.warn(`Unknown ${type} code`, code);
     return;
   }
 
   if (handler == hterm.VT.ignore) {
-    if (this.warnUnimplemented) {
-      console.warn(`Ignored ${type} code: ${JSON.stringify(code)}`);
-    }
+    this.logger.warn(`Ignored ${type} code`, code);
     return;
   }
 
   if (parseState.subargs && !handler.supportsSubargs) {
     if (this.warnUnimplemented) {
-      console.warn(`Ignored ${type} code w/subargs: ${JSON.stringify(code)}`);
+      this.logger.warn(`Ignored ${type} code w/subargs`, code);
     }
     return;
   }
@@ -984,8 +971,8 @@ hterm.VT.prototype.dispatch = function(type, code, parseState) {
     // This prevents an errant (DCS, '\x90'), (OSC, '\x9d'), (PM, '\x9e') or
     // (APC, '\x9f') from locking up the terminal waiting for its expected
     // (ST, '\x9c') or (BEL, '\x07').
-    console.warn('Ignoring 8-bit control code: 0x' +
-                 code.charCodeAt(0).toString(16));
+    this.logger.warn('Ignoring 8-bit control code: 0x' +
+                     code.charCodeAt(0).toString(16));
     return;
   }
 
@@ -1007,8 +994,8 @@ hterm.VT.prototype.setANSIMode = function(code, state) {
     this.terminal.setInsertMode(state);
   } else if (code == 20) {  // Automatic Newline (LNM)
     this.terminal.setAutoCarriageReturn(state);
-  } else if (this.warnUnimplemented) {
-    console.warn('Unimplemented ANSI Mode: ' + code);
+  } else {
+    this.logger.warn('Unimplemented ANSI Mode', code);
   }
 };
 
@@ -1165,9 +1152,7 @@ hterm.VT.prototype.setDECMode = function(code, state) {
       break;
 
     default:
-      if (this.warnUnimplemented) {
-        console.warn('Unimplemented DEC Private Mode: ' + code);
-      }
+      this.logger.warn(`Unimplemented DEC Private Mode: ${code}`);
       break;
   }
 };
@@ -1592,7 +1577,7 @@ hterm.VT.ESC[']'] = function(parseState) {
       parseState.args[0] = ary[2];
       this.dispatch('OSC', ary[1], parseState);
     } else {
-      console.warn('Invalid OSC: ' + JSON.stringify(parseState.args[0]));
+      this.logger.warn('Invalid OSC', parseState.args[0]);
     }
 
     // Resetting the arguments isn't strictly necessary, but it makes debugging
@@ -1651,9 +1636,7 @@ hterm.VT.ESC['_'] = function(parseState) {
 hterm.VT.ESC['\x20'] = function(parseState) {
   parseState.func = function(parseState) {
     const ch = parseState.consumeChar();
-    if (this.warnUnimplemented) {
-      console.warn('Unimplemented sequence: ESC 0x20 ' + ch);
-    }
+    this.logger.warn('Unimplemented sequence: ESC 0x20', ch);
     parseState.resetParseFunction();
   };
 };
@@ -1720,17 +1703,13 @@ hterm.VT.ESC['%'] = function(parseState) {
             break;
 
           default:
-            if (this.warnUnimplemented) {
-              console.warn('Unknown ESC % / argument: ' + JSON.stringify(ch));
-            }
+            this.logger.warn('Unknown ESC % / argument', ch);
             break;
         }
         break;
 
       default:
-        if (this.warnUnimplemented) {
-          console.warn('Unknown ESC % argument: ' + JSON.stringify(ch));
-        }
+        this.logger.warn('Unknown ESC % argument', ch);
         break;
     }
 
@@ -1780,8 +1759,8 @@ hterm.VT.ESC['/'] = function(parseState, code) {
       } else if (code == '+' || code == '/') {
         this.G3 = map;
       }
-    } else if (this.warnUnimplemented) {
-      console.log('Invalid character set for "' + code + '": ' + ch);
+    } else {
+      this.log(`Invalid character set for "${code}"`, ch);
     }
 
     parseState.resetParseFunction();
@@ -2181,7 +2160,7 @@ hterm.VT.OSC['12'] = function(parseState) {
 hterm.VT.OSC['50'] = function(parseState) {
   const args = parseState.args[0].match(/CursorShape=(.)/i);
   if (!args) {
-    console.warn('Could not parse OSC 50 args: ' + parseState.args[0]);
+    this.logger.warn('Could not parse OSC 50 args', parseState.args[0]);
     return;
   }
 
@@ -2299,9 +2278,7 @@ hterm.VT.OSC['1337'] = function(parseState) {
   // File=name=<base64>;size=123;inline=1:<base64 data>
   const args = parseState.args[0].match(/^File=([^:]*):([\s\S]*)$/m);
   if (!args) {
-    if (this.warnUnimplemented) {
-      console.log(`iTerm2 1337: unsupported sequence: ${args[1]}`);
-    }
+    this.logger.warn(`iTerm2 1337: unsupported sequence: ${args[1]}`);
     return;
   }
 
@@ -2411,7 +2388,7 @@ hterm.VT.OSC['777'] = function(parseState) {
     }
 
     default:
-      console.warn('Unknown urxvt module: ' + parseState.args[0]);
+      this.logger.warn('Unknown urxvt module', parseState.args[0]);
       break;
   }
 };
@@ -3249,7 +3226,7 @@ hterm.VT.CSI[' q'] = function(parseState) {
     this.terminal.setCursorShape(hterm.Terminal.cursorShape.BEAM);
     this.terminal.setCursorBlink(false);
   } else {
-    console.warn('Unknown cursor style: ' + arg);
+    this.logger.warn(`Unknown cursor style: ${arg}`);
   }
 };
 

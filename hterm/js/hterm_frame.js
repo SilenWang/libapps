@@ -53,7 +53,7 @@ hterm.Frame.prototype.onMessage_ = function(e) {
       this.onLoad();
       return;
     default:
-      console.log('Unknown message from frame:', e.data);
+      hterm.log('Unknown message from frame:', e.data);
   }
 };
 
@@ -145,7 +145,7 @@ hterm.Frame.prototype.postMessage = function(name, argv) {
  */
 hterm.Frame.prototype.show = function() {
   if (this.container_ && this.container_.parentNode) {
-    console.error('Frame already visible');
+    hterm.logger.error('Frame already visible');
     return;
   }
 

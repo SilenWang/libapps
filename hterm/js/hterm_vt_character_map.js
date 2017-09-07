@@ -55,7 +55,7 @@ hterm.VT.CharacterMap = function(description, glmap, opt_check=true) {
  * We support 96-char maps which means [0x20-0x7f].
  */
 hterm.VT.CharacterMap.check = function(map) {
-console.log('check');
+hterm.log('check');
   // A null map is valid, so check that early.
   if (map === null)
     return;
