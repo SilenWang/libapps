@@ -16,6 +16,24 @@
       "revId": "727011f277750ef97fdd82120769671a3b92bd45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf9644a1_c7ef5832",
+        "filename": "nassh/js/nassh_agent_backend.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-09-07T11:43:02Z",
+      "side": 1,
+      "message": "I\u0027m not a big fan of this kind of coupling. We will have to replicate the calling convention of nassh.msg two levels deep, which makes it quite cumbersome to add arguments to showMessage in the future (such as e.g. message colors) because of the variadic nature of nassh.get.\nWould it be sufficient to add reminding comments to promptUser and showMessage and \"soft enforce\" this via the review process instead?",
+      "parentUuid": "329da23f_eb120779",
+      "revId": "727011f277750ef97fdd82120769671a3b92bd45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
