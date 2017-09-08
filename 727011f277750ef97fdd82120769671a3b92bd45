@@ -52,6 +52,24 @@
       "revId": "727011f277750ef97fdd82120769671a3b92bd45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b276695_a7991ca9",
+        "filename": "nassh/js/nassh_agent_backend.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-09-08T07:56:21Z",
+      "side": 1,
+      "message": "I agree, ideally we could have both, but the JS type system is not up to the task. \nA solution which may be a bit better than a simple comment could be to have an @typedef {String} LocalizedString somewhere and let the return value of nassh.get and the arguments to showMessage and promptUser be of that type.",
+      "parentUuid": "e813a514_2297f518",
+      "revId": "727011f277750ef97fdd82120769671a3b92bd45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
