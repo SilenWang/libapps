@@ -16,6 +16,24 @@
       "revId": "883ee2ed3985b15914e73e555f607d8fac540351",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f34eeea_8f56e929",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-09-08T07:56:11Z",
+      "side": 1,
+      "message": "Right now it is passed in via a fixed placeholder content in the message.json. It looks like this is the recommended approach to handle URLS with chrome.i18n, but I can also move the URL directly into the code.",
+      "parentUuid": "7c7339c3_51baec51",
+      "revId": "883ee2ed3985b15914e73e555f607d8fac540351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
