@@ -34,6 +34,24 @@
       "revId": "883ee2ed3985b15914e73e555f607d8fac540351",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c27075a_4b815754",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-08T15:03:29Z",
+      "side": 1,
+      "message": "for better or worse, the placeholders are thrown away as part of our translation service.  and usually we treat placeholder values as examples for translators rather than actual placeholders.\n\ncompare FOUND_RELAY between the existing en and de messages.",
+      "parentUuid": "9f34eeea_8f56e929",
+      "revId": "883ee2ed3985b15914e73e555f607d8fac540351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
