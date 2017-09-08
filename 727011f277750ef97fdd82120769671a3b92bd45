@@ -34,6 +34,24 @@
       "revId": "727011f277750ef97fdd82120769671a3b92bd45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e813a514_2297f518",
+        "filename": "nassh/js/nassh_agent_backend.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-08T04:57:59Z",
+      "side": 1,
+      "message": "fair points.  at this point the API coupling isn\u0027t an issue, but as you noted, it prevents really any extension in the future w/out changing it completely.  i\u0027m just trying to make it more difficult to do the wrong thing (pass unlocalized messages) which require human review to catch (and that i missed earlier in the other CL).",
+      "parentUuid": "cf9644a1_c7ef5832",
+      "revId": "727011f277750ef97fdd82120769671a3b92bd45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
