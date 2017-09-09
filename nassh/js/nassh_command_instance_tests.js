@@ -66,6 +66,7 @@ describe('parseURI', () => {
     'relayHostname': undefined,
     'relayPort': undefined,
     'schema': undefined,
+    'username': undefined,
   };
 
   // List the fields that each test requires or deviates from the default.
@@ -85,6 +86,7 @@ describe('parseURI', () => {
       'uri': 'root@localhost'}],
 
     // Basic forms.
+    ['localhost', {'hostname': 'localhost'}],
     ['root@localhost', {'username': 'root', 'hostname': 'localhost'}],
     ['u@h:2222', {'username': 'u', 'hostname': 'h', 'port': '2222'}],
 
