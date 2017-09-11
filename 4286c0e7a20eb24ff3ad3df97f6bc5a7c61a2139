@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2fef97c_2bb024aa",
+        "filename": "nassh/js/nassh_app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-09-11T17:33:10Z",
+      "side": 1,
+      "message": "Why race instead of stashing the tab ID from the query and closing it after window.open?",
+      "range": {
+        "startLine": 149,
+        "startChar": 61,
+        "endLine": 151,
+        "endChar": 52
+      },
+      "revId": "4286c0e7a20eb24ff3ad3df97f6bc5a7c61a2139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
