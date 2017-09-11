@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "034b2c9a_ac49a92f",
+        "filename": "libdot/third_party/wcwidth/lib_wc_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-09-11T16:50:38Z",
+      "side": 1,
+      "message": "Ah yes, my favorite, SOLID QUILT SQUARE ORNAMENT IN BLACK SQUARE",
+      "range": {
+        "startLine": 20,
+        "startChar": 48,
+        "endLine": 20,
+        "endChar": 55
+      },
+      "revId": "cd169962b2396a5b4d1a5687942e4e9d7cb12cb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
