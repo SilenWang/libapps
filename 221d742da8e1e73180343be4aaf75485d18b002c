@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20619541_1a24eb87",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000232
+      },
+      "writtenOn": "2017-09-12T18:37:47Z",
+      "side": 1,
+      "message": "would it make sense to remove fromKeyboard all together, and decode depending on keyboard_ setup (it seems that paste data is utf8 encoded depending on keyboard character encoding: https://cs.corp.google.com/chromeos_public/src/third_party/libapps/hterm/js/hterm_terminal.js?rcl\u003d2d73308ad047a0fd4f1ea4aca1ffe6c5ff03e01d\u0026l\u003d3192)?\n\nBetter way might be to update the API to take array buffer instead of string (if I remember correctly, the main issue here is that extension system will parse string arguments as UTF 16), but that might require changes to Chrome platform :/",
+      "range": {
+        "startLine": 167,
+        "startChar": 7,
+        "endLine": 167,
+        "endChar": 19
+      },
+      "revId": "221d742da8e1e73180343be4aaf75485d18b002c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
