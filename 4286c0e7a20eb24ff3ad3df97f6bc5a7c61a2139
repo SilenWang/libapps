@@ -46,6 +46,30 @@
       "revId": "4286c0e7a20eb24ff3ad3df97f6bc5a7c61a2139",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16138421_e76f8446",
+        "filename": "nassh/js/nassh_app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-09-12T15:04:02Z",
+      "side": 1,
+      "message": "I totally follow now. I forget sometimes that everything is asynchronous callback hell.",
+      "parentUuid": "e705c034_970a2f78",
+      "range": {
+        "startLine": 149,
+        "startChar": 61,
+        "endLine": 151,
+        "endChar": 52
+      },
+      "revId": "4286c0e7a20eb24ff3ad3df97f6bc5a7c61a2139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
