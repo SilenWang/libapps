@@ -22,6 +22,30 @@
       "revId": "4286c0e7a20eb24ff3ad3df97f6bc5a7c61a2139",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e705c034_970a2f78",
+        "filename": "nassh/js/nassh_app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-12T06:24:25Z",
+      "side": 1,
+      "message": "it\u0027s not racing ... we also don\u0027t have control over it here\n\nchrome.tabs.query does some matching and then schedules the callback with the results for the future.  so there\u0027s no way in the JS runtime module i could make this synchronous.  i.e. this would never work:\n\n var tid;\n chrome.tabs.query({active: true, currentWindow: true},\n                   (tabs) \u003d\u003e tid \u003d tabs[0].id);\n window.open(...)\n chrome.tabs.remove(tid);\n\nthe runtime model says that tid will always be undefined by the remove call because the callback won\u0027t run until this thread returns.\n\ni am assuming that, internally, the chrome.tabs.query() matching logic builds up the results \"tabs\" before it returns to us.  if chrome were to schedule everything async, then we could fail again by opening, matching, then closing.  in that case, i\u0027d have to move the window.open call inside of the callback, but the Chrome API docs are not clear in this regard either ... is the callback guaranteed to always be called even if the query didn\u0027t match ?  i have no idea :(.\n\nhttps://developer.chrome.com/extensions/tabs#method-query",
+      "parentUuid": "b2fef97c_2bb024aa",
+      "range": {
+        "startLine": 149,
+        "startChar": 61,
+        "endLine": 151,
+        "endChar": 52
+      },
+      "revId": "4286c0e7a20eb24ff3ad3df97f6bc5a7c61a2139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
