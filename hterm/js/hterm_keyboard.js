@@ -22,15 +22,23 @@ hterm.Keyboard = function(terminal) {
 
   // The element we're currently capturing keyboard events for.
   this.keyboardElement_ = null;
+  this.inputElement_ = null;
 
   // The event handlers we are interested in, and their bound callbacks, saved
   // so they can be uninstalled with removeEventListener, when required.
   this.handlers_ = [
+      ['focus', this.onFocus_.bind(this)],
+      ['focusin', this.onFocusIn_.bind(this)],
       ['focusout', this.onFocusOut_.bind(this)],
       ['keydown', this.onKeyDown_.bind(this)],
       ['keypress', this.onKeyPress_.bind(this)],
       ['keyup', this.onKeyUp_.bind(this)],
-      ['textInput', this.onTextInput_.bind(this)]
+      //['textInput', this.onTextInput_.bind(this)],
+      ['input', this.onTextInput_.bind(this)],
+//      ['beforeinput', this.onTextInput_.bind(this)],
+      ['compositionstart', this.onCompositionStart_.bind(this)],
+      ['compositionupdate', this.onCompositionUpdate_.bind(this)],
+      ['compositionend', this.onCompositionEnd_.bind(this)],
   ];
 
   /**
@@ -251,20 +259,68 @@ hterm.Keyboard.prototype.encode = function(str) {
  * @param {HTMLElement} element The element whose events should be captured, or
  *     null to disable the keyboard.
  */
-hterm.Keyboard.prototype.installKeyboard = function(element) {
+hterm.Keyboard.prototype.installKeyboard = function(element, screen) {
   if (element == this.keyboardElement_)
     return;
 
-  if (element && this.keyboardElement_)
+  // Whether we're installing a new keyboard handler.
+  const install = (element !== null);
+
+  // If we're given a new handler, but already have one registered, remove the
+  // existing one first.
+  if (install && this.keyboardElement_)
     this.installKeyboard(null);
 
   for (var i = 0; i < this.handlers_.length; i++) {
     var handler = this.handlers_[i];
-    if (element) {
+    if (install) {
       element.addEventListener(handler[0], handler[1]);
     } else {
       this.keyboardElement_.removeEventListener(handler[0], handler[1]);
     }
+  }
+
+  if (install) {
+    const input = element.ownerDocument.createElement('span');
+    input.setAttribute('tabindex', '0');
+    input.style.cssText = (
+        'caret-color: transparent;' +
+        'position: absolute;' +
+//        'color: black;' +
+//        'background-color: white;' +
+        'resize: none;' +
+//        'overflow: hidden;' +
+        'padding: 0px;' +
+        'opacity: 0;' +
+/*
+        'display: none;' +
+*/
+       'left: calc(var(--hterm-charsize-width) * var(--hterm-cursor-offset-col));' +
+       'top: calc(var(--hterm-charsize-height) * var(--hterm-cursor-offset-row));' +
+/*
+        'left: 0px;' +
+        'top: 0px;' +
+*/
+        //'height: var(--hterm-charsize-height);'
+''
+    );
+//    input.style.display = 'none';
+    input.id = 'hterm:composition-handler';
+    // No need to set contenteditable here.
+    input.setAttribute('contenteditable', 'true');
+    input.setAttribute('spellcheck', 'false');
+    input.setAttribute('autocomplete', 'off');
+    input.setAttribute('autocorrect', 'off');
+    input.setAttribute('autocapitalize', 'none');
+    this.inputElement_ = input;
+this.inputElement_.addEventListener('compositionstart', (e) => console.log('i start', e));
+this.inputElement_.addEventListener('compositionupdate', (e) => console.log('i update', e));
+this.inputElement_.addEventListener('compositionend', (e) => console.log('i end', e));
+    screen.appendChild(input);
+    input.focus();
+  } else {
+    this.inputElement_.parentElement.removeChild(this.inputElement_);
+    this.inputElement_ = null;
   }
 
   this.keyboardElement_ = element;
@@ -279,19 +335,50 @@ hterm.Keyboard.prototype.uninstallKeyboard = function() {
   this.installKeyboard(null);
 };
 
-/**
- * Handle onTextInput events.
- *
- * These are generated when using IMEs, Virtual Keyboards (VKs), compose keys,
- * Unicode input, etc...
- */
 hterm.Keyboard.prototype.onTextInput_ = function(e) {
-  if (!e.data)
+  console.log(e.type, e);
+
+  if (e.isComposing)
     return;
 
+  if (e.inputType != 'insertText') {
+    this.inputElement_.textContent = '';
+    return;
+  }
+
+  this.terminal.onVTKeystroke(this.inputElement_.textContent);
+  this.inputElement_.textContent = '';
+};
+
+hterm.Keyboard.prototype.onCompositionStart_ = function(e) {
+//  e.preventDefault();
+//  this.inputElement_.style.display = '';
+  this.inputElement_.style.opacity = '255';
+  //this.inputElement_.focus();
+  const event = new CompositionEvent('compositionstart');
+  this.inputElement_.dispatchEvent(event);
+  console.log('start', e);
+};
+
+hterm.Keyboard.prototype.onCompositionUpdate_ = function(e) {
+e.preventDefault();
+  console.log('update', e);
+};
+
+hterm.Keyboard.prototype.onCompositionEnd_ = function(e) {
   // Just pass the generated buffer straight down.  No need for us to split it
   // up or otherwise parse it ahead of times.
-  this.terminal.onVTKeystroke(e.data);
+  if (this.inputElement_.textContent.length)
+    this.terminal.onVTKeystroke(this.inputElement_.textContent);
+
+//e.preventDefault();
+//  this.inputElement_.style.display = 'none';
+  this.inputElement_.style.opacity = '0';
+  this.inputElement_.textContent = '';
+
+//  this.terminal.focus();
+//  this.terminal.restyleCursor_();
+  console.log('end', e);
 };
 
 /**
@@ -346,7 +433,18 @@ hterm.Keyboard.prototype.preventChromeAppNonCtrlShiftDefault_ = function(e) {
     e.preventDefault();
 };
 
+hterm.Keyboard.prototype.onFocus_ = function(e) {
+  console.log('focus', e);
+  this.inputElement_.focus();
+};
+
+hterm.Keyboard.prototype.onFocusIn_ = function(e) {
+  console.log('focusin', e);
+  this.inputElement_.focus();
+};
+
 hterm.Keyboard.prototype.onFocusOut_ = function(e) {
+  console.log('focusout', e);
   this.altKeyPressed = 0;
 };
 
@@ -362,6 +460,19 @@ hterm.Keyboard.prototype.onKeyUp_ = function(e) {
  * Handle onKeyDown events.
  */
 hterm.Keyboard.prototype.onKeyDown_ = function(e) {
+console.log(e.type, e);
+  if (e.isComposing) {
+    console.log('returning');
+    return;
+  }
+
+//  if (e.keyCode == 229) {
+//    console.log('returning');
+//    this.terminal.scrollPort_.screen_.focus();
+//    this.inputElement_.focus();
+//    return;
+//  }
+
   if (e.keyCode == 18)
     this.altKeyPressed = this.altKeyPressed | (1 << (e.location - 1));
 
@@ -373,7 +484,7 @@ hterm.Keyboard.prototype.onKeyDown_ = function(e) {
     // If this key hasn't been explicitly registered, fall back to the unknown
     // key mapping (keyCode == 0), and then automatically register it to avoid
     // any further warnings here.
-    console.warn(`No definition for key ${e.key} (keyCode ${e.keyCode})`);
+    console.warn(`No definition for key ${e.key} (keyCode ${e.keyCode})`, e);
     keyDef = this.keyMap.keyDefs[0];
     this.keyMap.addKeyDef(e.keyCode, keyDef);
   }
