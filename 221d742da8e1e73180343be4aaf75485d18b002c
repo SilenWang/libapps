@@ -22,6 +22,30 @@
       "revId": "221d742da8e1e73180343be4aaf75485d18b002c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8af19351_aec935ce",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-13T17:48:31Z",
+      "side": 1,
+      "message": "thanks for checking.  that makes sense.",
+      "parentUuid": "20619541_1a24eb87",
+      "range": {
+        "startLine": 167,
+        "startChar": 7,
+        "endLine": 167,
+        "endChar": 19
+      },
+      "revId": "221d742da8e1e73180343be4aaf75485d18b002c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
