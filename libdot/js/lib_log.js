@@ -231,7 +231,7 @@ lib.log.levels = {
 lib.log.logger = function(name, options=undefined) {
   options = Object.assign({
     /*buffer: undefined,*/
-    level: lib.log.levels.WARN,
+    level: lib.log.levels.ALL, //WARN,
     size: 100,
   }, options);
 
@@ -252,7 +252,7 @@ lib.log.logger = function(name, options=undefined) {
   this.captureCaller = false;
 
   // For debugging: whether to dump every entry to window.console.
-  this.logToConsole = false;
+  this.logToConsole = true;
 };
 
 /**
