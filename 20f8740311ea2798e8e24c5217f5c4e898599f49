@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69996c49_81d94bff",
+        "filename": "libdot/js/lib_storage_chrome.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-09-14T16:17:24Z",
+      "side": 1,
+      "message": "Look! I found an actual problem!\n\n... even if it\u0027s just formatting.",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 13
+      },
+      "revId": "20f8740311ea2798e8e24c5217f5c4e898599f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
