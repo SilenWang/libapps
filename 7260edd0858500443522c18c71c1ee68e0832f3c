@@ -22,6 +22,30 @@
       "revId": "7260edd0858500443522c18c71c1ee68e0832f3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd51c0b5_51d7bc16",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-14T16:28:47Z",
+      "side": 1,
+      "message": "sadly, i\u0027ve received more than one report",
+      "parentUuid": "8b6cc986_bb824a4d",
+      "range": {
+        "startLine": 15,
+        "startChar": 29,
+        "endLine": 16,
+        "endChar": 37
+      },
+      "revId": "7260edd0858500443522c18c71c1ee68e0832f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
