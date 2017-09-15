@@ -22,6 +22,30 @@
       "revId": "04de4b8cc43ec59dddde86a34797791a4ff4f304",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07d71061_e3ae1a22",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-15T07:29:24Z",
+      "side": 1,
+      "message": "that\u0027s not exactly how it works: if you ask for \u0027text\u0027, it will match like \u0027text/*\u0027.  there\u0027s probably more to it than a simple glob (sorting or weighted search based on mime preferences), but that doesn\u0027t really matter to this code.\n\nhowever, it would fail in a similar way: if there was a \u0027text/foo\u0027 whose data content was \u0027\u0027, but \u0027text/plain\u0027 had something substantial, then we wouldn\u0027t paste anything useful.\n\ni actually had code to do this fallback logic previously, but then in my last few rounds of testing, i \"optimized\" it out.  i guess it depends on how pathological we think browsers/OS\u0027s might be :).\n\ni semi-intended to write some unittests but then also forgot.  here\u0027s a good reason to do so (and an excuse to learn how to generate synthetic events).",
+      "parentUuid": "86889eec_0d0fe7fd",
+      "range": {
+        "startLine": 1541,
+        "startChar": 21,
+        "endLine": 1541,
+        "endChar": 38
+      },
+      "revId": "04de4b8cc43ec59dddde86a34797791a4ff4f304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
