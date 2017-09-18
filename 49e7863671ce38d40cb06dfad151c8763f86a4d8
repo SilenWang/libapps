@@ -22,6 +22,30 @@
       "revId": "49e7863671ce38d40cb06dfad151c8763f86a4d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9e7f087_407540df",
+        "filename": "hterm/js/hterm_scrollport_tests.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-18T17:01:18Z",
+      "side": 1,
+      "message": "it was even worse before i created the MockDragEvent and preamble ;)\n\nthe comment block at the top of the func explains the diff, but doesn\u0027t mean the code is easy to tell.  i could put a // comment at the end of this line to call it out.",
+      "parentUuid": "1d6e160e_05cefe02",
+      "range": {
+        "startLine": 248,
+        "startChar": 30,
+        "endLine": 248,
+        "endChar": 34
+      },
+      "revId": "49e7863671ce38d40cb06dfad151c8763f86a4d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
