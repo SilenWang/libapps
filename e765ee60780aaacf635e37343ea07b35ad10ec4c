@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32cd015c_714bfd07",
+        "filename": "hterm/js/hterm_terminal_io.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-09-18T19:34:29Z",
+      "side": 1,
+      "message": "Without diving too far down the premature optimization rabbit hole, do you have any concerns about buffering via repeated string appends? Would we be better served with an array of strings or a big Uint8Array?\n\nI don\u0027t have enough of an idea of how much data could pile up in the buffer to make any strong assertions or recommendations here.",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "e765ee60780aaacf635e37343ea07b35ad10ec4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
