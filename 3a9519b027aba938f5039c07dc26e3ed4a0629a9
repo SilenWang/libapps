@@ -22,6 +22,30 @@
       "revId": "3a9519b027aba938f5039c07dc26e3ed4a0629a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3f11ddb_5b11625d",
+        "filename": "hterm/js/hterm_terminal_io_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-18T19:46:04Z",
+      "side": 1,
+      "message": "the mock object \"fast forwards\" the clock to the final state so the tests don\u0027t have to implement their own timeouts\n\ni can refine this so it\u0027s \"was shown\" independent of \"is visible\"",
+      "parentUuid": "76d594b5_f93456f5",
+      "range": {
+        "startLine": 127,
+        "startChar": 18,
+        "endLine": 127,
+        "endChar": 23
+      },
+      "revId": "3a9519b027aba938f5039c07dc26e3ed4a0629a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
