@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76d594b5_f93456f5",
+        "filename": "hterm/js/hterm_terminal_io_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-09-18T19:21:07Z",
+      "side": 1,
+      "message": "Why do we expect it to be invisible here?",
+      "range": {
+        "startLine": 127,
+        "startChar": 18,
+        "endLine": 127,
+        "endChar": 23
+      },
+      "revId": "3a9519b027aba938f5039c07dc26e3ed4a0629a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
