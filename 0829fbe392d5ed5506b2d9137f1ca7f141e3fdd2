@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6650b20_86450a10",
+        "filename": "nassh/js/nassh_google_relay_html.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-09-21T01:28:27Z",
+      "side": 1,
+      "message": "Can we clarify in the displayed text somehow that the error was returned from the relay?",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 20
+      },
+      "revId": "0829fbe392d5ed5506b2d9137f1ca7f141e3fdd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
