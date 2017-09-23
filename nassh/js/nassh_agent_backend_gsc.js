@@ -615,8 +615,8 @@ nassh.agent.backends.GSC.DataObject.fromBytesWithStart = function(
   if (isConstructed) {
     dataObject.children = [];
     while (pos < valueEnd) {
-      // Skip zero bytes between tags.
-      if (!bytes[pos]) {
+      // Skip 0x00 and 0xFF bytes between tags.
+      if (bytes[pos] === 0x00 || bytes[pos] === 0xFF) {
         ++pos;
         continue;
       }
@@ -632,19 +632,51 @@ nassh.agent.backends.GSC.DataObject.fromBytesWithStart = function(
 };
 
 /**
- * Parse the byte representation of a TLV-encoded data object into a DataObject
- * object.
+ * Parse the byte representation of one or multiple TLV-encoded data objects
+ * into a DataObject.
+ *
+ * Some smart cards return constructed data objects with their tags and
+ * lengths, other cards return a list of subtags. In the latter case, this
+ * function creates an artificial root object which contains all the subtags
+ * in the list as children.
  * @see http://www.cardwerk.com/smartcards/smartcard_standard_ISO7816-4_annex-d.aspx
  *
  * @constructs nassh.agent.backends.GSC.DataObject
  * @param {!Uint8Array} bytes The raw bytes of the data object.
  * @throws Will throw if the raw data does not follow the specification for
  *     TLV-encoded data objects.
- * @returns {?nassh.agent.backends.GSC.DataObject} A DataObject object
- *     that is the result of the parsing.
+ * @returns {?nassh.agent.backends.GSC.DataObject} A DataObject that is the
+ *     result of the parsing.
  */
 nassh.agent.backends.GSC.DataObject.fromBytes = function(bytes) {
-  return nassh.agent.backends.GSC.DataObject.fromBytesWithStart(bytes, 0)[0];
+  let dataObjects = [];
+  let pos = 0;
+  while (pos < bytes.length) {
+    // Skip 0x00 and 0xFF bytes between top-level tags.
+    if (bytes[pos] === 0x00 || bytes[pos] === 0xFF) {
+      ++pos;
+      continue;
+    }
+    let dataObject;
+    [dataObject, pos] = nassh.agent.backends.GSC.DataObject.fromBytesWithStart(
+        bytes, pos);
+    dataObjects.push(dataObject);
+  }
+
+  if (dataObjects.length === 0) {
+    return null;
+  }
+  if (dataObjects.length === 1) {
+    return dataObjects[0];
+  }
+  
+  // Create an artificial root object under which all tags of a top-level
+  // tag list are subsumed. This ensures a consistent structure of replies
+  // to GET DATA command among different smart card brands.
+  const artificialRootObject = new nassh.agent.backends.GSC.DataObject();
+  artificialRootObject.isConstructed = true;
+  artificialRootObject.children = dataObjects;
+  return artificialRootObject;
 };
 
 /**
