@@ -186,6 +186,11 @@ nassh.agent.backends.GSC.prototype.requestReaderIdentities_ =
     const readerKeyBlob = await manager.fetchPublicKeyBlob();
     const readerKeyId = await manager.fetchAuthenticationPublicKeyId();
     const readerKeyBlobStr = new TextDecoder('utf-8').decode(readerKeyBlob);
+    // Print the public key blob (in the format used for ~/.authorized_keys) to
+    // the console as a courtesy to the user.
+    console.log(`Public key on ${manager.readerShort()} (to be added as a ` +
+        `new line to ~/.ssh/authorized_keys on the server):`);
+    console.log(`ssh-rsa ${btoa(String.fromCharCode(...readerKeyBlob))}`);
     keyBlobToReader[readerKeyBlobStr] = {reader, readerKeyId};
     return [{
       keyBlob: readerKeyBlob,
