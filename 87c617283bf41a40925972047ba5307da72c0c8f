@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3e62a79_48b455f5",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-09-26T23:21:37Z",
+      "side": 1,
+      "message": "nit: Add \"\u003d\" for the arguments with default values?",
+      "range": {
+        "startLine": 444,
+        "startChar": 22,
+        "endLine": 444,
+        "endChar": 23
+      },
+      "revId": "87c617283bf41a40925972047ba5307da72c0c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97cdc333_4012d517",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-09-26T23:21:37Z",
+      "side": 1,
+      "message": "I think it\u0027d be easier to understand the code if it was structured linearly rather than with many nested conditions, that is:\n\n  if (...) {\n     ...\n     return ...\n  }\n  if (...) {\n     ...\n     return ...\n  }\n  if (...) {\n     throw ...\n  }\n  ...\n  return ...",
+      "range": {
+        "startLine": 491,
+        "startChar": 2,
+        "endLine": 491,
+        "endChar": 4
+      },
+      "revId": "87c617283bf41a40925972047ba5307da72c0c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d06bfa4b_d221624d",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-09-26T23:21:37Z",
+      "side": 1,
+      "message": "nit: Variable name must start with lowercase.",
+      "range": {
+        "startLine": 497,
+        "startChar": 12,
+        "endLine": 497,
+        "endChar": 14
+      },
+      "revId": "87c617283bf41a40925972047ba5307da72c0c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "769b3477_c9c6c909",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-09-26T23:21:37Z",
+      "side": 1,
+      "message": "nit: This numeric constant occurs 5 times (counting \"0xFF\") here - better introduce a named constant for it.",
+      "range": {
+        "startLine": 530,
+        "startChar": 26,
+        "endLine": 530,
+        "endChar": 29
+      },
+      "revId": "87c617283bf41a40925972047ba5307da72c0c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c50a0c0f_f2df4374",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1254,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-09-26T23:21:37Z",
+      "side": 1,
+      "message": "nit: This comment seems to be misplaced, or perhaps extra at all.",
+      "range": {
+        "startLine": 1254,
+        "startChar": 2,
+        "endLine": 1254,
+        "endChar": 67
+      },
+      "revId": "87c617283bf41a40925972047ba5307da72c0c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dbd6043_c174715c",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-09-26T23:21:37Z",
+      "side": 1,
+      "message": "This seems to be subject to out-of-bounds access in case when |bytes| consists of all zeroes.",
+      "range": {
+        "startLine": 1266,
+        "startChar": 2,
+        "endLine": 1266,
+        "endChar": 28
+      },
+      "revId": "87c617283bf41a40925972047ba5307da72c0c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "def8d05d_e1cf3b39",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-09-26T23:21:37Z",
+      "side": 1,
+      "message": "nit: Indentation (should be aligned with the first quote).",
+      "range": {
+        "startLine": 1389,
+        "startChar": 0,
+        "endLine": 1389,
+        "endChar": 8
+      },
+      "revId": "87c617283bf41a40925972047ba5307da72c0c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0a85310_05cbcda0",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-09-26T23:21:37Z",
+      "side": 1,
+      "message": "I have no knowledge of this, but should this case be a fatal error - can\u0027t we just assume the worst-case scenario and leave the flags with their default values?",
+      "range": {
+        "startLine": 1389,
+        "startChar": 9,
+        "endLine": 1389,
+        "endChar": 35
+      },
+      "revId": "87c617283bf41a40925972047ba5307da72c0c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3fe8787_7307ebb7",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1412,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-09-26T23:21:37Z",
+      "side": 1,
+      "message": "nit: Parameter names are usually documented following the value:\nhttps://google.github.io/styleguide/jsguide.html#formatting-block-comment-style",
+      "range": {
+        "startLine": 1412,
+        "startChar": 12,
+        "endLine": 1412,
+        "endChar": 32
+      },
+      "revId": "87c617283bf41a40925972047ba5307da72c0c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
