@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a843430c_8e007634",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-09-27T20:50:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07ce5504_66397ba2",
+      "revId": "9fed04941a77801feb328a068257e8dcbd7ee95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "744fefee_34172164",
         "filename": "nassh/js/nassh_agent.js",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "9fed04941a77801feb328a068257e8dcbd7ee95b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d7a00b4_44bf911a",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-09-27T20:50:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "744fefee_34172164",
+      "revId": "9fed04941a77801feb328a068257e8dcbd7ee95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "21eb3842_7fd820b9",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-09-27T20:50:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e485bfa_27c2318b",
+      "revId": "9fed04941a77801feb328a068257e8dcbd7ee95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57e4fed6_538b1ec5",
         "filename": "nassh/js/nassh_agent.js",
         "patchSetId": 5
@@ -64,6 +118,24 @@
       "writtenOn": "2017-09-27T18:15:41Z",
       "side": 1,
       "message": "merge this into the previous console log so it\u0027s one item ?",
+      "revId": "9fed04941a77801feb328a068257e8dcbd7ee95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b90a84b0_f33d8935",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-09-27T20:50:00Z",
+      "side": 1,
+      "message": "This is possible, but makes it so that the key can no longer be selected by a double click.",
+      "parentUuid": "57e4fed6_538b1ec5",
       "revId": "9fed04941a77801feb328a068257e8dcbd7ee95b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
