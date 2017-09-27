@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "491b05f7_b3d36b56",
+        "filename": "nassh/doc/hardware-keys.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-27T18:56:09Z",
+      "side": 1,
+      "message": "drop the \"/secure-shell/\" sub path\n\nsince you refer to this more than once, you can pull it out to make reading/editing easier.  so here, write:\n\n .... authentication with [Secure Shell].\n\nand at the bottom of the file put:\n\n[Secure Shell]: https://chrome.google.com/webstore/detail/pnhechapfaindjhompbnflcldabbghjo\n\nyou could do that with a lot of these static/base links too if you wanted.",
+      "range": {
+        "startLine": 5,
+        "startChar": 57,
+        "endLine": 5,
+        "endChar": 69
+      },
+      "revId": "02baa056f7c5f5773e9c22b43a261a883c190763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9e4c8c4_1beee639",
+        "filename": "nassh/doc/hardware-keys.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-27T18:56:09Z",
+      "side": 1,
+      "message": "delete \"vanilla\"",
+      "range": {
+        "startLine": 19,
+        "startChar": 49,
+        "endLine": 19,
+        "endChar": 56
+      },
+      "revId": "02baa056f7c5f5773e9c22b43a261a883c190763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "328e3b49_b3bf0695",
+        "filename": "nassh/doc/hardware-keys.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-27T18:56:09Z",
+      "side": 1,
+      "message": "how about \"key generation part\"",
+      "range": {
+        "startLine": 24,
+        "startChar": 56,
+        "endLine": 24,
+        "endChar": 78
+      },
+      "revId": "02baa056f7c5f5773e9c22b43a261a883c190763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b8c0163_b70e84f8",
+        "filename": "nassh/doc/hardware-keys.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-27T18:56:09Z",
+      "side": 1,
+      "message": "to-\u003ewith",
+      "range": {
+        "startLine": 45,
+        "startChar": 18,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "02baa056f7c5f5773e9c22b43a261a883c190763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "511410a7_1f54f781",
+        "filename": "nassh/doc/hardware-keys.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-27T18:56:09Z",
+      "side": 1,
+      "message": "Ctrl+Shift+J should open the console directly",
+      "revId": "02baa056f7c5f5773e9c22b43a261a883c190763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcc1a7bd_f325a601",
+        "filename": "nassh/doc/hardware-keys.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-27T18:56:09Z",
+      "side": 1,
+      "message": "you can drop \"now\"",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 11
+      },
+      "revId": "02baa056f7c5f5773e9c22b43a261a883c190763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
