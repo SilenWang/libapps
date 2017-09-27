@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4ba54620_e14e97e0",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-09-27T12:13:42Z",
+      "side": 1,
+      "message": "Not sure whether I fully understand your concern.\n\nBut what I was thinking about was changing fromBytesWithStart() to accept three arguments: (bytes, start, end). Then the first callsite would become fromBytesWithStart(bytes, pos, valueEnd), and the second - fromBytesWithStart(bytes, pos, bytes.length). Will this resolve the issues? (Perhaps, fromBytesWithStart() would be better named fromBytesInRange() then.)",
+      "parentUuid": "7fa51670_5d782828",
+      "range": {
+        "startLine": 655,
+        "startChar": 4,
+        "endLine": 659,
+        "endChar": 5
+      },
+      "revId": "aa69ecde001dd871d9fafdc920f5548d4e3cf1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3cdb031_80b17e27",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 2

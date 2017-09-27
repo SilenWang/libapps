@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71c0a3f1_514ef75a",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-09-27T12:13:42Z",
+      "side": 1,
+      "message": "With the new approach, shouldn\u0027t this be done only if child is non-null? And terminate the loop based on that, instead of comparing pos with valueEnd?\n\nDitto for the loop at fromBytes().",
+      "range": {
+        "startLine": 630,
+        "startChar": 6,
+        "endLine": 630,
+        "endChar": 38
+      },
+      "revId": "821457026cabc9325062ba2fa993a3abaaf23d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
