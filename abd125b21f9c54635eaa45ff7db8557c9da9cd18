@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9e62c08_4c43d424",
+        "filename": "nassh/doc/hardware-keys.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-27T21:48:33Z",
+      "side": 1,
+      "message": "drop trailing spaces",
+      "revId": "abd125b21f9c54635eaa45ff7db8557c9da9cd18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
