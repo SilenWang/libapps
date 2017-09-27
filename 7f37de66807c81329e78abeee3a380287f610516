@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "543c462c_689b4a06",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-09-27T12:29:28Z",
+      "side": 1,
+      "message": "nit: Leaving this up to you, but I believe that in the Chromium-related code people tend to omit conditions that anyway follow from the preceding code. That is, in this case \"this.data_.length \u003d\u003d\u003d 0\" should be enough here - it implies \"!supportsExtendedLength\".",
+      "range": {
+        "startLine": 499,
+        "startChar": 29,
+        "endLine": 499,
+        "endChar": 56
+      },
+      "revId": "7f37de66807c81329e78abeee3a380287f610516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "117cabb8_86430b18",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-09-27T12:29:28Z",
+      "side": 1,
+      "message": "nit: Same as with line 499 - i.e., we know here that the length can\u0027t be zero, thanks to the previous conditions.",
+      "range": {
+        "startLine": 504,
+        "startChar": 6,
+        "endLine": 504,
+        "endChar": 30
+      },
+      "revId": "7f37de66807c81329e78abeee3a380287f610516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b32a27f2_e66a25d3",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-09-27T12:29:28Z",
+      "side": 1,
+      "message": "Hmm, isn\u0027t an additional \"\u0026 0xFF\" necessary here too? In case when length is exactly 65536, the expression here will evaluate to 256, which is a wrong value for the byte. What is expect, if I understand the specs correctly, is just two zero bytes in this case.",
+      "range": {
+        "startLine": 508,
+        "startChar": 15,
+        "endLine": 508,
+        "endChar": 37
+      },
+      "revId": "7f37de66807c81329e78abeee3a380287f610516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
