@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7fa51670_5d782828",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-09-27T10:09:11Z",
+      "side": 1,
+      "message": "I moved the skipping logic to the top of fromBytesWithStart. \nThe problem I see with also unifying the parsing loops is that the one in fromBytesWithStart terminates based on the length encoded in the enclosing tag, whereas the one in fromBytes always continues until the end of the array is reached. My approaches so far have ended up with the code becoming less clear than it is now. Do you see a way to improve it further?",
+      "parentUuid": "b170f4df_4b29668c",
+      "range": {
+        "startLine": 655,
+        "startChar": 4,
+        "endLine": 659,
+        "endChar": 5
+      },
+      "revId": "aa69ecde001dd871d9fafdc920f5548d4e3cf1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3cdb031_80b17e27",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "aa69ecde001dd871d9fafdc920f5548d4e3cf1cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0898c203_3d93272f",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-09-27T10:09:11Z",
+      "side": 1,
+      "message": "It was a space, I just don\u0027t know why my editor did not remove it automatically. Sorry for causing confusion, it should be gone now.",
+      "parentUuid": "f3cdb031_80b17e27",
+      "range": {
+        "startLine": 672,
+        "startChar": 0,
+        "endLine": 672,
+        "endChar": 2
+      },
+      "revId": "aa69ecde001dd871d9fafdc920f5548d4e3cf1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
