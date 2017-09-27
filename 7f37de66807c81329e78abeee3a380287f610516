@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e1bf1aa5_8b83b16f",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-09-27T20:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "543c462c_689b4a06",
+      "range": {
+        "startLine": 499,
+        "startChar": 29,
+        "endLine": 499,
+        "endChar": 56
+      },
+      "revId": "7f37de66807c81329e78abeee3a380287f610516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "117cabb8_86430b18",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ea8d5005_36f56872",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-09-27T20:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "117cabb8_86430b18",
+      "range": {
+        "startLine": 504,
+        "startChar": 6,
+        "endLine": 504,
+        "endChar": 30
+      },
+      "revId": "7f37de66807c81329e78abeee3a380287f610516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b32a27f2_e66a25d3",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "7f37de66807c81329e78abeee3a380287f610516",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55ddfbdb_95c0a0f3",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-09-27T20:50:27Z",
+      "side": 1,
+      "message": "Sorry, I confused the constants here: The length field for data can be at most 65535 precisely because of this issue, it is the length field for the response which can go up to 65536 (which we are always using and encoding as zero bytes).",
+      "parentUuid": "b32a27f2_e66a25d3",
+      "range": {
+        "startLine": 508,
+        "startChar": 15,
+        "endLine": 508,
+        "endChar": 37
+      },
+      "revId": "7f37de66807c81329e78abeee3a380287f610516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
