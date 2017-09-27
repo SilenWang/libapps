@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07ce5504_66397ba2",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-27T18:15:41Z",
+      "side": 1,
+      "message": "add a unittest for it ?",
+      "revId": "9fed04941a77801feb328a068257e8dcbd7ee95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "744fefee_34172164",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-27T18:15:41Z",
+      "side": 1,
+      "message": "period at the end",
+      "revId": "9fed04941a77801feb328a068257e8dcbd7ee95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e485bfa_27c2318b",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-27T18:15:41Z",
+      "side": 1,
+      "message": "should unwrap this a bit\n\n console.log(\n     \u0027Public key .....",
+      "revId": "9fed04941a77801feb328a068257e8dcbd7ee95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57e4fed6_538b1ec5",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-27T18:15:41Z",
+      "side": 1,
+      "message": "merge this into the previous console log so it\u0027s one item ?",
+      "revId": "9fed04941a77801feb328a068257e8dcbd7ee95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
