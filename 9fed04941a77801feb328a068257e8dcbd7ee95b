@@ -139,6 +139,24 @@
       "revId": "9fed04941a77801feb328a068257e8dcbd7ee95b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b786c2b9_ef821866",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-27T21:46:25Z",
+      "side": 1,
+      "message": "i think you meant triple click ;).  double click selects a word, but triple click does a line.  so make it a new line ?\n\n console.log(\u0027hi there\\nfatnalskdjfaksljdflkasjdf asdf\u0027);",
+      "parentUuid": "b90a84b0_f33d8935",
+      "revId": "9fed04941a77801feb328a068257e8dcbd7ee95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
