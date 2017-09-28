@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2384255c_77bfa199",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-28T18:21:37Z",
+      "side": 1,
+      "message": "this isn\u0027t python, so this \"if (mpint)\" doesn\u0027t work :).  you need to check mpint.length.\n\n $ if ([]) console.log(\u0027hi\u0027)\n hi",
+      "revId": "614df0f0f6e9c4db3d31aee35f72083ab6fabb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
