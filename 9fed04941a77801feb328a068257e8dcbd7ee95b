@@ -157,6 +157,24 @@
       "revId": "9fed04941a77801feb328a068257e8dcbd7ee95b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adceb7dd_70aca57b",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-09-28T06:19:58Z",
+      "side": 1,
+      "message": "I thought that a second argument to console.log would do the same, but just learned that also there a newline is be needed. Looks better now.",
+      "parentUuid": "b786c2b9_ef821866",
+      "revId": "9fed04941a77801feb328a068257e8dcbd7ee95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
