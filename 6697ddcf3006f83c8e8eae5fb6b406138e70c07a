@@ -22,6 +22,30 @@
       "revId": "6697ddcf3006f83c8e8eae5fb6b406138e70c07a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3afd285d_bbb648b3",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2017-09-28T16:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fd15a66_bdcaec7d",
+      "range": {
+        "startLine": 556,
+        "startChar": 37,
+        "endLine": 556,
+        "endChar": 39
+      },
+      "revId": "6697ddcf3006f83c8e8eae5fb6b406138e70c07a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
