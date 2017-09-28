@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96327a16_5ba883ae",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-28T18:19:28Z",
+      "side": 1,
+      "message": "space before the (",
+      "revId": "fc9501085ea76899bf8ca95833f73eadf81ce3f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58dfc4f1_48d577ef",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-09-28T18:19:28Z",
+      "side": 1,
+      "message": "trim this",
+      "revId": "fc9501085ea76899bf8ca95833f73eadf81ce3f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
