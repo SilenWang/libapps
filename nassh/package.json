@@ -1,0 +1,21 @@
+{
+  "name": "nassh",
+  "version": "1.0.0",
+  "description": "Secure Shell (nassh) is a Chrome App that combines [hterm](/hterm/) with a NaCl build of OpenSSH to provide a PuTTY-like app for Chrome users.",
+  "main": "js/nassh.js",
+  "author": "Chromium authors",
+  "license": "BSD-3-Clause",
+  "dependencies": {
+    "asn1js": "2.0.15",
+    "pkijs": "2.1.5"
+  },
+  "devDependencies": {
+    "rollup": "0.50.0",
+    "rollup-plugin-node-resolve": "3.0.0"
+  },
+  "bugs": {
+    "url": "https://crbug.com/new",
+    "email": "chromium-hterm@chromium.org"
+  },
+  "homepage": "https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh"
+}

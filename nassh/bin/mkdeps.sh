@@ -10,3 +10,5 @@ cd "${BIN_DIR}/.."
 
 concat.sh -i ./concat/nassh_deps.concat \
   -o ./js/nassh_deps.concat.js "$@"
+npm install
+node_modules/rollup/bin/rollup -c
