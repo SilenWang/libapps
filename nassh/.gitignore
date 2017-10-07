@@ -10,3 +10,4 @@ dist
 
 # Local dev files.
 /manifest.json
+node_modules
