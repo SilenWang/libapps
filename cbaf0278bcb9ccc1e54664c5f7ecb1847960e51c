@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00ab8195_dcaba740",
+        "filename": "hterm/js/hterm_terminal_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-10-16T17:22:12Z",
+      "side": 1,
+      "message": "you can drop the \"-test\", then move the function() on the next line here.",
+      "revId": "cbaf0278bcb9ccc1e54664c5f7ecb1847960e51c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70cfa7cd_9171d04d",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-10-16T17:22:12Z",
+      "side": 1,
+      "message": "period at the end (i know other places here are incorrect)",
+      "revId": "cbaf0278bcb9ccc1e54664c5f7ecb1847960e51c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
