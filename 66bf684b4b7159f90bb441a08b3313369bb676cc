@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6ffb742_f267f834",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-10-27T22:46:45Z",
+      "side": 1,
+      "message": "this (and the one below) are unrelated.  i didn\u0027t mean to include them originally, but after i did by accident, was too lazy to split them out :P.\n\ni\u0027m adding quotes here because it looks like our translators are sometimes getting it wrong and thinking that \"term_ directly\" is a single word like \"term_directly\" and not actually translating \"directly\".  hopefully these quotes should get them to stop doing that.",
+      "revId": "66bf684b4b7159f90bb441a08b3313369bb676cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
