@@ -16,6 +16,74 @@
       "revId": "21332a5a43ff51b7a87ca33691a08fe0e4aa8da5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b5c38d4_59973949",
+        "filename": "libdot/third_party/wcwidth/ranges.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-11-14T19:29:01Z",
+      "side": 1,
+      "message": "you want two blank lines here",
+      "revId": "21332a5a43ff51b7a87ca33691a08fe0e4aa8da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dece74c1_e977391f",
+        "filename": "libdot/third_party/wcwidth/ranges.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-11-14T19:29:01Z",
+      "side": 1,
+      "message": "how about gen_json_table ?  \"dump\" implies it\u0027s writing to some file (like stdout) but it\u0027s really returning a string.",
+      "revId": "21332a5a43ff51b7a87ca33691a08fe0e4aa8da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bf1200c_43cea39d",
+        "filename": "libdot/third_party/wcwidth/ranges.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-11-14T19:29:01Z",
+      "side": 1,
+      "message": "add:\n\n We do this to have better control over output format.",
+      "revId": "21332a5a43ff51b7a87ca33691a08fe0e4aa8da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "800d82c2_710c290b",
+        "filename": "libdot/third_party/wcwidth/ranges.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-11-14T19:29:01Z",
+      "side": 1,
+      "message": "delete this blank line",
+      "revId": "21332a5a43ff51b7a87ca33691a08fe0e4aa8da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
