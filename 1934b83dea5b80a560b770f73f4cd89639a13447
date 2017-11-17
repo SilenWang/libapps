@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d67a2ac_5a9ca59b",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-11-17T06:41:41Z",
+      "side": 1,
+      "message": "comma at the end",
+      "revId": "1934b83dea5b80a560b770f73f4cd89639a13447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12ab6f6c_172a89fd",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-11-17T06:41:41Z",
+      "side": 1,
+      "message": "add jsdoc ?",
+      "revId": "1934b83dea5b80a560b770f73f4cd89639a13447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
