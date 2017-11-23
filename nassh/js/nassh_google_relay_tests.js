@@ -40,3 +40,58 @@ nassh.GoogleRelay.Tests.addTest('parseOptionString', function(result, cx) {
 
   result.pass();
 });
+
+/**
+ * Verify default non-Google config values.
+ */
+nassh.GoogleRelay.Tests.addTest('defaultRelay', function(result, cx) {
+  let relay = new nassh.GoogleRelay(null, '--proxy-host=proxy.example.com',
+                                    'example.com', null, null);
+
+  result.assertEQ('proxy.example.com', relay.proxyHost);
+  result.assertEQ(8022, relay.proxyPort);
+
+  result.pass();
+});
+
+/**
+ * Verify default Google config values.
+ */
+nassh.GoogleRelay.Tests.addTest('defaultGoogleRelay', function(result, cx) {
+  let relay = new nassh.GoogleRelay(null, '--config=google', 'example.com',
+                                    null, null);
+
+  result.assertEQ(443, relay.proxyPort);
+  result.assertEQ('ssh-relay.corp.google.com', relay.proxyHost);
+
+  result.pass();
+});
+
+/**
+ * Verify default c.googlers.com config.
+ */
+nassh.GoogleRelay.Tests.addTest('defaultGooglersProxy', function(result, cx) {
+  let relay = new nassh.GoogleRelay(null, '--config=google',
+                                    'eu-can-do-it.c.googlers.com',
+                                    null, null);
+
+  result.assertEQ(443, relay.proxyPort);
+  result.assertEQ('sup-ssh-relay.corp.google.com', relay.proxyHost);
+
+  result.pass();
+});
+
+/**
+ * Verify that that user options take precedence.
+ */
+nassh.GoogleRelay.Tests.addTest('proxyOverride', function(result, cx) {
+  let relay = new nassh.GoogleRelay(null,
+                                    '--config=google --proxy-host=example.com',
+                                    'eu-can-do-it.c.googlers.com',
+                                    null, null);
+
+  result.assertEQ(443, relay.proxyPort);
+  result.assertEQ('example.com', relay.proxyHost);
+
+  result.pass();
+});
