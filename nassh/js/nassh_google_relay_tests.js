@@ -37,6 +37,37 @@ nassh.GoogleRelay.Tests.addTest('parseOptionString', function(result, cx) {
   result.assertEQ(true, rv['--report-ack-latency']);
   result.assertEQ('google', rv['--config']);
   result.assertEQ(false, rv['--use-xhr']);
+  result.assertEQ('ssh-relay.corp.google.com', rv['--proxy-host']);
+
+  result.pass();
+});
+
+/**
+ * Verify default c.googlers.com config.
+ */
+nassh.GoogleRelay.Tests.addTest('defaultGooglersProxy', function(result, cx) {
+  let rv;
+
+  // Check the meaning of the options.
+  rv = nassh.GoogleRelay.parseOptionString('--config=google',
+                                           'eu-can-do-it.c.googlers.com');
+
+  result.assertEQ('google', rv['--config']);
+  result.assertEQ('sup-ssh-relay.corp.google.com', rv['--proxy-host']);
+
+  result.pass();
+});
+
+nassh.GoogleRelay.Tests.addTest('proxyOverride', function(result, cx) {
+  let rv;
+
+  // Check the meaning of the options.
+  rv = nassh.GoogleRelay.parseOptionString(
+      '--config=google --proxy-host=example.com',
+      'eu-can-do-it.c.googlers.com');
+
+  result.assertEQ('google', rv['--config']);
+  result.assertEQ('example.com', rv['--proxy-host']);
 
   result.pass();
 });

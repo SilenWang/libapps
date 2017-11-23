@@ -68,9 +68,10 @@ lib.rtdep('lib.f');
  * 6. Writes are queued up and sent to /write.
  */
 
-nassh.GoogleRelay = function(io, optionString, relayLocation, relayStorage) {
+nassh.GoogleRelay = function(io, optionString, hostname, relayLocation,
+                             relayStorage) {
   this.io = io;
-  this.options = nassh.GoogleRelay.parseOptionString(optionString);
+  this.options = nassh.GoogleRelay.parseOptionString(optionString, hostname);
   this.proxyHost = this.options['--proxy-host'];
   this.proxyPort = this.options['--proxy-port'] || 8022;
   this.useSecure = this.options['--use-ssl'];
@@ -84,8 +85,9 @@ nassh.GoogleRelay = function(io, optionString, relayLocation, relayStorage) {
   this.storage = relayStorage;
 };
 
-nassh.GoogleRelay.parseOptionString = function(optionString) {
+nassh.GoogleRelay.parseOptionString = function(optionString, hostname) {
   var rv = {};
+  hostname = hostname || "";
 
   var optionList = optionString.trim().split(/\s+/g);
   for (var i = 0; i < optionList.length; i++) {
@@ -116,7 +118,11 @@ nassh.GoogleRelay.parseOptionString = function(optionString) {
   if (rv['--config'] == 'google') {
     rv['auth-agent-forward'] = true;
     if (!('--proxy-host' in rv))
-      rv['--proxy-host'] = 'ssh-relay.corp.google.com';
+      if (hostname.endsWith('.c.googlers.com')) {
+        rv['--proxy-host'] = 'sup-ssh-relay.corp.google.com';
+      } else {
+        rv['--proxy-host'] = 'ssh-relay.corp.google.com';
+      }
     if (!('--proxy-port' in rv))
       rv['--proxy-port'] = '443';
     if (!('--use-ssl' in rv))

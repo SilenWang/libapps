@@ -708,6 +708,7 @@ nassh.CommandInstance.prototype.connectTo = function(params) {
   if (params.relayOptions) {
     try {
       var relay = new nassh.GoogleRelay(this.io, params.relayOptions,
+                                        params.hostname,
                                         this.terminalLocation,
                                         this.storage);
     } catch (e) {
