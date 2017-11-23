@@ -68,11 +68,14 @@ lib.rtdep('lib.f');
  * 6. Writes are queued up and sent to /write.
  */
 
-nassh.GoogleRelay = function(io, optionString, relayLocation, relayStorage) {
+nassh.GoogleRelay = function(io, optionString, hostname, relayLocation,
+                             relayStorage) {
   this.io = io;
-  this.options = nassh.GoogleRelay.parseOptionString(optionString);
+  let options = nassh.GoogleRelay.parseOptionString(optionString);
+  let defaultOptions = nassh.GoogleRelay.defaultOptionsFrom(options, hostname);
+  this.options = Object.assign({}, defaultOptions, options);
   this.proxyHost = this.options['--proxy-host'];
-  this.proxyPort = this.options['--proxy-port'] || 8022;
+  this.proxyPort = this.options['--proxy-port'];
   this.useSecure = this.options['--use-ssl'];
   this.useWebsocket = !this.options['--use-xhr'];
   this.reportAckLatency = this.options['--report-ack-latency'];
@@ -113,26 +116,40 @@ nassh.GoogleRelay.parseOptionString = function(optionString) {
     rv[`--${flag}`] = value;
   }
 
-  if (rv['--config'] == 'google') {
-    rv['auth-agent-forward'] = true;
-    if (!('--proxy-host' in rv))
+  return rv;
+};
+
+/**
+ * Produce a set of default options that may be overridden by the user.
+ */
+nassh.GoogleRelay.defaultOptionsFrom = function(options, hostname) {
+  hostname = hostname || '';
+
+  let rv = {
+    '--proxy-port': 8022,
+  };
+
+  if (options['--config'] == 'google') {
+    Object.assign(
+      rv,
+      {
+        'auth-agent-forward': true,
+        '--proxy-port': '443',
+        '--use-ssl': true,
+        '--report-ack-latency': true,
+        '--report-connect-attempts': true,
+        '--relay-protocol': 'v2',
+        '--ssh-agent': 'beknehfpfkghjoafdifaflglpjkojoco',
+      }
+    );
+    if (hostname.endsWith('.c.googlers.com'))
+      rv['--proxy-host'] = 'sup-ssh-relay.corp.google.com';
+    else
       rv['--proxy-host'] = 'ssh-relay.corp.google.com';
-    if (!('--proxy-port' in rv))
-      rv['--proxy-port'] = '443';
-    if (!('--use-ssl' in rv))
-      rv['--use-ssl'] = true;
-    if (!('--report-ack-latency' in rv))
-      rv['--report-ack-latency'] = true;
-    if (!('--report-connect-attempts' in rv))
-      rv['--report-connect-attempts'] = true;
-    if (!('--relay-protocol' in rv))
-      rv['--relay-protocol'] = 'v2';
-    if (!('--ssh-agent' in rv))
-      rv['--ssh-agent'] = 'beknehfpfkghjoafdifaflglpjkojoco';
   }
 
   return rv;
-};
+}
 
 /**
  * All possible flags that may show up in the relay options.
