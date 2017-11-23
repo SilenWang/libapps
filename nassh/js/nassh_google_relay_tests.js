@@ -25,7 +25,7 @@ nassh.GoogleRelay.Tests.addTest('parseOptionString', function(result, cx) {
   });
 
   // Check the meaning of the options.
-  rv = nassh.GoogleRelay.parseOptionString(
+  rv = new nassh.GoogleRelay.parseOptionString(
       // Check plain options.
       '--report-ack-latency ' +
       // Check options w/values.
@@ -37,6 +37,61 @@ nassh.GoogleRelay.Tests.addTest('parseOptionString', function(result, cx) {
   result.assertEQ(true, rv['--report-ack-latency']);
   result.assertEQ('google', rv['--config']);
   result.assertEQ(false, rv['--use-xhr']);
+
+  result.pass();
+});
+
+/**
+ * Verify default non-Google config values.
+ */
+nassh.GoogleRelay.Tests.addTest('defaultRelay', function(result, cx) {
+  let relay = new nassh.GoogleRelay(null, '--proxy-host=proxy.example.com',
+                                    'example.com', null, null);
+
+  result.assertEQ('proxy.example.com', relay.proxyHost);
+  result.assertEQ(8022, relay.proxyPort);
+
+  result.pass();
+});
+
+/**
+ * Verify default Google config values.
+ */
+nassh.GoogleRelay.Tests.addTest('defaultRelay', function(result, cx) {
+  let relay = new nassh.GoogleRelay(null, '--config=google', 'example.com',
+                                    null, null);
+
+  result.assertEQ(443, relay.proxyPort);
+  result.assertEQ('ssh-relay.corp.google.com', relay.proxyHost);
+
+  result.pass();
+});
+
+/**
+ * Verify default c.googlers.com config.
+ */
+nassh.GoogleRelay.Tests.addTest('defaultGooglersProxy', function(result, cx) {
+  let relay = new nassh.googlerelay(null, '--config=google',
+                                    'eu-can-do-it.c.googlers.com',
+                                    null, null);
+
+  result.asserteq(443, relay.proxyport);
+  result.asserteq('sup-ssh-relay.corp.google.com', relay.proxyhost);
+
+  result.pass();
+});
+
+/**
+ * Verify that that user options take precedence.
+ */
+nassh.GoogleRelay.Tests.addTest('proxyOverride', function(result, cx) {
+  let relay = new nassh.googlerelay(null,
+                                    '--config=google --proxy-host=example.com',
+                                    'eu-can-do-it.c.googlers.com',
+                                    null, null);
+
+  result.asserteq(443, relay.proxyport);
+  result.asserteq('example.com', relay.proxyhost);
 
   result.pass();
 });
