@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e38938fd_eea1eb93",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-11-23T22:08:30Z",
+      "side": 1,
+      "message": "this is a regex now, so you need to escape the \\.",
+      "revId": "3c2595accf5325d323c7ac00fea7d7868ef77420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7d33351_43b18135",
+        "filename": "nassh/js/nassh_google_relay.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-11-23T22:08:30Z",
+      "side": 1,
+      "message": "passing the hostname into this function isn\u0027t exactly an improvement\n\nwhat if we pulled the Google config defaults below into a sep function so parseOptionString can be agnostic -- it just turns a string into an object\n\nthen we create another func to create a default object based on things, and then we just merge the results",
+      "revId": "3c2595accf5325d323c7ac00fea7d7868ef77420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10652b6c_feca7465",
+        "filename": "nassh/js/nassh_google_relay.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-11-23T22:08:30Z",
+      "side": 1,
+      "message": "single quotes",
+      "revId": "3c2595accf5325d323c7ac00fea7d7868ef77420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5902b8b6_203bed1f",
+        "filename": "nassh/js/nassh_google_relay_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-11-23T22:08:30Z",
+      "side": 1,
+      "message": "missing jsdoc",
+      "revId": "3c2595accf5325d323c7ac00fea7d7868ef77420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

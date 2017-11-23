@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4404c70f_f856473a",
+        "filename": "nassh/js/nassh_google_relay.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-11-23T22:08:30Z",
+      "side": 0,
+      "message": "this needs braces now, but the hostname if statements below don\u0027t need them",
+      "revId": "b8c33a3700aa8a6dea9d1f45e729c057e3cbf8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
