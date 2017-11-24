@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "66819c29_20573937",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1253309
+      },
+      "writtenOn": "2017-11-24T19:08:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e38938fd_eea1eb93",
+      "revId": "3c2595accf5325d323c7ac00fea7d7868ef77420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7d33351_43b18135",
         "filename": "nassh/js/nassh_google_relay.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "3c2595accf5325d323c7ac00fea7d7868ef77420",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e9bb9e5_d76948cd",
+        "filename": "nassh/js/nassh_google_relay.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1253309
+      },
+      "writtenOn": "2017-11-24T19:08:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7d33351_43b18135",
+      "revId": "3c2595accf5325d323c7ac00fea7d7868ef77420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "6c6d07c7_9c889dc4",
+        "filename": "nassh/js/nassh_google_relay.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1253309
+      },
+      "writtenOn": "2017-11-24T19:08:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "10652b6c_feca7465",
+      "revId": "3c2595accf5325d323c7ac00fea7d7868ef77420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5902b8b6_203bed1f",
         "filename": "nassh/js/nassh_google_relay_tests.js",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "3c2595accf5325d323c7ac00fea7d7868ef77420",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c307d26_dadcb79e",
+        "filename": "nassh/js/nassh_google_relay_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1253309
+      },
+      "writtenOn": "2017-11-24T19:08:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5902b8b6_203bed1f",
+      "revId": "3c2595accf5325d323c7ac00fea7d7868ef77420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
