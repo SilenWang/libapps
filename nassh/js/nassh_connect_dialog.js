@@ -567,7 +567,7 @@ nassh.ConnectDialog.prototype.updateRelayOptionsPlaceholder_ = function() {
     if (!hostname)
       hostname = this.$f('hostname').placeholder;
 
-    if (hostname.match('(.corp.google.com|.c.googlers.com)$'))
+    if (hostname.match('(\.corp\.google\.com|\.c\.googlers\.com)$'))
       value = '--config=google';
   }
   this.$f('relay-options', 'placeholder', value);
