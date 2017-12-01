@@ -10,7 +10,17 @@ lib.rtdep('lib.f',
 // CSP means that we can't kick off the initialization from the html file,
 // so we do it like this instead.
 window.onload = function() {
-  lib.init(Crosh.init);
+  // Figure out which command to run.
+  const command = lib.f.parseQuery(document.location.search)['command']
+  switch (command) {
+  case 'crosh':
+  default:
+    lib.init(Crosh.init);
+    break;
+  case 'vmshell':
+    lib.init(Vmshell.init);
+    break;
+  }
 };
 
 /**
@@ -253,3 +263,22 @@ Crosh.prototype.exit = function(code) {
     }
   };
 };
+
+/**
+ * Spawn shells inside of VMs.
+ *
+ * @param {Object} argv The argument object passed in from the Terminal.
+ */
+Vmshell = function(argv) {
+  Crosh.apply(this, [argv]);
+};
+Vmshell.prototype = Object.create(Crosh.prototype);
+Vmshell.constructor = Crosh;
+
+/**
+ * The name of this command used in messages to the user.
+ *
+ * Perhaps this will also be used by the user to invoke this command, if we
+ * build a shell command.
+ */
+Vmshell.prototype.commandName = 'vmshell';
