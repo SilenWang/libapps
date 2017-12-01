@@ -72,3 +72,7 @@ window.onload = function() {
     lib.init(execNaSSH, console.log.bind(console));
   });
 };
+
+// Kick off the probe now.  This could take time to resolve, so start it asap.
+// It's async so will run in the background.
+nassh.GoogleRelay.findGnubbyExtension();
