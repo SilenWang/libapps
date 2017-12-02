@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bba0445_4384cde8",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-12-02T01:14:46Z",
+      "side": 0,
+      "message": "the astute reviewer might notice that this says \"re-execute\" by the translations uses \"reconnect\".  for the sake of having a single translation rather than two slightly different ones, i thought this was OK.",
+      "revId": "d4cb272a55188bd6dff5e531d58a1b972af28612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
