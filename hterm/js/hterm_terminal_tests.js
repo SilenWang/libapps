@@ -956,4 +956,48 @@ it('scroll-region', function() {
   validate(scrollback, screenD);
 });
 
+/**
+ * Check unlimited scrollback behavior.
+ */
+it('scrollback-unlimited', function() {
+  const terminal = this.terminal;
+  const count = 1000;
+
+  terminal.setScrollbackLimit(0);
+  terminal.interpret('\n'.repeat(count));
+  assert.equal(undefined, terminal.timeouts_.scrollbackTrim);
+  assert.equal(count + 1, terminal.getRowCount());
+});
+
+/**
+ * Check limited scrollback behavior.
+ */
+it('scrollback-limited', function() {
+  const terminal = this.terminal;
+  const limit = 100;
+  const count = 1000;
+
+  terminal.setScrollbackLimit(limit);
+  terminal.interpret('\n'.repeat(count));
+  clearTimeout(terminal.timeouts_.scrollbackTrim);
+  assert.isDefined(terminal.timeouts_.scrollbackTrim);
+  terminal.trimScrollback_();
+  assert.equal(limit + terminal.screen_.getHeight(), terminal.getRowCount());
+});
+
+/**
+ * Check no scrollback behavior.
+ */
+it('scrollback-disabled', function() {
+  const terminal = this.terminal;
+  const count = 1000;
+
+  terminal.setScrollbackLimit(-1);
+  terminal.interpret('\n'.repeat(count));
+  clearTimeout(terminal.timeouts_.scrollbackTrim);
+  assert.isDefined(terminal.timeouts_.scrollbackTrim);
+  terminal.trimScrollback_();
+  assert.equal(terminal.screen_.getHeight(), terminal.getRowCount());
+});
+
 });

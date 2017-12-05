@@ -540,6 +540,17 @@ hterm.PreferenceManager.defaultPreferences = {
       `always capturing for hterm's own use.`,
   ),
 
+  'scrollback-line-limit': hterm.PreferenceManager.definePref_(
+      'Scrollback limit',
+      hterm.PreferenceManager.Categories.Scrolling,
+      10000, 'int',
+      `The maximum number of lines to keep in the scrollback buffer.\n` +
+      `\n` +
+      `A value of 0 means there is no limit (i.e. unlimited).\n` +
+      `\n` +
+      `A negative value will disable the scrollback buffer.`,
+  ),
+
   'media-keys-are-fkeys': hterm.PreferenceManager.definePref_(
       'Media keys are Fkeys',
       hterm.PreferenceManager.Categories.Keyboard,
