@@ -75,6 +75,7 @@ hterm.Terminal = function({profileId, storage} = {}) {
 
   // The rows that have scrolled off screen and are no longer addressable.
   this.scrollbackRows_ = [];
+  this.scrollbackLimit_ = 10000;
 
   // Saved tab stops.
   this.tabStops_ = [];
@@ -701,6 +702,10 @@ hterm.Terminal.prototype.setProfile = function(
 
     'scroll-wheel-move-multiplier': (v) => {
       this.setScrollWheelMoveMultipler(v);
+    },
+
+    'scrollback-line-limit': (v) => {
+      this.setScrollbackLimit(v);
     },
 
     'shift-insert-paste': (v) => {
@@ -1512,6 +1517,8 @@ hterm.Terminal.prototype.clearScrollback = function() {
   // We're going to throw it away which would leave the display invalid.
   this.scrollEnd();
 
+  delete this.timeouts_.scrollbackTrim;
+
   this.scrollbackRows_.length = 0;
   this.scrollPort_.resetCache();
 
@@ -2097,10 +2104,79 @@ hterm.Terminal.prototype.insertRow_ = function() {
 
   this.renumberRows_(cursorRow, this.screen_.rowsArray.length);
 
+  // See if our scrollback buffer has gotten too full.
+  this.maybeTrimScrollback_();
+
   this.setAbsoluteCursorPosition(cursorRow, 0);
   if (this.scrollPort_.isScrolledEnd) {
     this.scheduleScrollDown_();
   }
+};
+
+/**
+ * If the scrollback has grown beyond our limits, schedule a trim.
+ *
+ * Currently we don't trim things immediately.  Instead, once we reach the
+ * limit, we schedule a callback to do the actual trimming.  This allows us
+ * to avoid excessive renumbering once we hit the limit and constantly add
+ * new rows -- we'll allow a burst of additions before trimming things.
+ *
+ * If our handling of the rowIndex field were to change, we might reconsider
+ * how expensive trimming is and make it more immediate.
+ */
+hterm.Terminal.prototype.maybeTrimScrollback_ = function() {
+  // If the limit is set to 0, then it's unlimited scrollback.
+  if (this.scrollbackLimit_ == 0)
+    return;
+
+  // If a trim is already schedule, then there's nothing to do.
+  if (this.timeouts_.scrollbackTrim)
+    return;
+
+  // If the limit is less than 0, then there's no scrollback, so it will
+  // always be less than the current count.
+  if (this.scrollbackLimit_ < this.scrollbackRows_.length) {
+    // Set up a callback to trim things in the future.  We pick an arbitrary
+    // timeout of one second -- we don't trigger right away, and it allows a
+    // decent burst size before we clamp it back.  But no real data gathered
+    // here as to an "ideal" timeout duration.
+    this.timeouts_.scrollbackTrim = setTimeout(
+        this.trimScrollback_.bind(this), 1000);
+  }
+};
+
+/**
+ * If the scrollback has grown beyond our limits, trim the scrollback.
+ */
+hterm.Terminal.prototype.trimScrollback_ = function() {
+  delete this.timeouts_.scrollbackTrim;
+
+  // If the limit is set to 0, then it's unlimited scrollback.
+  if (this.scrollbackLimit_ == 0)
+    return;
+
+  // Negative values mean trim the whole thing.
+  let trimCount = this.scrollbackRows_.length;
+  if (this.scrollbackLimit_ > 0)
+    trimCount -= this.scrollbackLimit_;
+
+  // If things shrunk for some reason, don't bother doing any work.
+  if (trimCount <= 0)
+    return;
+
+  // Delete the oldest entries.
+  this.scrollbackRows_.splice(0, trimCount);
+
+  // Renumber all the existing entries.
+  for (let i = 0; i < this.scrollbackRows_.length; ++i)
+    this.scrollbackRows_.rowIndex = i;
+  this.renumberRows_(0, this.screen_.getHeight());
+  this.scrollPort_.resetCache();
+
+  // Note: We don't schedule a screen redraw.  That way if you're viewing
+  // a page of scrollback that gets deleted, the screen doesn't change
+  // randomly on the user.  As soon as they try scrolling again though,
+  // the content will be entirely redrawn.
 };
 
 /**
@@ -4198,6 +4274,18 @@ hterm.Terminal.prototype.setScrollbarVisible = function(state) {
  */
 hterm.Terminal.prototype.setScrollWheelMoveMultipler = function(multiplier) {
   this.scrollPort_.setScrollWheelMoveMultipler(multiplier);
+};
+
+/**
+ * Set the scrollback line limit.
+ *
+ * A limit of 0 will enable unlimited scrollback.  A negative value will disable
+ * it entirely.
+ *
+ * @param {number} limit The number of lines to limit to.
+ */
+hterm.Terminal.prototype.setScrollbackLimit = function(limit) {
+  this.scrollbackLimit_ = parseInt(limit);
 };
 
 /**
