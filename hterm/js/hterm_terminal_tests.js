@@ -319,3 +319,53 @@ hterm.Terminal.Tests.addTest('per-screen-cursor-state', function(result, cx) {
 
   result.pass();
 });
+
+/**
+ * Check unlimited scrollback behavior.
+ */
+hterm.Terminal.Tests.addTest('scrollback-unlimited', function(result, cx) {
+  const terminal = this.terminal;
+  const count = 1000;
+
+  terminal.setScrollbackLimit(0);
+  terminal.interpret('\n'.repeat(count));
+  result.assertEQ(undefined, terminal.timeouts_.scrollbackTrim);
+  result.assertEQ(count + 1, terminal.getRowCount());
+
+  result.pass();
+});
+
+/**
+ * Check limited scrollback behavior.
+ */
+hterm.Terminal.Tests.addTest('scrollback-limited', function(result, cx) {
+  const terminal = this.terminal;
+  const limit = 100;
+  const count = 1000;
+
+  terminal.setScrollbackLimit(limit);
+  terminal.interpret('\n'.repeat(count));
+  clearTimeout(terminal.timeouts_.scrollbackTrim);
+  result.assert(undefined !== terminal.timeouts_.scrollbackTrim);
+  terminal.trimScrollback_();
+  result.assertEQ(limit + terminal.screen_.getHeight(), terminal.getRowCount());
+
+  result.pass();
+});
+
+/**
+ * Check no scrollback behavior.
+ */
+hterm.Terminal.Tests.addTest('scrollback-disabled', function(result, cx) {
+  const terminal = this.terminal;
+  const count = 1000;
+
+  terminal.setScrollbackLimit(-1);
+  terminal.interpret('\n'.repeat(count));
+  clearTimeout(terminal.timeouts_.scrollbackTrim);
+  result.assert(undefined !== terminal.timeouts_.scrollbackTrim);
+  terminal.trimScrollback_();
+  result.assertEQ(terminal.screen_.getHeight(), terminal.getRowCount());
+
+  result.pass();
+});

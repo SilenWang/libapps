@@ -447,6 +447,14 @@ hterm.PreferenceManager.defaultPreferences = {
    'The multiplier for the pixel delta in wheel events caused by the ' +
    'scroll wheel. Alters how fast the page scrolls.'],
 
+  'scrollback-line-limit':
+  [hterm.PreferenceManager.categories.Scrolling, 10000, 'int',
+   'The maximum number of lines to keep in the scrollback buffer.\n' +
+   '\n' +
+   'A value of 0 means there is no limit (i.e. unlimited).\n' +
+   '\n' +
+   'A negative value will disable the scrollback buffer.'],
+
   'send-encoding':
   [hterm.PreferenceManager.categories.Encoding, 'utf-8', ['utf-8', 'raw'],
    'Set the encoding for data sent to host.'],
