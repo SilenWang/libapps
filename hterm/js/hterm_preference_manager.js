@@ -751,6 +751,16 @@ hterm.PreferenceManager.defaultPreferences = {
       `The vertical scrollbar mode.`
   ),
 
+  'scrollback-line-limit': hterm.PreferenceManager.definePref_(
+      hterm.PreferenceManager.categories.Scrolling,
+      10000, 'int',
+      `The maximum number of lines to keep in the scrollback buffer.\n` +
+      `\n` +
+      `A value of 0 means there is no limit (i.e. unlimited).\n` +
+      `\n` +
+      `A negative value will disable the scrollback buffer.`
+  ),
+
   'scroll-wheel-may-send-arrow-keys': hterm.PreferenceManager.definePref_(
       'Emulate arrow keys with scroll wheel',
       hterm.PreferenceManager.Categories.Scrolling,
