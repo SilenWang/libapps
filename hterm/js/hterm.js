@@ -88,6 +88,12 @@ lib.registerInit('hterm', function(onInit) {
     }
   }
 
+  if (!hterm.messageManager) {
+    lib.f.getAcceptLanguages((languages) => {
+      hterm.messageManager = new lib.MessageManager(languages);
+    });
+  }
+
   // The chrome.tabs API is not supported in packaged apps, and detecting if
   // you're a packaged app is a little awkward.
   var isPackagedApp = false;
@@ -163,6 +169,18 @@ hterm.pasteFromClipboard = function(document) {
     // there was an error instead of returning false.
     return false;
   }
+};
+
+/**
+ * Return a formatted message in the current locale.
+ *
+ * @param {string} name The name of the message to return.
+ * @param {Array<string>=} args The message arguments, if required.
+ * @param {string=} string The default message text.
+ * @return {string} The localized message.
+ */
+hterm.msg = function(name, args = [], string) {
+  return hterm.messageManager.get('HTERM_' + name, args, string);
 };
 
 /**
