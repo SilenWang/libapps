@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3046ca2a_681862b9",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-12-07T00:19:07Z",
+      "side": 1,
+      "message": "I always have trouble reasoning about (presumably) async callbacks.\n\nIs there a chance that we could call hterm.msg prior to the getAcceptLanguages callback running?",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 7
+      },
+      "revId": "a4acb294779098459d0481aa8483e3f16bf0f934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
