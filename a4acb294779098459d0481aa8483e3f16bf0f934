@@ -46,6 +46,30 @@
       "revId": "a4acb294779098459d0481aa8483e3f16bf0f934",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c1074b1_58d3d46e",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-12-07T18:17:49Z",
+      "side": 1,
+      "message": "I likewise can\u0027t explain the setTimeout usage. Might be a Rob question?\n\nI don\u0027t think it\u0027s worth moving it into a callback chain without understanding the complete implications. You\u0027re right that it should be early enough to be safe.",
+      "parentUuid": "f98ed3c3_e438f237",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 7
+      },
+      "revId": "a4acb294779098459d0481aa8483e3f16bf0f934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
