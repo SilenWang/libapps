@@ -22,6 +22,30 @@
       "revId": "1ffb961d6b9dc0f30af3cecdb3e195a54fdae51a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9968e4b1_b84ea9ac",
+        "filename": "libdot/js/lib_message_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-12-07T22:21:10Z",
+      "side": 1,
+      "message": "you\u0027re right ... in an earlier version i was just doing a plain assignment and taking advantage of the behavior being fine with an undefined value:\n\n xhr.onerror \u003d opt_onError;\n\nbut then it wasn\u0027t passing in the right argument (the event rather than the xhr object), so i had to add this.  i\u0027ll add a check.",
+      "parentUuid": "4808248c_e15babd3",
+      "range": {
+        "startLine": 103,
+        "startChar": 22,
+        "endLine": 103,
+        "endChar": 33
+      },
+      "revId": "1ffb961d6b9dc0f30af3cecdb3e195a54fdae51a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
