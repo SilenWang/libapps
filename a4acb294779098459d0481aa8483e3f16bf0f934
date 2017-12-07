@@ -22,6 +22,30 @@
       "revId": "a4acb294779098459d0481aa8483e3f16bf0f934",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f98ed3c3_e438f237",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-12-07T08:58:13Z",
+      "side": 1,
+      "message": "totally agree on async callbacks not always playing well.  the Chrome accept languages API doesn\u0027t provide an alternative.\n\nthere shouldn\u0027t be any call paths currently (or in the foreseeable future) where translations would be used this early.  but that\u0027s not a good reason to not fix it now.\n\ni could move this into the existing callback chain we have below with the \"onWindow\" and \"onTab\" logic.  not that i understand why those are using setTimeout now instead of direct calls.",
+      "parentUuid": "3046ca2a_681862b9",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 7
+      },
+      "revId": "a4acb294779098459d0481aa8483e3f16bf0f934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
