@@ -3662,6 +3662,45 @@ hterm.Terminal.prototype.displayImage = function(options, onLoad, onError) {
 };
 
 /**
+ * Display an image.
+ *
+ * @param {Object} options The image to display.
+ * @param {string=} options.name A human readable string for the image.
+ * @param {string|number=} options.size The size (in bytes).
+ * @param {boolean=} options.preserveAspectRatio Whether to preserve aspect.
+ * @param {boolean=} options.inline Whether to display the image inline.
+ * @param {string|number=} options.width The width of the image.
+ * @param {string|number=} options.height The height of the image.
+ * @param {string=} options.align Direction to align the image.
+ * @param {string} options.uri The source URI for the image.
+ */
+hterm.Terminal.prototype.displayCanvas = function(canvas) {
+  const padRows = Math.ceil(canvas.height /
+                            this.scrollPort_.characterSize.height);
+  for (let i = 0; i < padRows; ++i)
+    this.newLine();
+
+  canvas.style.maxWidth = `${this.document_.body.clientWidth}px`;
+  // Update the max height in case the user shrinks the character size.
+  canvas.style.maxHeight = `calc(${padRows} * var(--hterm-charsize-height))`;
+
+  // Move the image to the last row.  This way when we scroll up, it doesn't
+  // disappear when the first row gets clipped.  It will disappear when we
+  // scroll down and the last row is clipped ...
+
+  // Create a wrapper node so we can do an absolute in a relative position.
+  // This helps with rounding errors between JS & CSS counts.
+  const div = this.document_.createElement('div');
+  div.style.position = 'relative';
+  canvas.style.position = 'absolute';
+  canvas.style.bottom = 'calc(0px - var(--hterm-charsize-height))';
+  div.appendChild(canvas);
+  const row = this.getRowNode(this.scrollbackRows_.length +
+                              this.getCursorRow() - 1);
+  row.appendChild(div);
+};
+
+/**
  * Returns the selected text, or null if no text is selected.
  *
  * @return {string|null}

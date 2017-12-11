@@ -1079,6 +1079,10 @@ hterm.VT.prototype.setDECMode = function(code, state) {
       this.terminal.keyboard.backspaceSendsBackspace = state;
       break;
 
+    case 80:  // Sixel scrolling (DECSDM).
+    case 1070:  // Use private color registers for each graphic.
+    case 8452:  // Sixel scrolling leaves cursor to right of graphic.
+
     case 1000:  // Report on mouse clicks only (X11).
       this.mouseReport = (
           state ? this.MOUSE_REPORT_CLICK : this.MOUSE_REPORT_DISABLED);
@@ -3456,3 +3460,27 @@ hterm.VT.CSI['\'}'] = hterm.VT.ignore;
  * Will not implement.
  */
 hterm.VT.CSI['\'~'] = hterm.VT.ignore;
+
+/**
+ * Sixel graphics.
+ */
+hterm.VT.DCS['q'] = function(parseState) {
+  const sixel = new Jsixel();
+  window.sixel = sixel;
+
+  parseState.func = (parseState) => {
+    while (!parseState.isComplete()) {
+      const ch = parseState.consumeChar();
+      if (sixel.parse(ch) == true) {
+        parseState.advance(-1);
+        if (!this.canvas) {
+          this.canvas = this.terminal.document_.createElement('canvas');
+        }
+        sixel.outputCanvas(this.canvas);
+        this.terminal.displayCanvas(this.canvas);
+        parseState.func = this.parseUntilStringTerminator_;
+        break;
+      }
+    }
+  };
+};

@@ -641,6 +641,7 @@ we support some of them.
 |   47 |         |        | Use Alternate Screen Buffer                 | Supported |
 |   66 | DECNKM  | DEC    | Application keypad                          | *Ignored (TBD)* |
 |   67 | DECBKM  | DEC    | Backarrow key sends backspace               | Supported |
+|   80 | DECSDM  | DEC    | Sixel scrolling mode                        | Supported |
 | 1000 | MOUSE_REPORT_CLICK | X | Send Mouse X & Y on button press and release | Supported |
 | 1001 |         |        | Use Hilite Mouse Tracking                   | *Ignored (TBD)* |
 | 1002 | MOUSE_REPORT_DRAG | | Use Cell Motion Mouse Tracking           | Supported |
