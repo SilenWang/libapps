@@ -1,0 +1,31 @@
+{
+  "name": "libsixel.js",
+  "version": "1.0.0",
+  "description": "Sixel Graphics in JavaScript",
+  "main": "js/libsixel.js",
+  "repository": {
+    "type": "git",
+    "url": "https://chromium.googlesource.com/apps/libapps.git"
+  },
+  "author": "Chromium authors",
+  "license": "BSD-3-Clause",
+  "files": [
+    "README.md"
+  ],
+  "bugs": {
+    "url": "https://crbug.com/new",
+    "email": "chromium-hterm@chromium.org"
+  },
+  "homepage": "https://chromium.googlesource.com/apps/libapps",
+  "scripts": {
+    "test": "./test_data/unpack.sh && mocha --file js/mocha.js js/*_tests.js"
+  },
+  "devDependencies": {
+    "canvas": ">=2",
+    "chai": "~4",
+    "eslint": "~5",
+    "jsdom": "~13",
+    "mocha": "~5",
+    "terser": "~3"
+  }
+}
