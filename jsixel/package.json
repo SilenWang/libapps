@@ -1,0 +1,44 @@
+{
+  "name": "jsixel",
+  "version": "1.0.0",
+  "description": "Sixel Graphics in JavaScript",
+  "keywords": [
+    "sixel"
+  ],
+  "main": "js/jsixel.js",
+  "unpkg": "js/jsixel.min.js",
+  "repository": {
+    "type": "git",
+    "url": "https://chromium.googlesource.com/apps/libapps.git"
+  },
+  "author": "Chromium OS Authors",
+  "contributors": [
+    {
+      "name": "Mike Frysinger",
+      "email": "vapier@chromium.org"
+    }
+  ],
+  "license": "BSD-3-Clause",
+  "files": [
+    "README.md",
+    "js/jsixel.min.js",
+    "js/jsixel.min.js.map"
+  ],
+  "bugs": {
+    "url": "https://crbug.com/new",
+    "email": "chromium-hterm@chromium.org"
+  },
+  "homepage": "https://chromium.googlesource.com/apps/libapps",
+  "scripts": {
+    "prepare": "terser js/jsixel.js --compress --mangle --output js/jsixel.min.js --source-map url=jsixel.min.js.map,includeSources",
+    "test": "./test_data/unpack.sh && mocha --file js/mocha.js js/*_tests.js"
+  },
+  "devDependencies": {
+    "canvas": ">=2",
+    "chai": "~4",
+    "eslint": "~5",
+    "jsdom": "~13",
+    "mocha": "~5",
+    "terser": "~3"
+  }
+}

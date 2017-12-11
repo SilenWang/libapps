@@ -1,0 +1,5 @@
+# Dist related files.
+*.min.js
+*.js.map
+*.tar
+*.tgz
