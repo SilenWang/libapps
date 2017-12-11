@@ -716,6 +716,70 @@ hterm.VT.prototype.parseCSI_ = function(parseState) {
 };
 
 /**
+ * Parse a Device Control String and dispatch it.
+ *
+ * See [DCS] for some useful information about these codes.
+ */
+hterm.VT.prototype.parseDCS_ = function(parseState) {
+  const ch = parseState.peekChar();
+  const args = parseState.args;
+
+  const finishParsing = () => {
+    // Resetting the arguments isn't strictly necessary, but it makes debugging
+    // less confusing (otherwise args will stick around until the next sequence
+    // that needs arguments).
+    parseState.resetArguments();
+    parseState.resetParseFunction();
+  };
+
+  if (ch >= '@' && ch <= '~') {
+    // This is the final character.
+    this.dispatch('DCS', this.trailingModifier_ + ch, parseState);
+    // Don't reset the parser function if it's being handled.
+    if (parseState.func === this.parseDCS_)
+      finishParsing();
+
+  } else if (ch == ';') {
+    // Parameter delimiter.
+    if (this.trailingModifier_) {
+      // Parameter delimiter after the trailing modifier.  That's a paddlin'.
+      finishParsing();
+
+    } else {
+      if (!args.length) {
+        // They omitted the first param, we need to supply it.
+        args.push('');
+      }
+
+      args.push('');
+    }
+
+  } else if (ch >= '0' && ch <= '9') {
+    // Next byte in the current parameter.
+
+    if (this.trailingModifier_) {
+      // Numeric parameter after the trailing modifier.  That's a paddlin'.
+      finishParsing();
+    } else {
+      if (!args.length)
+        args[0] = ch;
+      else
+        args[args.length - 1] += ch;
+    }
+
+  } else if (this.cc1Pattern_.test(ch)) {
+    // Control character.
+    this.dispatch('CC1', ch, parseState);
+
+  } else {
+    // Unexpected character in sequence, bail out.
+    finishParsing();
+  }
+
+  parseState.advance(1);
+};
+
+/**
  * Skip over the string until the next String Terminator (ST, 'ESC \') or
  * Bell (BEL, '\x07').
  *
@@ -931,6 +995,10 @@ hterm.VT.prototype.setDECMode = function(code, state) {
       this.terminal.keyboard.backspaceSendsBackspace = state;
       break;
 
+    case 80:  // Sixel scrolling (DECSDM).
+    case 1070:  // Use private color registers for each graphic.
+    case 8452:  // Sixel scrolling leaves cursor to right of graphic.
+
     case 1000:  // Report on mouse clicks only (X11).
       this.mouseReport = (
           state ? this.MOUSE_REPORT_CLICK : this.MOUSE_REPORT_DISABLED);
@@ -1052,6 +1120,13 @@ hterm.VT.ESC = {};
  * These sequences begin with 'ESC [', and may take zero or more arguments.
  */
 hterm.VT.CSI = {};
+
+/**
+ * Collection of DCS (Device Control String) sequences.
+ *
+ * These sequences begin with 'ESC P', and may take zero or more arguments.
+ */
+hterm.VT.DCS = {};
 
 /**
  * Collection of OSC (Operating System Control) sequences.
@@ -1322,7 +1397,6 @@ hterm.VT.ESC['O'] = hterm.VT.ignore;
  * Device Control String (DCS).
  *
  * Indicate a DCS sequence.  See Device-Control functions in [XTERM].
- * Not currently implemented.
  *
  * TODO(rginda): Consider implementing DECRQSS, the rest don't seem applicable.
  *
@@ -1332,7 +1406,7 @@ hterm.VT.ESC['O'] = hterm.VT.ignore;
 hterm.VT.CC1['\x90'] =
 hterm.VT.ESC['P'] = function(parseState) {
   parseState.resetArguments();
-  parseState.func = this.parseUntilStringTerminator_;
+  parseState.func = this.parseDCS_;
 };
 
 /**
@@ -3214,3 +3288,27 @@ hterm.VT.CSI['\'}'] = hterm.VT.ignore;
  * Will not implement.
  */
 hterm.VT.CSI['\'~'] = hterm.VT.ignore;
+
+/**
+ * Sixel graphics.
+ */
+hterm.VT.DCS['q'] = function(parseState) {
+  const sixel = new Jsixel();
+  window.sixel = sixel;
+
+  parseState.func = (parseState) => {
+    while (!parseState.isComplete()) {
+      const ch = parseState.consumeChar();
+      if (sixel.parse(ch) == true) {
+        parseState.advance(-1);
+        if (!this.canvas) {
+          this.canvas = this.terminal.document_.createElement('canvas');
+        }
+        sixel.outputCanvas(this.canvas);
+        this.terminal.displayCanvas(this.canvas);
+        parseState.func = this.parseUntilStringTerminator_;
+        break;
+      }
+    }
+  };
+};
