@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c77ca6f9_6215c332",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-12-13T08:01:06Z",
+      "side": 1,
+      "message": "Parse failure\n\nYes, this is my only helpful review output :-|",
+      "range": {
+        "startLine": 20,
+        "startChar": 39,
+        "endLine": 21,
+        "endChar": 38
+      },
+      "revId": "d0882066a20ed6e256a81ee31039272d9efc9b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
