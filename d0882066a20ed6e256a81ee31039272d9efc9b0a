@@ -22,6 +22,30 @@
       "revId": "d0882066a20ed6e256a81ee31039272d9efc9b0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05d5c500_a776ee30",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-12-13T19:17:12Z",
+      "side": 1,
+      "message": "yeah i sometimes revise my thoughts while i write but forget to fix it up.  call it Trump-speak. :p",
+      "parentUuid": "c77ca6f9_6215c332",
+      "range": {
+        "startLine": 20,
+        "startChar": 39,
+        "endLine": 21,
+        "endChar": 38
+      },
+      "revId": "d0882066a20ed6e256a81ee31039272d9efc9b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
