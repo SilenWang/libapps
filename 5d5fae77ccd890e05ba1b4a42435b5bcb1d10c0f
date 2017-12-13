@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c4ab683_cf9003d1",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-12-13T08:07:46Z",
+      "side": 1,
+      "message": "Is the default true?! What a strange choice.",
+      "range": {
+        "startLine": 1223,
+        "startChar": 38,
+        "endLine": 1223,
+        "endChar": 43
+      },
+      "revId": "5d5fae77ccd890e05ba1b4a42435b5bcb1d10c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
