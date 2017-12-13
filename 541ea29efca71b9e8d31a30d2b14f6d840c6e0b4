@@ -22,6 +22,30 @@
       "revId": "541ea29efca71b9e8d31a30d2b14f6d840c6e0b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4957a3f_912bd4c3",
+        "filename": "libdot/js/lib_f.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-12-13T19:10:12Z",
+      "side": 1,
+      "message": "ah def true, and that\u0027s not too far off",
+      "parentUuid": "5792cdef_180e62e1",
+      "range": {
+        "startLine": 380,
+        "startChar": 54,
+        "endLine": 380,
+        "endChar": 58
+      },
+      "revId": "541ea29efca71b9e8d31a30d2b14f6d840c6e0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
