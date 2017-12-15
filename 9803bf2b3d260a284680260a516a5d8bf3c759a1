@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3973eab_91d1c5b5",
+        "filename": "nassh/js/nassh_google_relay.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-12-15T18:10:16Z",
+      "side": 1,
+      "message": "add jsdoc for @param and @return",
+      "revId": "9803bf2b3d260a284680260a516a5d8bf3c759a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8413ad59_4d67d690",
+        "filename": "nassh/js/nassh_google_relay.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-12-15T18:10:16Z",
+      "side": 1,
+      "message": "this is a hanging indent with the paren above, so 4 space indent",
+      "revId": "9803bf2b3d260a284680260a516a5d8bf3c759a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3db5da4_74d80141",
+        "filename": "nassh/js/nassh_google_relay.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-12-15T18:10:16Z",
+      "side": 1,
+      "message": "should move this up to the previous line\n\n rv, {\n   ...\n }",
+      "revId": "9803bf2b3d260a284680260a516a5d8bf3c759a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3af3ec13_4db9deee",
+        "filename": "nassh/js/nassh_google_relay.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-12-15T18:10:16Z",
+      "side": 1,
+      "message": "should have a semi-colon here",
+      "revId": "9803bf2b3d260a284680260a516a5d8bf3c759a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a101775_4084726c",
+        "filename": "nassh/js/nassh_google_relay_tests.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-12-15T18:10:16Z",
+      "side": 1,
+      "message": "indent is off here and all the ones below",
+      "revId": "9803bf2b3d260a284680260a516a5d8bf3c759a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
