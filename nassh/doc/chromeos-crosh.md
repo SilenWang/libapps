@@ -57,7 +57,8 @@ that it applies to Chromium OS as well.
    Chrome OS.  You've got to manually install it from the Chrome Web Store
    from this link:
 
-   https://chrome.google.com/webstore/detail/pnhechapfaindjhompbnflcldabbghjo
+   [Chrome OS](https://chrome.google.com/webstore/detail/pnhechapfaindjhompbnflcldabbghjo) or
+   [All Platforms](https://chrome.google.com/webstore/detail/iodihamcpbpeioajjeobimgagajmlibd)
 
    Once installed you should see a new "Secure Shell" icon in your application
    launcher.

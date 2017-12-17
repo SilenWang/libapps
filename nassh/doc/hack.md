@@ -100,12 +100,16 @@ get by with using a different id (and delete the settings from the
   is still a "legacy packaged app", we had to whitelist access.
 
 To double check what & where things are whitelisted, search the Chromium code
-base for out extension ids:
+base for our extension ids:
 
 * [pnhechapfaindjhompbnflcldabbghjo](https://cs.chromium.org/search/?q=pnhechapfaindjhompbnflcldabbghjo):
-  Stable ID
+  Stable App ID
 * [okddffdblfhhnmhodogpojmfkjmhinfp](https://cs.chromium.org/search/?q=okddffdblfhhnmhodogpojmfkjmhinfp):
-  Dev ID
+  Dev App ID
+* [iodihamcpbpeioajjeobimgagajmlibd](https://cs.chromium.org/search/?q=iodihamcpbpeioajjeobimgagajmlibd):
+  Stable Extension ID
+* [algkcnfjnajfhgimadimbjhmpaeohhln](https://cs.chromium.org/search/?q=algkcnfjnajfhgimadimbjhmpaeohhln):
+  Dev Extension ID
 * [nkoccljplnhpfnfiajclkommnmllphnl](https://cs.chromium.org/search/?q=nkoccljplnhpfnfiajclkommnmllphnl):
   Crosh ID
 * [0EA6B717932AD64C469C1CCB6911457733295907](https://cs.chromium.org/search/?q=0EA6B717932AD64C469C1CCB6911457733295907):
