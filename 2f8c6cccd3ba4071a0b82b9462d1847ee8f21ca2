@@ -22,6 +22,30 @@
       "revId": "2f8c6cccd3ba4071a0b82b9462d1847ee8f21ca2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3f13893_00aaff37",
+        "filename": "nassh/manifest_ext.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-12-18T21:48:41Z",
+      "side": 1,
+      "message": "i mention in the commit message:\n\n\u003e We start the extension version off low so we can do some early\n\u003e experimentation before getting it onto the same release track.\n\nsince it isn\u0027t whitelisted or announced anywhere, i want to do a bit of early dev and testing on platforms.",
+      "parentUuid": "6b6eb575_c874557a",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "2f8c6cccd3ba4071a0b82b9462d1847ee8f21ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
