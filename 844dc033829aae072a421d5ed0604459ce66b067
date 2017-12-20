@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2397ec1d_9c14c36f",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 2446,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2017-12-20T19:41:19Z",
+      "side": 1,
+      "message": "I still struggle to imagine anyone who actually needs or even *uses* CMYK colors in a terminal.\n\nBut, I suppose we should strive to support standards regardless.",
+      "range": {
+        "startLine": 2446,
+        "startChar": 9,
+        "endLine": 2446,
+        "endChar": 29
+      },
+      "revId": "844dc033829aae072a421d5ed0604459ce66b067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
