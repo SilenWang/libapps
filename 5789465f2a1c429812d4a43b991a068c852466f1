@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9e55953_13b2b676",
+        "filename": "nassh/js/nassh_extension_popup.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-12-20T05:53:34Z",
+      "side": 1,
+      "message": "had to add a workaround for macOS for a known bug with all extensions",
+      "revId": "5789465f2a1c429812d4a43b991a068c852466f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
