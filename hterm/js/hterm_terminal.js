@@ -734,7 +734,7 @@ hterm.Terminal.prototype.isPrimaryScreen = function() {
  * terminal.
  */
 hterm.Terminal.prototype.installKeyboard = function() {
-  this.keyboard.installKeyboard(this.scrollPort_.getDocument().body);
+  this.keyboard.installKeyboard(this.scrollPort_.getDocument().body, this.scrollPort_.getScreenNode());
 }
 
 /**
@@ -1492,7 +1492,7 @@ hterm.Terminal.prototype.decorate = function(div) {
   this.setCursorBlink(!!this.prefs_.get('cursor-blink'));
   this.restyleCursor_();
 
-  this.document_.body.appendChild(this.cursorNode_);
+  screenNode.appendChild(this.cursorNode_);
 
   // When 'enableMouseDragScroll' is off we reposition this element directly
   // under the mouse cursor after a click.  This makes Chrome associate
@@ -2700,11 +2700,6 @@ hterm.Terminal.prototype.syncCursorPosition_ = function() {
                                 '(' + this.screen_.cursorPosition.column +
                                 ', ' + this.screen_.cursorPosition.row +
                                 ')');
-
-  // Update the caret for a11y purposes.
-  var selection = this.document_.getSelection();
-  if (selection && selection.isCollapsed)
-    this.screen_.syncSelectionCaret(selection);
 };
 
 /**
@@ -3397,6 +3392,7 @@ hterm.Terminal.prototype.onMouse = function(e) { };
  * @param {boolean} focused True if focused, false otherwise.
  */
 hterm.Terminal.prototype.onFocusChange_ = function(focused) {
+console.log('focused', focused);
   this.cursorNode_.setAttribute('focus', focused);
   this.restyleCursor_();
 

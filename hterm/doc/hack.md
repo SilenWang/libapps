@@ -196,6 +196,102 @@ which adds to the active `hterm.Screen`, and any excess lines are moved to the
 terminal's scrollback.  When the user scrolls the output, `hterm.ScrollPort`
 loads rows on the fly from `hterm.Terminal` (as a "RowProvider").
 
+## Composition Events / IME Handling
+
+Composition events are used when inputting text by methods other than simple
+keyboard presses.  These are used by things like the virtual keyboard (e.g. on
+phones or tablets), or more complicated scripts that need [IMEs][IME] in order
+to type (e.g. Chinese, Japanese, and Korean users).  Unlike the basic keyboard
+handler (where a single keypress represents a single character), more elaborate
+support is necessary to get it right.  This is due to the nature of "composing"
+the intermediate content before actually wanting to enter it (i.e. to send or
+dispatch it to the terminal).  For more details on the web aspects, consult the
+[W3C specification for Composition Events](https://w3c.github.io/uievents/#events-compositionevents).
+Here we'll just cover the hterm-specific implementation details and any other
+various notes that we've accumulated.
+
+### Current Implementation
+
+
+### Notes
+
+These notes were taken from Chrome 65 running on Linux using [IBus] and the
+[Anthy] Japanese IME.
+
+Composition events are only fired when the focused element is editable.  That
+means the element normally accepts input (e.g. [textarea]) or the
+[contenteditable] attribute was enabled on it.  If a non-editable element is
+focused, then the IME will never show up, and the events never fire, so there's
+no way to capture or play around with things.  It means we have to be careful
+to make sure that, when the overal terminal is focused (from the perspective of
+the user), the specific element configured to process composition events never
+loses focus (from the perspective of the Web/JS runtime).
+
+Since these events bubble, the focused element does not need to be the one to
+handle the events directly.
+
+IMEs follow the caret (i.e. the blinking cursor in text boxes that indicate
+where new content will be inserted) rather than the focused element.  Normally
+the caret is inside the focused element, but it is possible (such as via the
+[Selection] API and the [Selection.collapse] function) to move the caret to a
+different element without changing the focused element.  If the element where
+the caret is positioned is not editable, then it would seem likethe IME stopped
+working.  Checking the [document.activeElement] will still show the focused
+element, not the element where the caret is positioned.
+
+When processing a [compositionstart] event, changing the focus doesn't seem to
+work properly.  The new target element receives the start and update events (and
+its content) OK, but the next update event clears the content.  Might be due to
+the IME itself, but either way, it's unreliable for us.
+
+When it comes to the display of the focused element, it has to be in the DOM,
+and the [CSS display] cannot be set to `none`.  However, you can play around
+with other aspects to effectively "hide" the input from the user.  For example,
+set the [CSS opacity] to `0`.  Or set the [CSS position] to `absolute` and then
+set the [CSS left] or [CSS top] to really large negative values so they don't
+render in the active viewport.  You can also modify these properties and move
+the element around during the [compositionstart] event (unlike changing focus;
+see above) so that the element is visible to the user only when necessary.  Then
+"hide" the element again when [compositionend] fires.
+
+When dealing with input elements (i.e. elements that are normally editable and
+accept inputs e.g. [textarea]), setting the [contenteditable] attribute might
+lead to unepxected behavior: not only does the `value` property contain the text
+the user entered, but so does the `textContent` property (because the user had
+"edited" the content).  So when handling the [compositionend] event, if you want
+to clear the result after processing it, you need to clear both properties (i.e.
+set them to `''`).
+
+While IMEs emit composition events when they need to compose ambiguous inputs,
+if the keypress is unambiguous, no composition event will be fired.  Only the
+[beforeinput] and [input] (and the non-standard [textInput] which didn't make
+the final version) events will fire when the text is actually inserted.  For
+example, with Japanese IMEs like [Anthy] pressing "a" will trigger composition
+events as the user selects between あ, ア, or various kanji, while pressing the
+spacebar will emit a wide space `　` and trigger input events only.  Thus you
+will need to monitor both sets of events if you want to capture all user inputs.
+
+Monitoring input events in addition to composition events might lead to another
+unexpected situation: input events fire in parallel to composition events, even
+while doing the composition itself.  In order to differentiate between input
+events you care about (i.e. "final" events where the input is actually generated
+in the element), you can check the [isComposing] property of the event.  It will
+be set only during composition in which case you can quickly ignore the input.
+
+If you're monitoring keyboard events (e.g. [keyup], [keydown], and [keypress]),
+you'll notice that they also fire in parallel to composition events.  You can
+also check [isComposing] to filter out events you don't care about.
+
+Note that [keypress] does not fire while using IMEs, only [keyup] and [keydown].
+While [keyup] will largely function the same, [keydown] does not correspond to
+the specific key pressed.  Instead it will say the `Compose` key was pressed
+(with `keyCode` of `229`).  This applies both to composition and inputs; see the
+section above talking about ambiguous inputs "a" vs unambiguous spacebar.
+
+The W3C's [Keyboard Event Viewer](https://w3c.github.io/uievents/tools/key-event-viewer.html)
+can be very helpful in checking out the sequence of events when using different
+IMEs and keyboards.
+
 [audio/]: ../audio/
 [bin/]: ../bin/
 [doc/]: ../doc/
@@ -241,4 +337,29 @@ loads rows on the fly from `hterm.Terminal` (as a "RowProvider").
 [hterm_vt.js]: ../js/hterm_vt.js
 [hterm_vt_tests.js]: ../js/hterm_vt_tests.js
 
+[beforeinput]: https://developer.mozilla.org/en-US/docs/Web/Events/beforeinput
+[compositionstart]: https://developer.mozilla.org/en-US/docs/Web/Events/compositionstart
+[compositionupdate]: https://developer.mozilla.org/en-US/docs/Web/Events/compositionupdate
+[compositionend]: https://developer.mozilla.org/en-US/docs/Web/Events/compositionend
+[contenteditable]: https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/contenteditable
+[document.activeElement]: https://developer.mozilla.org/en-US/docs/Web/API/Document/activeElement
+[input]: https://developer.mozilla.org/en-US/docs/Web/Events/input
+[isComposing]: https://developer.mozilla.org/en-US/docs/Web/API/InputEvent/isComposing
+[keydown]: https://developer.mozilla.org/en-US/docs/Web/Events/keydown
+[keypress]: https://developer.mozilla.org/en-US/docs/Web/Events/keypress
+[keyup]: https://developer.mozilla.org/en-US/docs/Web/Events/keyup
+[Selection]: https://developer.mozilla.org/en-US/docs/Web/API/Selection
+[Selection.collapse]: https://developer.mozilla.org/en-US/docs/Web/API/Selection/collapse
+[textarea]: https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement
+[textInput]: https://w3c.github.io/uievents/TR.html#changes-drafts
+
+[CSS display]: https://developer.mozilla.org/en-US/docs/Web/CSS/display
+[CSS left]: https://developer.mozilla.org/en-US/docs/Web/CSS/left
+[CSS opacity]: https://developer.mozilla.org/en-US/docs/Web/CSS/opacity
+[CSS position]: https://developer.mozilla.org/en-US/docs/Web/CSS/position
+[CSS top]: https://developer.mozilla.org/en-US/docs/Web/CSS/top
+
+[Anthy]: https://en.wikipedia.org/wiki/Anthy
+[IBus]: https://github.com/ibus/ibus
+[IME]: https://en.wikipedia.org/wiki/Input_method
 [SCS]: ./ControlSequences.md#SCS

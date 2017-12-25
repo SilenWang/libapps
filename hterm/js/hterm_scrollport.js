@@ -278,6 +278,17 @@ hterm.ScrollPort.prototype.decorate = function(div) {
       'position: absolute;' +
       'width: 100%');
 
+  let last;
+  const poll = () => {
+    if (last != this.iframe_.contentDocument.activeElement) {
+      last = this.iframe_.contentDocument.activeElement;
+      console.log('active', this.iframe_.contentDocument.activeElement);
+      //last.focus();
+    }
+    setTimeout(poll, 1000);
+  }
+//  setTimeout(poll, 1000);
+
   // Set the iframe src to # in FF.  Otherwise when the frame's
   // load event fires in FF it clears out the content of the iframe.
   if ('mozInnerScreenX' in window)  // detect a FF only property
@@ -325,18 +336,7 @@ hterm.ScrollPort.prototype.decorate = function(div) {
   // TODO(rginda): Sorry, this 'screen_' isn't the same thing as hterm.Screen
   // from screen.js.  I need to pick a better name for one of them to avoid
   // the collision.
-  // We make this field editable even though we don't actually allow anything
-  // to be edited here so that Chrome will do the right thing with virtual
-  // keyboards and IMEs.  But make sure we turn off all the input helper logic
-  // that doesn't make sense here, and might inadvertently mung or save input.
-  // Some of these attributes are standard while others are browser specific,
-  // but should be safely ignored by other browsers.
   this.screen_ = doc.createElement('x-screen');
-  this.screen_.setAttribute('contenteditable', 'true');
-  this.screen_.setAttribute('spellcheck', 'false');
-  this.screen_.setAttribute('autocomplete', 'off');
-  this.screen_.setAttribute('autocorrect', 'off');
-  this.screen_.setAttribute('autocaptalize', 'none');
   this.screen_.setAttribute('role', 'textbox');
   this.screen_.setAttribute('tabindex', '-1');
   this.screen_.style.cssText = (
@@ -444,8 +444,6 @@ hterm.ScrollPort.prototype.decorate = function(div) {
   this.pasteTarget_.contentEditable = true;
 
   this.screen_.appendChild(this.pasteTarget_);
-  this.pasteTarget_.addEventListener(
-      'textInput', this.handlePasteTargetTextInput_.bind(this));
 
   this.resize();
 };
@@ -1508,14 +1506,6 @@ hterm.ScrollPort.prototype.onPaste_ = function(e) {
       self.pasteTarget_.value = '';
       self.screen_.focus();
     }, 0);
-};
-
-/**
- * Handles a textInput event on the paste target. Stops this from
- * propagating as we want this to be handled in the onPaste_ method.
- */
-hterm.ScrollPort.prototype.handlePasteTargetTextInput_ = function(e) {
-  e.stopPropagation();
 };
 
 /**

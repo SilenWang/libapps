@@ -317,6 +317,8 @@ hterm.Keyboard.KeyMap.prototype.reset = function() {
     [39, '[RIGHT]', ac(CSI + 'C', SS3 + 'C'), DEFAULT, DEFAULT, DEFAULT],
     [37, '[LEFT]',  ac(CSI + 'D', SS3 + 'D'), DEFAULT, DEFAULT, DEFAULT],
 
+    [229, '[COMPOSE]', PASS, PASS, PASS, PASS],
+
     [144, '[NUMLOCK]', PASS, PASS, PASS, PASS],
 
     // On Apple keyboards, the NumLock key is a Clear key.  It also tends to be
