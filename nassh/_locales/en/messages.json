@@ -21,6 +21,10 @@
 		"description": "The message shown to a user when they try to close a tab with an open session.",
 		"message": "Closing this tab will disconnect this session."
 	},
+	"CACHE_PIN_PROMPT": {
+		"description": "Prompt asking whether the smart card PIN should be saved for the session.",
+		"message": "Should the PIN be cached for SSH sessions in this window? (y/N): "
+	},
 	"CANCEL_BUTTON_LABEL": {
 		"description": "The label for the Cancel button in dialogs.",
 		"message": "Cancel"
