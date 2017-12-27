@@ -17,6 +17,7 @@
   "permissions": [
     "clipboardRead",
     "clipboardWrite",
+    "idle",
     "notifications",
     "storage",
     "unlimitedStorage",
@@ -39,6 +40,7 @@
       "js/nassh_agent_message_types.js",
       "js/nassh_agent.js",
       "js/nassh_agent_backend.js",
+      "js/nassh_agent_backend_cache.js",
       "js/nassh_agent_backend_gsc.js",
       "js/nassh_background.js"
     ]
