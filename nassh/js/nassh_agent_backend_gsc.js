@@ -271,7 +271,7 @@ nassh.agent.backends.GSC.prototype.requestPIN =
 
 /**
  * Unlock a key on a connected smart card reader and request the PIN from
- * the user.
+ * the user (or the cache).
  *
  * @param {!nassh.agent.backends.GSC.SmartCardManager} manager A
  *     SmartCardManager object connected to the reader on which the specified
@@ -282,21 +282,42 @@ nassh.agent.backends.GSC.prototype.requestPIN =
  * @private
  */
 nassh.agent.backends.GSC.prototype.unlockKey_ = async function(manager, keyId) {
-  let pin;
+  let pinBytes;
+  let triedCache = false;
   do {
+    pinBytes = null;
     const currentKeyId = await manager.fetchAuthenticationPublicKeyId();
     if (!lib.array.compare(keyId, currentKeyId)) {
       throw new Error(
           `GSC.unlockKey_: key ID changed for reader ${manager.reader}`);
     }
     const numTries = await manager.fetchPINVerificationTriesRemaining();
-    try {
-      pin = await this.requestPIN(
-          manager.readerShort(), keyId, manager.appletName(), numTries);
-    } catch (e) {
-      throw new Error('GSC.signRequest: authentication canceled by user');
+    // Only try once and only if there is no chance we block the smart card.
+    if (nassh.agent.backends.GSC.Cache.useCache !== false && !triedCache &&
+        numTries > 1) {
+      triedCache = true;
+      pinBytes = await nassh.agent.backends.GSC.Cache.retrieve(manager.reader(),
+          keyId);
     }
-  } while (!await manager.verifyPIN(pin));
+    if (!pinBytes) {
+      try {
+        const pin = await this.requestPIN(
+            manager.readerShort(), keyId, manager.appletName(), numTries);
+        pinBytes = new TextEncoder('utf-8').encode(pin);
+      } catch (e) {
+        throw new Error('GSC.signRequest: authentication canceled by user');
+      }
+    }
+  } while (!await manager.verifyPIN(pinBytes));
+  if (nassh.agent.backends.GSC.Cache.useCache === null) {
+    const reply = await this.promptUser(nassh.msg('CACHE_PIN_PROMPT'));
+    nassh.agent.backends.GSC.Cache.useCache = reply === 'y' || reply === 'Y';
+  }
+  if (nassh.agent.backends.GSC.Cache.useCache) {
+    await nassh.agent.backends.GSC.Cache.store(
+        manager.reader(), keyId, pinBytes);
+  }
+  pinBytes.fill(0);
 };
 
 /**
@@ -1462,7 +1483,7 @@ nassh.agent.backends.GSC.SmartCardManager.prototype
 /**
  * Verify the smart card PIN to unlock private key operations.
  *
- * @param {!string} pin A UTF-8 string.
+ * @param {!Uint8Array} pin The PIN encoded as UTF-8.
  * @returns {!Promise<!boolean>|!Promise<!Error>} A Promise resolving to true
  *     if the supplied PIN was correct; a Promise resolving to false if the
  *     supplied PIN was incorrect; a rejecting Promise if the device is
@@ -1470,7 +1491,7 @@ nassh.agent.backends.GSC.SmartCardManager.prototype
  *     is not supported.
  */
 nassh.agent.backends.GSC.SmartCardManager.prototype.verifyPIN =
-    async function(pin) {
+    async function(pinBytes) {
   switch (this.appletSelected_) {
     case nassh.agent.backends.GSC.SmartCardManager.CardApplets.OPENPGP:
       /**
@@ -1480,7 +1501,6 @@ nassh.agent.backends.GSC.SmartCardManager.prototype.verifyPIN =
        * @see https://g10code.com/docs/openpgp-card-2.0.pdf
        */
       const VERIFY_PIN_APDU_HEADER_OPENPGP = [0x00, 0x20, 0x00, 0x82];
-      const pinBytes = new TextEncoder('utf-8').encode(pin);
       try {
         await this.transmit(new nassh.agent.backends.GSC.CommandAPDU(
             ...VERIFY_PIN_APDU_HEADER_OPENPGP,
