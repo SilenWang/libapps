@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee6fa8c1_8fc00eb4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002022
+      },
+      "writtenOn": "2017-12-28T06:47:22Z",
+      "side": 1,
+      "message": "not sure if trolling...",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "d20c3691dbef8701752e052d04fe909deca2c2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ced0541_2cfef8c7",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1002022
+      },
+      "writtenOn": "2017-12-28T06:47:22Z",
+      "side": 1,
+      "message": "you use !!v everywhere else",
+      "range": {
+        "startLine": 393,
+        "startChar": 28,
+        "endLine": 393,
+        "endChar": 29
+      },
+      "revId": "d20c3691dbef8701752e052d04fe909deca2c2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
