@@ -1,0 +1,204 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a46e62d7_3edb9ccd",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-12-28T15:55:52Z",
+      "side": 1,
+      "message": "nit: Maybe reorder these keys so that they\u0027re going from $1 to $4?",
+      "revId": "8de43544b0c9fe2b93322f90085d151f8daeec59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aab3835e_813267a5",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-12-28T15:55:52Z",
+      "side": 1,
+      "message": "nit: I believe this should rather be:\n\n  !Object\u003c!string, {reader: !string, readerKeyId: !Uint8Array,\n      applet: !nassh.agent.backends.GSC.SmartCardManager.CardApplets}\u003e",
+      "revId": "8de43544b0c9fe2b93322f90085d151f8daeec59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfaef277_9112ac97",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-12-28T15:55:52Z",
+      "side": 1,
+      "message": "nit: Add the missing space.",
+      "range": {
+        "startLine": 256,
+        "startChar": 8,
+        "endLine": 256,
+        "endChar": 10
+      },
+      "revId": "8de43544b0c9fe2b93322f90085d151f8daeec59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58bf292b_cf5e18ec",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-12-28T15:55:52Z",
+      "side": 1,
+      "message": "nit: Isn\u0027t this parameter actually of the string type?\nAnd if it is, please also rename it to the clearer \"appletName\".",
+      "range": {
+        "startLine": 256,
+        "startChar": 11,
+        "endLine": 256,
+        "endChar": 64
+      },
+      "revId": "8de43544b0c9fe2b93322f90085d151f8daeec59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26488d31_5a369277",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-12-28T15:55:52Z",
+      "side": 1,
+      "message": "optional nit: You may omit writing \"else\", as the \"if\" block is always exiting anyway. This would reduce nesting level a bit.",
+      "revId": "8de43544b0c9fe2b93322f90085d151f8daeec59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12d364ab_98007ee4",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-12-28T15:55:52Z",
+      "side": 1,
+      "message": "nit: Probably better name it \"appletName\", to clearly distinguish from the enum.",
+      "range": {
+        "startLine": 952,
+        "startChar": 52,
+        "endLine": 952,
+        "endChar": 58
+      },
+      "revId": "8de43544b0c9fe2b93322f90085d151f8daeec59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59710f1a_e7437025",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-12-28T15:55:52Z",
+      "side": 1,
+      "message": "nit: Perhaps introduce a named constant for this magic number?",
+      "range": {
+        "startLine": 1138,
+        "startChar": 41,
+        "endLine": 1138,
+        "endChar": 47
+      },
+      "revId": "8de43544b0c9fe2b93322f90085d151f8daeec59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ead1ab19_bb3adca3",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-12-28T15:55:52Z",
+      "side": 1,
+      "message": "nit: Maybe move this sentence to the block of code dedicated to OpenPGP?",
+      "revId": "8de43544b0c9fe2b93322f90085d151f8daeec59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a153138a_8951356f",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-12-28T15:55:52Z",
+      "side": 1,
+      "message": "optional nit: Ditto for omitting else.",
+      "revId": "8de43544b0c9fe2b93322f90085d151f8daeec59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bdc77cb_d22ede1b",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1401,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2017-12-28T15:55:52Z",
+      "side": 1,
+      "message": "nit: Add the missing space.",
+      "range": {
+        "startLine": 1401,
+        "startChar": 75,
+        "endLine": 1401,
+        "endChar": 77
+      },
+      "revId": "8de43544b0c9fe2b93322f90085d151f8daeec59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
