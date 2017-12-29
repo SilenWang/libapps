@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b2972cf3_6a9f0490",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-12-29T18:23:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee6fa8c1_8fc00eb4",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "d20c3691dbef8701752e052d04fe909deca2c2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ced0541_2cfef8c7",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "d20c3691dbef8701752e052d04fe909deca2c2d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a643f9ba_017f7db9",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-12-29T18:23:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ced0541_2cfef8c7",
+      "range": {
+        "startLine": 393,
+        "startChar": 28,
+        "endLine": 393,
+        "endChar": 29
+      },
+      "revId": "d20c3691dbef8701752e052d04fe909deca2c2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
