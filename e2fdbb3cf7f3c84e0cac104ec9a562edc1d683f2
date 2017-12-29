@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b8ab193_759a0cfe",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-12-29T16:35:11Z",
+      "side": 1,
+      "message": "drop \"SSH\"",
+      "range": {
+        "startLine": 26,
+        "startChar": 43,
+        "endLine": 26,
+        "endChar": 46
+      },
+      "revId": "e2fdbb3cf7f3c84e0cac104ec9a562edc1d683f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44eafa2d_664a0eb9",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-12-29T16:35:11Z",
+      "side": 1,
+      "message": "use toLowerCase() instead",
+      "revId": "e2fdbb3cf7f3c84e0cac104ec9a562edc1d683f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
