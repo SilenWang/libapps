@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2edde696_d4ec6686",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1172784
+      },
+      "writtenOn": "2018-01-04T18:05:29Z",
+      "side": 1,
+      "message": "I was hoping ssh_config(5) would have a useful way to specify \"I trust host key X for this connection\" but alas.",
+      "range": {
+        "startLine": 626,
+        "startChar": 32,
+        "endLine": 626,
+        "endChar": 68
+      },
+      "revId": "92f5764ae31cc8e434af13673d10c38df0ea1632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
