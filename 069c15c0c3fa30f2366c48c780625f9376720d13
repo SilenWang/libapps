@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b297220_856eaeb5",
+        "filename": ".clang-format",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2018-01-09T09:34:35Z",
+      "side": 1,
+      "message": "You could add\n\nBinPackArguments: false\nBinPackParameters: false\n\nto enforce https://google.github.io/styleguide/jsguide.html#formatting-function-arguments.",
+      "revId": "069c15c0c3fa30f2366c48c780625f9376720d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
