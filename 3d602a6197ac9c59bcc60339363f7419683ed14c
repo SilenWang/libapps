@@ -22,6 +22,30 @@
       "revId": "3d602a6197ac9c59bcc60339363f7419683ed14c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bf07b40_5d88613a",
+        "filename": "libdot/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-01-12T21:42:13Z",
+      "side": 1,
+      "message": "he gave me admin access.  i\u0027d like to get it updated so hterm too can use it.  still learning npm.",
+      "parentUuid": "f5c882ff_28b37ad6",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 38
+      },
+      "revId": "3d602a6197ac9c59bcc60339363f7419683ed14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
