@@ -218,6 +218,26 @@ void SshPluginInstance::SessionThreadImpl() {
   std::vector<const char*> argv;
   // argv[0]
   argv.push_back("ssh");
+
+  // Automatically send all the env vars that we were passed.
+  if (session_args_.isMember(kEnvironmentAttr) &&
+      session_args_[kEnvironmentAttr].isObject()) {
+    Json::Value::iterator end = session_args_[kEnvironmentAttr].end();
+    for (Json::Value::iterator it =
+             session_args_[kEnvironmentAttr].begin(); it != end; ++it) {
+      if (it.key().isString() && (*it).isString()) {
+        char *arg;
+        // We add quotes in case the variable name has spaces.  Weird, but why
+        // not.  If they also add quotes or backslashes, it might still break,
+        // but we can wait until someone notices or cares.
+        if (asprintf(&arg, "-oSendEnv=\"%s\"", it.key().asCString()) < 0)
+          LOG("asprintf failed");
+        else
+          argv.push_back(arg);
+      }
+    }
+  }
+
   if (session_args_.isMember(kArgumentsAttr) &&
       session_args_[kArgumentsAttr].isArray()) {
     const Json::Value& args = session_args_[kArgumentsAttr];
