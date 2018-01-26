@@ -33,6 +33,4 @@ export MORE_FILE_PATTERNS_EXCLUDE='
   .*/images/\(promo\|screenshot\)-.*\.\(jpg\|png\)$
 '
 
-for manifest in manifest_*.json; do
-  mkzip.sh -s "." -w ./dist/zip/ -m "${manifest}" "$@"
-done
+mkzip.sh -s "." -w ./dist/zip/ "$@"
