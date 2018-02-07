@@ -16,6 +16,24 @@
       "revId": "218749d2f6e50b70cdba605fceb0c848bea9f905",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cebb86f_205fabbe",
+        "filename": "nassh/js/nassh_agent_backend_gsc_cache.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2018-02-07T18:34:12Z",
+      "side": 1,
+      "message": "Good catch! Of course, I first missed the other occurrence of 2017, hence changing two characters in total took me two patchsets ;-)",
+      "parentUuid": "18ee1630_07191ae4",
+      "revId": "218749d2f6e50b70cdba605fceb0c848bea9f905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
