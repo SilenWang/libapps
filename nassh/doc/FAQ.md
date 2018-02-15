@@ -1244,6 +1244,18 @@ will only delete the shortcut, it *won't* uninstall the extension itself.
     $ hterm-notify.sh "Some Title" "Lots of text here."
 
 
+  An example of obtaining compilation notification in emacs behind screen you
+  would do something like:
+
+    (defun hterm-compilation-completion-notify (buffer msg)
+      "Notify when compilation is finished using OSC 777."
+      (send-string-to-terminal (concat "\eP\e]777;notify;message from Terminal;"
+                                (replace-regexp-in-string "\n" "" msg)
+                                "\a\e\\")))
+    (add-to-list 'compilation-finish-functions
+	     'hterm-compilation-completion-notify)
+
+
 ### How do I view images?
 
   We support the iTerm2's OSC 1337 file transfer sequence.  The protocol is a
