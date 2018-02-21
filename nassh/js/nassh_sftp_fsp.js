@@ -298,7 +298,7 @@ nassh.sftp.fsp.removeDirectory = function(path, client) {
   var directoryHandle;
   return client.openDirectory(path)
     .then(handle => { directoryHandle = handle; })
-    .then(() => readDirectory(directoryHandle, client))
+    .then(() => nassh.sftp.fsp.readDirectory(directoryHandle, client))
     .then(entries => {
       var removePromises = [];
 
