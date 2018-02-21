@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0ceb129_e63ecede",
+        "filename": "nassh/js/nassh_sftp_fsp.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-02-21T05:22:27Z",
+      "side": 1,
+      "message": "same issue here",
+      "revId": "d8b2731fc58c7a094c78e7eb663e86749fbc8317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "716c3b38_dc899974",
+        "filename": "nassh/js/nassh_sftp_fsp.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-02-21T05:22:27Z",
+      "side": 1,
+      "message": "same issue here",
+      "revId": "d8b2731fc58c7a094c78e7eb663e86749fbc8317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
