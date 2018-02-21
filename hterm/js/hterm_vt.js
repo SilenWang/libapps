@@ -417,10 +417,11 @@ hterm.VT.prototype.onTerminalMouse_ = function(e) {
       // Mouse wheel is treated as button 1 or 2 plus an additional 64.
       b = (((e.deltaY * -1) > 0) ? 0 : 1) + 64;
       b |= mod;
+      // X10 mode also adds 32 for legacy encoding reasons.
       if (this.mouseCoordinates == this.MOUSE_COORDINATES_SGR)
         response = `\x1b[<${b};${x};${y}M`;
       else
-        response = '\x1b[M' + String.fromCharCode(b) + x + y;
+        response = '\x1b[M' + String.fromCharCode(b + 32) + x + y;
 
       // Keep the terminal from scrolling.
       e.preventDefault();
