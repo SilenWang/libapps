@@ -3,7 +3,7 @@
 This is part of the Chromium OS project.
 
 Please do not use this list to contact authors.  We have a mailing list for
-discussions.  See the [FAQ.md](../FAQ.md#Is-there-a-mailing-list-to-discuss-hterm-or-Secure-Shell)
+discussions.  See the [README.md](../README.md#Is-there-a-mailing-list-to-discuss-hterm-or-Secure-Shell)
 file for details.
 
 ## Maintainers
