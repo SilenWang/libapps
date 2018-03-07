@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b60dec08_edb2a2fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-03-07T18:05:57Z",
+      "side": 1,
+      "message": "add a \"nassh:\" prefix here",
+      "revId": "a3ed03c7fd7a0bf930cc356dcefd896a9e0d4b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c15d2de4_c647baee",
+        "filename": "nassh/doc/FAQ.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-03-07T18:05:57Z",
+      "side": 1,
+      "message": "should trim this",
+      "revId": "a3ed03c7fd7a0bf930cc356dcefd896a9e0d4b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec98b927_46395c1a",
+        "filename": "nassh/doc/FAQ.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-03-07T18:05:57Z",
+      "side": 1,
+      "message": "i don\u0027t think \"background page\" is correct.  that term has a known/specific meaning in Chrome apps/extensions.  you can probably just delete that portion of the text.",
+      "revId": "a3ed03c7fd7a0bf930cc356dcefd896a9e0d4b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
