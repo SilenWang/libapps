@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aaeba8a2_77be48a6",
+        "filename": "nassh/doc/AUTHORS.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-03-07T20:22:49Z",
+      "side": 1,
+      "message": "what i meant was keep the README.md link, but use ../README.md instead of ./README.md",
+      "revId": "ecd7b2372d00bd4a3b2c11869cf418cc13c62f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
