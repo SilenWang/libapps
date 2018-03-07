@@ -16,6 +16,24 @@
       "revId": "f0950206e344b524e33373c8b9e117a8aa34dc48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "095e65ca_0593d560",
+        "filename": "nassh/doc/AUTHORS.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001982
+      },
+      "writtenOn": "2018-03-07T18:34:03Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "3b24911b_d1998eac",
+      "revId": "f0950206e344b524e33373c8b9e117a8aa34dc48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
