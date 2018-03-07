@@ -473,7 +473,7 @@ different app, visit the chrome://settings/handlers page.
   type...
 
      term_.command.removeAllKnownHosts()
-     
+
   Make sure that you are typing these commands in the top frame of the app's
   background page.  You can access it by right-clicking on the new connection
   dialog, choosing 'Inspect', then picking `<top>` from the drop down menu in
