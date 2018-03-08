@@ -589,3 +589,39 @@ hterm.Screen.Tests.addTest('whitespace-fill', function(result, cx) {
 
   result.pass();
 });
+
+/**
+ * Test expanding strings when selecting.
+ */
+hterm.Screen.Tests.addTest('expand-selection', function(result, cx) {
+    var row = document.createElement('x-row');
+    document.body.appendChild(row);
+    row.innerHTML = 'this_is_a_testing_string';
+    this.screen.pushRow(row);
+
+    var range = document.createRange();
+    var selection = document.getSelection();
+
+    this.screen.setRange_(row, 2, 4, range);
+    selection.removeAllRanges();
+    selection.addRange(range);
+
+    this.screen.wordBreakMatchLeft = "[^\\s]";
+    this.screen.wordBreakMatchRight = "[^\\s]";
+    this.screen.wordBreakMatchMiddle = "[^\\s]*";
+    this.screen.expandSelection(selection);
+
+    result.assertEQ(selection.toString(), 'this_is_a_testing_string');
+
+    row.innerHTML = 'https://www.google.com/';
+
+    this.screen.setRange_(row, 2, 4, range);
+    selection.removeAllRanges();
+    selection.addRange(range);
+
+    this.screen.expandSelectionForUrl(selection);
+
+    result.assertEQ(selection.toString(), 'https://www.google.com/');
+
+    result.pass();
+});
