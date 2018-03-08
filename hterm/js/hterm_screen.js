@@ -881,11 +881,14 @@ hterm.Screen.prototype.setRange_ = function(row, start, end, range) {
 };
 
 /**
- * Expands selection to surround URLs.
+ * Expands selection to surround string with word break matches.
  *
  * @param {Selection} selection Selection to expand.
+ * @param {string} leftMatch left word break match.
+ * @param {string} rightMatch right word break match.
+ * @param {string} insideMatch inside word break match.
  **/
-hterm.Screen.prototype.expandSelection = function(selection) {
+hterm.Screen.prototype.expandSelectionWithWordBreakMatches_ = function(selection, leftMatch, rightMatch, insideMatch) {
   if (!selection)
     return;
 
@@ -908,11 +911,6 @@ hterm.Screen.prototype.expandSelection = function(selection) {
   if (endPosition == -1)
     return;
 
-  // Use the user configurable match settings.
-  var leftMatch   = this.wordBreakMatchLeft;
-  var rightMatch  = this.wordBreakMatchRight;
-  var insideMatch = this.wordBreakMatchMiddle;
-
   //Move start to the left.
   var rowText = this.getLineText_(row);
   var lineUpToRange = lib.wc.substring(rowText, 0, endPosition);
@@ -934,6 +932,34 @@ hterm.Screen.prototype.expandSelection = function(selection) {
 
   this.setRange_(row, expandedStart, expandedEnd, range);
   selection.addRange(range);
+};
+
+/**
+ * Expands selection to surround string.
+ *
+ * @param {Selection} selection Selection to expand.
+ **/
+hterm.Screen.prototype.expandSelection = function(selection) {
+  // Use the user configurable match settings.
+  var leftMatch   = this.wordBreakMatchLeft;
+  var rightMatch  = this.wordBreakMatchRight;
+  var insideMatch = this.wordBreakMatchMiddle;
+
+  this.expandSelectionWithWordBreakMatches_(selection, leftMatch, rightMatch, insideMatch);
+}
+
+/**
+ * Expands selection to surround URL.
+ *
+ * @param {Selection} selection Selection to expand.
+ **/
+hterm.Screen.prototype.expandSelectionByUrl = function(selection) {
+  // Use fixed match settings.
+  var leftMatch   = "[^\\s\\[\\](){}<>\"'\\^!@#$%&*,;:`]";
+  var rightMatch  = "[^\\s\\[\\](){}<>\"'\\^!@#$%&*,;:~.`]";
+  var insideMatch = "[^\\s\\[\\](){}<>\"'\\^]*";
+
+  this.expandSelectionWithWordBreakMatches_(selection, leftMatch, rightMatch, insideMatch);
 };
 
 /**
