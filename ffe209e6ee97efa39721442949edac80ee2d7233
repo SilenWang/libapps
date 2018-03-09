@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41449c8e_5b4bd5c2",
+        "filename": "nassh/doc/AUTHORS.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-03-09T19:45:42Z",
+      "side": 1,
+      "message": "you\u0027ll want to leave the section link alone as it is \"Contact\" in README.md",
+      "range": {
+        "startLine": 6,
+        "startChar": 47,
+        "endLine": 6,
+        "endChar": 103
+      },
+      "revId": "ffe209e6ee97efa39721442949edac80ee2d7233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
