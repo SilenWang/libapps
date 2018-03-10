@@ -22,6 +22,30 @@
       "revId": "ad92bf392eb3f729ee01bdc379befe9b3a962f7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4753c0a_ea8593ca",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-03-10T23:29:53Z",
+      "side": 1,
+      "message": "because the field hasn\u0027t been standardized, it\u0027s not exactly documented :/.\n\nthe mdn docs list the key values for firefox itself, but no on else:\nhttps://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/keyCode\n\nthere is this random site that highlights the difference a bit:\nhttp://unixpapa.com/js/key.html",
+      "parentUuid": "20ead699_914ff815",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 76
+      },
+      "revId": "ad92bf392eb3f729ee01bdc379befe9b3a962f7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
