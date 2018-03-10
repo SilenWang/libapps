@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20ead699_914ff815",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-03-10T08:17:03Z",
+      "side": 1,
+      "message": "Could you add a reference to where Firefox key definitions are documented?",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 76
+      },
+      "revId": "ad92bf392eb3f729ee01bdc379befe9b3a962f7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
