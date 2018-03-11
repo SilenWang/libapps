@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3158d4d6_1c3e5b7b",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-03-11T22:52:30Z",
+      "side": 1,
+      "message": "\"surrounding\"",
+      "range": {
+        "startLine": 938,
+        "startChar": 24,
+        "endLine": 938,
+        "endChar": 32
+      },
+      "revId": "63adee8156c5221a87ddc8d510e25c255e8cd4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1d4c89f_a2d70d38",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-03-11T22:52:30Z",
+      "side": 1,
+      "message": "the desc of the func should mention that it respects the user\u0027s settings (rather than putting the comment inside the func below)",
+      "revId": "63adee8156c5221a87ddc8d510e25c255e8cd4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2874a583_88aea597",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-03-11T22:52:30Z",
+      "side": 1,
+      "message": "you can mark these as const rather than var\n\nalthough, since you should line wrap the func call below, you can just inline them directly",
+      "revId": "63adee8156c5221a87ddc8d510e25c255e8cd4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c77bedd4_932ca9aa",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-03-11T22:52:30Z",
+      "side": 1,
+      "message": "same comments about the jsdoc as above",
+      "revId": "63adee8156c5221a87ddc8d510e25c255e8cd4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afde17a8_1ae94afe",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-03-11T22:52:30Z",
+      "side": 1,
+      "message": "how about \"For\" instead of \"By\" ?  or \"As\" ?",
+      "range": {
+        "startLine": 956,
+        "startChar": 38,
+        "endLine": 956,
+        "endChar": 40
+      },
+      "revId": "63adee8156c5221a87ddc8d510e25c255e8cd4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b671607_f4d91b98",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-03-11T22:52:30Z",
+      "side": 1,
+      "message": "should be const rather than var",
+      "revId": "63adee8156c5221a87ddc8d510e25c255e8cd4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7685a620_fb89ef60",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-03-11T22:52:30Z",
+      "side": 1,
+      "message": "should line wrap this",
+      "revId": "63adee8156c5221a87ddc8d510e25c255e8cd4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
