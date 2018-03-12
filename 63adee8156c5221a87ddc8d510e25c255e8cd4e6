@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "46a5195e_f2db3e3f",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1191820
+      },
+      "writtenOn": "2018-03-12T00:57:53Z",
+      "side": 1,
+      "message": "Before this patch, the comment for expandSelection() was:\n\nExpands selection to surround URLs.\n\nSo I thought the \"surround\" here is a verb?",
+      "parentUuid": "3158d4d6_1c3e5b7b",
+      "range": {
+        "startLine": 938,
+        "startChar": 24,
+        "endLine": 938,
+        "endChar": 32
+      },
+      "revId": "63adee8156c5221a87ddc8d510e25c255e8cd4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1d4c89f_a2d70d38",
         "filename": "hterm/js/hterm_screen.js",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2018-03-11T22:52:30Z",
       "side": 1,
       "message": "the desc of the func should mention that it respects the user\u0027s settings (rather than putting the comment inside the func below)",
+      "revId": "63adee8156c5221a87ddc8d510e25c255e8cd4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30cc2b7b_1273f0ce",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1191820
+      },
+      "writtenOn": "2018-03-12T00:57:53Z",
+      "side": 1,
+      "message": "I see. I will fix it.",
+      "parentUuid": "c1d4c89f_a2d70d38",
       "revId": "63adee8156c5221a87ddc8d510e25c255e8cd4e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "d61fa2ec_4bee7ff9",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1191820
+      },
+      "writtenOn": "2018-03-12T00:57:53Z",
+      "side": 1,
+      "message": "OK. I will inline them directly.",
+      "parentUuid": "2874a583_88aea597",
+      "revId": "63adee8156c5221a87ddc8d510e25c255e8cd4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c77bedd4_932ca9aa",
         "filename": "hterm/js/hterm_screen.js",
         "patchSetId": 1
@@ -70,6 +130,24 @@
       "writtenOn": "2018-03-11T22:52:30Z",
       "side": 1,
       "message": "same comments about the jsdoc as above",
+      "revId": "63adee8156c5221a87ddc8d510e25c255e8cd4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2fdc6e4_fd2839c0",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1191820
+      },
+      "writtenOn": "2018-03-12T00:57:53Z",
+      "side": 1,
+      "message": "No problem.",
+      "parentUuid": "c77bedd4_932ca9aa",
       "revId": "63adee8156c5221a87ddc8d510e25c255e8cd4e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "b8a7352a_1a80ed34",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1191820
+      },
+      "writtenOn": "2018-03-12T00:57:53Z",
+      "side": 1,
+      "message": "I will use \"For\".",
+      "parentUuid": "afde17a8_1ae94afe",
+      "range": {
+        "startLine": 956,
+        "startChar": 38,
+        "endLine": 956,
+        "endChar": 40
+      },
+      "revId": "63adee8156c5221a87ddc8d510e25c255e8cd4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b671607_f4d91b98",
         "filename": "hterm/js/hterm_screen.js",
         "patchSetId": 1
@@ -116,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "4043848d_8b9d6e12",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1191820
+      },
+      "writtenOn": "2018-03-12T00:57:53Z",
+      "side": 1,
+      "message": "I will inline them below.",
+      "parentUuid": "1b671607_f4d91b98",
+      "revId": "63adee8156c5221a87ddc8d510e25c255e8cd4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7685a620_fb89ef60",
         "filename": "hterm/js/hterm_screen.js",
         "patchSetId": 1
@@ -127,6 +247,24 @@
       "writtenOn": "2018-03-11T22:52:30Z",
       "side": 1,
       "message": "should line wrap this",
+      "revId": "63adee8156c5221a87ddc8d510e25c255e8cd4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0da93b91_38906da4",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1191820
+      },
+      "writtenOn": "2018-03-12T00:57:53Z",
+      "side": 1,
+      "message": "OK. I\u0027ll do it.",
+      "parentUuid": "7685a620_fb89ef60",
       "revId": "63adee8156c5221a87ddc8d510e25c255e8cd4e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
