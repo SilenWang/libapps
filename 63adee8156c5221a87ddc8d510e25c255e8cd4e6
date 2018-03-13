@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "165df737_931f5a8b",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1191820
+      },
+      "writtenOn": "2018-03-13T06:47:01Z",
+      "side": 1,
+      "message": "I see. Thanks for the explanation.",
+      "parentUuid": "d450d1f3_04488c1e",
+      "range": {
+        "startLine": 938,
+        "startChar": 24,
+        "endLine": 938,
+        "endChar": 32
+      },
+      "revId": "63adee8156c5221a87ddc8d510e25c255e8cd4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1d4c89f_a2d70d38",
         "filename": "hterm/js/hterm_screen.js",
         "patchSetId": 1
