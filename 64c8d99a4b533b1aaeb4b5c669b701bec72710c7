@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2a3206f_8934c1f3",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-03-13T21:39:02Z",
+      "side": 1,
+      "message": "Append \u0027meta\u0027 to the list of keys?",
+      "revId": "64c8d99a4b533b1aaeb4b5c669b701bec72710c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
