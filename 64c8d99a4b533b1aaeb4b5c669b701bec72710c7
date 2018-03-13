@@ -16,6 +16,24 @@
       "revId": "64c8d99a4b533b1aaeb4b5c669b701bec72710c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19994c8c_5a8551a1",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-03-13T22:21:30Z",
+      "side": 1,
+      "message": "i\u0027ve uploaded CL:961493 to clean this up.  there\u0027s more love needed here.",
+      "parentUuid": "c2a3206f_8934c1f3",
+      "revId": "64c8d99a4b533b1aaeb4b5c669b701bec72710c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
