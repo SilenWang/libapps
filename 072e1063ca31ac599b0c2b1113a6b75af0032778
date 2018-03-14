@@ -318,6 +318,24 @@
     },
     {
       "key": {
+        "uuid": "24dde970_352337e7",
+        "filename": "hterm/js/hterm_screen_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-03-14T22:07:11Z",
+      "side": 1,
+      "message": "yeah, we have a bunch of funcs that are using the wrong style (4 space indent).  i\u0027ll fix them at some point :).\n\nif x-row is necessary, using it is fine.",
+      "parentUuid": "4c3369e6_0b55ebd3",
+      "revId": "072e1063ca31ac599b0c2b1113a6b75af0032778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7f31d89_43c13283",
         "filename": "hterm/js/hterm_screen_tests.js",
         "patchSetId": 2
