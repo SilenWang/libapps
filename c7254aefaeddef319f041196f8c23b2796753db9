@@ -22,6 +22,30 @@
       "revId": "c7254aefaeddef319f041196f8c23b2796753db9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78437f98_09a6c8b5",
+        "filename": "navbar.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-03-15T22:55:17Z",
+      "side": 1,
+      "message": "it depends on which product you\u0027re referring to :).  hterm is arguably as important as a standalone project as Secure Shell.  people are using it by itself w/out any Secure Shell code.\n\nfor example, Google Cloud Shell uses hterm, as does https://www.python.org/shell/.\n\ni lead with hterm because i think people who work on Secure Shell tend to be aware of hterm while people who work on hterm aren\u0027t aware of Secure Shell at all.",
+      "parentUuid": "1e537c32_3223027e",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 38
+      },
+      "revId": "c7254aefaeddef319f041196f8c23b2796753db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
