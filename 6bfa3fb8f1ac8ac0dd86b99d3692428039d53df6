@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6e6643ad_b217ea0e",
+        "filename": "hterm/js/hterm_screen_tests.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1191820
+      },
+      "writtenOn": "2018-03-15T05:39:31Z",
+      "side": 1,
+      "message": "Ouch, I didn\u0027t notice that.",
+      "parentUuid": "30bdb572_8931247d",
+      "revId": "6bfa3fb8f1ac8ac0dd86b99d3692428039d53df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "572911d2_77e79499",
         "filename": "hterm/js/hterm_screen_tests.js",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "6bfa3fb8f1ac8ac0dd86b99d3692428039d53df6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e55b6b2_df9ac274",
+        "filename": "hterm/js/hterm_screen_tests.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1191820
+      },
+      "writtenOn": "2018-03-15T05:39:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "572911d2_77e79499",
+      "revId": "6bfa3fb8f1ac8ac0dd86b99d3692428039d53df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
