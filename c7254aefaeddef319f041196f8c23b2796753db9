@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e537c32_3223027e",
+        "filename": "navbar.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-03-15T22:51:38Z",
+      "side": 1,
+      "message": "I have a mild preference to focus on the product more than the underlying pieces. Since the navbar will include all the \"friends\", let\u0027s omit that part.\n\nI propose: \"# Secure Shell\"",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 38
+      },
+      "revId": "c7254aefaeddef319f041196f8c23b2796753db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
