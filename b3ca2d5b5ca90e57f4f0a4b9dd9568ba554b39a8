@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8977ab03_741c9e22",
+        "filename": "hterm/js/hterm_terminal_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-03-15T23:20:51Z",
+      "side": 1,
+      "message": "Extract testTimeLimitMs \u003d 5000, and keep a single instance of the comment as well?",
+      "range": {
+        "startLine": 381,
+        "startChar": 2,
+        "endLine": 382,
+        "endChar": 27
+      },
+      "revId": "b3ca2d5b5ca90e57f4f0a4b9dd9568ba554b39a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
