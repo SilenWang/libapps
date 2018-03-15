@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d1d7aee8_36ef822c",
+        "filename": "hterm/js/hterm_screen_tests.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1191820
+      },
+      "writtenOn": "2018-03-15T03:32:08Z",
+      "side": 1,
+      "message": "I think I am going with adding comments because the setup of both tests are similar.",
+      "parentUuid": "68598ded_5df379f5",
+      "revId": "f0148e8d2b9dd206724f8da486f8ab601c9ffa66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efc7c639_2f2279f7",
         "filename": "hterm/js/hterm_screen_tests.js",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "f0148e8d2b9dd206724f8da486f8ab601c9ffa66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c871f887_04a7f9c7",
+        "filename": "hterm/js/hterm_screen_tests.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1191820
+      },
+      "writtenOn": "2018-03-15T03:32:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efc7c639_2f2279f7",
+      "revId": "f0148e8d2b9dd206724f8da486f8ab601c9ffa66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
