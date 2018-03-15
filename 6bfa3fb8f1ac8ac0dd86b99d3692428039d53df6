@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30bdb572_8931247d",
+        "filename": "hterm/js/hterm_screen_tests.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-03-15T05:05:00Z",
+      "side": 1,
+      "message": "our comment style is to put periods at the end of sentences ;)",
+      "revId": "6bfa3fb8f1ac8ac0dd86b99d3692428039d53df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "572911d2_77e79499",
+        "filename": "hterm/js/hterm_screen_tests.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-03-15T05:05:00Z",
+      "side": 1,
+      "message": "here too",
+      "revId": "6bfa3fb8f1ac8ac0dd86b99d3692428039d53df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
