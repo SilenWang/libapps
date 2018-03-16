@@ -22,6 +22,30 @@
       "revId": "0cf97fe82c7caeec64073831fdc9b5c5d58d5897",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e31eebe1_08a06b2a",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1520,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-03-16T21:35:48Z",
+      "side": 1,
+      "message": "practically speaking, you\u0027re correct.  i could have written this line instead:\n\n (this.options_.cursorVisible ? \u0027\u0027 : \u0027display: none;\u0027) +\n\nbut i thought writing it this way was a bit clearer, and it matches the setCursorVisible function which always set the style.display field, but picks between \u0027\u0027 and \u0027none\u0027.\n\npedantically, i don\u0027t think it\u0027s 100% the same when you start talking about CSS inheritance, and having an attribute explicitly set to the default (\u0027\u0027) isn\u0027t the same as inheriting the current setting from other locations.",
+      "parentUuid": "ed1e1678_ea2469ea",
+      "range": {
+        "startLine": 1520,
+        "startChar": 52,
+        "endLine": 1520,
+        "endChar": 54
+      },
+      "revId": "0cf97fe82c7caeec64073831fdc9b5c5d58d5897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
