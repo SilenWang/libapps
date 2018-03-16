@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "000f3e86_c0d845f8",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 3345,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-03-16T06:37:27Z",
+      "side": 1,
+      "message": "you can drop this set of braces since the body is a single statement",
+      "revId": "2cc42a3e4a756b5696b8a505c56cc40d8779606a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
