@@ -24,6 +24,7 @@ to the right people.
 # Documentation
 
 * [Authors](./doc/AUTHORS.md) -- List of people who have contributed
+* [crosh (Chrome OS shell)](./doc/chromeos-crosh.md) -- Interactions with the crosh command on Chrome OS
 * [ChangeLog](./doc/ChangeLog.md) -- List of interesting changes in each release
 * [FAQ](./doc/FAQ.md) -- Frequently Asked Questions
 * [Hacking](./doc/hack.md) -- Developing the Secure Shell source
