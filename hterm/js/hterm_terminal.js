@@ -107,6 +107,26 @@ hterm.Terminal = function(opt_profileId) {
   this.bellAudio_.id = 'hterm:bell-audio';
   this.bellAudio_.setAttribute('preload', 'auto');
 
+  // Accessibility live region for output of the terminal. We don't use the
+  // visible rows of the terminal for accessibility purposes because the
+  // rendered content may be different from what we want read out by a screen
+  // reader. For example, we may not actually render every row of a large piece
+  // of output to the screen as it wouldn't be performant. But we want the
+  // screen reader to read it all out in order.
+  this.accessibilityLiveRegion_ = this.document_.createElement('div');
+  this.accessibilityLiveRegion_.id = 'hterm:accessibility-live-region';
+  this.accessibilityLiveRegion_.setAttribute('aria-live', 'polite');
+  this.accessibilityLiveRegion_.setAttribute('role', 'presentation');
+  this.accessibilityLiveRegion_.style.cssText = 'position: absolute;' +
+                                                'width: 0; height: 0;' +
+                                                'overflow: hidden;' +
+                                                'left: 0; top: 0';
+  this.document_.body.appendChild(this.accessibilityLiveRegion_);
+  this.accessibilityEnabled_ = true;
+  this.document_.addEventListener('cvoxLoaded', function() {
+    this.accessibilityEnabled_ = true;
+  }.bind(this), false);
+
   // All terminal bell notifications that have been generated (not necessarily
   // shown).
   this.bellNotificationList_ = [];
@@ -1766,6 +1786,20 @@ hterm.Terminal.prototype.renumberRows_ = function(start, end, opt_screen) {
  * @param{string} str The string to print.
  */
 hterm.Terminal.prototype.print = function(str) {
+  // Basic accessibility output for the screen reader. Currently we only read
+  // output that's getting appended to the end of the terminal which means that
+  // certain use cases won't work well, but this can be iterated on later.
+  if (this.accessibilityEnabled_) {
+    var liveElement = this.document_.createElement('p');
+    liveElement.innerText = str;
+    if (this.accessibilityLiveRegion_.hasChildNodes() &&
+        this.accessibilityLiveRegion_.childNodes.length > 20) {
+      this.accessibilityLiveRegion_.removeChild(this.accessibilityLiveRegion_.firstChild);
+    }
+
+    this.accessibilityLiveRegion_.appendChild(liveElement);
+  }
+
   var startOffset = 0;
 
   var strWidth = lib.wc.strWidth(str);
