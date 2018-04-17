@@ -16,6 +16,24 @@
       "revId": "12b1a1f44994560b1e6a108feafb36b4c250b345",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9944021b_7b73bdb9",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-17T23:47:03Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this.  In general, files written by an app are stored  under |\u003cuser-data-dir\u003e/Default/File System/|.  I believe that each app has their own sandbox.\n\nI have tested and setting filename to include \u0027..\u0027 causes a SecurityError which is picked up by chrome.\n\nHaving \u0027/\u0027 in the filename causes the file to be written in a subdir e.g. filename \u0027foo/bar\u0027 creates \u0027/.ssh/foo/bar\u0027.\n\nI can see that this feature could create a nuisance if an external apps/extensions start overwriting files, but I don\u0027t believe there is any security exploit.  Perhaps the best solution overall is that this code whitelists the sender extension ID to only allow FilesApp.\n\nif (sender.id !\u003d\u003d \u0027hhaomjibdihmijegdhdafkllkbggdgoj\u0027)\n  return",
+      "parentUuid": "01e99c4c_534ea622",
+      "revId": "12b1a1f44994560b1e6a108feafb36b4c250b345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
