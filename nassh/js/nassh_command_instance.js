@@ -481,6 +481,32 @@ nassh.CommandInstance.prototype.mountProfile = function(
 };
 
 /**
+ * Mount a remote host with specified args not using any profile id.
+ * Used by external app/extension to mount.
+ * Creates a new SFTP CommandInstance that runs in the background page.
+ */
+nassh.CommandInstance.prototype.mount = function(
+    username, hostname, fileSystemId, displayName) {
+  var args = {
+    argv: {
+      terminalIO: this.io,
+      terminalStorage: this.storage,
+      terminalLocation: this.terminalLocation,
+      terminalWindow: this.terminalWindow,
+      isSftp: true,
+      mountOptions: {
+        fileSystemId: fileSystemId,
+        displayName: displayName,
+        writable: true,
+      }
+    },
+    connectOptions: {username: username, hostname: hostname},
+  };
+  chrome.extension.getBackgroundPage().nassh.sftp.fsp.createSftpInstance(args);
+  return true;
+};
+
+/**
  * Initiate a connection to a remote host given a profile id.
  */
 nassh.CommandInstance.prototype.connectToProfile = function(
@@ -1132,6 +1158,14 @@ nassh.CommandInstance.prototype.onConnectDialog_.mountProfile = function(
   if (!this.mountProfile(profileID)) {
     this.promptForDestination_();
   }
+};
+
+/**
+ * Sent from onMessageExternal when an external app/extension requests mount.
+ */
+nassh.CommandInstance.prototype.onConnectDialog_.mount = function(
+    dialogFrame, username, hostname, fileSystemId, displayName) {
+  this.mount(username, hostname, fileSystemId, displayName);
 };
 
 /**
