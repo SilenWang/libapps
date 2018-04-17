@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01e99c4c_534ea622",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1153609
+      },
+      "writtenOn": "2018-04-17T23:05:37Z",
+      "side": 1,
+      "message": "Does any validation of `request.name` need to be performed? `nassh.importFiles` to just concat it to the destination `/.ssh/`, which would allow for possible directory traversal.\n\n(I don\u0027t know where the security boundaries exist in this system, so apologies if this is totally off base)",
+      "revId": "12b1a1f44994560b1e6a108feafb36b4c250b345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
