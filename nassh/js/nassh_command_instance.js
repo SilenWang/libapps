@@ -187,6 +187,8 @@ nassh.CommandInstance.prototype.run = function() {
     this.fileSystem_ = fileSystem;
     this.sshDirectoryEntry_ = sshDirectoryEntry;
 
+    nassh.FilesApp.init(this.io, fileSystem);
+
     var argstr = this.argv_.argString;
 
     // This item is set before we redirect away to login to a relay server.
