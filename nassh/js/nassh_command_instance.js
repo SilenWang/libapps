@@ -187,6 +187,8 @@ nassh.CommandInstance.prototype.run = function() {
     this.fileSystem_ = fileSystem;
     this.sshDirectoryEntry_ = sshDirectoryEntry;
 
+    nassh.FilesApp.init(this.io, fileSystem);
+
     var argstr = this.argv_.argString;
 
     // This item is set before we redirect away to login to a relay server.
@@ -477,32 +479,6 @@ nassh.CommandInstance.prototype.mountProfile = function(
   // Re-read prefs from storage in case they were just changed in the connect
   // dialog.
   this.prefs_.readStorage(onReadStorage);
-  return true;
-};
-
-/**
- * Mount a remote host with specified args not using any profile id.
- * Used by external app/extension to mount.
- * Creates a new SFTP CommandInstance that runs in the background page.
- */
-nassh.CommandInstance.prototype.mount = function(
-    username, hostname, fileSystemId, displayName) {
-  var args = {
-    argv: {
-      terminalIO: this.io,
-      terminalStorage: this.storage,
-      terminalLocation: this.terminalLocation,
-      terminalWindow: this.terminalWindow,
-      isSftp: true,
-      mountOptions: {
-        fileSystemId: fileSystemId,
-        displayName: displayName,
-        writable: true,
-      }
-    },
-    connectOptions: {username: username, hostname: hostname},
-  };
-  chrome.extension.getBackgroundPage().nassh.sftp.fsp.createSftpInstance(args);
   return true;
 };
 
@@ -1158,14 +1134,6 @@ nassh.CommandInstance.prototype.onConnectDialog_.mountProfile = function(
   if (!this.mountProfile(profileID)) {
     this.promptForDestination_();
   }
-};
-
-/**
- * Sent from onMessageExternal when an external app/extension requests mount.
- */
-nassh.CommandInstance.prototype.onConnectDialog_.mount = function(
-    dialogFrame, username, hostname, fileSystemId, displayName) {
-  this.mount(username, hostname, fileSystemId, displayName);
 };
 
 /**

@@ -263,26 +263,6 @@ nassh.ConnectDialog.prototype.installHandlers_ = function() {
       this.importFileInput_.click();
       e.preventDefault();
     });
-
-  // Remote API for SFTP mount.
-  // Allows external app/extension to import files (id_rsa, known_hosts)
-  // and request mount.
-  chrome.runtime.onMessageExternal.addListener(
-      (request, sender, sendResponse) => {
-        if (request.command === 'importFile') {
-          nassh.importFiles(
-              this.fileSystem_,
-              '/.ssh/',
-              [new File([request.content], request.name)]);
-        } else if (request.command === 'mount') {
-          this.postMessage('mount', [
-            request.username,
-            request.hostname,
-            request.fileSystemId,
-            request.displayName,
-          ]);
-        }
-      });
 };
 
 /**
