@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7606913_077bd17c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-19T09:28:02Z",
+      "side": 1,
+      "message": "please prefix commit messages with the sub project.  so here it\u0027d start with \"hterm:\".",
+      "revId": "6dce2f8106c5d7f12571cc3e3aa7404a5c92f581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
