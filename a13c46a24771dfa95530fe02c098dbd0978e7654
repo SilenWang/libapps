@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e837d392_b92acc06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-19T09:00:18Z",
+      "side": 1,
+      "message": "please prefix commit messages with the project.  here you could do something like:\n\n nassh: fix CommandInstance.removeFile param typo",
+      "revId": "a13c46a24771dfa95530fe02c098dbd0978e7654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
