@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e23ffdfe_2fb7a2e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-24T06:52:23Z",
+      "side": 1,
+      "message": "use the \"nassh:\" prefix for nassh-specific changes",
+      "revId": "636b49755ebf63c6a8cbbcd38bd66f5d90dacdb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c35fd9a_9e5927bd",
+        "filename": "nassh/images/dev/logo_crostini_terminal.png",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-24T06:52:23Z",
+      "side": 1,
+      "message": "how about naming it \"crostini-192.png\" instead to match the others ?",
+      "revId": "636b49755ebf63c6a8cbbcd38bd66f5d90dacdb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
