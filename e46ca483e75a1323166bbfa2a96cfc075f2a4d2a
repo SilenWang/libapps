@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5399996d_80467a69",
+        "filename": "nassh/js/nassh_files_app.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-25T12:02:18Z",
+      "side": 1,
+      "message": "don\u0027t use (c) in new files",
+      "revId": "e46ca483e75a1323166bbfa2a96cfc075f2a4d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66632ca7_d63843ca",
+        "filename": "nassh/js/nassh_files_app.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-25T12:02:18Z",
+      "side": 1,
+      "message": "there\u0027s no need to document the exact API here. just note that it\u0027s for exporting various calls to other users.",
+      "revId": "e46ca483e75a1323166bbfa2a96cfc075f2a4d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5327ba9a_3c692ac0",
+        "filename": "nassh/js/nassh_files_app.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-25T12:02:18Z",
+      "side": 1,
+      "message": "should use an init callback instead of executing in global scope. see below too.",
+      "revId": "e46ca483e75a1323166bbfa2a96cfc075f2a4d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "282f884a_8e0e109b",
+        "filename": "nassh/js/nassh_files_app.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-25T12:02:18Z",
+      "side": 1,
+      "message": "we shouldn\u0027t expose direct file access. just add funcs for the few operations you actually care about (like adding or removing a host key).",
+      "revId": "e46ca483e75a1323166bbfa2a96cfc075f2a4d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aa1c77b_d9b6bedb",
+        "filename": "nassh/js/nassh_files_app.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-25T12:02:18Z",
+      "side": 1,
+      "message": "don\u0027t use direct execution like this. we have lib init helpers specifically to register initializers.",
+      "revId": "e46ca483e75a1323166bbfa2a96cfc075f2a4d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a21d20b3_6d260d71",
+        "filename": "nassh/js/nassh_files_app.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-25T12:02:18Z",
+      "side": 1,
+      "message": "does any of this terminal logic actually work? the point of the terminal io access is to communicate with the user, but if you\u0027re creating all of this in the background with no visible UI, that doesn\u0027t work. so there\u0027s no way to prompt for a password or anything else here.",
+      "revId": "e46ca483e75a1323166bbfa2a96cfc075f2a4d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e98791b_784ac77f",
+        "filename": "nassh/js/nassh_files_app.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-25T12:02:18Z",
+      "side": 1,
+      "message": "pull this info a global constant",
+      "revId": "e46ca483e75a1323166bbfa2a96cfc075f2a4d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e6c37e8_0577fc55",
+        "filename": "nassh/manifest_v1.5.json",
+        "patchSetId": 13
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-25T12:02:18Z",
+      "side": 1,
+      "message": "keep it sorted",
+      "revId": "e46ca483e75a1323166bbfa2a96cfc075f2a4d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
