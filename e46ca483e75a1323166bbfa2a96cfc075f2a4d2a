@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "23629585_52ffc4c8",
+        "filename": "nassh/js/nassh_files_app.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-26T09:22:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5399996d_80467a69",
+      "revId": "e46ca483e75a1323166bbfa2a96cfc075f2a4d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66632ca7_d63843ca",
         "filename": "nassh/js/nassh_files_app.js",
         "patchSetId": 13
@@ -33,6 +51,24 @@
       "revId": "e46ca483e75a1323166bbfa2a96cfc075f2a4d2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f02d2bed_af09e688",
+        "filename": "nassh/js/nassh_files_app.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-26T09:22:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66632ca7_d63843ca",
+      "revId": "e46ca483e75a1323166bbfa2a96cfc075f2a4d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "35b3c57c_706ab2da",
+        "filename": "nassh/js/nassh_files_app.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-26T09:22:51Z",
+      "side": 1,
+      "message": "Done.  Using lib.init and moved this code down below with other init.",
+      "parentUuid": "5327ba9a_3c692ac0",
+      "revId": "e46ca483e75a1323166bbfa2a96cfc075f2a4d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "282f884a_8e0e109b",
         "filename": "nassh/js/nassh_files_app.js",
         "patchSetId": 13
@@ -67,6 +121,24 @@
       "revId": "e46ca483e75a1323166bbfa2a96cfc075f2a4d2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7f939ff_6df48cf8",
+        "filename": "nassh/js/nassh_files_app.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-26T09:22:51Z",
+      "side": 1,
+      "message": "OK.  I have changed this to:\n\naddKnownHost\n\naddPrivateKey\n\nThe |addPrivateKey| could just as easily be called \u0027writeFile\u0027.",
+      "parentUuid": "282f884a_8e0e109b",
+      "revId": "e46ca483e75a1323166bbfa2a96cfc075f2a4d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "0a7b7ff0_02a5684e",
+        "filename": "nassh/js/nassh_files_app.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-26T09:22:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5aa1c77b_d9b6bedb",
+      "revId": "e46ca483e75a1323166bbfa2a96cfc075f2a4d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a21d20b3_6d260d71",
         "filename": "nassh/js/nassh_files_app.js",
         "patchSetId": 13
@@ -101,6 +191,24 @@
       "revId": "e46ca483e75a1323166bbfa2a96cfc075f2a4d2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68e1e842_7d622040",
+        "filename": "nassh/js/nassh_files_app.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-26T09:22:51Z",
+      "side": 1,
+      "message": "This is the only code I have found that makes the sftp connection work.\n\nI don\u0027t fully understand the Terminal and Terminal.IO code and its interaction with sftp client.  I agree with you that conceptually, the terminal and IO shouldn\u0027t be needed for doing SFTP mount in the background.\n\nHowever, the sftp client requires an IO object in its constructor.  I have tried doing code to create an IO object directly without a Terminal.  When I do this, the sftp connection silently fails.",
+      "parentUuid": "a21d20b3_6d260d71",
+      "revId": "e46ca483e75a1323166bbfa2a96cfc075f2a4d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "f5d37cb4_b85372b0",
+        "filename": "nassh/js/nassh_files_app.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-26T09:22:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e98791b_784ac77f",
+      "revId": "e46ca483e75a1323166bbfa2a96cfc075f2a4d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e6c37e8_0577fc55",
         "filename": "nassh/manifest_v1.5.json",
         "patchSetId": 13
@@ -135,6 +261,24 @@
       "revId": "e46ca483e75a1323166bbfa2a96cfc075f2a4d2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b6a2841_86290b1f",
+        "filename": "nassh/manifest_v1.5.json",
+        "patchSetId": 13
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-26T09:22:51Z",
+      "side": 1,
+      "message": "I thought I did keep it sorted.\n\nI could really decipher any particular sort order, but I guessed that some files needed to be first, and nassh_background.js is meant to be last.",
+      "parentUuid": "7e6c37e8_0577fc55",
+      "revId": "e46ca483e75a1323166bbfa2a96cfc075f2a4d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
