@@ -212,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "e6e9c721_0832e224",
+        "filename": "nassh/js/nassh_files_app.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-26T10:04:52Z",
+      "side": 1,
+      "message": "normally the terminal is run in the foreground, and the sftp connection is passed to the background page with a reference to that foreground terminal.  that allows the bg page to display/prompt the user during the credential phase, and once that handshake is done, the I/O is done with.  but by being in the background page, the sftp mount stays alive even when the connection window is closed.\n\ni\u0027m not saying the IO isn\u0027t needed ... quite the opposite.  if Files.app triggers a mount w/insufficient creds, then the mount is going to fail because there\u0027s no way to communicate with the user.  in your specific usage it might not be an issue because you\u0027re automating the ssh server\u0027s host key, the ssh key for authentication, and the user details.  but it won\u0027t work beyond that.",
+      "parentUuid": "68e1e842_7d622040",
+      "revId": "e46ca483e75a1323166bbfa2a96cfc075f2a4d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e98791b_784ac77f",
         "filename": "nassh/js/nassh_files_app.js",
         "patchSetId": 13
@@ -276,6 +294,24 @@
       "side": 1,
       "message": "I thought I did keep it sorted.\n\nI could really decipher any particular sort order, but I guessed that some files needed to be first, and nassh_background.js is meant to be last.",
       "parentUuid": "7e6c37e8_0577fc55",
+      "revId": "e46ca483e75a1323166bbfa2a96cfc075f2a4d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa40276_ec95deaa",
+        "filename": "nassh/manifest_v1.5.json",
+        "patchSetId": 13
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-26T10:04:52Z",
+      "side": 1,
+      "message": "yeah that\u0027s prob true",
+      "parentUuid": "5b6a2841_86290b1f",
       "revId": "e46ca483e75a1323166bbfa2a96cfc075f2a4d2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

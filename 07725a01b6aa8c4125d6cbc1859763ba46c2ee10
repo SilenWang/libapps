@@ -1,0 +1,265 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07457d56_02d01ba6",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-26T10:04:52Z",
+      "side": 1,
+      "message": "how about a more explicit nassh_external_api.js ?",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0e69021_c84bc2ae",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-26T10:04:52Z",
+      "side": 1,
+      "message": "can you unwind this so we can document each one ?\n\n ... \u003d [\n     // The Chrome OS Files.app.\n     \u0027hhaomjibdihmijegdhdafkllkbggdgoj\u0027,\n ];",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c628f1ae_d1144940",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-26T10:04:52Z",
+      "side": 1,
+      "message": "even if it\u0027s private, should have a string documenting what it does",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bb6bf6c_f5af05af",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-26T10:04:52Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c5372b0_f94816e9",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-26T10:04:52Z",
+      "side": 1,
+      "message": "should we formalize this more ?  it would isolate the caller from changes in the API.\n\nspecifically, instead of passing in a formatted line, we take split out fields \u0027hostnames\u0027, \u0027keytype\u0027, and \u0027key\u0027 (and an optional \u0027comment\u0027).  then we\u0027d construct the line ourselves from those inputs after doing validation on each field.  this way people couldn\u0027t stuff multiple lines or things we don\u0027t expect (like @cert-authority).",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "772be2f8_122e9ac6",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-26T10:04:52Z",
+      "side": 1,
+      "message": "why bother filtering out empty lines ?  doesn\u0027t seem necessary.",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c36c743f_630256e2",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-26T10:04:52Z",
+      "side": 1,
+      "message": "this should add some sanity checks on the filename, otherwise people can just write \u0027ssh_config\u0027 or \u0027known_hosts\u0027.\n\nshould we force this under a subdir or with a specific prefix ?  this way it\u0027d also make it harder to clash with keys people have already imported.",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c90761a8_48942976",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-26T10:04:52Z",
+      "side": 1,
+      "message": "you want lib.registerInit",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56bec5a8_d3180988",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-26T10:04:52Z",
+      "side": 1,
+      "message": "this is async, so you probably want to put the call to addListener here",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cb31562_48b15e17",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-26T10:04:52Z",
+      "side": 1,
+      "message": "you don\u0027t do all this yourself.  the hterm/doc/embed.md provides details on doing a minimal bring up yourself.  basically you just create a node, then call terminal.decorate() on that node.  hterm does all the rest.",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69ec4062_6938a70b",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-26T10:04:52Z",
+      "side": 1,
+      "message": "this func is quite large.  it should be in a dedicated func in global scope (call it onMessageExternal or something), and then just pass that directly to addListener here.",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "402251b4_7b8fb5d6",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-26T10:04:52Z",
+      "side": 1,
+      "message": "blank line above this",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17f8e8bb_0a965089",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-26T10:04:52Z",
+      "side": 1,
+      "message": "you should use hasOwnProperty to see if the command is valid",
+      "range": {
+        "startLine": 163,
+        "startChar": 8,
+        "endLine": 163,
+        "endChar": 9
+      },
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b05efe03_95b5fb0e",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-26T10:04:52Z",
+      "side": 1,
+      "message": "use .apply instead of calling it directly",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f02dc907_a9d3e8dc",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-04-26T10:04:52Z",
+      "side": 1,
+      "message": "if the caller wants it async, couldn\u0027t they just use a Promise instead ?",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
