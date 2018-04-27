@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "53cecf15_7d91ff5d",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-27T00:32:50Z",
+      "side": 1,
+      "message": "Done.\n\nI\u0027ve kept with namespace nassh.External since I don\u0027t like the look of nassh.ExternalApi or nassh.ExternalAPI, but I can change to one of them or something else if you want.",
+      "parentUuid": "07457d56_02d01ba6",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0e69021_c84bc2ae",
         "filename": "nassh/js/nassh_external.js",
         "patchSetId": 16
@@ -33,6 +51,24 @@
       "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47db6a84_bb387cb3",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-27T00:32:50Z",
+      "side": 1,
+      "message": "ALLOWED_SENDERS now removed since each caller is entirely sandboxed.",
+      "parentUuid": "c0e69021_c84bc2ae",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c14bbc1c_3428ed94",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-27T00:32:50Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "c628f1ae_d1144940",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bb6bf6c_f5af05af",
         "filename": "nassh/js/nassh_external.js",
         "patchSetId": 16
@@ -67,6 +121,24 @@
       "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ab61c81_d0932472",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-27T00:32:50Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "6bb6bf6c_f5af05af",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "ed3e5649_65f46ea3",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-27T00:32:50Z",
+      "side": 1,
+      "message": "I\u0027ve given a little a thought and 2 things have made me change approach and totally sandbox the \u0027mount\u0027 call as a single unit of work.\n\n1/ Security / annoyance.  Even if there wasn\u0027t a particular security risk with the previous addKnownHost/writeFile API, there was the possibility that things could go wrong and be annoying.\n\n2/ Reliability for FilesApp connecting to crostini.  It is always possible that users would reinstall nassh or do any number of things which would upset the known_hosts and private key setup and stop things working for files.  I think the safest approach is that each call to mount should also provide the known_hosts and identity_file.  These files can be written to a sandboxed area under /\u003csender.id\u003e/ (right away from /.ssh) and then we pass the appropriate args to ssh \u0027-i/\u003csender.id\u003e/identity_file -oUserKnownHostsFile\u003d/\u003csender.id\u003e/known_hosts\u0027",
+      "parentUuid": "1c5372b0_f94816e9",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "772be2f8_122e9ac6",
         "filename": "nassh/js/nassh_external.js",
         "patchSetId": 16
@@ -101,6 +191,24 @@
       "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1be9fbf_bda87176",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-27T00:32:50Z",
+      "side": 1,
+      "message": "This code is now irrelevant, but...\n\nWriting the very first line to an empty file is tricky.  \"\".split(\u0027\\n\u0027) produces [\u0027\u0027] (a single empty line).  I\u0027ve either got to handle the special case of an empty file when splitting into lines (quite messy), or filter the empty line like I have, or trim the result after I\u0027ve done the join below |lines.join(\u0027\\n\u0027).trim() + \u0027\\n\u0027|.",
+      "parentUuid": "772be2f8_122e9ac6",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "6823cb85_ac4db951",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-27T00:32:50Z",
+      "side": 1,
+      "message": "Using subdir to completely isolate each sender.id",
+      "parentUuid": "c36c743f_630256e2",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c90761a8_48942976",
         "filename": "nassh/js/nassh_external.js",
         "patchSetId": 16
@@ -135,6 +261,24 @@
       "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4fdcff8_ef246e8f",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-27T00:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c90761a8_48942976",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "c1c2973a_2a78c30b",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-27T00:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56bec5a8_d3180988",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cb31562_48b15e17",
         "filename": "nassh/js/nassh_external.js",
         "patchSetId": 16
@@ -169,6 +331,24 @@
       "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcb28721_b7c03cb9",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-27T00:32:50Z",
+      "side": 1,
+      "message": "I did try using decorate, but it fails in a number of places when running in background.\n\nIt creates an iframe for scrollPort OK, but the iframe doesn\u0027t have a contentWindow. https://chromium.googlesource.com/apps/libapps/+/master/hterm/js/hterm_scrollport.js#288\n\nThere are also some failures since the document doesn\u0027t have head or body.  And maybe some others I can\u0027t remember right now.\n\nIf you are able to find an alternative to what I have, do let me know.  An example call to test the current API is below.\n\nchrome.runtime.sendMessage(\u0027okddffdblfhhnmhodogpojmfkjmhinfp\u0027, {command: \u0027mount\u0027, knownHosts: \u0027100.115.92.197 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBMY891XPAZHnMlItRiszvu9Mkv+nDmMiak1viEN6SCScQ8gQiJMO+P9+Zg2xW83WlByNkMpdqVvnMT8IaHxpwcI\u003d\u0027, identityFile: `-----BEGIN RSA PRIVATE KEY-----\nMIIEpAIBAAKCAQEA08YI67FW8AVxWe3am8VdqZgbvmNZlJfk0jzOGrfOHFWf4ilF\nreuQ11ydUOh3NPxmo5ENVTBUL4k5y1M8e7D6RN7aeUQycnZzql+glhBDeoXs/CoK\nbc6WGsvxdpLkdYnJd9F6V3JdzRa/+ngFmSA4VcK6ryEUsbHfXJrsUIOu2Mcma+Yc\nVaPi5JWxttnZ/k4BQIRy/YFS17eShITS9RLKB9Bc0YDg6MPP+0jDd64+VHg1dpsz\nm7lduMLXXMCcB+N1qIN7Py3O/e3YpjgEja2uEUQ9pwIYDRTNCdKfwvt0es6c3kCT\nHLPSutAIAEnvF4SOtbgGII66UQ0dHiXiZCYk/wIDAQABAoIBAQC3fHtYM1Q/LIgU\nwfhKRQwtGETZhd0k2SKCYfq1vZHQjQO1gcsEsPjTEEShyHkYqKQJjnE94Vzfvwcb\nOyhJh4KgT3J95W/MKwN2l9pciwTcUNOPfKGCmJ8H4rJ46TcW++ZacV6OC+JoAxEd\nZAZ9sSP+cnUrrf7vI02DQBwGesHwwa+GrovEErEgGu1RkXR+OwQEQqwyH4FXabRl\nd7yRK0h+c636fk4fLhqr/z5JXXdW5/KwumM+KTDdhhcDWQeZMHNDH0ppv53CXZPE\nJMvJi3Z6mThTmh/2g98F6M0YGA+jV03J9kFGHy5+RB8NZaOWdD1Ww+/zN12obojv\n7jU8+lrJAoGBAP1S+nONIj6BwgMX/cRubKim3Q7HvUrF6JyJCqNULvdF9PdQGrrG\nNMwMgYCGt2hCOd+Dz5SeTGdQI+9wKDf92kQEW1E81saSYPyMqh1/XIE9/a/qf2K+\nnZMSkkwDh/LwASUfkzRImasQVBbnu5Fp76ITUJ/edNxmNAa1SPpIIjQNAoGBANYC\nsseIPLsARMlnFTkqjUbpnJG6SEGMI5Dy0OnwLNjipnh2ZIuzzfLb5vDQTCnSbQkU\n8QzDJfEUvy8Bi6sYUFNFcS358fmZ4s6hSAp0S7hHUYXdkrXhdURxvrzoFILLMRSA\nGuVvElIzWyxhAeJvrYOZDWCN7R8kJO9ftdFzDT47AoGAaQmM+3ibqFtZPLsn59j5\niPyXUFeVr3lcN/vCw3JWfwUsy5cVXjhtD+ZnlAlH5xz+riUTX0Y72+Ko49EXfA/v\n/p/n1UlqrK9pM46Hwu9aReSUWerbou/ymlbq/kXAiwTlFKWA/f7UaM++bjjr1yGb\n0RI9Leype/GMxPNKLSzXsckCgYEAlM1LgXE4yM1nBqKmHxl3IddNBgaANxM5p48t\ns3tLs4HkPd4UCw76I+LCsK4kRvAI4EevUzBdMUM7q3NnqY8+Sqf+CfnARcy55vI9\nJQe3nmn4RRvK5qvc3bo45SB5InglqBtqmByioIUU38aTiN4dx2Kj6n7EYOLAy6/A\nu+FDVAECgYAlKAZazGacjA+j5+9UPChTqtBy8q83Van+fcXSfiFrGn8A4sAD6H9M\nhiRdyaTmvy4PYzGYkMkXr2b+QxESbWbrGyrPsE5IQ3JvX/uP433qh7OWVHw20MuU\nUWQwMI2fhRKSYbiVvpmv97jv5ZCp9dnQugA2BPaquETvNvUEi/F43Q\u003d\u003d\n-----END RSA PRIVATE KEY-----`, username: \u0027joelhockey\u0027, hostname: \u0027100.115.92.197\u0027, port: 22, fileSystemId: \u0027crostini\u0027, displayName: \u0027Linux apps\u0027}, response \u003d\u003e {console.log(response)})",
+      "parentUuid": "4cb31562_48b15e17",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "7e60b0ff_57080774",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-27T00:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69ec4062_6938a70b",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "402251b4_7b8fb5d6",
         "filename": "nassh/js/nassh_external.js",
         "patchSetId": 16
@@ -203,6 +401,24 @@
       "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29726f09_97883ce1",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-27T00:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "402251b4_7b8fb5d6",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -229,6 +445,30 @@
     },
     {
       "key": {
+        "uuid": "cb960e9f_6ff39997",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-27T00:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17f8e8bb_0a965089",
+      "range": {
+        "startLine": 163,
+        "startChar": 8,
+        "endLine": 163,
+        "endChar": 9
+      },
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b05efe03_95b5fb0e",
         "filename": "nassh/js/nassh_external.js",
         "patchSetId": 16
@@ -246,6 +486,24 @@
     },
     {
       "key": {
+        "uuid": "c0bac041_aa908a96",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-27T00:32:50Z",
+      "side": 1,
+      "message": "Using call.\n\nIs there any particular reason for this change?",
+      "parentUuid": "b05efe03_95b5fb0e",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f02dc907_a9d3e8dc",
         "filename": "nassh/js/nassh_external.js",
         "patchSetId": 16
@@ -260,6 +518,24 @@
       "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8ae3e44_ca15f787",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-04-27T00:32:50Z",
+      "side": 1,
+      "message": "https://developer.chrome.com/apps/runtime#event-onMessageExternal\n\nIt is always async to the caller.\n\nThe receiver must return true from this thread if it still intends to call sendResponse asynchronously, otherwise any eventual calls to sendResponse never get back to the caller.",
+      "parentUuid": "f02dc907_a9d3e8dc",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
