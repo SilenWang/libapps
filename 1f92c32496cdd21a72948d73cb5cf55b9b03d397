@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6af588c_b4888dae",
+        "filename": "nassh/doc/FAQ.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-04-27T16:55:16Z",
+      "side": 1,
+      "message": "Consider moving this up, to concatenate to or follow the 1st paragraph.",
+      "range": {
+        "startLine": 275,
+        "startChar": 2,
+        "endLine": 277,
+        "endChar": 76
+      },
+      "revId": "1f92c32496cdd21a72948d73cb5cf55b9b03d397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
