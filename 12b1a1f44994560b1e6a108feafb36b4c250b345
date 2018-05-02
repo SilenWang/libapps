@@ -34,6 +34,24 @@
       "revId": "12b1a1f44994560b1e6a108feafb36b4c250b345",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec9c5324_a12c8f39",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-02T23:49:16Z",
+      "side": 1,
+      "message": "Now using sender.id as a root subdir to isolate each sender.",
+      "parentUuid": "9944021b_7b73bdb9",
+      "revId": "12b1a1f44994560b1e6a108feafb36b4c250b345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "644cfbc2_470ab36f",
+        "filename": "nassh/doc/hack.md",
+        "patchSetId": 18
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-02T23:49:16Z",
+      "side": 1,
+      "message": "Done.  It was intentional to have it as a subsection since (at least currently) the external API only applies to SFTP support.",
+      "parentUuid": "2f24acad_bf547080",
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e06dfb40_0e83a161",
         "filename": "nassh/doc/hack.md",
         "patchSetId": 18
@@ -33,6 +51,24 @@
       "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84a4ea46_21a1384e",
+        "filename": "nassh/doc/hack.md",
+        "patchSetId": 18
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-02T23:49:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e06dfb40_0e83a161",
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "fc4cc39a_5a01f124",
+        "filename": "nassh/doc/hack.md",
+        "patchSetId": 18
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-02T23:49:16Z",
+      "side": 1,
+      "message": "I was trying to get inline code formatting.  Backticks is what I wanted.",
+      "parentUuid": "0aa29186_72413059",
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8436064f_34e9e71d",
         "filename": "nassh/doc/hack.md",
         "patchSetId": 18
@@ -67,6 +121,24 @@
       "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7b27681_0390f233",
+        "filename": "nassh/doc/hack.md",
+        "patchSetId": 18
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-02T23:49:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8436064f_34e9e71d",
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "7cbe5a30_6b292937",
+        "filename": "nassh/doc/hack.md",
+        "patchSetId": 18
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-02T23:49:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01434e92_302506f0",
+      "range": {
+        "startLine": 408,
+        "startChar": 29,
+        "endLine": 408,
+        "endChar": 36
+      },
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4bccdad_791ec604",
         "filename": "nassh/doc/hack.md",
         "patchSetId": 18
@@ -107,6 +203,24 @@
       "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a28158d_ad27ebc1",
+        "filename": "nassh/doc/hack.md",
+        "patchSetId": 18
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-02T23:49:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4bccdad_791ec604",
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "bb6d8882_85fe780d",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-02T23:49:16Z",
+      "side": 1,
+      "message": "woops, I thought I deleted these things.",
+      "parentUuid": "30a613da_5143e931",
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cad4e1e_92d0bf1b",
         "filename": "nassh/js/nassh_external_api.js",
         "patchSetId": 18
@@ -144,6 +276,24 @@
     },
     {
       "key": {
+        "uuid": "219c8d76_4ce969ba",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-02T23:49:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cad4e1e_92d0bf1b",
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57f9e1d1_7e72de7f",
         "filename": "nassh/js/nassh_external_api.js",
         "patchSetId": 18
@@ -158,6 +308,24 @@
       "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86fac2fb_0a49e95b",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-02T23:49:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57f9e1d1_7e72de7f",
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -184,6 +352,30 @@
     },
     {
       "key": {
+        "uuid": "b9e2bbb6_4d647772",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-02T23:49:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15761522_7d1d7269",
+      "range": {
+        "startLine": 52,
+        "startChar": 40,
+        "endLine": 52,
+        "endChar": 46
+      },
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92ea8267_4a622a60",
         "filename": "nassh/js/nassh_external_api.js",
         "patchSetId": 18
@@ -204,6 +396,30 @@
       "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b59e28dc_859e6489",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-02T23:49:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92ea8267_4a622a60",
+      "range": {
+        "startLine": 53,
+        "startChar": 20,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -242,6 +458,24 @@
     },
     {
       "key": {
+        "uuid": "046e7f26_943eb0de",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-02T23:49:16Z",
+      "side": 1,
+      "message": "This is not an issue for FilesApp since it will only ever automount a single termina/penguin container.\n\nI don\u0027t think auto-resume is such an issue when the connection is being automated by the client in any case.  In the case of FilesApp, if the connection does drop out and doesn\u0027t auto-resume, FilesApp will force a reconnection the next time that a user clicks the relevant directory icon.\n\nOne option is to use the (sender.id, username, hostname, port) tuple as the unique identifier.\n\nMaybe something like:\n  const knownHosts \u003d `${sender.id}/${request.username}_${request.hostname}_${request.port}/known_hosts`\n\nOr we can allow the caller to specify a session id.",
+      "parentUuid": "a2ab7f06_4d1d4ea1",
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a63cfcb_b3f9b594",
         "filename": "nassh/js/nassh_external_api.js",
         "patchSetId": 18
@@ -256,6 +490,24 @@
       "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "402557ff_6f44360a",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-02T23:49:16Z",
+      "side": 1,
+      "message": "|this| is not needed or used.  Everything is using only \u0027static\u0027 methods.  Even if I was to bind it right at the start inside onMessageExternal_, it would be the global scope.",
+      "parentUuid": "5a63cfcb_b3f9b594",
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -276,6 +528,24 @@
     },
     {
       "key": {
+        "uuid": "8800543e_8fcc8a39",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-02T23:49:16Z",
+      "side": 1,
+      "message": "I just go with whatever clag-format vim plugin gives me.\nhttps://cs.chromium.org/chromium/src/tools/vim/clang-format.vim\n\nI do prefer the formatting that you are suggesting, so I\u0027ll go with that.",
+      "parentUuid": "0b85eda2_67527efc",
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b08a235b_0665235b",
         "filename": "nassh/js/nassh_external_api.js",
         "patchSetId": 18
@@ -293,6 +563,24 @@
     },
     {
       "key": {
+        "uuid": "97379cdb_960b5986",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-02T23:49:16Z",
+      "side": 1,
+      "message": "I\u0027ll keep it as |request| here.\n\nThe Chrome docs use |message| in the API when defining params, but all the examples in https://developer.chrome.com/extensions/messaging use |request| when naming the arg.  Even the mdn docs use |request| for arg name.",
+      "parentUuid": "b08a235b_0665235b",
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "574ce3b7_0d1f573c",
         "filename": "nassh/js/nassh_external_api.js",
         "patchSetId": 18
@@ -307,6 +595,24 @@
       "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6ad9903_2fed5eb1",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-02T23:49:16Z",
+      "side": 1,
+      "message": "yes, thanks",
+      "parentUuid": "574ce3b7_0d1f573c",
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -333,6 +639,30 @@
     },
     {
       "key": {
+        "uuid": "93a974f7_4cdf5e95",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-02T23:49:16Z",
+      "side": 1,
+      "message": "|this| is the global scope.  It seems wrong to purposely set it as |this|.\n\nI\u0027ve gone back to invoking the function directly, but I am happy to use |call(this, ...)| if you prefer.",
+      "parentUuid": "1b5ed2b6_43d59780",
+      "range": {
+        "startLine": 108,
+        "startChar": 8,
+        "endLine": 108,
+        "endChar": 12
+      },
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e3253fdd_d30642af",
         "filename": "nassh/js/nassh_external_api.js",
         "patchSetId": 18
@@ -347,6 +677,24 @@
       "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce7728ee_75332268",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-02T23:49:16Z",
+      "side": 1,
+      "message": "I\u0027ve moved it, but it doesn\u0027t make any difference.\n\nIf nassh bg is not already running when a message is sent, the app will be loaded and once the onMessageExternal listener is registered, it can be invoked.\n\nIf anything, it would likely only be beneficial for any other init code (of which there is none) to run before the listener is registered.  But we would need to change the code if it ever became a requirement that all init code completes before we register the listener.",
+      "parentUuid": "e3253fdd_d30642af",
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
