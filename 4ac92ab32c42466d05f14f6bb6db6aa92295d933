@@ -224,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "4baad6de_dabbebaf",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-02T23:24:13Z",
+      "side": 1,
+      "message": "how does this handle multiple requests ?  won\u0027t sender.id be the extension id ?  if two diff containers get automounted, this will clobber them right ?  so you won\u0027t be able to auto-resume the connection if it broke ?",
+      "parentUuid": "a2ab7f06_4d1d4ea1",
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a63cfcb_b3f9b594",
         "filename": "nassh/js/nassh_external_api.js",
         "patchSetId": 18
