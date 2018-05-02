@@ -352,6 +352,24 @@
     },
     {
       "key": {
+        "uuid": "795c12f6_2591a495",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-02T16:08:28Z",
+      "side": 1,
+      "message": "manual construction of the hterm nodes is a no go.  i haven\u0027t looked at what it\u0027ll take to construct the hterm object in the bg page, but using documented hterm APIs are the only thing that\u0027s acceptable.\n\ni.e. you may not access any func or member that ends with an underscore.  those are internal to the hterm implementation and may change (be deleted/renamed/whatever) at any time.\n\nit might be that the hterm API needs some work, or we do something else to not require hterm in the first place here.",
+      "parentUuid": "dcb28721_b7c03cb9",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "69ec4062_6938a70b",
         "filename": "nassh/js/nassh_external.js",
         "patchSetId": 16
@@ -504,6 +522,24 @@
     },
     {
       "key": {
+        "uuid": "540b92a6_42594665",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-02T16:08:28Z",
+      "side": 1,
+      "message": ".call or .apply would be fine.  the point is to pass along |this| properly.",
+      "parentUuid": "c0bac041_aa908a96",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f02dc907_a9d3e8dc",
         "filename": "nassh/js/nassh_external.js",
         "patchSetId": 16
@@ -533,6 +569,24 @@
       "side": 1,
       "message": "https://developer.chrome.com/apps/runtime#event-onMessageExternal\n\nIt is always async to the caller.\n\nThe receiver must return true from this thread if it still intends to call sendResponse asynchronously, otherwise any eventual calls to sendResponse never get back to the caller.",
       "parentUuid": "f02dc907_a9d3e8dc",
+      "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7267d8d8_01e949f4",
+        "filename": "nassh/js/nassh_external.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-02T16:08:28Z",
+      "side": 1,
+      "message": "gotcha ... i was thinking sendMessage when i read this comment, not sendResponse",
+      "parentUuid": "f8ae3e44_ca15f787",
       "revId": "07725a01b6aa8c4125d6cbc1859763ba46c2ee10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
