@@ -476,6 +476,24 @@
     },
     {
       "key": {
+        "uuid": "2aaecce7_e458cb02",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-03T06:00:54Z",
+      "side": 1,
+      "message": "make it an optional field in |request| (which you would then sanitize for sanity)",
+      "parentUuid": "046e7f26_943eb0de",
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a63cfcb_b3f9b594",
         "filename": "nassh/js/nassh_external_api.js",
         "patchSetId": 18
@@ -540,6 +558,24 @@
       "side": 1,
       "message": "I just go with whatever clag-format vim plugin gives me.\nhttps://cs.chromium.org/chromium/src/tools/vim/clang-format.vim\n\nI do prefer the formatting that you are suggesting, so I\u0027ll go with that.",
       "parentUuid": "0b85eda2_67527efc",
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ed20fed_2bd9a4cf",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-03T06:00:54Z",
+      "side": 1,
+      "message": "is that using -style\u003dfile ?  we have a .clang-format in the repo.\n\nif you are using that already, OK.  i don\u0027t generally push people to go against that file if they don\u0027t want to.",
+      "parentUuid": "8800543e_8fcc8a39",
       "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -663,6 +699,30 @@
     },
     {
       "key": {
+        "uuid": "c2ee612f_7ecff05a",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-03T06:00:54Z",
+      "side": 1,
+      "message": "i\u0027m aware of the current global nature of the code ... i think that\u0027s a problem.  so i\u0027d like to at least make sure the code is structured properly from the start.  that\u0027s why i\u0027m suggesting to use |this| everywhere (even if it\u0027s currently the global/window object).",
+      "parentUuid": "93a974f7_4cdf5e95",
+      "range": {
+        "startLine": 108,
+        "startChar": 8,
+        "endLine": 108,
+        "endChar": 12
+      },
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e3253fdd_d30642af",
         "filename": "nassh/js/nassh_external_api.js",
         "patchSetId": 18
@@ -692,6 +752,24 @@
       "side": 1,
       "message": "I\u0027ve moved it, but it doesn\u0027t make any difference.\n\nIf nassh bg is not already running when a message is sent, the app will be loaded and once the onMessageExternal listener is registered, it can be invoked.\n\nIf anything, it would likely only be beneficial for any other init code (of which there is none) to run before the listener is registered.  But we would need to change the code if it ever became a requirement that all init code completes before we register the listener.",
       "parentUuid": "e3253fdd_d30642af",
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "013a0e87_2eb6a60c",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-03T06:00:54Z",
+      "side": 1,
+      "message": "if you want to keep it out, please add an explicit comment lest we start adding code that violates that assumption",
+      "parentUuid": "ce7728ee_75332268",
       "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
