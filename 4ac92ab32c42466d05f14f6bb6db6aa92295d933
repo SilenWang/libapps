@@ -494,6 +494,24 @@
     },
     {
       "key": {
+        "uuid": "9212aead_6b7ed898",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-04T05:02:20Z",
+      "side": 1,
+      "message": "I\u0027ve had another idea.  Rather than using sender.id to sandbox files, I can keep all files in \u0027/external/\u0027 and keep a counter as a session ID.  Files get written to:\n /external/${sessionId}.[known_hosts|identity_file]\n\nAt startup, I clear /external directory to stop it getting too big.",
+      "parentUuid": "2aaecce7_e458cb02",
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a63cfcb_b3f9b594",
         "filename": "nassh/js/nassh_external_api.js",
         "patchSetId": 18
@@ -576,6 +594,24 @@
       "side": 1,
       "message": "is that using -style\u003dfile ?  we have a .clang-format in the repo.\n\nif you are using that already, OK.  i don\u0027t generally push people to go against that file if they don\u0027t want to.",
       "parentUuid": "8800543e_8fcc8a39",
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23fecaa2_b0ebe5a0",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-04T05:02:20Z",
+      "side": 1,
+      "message": "I don\u0027t know exactly what it is using.  The format you suggested is also the format that I think looks best.",
+      "parentUuid": "7ed20fed_2bd9a4cf",
       "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -720,6 +756,30 @@
       "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbd9b77d_6dbe61be",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-04T05:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2ee612f_7ecff05a",
+      "range": {
+        "startLine": 108,
+        "startChar": 8,
+        "endLine": 108,
+        "endChar": 12
+      },
+      "revId": "4ac92ab32c42466d05f14f6bb6db6aa92295d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
