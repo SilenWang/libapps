@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "95d0fd6f_685c94bc",
+        "filename": "nassh/doc/hack.md",
+        "patchSetId": 20
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-08T20:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9b33bfb_0e67daae",
+      "revId": "1d63bbcef071150fccde50a42621026061a9f5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12be3d97_d235407a",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 20
@@ -33,6 +51,24 @@
       "revId": "1d63bbcef071150fccde50a42621026061a9f5ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a04dc51_0d1ec27a",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-08T20:32:06Z",
+      "side": 1,
+      "message": "It is the changing later that seems to trigger the loading.\nI figure we might as well start at 1px and go to 0 rather than the other way around.",
+      "parentUuid": "12be3d97_d235407a",
+      "revId": "1d63bbcef071150fccde50a42621026061a9f5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2ebfa744_b582ba5d",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-08T20:32:06Z",
+      "side": 1,
+      "message": "funny, I did check (and checked again right now) with eslint and it doesn\u0027t pick this up.  I haven\u0027t been able to get closure-compiler to work from ./bin/lint.sh.  The version I have doesn\u0027t recognize the --checks-only flag.\n\n$ closure-compiler --version\nClosure Compiler (http://code.google.com/closure/compiler)\nVersion: 20130227\nBuilt on: 2018/02/13 10:29",
+      "parentUuid": "7a273d01_66504961",
+      "revId": "1d63bbcef071150fccde50a42621026061a9f5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7469f1d4_1628fe47",
         "filename": "nassh/js/nassh_external_api.js",
         "patchSetId": 20
@@ -67,6 +121,24 @@
       "revId": "1d63bbcef071150fccde50a42621026061a9f5ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "205dabd0_db8cd68f",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-08T20:32:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7469f1d4_1628fe47",
+      "revId": "1d63bbcef071150fccde50a42621026061a9f5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
