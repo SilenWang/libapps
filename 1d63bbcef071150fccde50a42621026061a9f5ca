@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9b33bfb_0e67daae",
+        "filename": "nassh/doc/hack.md",
+        "patchSetId": 20
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-08T10:01:57Z",
+      "side": 1,
+      "message": "blank line after the ##",
+      "revId": "1d63bbcef071150fccde50a42621026061a9f5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12be3d97_d235407a",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-08T10:01:57Z",
+      "side": 1,
+      "message": "do we need to bother changing it back ?  it has a position of top:-99px, so it should never be really visible, and we never update the content.  be easier to just leave it as a 1x1px block ?\n\ncould set opacity:0 too if we\u0027re really paranoid.",
+      "revId": "1d63bbcef071150fccde50a42621026061a9f5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a273d01_66504961",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-08T10:01:57Z",
+      "side": 1,
+      "message": "no trailing white space\n\nyou should try running ./bin/lint.sh on this new file and fix issues it raises",
+      "revId": "1d63bbcef071150fccde50a42621026061a9f5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7469f1d4_1628fe47",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-08T10:01:57Z",
+      "side": 1,
+      "message": "this is better than what was here before ...",
+      "revId": "1d63bbcef071150fccde50a42621026061a9f5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
