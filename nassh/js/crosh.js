@@ -69,6 +69,9 @@ Crosh.init = function() {
 
     terminal.command.keyboard_ = terminal.keyboard;
   };
+  chrome.accessibilityFeatures.spokenFeedback.get({}, function(details) {
+    terminal.setLiveOutputForAccessibility(details.value);
+  });
 
   // Useful for console debugging.
   window.term_ = terminal;

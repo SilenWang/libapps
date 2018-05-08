@@ -33,6 +33,9 @@ window.onload = function() {
         terminal.runCommandClass(nassh.CommandInstance,
                                  document.location.hash.substr(1));
     };
+    chrome.accessibilityFeatures.spokenFeedback.get({}, function(details) {
+      terminal.setLiveOutputForAccessibility(details.value);
+    });
 
     // Useful for console debugging.
     window.term_ = terminal;
