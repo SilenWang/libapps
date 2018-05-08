@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "50766c6c_0e32c7a2",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-08T21:08:09Z",
+      "side": 1,
+      "message": "I knew I had seen this issue before.  I just found the reference:\nhttps://cs.chromium.org/chromium/src/ui/file_manager/image_loader/piex_loader.js?l\u003d198\u0026rcl\u003dfd312950a41bf5f9c0cd4f2ef9efcc6ab65393cb\nhttp://crbug.com/699930",
+      "parentUuid": "3a04dc51_0d1ec27a",
+      "revId": "1d63bbcef071150fccde50a42621026061a9f5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a273d01_66504961",
         "filename": "nassh/js/nassh_external_api.js",
         "patchSetId": 20
