@@ -1,0 +1,197 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "052c45e0_dcc765b5",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-08T08:40:27Z",
+      "side": 1,
+      "message": "module should have unittests.  also update hterm/doc/hack.md.",
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ee5c782_733274ec",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-08T08:40:27Z",
+      "side": 1,
+      "message": "sentence needs reworking ?",
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc5bba34_b96b5991",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-08T08:40:27Z",
+      "side": 1,
+      "message": "just use a bool test ?\n\n if (this.nextReadTimer_)",
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb084b05_bf271418",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-08T08:40:27Z",
+      "side": 1,
+      "message": "make sure to run bin/lint.sh on this file and fix the output",
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "415cf587_1fbf5643",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-08T08:40:27Z",
+      "side": 1,
+      "message": "change all these \"var\" to \"const\"",
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e34b375f_f8cf24ef",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-08T08:40:27Z",
+      "side": 1,
+      "message": "i think you want to delay instantiation/attachment to the .decorate phase, and use that element to attach to instead of this.document_",
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fbc7756_bd8ccb48",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 2111,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-08T08:40:27Z",
+      "side": 1,
+      "message": "shouldn\u0027t this func clear the a11y buffer ?",
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e865109c_dba97f47",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 2284,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-08T08:40:27Z",
+      "side": 1,
+      "message": "how about:\n\n Whether to enable live output.",
+      "range": {
+        "startLine": 2283,
+        "startChar": 28,
+        "endLine": 2284,
+        "endChar": 17
+      },
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "071130e9_ddc1c16c",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-08T08:40:27Z",
+      "side": 1,
+      "message": "this is done async when it should be part of the critical path.  split the existing onTerminalReady func out into a local var (call it \"runCrosh\" or something), then change onTerminalReady to call this .get func which in turn will call terminal.setLiveOutputForAccessibility and then runCrosh.",
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f81e45ad_b95c2a3f",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-08T08:40:27Z",
+      "side": 1,
+      "message": "same comment here, although it\u0027s a bit trickier.  we\u0027re trying to keep nassh from assuming Chrome runtime, so you\u0027d want to do:\n\n if (window.chrome \u0026\u0026 chrome.accessibilityFeatures)",
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02e534c2_942d3fbd",
+        "filename": "nassh/manifest_v1.5.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-08T08:40:27Z",
+      "side": 1,
+      "message": "also update the ext.json",
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
