@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8a64060c_41126a7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001986
+      },
+      "writtenOn": "2018-05-09T22:59:58Z",
+      "side": 1,
+      "message": "s/indiciate/indicate",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 9
+      },
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "052c45e0_dcc765b5",
         "filename": "hterm/js/hterm_accessibility_reader.js",
         "patchSetId": 6
@@ -19,6 +42,75 @@
     },
     {
       "key": {
+        "uuid": "3d920bd0_7714c998",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001986
+      },
+      "writtenOn": "2018-05-09T22:59:58Z",
+      "side": 1,
+      "message": "Call |document| doc (or anything other than document).",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 4
+      },
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f637fc76_8986412a",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001986
+      },
+      "writtenOn": "2018-05-09T22:59:58Z",
+      "side": 1,
+      "message": "nit: you can use multi line literals in ES6\n`\n...\n`",
+      "range": {
+        "startLine": 29,
+        "startChar": 49,
+        "endLine": 29,
+        "endChar": 50
+      },
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8e06c53_2bf3fbbd",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001986
+      },
+      "writtenOn": "2018-05-09T22:59:58Z",
+      "side": 1,
+      "message": "Not sure what style is actually wanted for this project (strictly speaking, this should be @type {!Array\u003cstring\u003e}).",
+      "range": {
+        "startLine": 32,
+        "startChar": 34,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ee5c782_733274ec",
         "filename": "hterm/js/hterm_accessibility_reader.js",
         "patchSetId": 6
@@ -30,6 +122,29 @@
       "writtenOn": "2018-05-08T08:40:27Z",
       "side": 1,
       "message": "sentence needs reworking ?",
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "760930a5_2491a4f8",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001986
+      },
+      "writtenOn": "2018-05-09T22:59:58Z",
+      "side": 1,
+      "message": "nit: This is a constant, right? Define it on the AccessibilityReader directly.",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 20
+      },
       "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +185,52 @@
     },
     {
       "key": {
+        "uuid": "a06960a8_b7c6631e",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001986
+      },
+      "writtenOn": "2018-05-09T22:59:58Z",
+      "side": 1,
+      "message": "Want to assert that (e.g. if (...) throw new Error(\u0027\u0027);",
+      "range": {
+        "startLine": 92,
+        "startChar": 20,
+        "endLine": 92,
+        "endChar": 24
+      },
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "217fa181_47f0882e",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001986
+      },
+      "writtenOn": "2018-05-09T22:59:58Z",
+      "side": 1,
+      "message": "You can do this a variety of ways:\nthis.liveRegion_.innerHTML \u003d \u0027\u0027;\n\nor \n\nthis.liveRegion_.firstChild.remove();",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 62
+      },
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "415cf587_1fbf5643",
         "filename": "hterm/js/hterm_accessibility_reader.js",
         "patchSetId": 6
@@ -81,6 +242,29 @@
       "writtenOn": "2018-05-08T08:40:27Z",
       "side": 1,
       "message": "change all these \"var\" to \"const\"",
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d70aeaa_fba9ab22",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001986
+      },
+      "writtenOn": "2018-05-09T22:59:58Z",
+      "side": 1,
+      "message": "I think we want to get the last this.maxItemsToADd_ (e.g. given a queue of 1000 items, add items 900 to 1000).\n\nWe could do this a few ways. I think thinking of this.queue_ as a circular queue makes the most sense (evicting least recently used). So, add logic to push/shift when adding text and simplify here. This would also help with the unbounded growth of this.queue_.",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 6
+      },
       "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
