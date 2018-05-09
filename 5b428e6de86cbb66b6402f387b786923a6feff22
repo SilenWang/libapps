@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec76de24_ccbd3315",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-09T16:27:55Z",
+      "side": 1,
+      "message": "add a https:// prefix please.  makes it easier to click.",
+      "revId": "5b428e6de86cbb66b6402f387b786923a6feff22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
