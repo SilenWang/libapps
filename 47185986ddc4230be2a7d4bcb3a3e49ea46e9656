@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3254cf0_2925bfbe",
+        "filename": "nassh/bin/lint.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-10T08:30:01Z",
+      "side": 0,
+      "message": "The latest version of closure-compiler does not support ECMASCRIPT8, but it does use ECMASCRIPT_2017 (same thing) by default.",
+      "range": {
+        "startLine": 16,
+        "startChar": 29,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "47185986ddc4230be2a7d4bcb3a3e49ea46e9656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

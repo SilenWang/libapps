@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a30ab5af_b30d3597",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-10T08:30:01Z",
+      "side": 1,
+      "message": "Compiler does not like setting non-primitives (object or array) on the prototype object.  These sorts of static objects should be on the static class.",
+      "range": {
+        "startLine": 137,
+        "startChar": 40,
+        "endLine": 138,
+        "endChar": 0
+      },
+      "revId": "35db7ac8d7388d175b221baba9b79893969a0ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
