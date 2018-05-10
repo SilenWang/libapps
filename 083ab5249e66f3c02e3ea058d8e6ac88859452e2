@@ -553,6 +553,30 @@
     },
     {
       "key": {
+        "uuid": "f720a1be_c488b489",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001986
+      },
+      "writtenOn": "2018-05-10T02:38:39Z",
+      "side": 1,
+      "message": "\u003e I think I\u0027m thinking of queue in the same way. I\u0027m not sure what you mean by the second sentence though, could you elaborate a bit more?\n\nYou do:\nthis.queue_.shift()\n\nabove.\n\nshift() besides being fairly expensive (it shifts all items down one index), returns the 0th item in this.queue_. So, you are, in my example, taking items 0 to 100.\n\nThis is O(n^2). You could avoid this by keeping around the current index and process items from 0 (or maxItemsToAdd) to current index and avoid removing items.",
+      "parentUuid": "659b57ed_8aafe48f",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 6
+      },
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e34b375f_f8cf24ef",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 6
