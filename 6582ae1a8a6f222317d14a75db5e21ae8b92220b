@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "a0f2f8f2_76248bd7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:36Z",
+      "side": 1,
+      "message": "also bug 646690",
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1db25d1_0fae7a5d",
         "filename": "hterm/doc/hack.md",
         "patchSetId": 12
