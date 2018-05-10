@@ -14,6 +14,12 @@ nassh.StreamSet = function() {
 
 /**
  * Open a new stream instance of a given class.
+ *
+ * @param {Function} streamClass stream class
+ * @param {string} fd fd
+ * @param {!Object} arg arg
+ * @param {function(boolean, !nassh.Stream)} onOpen called on open
+ * @return {!nassh.Stream} stream
  */
 nassh.StreamSet.prototype.openStream = function(streamClass, fd, arg, onOpen) {
   if (this.openStreams_[fd])
@@ -35,6 +41,9 @@ nassh.StreamSet.prototype.openStream = function(streamClass, fd, arg, onOpen) {
 
 /**
  * Closes a stream instance.
+ *
+ * @param {string} fd fd
+ * @param {string} reason reason
  */
 nassh.StreamSet.prototype.closeStream = function(fd, reason) {
   this.openStreams_[fd].close(reason);
@@ -48,11 +57,14 @@ nassh.StreamSet.prototype.closeAllStreams = function() {
   for (var fd in this.openStreams_) {
     this.closeStream(fd);
   }
-}
+};
 
 /**
  * Returns a stream instance.
+ *
+ * @param {string} fd fd
+ * @return {nassh.Stream} stream
  */
 nassh.StreamSet.prototype.getStreamByFd = function(fd) {
   return this.openStreams_[fd];
-}
+};

@@ -10,6 +10,9 @@ lib.rtdep('lib.f');
  * UI Element that controls the multi-column list in the connect dialog.
  *
  * Maybe it should be promoted to a shared lib at some point.
+ * @param {Element} div div.
+ * @param {Element} items items.
+ * @param {number=} opt_columnCount colume count.
  */
 nassh.ColumnList = function(div, items, opt_columnCount) {
   this.div_ = div || null;
@@ -28,6 +31,8 @@ nassh.ColumnList = function(div, items, opt_columnCount) {
 
 /**
  * Turn a div into a ColumnList.
+ *
+ * @param {!Element} div div.
  */
 nassh.ColumnList.prototype.decorate = function(div) {
   this.div_ = div;
@@ -61,6 +66,8 @@ nassh.ColumnList.prototype.focus = function() {
 
 /**
  * Add an event listener.
+ *
+ * @param {...*} var_args args for listener.
  */
 nassh.ColumnList.prototype.addEventListener = function(var_args) {
   if (!this.div_)
@@ -152,6 +159,8 @@ nassh.ColumnList.prototype.redraw = function() {
  * Use this if you're doing something that will cause a redraw (like modifying a
  * preference linked to the list), and you have something to finish after the
  * redraw.
+ *
+ * @param {function()} callback callback.
  */
 nassh.ColumnList.prototype.afterNextRedraw = function(callback) {
   this.afterRedraw_.push(callback);
@@ -159,6 +168,8 @@ nassh.ColumnList.prototype.afterNextRedraw = function(callback) {
 
 /**
  * Set the index of the item that should be considered "active".
+ *
+ * @param {number} i index.
  */
 nassh.ColumnList.prototype.setActiveIndex = function(i) {
   if (isNaN(i))
@@ -185,6 +196,8 @@ nassh.ColumnList.prototype.setActiveIndex = function(i) {
 
 /**
  * Return the outer DOM node for the active item.
+ *
+ * @return {Node} outer node.
  */
 nassh.ColumnList.prototype.getActiveNode_ = function() {
   return this.getNodeByIndex_(this.activeIndex);
@@ -192,6 +205,9 @@ nassh.ColumnList.prototype.getActiveNode_ = function() {
 
 /**
  * Given an index into the list, return the (row, column) location.
+ *
+ * @param {number} i index.
+ * @return {{row: number, column: number}} row.
  */
 nassh.ColumnList.prototype.getRowColByIndex_ = function(i) {
   return {
@@ -202,6 +218,9 @@ nassh.ColumnList.prototype.getRowColByIndex_ = function(i) {
 
 /**
  * Given a 1d index into the list, return the DOM node.
+ *
+ * @param {number} i index.
+ * @return {Node} node.
  */
 nassh.ColumnList.prototype.getNodeByIndex_ = function(i) {
   var rc = this.getRowColByIndex_(i);
@@ -210,6 +229,10 @@ nassh.ColumnList.prototype.getNodeByIndex_ = function(i) {
 
 /**
  * Given a (row, column) location, return an index into the list.
+ *
+ * @param {number} row row.
+ * @param {number} column column.
+ * @return {number} index.
  */
 nassh.ColumnList.prototype.getIndexByRowCol_ = function(
     row, column) {
@@ -218,6 +241,10 @@ nassh.ColumnList.prototype.getIndexByRowCol_ = function(
 
 /**
  * Given a (row, column) location, return a DOM node.
+ *
+ * @param {number} row row.
+ * @param {number} column column.
+ * @return {Node} node.
  */
 nassh.ColumnList.prototype.getNodeByRowCol_ = function(row, column) {
   return this.div_.querySelector(
@@ -226,6 +253,10 @@ nassh.ColumnList.prototype.getNodeByRowCol_ = function(row, column) {
 
 /**
  * Someone clicked on an item in the list.
+ *
+ * @param {Node} srcNode srcNode.
+ * @param {!Event} e event.
+ * @return {boolean} run default action.
  */
 nassh.ColumnList.prototype.onItemClick_ = function(srcNode, e) {
   var i = this.getIndexByRowCol_(parseInt(srcNode.getAttribute('row')),
@@ -238,6 +269,9 @@ nassh.ColumnList.prototype.onItemClick_ = function(srcNode, e) {
 
 /**
  * Return the height (in items) of a given, zero-based column.
+ *
+ * @param {number} column column.
+ * @return {number} height.
  */
 nassh.ColumnList.prototype.getColumnHeight_ = function(column) {
   var tallestColumn = Math.ceil(this.items_.length / this.columnCount);
@@ -250,6 +284,8 @@ nassh.ColumnList.prototype.getColumnHeight_ = function(column) {
 
 /**
  * Clients can override this to learn when the active index changes.
+ *
+ * @param {!Event} e event.
  */
 nassh.ColumnList.prototype.onActiveIndexChanged = function(e) { };
 
@@ -258,11 +294,15 @@ nassh.ColumnList.prototype.onActiveIndexChanged = function(e) { };
  *
  * They can return false (literally) to block the ColumnList from also
  * handling the event.
+ *
+ * @param {!Event} e event.
  */
 nassh.ColumnList.prototype.onKeyDown = function(e) { };
 
 /**
  * Handle a key down event on the div.
+ *
+ * @param {!Event} e event.
  */
 nassh.ColumnList.prototype.onKeyDown_ = function(e) {
   if (this.onKeyDown(e) === false)

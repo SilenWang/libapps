@@ -7,6 +7,9 @@
 var testManager;
 var testRun;
 
+/**
+ * On load.
+ */
 window.onload = function() {
   nassh.defaultStorage = new lib.Storage.Memory();
 

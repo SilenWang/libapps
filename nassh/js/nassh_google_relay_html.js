@@ -25,7 +25,7 @@
  * doesn't matter to us (since we are converting from base64url).
  *
  * @param {string} data The base64url encoded data.
- * @returns {string} The data in base64 encoding.
+ * @return {string} The data in base64 encoding.
  */
 const base64urlTobase64 = function(data) {
   return data.replace(/[-_]/g, (ch) => ch == '-' ? '+' : '/');
@@ -45,6 +45,8 @@ const showError = function(id, msg) {
 
 /**
  * Show an error message originating from the Secure Shell app.
+ *
+ * @param {string} msg msg
  */
 const showNasshError = function(msg) {
   showError('nassh', msg);
@@ -52,11 +54,16 @@ const showNasshError = function(msg) {
 
 /**
  * Show an error message originating from the relay server.
+ *
+ * @param {string} msg msg
  */
 const showRelayError = function(msg) {
   showError('relay', msg);
 };
 
+/**
+ * onload
+ */
 window.onload = function() {
   var hash = document.location.hash.substr(1);
 

@@ -8,6 +8,9 @@
  * The SFTP Status Error extends the Error class. It takes a
  * nassh.sftp.statusPacket and an expectedPacketType and creates an informative
  * Error message while preserving the status code.
+ *
+ * @param {!nassh.packet.Packet} statusPacket status packet
+ * @param {string} expectedPacketType expected packet type
  */
 nassh.sftp.StatusError = function(statusPacket, expectedPacketType) {
   this.name = 'StatusError';

@@ -47,6 +47,8 @@ nassh.sftp.Client = function(opt_basePath='') {
 
 /**
  * Stream wants to write some packet data to the client.
+ *
+ * @param {string} data data
  */
 nassh.sftp.Client.prototype.writeUTF8 = function(data) {
   // add data to buffer
@@ -67,6 +69,8 @@ nassh.sftp.Client.prototype.writeUTF8 = function(data) {
 
 /**
  * Parse the buffer and process the first valid packet in it, else return false.
+ *
+ * @return {boolean} falise if error
  */
 nassh.sftp.Client.prototype.parseBuffer = function() {
   // create packet containing the buffer
@@ -96,6 +100,9 @@ nassh.sftp.Client.prototype.parseBuffer = function() {
  * requesting packet's callback. If the response packet is valid and has a valid
  * request id, it will be returned with the callback. Finding and executing
  * a callback will return true, else will return false if an error occurred.
+ *
+ * @param {!nassh.sftp.Packet} packet packet.
+ * @return {boolean} false if error.
  */
 nassh.sftp.Client.prototype.onPacket = function(packet) {
   var packetType = packet.getUint8();
@@ -123,6 +130,8 @@ nassh.sftp.Client.prototype.onPacket = function(packet) {
 
 /**
  * Initializes SFTP connection.
+ *
+ * @param {!Element} plugin plugin.
  */
 nassh.sftp.Client.prototype.initConnection = function(plugin) {
   this.plugin_ = plugin;
@@ -134,7 +143,7 @@ nassh.sftp.Client.prototype.initConnection = function(plugin) {
  * Send a message to the nassh plugin.
  *
  * @param {string} name The name of the message to send.
- * @param {Array} arguments The message arguments.
+ * @param {Array} args The message arguments.
  */
 nassh.sftp.Client.prototype.sendToPlugin_ = function(name, args) {
   var str = JSON.stringify({name: name, arguments: args});
@@ -172,6 +181,11 @@ nassh.sftp.Client.prototype.sendRequest_ = function(type, data) {
 
 /**
  * Checks to see whether the response packet is of the expected type or not.
+ *
+ * @param {!nassh.sftp.packets.Packet} responsePacket response packet.
+ * @param {!nassh.sftp.packets.Packet} expectedPacket expected packet.
+ * @param {string} requestType request type.
+ * @return {!nassh.sftp.packets.Packet} response.
  */
 nassh.sftp.Client.prototype.isExpectedResponse_ = function(responsePacket,
     expectedPacket, requestType) {
@@ -190,6 +204,10 @@ nassh.sftp.Client.prototype.isExpectedResponse_ = function(responsePacket,
 
 /**
  * Checks to see whether the response packet was a successful status packet.
+ *
+ * @param {!nassh.sftp.packets.Packet} responsePacket response packet.
+ * @param {string} requestType request type.
+ * @return {!nassh.sftp.packets.Packet} response.
  */
 nassh.sftp.Client.prototype.isSuccessResponse_ = function(responsePacket,
     requestType) {
@@ -208,6 +226,10 @@ nassh.sftp.Client.prototype.isSuccessResponse_ = function(responsePacket,
 
 /**
  * Checks to see whether the response packet was a name packet.
+ *
+ * @param {!nassh.sftp.packets.Packet} responsePacket response packet.
+ * @param {string} requestType request type.
+ * @return {!nassh.sftp.packets.Packet} response.
  */
 nassh.sftp.Client.prototype.isNameResponse_ = function(responsePacket,
     requestType) {
@@ -455,7 +477,7 @@ nassh.sftp.Client.prototype.closeFile = function(handle) {
 /**
  * Removes a remote file.
  *
- * @param {string} handle The handle of the remote file
+ * @param {string} path path.
  * @return {!Promise<!StatusPacket>} A Promise that resolves or rejects with
  *    a nassh.sftp.StatusError
  */

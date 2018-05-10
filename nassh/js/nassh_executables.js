@@ -6,6 +6,14 @@
 
 nassh.executables = {};
 
+/**
+ * Install.
+ *
+ * @param {!Object} jsfs jsfs
+ * @param {string} path path
+ * @param {function()} onSuccess called on success
+ * @param {function()} onError called on error
+ */
 nassh.executables.install = function(jsfs, path, onSuccess, onError) {
   var exes = {};
   for (var key in nassh.executables.callbacks) {
@@ -25,6 +33,11 @@ nassh.executables.callbacks = {};
  */
 nassh.executables.callbacks = {};
 
+/**
+ * 'nassh' callback.
+ *
+ * @param {Object} executeContext execution context.
+ */
 nassh.executables.callbacks['nassh'] = function(executeContext) {
   nassh.Nassh.main(executeContext);
 };

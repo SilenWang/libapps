@@ -10,6 +10,8 @@ lib.rtdep('lib.f');
  * PreferenceManager subclass managing global NaSSH preferences.
  *
  * This is currently just an ordered list of known connection profiles.
+ *
+ * @param {Storage=} opt_storage storage.
  */
 nassh.PreferenceManager = function(opt_storage) {
   var storage = opt_storage || nassh.defaultStorage;
@@ -36,20 +38,39 @@ nassh.PreferenceManager.prototype =
     Object.create(lib.PreferenceManager.prototype);
 nassh.PreferenceManager.constructor = nassh.PreferenceManager;
 
+/**
+ * Create profile.
+ *
+ * @return {!nassh.PreferenceManager} profile.
+ */
 nassh.PreferenceManager.prototype.createProfile = function() {
   return this.createChild('profile-ids');
 };
 
+/**
+ * Remove profile.
+ *
+ * @param {string} id id.
+ */
 nassh.PreferenceManager.prototype.removeProfile = function(id) {
-  return this.removeChild('profile-ids', id);
+  this.removeChild('profile-ids', id);
 };
 
+/**
+ * Get profile.
+ *
+ * @param {string} id id.
+ * @return {nassh.PreferenceManager} profile.
+ */
 nassh.PreferenceManager.prototype.getProfile = function(id) {
   return this.getChild('profile-ids', id);
 };
 
 /**
  * lib.PreferenceManager subclass managing per-connection preferences.
+ *
+ * @param {string} parent parent.
+ * @param {string} id id.
  */
 nassh.ProfilePreferenceManager = function(parent, id) {
   lib.PreferenceManager.call(this, parent.storage,
@@ -130,6 +151,11 @@ nassh.ProfilePreferenceManager.prototype =
     Object.create(lib.PreferenceManager.prototype);
 nassh.ProfilePreferenceManager.constructor = nassh.ProfilePreferenceManager;
 
+/**
+ * Read storage.
+ *
+ * @param {function()=} opt_callback callback.
+ */
 nassh.ProfilePreferenceManager.prototype.readStorage = function(opt_callback) {
   var appendOption = (str) => {
     var options = this.get('relay-options');

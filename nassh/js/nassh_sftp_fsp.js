@@ -23,6 +23,9 @@ nassh.sftp.fsp.DATA_LIMIT = 32768;
  * Creates a new SFTP CommandInstance in the background page and connects to
  * the provided connection. Utilizes the same hterm.Terminal.IO as the
  * foreground page to authenticate the user before commencing SFTP communication.
+ *
+ * @param {!Object} args args
+ * @return {boolean} false if error
  */
 nassh.sftp.fsp.createSftpInstance = function(args) {
   var sftpInstance = new nassh.CommandInstance(args.argv);
@@ -32,6 +35,10 @@ nassh.sftp.fsp.createSftpInstance = function(args) {
 /**
  * Sanitizes the provided file's metadata to the requirements specified in
  * 'options'.
+ *
+ * @param {File} file file
+ * @param {!Object} options options
+ * @return {!Object} metadata
  */
 nassh.sftp.fsp.sanitizeMetadata = function(file, options) {
   var metadata = {};
@@ -59,6 +66,10 @@ nassh.sftp.fsp.sanitizeMetadata = function(file, options) {
 /**
  * Metadata Requested handler. Retrieves the file attributes of the requested
  * file path.
+ *
+ * @param {!Object} options options
+ * @param {function()} onSuccess called on success
+ * @param {function(string)} onError called on error
  */
 nassh.sftp.fsp.onGetMetadataRequested = function(options, onSuccess, onError) {
   if (!nassh.sftp.fsp.checkInstanceExists(options.fileSystemId, onError)) {
@@ -85,6 +96,11 @@ nassh.sftp.fsp.onGetMetadataRequested = function(options, onSuccess, onError) {
 /**
  * Reads the remote directory handle and returns a list of metadata entries,
  * which are sanitized if applicable.
+ *
+ * @param {string} directoryHandle handle
+ * @param {!nassh.sftp.Client} client client
+ * @param {!Object} sanitizeOptions sanitize options
+ * @return {!Array} entries
  */
 nassh.sftp.fsp.readDirectory = function(directoryHandle, client, sanitizeOptions) {
   var metadataEntries = []; // directory entries
@@ -120,6 +136,10 @@ nassh.sftp.fsp.readDirectory = function(directoryHandle, client, sanitizeOptions
 /**
  * Read Directory Requested handler. Retrieves the entries of the requested
  * directory.
+ *
+ * @param {!Object} options options
+ * @param {function()} onSuccess called on success
+ * @param {function(string)} onError called on error
  */
 nassh.sftp.fsp.onReadDirectoryRequested = function(options, onSuccess, onError) {
   if (!nassh.sftp.fsp.checkInstanceExists(options.fileSystemId, onError)) {
@@ -142,6 +162,10 @@ nassh.sftp.fsp.onReadDirectoryRequested = function(options, onSuccess, onError) 
 
 /**
  * Write File Requested handler. Writes to the requested file.
+ *
+ * @param {!Object} options options
+ * @param {function()} onSuccess called on success
+ * @param {function(string)} onError called on error
  */
 nassh.sftp.fsp.onWriteFileRequested = function(options, onSuccess, onError) {
   if (!nassh.sftp.fsp.checkInstanceExists(options.fileSystemId, onError)) {
@@ -179,6 +203,10 @@ nassh.sftp.fsp.onWriteFileRequested = function(options, onSuccess, onError) {
 
 /**
  * Open File Requested handler. Opens the requested file and saves its handle.
+ *
+ * @param {!Object} options options
+ * @param {function()} onSuccess called on success
+ * @param {function(string)} onError called on error
  */
 nassh.sftp.fsp.onOpenFileRequested = function(options, onSuccess, onError) {
   if (!nassh.sftp.fsp.checkInstanceExists(options.fileSystemId, onError)) {
@@ -206,6 +234,10 @@ nassh.sftp.fsp.onOpenFileRequested = function(options, onSuccess, onError) {
 /**
  * Create File Requested handler. Creates a file at the requested file path and
  * saves its handle.
+ *
+ * @param {!Object} options options
+ * @param {function()} onSuccess called on success
+ * @param {function(string)} onError called on error
  */
 nassh.sftp.fsp.onCreateFileRequested = function(options, onSuccess, onError) {
   if (!nassh.sftp.fsp.checkInstanceExists(options.fileSystemId, onError)) {
@@ -229,6 +261,10 @@ nassh.sftp.fsp.onCreateFileRequested = function(options, onSuccess, onError) {
 /**
  * Truncate File Requested handler. Truncates the requested file path to 0
  * length and then closes it.
+ *
+ * @param {!Object} options options
+ * @param {function()} onSuccess called on success
+ * @param {function(string)} onError called on error
  */
 nassh.sftp.fsp.onTruncateRequested = function(options, onSuccess, onError) {
   if (!nassh.sftp.fsp.checkInstanceExists(options.fileSystemId, onError)) {
@@ -252,6 +288,10 @@ nassh.sftp.fsp.onTruncateRequested = function(options, onSuccess, onError) {
 /**
  * Delete Entry Requested handler. Deletes the entry of the requested file path.
  * If the entry is a directory, deletes all sub-entries recursively.
+ *
+ * @param {!Object} options options
+ * @param {function()} onSuccess called on success
+ * @param {function(string)} onError called on error
  */
 nassh.sftp.fsp.onDeleteEntryRequested = function(options, onSuccess, onError) {
   if (!nassh.sftp.fsp.checkInstanceExists(options.fileSystemId, onError)) {
@@ -293,6 +333,11 @@ nassh.sftp.fsp.onDeleteEntryRequested = function(options, onSuccess, onError) {
 /**
  * Reads the remote directory and removes all of its entries before removing
  * itself.
+ *
+ * @param {string} path path
+ * @param {!nassh.sftp.Client} client client
+ * @return {!Promise<!StatusPacket>} A Promise that resolves or rejects with
+ *    a nassh.sftp.StatusError
  */
 nassh.sftp.fsp.removeDirectory = function(path, client) {
   var directoryHandle;
@@ -328,6 +373,10 @@ nassh.sftp.fsp.removeDirectory = function(path, client) {
 /**
  * Close File Requested handler. Closes the requested file and removes its
  * handle.
+ *
+ * @param {!Object} options options
+ * @param {function()} onSuccess called on success
+ * @param {function(string)} onError called on error
  */
 nassh.sftp.fsp.onCloseFileRequested = function(options, onSuccess, onError) {
   if (!nassh.sftp.fsp.checkInstanceExists(options.fileSystemId, onError)) {
@@ -353,6 +402,10 @@ nassh.sftp.fsp.onCloseFileRequested = function(options, onSuccess, onError) {
 /**
  * Create Directory Requested handler. Creates a directory at the requested
  * file path.
+ *
+ * @param {!Object} options options
+ * @param {function()} onSuccess called on success
+ * @param {function(string)} onError called on error
  */
 nassh.sftp.fsp.onCreateDirectoryRequested = function(options, onSuccess, onError) {
   if (!nassh.sftp.fsp.checkInstanceExists(options.fileSystemId, onError)) {
@@ -377,6 +430,10 @@ nassh.sftp.fsp.onCreateDirectoryRequested = function(options, onSuccess, onError
 /**
  * Move Requested handler. Moves (renames) the requested source file path to the
  * target file path.
+ *
+ * @param {!Object} options options
+ * @param {function()} onSuccess called on success
+ * @param {function(string)} onError called on error
  */
 nassh.sftp.fsp.onMoveEntryRequested = function(options, onSuccess, onError) {
   if (!nassh.sftp.fsp.checkInstanceExists(options.fileSystemId, onError)) {
@@ -396,6 +453,10 @@ nassh.sftp.fsp.onMoveEntryRequested = function(options, onSuccess, onError) {
 
 /**
  * Read File Requested handler. Reads the requested file and returns its data.
+ *
+ * @param {!Object} options options
+ * @param {function()} onSuccess called on success
+ * @param {function(string)} onError called on error
  */
 nassh.sftp.fsp.onReadFileRequested = function(options, onSuccess, onError) {
   if (!nassh.sftp.fsp.checkInstanceExists(options.fileSystemId, onError)) {
@@ -437,6 +498,10 @@ nassh.sftp.fsp.onReadFileRequested = function(options, onSuccess, onError) {
 /**
  * Copy Entry Requested handler. Copies the entry of the requested file path.
  * If the entry is a directory, copies all sub-entries recursively.
+ *
+ * @param {!Object} options options
+ * @param {function()} onSuccess called on success
+ * @param {function(string)} onError called on error
  */
 nassh.sftp.fsp.onCopyEntryRequested = function(options, onSuccess, onError) {
   if (!nassh.sftp.fsp.checkInstanceExists(options.fileSystemId, onError)) {
@@ -464,6 +529,13 @@ nassh.sftp.fsp.onCopyEntryRequested = function(options, onSuccess, onError) {
 
 /**
  * Copies the file at the remote source path to the remote target path.
+ *
+ * @param {string} sourcePath source path
+ * @param {string} targetPath target path
+ * @param {number} size size
+ * @param {!nassh.sftp.Client} client client
+ * @return {!Promise<!StatusPacket>} A Promise that resolves or rejects with
+ *    a nassh.sftp.StatusError
  */
 nassh.sftp.fsp.copyFile = function(sourcePath, targetPath, size, client) {
   var sourceHandle;
@@ -504,6 +576,12 @@ nassh.sftp.fsp.copyFile = function(sourcePath, targetPath, size, client) {
 /**
  * Reads the remote directory and copies all of its entries before copying
  * itself.
+ *
+ * @param {string} sourcePath source path
+ * @param {string} targetPath target path
+ * @param {!nassh.sftp.Client} client client
+ * @return {!Promise<!StatusPacket>} A Promise that resolves or rejects with
+ *    a nassh.sftp.StatusError
  */
 nassh.sftp.fsp.copyDirectory = function(sourcePath, targetPath, client) {
   var sourceHandle;
@@ -543,13 +621,17 @@ nassh.sftp.fsp.copyDirectory = function(sourcePath, targetPath, client) {
  * Note: This is only called upon first installation of Secure Shell and when
  * the user clicks "Add New Service" from the File App.
  */
-nassh.sftp.fsp.onMountRequested = function(options, onSuccess, onError) {
+nassh.sftp.fsp.onMountRequested = function() {
   window.open('html/nassh.html');
 };
 
 /**
  * Unmount Requested handler. Closes the SFTP connection and removes the SFTP
  * instance before unmounting the file system.
+ *
+ * @param {!Object} options options
+ * @param {function()} onSuccess called on success
+ * @param {function(string)} onError called on error
  */
 nassh.sftp.fsp.onUnmountRequested = function(options, onSuccess, onError) {
   // We don't return immediately on errors.  If the caller is trying to unmount
@@ -578,6 +660,10 @@ nassh.sftp.fsp.onUnmountRequested = function(options, onSuccess, onError) {
 
 /**
  * Checks if the file system id has an associated SFTP instance.
+ *
+ * @param {string} fsId fsId
+ * @param {function(string)} onError called on error
+ * @return {boolean} false if error
  */
 nassh.sftp.fsp.checkInstanceExists = function(fsId, onError) {
   if (!nassh.sftp.fsp.sftpInstances[fsId]) {

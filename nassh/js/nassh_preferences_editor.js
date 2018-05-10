@@ -6,8 +6,10 @@
 
 lib.rtdep('lib.colors', 'hterm.PreferenceManager');
 
-// CSP means that we can't kick off the initialization from the html file,
-// so we do it like this instead.
+/**
+ * CSP means that we can't kick off the initialization from the html file,
+ * so we do it like this instead.
+ */
 window.onload = function() {
   function setupPreferences() {
     var manifest = chrome.runtime.getManifest();
@@ -87,7 +89,7 @@ window.onload = function() {
 /**
  * Class for editing hterm profiles.
  *
- * @param {string} opt_profileId Optional profile name to read settings from;
+ * @param {string=} opt_profileId Optional profile name to read settings from;
  *     defaults to the "default" profile.
  */
 nassh.PreferencesEditor = function(opt_profileId) {
@@ -100,10 +102,10 @@ nassh.PreferencesEditor = function(opt_profileId) {
  * This way people can type up a setting before seeing an update.
  * Useful with settings such as font names or sizes.
  *
- * @param {object} input An HTML input element to pass down to callback.
- * @param {function} callback Function to call after debouncing while passing
- *     it the input object.
- * @param {integer} opt_timeout Optional how long to debounce.
+ * @param {!Object} input An HTML input element to pass down to callback.
+ * @param {function(!Object)} callback Function to call after debouncing
+ *     while passing it the input object.
+ * @param {number=} opt_timeout Optional how long to debounce.
  */
 nassh.PreferencesEditor.debounce = function(input, callback, opt_timeout) {
   clearTimeout(input.timeout);
@@ -163,6 +165,8 @@ nassh.PreferencesEditor.prototype.onBackupClick = function(e) {
  * backup to restore.  Invalid backups fail silently.  Successful restores
  * cause the page to reload with the restored preference values.  Any open
  * nassh windows should immediately reflect the new preference values.
+ *
+ * @param {!Event} e event.
  */
 nassh.PreferencesEditor.prototype.onRestoreClick = function(e) {
   e.preventDefault();
@@ -185,6 +189,11 @@ nassh.PreferencesEditor.prototype.onRestoreClick = function(e) {
   input.click();
 };
 
+/**
+ * Update backup link.
+ *
+ * @param {function()=} opt_onComplete called on completion.
+ */
 nassh.PreferencesEditor.prototype.updateBackupLink = function(opt_onComplete) {
   nassh.exportPreferences(function(value) {
     var a = document.querySelector('#backup');
@@ -214,7 +223,7 @@ nassh.PreferencesEditor.prototype.colorSave = function(key) {
 /**
  * Save the HTML state to the preferences.
  *
- * @param {object} input An HTML input element to update the corresponding
+ * @param {!Object} input An HTML input element to update the corresponding
  *     preferences key.  Uses input.id to locate relevant preference.
  */
 nassh.PreferencesEditor.prototype.save = function(input) {
@@ -279,7 +288,7 @@ nassh.PreferencesEditor.prototype.save = function(input) {
  * @param {string} key The HTML input.id to use to locate the color input
  *     object.  By appending ':alpha' to the key name, we can also locate
  *     the range input object.
- * @param {object} pref The preference object to get the current state from.
+ * @param {!Object} pref The preference object to get the current state from.
  * @return {string} The rgba color information.
  */
 nassh.PreferencesEditor.prototype.colorSync = function(key, pref) {
@@ -394,7 +403,7 @@ nassh.PreferencesEditor.prototype.syncPage = function() {
     var category = categoryDefinition.id;
     for (var key in this.prefs_.prefRecords_) {
       if (this.getPreferenceCategory(key) == category) {
-        this.addInputRow(key, elem)
+        this.addInputRow(key, elem);
       }
     }
   }
@@ -403,6 +412,10 @@ nassh.PreferencesEditor.prototype.syncPage = function() {
 /**
  * Add a series of HTML elements to allow inputting the value of the given
  * preference option.
+ *
+ * @param {!Element} categoryDef category definition.
+ * @param {!Element} parent parent.
+ * @return {!Element} details.
  */
 nassh.PreferencesEditor.prototype.addCategoryRow =
     function(categoryDef, parent) {
@@ -421,6 +434,9 @@ nassh.PreferencesEditor.prototype.addCategoryRow =
 /**
  * Add a series of HTML elements to allow inputting the value of the given
  * preference option.
+ *
+ * @param {string} key key.
+ * @param {!Element} parent parent.
  */
 nassh.PreferencesEditor.prototype.addInputRow = function(key, parent) {
   var input = this.createInput(key);
@@ -476,6 +492,12 @@ nassh.PreferencesEditor.prototype.addInputRow = function(key, parent) {
   this.sync(input);
 };
 
+/**
+ * Create input.
+ *
+ * @param {string} key key.
+ * @return {!Element} input.
+ */
 nassh.PreferencesEditor.prototype.createInput = function(key) {
   var prefsEditor = this;
 
@@ -575,6 +597,12 @@ nassh.PreferencesEditor.prototype.createInput = function(key) {
   return input;
 };
 
+/**
+ * Get preference description.
+ *
+ * @param {string} key key.
+ * @return {string} description.
+ */
 nassh.PreferencesEditor.prototype.getPreferenceDescription = function(key) {
   var entry = hterm.PreferenceManager.defaultPreferences[key];
   if (entry === undefined)
@@ -582,8 +610,14 @@ nassh.PreferencesEditor.prototype.getPreferenceDescription = function(key) {
 
   const id = 'PREF_' + key.replace(/-/g, '_').toUpperCase();
   return hterm.msg(id, [], entry[3]);
-}
+};
 
+/**
+ * Get preference type.
+ *
+ * @param {string} key key.
+ * @return {string} type.
+ */
 nassh.PreferencesEditor.prototype.getPreferenceType = function(key) {
   var entry = hterm.PreferenceManager.defaultPreferences[key];
   if (entry) {
@@ -600,8 +634,13 @@ nassh.PreferencesEditor.prototype.getPreferenceType = function(key) {
     case 'number': return 'int';
     default: return 'value';
   }
-}
+};
 
+/**
+ * Get preference enum values.
+ *
+ * @param {string} key key.
+ * @return {Array<string>} values.
 nassh.PreferencesEditor.prototype.getPreferenceEnumValues = function(key) {
   var entry = hterm.PreferenceManager.defaultPreferences[key];
   if (entry) {
@@ -612,15 +651,21 @@ nassh.PreferencesEditor.prototype.getPreferenceEnumValues = function(key) {
 
   console.warn('Pref. is not an enum', key);
   return [];
-}
+};
 
+/**
+ * Get preference category.
+ *
+ * @param {string} key key.
+ * @return {string} category.
+ */
 nassh.PreferencesEditor.prototype.getPreferenceCategory = function(key) {
   var entry = hterm.PreferenceManager.defaultPreferences[key];
   if (entry)
     return entry[0];
 
   return hterm.PreferenceManager.categories.Miscellaneous;
-}
+};
 
 /**
  * Reset all preferences to their default state and update the HTML objects.
@@ -637,7 +682,7 @@ nassh.PreferencesEditor.prototype.resetAll = function() {
 /**
  * Reset specified preference to its default state.
  *
- * @param {object} input An HTML input element to reset.
+ * @param {!Object} input An HTML input element to reset.
  */
 nassh.PreferencesEditor.prototype.reset = function(input) {
   var keys = input.id.split(':');
@@ -650,7 +695,7 @@ nassh.PreferencesEditor.prototype.reset = function(input) {
  * Display a message to the user.
  *
  * @param {string} msg The string to show to the user.
- * @param {integer} opt_timeout Optional how long to show the message.
+ * @param {number=} opt_timeout Optional how long to show the message.
  */
 nassh.PreferencesEditor.prototype.notify = function(msg, opt_timeout) {
   // Update status to let user know options were updated.

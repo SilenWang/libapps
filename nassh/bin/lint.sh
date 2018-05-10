@@ -9,9 +9,7 @@ if [[ $# -eq 0 ]]; then
 fi
 
 eslint "$@"
-# We allow ECMAScript 2017 (aka 8) due to use of async keywords.
 exec closure-compiler \
   --checks-only \
   --jscomp_warning=lintChecks \
-  --language_in=ECMASCRIPT8 \
   "$@"

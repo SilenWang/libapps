@@ -38,7 +38,8 @@ lib.registerInit('nassh', function(onInit) {
  * Return a formatted message in the current locale.
  *
  * @param {string} name The name of the message to return.
- * @param {Array} opt_args The message arguments, if required.
+ * @param {Array=} opt_args The message arguments, if required.
+ * @return {string}.
  */
 nassh.msg = function(name, opt_args) {
   if (!chrome.i18n)
@@ -63,7 +64,7 @@ nassh.msg = function(name, opt_args) {
  *
  * @param {function(FileSystem, DirectoryEntry)} onSuccess The function to
  *     invoke when the operation succeeds.
- * @param {function(FileError)} opt_onError Optional function to invoke if
+ * @param {function(!FileError)=} opt_onError Optional function to invoke if
  *     the operation fails.
  */
 nassh.getFileSystem = function(onSuccess, opt_onError) {
@@ -88,6 +89,8 @@ nassh.getFileSystem = function(onSuccess, opt_onError) {
  * @param {string} dest The target directory for the import.
  * @param {FileList} fileList A FileList object containing one or more File
  *     objects to import.
+ * @param {function(!File)=} opt_onSuccess called for each file on success.
+ * @param {function(!FileError)=} opt_onError called for each file on error.
  */
 nassh.importFiles = function(fileSystem, dest, fileList,
                              opt_onSuccess, opt_onError) {
@@ -111,9 +114,9 @@ nassh.importFiles = function(fileSystem, dest, fileList,
  * This is method must be given a completion callback because the hterm
  * profiles need to be loaded asynchronously.
  *
- * @param {function(Object)} Callback to be invoked when export is complete.
- *   The callback will receive a plan js object representing the state of
- *   nassh preferences.  The object can be passed back to
+ * @param {function(Object)} onComplete Callback to be invoked when export
+ *   is complete. The callback will receive a plan js object representing
+ *   the state of nassh preferences.  The object can be passed back to
  *   nassh.importPreferences.
  */
 nassh.exportPreferences = function(onComplete) {
@@ -157,7 +160,7 @@ nassh.exportPreferences = function(onComplete) {
  *
  * @param {Object} prefsObject A preferences object created with
  *   nassh.exportPreferences.
- * @param {function()} opt_onComplete An optional callback to be invoked when
+ * @param {function()=} opt_onComplete An optional callback to be invoked when
  *   the import is complete.
  */
 nassh.importPreferences = function(prefsObject, opt_onComplete) {
@@ -195,6 +198,9 @@ nassh.openOptionsPage = function() {
     window.open('/html/nassh_preferences_editor.html');
 };
 
+/**
+ * Reload window.
+ */
 nassh.reloadWindow = function() {
   if (!nassh.v2) {
     document.location.hash = '';

@@ -31,10 +31,11 @@ nassh.External.sessionCounter_ = 0;
 /**
  * Performs SFTP mount.
  *
- * @param {{username: !string, hostname: !string, port: number=,
- *     identityFile: !string, knownHosts: !string, fileSystemId: !string,
- *     displayName: !string}} request Request to mount specified host.
- * @param {{id: !string}} sender chrome.runtime.MessageSender
+ * @param {{username:string, hostname:string, port:number,
+ *     identityFile:string, knownHosts:string, fileSystemId:string,
+ *     displayName:string}} request Request to mount specified host.
+ *     Port is optional.
+ * @param {{id: string}} sender chrome.runtime.MessageSender
  * @param {function(Object=)} sendResponse called to send response.
  */
 nassh.External.COMMANDS.mount = (request, sender, sendResponse) => {
@@ -77,6 +78,11 @@ nassh.External.COMMANDS.mount = (request, sender, sendResponse) => {
 /**
  * Invoked when external app/extension calls chrome.remote.sendMessage.
  * https://developer.chrome.com/apps/runtime#event-onMessageExternal.
+ *
+ * @param {!Object} request request.
+ * @param {!Object} sender sender.
+ * @param {function(!Object)} sendResponse callback.
+ * @return {boolean} return true to send response async.
  * @private
  */
 nassh.External.onMessageExternal_ = (request, sender, sendResponse) => {

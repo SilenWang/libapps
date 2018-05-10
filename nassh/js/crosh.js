@@ -7,8 +7,10 @@
 lib.rtdep('lib.f',
           'hterm');
 
-// CSP means that we can't kick off the initialization from the html file,
-// so we do it like this instead.
+/**
+ * CSP means that we can't kick off the initialization from the html file,
+ * so we do it like this instead.
+ */
 window.onload = function() {
   const qs = lib.f.parseQuery(document.location.search);
 
@@ -34,7 +36,7 @@ function Crosh(argv) {
   this.io = null;
   this.keyboard_ = null;
   this.pid_ = -1;
-};
+}
 
 /**
  * The extension id of "crosh_builtin", the version of crosh that ships with
@@ -75,8 +77,6 @@ Crosh.init = function() {
   console.log(nassh.msg(
       'CONSOLE_CROSH_OPTIONS_NOTICE',
       ['Ctrl-Shift-P', lib.f.getURL('/html/nassh_preferences_editor.html')]));
-
-  return true;
 };
 
 /**
@@ -105,7 +105,7 @@ Crosh.prototype.onProcessOutput_ = function(pid, type, text) {
     return;
   }
   this.io.print(text);
-}
+};
 
 /**
  * Start the crosh command.
@@ -158,6 +158,10 @@ Crosh.prototype.run = function() {
     chrome.terminalPrivate.openTerminalProcess(this.commandName, pidInit);
 };
 
+/**
+ * @param {!Event} e event
+ * @return {string} msg
+ */
 Crosh.prototype.onBeforeUnload_ = function(e) {
   // Note: This message doesn't seem to be shown by browsers.
   const msg = `Closing this tab will exit ${this.commandName}.`;
@@ -207,13 +211,13 @@ Crosh.prototype.close_ = function() {
       return;
     chrome.terminalPrivate.closeTerminalProcess(this.pid_);
     this.pid_ = -1;
-}
+};
 
 /**
  * Notify process about new terminal size.
  *
- * @param {string|integer} terminal width.
- * @param {string|integer} terminal height.
+ * @param {string|integer} width terminal width.
+ * @param {string|integer} height terminal height.
  */
 Crosh.prototype.onTerminalResize_ = function(width, height) {
   if (this.pid_ == -1)
@@ -234,6 +238,8 @@ Crosh.prototype.onTerminalResize_ = function(width, height) {
 
 /**
  * Exit the crosh command.
+ *
+ * @param {number} code exit code.
  */
 Crosh.prototype.exit = function(code) {
   this.close_();
