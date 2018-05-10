@@ -601,6 +601,30 @@
     },
     {
       "key": {
+        "uuid": "749f973e_97337cda",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-05-10T03:20:36Z",
+      "side": 1,
+      "message": "Thanks for explaining more :) Your second-to-last comment makes sense for a fixed sized array. But I\u0027m not sure how we would remove shift() if it\u0027s a variable sized array. The only option I can think of is to call array.splice outside the loop? Alternatively we could insert things at the start of the list and remove them from the end, but this just seems like it would move the O(n) operation to the insertion stage which doesn\u0027t seem strictly better?",
+      "parentUuid": "d3ef21aa_2101e94d",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 6
+      },
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e34b375f_f8cf24ef",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 6
