@@ -10,7 +10,7 @@ lib.rtdep('lib.Event');
  * The singleton app instance for the nassh packaged app, created by the
  * background page.
  */
-nassh.App = function(manifest) {
+nassh.App = function() {
   this.updateAvailable = false;
 
   this.onInit = new lib.Event();
@@ -74,8 +74,8 @@ nassh.App.prototype.omniboxOnInputStarted_ = function() {
  * Callback when the user changes the input at all.
  *
  * @param {string} text Current input in the omnibox.
- * @param {function} suggest Function for us to call to notify of our
- *     matches against the text.
+ * @param {function(!Array)} suggest Function for us to call to
+ *     notify of our matches against the text.
  */
 nassh.App.prototype.omniboxOnInputChanged_ = function(text, suggest) {
   var resultsUhp = [];
@@ -184,7 +184,7 @@ nassh.App.prototype.omniboxOnInputCancelled_ = function() {
 /**
  * Bind our callbacks to the omnibox.
  *
- * @param {object} omnibox The omnibox instance to bind to.
+ * @param {!Object} omnibox The omnibox instance to bind to.
  */
 nassh.App.prototype.installOmnibox = function(omnibox) {
   this.omnibox_ = omnibox;
@@ -209,13 +209,18 @@ nassh.App.prototype.installBrowserAction = function() {
 /**
  * Bind our callbacks to the runtime.
  *
- * @param {object} runtime The runtime instance to bind to.
+ * @param {!Object} runtime The runtime instance to bind to.
  */
 nassh.App.prototype.installHandlers = function(runtime) {
   runtime.onLaunched.addListener(this.onLaunched.bind(this));
   runtime.onRestarted.addListener(this.onLaunched.bind(this));
 };
 
+/**
+ * Called on launch.
+ *
+ * @param {!Event} e event.
+ */
 nassh.App.prototype.onLaunched = function(e) {
   const width = 900;
   const height = 600;
@@ -234,6 +239,11 @@ nassh.App.prototype.onLaunched = function(e) {
   }
 };
 
+/**
+ * Called when update available.
+ *
+ * @param {!Event} e event.
+ */
 nassh.App.prototype.onUpdateAvailable_ = function(e) {
   this.updateAvailable = true;
 

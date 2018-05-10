@@ -17,7 +17,7 @@ nassh.agent.messages = {};
  * @see https://tools.ietf.org/id/draft-miller-ssh-agent-00.html#rfc.section.5.1
  *
  * @readonly
- * @enum {!number}
+ * @enum {number}
  */
 nassh.agent.messages.Numbers = {
   AGENT_FAILURE: 5,
@@ -58,14 +58,12 @@ nassh.agent.messages.readers_ = {};
 nassh.agent.messages.read = function(message) {
   if (nassh.agent.messages.readers_.hasOwnProperty(message.type)) {
     try {
-      return nassh.agent.messages.readers_[message.type](message);
+      nassh.agent.messages.readers_[message.type](message);
     } catch (e) {
       console.error(e);
-      return null;
     }
   } else {
     console.warn(`messages.read: message number ${message.type} not supported`);
-    return null;
   }
 };
 
@@ -75,6 +73,7 @@ nassh.agent.messages.read = function(message) {
  *
  * @param {!nassh.agent.Message} message A message of type
  *     AGENTC_REQUEST_IDENTITIES.
+ * @return {!nassh.agent.Message} message.
  */
 nassh.agent.messages
     .readers_[nassh.agent.messages.Numbers.AGENTC_REQUEST_IDENTITIES] =
@@ -91,6 +90,7 @@ nassh.agent.messages
  * @see https://tools.ietf.org/id/draft-miller-ssh-agent-00.html#rfc.section.4.5
  *
  * @param {!nassh.agent.Message} message A message of type AGENTC_SIGN_REQUEST.
+ * @return {!nassh.agent.Message} message.
  */
 nassh.agent.messages
     .readers_[nassh.agent.messages.Numbers.AGENTC_SIGN_REQUEST] = function(
@@ -118,7 +118,7 @@ nassh.agent.messages.writers_ = {};
  *
  * @param {!nassh.agent.messages.Numbers} type
  * @param {...*} args Any number of arguments dictated by the type.
- * @returns {!nassh.agent.Message} A message of the given type encoding the
+ * @return {!nassh.agent.Message} A message of the given type encoding the
  *     supplied arguments.
  */
 nassh.agent.messages.write = function(type, ...args) {
@@ -148,7 +148,7 @@ nassh.agent.messages.write = function(type, ...args) {
  * @see https://tools.ietf.org/id/draft-miller-ssh-agent-00.html#rfc.section.4.4
  *
  * @param {!Array<!Identity>} identities An array of SSH identities.
- * @returns {!nassh.agent.Message}
+ * @return {!nassh.agent.Message}
  */
 nassh.agent.messages
     .writers_[nassh.agent.messages.Numbers.AGENT_IDENTITIES_ANSWER] = function(
@@ -168,7 +168,7 @@ nassh.agent.messages
  * @see https://tools.ietf.org/id/draft-miller-ssh-agent-00.html#rfc.section.4.5
  *
  * @param {!Uint8Array} signature The computed signature.
- * @returns {!nassh.agent.Message}
+ * @return {!nassh.agent.Message}
  */
 nassh.agent.messages
     .writers_[nassh.agent.messages.Numbers.AGENT_SIGN_RESPONSE] = function(
@@ -183,7 +183,7 @@ nassh.agent.messages
  * Types of SSH identity key blobs.
  *
  * @readonly
- * @enum {!number}
+ * @enum {number}
  */
 nassh.agent.messages.KeyBlobTypes = {
   SSH_RSA: 1,
@@ -201,9 +201,9 @@ nassh.agent.messages.keyBlobGenerators_ = {};
 /**
  * Generate a key blob of a given type.
  *
- * @param {!nassh.agent.messages.KeyBlobTypes} type
+ * @param {!nassh.agent.messages.KeyBlobTypes} keyBlobType type.
  * @param {...*} args Any number of arguments dictated by the key blob type.
- * @returns {!Uint8Array} A key blob for use in the SSH agent protocol.
+ * @return {!Uint8Array} A key blob for use in the SSH agent protocol.
  */
 nassh.agent.messages.generateKeyBlob = function(keyBlobType, ...args) {
   if (nassh.agent.messages.keyBlobGenerators_.hasOwnProperty(keyBlobType)) {
@@ -219,7 +219,7 @@ nassh.agent.messages.generateKeyBlob = function(keyBlobType, ...args) {
  * @see https://tools.ietf.org/html/rfc4251#section-5
  *
  * @param {!Uint8Array} bytes Raw bytes of an unsigned integer.
- * @returns {!Uint8Array} Wire encoding of an mpint
+ * @return {!Uint8Array} Wire encoding of an mpint
  */
 nassh.agent.messages.encodeUnsignedMpint = function(bytes) {
   let mpint = new Uint8Array(bytes);
@@ -247,7 +247,7 @@ nassh.agent.messages.encodeUnsignedMpint = function(bytes) {
  *     (big endian).
  * @param {!Uint8Array} modulus The modulus as an unsigned integer (big
  *     endian).
- * @returns {!Uint8Array} A key blob for use in the SSH agent protocol.
+ * @return {!Uint8Array} A key blob for use in the SSH agent protocol.
  */
 nassh.agent.messages
     .keyBlobGenerators_[nassh.agent.messages.KeyBlobTypes.SSH_RSA] = function(
@@ -263,6 +263,6 @@ nassh.agent.messages
       new Uint8Array(lib.array.uint32ToArrayBigEndian(exponentMpint.length)),
       exponentMpint,
       new Uint8Array(lib.array.uint32ToArrayBigEndian(modulusMpint.length)),
-      modulusMpint,
+      modulusMpint
   );
 };

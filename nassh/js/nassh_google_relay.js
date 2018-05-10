@@ -68,6 +68,14 @@ lib.rtdep('lib.f');
  * 6. Writes are queued up and sent to /write.
  */
 
+/**
+ *
+ * @param {hterm.Terminal.IO} io io.
+ * @param {string} optionString option string.
+ * @param {string} relayLocation relay location.
+ * @param {Storage} relayStorage relay storage.
+ * @constructor
+ */
 nassh.GoogleRelay = function(io, optionString, relayLocation, relayStorage) {
   this.io = io;
   this.options = nassh.GoogleRelay.parseOptionString(optionString);
@@ -84,6 +92,12 @@ nassh.GoogleRelay = function(io, optionString, relayLocation, relayStorage) {
   this.storage = relayStorage;
 };
 
+/**
+ * Parse option string.
+ *
+ * @param {string} optionString option string.
+ * @return {!Object} rv.
+ */
 nassh.GoogleRelay.parseOptionString = function(optionString) {
   var rv = {};
 
@@ -156,6 +170,8 @@ nassh.GoogleRelay.parseOptionString.validOptions_ = [
 
 /**
  * Returns the pattern for the cookie server URL.
+ *
+ * @return {string} template.
  */
 nassh.GoogleRelay.prototype.cookieServerPattern = function() {
   var template = '%(protocol)://%(host):%(port)/cookie' +
@@ -175,6 +191,11 @@ nassh.GoogleRelay.prototype.cookieServerPattern = function() {
 nassh.GoogleRelay.prototype.relayServerPattern =
     '%(protocol)://%(host):%(port)/';
 
+/**
+ * Redirect.
+ *
+ * @param {string=} opt_resumePath resume path.
+ */
 nassh.GoogleRelay.prototype.redirect = function(opt_resumePath) {
   var resumePath = opt_resumePath ||
     this.location.href.substr(this.location.origin.length);
@@ -201,6 +222,9 @@ nassh.GoogleRelay.prototype.redirect = function(opt_resumePath) {
  * will redirect to the cookie server and return false.
  *
  * If we have just come back from the cookie server, then we'll return true.
+ *
+ * @param {string=} opt_resumePath resume path.
+ * @return {boolean} if we have just come back from the cookie server.
  */
 nassh.GoogleRelay.prototype.init = function(opt_resumePath) {
   var resumePath = opt_resumePath ||
@@ -279,6 +303,13 @@ nassh.GoogleRelay.prototype.init = function(opt_resumePath) {
 /**
  * Return an nassh.Stream object that will handle the socket stream
  * for this relay.
+ *
+ * @param {string} fd fd.
+ * @param {string} host host.
+ * @param {integer|string} port port.
+ * @param {nassh.StreamSet} streams streams.
+ * @param {function()} onOpen called on open.
+ * @return {nassh.Stream} stream.
  */
 nassh.GoogleRelay.prototype.openSocket = function(fd, host, port, streams,
                                                   onOpen) {

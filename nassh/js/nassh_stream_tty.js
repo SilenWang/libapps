@@ -28,6 +28,8 @@ nassh.InputBuffer = function() {
  * Write data to the input buffer.
  *
  * This may call callbacks for pending readers.
+ *
+ * @param {string} data data
  */
 nassh.InputBuffer.prototype.write = function(data) {
   var wasAvailable = this.data_.length != 0;
@@ -69,6 +71,9 @@ nassh.InputBuffer.prototype.write = function(data) {
  * This only happens if there is no data available in the buffer. If there is
  * not enough data available, onRead is called with all of the data in the
  * buffer.
+ *
+ * @param {number} size size
+ * @param {function(string)} onRead called on read
  */
 nassh.InputBuffer.prototype.read = function(size, onRead) {
   var avail = this.data_.length;
@@ -101,14 +106,22 @@ nassh.InputBuffer.prototype.read = function(size, onRead) {
  * This stream allows reads (from an nassh.InputBuffer) and writes (to a
  * hterm.Terminal.IO). It is used for /dev/tty, as well as stdin, stdout and
  * stderr when they are reading from/writing to a terminal.
+ *
+ * @param {string} fd fd
  */
-nassh.Stream.Tty = function(fd, info) {
+nassh.Stream.Tty = function(fd) {
   nassh.Stream.apply(this, [fd]);
 };
 
 nassh.Stream.Tty.prototype = Object.create(nassh.Stream.prototype);
 nassh.Stream.Tty.constructor = nassh.Stream.Tty;
 
+/**
+ * Async open.
+ *
+ * @param {!Object} info info
+ * @param {function(boolean)} onOpen called on open
+ */
 nassh.Stream.Tty.prototype.asyncOpen_ = function(info, onOpen) {
   this.allowRead_ = info.allowRead;
   this.allowWrite_ = info.allowWrite;
@@ -119,6 +132,12 @@ nassh.Stream.Tty.prototype.asyncOpen_ = function(info, onOpen) {
   setTimeout(function() { onOpen(true); }, 0);
 };
 
+/**
+ * Async read
+ *
+ * @param {number} size size
+ * @param {function(string)} onRead called on read
+ */
 nassh.Stream.Tty.prototype.asyncRead = function(size, onRead) {
   if (!this.open)
     throw nassh.Stream.ERR_STREAM_CLOSED;
@@ -137,6 +156,12 @@ nassh.Stream.Tty.prototype.asyncRead = function(size, onRead) {
   });
 };
 
+/**
+ * Async write.
+ *
+ * @param {string} data data
+ * @param {function(number)} onSuccess called on success
+ */
 nassh.Stream.Tty.prototype.asyncWrite = function(data, onSuccess) {
   if (!this.open)
     throw nassh.Stream.ERR_STREAM_CLOSED;

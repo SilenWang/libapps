@@ -8,6 +8,8 @@
  * This is nassh as a lib.wam.fs.Executable.
  *
  * It's connected to the nassh filesystem in nassh_commands.js.
+ *
+ * @param {!Object} executeContext execution context.
  */
 nassh.Nassh = function(executeContext) {
   this.executeContext = executeContext;
@@ -60,6 +62,8 @@ nassh.Nassh = function(executeContext) {
  * Invoked from nassh.Commands.on['nassh'].
  *
  * This is the entrypoint when invoked as an executable.
+ *
+ * @param {!Object} executeContext execution context.
  */
 nassh.Nassh.main = function(executeContext) {
   var session = new nassh.Nassh(executeContext);
@@ -76,7 +80,7 @@ nassh.Nassh.STDERR = 2;
 /**
  * Perform final cleanup when it's time to exit this nassh session.
  */
-nassh.Nassh.prototype.exit = function(name, arg) {
+nassh.Nassh.prototype.exit = function() {
   if (this.plugin_) {
     this.plugin_.parentNode.removeChild(this.plugin_);
     this.plugin_ = null;
@@ -90,14 +94,29 @@ nassh.Nassh.prototype.start = function() {
   this.sendToPlugin_('startSession', [this.argv]);
 };
 
+/**
+ * println.
+ * @param {string} str string to pring.
+ * @param {function()=} opt_onAck optional ack.
+ */
 nassh.Nassh.prototype.print = function(str, opt_onAck) {
   this.executeContext.stdout(str, opt_onAck);
 };
 
-nassh.Nassh.prototype.println = function(str, opt_onAck) {
+/**
+ * println.
+ *
+ * @param {string} str string to pring.
+ */
+nassh.Nassh.prototype.println = function(str) {
   this.executeContext.stdout(str + '\n');
 };
 
+/**
+ * Init plugin.
+ *
+ * @param {function()} onComplete called on completion.
+ */
 nassh.Nassh.prototype.initPlugin_ = function(onComplete) {
   this.print(nassh.msg('PLUGIN_LOADING'));
 
@@ -115,8 +134,8 @@ nassh.Nassh.prototype.initPlugin_ = function(onComplete) {
     var msg = JSON.parse(e.data);
     msg.argv = msg.arguments;
 
-    if (msg.name in this.onPlugin_) {
-      this.onPlugin_[msg.name].apply(this, msg.arguments);
+    if (msg.name in nassh.Nassh.onPlugin_) {
+      nassh.Nassh.onPlugin_[msg.name].apply(this, msg.arguments);
     } else {
       console.log('Unknown message from plugin: ' + JSON.stringify(msg));
     }
@@ -138,7 +157,7 @@ nassh.Nassh.prototype.initPlugin_ = function(onComplete) {
  * Send a message to the nassh plugin.
  *
  * @param {string} name The name of the message to send.
- * @param {Array} arguments The message arguments.
+ * @param {Array} args The message arguments.
  */
 nassh.Nassh.prototype.sendToPlugin_ = function(name, args) {
   var str = JSON.stringify({name: name, arguments: args});
@@ -146,6 +165,12 @@ nassh.Nassh.prototype.sendToPlugin_ = function(name, args) {
   this.plugin_.postMessage(str);
 };
 
+/**
+ * On execute close.
+ *
+ * @param {string} reason reason.
+ * @param {string} value value.
+ */
 nassh.Nassh.prototype.onExecuteClose_ = function(reason, value) {
   if (this.plugin_) {
     this.plugin_.parentNode.removeChild(this.plugin_);
@@ -155,6 +180,8 @@ nassh.Nassh.prototype.onExecuteClose_ = function(reason, value) {
 
 /**
  * Hooked up to the onInput event of the message that started nassh.
+ *
+ * @param {string} value value.
  */
 nassh.Nassh.prototype.onStdIn_ = function(value) {
   if (typeof value != 'string')
@@ -163,6 +190,9 @@ nassh.Nassh.prototype.onStdIn_ = function(value) {
   this.sendToPlugin_('onRead', [nassh.Nassh.STDIN, btoa(value)]);
 };
 
+/**
+ * On TTY change.
+ */
 nassh.Nassh.prototype.onTTYChange_ = function() {
   var tty = this.executeContext.getTTY();
   this.sendToPlugin_('onResize', [Number(tty.columns), Number(tty.rows)]);
@@ -171,19 +201,23 @@ nassh.Nassh.prototype.onTTYChange_ = function() {
 /**
  * Plugin message handlers.
  */
-nassh.Nassh.prototype.onPlugin_ = {};
+nassh.Nassh.onPlugin_ = {};
 
 /**
  * Log a message from the plugin.
+ *
+ * @param {string} str message.
  */
-nassh.Nassh.prototype.onPlugin_.printLog = function(str) {
+nassh.Nassh.onPlugin_.printLog = function(str) {
   console.log('plugin log: ' + str);
 };
 
 /**
  * Plugin has exited.
+ *
+ * @param {number} code code.
  */
-nassh.Nassh.prototype.onPlugin_.exit = function(code) {
+nassh.Nassh.onPlugin_.exit = function(code) {
   console.log('plugin exit: ' + code);
   this.sendToPlugin_('onExitAcknowledge', []);
   this.executeContext.closeOk(code);
@@ -194,8 +228,11 @@ nassh.Nassh.prototype.onPlugin_.exit = function(code) {
  *
  * This is only used for stdout/stderr.  It used to be used as a conduit to
  * the HTML5 filesystem, but now NaCl can get there directly.
+ *
+ * @param {string} fd fd.
+ * @param {string} data data.
  */
-nassh.Nassh.prototype.onPlugin_.write = function(fd, data) {
+nassh.Nassh.onPlugin_.write = function(fd, data) {
   if (fd != nassh.Nassh.STDOUT && fd != nassh.Nassh.STDERR) {
     console.warn('Attempt to write to unknown fd: ' + fd);
     return;
@@ -219,8 +256,11 @@ nassh.Nassh.prototype.onPlugin_.write = function(fd, data) {
  * This isn't necessary any more, though the NaCl plugin does seem to call it
  * a few times at startup with fd=0, size=1.  It can be safely ignored in
  * those cases.
+ *
+ * @param {string} fd fd.
+ * @param {number} size size.
  */
-nassh.Nassh.prototype.onPlugin_.read = function(fd, size) {
+nassh.Nassh.onPlugin_.read = function(fd, size) {
   if (fd == nassh.Nassh.STDIN && size == 1)
     return;
 

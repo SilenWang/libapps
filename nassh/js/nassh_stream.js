@@ -12,6 +12,9 @@
 
 /**
  * Base class for streams required by the plugin.
+ *
+ * @param {number} fd fd
+ * @param {string} path path
  */
 nassh.Stream = function(fd, path) {
   this.fd_ = fd;
@@ -32,8 +35,8 @@ nassh.Stream.ERR_STREAM_CANT_WRITE = 'Stream has no write permission';
 /**
  * Convert binary byte array into base64 ascii.
  *
- * @param {!Array<!number>} b An array of bytes.
- * @return {!string} The base64 encoding of the byte array.
+ * @param {!Array<number>} b An array of bytes.
+ * @return {string} The base64 encoding of the byte array.
  */
 nassh.Stream.binaryToAscii = function(b) {
   return btoa(b.map((byte) => String.fromCharCode(byte)).join(''));
@@ -42,8 +45,8 @@ nassh.Stream.binaryToAscii = function(b) {
 /**
  * Convert ascii base64 into binary byte array.
  *
- * @param {!string} a A base64-encoded string.
- * @return {!Array<!number>} The array of byte values encoded in the string.
+ * @param {string} a A base64-encoded string.
+ * @return {!Array<number>} The array of byte values encoded in the string.
  */
 nassh.Stream.asciiToBinary = function(a) {
   return Array.prototype.map.call(atob(a), (char) => char.charCodeAt(0));
@@ -51,6 +54,9 @@ nassh.Stream.asciiToBinary = function(a) {
 
 /**
  * Open a stream, calling back when complete.
+ *
+ * @param {string} path path
+ * @param {function(boolean)} onOpen called on open
  */
 nassh.Stream.prototype.asyncOpen_ = function(path, onOpen) {
   setTimeout(function() { onOpen(false); }, 0);
@@ -62,6 +68,9 @@ nassh.Stream.prototype.asyncOpen_ = function(path, onOpen) {
  * The default implementation does not actually send data to the client, but
  * assumes that it is instead pushed to the client using the
  * onDataAvailable event.
+ *
+ * @param {number} size size
+ * @param {function(string)} onRead called on read
  */
 nassh.Stream.prototype.asyncRead = function(size, onRead) {
   if (this.onDataAvailable === undefined)
@@ -72,6 +81,9 @@ nassh.Stream.prototype.asyncRead = function(size, onRead) {
 
 /**
  * Write to a stream.
+ *
+ * @param {string} data data
+ * @param {function()} onSuccess called on success
  */
 nassh.Stream.prototype.asyncWrite = function(data, onSuccess) {
   throw nassh.Stream.ERR_NOT_IMPLEMENTED;
@@ -79,6 +91,8 @@ nassh.Stream.prototype.asyncWrite = function(data, onSuccess) {
 
 /**
  * Close a stream.
+ *
+ * @param {string} reason reason
  */
 nassh.Stream.prototype.close = function(reason) {
   if (this.onClose)
@@ -87,6 +101,8 @@ nassh.Stream.prototype.close = function(reason) {
 
 /**
  * Set a new IO for the stream.
+ *
+ * @param {!hterm.Terminal.IO} io io
  */
 nassh.Stream.prototype.setIo = function(io) {
   this.io_ = io;
@@ -96,6 +112,8 @@ nassh.Stream.prototype.setIo = function(io) {
  * The /dev/random stream.
  *
  * This special case stream just returns random bytes when read.
+ *
+ * @param {string} fd fd
  */
 nassh.Stream.Random = function(fd) {
   nassh.Stream.apply(this, [fd]);
@@ -104,11 +122,23 @@ nassh.Stream.Random = function(fd) {
 nassh.Stream.Random.prototype = Object.create(nassh.Stream.prototype);
 nassh.Stream.Random.constructor = nassh.Stream.Random;
 
+/**
+ * Async open.
+ *
+ * @param {string} path path
+ * @param {function(boolean)} onOpen called on open
+ */
 nassh.Stream.Random.prototype.asyncOpen_ = function(path, onOpen) {
   this.path = path;
   setTimeout(function() { onOpen(true); }, 0);
 };
 
+/**
+ * Async read.
+ *
+ * @param {number} size size
+ * @param {function(!Array<number>)} onRead called on read
+ */
 nassh.Stream.Random.prototype.asyncRead = function(size, onRead) {
   if (!this.open)
     throw nassh.Stream.ERR_STREAM_CLOSED;

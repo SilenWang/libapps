@@ -24,6 +24,8 @@ nassh.sftp.packets.StatusCodes = {
 /**
  * SFTP Status Packet containing the request id, status codes, status message
  * and language.
+ *
+ * @param {!nassh.sftp.Packet} packet packet
  */
 nassh.sftp.packets.StatusPacket = function(packet) {
   this.requestId = packet.getUint32();
@@ -34,6 +36,8 @@ nassh.sftp.packets.StatusPacket = function(packet) {
 
 /**
  * SFTP Data Packet containing the request id and associated data.
+ *
+ * @param {!nassh.sftp.Packet} packet packet
  */
 nassh.sftp.packets.DataPacket = function(packet) {
   this.requestId = packet.getUint32();
@@ -42,6 +46,8 @@ nassh.sftp.packets.DataPacket = function(packet) {
 
 /**
  * SFTP Handle Packet containing the request id and a file handle.
+ *
+ * @param {!nassh.sftp.Packet} packet packet
  */
 nassh.sftp.packets.HandlePacket = function(packet) {
   this.requestId = packet.getUint32();
@@ -51,6 +57,8 @@ nassh.sftp.packets.HandlePacket = function(packet) {
 /**
  * SFTP Name Packet containing the request id, file count and an array of file
  * attributes.
+ *
+ * @param {!nassh.sftp.Packet} packet packet
  */
 nassh.sftp.packets.NamePacket = function(packet) {
   this.requestId = packet.getUint32();
@@ -72,6 +80,8 @@ nassh.sftp.packets.NamePacket = function(packet) {
 
 /**
  * SFTP Attrs Packet containing the request id and a file's attributes.
+ *
+ * @param {!nassh.sftp.Packet} packet packet
  */
 nassh.sftp.packets.AttrsPacket = function(packet) {
   this.requestId = packet.getUint32();
@@ -81,6 +91,8 @@ nassh.sftp.packets.AttrsPacket = function(packet) {
 /**
  * Unknown Packet containing the request id (potentially garbage) and associated
  * data (also potentially garbage).
+ *
+ * @param {!nassh.sftp.Packet} packet packet
  */
 nassh.sftp.packets.UnknownPacket = function(packet) {
   this.requestId = packet.getUint32();
@@ -131,7 +143,7 @@ nassh.sftp.packets.PermissionBits = {
  *
  * The output will look similar to `ls -l`.  e.g. "drwxr-xr-x".
  *
- * @param {integer} bits The permission bits to convert.
+ * @param {number} bits The permission bits to convert.
  * @return {string} The short `ls -l`-like summary.
  */
 nassh.sftp.packets.bitsToUnixModeLine = function(bits) {
@@ -174,6 +186,9 @@ nassh.sftp.packets.bitsToUnixModeLine = function(bits) {
 
 /**
  * Given a packet (at the correct offset), will read one file's attributes.
+ *
+ * @param {!nassh.sftp.Packet} packet packet
+ * @return {!Object} attrs
  */
 nassh.sftp.packets.getFileAttrs = function(packet) {
   var attrs = {};
@@ -213,6 +228,9 @@ nassh.sftp.packets.getFileAttrs = function(packet) {
 
 /**
  * Serialize an attribute object back into a packet.
+ *
+ * @param {!nassh.sftp.Packet} packet packet
+ * @param {!Object} attrs attrs
  */
 nassh.sftp.packets.setFileAttrs = function(packet, attrs) {
   // We only add fields we know how to handle.
@@ -245,7 +263,7 @@ nassh.sftp.packets.setFileAttrs = function(packet, attrs) {
  * Typically used in conjunction with AttrsPacket and the last_accessed &
  * last_modified fields.  This is the same thing as "UNIX time".
  *
- * @param {integer} epoch The epoch time to convert.
+ * @param {number} epoch The epoch time to convert.
  * @return {Date} A standard Date object.
  */
 nassh.sftp.packets.epochToLocal = function(epoch) {

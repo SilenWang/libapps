@@ -6,8 +6,10 @@
 
 lib.rtdep('lib.f', 'hterm');
 
-// CSP means that we can't kick off the initialization from the html file,
-// so we do it like this instead.
+/**
+ * CSP means that we can't kick off the initialization from the html file,
+ * so we do it like this instead.
+ */
 window.onload = function() {
   var app;
 
