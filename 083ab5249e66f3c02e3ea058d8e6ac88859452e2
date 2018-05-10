@@ -225,6 +225,30 @@
     },
     {
       "key": {
+        "uuid": "9bb9b3d9_570be542",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "we aim for Chromium style.  a lot of the JSDoc stuff predates that though and is slowly moving over.\n\nhttps://chromium.googlesource.com/apps/libapps/+/master/HACK.md#coding-style",
+      "parentUuid": "3f08a377_494358ac",
+      "range": {
+        "startLine": 32,
+        "startChar": 34,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ee5c782_733274ec",
         "filename": "hterm/js/hterm_accessibility_reader.js",
         "patchSetId": 6
@@ -257,6 +281,24 @@
       "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbd09856_95a0de3d",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "i found \"when to next add\" hard to parse at first, but i got it after a few tries",
+      "parentUuid": "a81fa3ba_1550842b",
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -689,6 +731,24 @@
       "side": 1,
       "message": "We\u0027re planning to hide the element for the screen reader anyway, so it acts more as a cache than anything else. The actual \u003cx-screen\u003e will be used for navigating through history.",
       "parentUuid": "7fbc7756_bd8ccb48",
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "772bb10a_cbeb5f15",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 2111,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "i was thinking more in terms of house keeping ... normally \"clear\" will throw away all data in the dom/etc... so there\u0027s nothing left to inspect or otherwise bloat\n\nthere\u0027s a bit of code in addToLiveRegion_ already that is effectively a clear right ?  so you could pull it out into a dedicated API func.",
+      "parentUuid": "21cec1e8_32266743",
       "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

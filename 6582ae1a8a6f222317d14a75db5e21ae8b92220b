@@ -1,0 +1,402 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1db25d1_0fae7a5d",
+        "filename": "hterm/doc/hack.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "no * here.  see hterm_text_attributes below as an example.",
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b68d1b1_6ef7ae2a",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "for jsdoc comments, we\u0027ve been trying to use the style:\n\n /**\n  * One line description/overview for a quick glance.\n  *\n  * Longer multiline description.\n  *\n  * \u003cjsdoc tags\u003e\n  */",
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d754218_83f6923c",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "should use /**...*/ jsdoc style comments for these constants",
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "754dc567_fec3265d",
+        "filename": "hterm/js/hterm_accessibility_reader_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "delete this blank line",
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb2f8afe_33f703e9",
+        "filename": "hterm/js/hterm_accessibility_reader_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be 4 space hanging indent ?",
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa82ba7c_7860803f",
+        "filename": "hterm/js/hterm_accessibility_reader_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "we use `const document \u003d cx.window.document;` in other tests",
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf82031a_ba9960f1",
+        "filename": "hterm/js/hterm_accessibility_reader_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "for brevity, how about using a11y in these test strings ?",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 18
+      },
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c518d0d_afc041a0",
+        "filename": "hterm/js/hterm_accessibility_reader_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "`const`",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 5
+      },
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdb070b3_9ec13260",
+        "filename": "hterm/js/hterm_accessibility_reader_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "use an arrow func instead of binding this\n\n const observer \u003d new MutationObserver(() \u003d\u003e {\n   ...\n });",
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3242c44e_2006db12",
+        "filename": "hterm/js/hterm_accessibility_reader_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "i\u0027ve found you can really stress the flakiness part by focusing a window other than the chrome window running the test, or creating a new tab and letting the test run in the bg.  chrome will deprioritize the JS code heavily.",
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "322f52df_e0ab8822",
+        "filename": "hterm/js/hterm_accessibility_reader_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "use arrow funcs to avoid binding this\n\n const checkFirstAnnounce \u003d {} \u003d\u003e {",
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6954a25_ab6f6283",
+        "filename": "hterm/js/hterm_accessibility_reader_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8d11c1d_8ce569ad",
+        "filename": "hterm/js/hterm_accessibility_reader_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "`const`",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 5
+      },
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83ab2c9c_8d938324",
+        "filename": "hterm/js/hterm_accessibility_reader_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "`const`",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 5
+      },
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "189ffa25_122c15b0",
+        "filename": "hterm/js/hterm_accessibility_reader_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "use an arrow func",
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a053ab3_82b79bce",
+        "filename": "hterm/js/hterm_accessibility_reader_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "const",
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53592141_621fc5d2",
+        "filename": "hterm/js/hterm_accessibility_reader_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "arrow funcs",
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6e53c35_d17187db",
+        "filename": "hterm/js/hterm_accessibility_reader_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "const",
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03d48d83_18bd7df8",
+        "filename": "hterm/js/hterm_accessibility_reader_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "arrow funcs",
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96a8252d_8c4c3055",
+        "filename": "hterm/js/hterm_accessibility_reader_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "const",
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c3e1a4d_2e287139",
+        "filename": "hterm/js/hterm_accessibility_reader_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "const",
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "768b34a3_0ce65c57",
+        "filename": "hterm/js/hterm_accessibility_reader_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-10T03:41:07Z",
+      "side": 1,
+      "message": "arrow funcs",
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
