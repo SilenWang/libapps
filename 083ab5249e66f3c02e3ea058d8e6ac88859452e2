@@ -667,6 +667,30 @@
     },
     {
       "key": {
+        "uuid": "59a71076_e0dd1b5d",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001986
+      },
+      "writtenOn": "2018-05-10T13:47:51Z",
+      "side": 1,
+      "message": "I was thinking the fixed buffer (which would mean a cap on the max buffer size) and tracking the current index.\n\nAlternatively, how about just merging all strings and adding it all to the live region as one node? It seems like the two major performance concerns are DOM manipulation and this O(n^2) path. The DOM manipulation probably has the larger amount of absolute wall time as it involves IPC calls under the hood.\n\nChromeVox already preprocesses text and spllits strings on punctuation before passing off to text to speech, so having one node with a large amount of text seems better than having lots of smaller nodes with relatively small amount of text.",
+      "parentUuid": "749f973e_97337cda",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 6
+      },
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e34b375f_f8cf24ef",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 6
