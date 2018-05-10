@@ -577,6 +577,30 @@
     },
     {
       "key": {
+        "uuid": "d3ef21aa_2101e94d",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001986
+      },
+      "writtenOn": "2018-05-10T02:52:31Z",
+      "side": 1,
+      "message": "One more note. I was thinking that the queue would just drop any text beyond 100, but that\u0027s not the current intent. Please remove the use of shift and I think we\u0027re good to go here.",
+      "parentUuid": "f720a1be_c488b489",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 6
+      },
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e34b375f_f8cf24ef",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 6
