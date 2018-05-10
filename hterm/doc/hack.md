@@ -145,6 +145,8 @@ The vast majority of the code here lives under [js/].
     keyboard key names and actions).
 
 * Supplementary modules
+  * [hterm_accessibility_reader.js]: Code related to rendering terminal output
+  * for a screen reader.
   * [hterm_options.js]: Internal runtime settings for the `Terminal` object.
   * [hterm_preference_manager.js]: Manager for user preferences.
   * [hterm_pubsub.js]: Helper for managing custom events.
