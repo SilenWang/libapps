@@ -715,6 +715,30 @@
     },
     {
       "key": {
+        "uuid": "efc4f555_3887366a",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001986
+      },
+      "writtenOn": "2018-05-11T16:51:41Z",
+      "side": 1,
+      "message": "I\u0027m fine with a followup change, but I think we\u0027re making this overly complicated.\n\nWhat I imagined and I know this might not have been the way the prototype we passed back and forth worked is something like:\nthis.liveRegion_.textContent \u003d this.queue_.join(\u0027 \u0027);\nthis.queue_ \u003d [];\n\nand remove all of the supporting logic to shift, keep track of the max added, set timeout for processing the queue, etc.",
+      "parentUuid": "d271220f_0c4bd846",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 6
+      },
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e34b375f_f8cf24ef",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 6
