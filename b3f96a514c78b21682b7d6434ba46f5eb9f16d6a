@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d54cfe2_2daff01f",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-11T08:49:16Z",
+      "side": 1,
+      "message": "should be four space indent right ?",
+      "revId": "b3f96a514c78b21682b7d6434ba46f5eb9f16d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b82b3e7_2b987618",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-11T08:49:16Z",
+      "side": 1,
+      "message": "semi-colon",
+      "revId": "b3f96a514c78b21682b7d6434ba46f5eb9f16d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97300394_e7f71b56",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-11T08:49:16Z",
+      "side": 1,
+      "message": "can you adjust all the jsdoc styles as suggested earlier ?",
+      "revId": "b3f96a514c78b21682b7d6434ba46f5eb9f16d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40d0d3d2_756955d2",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-11T08:49:16Z",
+      "side": 1,
+      "message": "i think this you have to unwrap both since hanging indent would say to indent to the ( rather than 4 spaces",
+      "revId": "b3f96a514c78b21682b7d6434ba46f5eb9f16d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ef9b6cf_704473d5",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 2291,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-11T08:49:16Z",
+      "side": 1,
+      "message": "missing semi-colon",
+      "revId": "b3f96a514c78b21682b7d6434ba46f5eb9f16d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

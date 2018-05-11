@@ -411,6 +411,24 @@
     },
     {
       "key": {
+        "uuid": "50fe24f2_91044f02",
+        "filename": "hterm/js/hterm_accessibility_reader_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-11T08:49:16Z",
+      "side": 1,
+      "message": "iirc, the requestTime is an upper bounds, not a lower, so it\u0027s not like requesting longer would take that long once the test fires+passes",
+      "parentUuid": "4e194f98_d6da02d1",
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "322f52df_e0ab8822",
         "filename": "hterm/js/hterm_accessibility_reader_tests.js",
         "patchSetId": 12
@@ -639,6 +657,24 @@
       "side": 1,
       "message": "Closure told me off for doing this so I avoided it :) Apparently the increment counts as an assignment to the variable.",
       "parentUuid": "7a053ab3_82b79bce",
+      "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f4324da_2ab67567",
+        "filename": "hterm/js/hterm_accessibility_reader_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-11T08:49:16Z",
+      "side": 1,
+      "message": "hmm ok, i might have been confusing loop styles with a for-in/for-each",
+      "parentUuid": "8f8d6717_19c061bf",
       "revId": "6582ae1a8a6f222317d14a75db5e21ae8b92220b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
