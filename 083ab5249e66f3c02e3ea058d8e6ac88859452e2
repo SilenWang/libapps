@@ -691,6 +691,30 @@
     },
     {
       "key": {
+        "uuid": "d271220f_0c4bd846",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-05-11T07:22:42Z",
+      "side": 1,
+      "message": "I agree with merging however this CL is quite large already and I was thinking to do it in a followup. Does that sound reasonable? \n\nSpecifically I think we can try to be clever about how we merge. Breaking single lines across \u003cp\u003e tags introduces an extra delay in the middle of the line, so we should try to avoid that when possible. But generally I agree we want to merge everything else.",
+      "parentUuid": "59a71076_e0dd1b5d",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 6
+      },
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e34b375f_f8cf24ef",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 6
