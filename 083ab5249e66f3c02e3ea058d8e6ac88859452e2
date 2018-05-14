@@ -739,6 +739,30 @@
     },
     {
       "key": {
+        "uuid": "42098215_77ac3030",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-05-14T01:34:37Z",
+      "side": 1,
+      "message": "I suspect you\u0027re right that we can make some performance improvements by merging strings. However I also I suspect the max added/setTimeout stuff will still be necessary for large amounts of output to avoid hanging the renderer. I\u0027m happy to experiment and then perhaps we can meet and iterate on it in a followup?\n\nBecause we\u0027re on a tight deadline I would prefer to land this and I\u0027m happy to make any simplifications necessary after discussing, if that seems ok :) Thanks",
+      "parentUuid": "efc4f555_3887366a",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 6
+      },
+      "revId": "083ab5249e66f3c02e3ea058d8e6ac88859452e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e34b375f_f8cf24ef",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 6

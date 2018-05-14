@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "807e8f8f_2cab2fc6",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-05-14T01:34:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d54cfe2_2daff01f",
+      "revId": "b3f96a514c78b21682b7d6434ba46f5eb9f16d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b82b3e7_2b987618",
         "filename": "hterm/js/hterm_accessibility_reader.js",
         "patchSetId": 14
@@ -33,6 +51,24 @@
       "revId": "b3f96a514c78b21682b7d6434ba46f5eb9f16d6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdcc441b_c76e8450",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-05-14T01:34:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b82b3e7_2b987618",
+      "revId": "b3f96a514c78b21682b7d6434ba46f5eb9f16d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "28660118_69d9906d",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-05-14T01:34:37Z",
+      "side": 1,
+      "message": "Done, sorry I didn\u0027t realize this was for all jsdoc comments. Should it apply to the constants defined above, as well as in the _test files?",
+      "parentUuid": "97300394_e7f71b56",
+      "revId": "b3f96a514c78b21682b7d6434ba46f5eb9f16d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40d0d3d2_756955d2",
         "filename": "hterm/js/hterm_accessibility_reader.js",
         "patchSetId": 14
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "cbea30bf_58c447f7",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-05-14T01:34:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40d0d3d2_756955d2",
+      "revId": "b3f96a514c78b21682b7d6434ba46f5eb9f16d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ef9b6cf_704473d5",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 14
@@ -84,6 +156,24 @@
       "revId": "b3f96a514c78b21682b7d6434ba46f5eb9f16d6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ee4ebe6_abb4a4db",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 2291,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-05-14T01:34:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ef9b6cf_704473d5",
+      "revId": "b3f96a514c78b21682b7d6434ba46f5eb9f16d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
