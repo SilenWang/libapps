@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "4c3c65c7_7a5ca09b",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-14T17:29:48Z",
+      "side": 1,
+      "message": "constants yes, individual tests in *_tests.js no",
+      "parentUuid": "28660118_69d9906d",
+      "revId": "b3f96a514c78b21682b7d6434ba46f5eb9f16d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40d0d3d2_756955d2",
         "filename": "hterm/js/hterm_accessibility_reader.js",
         "patchSetId": 14
