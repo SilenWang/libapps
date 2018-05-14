@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d07786e6_2065f045",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-05-14T18:28:11Z",
+      "side": 1,
+      "message": "Shift-End",
+      "range": {
+        "startLine": 324,
+        "startChar": 69,
+        "endLine": 324,
+        "endChar": 72
+      },
+      "revId": "3700d75065bd7044012e941652b529e093fa1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f0d3379_13ce10ea",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-05-14T18:28:11Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 326,
+        "startChar": 31,
+        "endLine": 326,
+        "endChar": 34
+      },
+      "revId": "3700d75065bd7044012e941652b529e093fa1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b46f9e15_be313e9c",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-05-14T18:28:11Z",
+      "side": 1,
+      "message": "Page Down? Current style ambiguous w.r.t. whether it\u0027s \"Page Down\" or \"Down\".",
+      "range": {
+        "startLine": 407,
+        "startChar": 21,
+        "endLine": 407,
+        "endChar": 25
+      },
+      "revId": "3700d75065bd7044012e941652b529e093fa1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3bef737_911933d4",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-05-14T18:28:11Z",
+      "side": 1,
+      "message": "Delete comma?",
+      "range": {
+        "startLine": 509,
+        "startChar": 44,
+        "endLine": 509,
+        "endChar": 45
+      },
+      "revId": "3700d75065bd7044012e941652b529e093fa1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2584d0ab_949519ad",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 3140,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-05-14T18:28:11Z",
+      "side": 1,
+      "message": "Do we want to end these with periods?",
+      "range": {
+        "startLine": 3140,
+        "startChar": 49,
+        "endLine": 3140,
+        "endChar": 50
+      },
+      "revId": "3700d75065bd7044012e941652b529e093fa1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
