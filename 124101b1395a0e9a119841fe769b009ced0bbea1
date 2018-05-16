@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb1683fe_5dd1cce1",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001986
+      },
+      "writtenOn": "2018-05-16T18:50:05Z",
+      "side": 1,
+      "message": "Can you just not add empty strings?",
+      "revId": "124101b1395a0e9a119841fe769b009ced0bbea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83e277bc_3137d2ac",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001986
+      },
+      "writtenOn": "2018-05-16T18:50:05Z",
+      "side": 1,
+      "message": "Does this get called?",
+      "revId": "124101b1395a0e9a119841fe769b009ced0bbea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
