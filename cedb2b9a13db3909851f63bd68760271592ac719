@@ -22,6 +22,30 @@
       "revId": "cedb2b9a13db3909851f63bd68760271592ac719",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "364df25c_1b6447cf",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-16T17:55:59Z",
+      "side": 1,
+      "message": "fair ... i started off thinking all this code was convoluted, but then ended up only discussing the first branch :)",
+      "parentUuid": "818c61d5_b7f0045d",
+      "range": {
+        "startLine": 194,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 71
+      },
+      "revId": "cedb2b9a13db3909851f63bd68760271592ac719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
