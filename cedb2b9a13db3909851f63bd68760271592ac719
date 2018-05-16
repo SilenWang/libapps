@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "818c61d5_b7f0045d",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-05-16T17:48:23Z",
+      "side": 1,
+      "message": "This comment might work better next to the closure that handles the error.",
+      "range": {
+        "startLine": 194,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 71
+      },
+      "revId": "cedb2b9a13db3909851f63bd68760271592ac719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
