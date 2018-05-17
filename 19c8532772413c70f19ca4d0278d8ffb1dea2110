@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "111d1258_8851448c",
+        "filename": "nassh/doc/hack.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-05-17T00:33:03Z",
+      "side": 1,
+      "message": "nit: could people get confused and think that this is in this repo? Should we add an explicit note in the text?",
+      "revId": "19c8532772413c70f19ca4d0278d8ffb1dea2110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
