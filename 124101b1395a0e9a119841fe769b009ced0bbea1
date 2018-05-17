@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "196b57e5_dbe0d764",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-17T06:41:36Z",
+      "side": 1,
+      "message": "const.  JS const only applies to the assignment, not to modification of the assigned object.  it\u0027s like `char *const foo` instead of `const char *foo` :).",
+      "revId": "124101b1395a0e9a119841fe769b009ced0bbea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb1683fe_5dd1cce1",
         "filename": "hterm/js/hterm_accessibility_reader.js",
         "patchSetId": 3
@@ -66,6 +83,57 @@
       "side": 1,
       "message": "Yep. It essentially gets called when a newline is printed to the terminal.",
       "parentUuid": "83e277bc_3137d2ac",
+      "revId": "124101b1395a0e9a119841fe769b009ced0bbea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a224944_29741a77",
+        "filename": "hterm/js/hterm_accessibility_reader_tests.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-17T06:41:36Z",
+      "side": 1,
+      "message": "indent is off",
+      "revId": "124101b1395a0e9a119841fe769b009ced0bbea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33951e15_3da67d0c",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1779,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-17T06:41:36Z",
+      "side": 1,
+      "message": "unneeded change ?",
+      "revId": "124101b1395a0e9a119841fe769b009ced0bbea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "502ff6cf_caf8d7a1",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-17T06:41:36Z",
+      "side": 1,
+      "message": "you can drop \"or not\"",
       "revId": "124101b1395a0e9a119841fe769b009ced0bbea1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
