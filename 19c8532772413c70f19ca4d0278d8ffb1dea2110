@@ -16,6 +16,24 @@
       "revId": "19c8532772413c70f19ca4d0278d8ffb1dea2110",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4dd8c4f_b8ec2e7c",
+        "filename": "nassh/doc/hack.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-17T05:39:01Z",
+      "side": 1,
+      "message": "yeah i was 50/50 on this.  i can just drop this if i can\u0027t figure out how to exfiltrate the manifest from the Chrome repo and into this one.",
+      "parentUuid": "111d1258_8851448c",
+      "revId": "19c8532772413c70f19ca4d0278d8ffb1dea2110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
