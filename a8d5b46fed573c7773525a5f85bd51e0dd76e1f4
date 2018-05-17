@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3b81192_293a3c88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-17T03:21:23Z",
+      "side": 1,
+      "message": "personal preference is to put the [reland] tag at the end so we can focus on the leading bits that matter",
+      "revId": "a8d5b46fed573c7773525a5f85bd51e0dd76e1f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
