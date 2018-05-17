@@ -22,6 +22,30 @@
       "revId": "cbc223d74723cd376a3ca28bd1fd2d9907017093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e19225d1_b9db3372",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-05-17T01:00:03Z",
+      "side": 0,
+      "message": "Sorry I didn\u0027t quite understand - where would the @const be placed?",
+      "parentUuid": "4b9ebff6_83662ad8",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 55
+      },
+      "revId": "cbc223d74723cd376a3ca28bd1fd2d9907017093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
