@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ad108427_bd6e9852",
+        "filename": "nassh/bin/lint.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-22T01:33:17Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "e93e1426_8f577b0a",
+      "revId": "47185986ddc4230be2a7d4bcb3a3e49ea46e9656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3254cf0_2925bfbe",
         "filename": "nassh/bin/lint.sh",
         "patchSetId": 1
@@ -63,6 +81,30 @@
       "revId": "47185986ddc4230be2a7d4bcb3a3e49ea46e9656",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "989785d9_6ac381bf",
+        "filename": "nassh/bin/lint.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2018-05-22T01:33:17Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "f2cd48e0_fd29c743",
+      "range": {
+        "startLine": 16,
+        "startChar": 29,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "47185986ddc4230be2a7d4bcb3a3e49ea46e9656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
