@@ -216,8 +216,6 @@ hterm.ScrollPort.Selection.prototype.sync = function() {
   }
 
   if (!anchorRow) {
-    console.error('Selection anchor is not rooted in a row node: ' +
-                  selection.anchorNode.nodeName);
     return;
   }
 
@@ -227,8 +225,6 @@ hterm.ScrollPort.Selection.prototype.sync = function() {
   }
 
   if (!focusRow) {
-    console.error('Selection focus is not rooted in a row node: ' +
-                  selection.focusNode.nodeName);
     return;
   }
 
@@ -376,6 +372,56 @@ hterm.ScrollPort.prototype.decorate = function(div) {
 
   doc.body.addEventListener('keydown', this.onBodyKeyDown_.bind(this));
 
+  // Add buttons to make accessible scrolling through terminal history work
+  // well.
+  // TODO(raymes): Make the button style match other hterm buttons.
+  const scrollButtonStyle = `padding: 10px;
+                             width: 100px; right: 0px;
+                             position:fixed;
+                             z-index: 1;
+                             text-align: center;
+                             cursor: pointer;`;
+  // Note: we use a <div> rather than a <button> because we don't want it to be
+  // focusable. If it's focusable this interferes with the contenteditable
+  // focus.
+  this.scrollUpButton_ = this.document_.createElement('div');
+  this.scrollUpButton_.innerHTML = 'Page up';  // TODO(raymes): Pass internationalized strings.
+  this.scrollUpButton_.setAttribute('role', 'button');
+  this.scrollUpButton_.style.cssText = scrollButtonStyle;
+  this.scrollUpButton_.addEventListener('click', function() {
+    var i = this.getTopRowIndex();
+    this.scrollRowToTop(i - this.visibleRowCount + 1);
+  }.bind(this));
+
+  this.scrollDownButton_ = this.document_.createElement('div');
+  this.scrollDownButton_.innerHTML = 'Page down';
+  this.scrollDownButton_.setAttribute('role', 'button');
+  this.scrollDownButton_.style.cssText = scrollButtonStyle + 'bottom: 0px';
+  this.scrollDownButton_.addEventListener('click', function() {
+    var i = this.getTopRowIndex();
+    this.scrollRowToTop(i + this.visibleRowCount - 1);
+  }.bind(this));
+
+  this.document_.addEventListener('selectionchange', function() {
+    const selection = this.document_.getSelection();
+    let selectedElement;
+    if (selection.anchorNode && selection.anchorNode.parentElement) {
+      selectedElement = selection.anchorNode.parentElement;
+    }
+    if (selectedElement == this.scrollUpButton_) {
+      this.scrollUpButton_.style.top = '0px';
+    } else {
+      this.scrollUpButton_.style.top = '-100px';  // TODO(raymes): Use the actual size of the button.
+    }
+    if (selectedElement == this.scrollDownButton_) {
+      this.scrollDownButton_.style.bottom = '0px';
+    } else {
+      this.scrollDownButton_.style.bottom = '-100px';
+    }
+  }.bind(this));
+
+  this.screen_.appendChild(this.scrollUpButton_);
+
   // This is the main container for the fixed rows.
   this.rowNodes_ = doc.createElement('div');
   this.rowNodes_.id = 'hterm:row-nodes';
@@ -386,6 +432,8 @@ hterm.ScrollPort.prototype.decorate = function(div) {
       '-webkit-user-select: text;' +
       '-moz-user-select: text;');
   this.screen_.appendChild(this.rowNodes_);
+
+  this.screen_.appendChild(this.scrollDownButton_);
 
   // Two nodes to hold offscreen text during the copy event.
   this.topSelectBag_ = doc.createElement('x-select-bag');
@@ -517,6 +565,8 @@ hterm.ScrollPort.prototype.getForegroundColor = function() {
 
 hterm.ScrollPort.prototype.setForegroundColor = function(color) {
   this.screen_.style.color = color;
+  this.scrollUpButton_.style.backgroundColor = color;
+  this.scrollDownButton_.style.backgroundColor = color;
 };
 
 hterm.ScrollPort.prototype.getBackgroundColor = function() {
@@ -525,6 +575,8 @@ hterm.ScrollPort.prototype.getBackgroundColor = function() {
 
 hterm.ScrollPort.prototype.setBackgroundColor = function(color) {
   this.screen_.style.backgroundColor = color;
+  this.scrollUpButton_.style.color = color;
+  this.scrollDownButton_.style.color = color;
 };
 
 hterm.ScrollPort.prototype.setBackgroundImage = function(image) {
