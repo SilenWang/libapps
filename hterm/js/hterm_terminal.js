@@ -1776,8 +1776,9 @@ hterm.Terminal.prototype.renumberRows_ = function(start, end, opt_screen) {
  */
 hterm.Terminal.prototype.print = function(str) {
   // Basic accessibility output for the screen reader.
-  if (this.accessibilityEnabled_)
+  if (this.accessibilityEnabled_) {
     this.accessibilityReader_.announce(str);
+  }
 
   var startOffset = 0;
 
@@ -1790,7 +1791,7 @@ hterm.Terminal.prototype.print = function(str) {
   while (startOffset < strWidth) {
     if (this.options_.wraparound && this.screen_.cursorPosition.overflow) {
       this.screen_.commitLineOverflow();
-      this.newLine();
+      this.newLine(true);
     }
 
     var count = strWidth - startOffset;
@@ -1903,8 +1904,14 @@ hterm.Terminal.prototype.getVTScrollBottom = function() {
  * buffer.
  *
  * Otherwise, this moves the cursor to column zero of the next row.
+ *
+ * @param {boolean} dueToOverflow Whether the newline is due to wraparound of
+ *     the terminal.
  */
-hterm.Terminal.prototype.newLine = function() {
+hterm.Terminal.prototype.newLine = function(dueToOverflow) {
+  if (!dueToOverflow)
+    this.accessibilityReader_.newLine();
+
   var cursorAtEndOfScreen = (this.screen_.cursorPosition.row ==
                              this.screen_.rowsArray.length - 1);
 
@@ -1937,7 +1944,7 @@ hterm.Terminal.prototype.newLine = function() {
  */
 hterm.Terminal.prototype.lineFeed = function() {
   var column = this.screen_.cursorPosition.column;
-  this.newLine();
+  this.newLine(false);
   this.setCursorColumn(column);
 };
 
@@ -1946,7 +1953,7 @@ hterm.Terminal.prototype.lineFeed = function() {
  */
 hterm.Terminal.prototype.formFeed = function() {
   if (this.options_.autoCarriageReturn) {
-    this.newLine();
+    this.newLine(false);
   } else {
     this.lineFeed();
   }
@@ -3029,7 +3036,7 @@ hterm.Terminal.prototype.displayImage = function(options) {
 
   // Has the user approved image display yet?
   if (this.allowImagesInline !== true) {
-    this.newLine();
+    this.newLine(false);
     const row = this.getRowNode(this.scrollbackRows_.length +
                                 this.getCursorRow() - 1);
 
@@ -3135,7 +3142,7 @@ hterm.Terminal.prototype.displayImage = function(options) {
       const padRows = Math.ceil(img.clientHeight /
                                 this.scrollPort_.characterSize.height);
       for (let i = 0; i < padRows; ++i)
-        this.newLine();
+        this.newLine(false);
 
       // Update the max height in case the user shrinks the character size.
       img.style.maxHeight = `calc(${padRows} * var(--hterm-charsize-height))`;

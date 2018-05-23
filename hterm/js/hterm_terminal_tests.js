@@ -154,7 +154,7 @@ hterm.Terminal.Tests.addTest('plaintext-stress-insert',
     function test(count) {
       for (var i = count * chunkSize; i < (count + 1) * chunkSize; i++) {
         if (i != 0)
-          self.terminal.newLine();
+          self.terminal.newLine(false);
         self.terminal.screen_.insertString(
             'line ' + i + ': All work and no play makes jack a dull boy.');
       }
