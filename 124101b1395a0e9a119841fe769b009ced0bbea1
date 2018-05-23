@@ -177,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "0a0dd15a_fe8631c0",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1779,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-23T05:00:11Z",
+      "side": 1,
+      "message": "i don\u0027t personally care about braces on a single statement, but i guess the style guides don\u0027t provide an exception for that",
+      "parentUuid": "69e59827_c804cb70",
+      "revId": "124101b1395a0e9a119841fe769b009ced0bbea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "502ff6cf_caf8d7a1",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 3
