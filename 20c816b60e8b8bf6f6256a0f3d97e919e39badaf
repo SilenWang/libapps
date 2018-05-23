@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcee44f9_94615426",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-23T07:25:46Z",
+      "side": 0,
+      "message": "what changed to remove these errors ?",
+      "revId": "20c816b60e8b8bf6f6256a0f3d97e919e39badaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
