@@ -16,6 +16,24 @@
       "revId": "20c816b60e8b8bf6f6256a0f3d97e919e39badaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aceab310_2780a06a",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-05-24T06:14:59Z",
+      "side": 0,
+      "message": "Basically these functions assume there are no cases where there\u0027s something inside the \u003cx-screen\u003e selected that isn\u0027t a row node. That wasn\u0027t true before (I saw a few of these) since there are already some non x-row elements in the screen. But it\u0027s more commonly not true now because of the skip links introduced. These need to be inside the x-screen to make navigation order sensible (I discussed this with David). \n\nIt just seemed like these cases shouldn\u0027t print content to the console. They are expected to happen. The behavior of the function already seems correct to me, i.e. if something is selected other than a row, it just bails out without setting a selected row.",
+      "parentUuid": "fcee44f9_94615426",
+      "revId": "20c816b60e8b8bf6f6256a0f3d97e919e39badaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

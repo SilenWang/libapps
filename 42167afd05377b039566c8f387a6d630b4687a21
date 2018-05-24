@@ -19,6 +19,41 @@
     },
     {
       "key": {
+        "uuid": "9f1c8534_ce7ee51b",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-05-24T06:14:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d072d1c6_bc86ef22",
+      "revId": "42167afd05377b039566c8f387a6d630b4687a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a6ca54f8_a43b7dda",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-05-24T06:14:59Z",
+      "side": 1,
+      "message": "This turns out to require passing through some style from nassh/crossh. Using the foreground/background colors seems reasonable enough to me however I could also add a function to Terminal to set the style. I\u0027ll check with David. If we do want to pass it through, which approach would you suggest?",
+      "revId": "42167afd05377b039566c8f387a6d630b4687a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "586e65bf_7384e0a9",
         "filename": "hterm/js/hterm_scrollport.js",
         "patchSetId": 2
@@ -33,6 +68,24 @@
       "revId": "42167afd05377b039566c8f387a6d630b4687a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35a95012_ea09fdbe",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-05-24T06:14:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "586e65bf_7384e0a9",
+      "revId": "42167afd05377b039566c8f387a6d630b4687a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "b873eceb_c45798de",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-05-24T06:14:59Z",
+      "side": 1,
+      "message": "Done. For passing internationalized strings, currently I don\u0027t think we pass any into hterm now. Should I add a function on Terminal that sets a dictionary of internationalized strings and pass it through?",
+      "parentUuid": "fcd336c9_365e1bbc",
+      "revId": "42167afd05377b039566c8f387a6d630b4687a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d932c0a_eb756c33",
         "filename": "hterm/js/hterm_scrollport.js",
         "patchSetId": 2
@@ -67,6 +138,24 @@
       "revId": "42167afd05377b039566c8f387a6d630b4687a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da682967_754207c9",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-05-24T06:14:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d932c0a_eb756c33",
+      "revId": "42167afd05377b039566c8f387a6d630b4687a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "fad5a9c2_cf2a8d14",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-05-24T06:14:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "682c5c61_df524adf",
+      "revId": "42167afd05377b039566c8f387a6d630b4687a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a641b783_7e88065e",
         "filename": "hterm/js/hterm_scrollport.js",
         "patchSetId": 2
@@ -98,6 +205,24 @@
       "writtenOn": "2018-05-23T07:25:46Z",
       "side": 1,
       "message": "why not this.scrollPageUp() ?",
+      "revId": "42167afd05377b039566c8f387a6d630b4687a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37618c63_3733d692",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-05-24T06:14:59Z",
+      "side": 1,
+      "message": "That function is in the terminal, not the scrollport. It does something similar.",
+      "parentUuid": "a641b783_7e88065e",
       "revId": "42167afd05377b039566c8f387a6d630b4687a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -118,6 +243,24 @@
       "revId": "42167afd05377b039566c8f387a6d630b4687a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c3f6c51_7784e10c",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-05-24T06:14:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80b47f4e_71180607",
+      "revId": "42167afd05377b039566c8f387a6d630b4687a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
