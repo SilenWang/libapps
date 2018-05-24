@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cd782f1_839216b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-24T06:07:53Z",
+      "side": 1,
+      "message": "so many thingings",
+      "range": {
+        "startLine": 21,
+        "startChar": 15,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "20c816b60e8b8bf6f6256a0f3d97e919e39badaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ddfb23f_b6b541d8",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-24T06:07:53Z",
+      "side": 1,
+      "message": "these two assignments are a little confusing.  how about changing this to a \"padding\" variable and then only assign a space to it below, then move the \"+ str\" part down.\n\n this.queue_[this.queue_.length - 1] +\u003d padding + str;",
+      "revId": "20c816b60e8b8bf6f6256a0f3d97e919e39badaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae459ce8_207b6c2e",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-24T06:07:53Z",
+      "side": 1,
+      "message": "since dueToOverflow is the abnormal case, how about making it optional and default to false ?",
+      "revId": "20c816b60e8b8bf6f6256a0f3d97e919e39badaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
