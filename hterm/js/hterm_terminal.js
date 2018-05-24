@@ -3198,10 +3198,15 @@ hterm.Terminal.prototype.getSelectionText = function() {
   if (selection.isCollapsed)
     return null;
 
-
   // Start offset measures from the beginning of the line.
   var startOffset = selection.startOffset;
   var node = selection.startNode;
+
+  if (!node)
+    return null;
+
+  if (!selection.startRow || !selection.endRow)
+    return null;
 
   if (node.nodeName != 'X-ROW') {
     // If the selection doesn't start on an x-row node, then it must be
