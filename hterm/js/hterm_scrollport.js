@@ -205,9 +205,13 @@ hterm.ScrollPort.Selection.prototype.sync = function() {
   this.startRow = null;
   this.endRow = null;
   this.isMultiline = null;
+  // Usually collapsed selections wouldn't be interesting, however screen
+  // readers will set a collapsed selection as they navigate through the DOM.
+  // It is important to preserve these nodes in the DOM as scrolling happens
+  // so that screen reader navigation isn't cleared.
   this.isCollapsed = !selection || selection.isCollapsed;
 
-  if (this.isCollapsed)
+  if (!selection)
     return;
 
   var anchorRow = selection.anchorNode;
@@ -418,6 +422,8 @@ hterm.ScrollPort.prototype.decorate = function(div) {
     this.allowScrollButtonsToDisplay_ = true;
   }, 500);
   this.document_.addEventListener('selectionchange', () => {
+    this.selection.sync();
+
     if (!this.allowScrollButtonsToDisplay_)
       return;
     const selection = this.document_.getSelection();
@@ -1516,7 +1522,7 @@ hterm.ScrollPort.prototype.onCopy_ = function(e) {
   this.resetSelectBags_();
   this.selection.sync();
 
-  if (!this.selection.startRow ||
+  if (this.selection.isCollapsed ||
       this.selection.endRow.rowIndex - this.selection.startRow.rowIndex < 2) {
     return;
   }
