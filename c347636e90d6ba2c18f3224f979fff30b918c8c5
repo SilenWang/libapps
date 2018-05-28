@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdcef2d0_6d5b923d",
+        "filename": "hterm/js/hterm_scrollport_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-28T21:43:18Z",
+      "side": 1,
+      "message": "use const everywhere ;)",
+      "revId": "c347636e90d6ba2c18f3224f979fff30b918c8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37766a51_d8cac69e",
+        "filename": "hterm/js/hterm_scrollport_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-28T21:43:18Z",
+      "side": 1,
+      "message": "I know other funcs in here use 4 space indent, but use 2 for this func",
+      "revId": "c347636e90d6ba2c18f3224f979fff30b918c8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
