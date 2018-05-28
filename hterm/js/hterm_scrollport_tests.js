@@ -142,6 +142,54 @@ hterm.ScrollPort.Tests.addTest('scroll-selection', function(result, cx) {
   });
 
 /**
+ * Make sure the selection is maintained for a collapsed selection.
+ */
+hterm.ScrollPort.Tests.addTest(
+      'scroll-selection-collapsed', function(result, cx) {
+    var doc = this.scrollPort.getDocument();
+
+    var s = doc.getSelection();
+
+    // Scroll into a part of the buffer that can be scrolled off the top
+    // and the bottom of the screen.
+    this.scrollPort.scrollRowToTop(50);
+
+    // Force a synchronous redraw.  We'll need to DOM to be correct in order
+    // to alter the selection.
+    this.scrollPort.redraw_();
+
+    // Create a collapsed selection.
+    s.removeAllRanges();
+    var anchorRow = this.rowProvider.getRowNode(53);
+    var anchorNode = anchorRow;
+
+    var range = doc.createRange();
+    range.selectNode(anchorNode.firstChild);
+    range.collapse(true);
+    s.addRange(range);
+
+    result.assertEQ(anchorNode, s.anchorNode);
+    result.assertEQ(anchorNode, s.focusNode);
+    result.assert(s.isCollapsed);
+
+    for (var i = 0; i < this.visibleRowCount; i++) {
+      this.scrollPort.scrollRowToTop(50 - i);
+      this.scrollPort.redraw_();
+      result.assertEQ(anchorNode, s.anchorNode);
+      result.assertEQ(anchorNode, s.focusNode);
+    }
+
+    for (var i = 0; i < this.visibleRowCount; i++) {
+      this.scrollPort.scrollRowToTop(50 + i);
+      this.scrollPort.redraw_();
+      result.assertEQ(anchorNode, s.anchorNode);
+      result.assertEQ(anchorNode, s.focusNode);
+    }
+
+    result.pass();
+  });
+
+/**
  * Test the select-all function.
  */
 hterm.ScrollPort.Tests.addTest('select-all', function(result, cx) {
