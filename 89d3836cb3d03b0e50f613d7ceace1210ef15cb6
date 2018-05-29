@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f47e2d15_5dd82e4f",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1001986
+      },
+      "writtenOn": "2018-05-29T17:21:21Z",
+      "side": 1,
+      "message": "Could we only add these buttons if there is more content to be scrolled? I\u0027d like to only see the buttons when the actions are avilable; otherwise, I\u0027d like to remove them from the DOM and from ChromeVox navigation.",
+      "range": {
+        "startLine": 463,
+        "startChar": 41,
+        "endLine": 463,
+        "endChar": 42
+      },
+      "revId": "89d3836cb3d03b0e50f613d7ceace1210ef15cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
