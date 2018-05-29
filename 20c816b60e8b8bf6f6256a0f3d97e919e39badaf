@@ -34,6 +34,24 @@
       "revId": "20c816b60e8b8bf6f6256a0f3d97e919e39badaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0081990_c9be66f5",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-29T01:10:21Z",
+      "side": 0,
+      "message": "i\u0027d like to split these changes into a sep CL for consideration",
+      "parentUuid": "aceab310_2780a06a",
+      "revId": "20c816b60e8b8bf6f6256a0f3d97e919e39badaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

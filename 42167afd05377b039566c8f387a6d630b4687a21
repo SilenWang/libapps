@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "01a50acd_e4a9394c",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-29T01:10:21Z",
+      "side": 1,
+      "message": "what style ?  nassh doesn\u0027t stylize things.\n\nhterm creates buttons in hterm.Terminal.displayImage already.  maybe we should unify/merge that here.",
+      "parentUuid": "a6ca54f8_a43b7dda",
+      "revId": "42167afd05377b039566c8f387a6d630b4687a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "586e65bf_7384e0a9",
         "filename": "hterm/js/hterm_scrollport.js",
         "patchSetId": 2
@@ -121,6 +139,24 @@
       "revId": "42167afd05377b039566c8f387a6d630b4687a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df8a38bb_e7c2fff5",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-29T01:10:21Z",
+      "side": 1,
+      "message": "use hterm.msg() for l10n.  you can find examples of that in the tree already.",
+      "parentUuid": "b873eceb_c45798de",
+      "revId": "42167afd05377b039566c8f387a6d630b4687a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -223,6 +259,24 @@
       "side": 1,
       "message": "That function is in the terminal, not the scrollport. It does something similar.",
       "parentUuid": "a641b783_7e88065e",
+      "revId": "42167afd05377b039566c8f387a6d630b4687a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43cda2dd_104a72b2",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-29T01:10:21Z",
+      "side": 1,
+      "message": "can\u0027t we unify these ?  the hterm.Terminal.prototype.scrollPageUp is built entirely on top of this.scrollPort_.",
+      "parentUuid": "37618c63_3733d692",
       "revId": "42167afd05377b039566c8f387a6d630b4687a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
