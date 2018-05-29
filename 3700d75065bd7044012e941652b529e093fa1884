@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dcd25d6a_90f6d73e",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-29T09:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d07786e6_2065f045",
+      "range": {
+        "startLine": 324,
+        "startChar": 69,
+        "endLine": 324,
+        "endChar": 72
+      },
+      "revId": "3700d75065bd7044012e941652b529e093fa1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f0d3379_13ce10ea",
         "filename": "hterm/js/hterm_preference_manager.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "3700d75065bd7044012e941652b529e093fa1884",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e3230b1_1913a5f3",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-29T09:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f0d3379_13ce10ea",
+      "range": {
+        "startLine": 326,
+        "startChar": 31,
+        "endLine": 326,
+        "endChar": 34
+      },
+      "revId": "3700d75065bd7044012e941652b529e093fa1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "edc49f85_3bae4ed7",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-29T09:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b46f9e15_be313e9c",
+      "range": {
+        "startLine": 407,
+        "startChar": 21,
+        "endLine": 407,
+        "endChar": 25
+      },
+      "revId": "3700d75065bd7044012e941652b529e093fa1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3bef737_911933d4",
         "filename": "hterm/js/hterm_preference_manager.js",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "ae39a3f0_9c32fb2c",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-29T09:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3bef737_911933d4",
+      "range": {
+        "startLine": 509,
+        "startChar": 44,
+        "endLine": 509,
+        "endChar": 45
+      },
+      "revId": "3700d75065bd7044012e941652b529e093fa1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2584d0ab_949519ad",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "3700d75065bd7044012e941652b529e093fa1884",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e681a29_61af93bf",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 3140,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-05-29T09:29:42Z",
+      "side": 1,
+      "message": "feedback from localization was that an ellipse here didn\u0027t make sense as this is the final error message.  there is nothing after it, so using the ellipse just confuses people (as they expect something else to happen).",
+      "parentUuid": "2584d0ab_949519ad",
+      "range": {
+        "startLine": 3140,
+        "startChar": 49,
+        "endLine": 3140,
+        "endChar": 50
+      },
+      "revId": "3700d75065bd7044012e941652b529e093fa1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
