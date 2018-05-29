@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "70eaa1a1_de3f6b5e",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-05-29T07:10:25Z",
+      "side": 1,
+      "message": "I was meaning the button style in the connect dialog.\n\nI tried to follow the style you mentioned somewhat but I think I\u0027d prefer not to try to unify them in this CL given the cleanup required.",
+      "parentUuid": "01a50acd_e4a9394c",
+      "revId": "42167afd05377b039566c8f387a6d630b4687a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "586e65bf_7384e0a9",
         "filename": "hterm/js/hterm_scrollport.js",
         "patchSetId": 2
@@ -154,6 +172,24 @@
       "side": 1,
       "message": "use hterm.msg() for l10n.  you can find examples of that in the tree already.",
       "parentUuid": "b873eceb_c45798de",
+      "revId": "42167afd05377b039566c8f387a6d630b4687a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "985ecd62_18146d4e",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-05-29T07:10:25Z",
+      "side": 1,
+      "message": "Done, do I have to update any of the messages.json files in nassh? How do the translations happen?",
+      "parentUuid": "df8a38bb_e7c2fff5",
       "revId": "42167afd05377b039566c8f387a6d630b4687a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -277,6 +313,24 @@
       "side": 1,
       "message": "can\u0027t we unify these ?  the hterm.Terminal.prototype.scrollPageUp is built entirely on top of this.scrollPort_.",
       "parentUuid": "37618c63_3733d692",
+      "revId": "42167afd05377b039566c8f387a6d630b4687a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c45b1665_a4cdcc82",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-05-29T07:10:25Z",
+      "side": 1,
+      "message": "I have a followup CL where I unify these. Is it ok to wait or would you prefer to do it in this one?",
+      "parentUuid": "43cda2dd_104a72b2",
       "revId": "42167afd05377b039566c8f387a6d630b4687a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
