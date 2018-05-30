@@ -210,6 +210,13 @@ hterm.ScrollPort.Selection.prototype.sync = function() {
   if (this.isCollapsed)
     return;
 
+  // Ignore selections on the scroll up/down buttons.
+  if (selection.anchorNode &&
+      selection.anchorNode.parentNode == this.scrollPort_.scrollUpButton_ ||
+      selection.anchorNode.parentNode == this.scrollPort_.scrollDownButton_) {
+    return;
+  }
+
   var anchorRow = selection.anchorNode;
   while (anchorRow && !('rowIndex' in anchorRow)) {
     anchorRow = anchorRow.parentNode;
