@@ -22,6 +22,30 @@
       "revId": "89d3836cb3d03b0e50f613d7ceace1210ef15cb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06f65338_2419c496",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-05-30T00:58:03Z",
+      "side": 1,
+      "message": "This will mean that when you reach the bottom of the content the button will disappear and focus will jump to the entire content editable. That doesn\u0027t seem ideal to me as I feel that you likely want to be able to go up to the last row. \n\nHow about we mark them as disabled or something like that when there is no more content to be scrolled?",
+      "parentUuid": "f47e2d15_5dd82e4f",
+      "range": {
+        "startLine": 463,
+        "startChar": 41,
+        "endLine": 463,
+        "endChar": 42
+      },
+      "revId": "89d3836cb3d03b0e50f613d7ceace1210ef15cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
