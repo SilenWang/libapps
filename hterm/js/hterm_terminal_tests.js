@@ -99,15 +99,18 @@ hterm.Terminal.Tests.addTest('dimensions', function(result, cx) {
 
     var divSize = hterm.getClientSize(this.div);
     var scrollPort = this.terminal.scrollPort_;
-    var innerWidth = divSize.width - scrollPort.currentScrollbarWidthPx;
+    var innerWidth = Math.round(
+        divSize.width - scrollPort.currentScrollbarWidthPx);
 
     result.assertEQ(innerWidth, scrollPort.getScreenWidth());
-    result.assertEQ(divSize.height, scrollPort.getScreenHeight());
+    result.assertEQ(Math.round(divSize.height),
+                    Math.round(scrollPort.getScreenHeight()));
 
     result.assertEQ(Math.floor(innerWidth / scrollPort.characterSize.width),
                     this.visibleColumnCount);
-    result.assertEQ(divSize.height / scrollPort.characterSize.height,
-                    this.visibleRowCount);
+    result.assertEQ(
+        Math.round(divSize.height / scrollPort.characterSize.height),
+        this.visibleRowCount);
 
     result.assertEQ(this.terminal.screen_.getWidth(), this.visibleColumnCount);
     result.assertEQ(this.terminal.screen_.getHeight(), this.visibleRowCount);
