@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2c0facb_eb6d0703",
+        "filename": "hterm/js/hterm_scrollport_tests.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-01T18:35:40Z",
+      "side": 1,
+      "message": "const",
+      "revId": "58ba6b6c7267d0580c8304105fc9e247dc0c27d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d80c9f01_55069df2",
+        "filename": "hterm/js/hterm_scrollport_tests.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-01T18:35:40Z",
+      "side": 1,
+      "message": "const",
+      "revId": "58ba6b6c7267d0580c8304105fc9e247dc0c27d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7425b5e7_edfe1ed2",
+        "filename": "hterm/js/hterm_scrollport_tests.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-01T18:35:40Z",
+      "side": 1,
+      "message": "const",
+      "revId": "58ba6b6c7267d0580c8304105fc9e247dc0c27d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21b914e4_be599ba2",
+        "filename": "hterm/js/hterm_scrollport_tests.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-01T18:35:40Z",
+      "side": 1,
+      "message": "i think normal ordering for assertEQ is that the expected value comes first and the current value comes second",
+      "revId": "58ba6b6c7267d0580c8304105fc9e247dc0c27d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25b97bb5_2a2c2b2d",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 3205,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-01T18:35:40Z",
+      "side": 1,
+      "message": "these could use comments as to when the scenarios come up vs the code being overly protective and just checking \"is this obj null\" everywhere.  we don\u0027t tend to put \"if !null\" checks when the code shouldn\u0027t be hitting that scenario.",
+      "revId": "58ba6b6c7267d0580c8304105fc9e247dc0c27d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

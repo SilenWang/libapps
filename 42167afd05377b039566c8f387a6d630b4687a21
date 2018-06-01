@@ -196,6 +196,24 @@
     },
     {
       "key": {
+        "uuid": "6a942fba_e466ec63",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-01T18:35:40Z",
+      "side": 1,
+      "message": "you\u0027ll need to update nassh/_locales/en/messages.json (there\u0027s unittests to check this).  don\u0027t worry about all the others as it\u0027s something i handle for all messages periodically.",
+      "parentUuid": "985ecd62_18146d4e",
+      "revId": "42167afd05377b039566c8f387a6d630b4687a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4d932c0a_eb756c33",
         "filename": "hterm/js/hterm_scrollport.js",
         "patchSetId": 2
@@ -331,6 +349,24 @@
       "side": 1,
       "message": "I have a followup CL where I unify these. Is it ok to wait or would you prefer to do it in this one?",
       "parentUuid": "43cda2dd_104a72b2",
+      "revId": "42167afd05377b039566c8f387a6d630b4687a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4c80b1a_19ff84a5",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-01T18:35:40Z",
+      "side": 1,
+      "message": "it can wait",
+      "parentUuid": "c45b1665_a4cdcc82",
       "revId": "42167afd05377b039566c8f387a6d630b4687a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
