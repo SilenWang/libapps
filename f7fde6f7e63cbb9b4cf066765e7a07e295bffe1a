@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b77f9057_efdd8eb1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-01T14:50:14Z",
+      "side": 1,
+      "message": "can we add this to some doc/ ?",
+      "revId": "f7fde6f7e63cbb9b4cf066765e7a07e295bffe1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9d2b2bb_e52bdbc1",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-01T14:50:14Z",
+      "side": 1,
+      "message": "this needs to explain to translators that the \"y\" and \"N\" keys are not translated, but they may put translations inline to explain what the y/N mean\n\nalso should note that \"no\" is the default answer (as the capital N isn\u0027t obvious to everyone)",
+      "revId": "f7fde6f7e63cbb9b4cf066765e7a07e295bffe1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc2c7d6b_c7411adb",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-01T14:50:14Z",
+      "side": 1,
+      "message": "how about:\n\n Cache the PIN for this session? (y/N):",
+      "revId": "f7fde6f7e63cbb9b4cf066765e7a07e295bffe1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9bf387b_6108838a",
+        "filename": "nassh/js/nassh_agent_backend_gsc_cache.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-01T14:50:14Z",
+      "side": 1,
+      "message": "what makes this specific to PINs other than the convention of what you put in \u0026 expect to have returned ?\n\ni.e. isn\u0027t this really a generic string cache that could also be used for user passwords ?",
+      "revId": "f7fde6f7e63cbb9b4cf066765e7a07e295bffe1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c4d8c67_b39cae05",
+        "filename": "nassh/js/nassh_agent_backend_gsc_cache.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-01T14:50:14Z",
+      "side": 1,
+      "message": "why do you need this ?",
+      "revId": "f7fde6f7e63cbb9b4cf066765e7a07e295bffe1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bfcc788_ac204448",
+        "filename": "nassh/js/nassh_agent_backend_gsc_cache.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-01T14:50:14Z",
+      "side": 1,
+      "message": "just set it to an object {}",
+      "revId": "f7fde6f7e63cbb9b4cf066765e7a07e295bffe1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8272bda8_5e4ee887",
+        "filename": "nassh/js/nassh_agent_backend_gsc_cache.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-01T14:50:14Z",
+      "side": 1,
+      "message": "you\u0027ll want to write the more convoluted form:\n\n if (window.chrome \u0026\u0026 chrome.idle)",
+      "revId": "f7fde6f7e63cbb9b4cf066765e7a07e295bffe1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12c045e9_fe2f8622",
+        "filename": "nassh/js/nassh_agent_backend_gsc_cache_tests.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-01T14:50:14Z",
+      "side": 1,
+      "message": "should add comments above each test giving a one-line description of what it\u0027s testing",
+      "revId": "f7fde6f7e63cbb9b4cf066765e7a07e295bffe1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1ae59ca_e1502950",
+        "filename": "nassh/js/nassh_agent_backend_gsc_cache_tests.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-01T14:50:14Z",
+      "side": 1,
+      "message": "use assertEQ for all these",
+      "revId": "f7fde6f7e63cbb9b4cf066765e7a07e295bffe1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8718af5_22cb2a7f",
+        "filename": "nassh/js/nassh_agent_backend_gsc_cache_tests.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-01T14:50:14Z",
+      "side": 1,
+      "message": "does this actually work ?  the test framework doesn\u0027t expect any of the tests to be async ... it just calls them directly.",
+      "revId": "f7fde6f7e63cbb9b4cf066765e7a07e295bffe1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50c70d93_3531d94b",
+        "filename": "nassh/manifest_v1.5.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-01T14:50:14Z",
+      "side": 1,
+      "message": "also update manifest_ext.json",
+      "revId": "f7fde6f7e63cbb9b4cf066765e7a07e295bffe1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
