@@ -21,7 +21,7 @@ in a way that the browser can execute directly.  This is a restricted/secure
 runtime so that the native code can't break out and attack other processes.
 More details can be found in the NaCl documentation.
 
-We plan on migrating to [WebAssembly (WASM)](http://webassembly.org/) at some
+We plan on migrating to [WebAssembly (WASM)](https://webassembly.org/) at some
 point, but requires more planning.
 
 ## glibc (NaCl) vs newlib (PNaCl)
@@ -49,27 +49,32 @@ $ sudo apt-get install libstdc++6:i386 libglib2.0-0:i386 git make cmake \
 
 ## Build Script
 
-To compile, you just have to run `./build.sh`.  It should take care of
-downloading the NaCl SDK and [webports] code for you (which takes care of
-building all the required dependencies).
+To compile, you just have to run `make`.
+It should take care of downloading the NaCl SDK and [webports] code for you
+(which takes care of building all the required dependencies).
 
 When it's finished, the `output/` directory will hold all the compiled objects,
-and the `output/hterm/plugin/` directory can be copied over to [nassh].
+and the `output/plugin/` directory can be copied over to [nassh].
+You can run `make install` to automate that.
 
 # Source Layout
 
 If you're hacking on the source, here are the files you most likely care about:
 
-* [build.sh]: The main compile script.  Takes care of downloading & compiling
-  NaCl, webports, OpenSSH, and any other software.  Run it and forget!
-* [Makefile]: Used only to compile the plugin code under [src/].
-* [nacl-openssh.sh]: Script used to download & build OpenSSH specifically.
-  Do not try to run this directly as it relies on settings in [build.sh].
-* [openssh-7.6p1.patch]: Minor changes needed to make OpenSSH work under NaCl.
+* [Makefile]: The main build file.  Takes care of downloading & compiling
+  NaCl, webports, OpenSSH, and any other software.  Make it and forget!
+* [src/Makefile]: Used only to compile the plugin code under [src/].
 * `output/`: All download & compiled objects are saved here.
-  * `hterm/plugin/`: The final output of the build process for [nassh].
+  * `bin/`: Various helper tools used at build time.
+  * `build/`: All subprojects get an individual build directory.
+  * `distfiles/`: All downloaded archives are cached here.
+  * `openssh/`: Libraries from OpenSSH that are linked into the final plugin.
+  * `plugin/`: The final output of the build process for [nassh].
 * [src/]: The NaCl plugin code that glues the JavaScript and OpenSSH worlds.
   See the next section for more in-depth coverage.
+* [third_party/]: All third party projects have a unique subdir.
+  * [common.sh]: Common build logic used by the sub-projects.
+  * [openssh/]: The latest OpenSSH build.
 
 Here are the rest of the files, but most likely you don't need to touch these:
 
@@ -145,7 +150,7 @@ Sometimes the NaCl process needs some debugging work beyond printf-style logs.
 Here's an example of how to get it to work.
 
 If you're seeing a lot of "optimized out" and missing symbols, make sure you
-built the extension using `./build.sh --debug`.
+built the extension using `make debug`.
 
 ## Chrome Setup
 
@@ -221,13 +226,13 @@ Here's a random list of documents which would be useful to people.
 [OpenSSH]: https://www.openssh.com/
 [webports]: https://chromium.googlesource.com/webports/
 
-[build.sh]: ./build.sh
 [include/]: ./include/
 [Makefile]: ./Makefile
-[nacl-openssh.sh]: ./nacl-openssh.sh
-[openssh-7.6p1.patch]: ./openssh-7.6p1.patch
 [src/]: ./src/
 [ssh_client.nmf]: ./ssh_client.nmf
+[third_party/]: ./third_party/
+[common.sh]: ./third_party/common.sh
+[openssh]: ./third_party/openssh/
 
 [dev_null.cc]: ./src/dev_null.cc
 [dev_null.h]: ./src/dev_null.h
