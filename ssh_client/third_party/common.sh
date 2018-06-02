@@ -211,6 +211,17 @@ webports_env() {
   export CHOST=${NACL_CROSS_PREFIX}
 }
 
+wasm_env() {
+  echo "Setting up webassembly build env"
+  source "${OUTPUT}/emsdk/emsdk_env.sh"
+
+  export CC="emcc"
+  export CXX="em++"
+  export AR="emar"
+  export RANLIB="emranlib"
+  #export CHOST="em"
+}
+
 # Should be set by the script loading us.
 # PN is the package name.
 # PV is the package version.
@@ -249,3 +260,6 @@ MAKEOPTS=( "-j${JOBS}" )
 # Some tools like to scribble in $HOME.
 export HOME="${OUTPUT}/home"
 mkdir -p "${HOME}"
+
+SYSROOT="${OUTPUT}/sysroot"
+mkdir -p "${SYSROOT}/include" "${SYSROOT}/lib"
