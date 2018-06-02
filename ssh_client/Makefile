@@ -5,8 +5,10 @@
 SRC = $(CURDIR)
 OUT = $(SRC)/output
 
+SSH_VERS = 7.5 7.6 7.7
+
 .PHONY: all
-all: ppapi
+all: ppapi $(SSH_VERS:%=ppapi-%)
 	$(MAKE) dist
 
 .PHONY: debug
@@ -26,7 +28,10 @@ naclsdk:
 	$(SRC)/third_party/$@/build.sh
 
 .PHONY: openssh
-openssh: naclsdk webports
+openssh: naclsdk webports mandoc
+	$(SRC)/third_party/$@/build.sh
+.PHONY: $(SSH_VERS:%=openssh-%)
+$(SSH_VERS:%=openssh-%): naclsdk webports
 	$(SRC)/third_party/$@/build.sh
 
 .PHONY: webports
@@ -36,6 +41,10 @@ webports: depot_tools naclsdk
 .PHONY: ppapi
 ppapi: openssh webports
 	$(MAKE) -C src
+# Can't use PHONY targets with % wildcard targets.
+#.PHONY: $(SSH_VERS:%=ppapi-%)
+ppapi-%: ppapi openssh-%
+	$(MAKE) -C src SSH_VER=$(@:ppapi-%=%)
 
 .PHONY: dist
 dist:

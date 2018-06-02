@@ -15,6 +15,12 @@ WORKDIR = $(OUTPUT)/build/$(BUILD_NAME)/$(RELEASE)
 EXEDIR = $(WORKDIR)
 D = $(OUTPUT)/plugin/$(BUILD_NAME)
 
+SSH_VER =
+ifneq ($(SSH_VER),)
+D := $(D)-openssh-$(SSH_VER)
+EXEDIR := $(EXEDIR)/$(SSH_VER)
+endif
+
 $(shell mkdir -p $(WORKDIR) $(EXEDIR) $(D))
 NACL_SDK_ROOT ?= $(OUTPUT)/naclsdk
 
@@ -65,7 +71,7 @@ PNACL_LDLIBS = \
 	-lppapi_cpp -lppapi -lcrypto -lppapi_cpp_private -lnacl_io \
 	-lz -ljsoncpp
 PNACL_LDFLAGS = $(LDFLAGS) \
-	-L$(OUTPUT)/openssh \
+	-L$(OUTPUT)/openssh/$(SSH_VER) \
 	-L$(NACL_SDK_ROOT)/lib/pnacl/Release
 PNACL_CXXFLAGS = $(CXXFLAGS) -std=gnu++0x $(WARNINGS)
 

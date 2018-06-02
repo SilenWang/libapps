@@ -1,0 +1,14 @@
+name: "OpenSSH"
+description: "SSH and SFTP client"
+
+third_party {
+  url {
+    type: HOMEPAGE
+    value: "https://www.openssh.com/"
+  }
+  version: "7.5p1"
+  last_upgrade_date { year: 2017 month: 3 day: 20 }
+
+  local_modifications:
+      "See the patches in this directory for more details."
+}
