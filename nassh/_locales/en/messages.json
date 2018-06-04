@@ -243,6 +243,24 @@
 		"description": "Button label for paging up through the terminal output history.",
 		"message": "Page up"
 	},
+	"HTERM_ANNOUNCE_CURRENT_SCREEN_HEADER": {
+		"description": "Message spoken to a user through Assistive Technology when they page up/down through the scrollport. It describes the current position in the document.",
+		"message": "Lines $FIRST_LINE$ to $LAST_LINE$ of $TOTAL_LINES$:",
+		"placeholders": {
+			"first_line": {
+				"content": "$1",
+				"example": "1"
+			},
+			"last_line": {
+				"content": "$2",
+				"example": "24"
+			},
+			"total_lines": {
+				"content": "$3",
+				"example": "100"
+			}
+		}
+	},
 	"HTERM_LOADING_RESOURCE_FAILED": {
 		"description": "Message shown to the user when loading a resource (image, audio file, video, etc...) failed for any reason.",
 		"message": "Loading $RESOURCE$ failed ...",
