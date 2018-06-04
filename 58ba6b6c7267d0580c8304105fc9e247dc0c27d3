@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "669b3d87_81d673a2",
+        "filename": "hterm/js/hterm_scrollport_tests.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-06-04T03:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2c0facb_eb6d0703",
+      "revId": "58ba6b6c7267d0580c8304105fc9e247dc0c27d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d80c9f01_55069df2",
         "filename": "hterm/js/hterm_scrollport_tests.js",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "58ba6b6c7267d0580c8304105fc9e247dc0c27d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebb4fdf2_15b36e16",
+        "filename": "hterm/js/hterm_scrollport_tests.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-06-04T03:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d80c9f01_55069df2",
+      "revId": "58ba6b6c7267d0580c8304105fc9e247dc0c27d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c73cce69_0e1a213a",
+        "filename": "hterm/js/hterm_scrollport_tests.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-06-04T03:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7425b5e7_edfe1ed2",
+      "revId": "58ba6b6c7267d0580c8304105fc9e247dc0c27d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21b914e4_be599ba2",
         "filename": "hterm/js/hterm_scrollport_tests.js",
         "patchSetId": 8
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "84e268c1_fd85a2de",
+        "filename": "hterm/js/hterm_scrollport_tests.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-06-04T03:59:27Z",
+      "side": 1,
+      "message": "I agree - that\u0027s what I\u0027m used to. But the JS APIs I\u0027ve used before seem to use the reverse and it seems true here too?\n\nlib.TestManager.Result.prototype.assertEQ \u003d function(\n    actual, expected, opt_name)",
+      "parentUuid": "21b914e4_be599ba2",
+      "revId": "58ba6b6c7267d0580c8304105fc9e247dc0c27d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "25b97bb5_2a2c2b2d",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 8
@@ -81,6 +153,24 @@
       "writtenOn": "2018-06-01T18:35:40Z",
       "side": 1,
       "message": "these could use comments as to when the scenarios come up vs the code being overly protective and just checking \"is this obj null\" everywhere.  we don\u0027t tend to put \"if !null\" checks when the code shouldn\u0027t be hitting that scenario.",
+      "revId": "58ba6b6c7267d0580c8304105fc9e247dc0c27d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acd29cf3_87182625",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 3205,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-06-04T03:59:27Z",
+      "side": 1,
+      "message": "Agreed. I added a comment.",
+      "parentUuid": "25b97bb5_2a2c2b2d",
       "revId": "58ba6b6c7267d0580c8304105fc9e247dc0c27d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
