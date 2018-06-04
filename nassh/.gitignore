@@ -13,3 +13,4 @@ node_modules
 
 # Local dev files.
 /manifest.json
+node_modules
