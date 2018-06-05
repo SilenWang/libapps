@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "221fc190_c001c7f6",
+        "filename": "nassh/js/nassh_agent_backend_gsc_cache.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-05T18:29:14Z",
+      "side": 1,
+      "message": "if it\u0027s generic, we could throw it in libdot as lib_session_cache (feel free to bikeshed the name) ?",
+      "parentUuid": "b9cff5ef_7f756bb2",
+      "revId": "f7fde6f7e63cbb9b4cf066765e7a07e295bffe1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c4d8c67_b39cae05",
         "filename": "nassh/js/nassh_agent_backend_gsc_cache.js",
         "patchSetId": 7
