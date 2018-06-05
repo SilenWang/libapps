@@ -160,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "922f167c_80142836",
+        "filename": "nassh/js/nassh_agent_backend_gsc_cache.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2018-06-05T20:22:11Z",
+      "side": 1,
+      "message": "Done. I have renamed it to lib_credential_cache since that is what it is designed to be used for. Whether it is session-local or global really depends on how it is used.",
+      "parentUuid": "221fc190_c001c7f6",
+      "revId": "f7fde6f7e63cbb9b4cf066765e7a07e295bffe1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c4d8c67_b39cae05",
         "filename": "nassh/js/nassh_agent_backend_gsc_cache.js",
         "patchSetId": 7
