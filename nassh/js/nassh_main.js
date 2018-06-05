@@ -35,6 +35,10 @@ window.onload = function() {
     };
     terminal.onTerminalReady = function() {
       if (window.chrome && chrome.accessibilityFeatures) {
+        chrome.accessibilityFeatures.spokenFeedback.onChange.addListener(
+            function(details) {
+              terminal.setAccessibilityEnabled(details.value);
+            });
         chrome.accessibilityFeatures.spokenFeedback.get({}, function(details) {
           terminal.setAccessibilityEnabled(details.value);
           runNassh();
