@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9503dbf3_af8a98fe",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-06T04:40:43Z",
+      "side": 1,
+      "message": "for DRY, is it more readable to do something like:\n\n const setButton \u003d (button, enabled) \u003d\u003e {\n   button.setAttribute(\u0027aria-disabled\u0027, enabled ? \u0027true\u0027 : \u0027false\u0027);\n   button.style.opacity \u003d enabled ? 0.5 : 1;\n };\n setButton(this.scrollUpButton_, this.getTopRowIndex() \u003d\u003d 0);\n setButton(this.scrollDownButton_, this.isScrolledEnd);",
+      "revId": "fbceb62ef9def733d08ab70fdf23e076efcee449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34dbfe74_798416e4",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-06T04:40:43Z",
+      "side": 1,
+      "message": "the comment says disabled, but the opacity isn\u0027t 0.0 ?",
+      "revId": "fbceb62ef9def733d08ab70fdf23e076efcee449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
