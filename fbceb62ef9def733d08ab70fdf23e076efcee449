@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cd9e3c79_d20d246e",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-06-06T06:59:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9503dbf3_af8a98fe",
+      "revId": "fbceb62ef9def733d08ab70fdf23e076efcee449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34dbfe74_798416e4",
         "filename": "hterm/js/hterm_scrollport.js",
         "patchSetId": 9
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-06T04:40:43Z",
       "side": 1,
       "message": "the comment says disabled, but the opacity isn\u0027t 0.0 ?",
+      "revId": "fbceb62ef9def733d08ab70fdf23e076efcee449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8690827_1e9861b4",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-06-06T06:59:40Z",
+      "side": 1,
+      "message": "Half transparency seemed in line with the disabled buttons in the connect dialog. But I could hide the buttons altogether if you prefer.",
+      "parentUuid": "34dbfe74_798416e4",
       "revId": "fbceb62ef9def733d08ab70fdf23e076efcee449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
