@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ba34a18_0230f008",
+        "filename": "hterm/js/hterm_terminal_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-06T18:23:01Z",
+      "side": 1,
+      "message": "could you add a one line comment in here so i don\u0027t have to keep remembering what this is for ? :)",
+      "revId": "7295df5cfa78068a58e13e80a622013c335b6f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
