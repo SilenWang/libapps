@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37092c88_2a5d09eb",
+        "filename": "hterm/js/hterm_scrollport_tests.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-06T04:44:31Z",
+      "side": 1,
+      "message": "const or let\n\ncomes up below",
+      "revId": "d87a2464b1a92569cc000298b36043da2e153d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
