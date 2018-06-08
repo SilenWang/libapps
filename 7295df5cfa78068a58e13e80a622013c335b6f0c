@@ -34,6 +34,24 @@
       "revId": "7295df5cfa78068a58e13e80a622013c335b6f0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee04cb69_7e97e8de",
+        "filename": "hterm/js/hterm_terminal_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-08T06:20:46Z",
+      "side": 1,
+      "message": "i\u0027m fairly certain the intention of the two for loops \u0026 interpret statements were to write out strings of numbers.  but they pass in integers which don\u0027t get processed because these only work on strings.  which means these two for loops don\u0027t do anything today.\n\nlet\u0027s assume we changed them to strings like `${parseInt(i / 10)}`.  it would fill the first line with 00000000001111111111... and then the second line with 1234567890... (there\u0027s a small bug with the \\n where it probably wanted \\n\\r, but let\u0027s ignore that too).\n\ni suspect the intention was to fill the visible columns to make sure the scrollport/etc... had the right dimensions before measuring them.  but that shouldn\u0027t be necessary as the terminal should be the same regardless of the content in it.  so we should just delete all these calls to this.terminal.interpret.\n\nthat leaves the rest of the test.  it\u0027s goal is to make sure that hterm.getClientSize measures things correctly and that the scrollport takes up the exact right amount of space (horiz \u0026 vert) based on the number of characters, and that the funcs related to calculating those dimensions are all in sync.\n\ni suspect the reason the test fails for you is because the characterSize is fractional and there are places where we let CSS/DOM do the layout, but when we try to calculate the same answer in JS, we end up using different rounding accuracy leading to slightly different answers.  in other places where this came up, we switched more to letting CSS/DOM do the calculations rather than trying to keep JS in sync (this is why we use CSS vars to position the cursor for example).",
+      "parentUuid": "b8c4cc69_56447725",
+      "revId": "7295df5cfa78068a58e13e80a622013c335b6f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
