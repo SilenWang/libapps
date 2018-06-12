@@ -36,3 +36,5 @@ of OpenSSH to provide a PuTTY-like app for Chrome users.
 the Plan 9 filesystem.  This directory also contains a simple bash-like shell
 environment for exploring these filesystems.  The code in this directory is a
 work-in-progress.
+
+* [kokoro/](./kokoro/) contains build scripts and configurations necessary to verifiably build nassh using Google's build systems.
