@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "743ae93d_37e0f887",
+        "filename": "Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-12T05:38:59Z",
+      "side": 1,
+      "message": "wrap long lines ?",
+      "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb56b228_83eaea19",
+        "filename": "Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-12T05:38:59Z",
+      "side": 1,
+      "message": "what is this stuff for ?",
+      "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2a8e62c_75d75d63",
+        "filename": "kokoro/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-12T05:38:59Z",
+      "side": 1,
+      "message": "this new kokoro/ subdir could use a README.md explaining things",
+      "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dc8b693_511ef3c6",
+        "filename": "kokoro/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-12T05:38:59Z",
+      "side": 1,
+      "message": "use a header like libdot/bin/lint.sh",
+      "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d4db63c_eaaccc65",
+        "filename": "kokoro/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-12T05:38:59Z",
+      "side": 1,
+      "message": "should this script run in `set -e` mode ?\n\nquote this path",
+      "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "299ad32e_75963d67",
+        "filename": "kokoro/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-12T05:38:59Z",
+      "side": 1,
+      "message": "comments should have periods at the end",
+      "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "617b45af_715585c9",
+        "filename": "kokoro/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-12T05:38:59Z",
+      "side": 1,
+      "message": "use -delete with find instead of xargs",
+      "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b52c0cd_f83eb1da",
+        "filename": "kokoro/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-12T05:38:59Z",
+      "side": 1,
+      "message": "we know the output paths of nassh, so just do a for loop on the direct glob rather than needing to do find ?",
+      "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de3edf4b_e6d5e7aa",
+        "filename": "kokoro/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-12T05:38:59Z",
+      "side": 1,
+      "message": "semi-colon isn\u0027t needed",
+      "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6ad1de1_356e907d",
+        "filename": "kokoro/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-12T05:38:59Z",
+      "side": 1,
+      "message": "rather than repacking nassh outputs, we can always update the nassh scripts to make things easier.  like adding flags to change how it outputs stuff.",
+      "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53916d05_92cd34e6",
+        "filename": "kokoro/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-12T05:38:59Z",
+      "side": 1,
+      "message": "quote the path",
+      "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
