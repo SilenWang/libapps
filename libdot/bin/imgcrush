@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+# Copyright 2018 The Chromium OS Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+"""Crush image files.
+
+We try to shrink the image files by reencoding/stripping data losslessly.
+
+We currently support png and jpg files.
+"""
+
+from __future__ import print_function
+
+import argparse
+import base64
+import glob
+import logging
+import logging.handlers
+import multiprocessing
+import os
+import requests
+import subprocess
+import sys
+import time
+
+
+LIBDOT_BIN_DIR = os.path.dirname(os.path.realpath(__file__))
+LIBDOT_DIR = os.path.dirname(LIBDOT_BIN_DIR)
+
+
+# We pick a recent Chromium commit.  It doesn't change much so shouldn't matter.
+CHROMIUM_REF = '69.0.3455.0'
+
+# Full path to Chromium's png crush script.
+CHROMIUM_URL = 'https://chromium.googlesource.com/chromium/src/+/%s/tools/resources/optimize-png-files.sh' % (CHROMIUM_REF,)
+
+# Our local cache of the script.
+PNGCRUSHER = os.path.join(LIBDOT_BIN_DIR, '.pngcrush.%s' % (CHROMIUM_REF,))
+
+
+def update_pngcrush():
+    """Update our local cache of Chromium's png optimizer script."""
+    if os.path.exists(PNGCRUSHER):
+        return
+
+    for path in glob.glob(os.path.join(LIBDOT_BIN_DIR, '.pngcrush.*')):
+        os.unlink(path)
+
+    r = requests.get(CHROMIUM_URL + '?format=TEXT')
+    with open(PNGCRUSHER, 'wb') as fp:
+        fp.write(base64.b64decode(r.text))
+
+    os.chmod(PNGCRUSHER, 0o755)
+
+
+class Done(object):
+    """Sentinel object for queues."""
+
+
+def run(path, cmd):
+    logging.info('Processing %s', path)
+    subprocess.call(cmd)
+
+
+def process_file(pool, path):
+    """Crush |path| as makes sense."""
+    ext = os.path.splitext(path)[1]
+    if ext in ('.png',):
+        update_pngcrush()
+        pool.apply_async(run, (path, [PNGCRUSHER, path]))
+    elif ext in ('.jpg', '.jpeg'):
+        pool.apply_async(run, (path, ['jpegoptim', path]))
+
+
+def process_dir(pool, path):
+    """Process all the paths under |path|."""
+    for root, dirs, files in os.walk(path):
+        # Not really needed, but makes things consistent.
+        dirs.sort()
+        files.sort()
+
+        for path in files:
+            process_file(pool, os.path.join(root, path))
+
+
+def setup_logging(debug=False):
+    """Setup the logging module."""
+    fmt = u'%(asctime)s: %(levelname)-7s: '
+    if debug:
+        fmt += u'%(filename)s:%(funcName)s: '
+    fmt += u'%(message)s'
+
+    # 'Sat, 05 Oct 2013 18:58:50 -0400 (EST)'
+    tzname = time.strftime('%Z', time.localtime())
+    datefmt = u'%a, %d %b %Y %H:%M:%S ' + tzname
+
+    level = logging.DEBUG if debug else logging.INFO
+
+    formatter = logging.Formatter(fmt, datefmt)
+    handler = logging.StreamHandler(stream=sys.stdout)
+    handler.setFormatter(formatter)
+
+    logger = logging.getLogger()
+    logger.addHandler(handler)
+    logger.setLevel(level)
+
+
+def get_parser():
+    """Get a command line parser."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('paths', nargs='+')
+    return parser
+
+
+def main(argv):
+    parser = get_parser()
+    opts = parser.parse_args(argv)
+    setup_logging()
+
+    pool = multiprocessing.Pool()
+
+    # We walk the top set of args by hand to deref links.
+    for path in opts.paths:
+        if os.path.isdir(path):
+            process_dir(pool, path)
+        elif os.path.isfile(path):
+            process_file(pool, path)
+        else:
+            logging.debug('skipping %s', path)
+
+    pool.close()
+    pool.join()
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
