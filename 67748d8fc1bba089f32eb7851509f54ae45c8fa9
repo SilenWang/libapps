@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1225a5bd_e429509c",
+        "filename": "hterm/images/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-12T19:23:01Z",
+      "side": 1,
+      "message": "i was hoping to keep all the business documentation in `imgcrush --help` so we don\u0027t have to duplicate it multiple places",
+      "parentUuid": "bfc314a9_518d0383",
+      "revId": "67748d8fc1bba089f32eb7851509f54ae45c8fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5df7f35b_ef360211",
         "filename": "libdot/bin/imgcrush",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "67748d8fc1bba089f32eb7851509f54ae45c8fa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5d2e662_7bd10b0c",
+        "filename": "libdot/bin/imgcrush",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-12T19:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5df7f35b_ef360211",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 80
+      },
+      "revId": "67748d8fc1bba089f32eb7851509f54ae45c8fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "d9b8f122_9ed001f6",
+        "filename": "libdot/bin/imgcrush",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-12T19:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "912d7741_410c2a02",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 12
+      },
+      "revId": "67748d8fc1bba089f32eb7851509f54ae45c8fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb7aa1fe_f9289a70",
         "filename": "libdot/bin/imgcrush",
         "patchSetId": 1
@@ -85,6 +151,30 @@
       "revId": "67748d8fc1bba089f32eb7851509f54ae45c8fa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b311bec3_d39c4816",
+        "filename": "libdot/bin/imgcrush",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-12T19:23:01Z",
+      "side": 1,
+      "message": "there\u0027s a tool named \"pngcrush\" that these scripts use, but i guess that binding is hidden levels down and has no meaning here\n\ndone",
+      "parentUuid": "fb7aa1fe_f9289a70",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 10
+      },
+      "revId": "67748d8fc1bba089f32eb7851509f54ae45c8fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "f0608818_579a8375",
+        "filename": "libdot/bin/imgcrush",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-12T19:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "243cfc21_2e62e600",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "67748d8fc1bba089f32eb7851509f54ae45c8fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6199ec63_4e7edd44",
         "filename": "libdot/bin/imgcrush",
         "patchSetId": 1
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "7f19e6df_ea9310d7",
+        "filename": "libdot/bin/imgcrush",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-12T19:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6199ec63_4e7edd44",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 35
+      },
+      "revId": "67748d8fc1bba089f32eb7851509f54ae45c8fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16fe1308_a5d5f133",
         "filename": "libdot/bin/imgcrush",
         "patchSetId": 1
@@ -154,6 +292,30 @@
       "revId": "67748d8fc1bba089f32eb7851509f54ae45c8fa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acc8b6d1_5545a40c",
+        "filename": "libdot/bin/imgcrush",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-12T19:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16fe1308_a5d5f133",
+      "range": {
+        "startLine": 74,
+        "startChar": 38,
+        "endLine": 74,
+        "endChar": 49
+      },
+      "revId": "67748d8fc1bba089f32eb7851509f54ae45c8fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
