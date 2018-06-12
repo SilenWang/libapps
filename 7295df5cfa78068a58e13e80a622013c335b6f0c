@@ -52,6 +52,24 @@
       "revId": "7295df5cfa78068a58e13e80a622013c335b6f0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f448a51_ffc2408e",
+        "filename": "hterm/js/hterm_terminal_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-06-12T02:06:35Z",
+      "side": 1,
+      "message": "Removed the .interpret bits. I think the comment is roughly accurate now.",
+      "parentUuid": "ee04cb69_7e97e8de",
+      "revId": "7295df5cfa78068a58e13e80a622013c335b6f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
