@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09e7ecd4_fbee49cd",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-13T16:17:54Z",
+      "side": 1,
+      "message": "the \u0026\u0026/|| usage here is broken with the last check ... it\u0027ll run if anchorNode is null/undefined",
+      "revId": "b49855f1a55c4f36fc14707648ae29c074111f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
