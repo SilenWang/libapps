@@ -230,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "931a2685_4de2cd88",
+        "filename": "kokoro/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1268412
+      },
+      "writtenOn": "2018-06-13T20:59:23Z",
+      "side": 1,
+      "message": "Gah, actually done this time.",
+      "parentUuid": "90bb663d_0361a59e",
+      "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "617b45af_715585c9",
         "filename": "kokoro/build.sh",
         "patchSetId": 1
