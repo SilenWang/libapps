@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff1607a5_56a2a751",
+        "filename": "README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-06-13T06:44:43Z",
+      "side": 1,
+      "message": "Long line.",
+      "revId": "5270ae642c843380ec1283313f878b9f5c03b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fe15f34_af664c2d",
+        "filename": "kokoro/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-06-13T06:44:43Z",
+      "side": 1,
+      "message": "Remove blank line.",
+      "revId": "5270ae642c843380ec1283313f878b9f5c03b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cac704d8_a6166423",
+        "filename": "kokoro/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-06-13T06:44:43Z",
+      "side": 1,
+      "message": "Remove.",
+      "range": {
+        "startLine": 9,
+        "startChar": 30,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "5270ae642c843380ec1283313f878b9f5c03b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70a3b2a7_1b98bc01",
+        "filename": "kokoro/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-06-13T06:44:43Z",
+      "side": 1,
+      "message": "Docker",
+      "range": {
+        "startLine": 11,
+        "startChar": 12,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "5270ae642c843380ec1283313f878b9f5c03b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51796914_98230d33",
+        "filename": "kokoro/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-06-13T06:44:43Z",
+      "side": 1,
+      "message": "Easier than what?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 6
+      },
+      "revId": "5270ae642c843380ec1283313f878b9f5c03b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00c5b9b5_060079f0",
+        "filename": "kokoro/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-06-13T06:44:43Z",
+      "side": 1,
+      "message": "Please fix.",
+      "range": {
+        "startLine": 18,
+        "startChar": 38,
+        "endLine": 18,
+        "endChar": 73
+      },
+      "revId": "5270ae642c843380ec1283313f878b9f5c03b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b366f400_79cd5d7b",
+        "filename": "kokoro/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-06-13T06:44:43Z",
+      "side": 1,
+      "message": ",",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 8
+      },
+      "revId": "5270ae642c843380ec1283313f878b9f5c03b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5150225_0b594af0",
+        "filename": "kokoro/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-06-13T06:44:43Z",
+      "side": 1,
+      "message": "Keep just one of them.",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "5270ae642c843380ec1283313f878b9f5c03b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d950a7e3_b7d7e726",
+        "filename": "kokoro/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-06-13T06:44:43Z",
+      "side": 1,
+      "message": "Placer",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "5270ae642c843380ec1283313f878b9f5c03b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ddc51bb_023c639d",
+        "filename": "kokoro/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-06-13T06:44:43Z",
+      "side": 1,
+      "message": "Docker",
+      "range": {
+        "startLine": 35,
+        "startChar": 21,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "5270ae642c843380ec1283313f878b9f5c03b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
