@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ac44f04_95894b19",
+        "filename": "Dockerfile",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-13T21:25:36Z",
+      "side": 1,
+      "message": "since this dockerfile is only for ssh_client, should it live in that subdir ?  does it need to be in the top level ?",
+      "revId": "ddd4ee927b8ce731e852cd6c6ab637becc0f3f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eae5d78f_670971d0",
+        "filename": "Dockerfile",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-13T21:25:36Z",
+      "side": 1,
+      "message": "drop the libapps/ prefix here as it\u0027s a relative path to this file",
+      "revId": "ddd4ee927b8ce731e852cd6c6ab637becc0f3f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d97ab67_da1d39d2",
+        "filename": "Dockerfile",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-13T21:25:36Z",
+      "side": 1,
+      "message": "\"building ssh_client.\"",
+      "revId": "ddd4ee927b8ce731e852cd6c6ab637becc0f3f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "019d0420_492fc3d5",
+        "filename": "Dockerfile",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-13T21:25:36Z",
+      "side": 1,
+      "message": "only need one blank line",
+      "revId": "ddd4ee927b8ce731e852cd6c6ab637becc0f3f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1efbd61_156a6827",
+        "filename": "kokoro/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-13T21:25:36Z",
+      "side": 1,
+      "message": "only one blank line",
+      "revId": "ddd4ee927b8ce731e852cd6c6ab637becc0f3f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "786bd0f1_cf070d80",
+        "filename": "kokoro/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-13T21:25:36Z",
+      "side": 1,
+      "message": "only one blank line",
+      "revId": "ddd4ee927b8ce731e852cd6c6ab637becc0f3f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c5e87e3_2a45343e",
+        "filename": "kokoro/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-13T21:25:36Z",
+      "side": 1,
+      "message": "trim the trailing blank lines",
+      "revId": "ddd4ee927b8ce731e852cd6c6ab637becc0f3f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db322007_d4f7b552",
+        "filename": "kokoro/build.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-13T21:25:36Z",
+      "side": 1,
+      "message": "should be cuddled to the previous line\n\n for f in ...;do",
+      "revId": "ddd4ee927b8ce731e852cd6c6ab637becc0f3f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeb2542a_f95a6f98",
+        "filename": "kokoro/build.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-13T21:25:36Z",
+      "side": 1,
+      "message": "could just use a for loop here too like above ?",
+      "revId": "ddd4ee927b8ce731e852cd6c6ab637becc0f3f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
