@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa02db2c_50428807",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-13T16:21:00Z",
+      "side": 1,
+      "message": "an arrow func would let you one-line this\n\n  (details) \u003d\u003e terminal.setAccessibilityEnabled(details.value));",
+      "revId": "7f78b7924509276837ae3b1aaeced4a61ecb68c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76cad9ee_0e17beae",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-13T16:21:00Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "7f78b7924509276837ae3b1aaeced4a61ecb68c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

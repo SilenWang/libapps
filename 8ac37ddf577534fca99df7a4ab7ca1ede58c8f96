@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f15b69d_574b8ec4",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-13T16:21:00Z",
+      "side": 0,
+      "message": "prefer a blank line above this to match other funcs",
+      "revId": "8ac37ddf577534fca99df7a4ab7ca1ede58c8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed98fc84_406a001f",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-13T16:21:00Z",
+      "side": 0,
+      "message": "prefer a blank line above this to match other funcs",
+      "revId": "8ac37ddf577534fca99df7a4ab7ca1ede58c8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
