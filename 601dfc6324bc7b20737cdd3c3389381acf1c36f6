@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "543ea749_8c42a0c1",
+        "filename": "Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1268412
+      },
+      "writtenOn": "2018-06-13T04:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "743ae93d_37e0f887",
+      "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb56b228_83eaea19",
         "filename": "Dockerfile",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e8aae3b_32f73e1b",
+        "filename": "Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1268412
+      },
+      "writtenOn": "2018-06-13T04:30:55Z",
+      "side": 1,
+      "message": "Added a comment.\nThe ssh_client build.sh fails [1] when git configs aren\u0027t set because webports applies a patch and commits a message [2].\n\n[1] https://chromium.googlesource.com/apps/libapps/+/master/ssh_client/build.sh#72\n[2] https://chromium.googlesource.com/webports/+/master/lib/webports/source_package.py#507",
+      "parentUuid": "eb56b228_83eaea19",
+      "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "4e9a47da_19e555a6",
+        "filename": "kokoro/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268412
+      },
+      "writtenOn": "2018-06-13T04:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2a8e62c_75d75d63",
+      "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1dc8b693_511ef3c6",
         "filename": "kokoro/build.sh",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c7cbab4_a3e04bb3",
+        "filename": "kokoro/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1268412
+      },
+      "writtenOn": "2018-06-13T04:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dc8b693_511ef3c6",
+      "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "cd0fe4a5_66617f87",
+        "filename": "kokoro/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1268412
+      },
+      "writtenOn": "2018-06-13T04:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d4db63c_eaaccc65",
+      "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "299ad32e_75963d67",
         "filename": "kokoro/build.sh",
         "patchSetId": 1
@@ -101,6 +191,24 @@
       "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94e16424_1f7a1d7e",
+        "filename": "kokoro/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1268412
+      },
+      "writtenOn": "2018-06-13T04:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "299ad32e_75963d67",
+      "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "530d7140_9766115e",
+        "filename": "kokoro/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1268412
+      },
+      "writtenOn": "2018-06-13T04:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "617b45af_715585c9",
+      "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b52c0cd_f83eb1da",
         "filename": "kokoro/build.sh",
         "patchSetId": 1
@@ -135,6 +261,24 @@
       "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fe0ddc4_1e0bfd06",
+        "filename": "kokoro/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1268412
+      },
+      "writtenOn": "2018-06-13T04:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b52c0cd_f83eb1da",
+      "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "cc9f0c22_dfb9ed60",
+        "filename": "kokoro/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1268412
+      },
+      "writtenOn": "2018-06-13T04:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de3edf4b_e6d5e7aa",
+      "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6ad1de1_356e907d",
         "filename": "kokoro/build.sh",
         "patchSetId": 1
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "bf62949b_15d7b112",
+        "filename": "kokoro/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1268412
+      },
+      "writtenOn": "2018-06-13T04:30:55Z",
+      "side": 1,
+      "message": "Sure, this loop is only unzipping the zips into their own directories, so I felt it was simple enough to do here.",
+      "parentUuid": "c6ad1de1_356e907d",
+      "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53916d05_92cd34e6",
         "filename": "kokoro/build.sh",
         "patchSetId": 1
@@ -186,6 +366,24 @@
       "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8373e593_78b8e9e5",
+        "filename": "kokoro/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1268412
+      },
+      "writtenOn": "2018-06-13T04:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53916d05_92cd34e6",
+      "revId": "601dfc6324bc7b20737cdd3c3389381acf1c36f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

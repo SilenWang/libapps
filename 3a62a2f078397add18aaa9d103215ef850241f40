@@ -16,6 +16,24 @@
       "revId": "3a62a2f078397add18aaa9d103215ef850241f40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "526a40e6_d01ad67d",
+        "filename": "Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268412
+      },
+      "writtenOn": "2018-06-13T04:30:55Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "1a0dc405_63344c5b",
+      "revId": "3a62a2f078397add18aaa9d103215ef850241f40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
