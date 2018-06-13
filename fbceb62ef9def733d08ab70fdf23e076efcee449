@@ -69,6 +69,24 @@
       "revId": "fbceb62ef9def733d08ab70fdf23e076efcee449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29f8222c_bc4347ce",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-13T16:28:39Z",
+      "side": 1,
+      "message": "i guess when i saw \"disabled\" i was thinking \"not visible\" rather than \"visible, but disabled\".  i thought the usage model was to not display them at all if they weren\u0027t useful (akin to auto-hiding a scrollbar).\n\nthe screenshots you posted showed them as not visible when at the top/bottom of the content.\n\nis there a pref on the a11y side wrt UX best practices ?  my personal pref would be to not show buttons that could get in the way of viewing/interacting with on-screen content.",
+      "parentUuid": "b8690827_1e9861b4",
+      "revId": "fbceb62ef9def733d08ab70fdf23e076efcee449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
