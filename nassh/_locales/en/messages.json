@@ -240,12 +240,22 @@
 		"message": "block"
 	},
 	"HTERM_BUTTON_PAGE_DOWN": {
-		"description": "Button label for scrolling down one page in the terminal output history.",
+		"description": "Button label for paging down through the terminal output history.",
 		"message": "Page down"
 	},
 	"HTERM_BUTTON_PAGE_UP": {
-		"description": "Button label for scrolling up one page in the terminal output history.",
+		"description": "Button label for paging up through the terminal output history.",
 		"message": "Page up"
+	},
+	"HTERM_ANNOUNCE_CURRENT_SCREEN_HEADER": {
+		"description": "Message spoken to a user through Assistive Technology when they page up/down through the scrollport. It describes the current position in the document.",
+		"message": "$PERCENT_SCROLLED$% scrolled:",
+		"placeholders": {
+			"percent_scrolled": {
+				"content": "$1",
+				"example": "15%"
+			}
+		}
 	},
 	"HTERM_LOADING_RESOURCE_FAILED": {
 		"description": "Message shown to the user when loading a resource (image, audio file, video, etc...) failed for any reason.",
