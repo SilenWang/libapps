@@ -87,6 +87,24 @@
       "revId": "fbceb62ef9def733d08ab70fdf23e076efcee449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "619b523b_2070d7b3",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-06-18T02:57:15Z",
+      "side": 1,
+      "message": "Basically the buttons will only show up when they are selected by the screen reader. They won\u0027t show up any other time. So most users won\u0027t see them at all. The screenshots show them as visible because they are selected - it\u0027s actually not because they are at the top/bottom of content. \n\nPersonally I prefer to show them even when at the top/bottom of content (if they are selected). I think it makes the structure of the UI more obvious in those cases. If you take the scrollbars example you mentioned, we don\u0027t hide the up arrow of the scrollbar just because you are at the top of the document. We just disable it/gray it out. We do hide the scrollbars altogether if there is only one screen of content, but that\u0027s a different case and it\u0027s a case that is rare in the case of the terminal.",
+      "parentUuid": "29f8222c_bc4347ce",
+      "revId": "fbceb62ef9def733d08ab70fdf23e076efcee449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
