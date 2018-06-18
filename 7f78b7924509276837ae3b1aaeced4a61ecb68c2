@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5c378886_ffeef4b1",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-06-18T03:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa02db2c_50428807",
+      "revId": "7f78b7924509276837ae3b1aaeced4a61ecb68c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76cad9ee_0e17beae",
         "filename": "nassh/js/nassh_main.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "7f78b7924509276837ae3b1aaeced4a61ecb68c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff976db8_b5b26641",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-06-18T03:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76cad9ee_0e17beae",
+      "revId": "7f78b7924509276837ae3b1aaeced4a61ecb68c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

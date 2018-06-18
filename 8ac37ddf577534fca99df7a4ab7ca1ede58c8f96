@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6e4435bf_5910067a",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-06-18T03:32:40Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "6f15b69d_574b8ec4",
+      "revId": "8ac37ddf577534fca99df7a4ab7ca1ede58c8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed98fc84_406a001f",
         "filename": "hterm/js/hterm_accessibility_reader.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "8ac37ddf577534fca99df7a4ab7ca1ede58c8f96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61f8b781_100fdde7",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-06-18T03:32:40Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "ed98fc84_406a001f",
+      "revId": "8ac37ddf577534fca99df7a4ab7ca1ede58c8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
