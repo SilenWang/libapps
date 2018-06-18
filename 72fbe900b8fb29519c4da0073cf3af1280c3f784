@@ -22,6 +22,30 @@
       "revId": "72fbe900b8fb29519c4da0073cf3af1280c3f784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e9f7658_4ef16ebc",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-18T18:18:29Z",
+      "side": 1,
+      "message": "the \"also\" was referring to the comment a few lines up, and UTF8 mode is \"just\" X10 with a larger range.  but i def see how it can be confusing.  i\u0027ll rephrase.",
+      "parentUuid": "d6967976_a9f358b1",
+      "range": {
+        "startLine": 420,
+        "startChar": 0,
+        "endLine": 421,
+        "endChar": 0
+      },
+      "revId": "72fbe900b8fb29519c4da0073cf3af1280c3f784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
