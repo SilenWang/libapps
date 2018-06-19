@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29b62af6_543c56d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-19T20:24:12Z",
+      "side": 1,
+      "message": "can you flip this around:\n\n ssh_client: add Dockerfile for building",
+      "revId": "171907e755bcfa0c3e0e04adc4f465cb55e2e775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b22b155_cb11dc30",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-19T20:24:12Z",
+      "side": 1,
+      "message": "i think you\u0027ve got some internal bug tracking this work ?  you can list that here like:\n\n Bug: b/1231531251",
+      "revId": "171907e755bcfa0c3e0e04adc4f465cb55e2e775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd4c31f7_520f00ec",
+        "filename": "ssh_client/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-19T20:24:12Z",
+      "side": 1,
+      "message": "can you add a comment above this like:\n\n # Keep this in sync with the README.md\u0027s Development Tools section.\n\nand then sync this list of packages with the README.md :)",
+      "revId": "171907e755bcfa0c3e0e04adc4f465cb55e2e775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f534e266_9ad1e025",
+        "filename": "ssh_client/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-19T20:24:12Z",
+      "side": 1,
+      "message": "would help to add another line like:\n\n # When patches are applied, webports generates local git repos \u0026 commits.",
+      "revId": "171907e755bcfa0c3e0e04adc4f465cb55e2e775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
