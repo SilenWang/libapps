@@ -218,6 +218,23 @@ void SshPluginInstance::SessionThreadImpl() {
   std::vector<const char*> argv;
   // argv[0]
   argv.push_back("ssh");
+
+  // For any env vars we were passed, automatically send them to the remote.
+  if (session_args_.isMember(kEnvironmentAttr) &&
+      session_args_[kEnvironmentAttr].isObject()) {
+    Json::Value::iterator end = session_args_[kEnvironmentAttr].end();
+    for (Json::Value::iterator it = session_args_[kEnvironmentAttr].begin();
+         it != end; ++it) {
+      if (it.key().isString() && (*it).isString()) {
+        // Unfortunately can't pass these as two args, so have to create
+        // dedicated memory that'll survive this scope.
+        std::string arg = std::string("-oSendEnv=") + it.key().asString();
+        argv.push_back(strdup(arg.c_str()));
+      }
+    }
+  }
+
+  // Append any arguments the user has supplied.
   if (session_args_.isMember(kArgumentsAttr) &&
       session_args_[kArgumentsAttr].isArray()) {
     const Json::Value& args = session_args_[kArgumentsAttr];
