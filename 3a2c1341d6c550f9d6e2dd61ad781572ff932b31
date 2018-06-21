@@ -22,6 +22,30 @@
       "revId": "3a2c1341d6c550f9d6e2dd61ad781572ff932b31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09e873c3_17f6e73c",
+        "filename": "hterm/js/hterm_preference_manager_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-21T19:17:53Z",
+      "side": 1,
+      "message": "these two checks up here are for detecting translations for hterm settings that no longer exist.  so if we deleted or renamed \u0027media-keys-are-fkeys\u0027, but nassh still had HTERM_PREF_MEDIA_KEYS_ARE_FKEYS, these asserts would catch that.\n\nthe checks below catch missing or outdated translations.  so if we added a new hterm pref \u0027blah-blah\u0027, but HTERM_PREF_BLAH_BLAH didn\u0027t exist, or it did exist but the human text was different, those would fire.\n\nshould i make these tests/comments a bit more explicit ?",
+      "parentUuid": "17d43234_2dd15d76",
+      "range": {
+        "startLine": 41,
+        "startChar": 30,
+        "endLine": 41,
+        "endChar": 71
+      },
+      "revId": "3a2c1341d6c550f9d6e2dd61ad781572ff932b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
