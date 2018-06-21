@@ -46,6 +46,30 @@
       "revId": "3a2c1341d6c550f9d6e2dd61ad781572ff932b31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ac5239f_458bf4ec",
+        "filename": "hterm/js/hterm_preference_manager_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-06-21T21:32:39Z",
+      "side": 1,
+      "message": "Code comments aren\u0027t necessary for the new checks. This was a minor issue of usability of test assertion output; fine to keep as is.",
+      "parentUuid": "09e873c3_17f6e73c",
+      "range": {
+        "startLine": 41,
+        "startChar": 30,
+        "endLine": 41,
+        "endChar": 71
+      },
+      "revId": "3a2c1341d6c550f9d6e2dd61ad781572ff932b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
