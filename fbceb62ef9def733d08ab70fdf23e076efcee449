@@ -105,6 +105,24 @@
       "revId": "fbceb62ef9def733d08ab70fdf23e076efcee449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db8b2b44_d618a151",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-21T17:08:03Z",
+      "side": 1,
+      "message": "can you clarify this in the func comment ?  it\u0027s very easy to get misled by the word \"disabled\".",
+      "parentUuid": "619b523b_2070d7b3",
+      "revId": "fbceb62ef9def733d08ab70fdf23e076efcee449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
