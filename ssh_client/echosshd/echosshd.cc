@@ -455,6 +455,15 @@ int cmd_image(ssh_channel chan, const std::vector<std::string>& argv) {
   return CMD_CONTINUE;
 }
 
+// Handle the "sixel" command.
+int cmd_sixel(ssh_channel chan, const std::vector<std::string>& argv) {
+  ssh_channel_write_str(chan,
+                        "\ePq#0;2;0;0;0#1;2;100;100;0#2;2;0;100;0#1~~@@vv@@~~@@"
+                        "~~$#2??}}GG}}??}}??\n-#1!14@\a");
+
+  return CMD_CONTINUE;
+}
+
 // Forward decl.
 int cmd_help(ssh_channel chan, const std::vector<std::string>& argv);
 
@@ -481,6 +490,8 @@ std::map<const std::string, cmd> CommandMap = {
     {"i", {cmd_image}},
     {"osc", {cmd_osc, "[args]", "Run an Operating System Command (OSC)"}},
     {"o", {cmd_osc}},
+    {"sixel", {cmd_sixel, "", "Display a sixel image"}},
+    {"six", {cmd_sixel}},
 };
 
 // Handle the "help" command.
