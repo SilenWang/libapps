@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba681cbd_5bbb76e0",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-22T04:43:34Z",
+      "side": 1,
+      "message": "unrelated change ?",
+      "revId": "ceb3a2d4b5e596211c6518f83bc6dabc7b5620c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38419eff_b1037038",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-22T04:43:34Z",
+      "side": 1,
+      "message": "missing jsdoc",
+      "revId": "ceb3a2d4b5e596211c6518f83bc6dabc7b5620c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8626b86_df269263",
+        "filename": "hterm/js/hterm_scrollport_tests.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-22T04:43:34Z",
+      "side": 1,
+      "message": "missing jsdoc",
+      "revId": "ceb3a2d4b5e596211c6518f83bc6dabc7b5620c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c675ec92_c0b7d2c2",
+        "filename": "hterm/js/hterm_scrollport_tests.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-22T04:43:34Z",
+      "side": 1,
+      "message": "missing jsdoc",
+      "revId": "ceb3a2d4b5e596211c6518f83bc6dabc7b5620c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bacb606e_8adb2847",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-22T04:43:34Z",
+      "side": 1,
+      "message": "does this need changing ?",
+      "revId": "ceb3a2d4b5e596211c6518f83bc6dabc7b5620c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aafda593_8abe0117",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-22T04:43:34Z",
+      "side": 1,
+      "message": "this should be kept sorted.  you can use nassh/bin/filter-translations.py to do this automatically via the -i flag.",
+      "revId": "ceb3a2d4b5e596211c6518f83bc6dabc7b5620c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

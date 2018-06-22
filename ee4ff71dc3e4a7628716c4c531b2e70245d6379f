@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "13e2ed46_362c900b",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-22T04:43:34Z",
+      "side": 1,
+      "message": "you can run lint before \u0026 after and diff to catch regressions",
+      "parentUuid": "55b4626d_35d3c90b",
+      "revId": "ee4ff71dc3e4a7628716c4c531b2e70245d6379f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5371d6f8_f0f43178",
         "filename": "hterm/js/hterm_scrollport_tests.js",
         "patchSetId": 5
