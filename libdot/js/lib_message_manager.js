@@ -134,28 +134,31 @@ lib.MessageManager.prototype.replaceReferences =
  *     found.  Returns the message name by default.
  */
 lib.MessageManager.prototype.get = function(msgname, opt_args, opt_default) {
-  var message;
+  if (!opt_args) {
+    opt_args = [];
+  }
 
-  if (msgname in this.messages) {
-    message = this.messages[msgname];
+  if (!(opt_args instanceof Array)) {
+    opt_args = [opt_args];
+  }
 
-  } else {
-    if (window.chrome && window.chrome.i18n)
-      message = chrome.i18n.getMessage(msgname);
+  let message;
 
-    if (!message) {
-      console.warn('Unknown message: ' + msgname);
-      message = opt_default === undefined ? msgname : opt_default;
-      // Register the message with the default to avoid multiple warnings.
-      this.messages[msgname] = message;
+  if (window.chrome && window.chrome.i18n) {
+    message = chrome.i18n.getMessage(msgname, opt_args);
+    if (message) {
+      return message;
     }
   }
 
-  if (!opt_args)
-    return message;
-
-  if (!(opt_args instanceof Array))
-    opt_args = [opt_args];
+  if (msgname in this.messages) {
+    message = this.messages[msgname];
+  } else {
+    console.warn('Unknown message: ' + msgname);
+    message = opt_default === undefined ? msgname : opt_default;
+    // Register the message with the default to avoid multiple warnings.
+    this.messages[msgname] = message;
+  }
 
   return this.replaceReferences(message, opt_args);
 };
