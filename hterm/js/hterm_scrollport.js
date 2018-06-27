@@ -321,12 +321,28 @@ hterm.ScrollPort.prototype.decorate = function(div) {
   }
 
   var style = doc.createElement('style');
-  style.textContent = (
-      'x-row {' +
-      '  display: block;' +
-      '  height: var(--hterm-charsize-height);' +
-      '  line-height: var(--hterm-charsize-height);' +
-      '}');
+  style.textContent = `
+      x-row {
+        display: block;
+        height: var(--hterm-charsize-height);
+        line-height: var(--hterm-charsize-height);
+      }
+
+      /* Hide rows that are above or below the x-fold elements. First hide all
+         elements that are children of hterm:row-nodes. */
+      #hterm\\:row-nodes > x-row {
+        visibility: hidden;
+      }
+
+      /* Now display the nodes after the top fold. */
+      #hterm\\:top-fold-for-row-selection ~ x-row {
+        visibility: visible;
+      }
+
+      /* Now hide the nodes after the bottom fold. */
+      #hterm\\:bottom-fold-for-row-selection ~ x-row {
+        visibility: hidden;
+      }`;
   doc.head.appendChild(style);
 
   this.userCssLink_ = doc.createElement('link');
