@@ -99,3 +99,30 @@ lib.MessageManager.Tests.addTest('get-local', function(result, cx) {
 
   result.pass();
 });
+
+/**
+ * Verify get with chrome.i18n messages.
+ */
+lib.MessageManager.Tests.addTest('get-chrome', function(result, cx) {
+  const mm = new lib.MessageManager([]);
+
+  window.chrome = {};
+  window.chrome.i18n = {};
+  window.chrome.i18n.getMessage = (msgname, opt_args) => {
+    let description;
+    if (msgname == 'SOME_ID') {
+      description = 'texts';
+    } else if (msgname == 'ID_REPLACE') {
+      description = 'foo ' + opt_args[0] + ' bar ' + opt_args[1];
+    }
+    return description;
+  };
+
+  result.assertEQ('text', mm.get('SOME_ID'));
+  result.assertEQ('text', mm.get('SOME_ID', []));
+  result.assertEQ('text', mm.get('SOME_ID', [], 'not used'));
+  result.assertEQ('foo', mm.get('UNKNOWN', [], 'foo'));
+  result.assertEQ('foo X bar Y', mm.get('ID_REPLACE', ['X', 'Y']));
+
+  result.pass();
+});
