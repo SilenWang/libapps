@@ -880,8 +880,9 @@ hterm.ScrollPort.prototype.announceCurrentScreen_ = function() {
   const topRow = this.getTopRowIndex();
   const bottomRow = this.getBottomRowIndex(topRow);
 
-  let percentScrolled = 100 * topRow /
-      (this.rowProvider_.getRowCount() - this.visibleRowCount);
+  let numRows = this.rowProvider_.getRowCount() - this.visibleRowCount;
+  numRows = Math.max(1, numRows);
+  let percentScrolled = 100 * topRow / numRows;
   percentScrolled = Math.min(100, Math.round(percentScrolled));
   let currentScreenContent = hterm.msg('ANNOUNCE_CURRENT_SCREEN_HEADER',
                                        [percentScrolled],
