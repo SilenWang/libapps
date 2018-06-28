@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5d7ecc7_c826a442",
+        "filename": "libdot/js/lib_message_manager_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-28T06:20:37Z",
+      "side": 0,
+      "message": "err ?",
+      "revId": "11bfeef1296166a92a08b9936d25340a3fa738a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
