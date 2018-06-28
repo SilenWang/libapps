@@ -130,10 +130,6 @@ hterm.AccessibilityReader.prototype.announce = function(str) {
  * @param {string} str The string to announce using a live region.
  */
 hterm.AccessibilityReader.prototype.assertiveAnnounce = function(str) {
-  if (!this.accessibilityEnabled) {
-    return;
-  }
-
   // If the same string is announced twice, an attribute change won't be
   // registered and the screen reader won't know that the string has changed.
   // So we slightly change the string to ensure that the attribute change gets

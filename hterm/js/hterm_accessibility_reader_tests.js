@@ -282,21 +282,23 @@ hterm.AccessibilityReader.Tests.addTest(
 });
 
 /**
- * Test that when accessibility is disabled, assertive announcements aren't
- * announced.
+ * Test that when accessibility is disabled, assertive announcements still work.
+ * These are not performance sensitive so they don't need to be gated on the
+ * flag.
  */
 hterm.AccessibilityReader.Tests.addTest(
     'a11y-assertive-disabled-enabled', function(result, cx) {
   this.accessibilityReader.setAccessibilityEnabled(false);
 
   this.accessibilityReader.assertiveAnnounce('Some test output');
-  result.assertEQ(this.assertiveLiveElement.getAttribute('aria-label'), '');
+  result.assertEQ(this.assertiveLiveElement.getAttribute('aria-label'),
+                  'Some test output');
 
   this.accessibilityReader.setAccessibilityEnabled(true);
 
-  this.accessibilityReader.assertiveAnnounce('Some test output');
+  this.accessibilityReader.assertiveAnnounce('More test output');
   result.assertEQ(this.assertiveLiveElement.getAttribute('aria-label'),
-                  'Some test output');
+                  'More test output');
 
   result.pass();
 });
