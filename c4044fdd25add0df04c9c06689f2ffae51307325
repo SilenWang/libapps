@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f461fe31_8aa674a3",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-28T03:26:21Z",
+      "side": 0,
+      "message": "seems like just adding the Math.max call to this line would be sufficient ?",
+      "revId": "c4044fdd25add0df04c9c06689f2ffae51307325",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
