@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7fdf848_26074cca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-28T17:50:29Z",
+      "side": 1,
+      "message": "\"of the\" -\u003e \"if the\"",
+      "revId": "8c0f2c0dc5a52b1e243dfb9715a37623f4537a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dca3fa4_595e75fa",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-28T17:50:29Z",
+      "side": 1,
+      "message": "this should prob discuss why a comma is OK to add.  are we guaranteed that it won\u0027t be read ?\n\ni guess adding whitespace would get stripped ?",
+      "revId": "8c0f2c0dc5a52b1e243dfb9715a37623f4537a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "934ddf68_d41a19c6",
+        "filename": "hterm/js/hterm_accessibility_reader_tests.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-06-28T17:50:29Z",
+      "side": 0,
+      "message": "this can fit on one line",
+      "revId": "26f731e31df16fbf3de1d006e7395fa256d48445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
