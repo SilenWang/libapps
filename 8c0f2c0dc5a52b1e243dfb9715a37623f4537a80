@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c6b5a4b6_508e540a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-07-02T02:56:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7fdf848_26074cca",
+      "revId": "8c0f2c0dc5a52b1e243dfb9715a37623f4537a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dca3fa4_595e75fa",
         "filename": "hterm/js/hterm_accessibility_reader.js",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-28T17:50:29Z",
       "side": 1,
       "message": "this should prob discuss why a comma is OK to add.  are we guaranteed that it won\u0027t be read ?\n\ni guess adding whitespace would get stripped ?",
+      "revId": "8c0f2c0dc5a52b1e243dfb9715a37623f4537a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "408b0d18_c9f1e57a",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-07-02T02:56:54Z",
+      "side": 1,
+      "message": "I\u0027m not sure about the rules with whitespace but it looks like adding a newline before the string achieves the same effect and won\u0027t be read out.",
+      "parentUuid": "8dca3fa4_595e75fa",
       "revId": "8c0f2c0dc5a52b1e243dfb9715a37623f4537a80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
