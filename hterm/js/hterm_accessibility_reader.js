@@ -55,6 +55,14 @@ hterm.AccessibilityReader = function(div) {
   // as well as to avoid too much output being added to the live region in one
   // go which can cause the renderer to hang.
   this.nextReadTimer_ = null;
+
+  this.cursorChangeQueue_ = [];
+
+  this.hasUserGesture_ = false;
+  this.cursorIsChanging_ = false;
+  this.cursorRowString_ = null;
+  this.cursorRow_ = null;
+  this.cursorColumn_ = null;
 };
 
 /**
@@ -83,6 +91,98 @@ hterm.AccessibilityReader.prototype.setAccessibilityEnabled =
   this.accessibilityEnabled = enabled;
 };
 
+hterm.AccessibilityReader.prototype.setScreenDocument = function(doc) {
+  const handlers = ['keydown', 'keypress', 'keyup', 'textInput'];
+  for (let i = 0; i < handlers.length; ++i) {
+    doc.addEventListener(handlers[i], () => { console.error('key'); this.hasUserGesture_ = true; });
+  }
+};
+
+hterm.AccessibilityReader.prototype.beforeCursorChange = function(cursorRowString, cursorRow, cursorColumn) {
+  // If there is no user gesture that can be tied to the cursor change, we
+  // don't want to announce anything.
+  if (!this.hasUserGesture_ || this.cursorIsChanging_) {
+    return;
+  }
+  this.cursorIsChanging_ = true;
+  this.cursorRowString_ = cursorRowString;
+  this.cursorRow_ = cursorRow;
+  this.cursorColumn_ = cursorColumn;
+
+};
+
+hterm.AccessibilityReader.prototype.announceAction_ = function(cursorRowString, cursorRow, cursorColumn) {
+  console.error('went from (' + this.cursorRow_ + ', ' + this.cursorColumn_ + ') to (' + cursorRow + ', ' + cursorColumn + ')');
+  if (this.cursorRow_ != cursorRow) {
+    return false;
+  }
+
+  if (this.cursorRowString_ == cursorRowString) {
+    // Moving the cursor along the line.
+    if (this.cursorColumn_ != cursorColumn && this.cursorChangeQueue_.join('').trim() == '') {
+      const start = Math.min(this.cursorColumn_, cursorColumn);
+      const len = Math.abs(cursorColumn - this.cursorColumn_);
+      this.announceCurrentScreen(this.cursorRowString_.substr(start, len));
+      return true;
+    }
+    return false;
+  }
+
+  if (this.cursorRowString_ != cursorRowString) {
+    // Backspace and deletion.
+    if (this.cursorColumn_ - 1 == cursorColumn || this.cursorColumn_ ==  cursorColumn) {
+      // The position of the char that was deleted is right after the current
+      // position of the cursor.
+      const cursorDeleted = cursorColumn;
+      // Check that the start of the strings matches before/after.
+      if (this.cursorRowString_.substr(0, cursorDeleted) == cursorRowString.substr(0, cursorDeleted)) {
+        console.error('start strings match');
+        // Check that the end of the strings matches. An empty space may be
+        // inserted at the end of the row instead of actually deleting a
+        // character.
+        const followingDeletedBefore = this.cursorRowString_.substr(cursorDeleted + 1);
+        const followingDeletedAfter = cursorRowString.substr(cursorDeleted);
+        console.error('|' + followingDeletedBefore + '|');
+        console.error('|' + followingDeletedAfter + '|');
+        if (followingDeletedBefore == followingDeletedAfter || followingDeletedBefore + ' ' == followingDeletedAfter) {
+          const deleted = this.cursorRowString_.substr(cursorDeleted, 1);
+          if (deleted != '') {
+            this.announceCurrentScreen(deleted);
+            return true;
+          }
+        }
+      }
+    }
+    return false;
+  }
+
+  return false;
+};
+
+// The cursor may have changed position several times before this is called. This is intentional.
+hterm.AccessibilityReader.prototype.afterCursorChange = function(cursorRowString, cursorRow, cursorColumn) {
+  // This can happen if clear() is called midway through a cursor change.
+  if (!this.cursorIsChanging_) {
+    return;
+  }
+  this.cursorIsChanging_ = false;
+
+
+  if (!this.announceAction_(cursorRowString, cursorRow, cursorColumn)) {
+    // If we don't announce a special action, we re-queue all the output that was
+    // queued during the selection change.
+    for (var i = 0; i < this.cursorChangeQueue_.length; ++i) {
+      this.announce(this.cursorChangeQueue_[i]);
+    }
+  }
+  this.cursorChangeQueue_ = [];
+
+  this.cursorRowString_ = null;
+  this.cursorRow_ = null;
+  this.cursorColumn_ = null;
+  this.hasUserGesture_ = false;
+};
+
 /**
  * Announce the command output.
  *
@@ -90,6 +190,23 @@ hterm.AccessibilityReader.prototype.setAccessibilityEnabled =
  */
 hterm.AccessibilityReader.prototype.announce = function(str) {
   if (!this.accessibilityEnabled) {
+    return;
+  }
+
+  // If the cursor is in the middle of changing, we queue up the output
+  // separately as we may not want it to be announced if it's part of a cursor
+  // change announcement.
+  if (this.cursorIsChanging_) {
+    this.cursorChangeQueue_.push(str);
+    return;
+  }
+
+  // Don't append newlines to the queue if the queue is empty. It won't have any
+  // impact.
+  if (str == '\n' && this.queue_.length > 0) {
+    this.queue_.push('');
+    // We don't need to trigger an announcement on newlines because they won't
+    // change the existing content that's output.
     return;
   }
 
@@ -147,10 +264,7 @@ hterm.AccessibilityReader.prototype.newLine = function() {
     return;
   }
 
-  // Don't append to the queue if the queue is empty. It won't have any impact.
-  if (this.queue_.length > 0) {
-    this.queue_.push('');
-  }
+  this.announce('\n');
 };
 
 /**
