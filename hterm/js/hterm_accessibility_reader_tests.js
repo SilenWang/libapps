@@ -151,6 +151,21 @@ hterm.AccessibilityReader.Tests.addTest(
 });
 
 /**
+ * Test that adding the same text twice to the assertive live region gets
+ * slightly modified to trigger an attribute change.
+ */
+hterm.AccessibilityReader.Tests.addTest(
+    'a11y-assertive-live-region-duplicate-text', function(result, cx) {
+  this.accessibilityReader.assertiveAnnounce('Some test output');
+  result.assertEQ(this.assertiveLiveElement.getAttribute('aria-label'),
+                  'Some test output');
+  this.accessibilityReader.assertiveAnnounce('Some test output');
+  result.assertEQ(this.assertiveLiveElement.getAttribute('aria-label'),
+                  '\nSome test output');
+  result.pass();
+});
+
+/**
  * Test that adding text to the assertive live region interrupts polite
  * announcements.
  */
