@@ -332,6 +332,17 @@ hterm.AccessibilityReader.prototype.announceAction_ =
 
   // The case when the row of text has changed.
   if (this.lastCursorRowString_ != cursorRowString) {
+    // Spacebar. We manually announce this character since currently ChromeVox
+    // won't announce the whitespace in a live region.
+    if (this.lastCursorColumn_ + 1 == cursorColumn) {
+      if (cursorRowString.substr(cursorColumn - 1, 1) == ' ' &&
+          this.cursorChangeQueue_.length == 1 &&
+          this.cursorChangeQueue_[0] == ' ') {
+        this.announceCurrentScreen(hterm.msg('SPACE_CHARACTER', [], 'Space'));
+        return true;
+      }
+    }
+
     // Backspace and deletion.
     if (this.lastCursorColumn_ - 1 == cursorColumn ||
         this.lastCursorColumn_ ==  cursorColumn) {
@@ -360,6 +371,7 @@ hterm.AccessibilityReader.prototype.announceAction_ =
         }
       }
     }
+
     return false;
   }
 
