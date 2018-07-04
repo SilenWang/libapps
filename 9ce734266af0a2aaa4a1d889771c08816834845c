@@ -16,6 +16,24 @@
       "revId": "9ce734266af0a2aaa4a1d889771c08816834845c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19f96deb_abb1a7b1",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-07-04T04:09:07Z",
+      "side": 1,
+      "message": "This didn\u0027t seem to work. I\u0027m not certain why so I\u0027ve left it as-is.",
+      "parentUuid": "e466af79_3601c30a",
+      "revId": "9ce734266af0a2aaa4a1d889771c08816834845c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
