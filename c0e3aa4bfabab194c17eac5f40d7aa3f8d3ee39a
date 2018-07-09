@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81c0a5bb_e916e251",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-09T19:20:23Z",
+      "side": 1,
+      "message": "can you add a short comment here using a few notes from the commit message ?",
+      "revId": "c0e3aa4bfabab194c17eac5f40d7aa3f8d3ee39a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
