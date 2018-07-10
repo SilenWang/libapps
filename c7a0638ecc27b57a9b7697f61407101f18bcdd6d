@@ -16,6 +16,24 @@
       "revId": "c7a0638ecc27b57a9b7697f61407101f18bcdd6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b243d34d_36c99ad3",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-07-10T03:23:46Z",
+      "side": 0,
+      "message": "Hmm it seems like it always calls setTimeout with syncCursorPosition_? That should happen asynchronously which gives interpret time to finish its work. Am I missing something?",
+      "parentUuid": "47f4f11a_072ff9cc",
+      "revId": "c7a0638ecc27b57a9b7697f61407101f18bcdd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
