@@ -118,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "7cb553b7_059b5efc",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 2843,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-07-10T04:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21f25603_575d9dee",
+      "range": {
+        "startLine": 2843,
+        "startChar": 32,
+        "endLine": 2843,
+        "endChar": 38
+      },
+      "revId": "1b4da70d48617e33e8a829b45a106c9c30c85446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "708cfdc9_a3ffbf99",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 13
@@ -129,6 +153,30 @@
       "writtenOn": "2018-07-10T04:28:04Z",
       "side": 1,
       "message": "shouldn\u0027t this be wrapped in an if (this.accessibilityReader_.accessibilityEnabled) check ?",
+      "range": {
+        "startLine": 2848,
+        "startChar": 0,
+        "endLine": 2856,
+        "endChar": 57
+      },
+      "revId": "1b4da70d48617e33e8a829b45a106c9c30c85446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0da6ca7_7619c571",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 2856,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-07-10T04:42:19Z",
+      "side": 1,
+      "message": "Sure, I can if you like. It just seemed to add extra noise because I check whether accessibility is enabled inside beforeCursorChange. The cost of the computations here seemed negligible. Same with the call to afterCursorChange which will always bail early unless accessibility is enabled.\n\nI\u0027m happy to do either though so if you have a preference let me know.",
+      "parentUuid": "708cfdc9_a3ffbf99",
       "range": {
         "startLine": 2848,
         "startChar": 0,
