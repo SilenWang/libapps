@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17d38f56_319f3cb1",
+        "filename": "nassh/bin/mkdeps.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-10T19:20:58Z",
+      "side": 1,
+      "message": "do you need to run `npm install` ?  the framework has already made sure that npm/node are available and our set of node_modules unpacked.",
+      "revId": "989caa68d86121385543179a42470096f32b2573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b89c7552_1c5ba2af",
+        "filename": "nassh/bin/mkdeps.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-10T19:20:58Z",
+      "side": 1,
+      "message": "there\u0027s no need to hardcode these paths.  the libdot common.sh logic adds both of these to $PATH, so you can just run `npm` and `rollup`.",
+      "revId": "989caa68d86121385543179a42470096f32b2573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cd1aff7_f90415b9",
+        "filename": "nassh/rollup.config.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-10T19:20:58Z",
+      "side": 1,
+      "message": "can you add a file comment explaining what this is for ?",
+      "revId": "989caa68d86121385543179a42470096f32b2573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
