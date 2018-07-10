@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a7d4efc_e738ae31",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-10T21:39:58Z",
+      "side": 1,
+      "message": "i don\u0027t think it matters because of how you\u0027ve written this logic, but some of these key events are fired in the middle of composition",
+      "revId": "653774523012f2b6be22965c0eb4edfa53f37ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbd61bcb_2e2fa6ef",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-10T21:39:58Z",
+      "side": 1,
+      "message": "is this code correct ?  pretty sure you wanted to write:\n\n handlers.forEach((handler) \u003d\u003e {\n    doc.addEventListener(handler, ...",
+      "revId": "653774523012f2b6be22965c0eb4edfa53f37ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
