@@ -16,6 +16,24 @@
       "revId": "c0e3aa4bfabab194c17eac5f40d7aa3f8d3ee39a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "348d9ac8_79af6262",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-07-10T03:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81c0a5bb_e916e251",
+      "revId": "c0e3aa4bfabab194c17eac5f40d7aa3f8d3ee39a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
