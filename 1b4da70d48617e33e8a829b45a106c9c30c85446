@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32336e9e_fd2ff34c",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-10T01:21:13Z",
+      "side": 1,
+      "message": "handlers.forEach should be able to do the same thing",
+      "revId": "1b4da70d48617e33e8a829b45a106c9c30c85446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4f84173_c6c62227",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-10T01:21:13Z",
+      "side": 1,
+      "message": "s/var/let/",
+      "revId": "1b4da70d48617e33e8a829b45a106c9c30c85446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

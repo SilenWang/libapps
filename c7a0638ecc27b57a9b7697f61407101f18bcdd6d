@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47f4f11a_072ff9cc",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-10T01:21:13Z",
+      "side": 0,
+      "message": "this moves the cursor immediately in many cases which is why it comes after the vt.interpret call which might have moved it.",
+      "revId": "c7a0638ecc27b57a9b7697f61407101f18bcdd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
