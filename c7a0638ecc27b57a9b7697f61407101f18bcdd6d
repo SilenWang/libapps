@@ -34,6 +34,24 @@
       "revId": "c7a0638ecc27b57a9b7697f61407101f18bcdd6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "099edd18_6dd55ee8",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-10T04:06:10Z",
+      "side": 0,
+      "message": "sorry, i was reading syncCursorPosition_ (which is what you modified below) and was thinking that was the schedule code (and thought it odd we did so much in there as i thought it only scheduled)\n\nat any rate, since it does as you say simply register a timer, why do you need to move it ?",
+      "parentUuid": "b243d34d_36c99ad3",
+      "revId": "c7a0638ecc27b57a9b7697f61407101f18bcdd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
