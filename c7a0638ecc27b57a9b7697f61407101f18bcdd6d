@@ -52,6 +52,24 @@
       "revId": "c7a0638ecc27b57a9b7697f61407101f18bcdd6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a752f987_258503b4",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-07-10T04:19:48Z",
+      "side": 0,
+      "message": "I added code in that function which calls AccessibilityReader.beforeCursorChange and stores the position of the cursor before it changes. If it\u0027s called after interpret, we will get the position of the cursor after it has changed.",
+      "parentUuid": "099edd18_6dd55ee8",
+      "revId": "c7a0638ecc27b57a9b7697f61407101f18bcdd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
