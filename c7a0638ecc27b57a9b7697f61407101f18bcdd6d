@@ -70,6 +70,24 @@
       "revId": "c7a0638ecc27b57a9b7697f61407101f18bcdd6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8ab8d77_cdd24a7c",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-10T04:28:04Z",
+      "side": 0,
+      "message": "OK, that\u0027s how i confused myself ... i kept reading the two funcs together in this git diff",
+      "parentUuid": "a752f987_258503b4",
+      "revId": "c7a0638ecc27b57a9b7697f61407101f18bcdd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
