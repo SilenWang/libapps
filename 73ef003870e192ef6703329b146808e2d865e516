@@ -16,6 +16,24 @@
       "revId": "73ef003870e192ef6703329b146808e2d865e516",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5de9d15_9a627047",
+        "filename": "nassh/.gitignore",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2018-07-10T19:02:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d550e53_75286d96",
+      "revId": "73ef003870e192ef6703329b146808e2d865e516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
