@@ -328,7 +328,8 @@ hterm.AccessibilityReader.prototype.announceAction_ =
       // Announce the text between the old cursor position and the new one.
       const start = Math.min(this.lastCursorColumn_, cursorColumn);
       const len = Math.abs(cursorColumn - this.lastCursorColumn_);
-      this.assertiveAnnounce(this.lastCursorRowString_.substr(start, len));
+      this.assertiveAnnounce(
+          lib.wc.substr(this.lastCursorRowString_, start, len));
       return true;
     }
     return false;
@@ -337,30 +338,42 @@ hterm.AccessibilityReader.prototype.announceAction_ =
   // The case when the row of text has changed.
   if (this.lastCursorRowString_ != cursorRowString) {
     // Backspace and deletion.
-    if (this.lastCursorColumn_ - 1 == cursorColumn ||
-        this.lastCursorColumn_ ==  cursorColumn) {
-      // The position of the character that was deleted is right after the
-      // current position of the cursor in the case of backspace and delete.
-      const cursorDeleted = cursorColumn;
-      // Check that the portion of the string up to the deleted character has
-      // not changed.
-      if (this.lastCursorRowString_.substr(0, cursorDeleted) ==
-          cursorRowString.substr(0, cursorDeleted)) {
-        // Check that the end of the strings match. An empty space may be
-        // inserted at the end of the row instead of just deleting a character
-        // so we need to account for that case too.
-        const followingDeletedBefore =
-            this.lastCursorRowString_.substr(cursorDeleted + 1);
-        const followingDeletedAfter =
-            cursorRowString.substr(cursorDeleted);
-        if (followingDeletedBefore == followingDeletedAfter ||
-            followingDeletedBefore + ' ' == followingDeletedAfter) {
-          const deleted = this.lastCursorRowString_.substr(cursorDeleted, 1);
-          // Announce the deleted character.
-          if (deleted != '') {
-            this.assertiveAnnounce(deleted);
-            return true;
-          }
+    // The position of the characters deleted is right after the current
+    // position of the cursor in the case of backspace and delete.
+    const cursorDeleted = cursorColumn;
+    // Check that the current row string is shorter than the previous. Also
+    // check that the start of the strings (up to the cursor) match.
+    if (lib.wc.strWidth(cursorRowString) <=
+        lib.wc.strWidth(this.lastCursorRowString_) &&
+        lib.wc.substr(this.lastCursorRowString_, 0, cursorDeleted) ==
+        lib.wc.substr(cursorRowString, 0, cursorDeleted)) {
+      // Find the length of the current row string ignoring space characters.
+      // These may be inserted at the end of the string when deleting characters
+      // so they should be ignored.
+      let lengthOfCurrentRow = lib.wc.strWidth(cursorRowString);
+      for (; lengthOfCurrentRow > 0; --lengthOfCurrentRow) {
+        if (lengthOfCurrentRow == cursorDeleted ||
+            lib.wc.substr(cursorRowString, lengthOfCurrentRow - 1, 1) != ' ') {
+          break;
+        }
+      }
+
+      const numCharsDeleted =
+          lib.wc.strWidth(this.lastCursorRowString_) - lengthOfCurrentRow;
+
+      // Check that the end of the strings match.
+      const lengthOfEndOfString = lengthOfCurrentRow - cursorDeleted;
+      const endOfLastRowString = lib.wc.substr(
+          this.lastCursorRowString_, cursorDeleted + numCharsDeleted,
+          lengthOfEndOfString);
+      const endOfCurrentRowString =
+          lib.wc.substr(cursorRowString, cursorDeleted, lengthOfEndOfString);
+      if (endOfLastRowString == endOfCurrentRowString) {
+        const deleted = lib.wc.substr(
+            this.lastCursorRowString_, cursorDeleted, numCharsDeleted);
+        if (deleted != '') {
+          this.assertiveAnnounce(deleted);
+          return true;
         }
       }
     }
