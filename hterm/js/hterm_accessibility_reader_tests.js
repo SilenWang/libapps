@@ -333,6 +333,18 @@ hterm.AccessibilityReader.Tests.addTest(
   this.accessibilityReader.afterCursorChange('abc', 0, 1);
   result.assertEQ(this.assertiveLiveElement.getAttribute('aria-label'), 'b');
 
+  // Move the cursor right 1 character with wide chars in the string.
+  this.accessibilityReader.hasUserGesture_ = true;
+  this.accessibilityReader.beforeCursorChange('匂へどabc', 0, 0);
+  this.accessibilityReader.afterCursorChange('匂へどabc', 0, 2);
+  result.assertEQ(this.assertiveLiveElement.getAttribute('aria-label'), '匂');
+
+  // Move the cursor left 1 character with wide chars in the string.
+  this.accessibilityReader.hasUserGesture_ = true;
+  this.accessibilityReader.beforeCursorChange('匂へどabc', 0, 9);
+  this.accessibilityReader.afterCursorChange('匂へどabc', 0, 8);
+  result.assertEQ(this.assertiveLiveElement.getAttribute('aria-label'), 'c');
+
   // Move the cursor to the end of the output.
   this.accessibilityReader.hasUserGesture_ = true;
   this.accessibilityReader.beforeCursorChange('abc', 0, 0);
@@ -434,6 +446,12 @@ hterm.AccessibilityReader.Tests.addTest(
   this.accessibilityReader.afterCursorChange('ab', 0, 2);
   result.assertEQ(this.assertiveLiveElement.getAttribute('aria-label'), 'c');
 
+  // Backspace a wide character.
+  this.accessibilityReader.hasUserGesture_ = true;
+  this.accessibilityReader.beforeCursorChange('匂へど', 0, 6);
+  this.accessibilityReader.afterCursorChange('匂へ', 0, 4);
+  result.assertEQ(this.assertiveLiveElement.getAttribute('aria-label'), 'ど');
+
   // Do this again but add an empty space in place of the deleted character. The
   // terminal may do this as spaces are no different from empty space in the
   // terminal.
@@ -468,6 +486,13 @@ hterm.AccessibilityReader.Tests.addTest(
   this.accessibilityReader.beforeCursorChange('abc', 0, 2);
   this.accessibilityReader.afterCursorChange('ab', 0, 2);
   result.assertEQ(this.assertiveLiveElement.getAttribute('aria-label'), 'c');
+
+    // Delete the entire end of the line of text.
+  this.accessibilityReader.hasUserGesture_ = true;
+  this.accessibilityReader.beforeCursorChange('abc: xyzabc', 0, 11);
+  this.accessibilityReader.afterCursorChange('abc: ', 0, 5);
+  result.assertEQ(
+      this.assertiveLiveElement.getAttribute('aria-label'), 'xyzabc');
 
   // Do this again but add an empty space in place of the deleted character. The
   // terminal may do this as spaces are no different from empty space in the
