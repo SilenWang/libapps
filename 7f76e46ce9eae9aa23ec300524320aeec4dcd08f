@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "408d2c22_c6313e66",
+        "filename": "libdot/js/lib_message_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-13T04:29:56Z",
+      "side": 1,
+      "message": "there\u0027s no guarantee the manager doesn\u0027t overlay the browser set of messages with different values, although in practice I don\u0027t think that happens anywhere today",
+      "parentUuid": "f451ae17_d42f7ac0",
+      "revId": "7f76e46ce9eae9aa23ec300524320aeec4dcd08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d65c90ef_bdaa7fb0",
         "filename": "libdot/js/lib_message_manager.js",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2018-07-13T03:14:20Z",
       "side": 1,
       "message": "Hmm it seems like the logic in lib.i18n.getMessage is almost duplicated here. Is the caching logic important? Could we just call lib.i18n.getMessage?",
+      "revId": "7f76e46ce9eae9aa23ec300524320aeec4dcd08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b364833_311a7e64",
+        "filename": "libdot/js/lib_message_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-13T04:29:56Z",
+      "side": 1,
+      "message": "the caching logic isn\u0027t needed until it is ;). if there\u0027s a missing message that gets loaded a lot, the log gets spammy. it\u0027s why the fallback was added before.\n\nignoring the cache, if we just called that func directly, we wouldn\u0027t be able to use the registered messages here at all. that would break some of our unit tests.",
+      "parentUuid": "d65c90ef_bdaa7fb0",
       "revId": "7f76e46ce9eae9aa23ec300524320aeec4dcd08f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
