@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8ede0189_83bc5333",
+        "filename": "libdot/js/lib_i18n.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-07-13T04:25:18Z",
+      "side": 1,
+      "message": "Personally I think the extra verbosity is worthwhile (i.e. including the return). But at the end of the day it\u0027s a personal style issue so I\u0027m ok if you prefer parens",
+      "parentUuid": "d2389283_cecb84bf",
+      "revId": "b041c887ecfa311b6e6978222b25f2843e6535ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d7ba77a5_01e8de38",
         "filename": "libdot/js/lib_i18n_tests.js",
         "patchSetId": 1
