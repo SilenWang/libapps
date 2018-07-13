@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "4784f462_ef124396",
+        "filename": "libdot/js/lib_i18n.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-13T14:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ede0189_83bc5333",
+      "revId": "b041c887ecfa311b6e6978222b25f2843e6535ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7ba77a5_01e8de38",
         "filename": "libdot/js/lib_i18n_tests.js",
         "patchSetId": 1
