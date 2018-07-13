@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f451ae17_d42f7ac0",
+        "filename": "libdot/js/lib_message_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-07-13T03:14:20Z",
+      "side": 1,
+      "message": "nit: I think the logic here is a little confusing. Can you just move the first part of the if statement to the top of the function? \n\ne.g. \n\nlet message \u003d lib.i18n.getMessage(msgname, opt_args);\nif (message)\n  return message;\n\nif (msgname in this.messages) {\n...\n\nI think this.messages will only hold messages that aren\u0027t handled by the browser right? So I don\u0027t think it needs to be checked before calling getMessage?",
+      "revId": "7f76e46ce9eae9aa23ec300524320aeec4dcd08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d65c90ef_bdaa7fb0",
+        "filename": "libdot/js/lib_message_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-07-13T03:14:20Z",
+      "side": 1,
+      "message": "Hmm it seems like the logic in lib.i18n.getMessage is almost duplicated here. Is the caching logic important? Could we just call lib.i18n.getMessage?",
+      "revId": "7f76e46ce9eae9aa23ec300524320aeec4dcd08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
