@@ -208,7 +208,7 @@ nassh.CommandInstance.prototype.run = function() {
       this.promptForDestination_();
     } else if (!this.connectToArgString(argstr)) {
       this.io.println(nassh.msg('BAD_DESTINATION', [this.argv_.argString]));
-      this.exit(1);
+      this.exit(-1);
     }
   };
 };
@@ -434,7 +434,7 @@ nassh.CommandInstance.prototype.mountProfile = function(
       var prefs = this.prefs_.getProfile(profileID);
     } catch (e) {
       this.io.println(nassh.msg('GET_PROFILE_ERROR', [profileID, e]));
-      this.exit(1, true);
+      this.exit(-1, true);
       return;
     }
 
@@ -443,7 +443,7 @@ nassh.CommandInstance.prototype.mountProfile = function(
     if (chrome.extension.getBackgroundPage()
         .nassh.sftp.fsp.sftpInstances[prefs.id]) {
       this.io.println(nassh.msg('ALREADY_MOUNTED_MESSAGE'));
-      this.exit(1, true);
+      this.exit(-1, true);
       return;
     }
 
@@ -491,7 +491,7 @@ nassh.CommandInstance.prototype.connectToProfile = function(
       var prefs = this.prefs_.getProfile(profileID);
     } catch (e) {
       this.io.println(nassh.msg('GET_PROFILE_ERROR', [profileID, e]));
-      this.exit(1, true);
+      this.exit(-1, true);
       return;
     }
 
