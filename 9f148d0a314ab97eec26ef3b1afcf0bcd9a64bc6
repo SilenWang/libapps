@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c6cf53a_05bc88b1",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-16T06:40:13Z",
+      "side": 1,
+      "message": "hoist the comments outside of the css text.  there\u0027s no need to put this into the DOM.",
+      "revId": "9f148d0a314ab97eec26ef3b1afcf0bcd9a64bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26350990_de3ea66c",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-16T06:40:13Z",
+      "side": 1,
+      "message": "use x-screen, not #hterm:row-nodes",
+      "revId": "9f148d0a314ab97eec26ef3b1afcf0bcd9a64bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
