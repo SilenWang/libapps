@@ -239,6 +239,32 @@ hterm.Terminal.Tests.addTest('show-overlay-announce', function(result, cx) {
 });
 
 /**
+ * Ensure that focussing the scrollPort will cause the selection to sync to the
+ * caret.
+ */
+hterm.Terminal.Tests.addTest('scrollport-focus-cursor', function(result, cx) {
+  this.terminal.print('foo');
+  this.terminal.newLine();
+  this.terminal.print('bar');
+
+  // Wait for selection to sync to the caret.
+  setTimeout(() => {
+    // Manually change the selection and trigger focus.
+    this.terminal.document_.getSelection().collapse(terminal.getRowNode(0), 0);
+    this.terminal.scrollPort_.focus();
+    setTimeout(() => {
+      result.assertEQ(
+          'bar', this.terminal.document_.getSelection().anchorNode.textContent);
+      result.assertEQ(
+          3, this.terminal.document_.getSelection().anchorOffset);
+      result.pass();
+    });
+  });
+
+  result.requestTime(500);
+});
+
+/**
  * Test that focus sequences are passed as expected when focus reporting is
  * turned on, and nothing is passed when reporting is off.
  */
