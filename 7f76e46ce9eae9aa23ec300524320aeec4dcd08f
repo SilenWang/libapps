@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8fdb26c8_ebf5975c",
+        "filename": "libdot/js/lib_message_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-16T22:54:17Z",
+      "side": 1,
+      "message": "i guess if we want to change hterm to use a message manager for its own messages, we\u0027ll want to prefer the browser list of message over the registered ones since only the browser ones will be translated\n\ni\u0027ll post another CL to rework the code in that way",
+      "parentUuid": "408d2c22_c6313e66",
+      "revId": "7f76e46ce9eae9aa23ec300524320aeec4dcd08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d65c90ef_bdaa7fb0",
         "filename": "libdot/js/lib_message_manager.js",
         "patchSetId": 1
@@ -87,6 +105,24 @@
       "revId": "7f76e46ce9eae9aa23ec300524320aeec4dcd08f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0b72759_0f16f19c",
+        "filename": "libdot/js/lib_message_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-16T22:54:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0563eae_f776fe4f",
+      "revId": "7f76e46ce9eae9aa23ec300524320aeec4dcd08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
