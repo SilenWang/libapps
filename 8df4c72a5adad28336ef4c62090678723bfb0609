@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93c78699_bf41179e",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 2800,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-16T16:37:53Z",
+      "side": 1,
+      "message": "unrelated style change ?",
+      "revId": "8df4c72a5adad28336ef4c62090678723bfb0609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed7d83d8_24e16285",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 3711,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-16T16:37:53Z",
+      "side": 1,
+      "message": "you call getSelection twice.  hoist it into a `const selection`.",
+      "revId": "8df4c72a5adad28336ef4c62090678723bfb0609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6cb6b11_649aaa52",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 3712,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-16T16:37:53Z",
+      "side": 1,
+      "message": "missing semi-colon",
+      "revId": "8df4c72a5adad28336ef4c62090678723bfb0609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9d8234c_1515442d",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 3713,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-16T16:37:53Z",
+      "side": 1,
+      "message": "no semi-colon here",
+      "revId": "8df4c72a5adad28336ef4c62090678723bfb0609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5d74b49_d74fe74d",
+        "filename": "hterm/js/hterm_terminal_tests.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-16T16:37:53Z",
+      "side": 1,
+      "message": "if you hoist getSelection into a var, these assert statements get a bit easier to read.",
+      "revId": "8df4c72a5adad28336ef4c62090678723bfb0609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
