@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "95fc0698_ada03fa9",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-07-17T00:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c6cf53a_05bc88b1",
+      "revId": "9f148d0a314ab97eec26ef3b1afcf0bcd9a64bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26350990_de3ea66c",
         "filename": "hterm/js/hterm_scrollport.js",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2018-07-16T06:40:13Z",
       "side": 1,
       "message": "use x-screen, not #hterm:row-nodes",
+      "revId": "9f148d0a314ab97eec26ef3b1afcf0bcd9a64bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fddb5dd_c6e74ee2",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-07-17T00:06:44Z",
+      "side": 1,
+      "message": "Done, but \nx-screen div \u003e x-row is necessary because the rows aren\u0027t direct children of the x-screen.",
+      "parentUuid": "26350990_de3ea66c",
       "revId": "9f148d0a314ab97eec26ef3b1afcf0bcd9a64bc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
