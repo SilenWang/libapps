@@ -87,6 +87,24 @@
       "revId": "9f148d0a314ab97eec26ef3b1afcf0bcd9a64bc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03dd3639_66f47f98",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000602
+      },
+      "writtenOn": "2018-07-17T04:34:11Z",
+      "side": 1,
+      "message": "That\u0027s a better idea :)  Done.",
+      "parentUuid": "d72aae31_90bf3585",
+      "revId": "9f148d0a314ab97eec26ef3b1afcf0bcd9a64bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
