@@ -638,6 +638,7 @@ hterm.ScrollPort.prototype.setUserCssText = function(text) {
 hterm.ScrollPort.prototype.focus = function() {
   this.iframe_.focus();
   this.screen_.focus();
+  this.publish('focus');
 };
 
 hterm.ScrollPort.prototype.getForegroundColor = function() {
@@ -1695,7 +1696,7 @@ hterm.ScrollPort.prototype.onPaste_ = function(e) {
   setTimeout(function() {
       self.publish('paste', { text: self.pasteTarget_.value });
       self.pasteTarget_.value = '';
-      self.screen_.focus();
+      self.focus();
     }, 0);
 };
 
