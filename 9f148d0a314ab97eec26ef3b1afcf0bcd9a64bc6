@@ -69,6 +69,24 @@
       "revId": "9f148d0a314ab97eec26ef3b1afcf0bcd9a64bc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d72aae31_90bf3585",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-17T03:51:07Z",
+      "side": 1,
+      "message": "seems like you could just write \u0027x-screen x-row\u0027 then ?",
+      "parentUuid": "4fddb5dd_c6e74ee2",
+      "revId": "9f148d0a314ab97eec26ef3b1afcf0bcd9a64bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
