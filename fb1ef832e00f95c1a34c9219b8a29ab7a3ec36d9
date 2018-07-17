@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "426b3125_d08866fa",
+        "filename": "libdot/js/lib_f.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-07-17T17:34:19Z",
+      "side": 1,
+      "message": "Could you edit this to make it more clear from which end of the stack the ignored frames get omitted?",
+      "range": {
+        "startLine": 262,
+        "startChar": 33,
+        "endLine": 263,
+        "endChar": 61
+      },
+      "revId": "fb1ef832e00f95c1a34c9219b8a29ab7a3ec36d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afe3e075_577e29b3",
+        "filename": "libdot/js/lib_f.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-07-17T17:34:19Z",
+      "side": 1,
+      "message": "let i \u003d ignoreFrames ?",
+      "range": {
+        "startLine": 283,
+        "startChar": 7,
+        "endLine": 283,
+        "endChar": 16
+      },
+      "revId": "fb1ef832e00f95c1a34c9219b8a29ab7a3ec36d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1b9be25_de80953e",
+        "filename": "libdot/js/lib_f_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-07-17T17:34:19Z",
+      "side": 1,
+      "message": "Unlike blocks above and below, this does\u0027t show that other frames aren\u0027t returned. Maybe just copy the block above, and assert that the other two frames are absent?",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 46
+      },
+      "revId": "fb1ef832e00f95c1a34c9219b8a29ab7a3ec36d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
