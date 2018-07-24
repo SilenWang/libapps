@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3dd060c_d2490b31",
+        "filename": "HACK.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-07-24T20:50:46Z",
+      "side": 1,
+      "message": "I\u0027ve been declaring markdown links at the start of sections, before their first use, and found it a bit more readable. You\u0027ve probably considered this option already, and I can see the value in in the current positioning choice. Just I wanted to mention in case you saw value in changing the convention.\n\nI think of it as defining variables closest to their first use. :)",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 43
+      },
+      "revId": "a89d49913919e7649c56b0e564250e8caeaf1fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
