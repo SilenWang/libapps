@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f8fede2_8d3b974f",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-07-24T21:08:24Z",
+      "side": 1,
+      "message": "Query for what? Could you add that to the arg description please?\n\nActually, querystr isn\u0027t used inside the function?",
+      "range": {
+        "startLine": 405,
+        "startChar": 28,
+        "endLine": 405,
+        "endChar": 45
+      },
+      "revId": "b9cc8524005f4958418db7cd066096482072e975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88f11b3f_e16e2e04",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-07-24T21:08:24Z",
+      "side": 1,
+      "message": "Merge with the previous line?",
+      "range": {
+        "startLine": 457,
+        "startChar": 4,
+        "endLine": 457,
+        "endChar": 26
+      },
+      "revId": "b9cc8524005f4958418db7cd066096482072e975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
