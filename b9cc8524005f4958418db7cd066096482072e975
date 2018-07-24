@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "881d290c_736f24f6",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-24T21:42:08Z",
+      "side": 1,
+      "message": "the query string has the same standard meaning in URIs:\n  https://en.wikipedia.org/wiki/Query_string\n\nbut you\u0027re right that it doesn\u0027t seem to be used.  let me see if i can unwind all of this.",
+      "parentUuid": "7f8fede2_8d3b974f",
+      "range": {
+        "startLine": 405,
+        "startChar": 28,
+        "endLine": 405,
+        "endChar": 45
+      },
+      "revId": "b9cc8524005f4958418db7cd066096482072e975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "88f11b3f_e16e2e04",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 1
