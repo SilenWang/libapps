@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a21e32f_1ea8e1fa",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-07-24T20:54:10Z",
+      "side": 1,
+      "message": "Readability would improve if this said something like:\n\nthis.exit(INTERNAL_ERROR)\n\nIOW, if -1 and 1 are somewhat magic numbers, make it easier for the reader to tell what the exit code is meant to communicate?",
+      "range": {
+        "startLine": 211,
+        "startChar": 16,
+        "endLine": 211,
+        "endChar": 18
+      },
+      "revId": "5531365afa4da3d4a2cd6237fbb587152a4f0df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
