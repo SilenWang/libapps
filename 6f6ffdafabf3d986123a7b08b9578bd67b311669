@@ -16,6 +16,24 @@
       "revId": "6f6ffdafabf3d986123a7b08b9578bd67b311669",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6bff288_5354d0d3",
+        "filename": "libdot/bin/common.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-25T17:01:08Z",
+      "side": 1,
+      "message": "yeah, fixed in CL:1150298",
+      "parentUuid": "51150131_f5e61a63",
+      "revId": "6f6ffdafabf3d986123a7b08b9578bd67b311669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
