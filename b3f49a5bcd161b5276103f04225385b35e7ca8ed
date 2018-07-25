@@ -22,6 +22,30 @@
       "revId": "b3f49a5bcd161b5276103f04225385b35e7ca8ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "babcd755_957dd744",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-25T05:27:33Z",
+      "side": 1,
+      "message": "\"it\u0027s always been this way\"\n\ni think the idea has been to leave it open for future usage, although that\u0027s never really materialized.  at this point, i\u0027m just leaving it because it\u0027s easier.  maybe as things get restructured, it\u0027ll be easier to punt it.",
+      "parentUuid": "7f261271_746e0030",
+      "range": {
+        "startLine": 461,
+        "startChar": 67,
+        "endLine": 461,
+        "endChar": 75
+      },
+      "revId": "b3f49a5bcd161b5276103f04225385b35e7ca8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
