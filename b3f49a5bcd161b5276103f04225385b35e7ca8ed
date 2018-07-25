@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f261271_746e0030",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-07-25T05:11:51Z",
+      "side": 1,
+      "message": "Is it worth describing in a comment why this parameter is unused? I\u0027m not suggesting you remove it, since mountProfile is not in internal method.\n\nOr maybe it\u0027s not clear to me just because I\u0027m not familiar enough with the public API for CommandInstance, in which case feel free to ignore this. :)",
+      "range": {
+        "startLine": 461,
+        "startChar": 67,
+        "endLine": 461,
+        "endChar": 75
+      },
+      "revId": "b3f49a5bcd161b5276103f04225385b35e7ca8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
