@@ -22,6 +22,30 @@
       "revId": "a89d49913919e7649c56b0e564250e8caeaf1fd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b87f15c_09f12d85",
+        "filename": "HACK.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-25T04:18:39Z",
+      "side": 1,
+      "message": "in CrOS, we\u0027ve been settling on links either at the end of the section or end of the document.  i don\u0027t think we\u0027ve generally used links at the start of the section.  personally, i\u0027m not sure i find it more readable as the block of links tend to be glossed over/skipped, so having them at the end of the section is nicer to skip over as you move on to the next section rather than having to read the section title, then skip a block and get to the real context.",
+      "parentUuid": "a3dd060c_d2490b31",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 43
+      },
+      "revId": "a89d49913919e7649c56b0e564250e8caeaf1fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
