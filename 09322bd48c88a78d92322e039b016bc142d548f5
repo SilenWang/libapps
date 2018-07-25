@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6b9d40e6_235c5985",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-25T04:40:21Z",
+      "side": 1,
+      "message": "i fixed it while you reviewing ;)",
+      "parentUuid": "d9c56798_d49def93",
+      "range": {
+        "startLine": 669,
+        "startChar": 14,
+        "endLine": 669,
+        "endChar": 16
+      },
+      "revId": "09322bd48c88a78d92322e039b016bc142d548f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7c98a04_ebe6125a",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "09322bd48c88a78d92322e039b016bc142d548f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "014ff50c_e382e617",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-25T04:40:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7c98a04_ebe6125a",
+      "range": {
+        "startLine": 757,
+        "startChar": 14,
+        "endLine": 757,
+        "endChar": 16
+      },
+      "revId": "09322bd48c88a78d92322e039b016bc142d548f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
