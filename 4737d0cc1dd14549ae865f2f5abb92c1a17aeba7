@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de4b7bfe_06176b9b",
+        "filename": "libdot/bin/concat",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-07-31T19:29:58Z",
+      "side": 1,
+      "message": "s/output/output_to/ ?\n\nFor consistency with call site; plus, as-is the code reads a little ambiguous.",
+      "range": {
+        "startLine": 88,
+        "startChar": 17,
+        "endLine": 88,
+        "endChar": 23
+      },
+      "revId": "4737d0cc1dd14549ae865f2f5abb92c1a17aeba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0b14dbb_0d59583f",
+        "filename": "libdot/bin/concat",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-07-31T19:29:58Z",
+      "side": 1,
+      "message": "The function does more than wrapping (e.g. stripping). Name it format_js_string or to_js_string?",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 15
+      },
+      "revId": "4737d0cc1dd14549ae865f2f5abb92c1a17aeba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f1ffb58_f2368bc1",
+        "filename": "libdot/bin/concat",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-07-31T19:29:58Z",
+      "side": 1,
+      "message": "Not 80 - len(\u0027...\u0027)?",
+      "range": {
+        "startLine": 144,
+        "startChar": 23,
+        "endLine": 144,
+        "endChar": 25
+      },
+      "revId": "4737d0cc1dd14549ae865f2f5abb92c1a17aeba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed281dae_37ac7943",
+        "filename": "libdot/bin/concat",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-07-31T19:29:58Z",
+      "side": 1,
+      "message": "Why don\u0027t you use this approach above, for @line, @file, etc -- instead of relying on fragile [6:]?",
+      "range": {
+        "startLine": 249,
+        "startChar": 34,
+        "endLine": 249,
+        "endChar": 52
+      },
+      "revId": "4737d0cc1dd14549ae865f2f5abb92c1a17aeba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2a4bdea_345ecf57",
+        "filename": "libdot/bin/concat",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-07-31T19:29:58Z",
+      "side": 1,
+      "message": "Remove blank line.",
+      "revId": "4737d0cc1dd14549ae865f2f5abb92c1a17aeba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
