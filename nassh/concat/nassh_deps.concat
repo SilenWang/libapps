@@ -11,4 +11,4 @@
 @file libdot/third_party/punycode/lib_punycode.js
 
 @resource nassh/release/lastver text/plain $ head -1 release-highlights.txt
-@resource nassh/release/highlights text/plain $ grep ^% release-highlights.txt
+@resource nassh/release/highlights raw $ sed -n '/^%/{s:^:`:;s:$:`:;p}' release-highlights.txt

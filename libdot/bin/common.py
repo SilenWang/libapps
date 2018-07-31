@@ -17,6 +17,7 @@ import time
 
 LIBDOT_BIN_DIR = os.path.dirname(os.path.realpath(__file__))
 LIBDOT_DIR = os.path.dirname(LIBDOT_BIN_DIR)
+LIBAPPS_DIR = os.path.dirname(LIBDOT_DIR)
 
 
 def setup_logging(debug=False):
