@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6754e1e5_421d8ec9",
+        "filename": ".pylintrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-07-31T19:39:42Z",
+      "side": 1,
+      "message": "Does it need to remain here? Add a comment why we\u0027d want to uncomment it?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "faa2dad33bc9fd790aa16334d242acf7e9b89ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1953b9a_be43a535",
+        "filename": ".pylintrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-07-31T19:39:42Z",
+      "side": 1,
+      "message": "Write here what effect we want, not what the option can do?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 61
+      },
+      "revId": "faa2dad33bc9fd790aa16334d242acf7e9b89ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcbe3416_0a479a18",
+        "filename": ".pylintrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-07-31T19:39:42Z",
+      "side": 1,
+      "message": "End with a period, please.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 67
+      },
+      "revId": "faa2dad33bc9fd790aa16334d242acf7e9b89ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
