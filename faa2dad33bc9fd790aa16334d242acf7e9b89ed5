@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0a6419a8_b7c2ba40",
+        "filename": ".pylintrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-07-31T19:56:09Z",
+      "side": 1,
+      "message": "Sounds like leaving it here, with the comment is the better option:\n\n# Disabled this plugin because we don\u0027t want to rely on the chromite repo.",
+      "parentUuid": "4cd2e7d2_193707b9",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "faa2dad33bc9fd790aa16334d242acf7e9b89ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1953b9a_be43a535",
         "filename": ".pylintrc",
         "patchSetId": 1
