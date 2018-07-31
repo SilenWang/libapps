@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47e63e96_1b2f5b37",
+        "filename": "libdot/bin/imgcrush",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-07-31T19:53:30Z",
+      "side": 1,
+      "message": "If you were to rename common.py to libdot.py, it might offer the following long-term advantages:\n\n - Multiple packages (libtot, nassh) can\u0027t easily import their common.py into the same script.\n - Constants could lose prefixes, improving readability. E.g. this could could read as libdot.BIN_DIR instead of common.LIBDOT_BIN_DIR.",
+      "range": {
+        "startLine": 39,
+        "startChar": 27,
+        "endLine": 39,
+        "endChar": 33
+      },
+      "revId": "055e8c281f5ae7974f0314c3a2f1f2c6d84dfbcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
