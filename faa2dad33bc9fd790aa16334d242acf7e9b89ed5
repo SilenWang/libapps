@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4cd2e7d2_193707b9",
+        "filename": ".pylintrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-31T19:48:43Z",
+      "side": 1,
+      "message": "i can drop it.  it relies on the custom module in the chromite repo which adds a lot more useful docstring checks, but i don\u0027t want libapps to depend on chromite, so i had to disable it :/.",
+      "parentUuid": "6754e1e5_421d8ec9",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "faa2dad33bc9fd790aa16334d242acf7e9b89ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1953b9a_be43a535",
         "filename": ".pylintrc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "146da107_527c8c51",
+        "filename": ".pylintrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-31T19:48:43Z",
+      "side": 1,
+      "message": "this text came from the pylint generator, but i can improve it",
+      "parentUuid": "f1953b9a_be43a535",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 61
+      },
+      "revId": "faa2dad33bc9fd790aa16334d242acf7e9b89ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bcbe3416_0a479a18",
         "filename": ".pylintrc",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "faa2dad33bc9fd790aa16334d242acf7e9b89ed5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7582297b_035c0a29",
+        "filename": ".pylintrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-07-31T19:48:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcbe3416_0a479a18",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 67
+      },
+      "revId": "faa2dad33bc9fd790aa16334d242acf7e9b89ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
