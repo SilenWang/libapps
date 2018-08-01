@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b78fcb41_12ac6b00",
+        "filename": "nassh/html/nassh.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-08-01T02:15:41Z",
+      "side": 1,
+      "message": "this file no longer exists.  should we revert this line in this file ?",
+      "revId": "0c4c5053b665e7dd24a600b88c8f853d594de68e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
