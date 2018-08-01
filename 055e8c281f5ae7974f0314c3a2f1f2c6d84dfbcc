@@ -22,6 +22,30 @@
       "revId": "055e8c281f5ae7974f0314c3a2f1f2c6d84dfbcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cc4557f_8a41c14e",
+        "filename": "libdot/bin/imgcrush",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-08-01T03:18:44Z",
+      "side": 1,
+      "message": "sounds reasonable.  i went with common.py only because we had common.sh.",
+      "parentUuid": "47e63e96_1b2f5b37",
+      "range": {
+        "startLine": 39,
+        "startChar": 27,
+        "endLine": 39,
+        "endChar": 33
+      },
+      "revId": "055e8c281f5ae7974f0314c3a2f1f2c6d84dfbcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
