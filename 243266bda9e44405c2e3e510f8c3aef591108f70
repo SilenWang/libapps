@@ -22,6 +22,30 @@
       "revId": "243266bda9e44405c2e3e510f8c3aef591108f70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91a8529e_13f5c28a",
+        "filename": "libdot/bin/readlink",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-08-02T05:23:20Z",
+      "side": 1,
+      "message": "the wrapper just eats the -f flag.  for our usage, this is good enough.  we behave as if -f is always passed.\n\ni\u0027d like to eventually delete this script once we kill off all the users.  i\u0027m seeing 4 scripts after all my cleanups.  but rewriting mkzip will take much longer because of everything it does.",
+      "parentUuid": "d6e6c5d8_554c0519",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 37
+      },
+      "revId": "243266bda9e44405c2e3e510f8c3aef591108f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
