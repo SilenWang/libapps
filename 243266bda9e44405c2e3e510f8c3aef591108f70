@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6e6c5d8_554c0519",
+        "filename": "libdot/bin/readlink",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-08-02T05:09:55Z",
+      "side": 1,
+      "message": "Unlike in the shell version, I\u0027m not seeing where the behavior is different depending on presence of -f? Maybe I\u0027m falling behind on my familiarity with Python... :)",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 37
+      },
+      "revId": "243266bda9e44405c2e3e510f8c3aef591108f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
