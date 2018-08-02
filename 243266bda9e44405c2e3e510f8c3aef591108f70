@@ -46,6 +46,30 @@
       "revId": "243266bda9e44405c2e3e510f8c3aef591108f70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ada6521c_93c8b876",
+        "filename": "libdot/bin/readlink",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-08-02T05:27:59Z",
+      "side": 1,
+      "message": "Sounds reasonable.",
+      "parentUuid": "91a8529e_13f5c28a",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 37
+      },
+      "revId": "243266bda9e44405c2e3e510f8c3aef591108f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
