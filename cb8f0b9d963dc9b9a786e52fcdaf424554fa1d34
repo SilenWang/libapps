@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b7088f0_14e6a267",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-08-13T20:53:24Z",
+      "side": 1,
+      "message": "commit messages should have a \"hterm:\" prefix, and the first line of all git commits should be short \u0026 succinct\n\nif you want to write more details, do it in the body of text",
+      "revId": "cb8f0b9d963dc9b9a786e52fcdaf424554fa1d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e84f080_a76b32a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-08-13T20:53:24Z",
+      "side": 1,
+      "message": "use the Bug: tag instead right above Change-Id\n\n Bug: 873419",
+      "revId": "cb8f0b9d963dc9b9a786e52fcdaf424554fa1d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
