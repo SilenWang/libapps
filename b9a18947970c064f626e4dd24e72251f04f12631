@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d5674e6_691acacb",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1525,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-08-29T22:02:53Z",
+      "side": 1,
+      "message": "i re-use the multipler factor for both directions, but i don\u0027t think this is a big deal at this point",
+      "revId": "b9a18947970c064f626e4dd24e72251f04f12631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
