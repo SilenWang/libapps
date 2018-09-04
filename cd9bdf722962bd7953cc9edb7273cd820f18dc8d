@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b12bb376_4e36f563",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-09-04T22:19:38Z",
+      "side": 1,
+      "message": "git commit messages are normally wrapped at ~70 cols or so",
+      "revId": "cd9bdf722962bd7953cc9edb7273cd820f18dc8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
