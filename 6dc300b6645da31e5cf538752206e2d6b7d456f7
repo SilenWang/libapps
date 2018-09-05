@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8055b773_59141987",
+        "filename": "libdot/bin/concat",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-09-05T20:18:30Z",
+      "side": 1,
+      "message": "can you add a comment here ?\n\n # Normally we\u0027d set shell\u003dTrue, but some build environments (like Google\u0027s\n # kokoro) break that argument, so invoke the shell directly ourselves.",
+      "revId": "6dc300b6645da31e5cf538752206e2d6b7d456f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
