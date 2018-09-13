@@ -352,6 +352,34 @@ hterm.ScrollPort.prototype.decorate = function(div) {
   this.userCssText_ = doc.createElement('style');
   doc.head.appendChild(this.userCssText_);
 
+  const crtCss_ = doc.createElement('style');
+  crtCss_.textContent = `
+x-screen {
+  background-color: black;
+  background-image: radial-gradient(rgba(0, 200, 0, 0.75), black 120%);
+  text-shadow: 0 0 2px #C8C8C8;
+}
+x-screen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    rgba(0,0,0, 0.15),
+    rgba(0,0,0, 0.15) 1px,
+    rgba(0,0,0, 0) 1px,
+    rgba(0,0,0, 0) 3px
+  );
+}
+::selection {
+  background: #0080FF;
+  text-shadow: none;
+}
+  `;
+  doc.head.appendChild(crtCss_);
+
   // TODO(rginda): Sorry, this 'screen_' isn't the same thing as hterm.Screen
   // from screen.js.  I need to pick a better name for one of them to avoid
   // the collision.
