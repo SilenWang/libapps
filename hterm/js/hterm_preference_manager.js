@@ -150,7 +150,7 @@ hterm.PreferenceManager.defaultPreferences = {
       'Alert bell sound (URI)',
       hterm.PreferenceManager.Categories.Sounds,
       'lib-resource:hterm/audio/bell', 'url',
-      `URL of the terminal bell sound. Empty string for no audible bell.`
+      `URL of the terminal bell sound. Leave it blank for no audible bell.`
   ),
 
   'desktop-notification-bell': hterm.PreferenceManager.definePref_(
@@ -180,7 +180,7 @@ hterm.PreferenceManager.defaultPreferences = {
       'Background image',
       hterm.PreferenceManager.Categories.Appearance,
       '', 'string',
-      `CSS value of the background image. Empty string for no image.\n` +
+      `CSS value of the background image. Leave it blank for no image.\n` +
       `\n` +
       `For example:\n` +
       `  url(https://goo.gl/anedTK)\n` +
@@ -414,8 +414,8 @@ hterm.PreferenceManager.defaultPreferences = {
       'Allow clearing of scrollback buffer (CSI-J-3)',
       hterm.PreferenceManager.Categories.Miscellaneous,
       true, 'bool',
-      `Whether CSI-J (Erase Display) mode 3 may clear the terminal ` +
-      `scrollback buffer.\n` +
+      `Whether the Erase Saved Lines function (mode 3) of the Erase Display ` +
+      `command (CSI-J) may clear the terminal scrollback buffer.\n` +
       `\n` +
       `Enabling this by default is safe.`
   ),
