@@ -414,8 +414,8 @@ hterm.PreferenceManager.defaultPreferences = {
       'Allow clearing of scrollback buffer (CSI-J-3)',
       hterm.PreferenceManager.Categories.Miscellaneous,
       true, 'bool',
-      `Whether CSI-J (Erase Display) mode 3 may clear the terminal ` +
-      `scrollback buffer.\n` +
+      `Whether the Erase Saved Lines function (mode 3) of the Erase Display ` +
+      `command (CSI-J) may clear the terminal scrollback buffer.\n` +
       `\n` +
       `Enabling this by default is safe.`
   ),

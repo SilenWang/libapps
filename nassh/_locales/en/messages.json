@@ -30,12 +30,12 @@
 		"message": "Cancel"
 	},
 	"CHANGELOG": {
-		"description": "A link to the list of recent commits (ChangeLog).",
+		"description": "A link to the list of recent commits (ChangeLog). This may be translated, but prefer to keep it short as it refers to a filename.",
 		"message": "ChangeLog"
 	},
 	"CLEAR_KNOWN_HOSTS_MENU_LABEL": {
-		"description": "The menu label to clear the list of SSH known host keys.",
-		"message": "Clear SSH known_hosts"
+		"description": "The menu label to clear the list of known SSH host keys. The whole string may be translated.",
+		"message": "Clear SSH known hosts"
 	},
 	"CLEAR_LABEL": {
 		"description": "Label for clearing the user's input in a text field.",
@@ -338,7 +338,7 @@
 		"message": "Backspace key behavior"
 	},
 	"HTERM_NAME_PREF_CHARACTER_MAP_OVERRIDES": {
-		"description": "Label text shown for the hterm 'character-map-overrides' preference.",
+		"description": "Label text shown for the hterm 'character-map-overrides' preference. This maps input characters to different output characters as the user chooses. For example, they can change every 'f' character to be displayed as 'k' instead by providing a 'f'->'k' mapping. This only maps ASCII characters.",
 		"message": "Character map overrides"
 	},
 	"HTERM_NAME_PREF_CLEAR_SELECTION_AFTER_COPY": {
@@ -358,15 +358,15 @@
 		"message": "Automatically copy selected content"
 	},
 	"HTERM_NAME_PREF_CTRL_C_COPY": {
-		"description": "Label text shown for the hterm 'ctrl-c-copy' preference.",
+		"description": "Label text shown for the hterm 'ctrl-c-copy' preference. 'Ctrl' and 'C' refer to keys on the keyboard and may be translated accordingly.",
 		"message": "Ctrl+C copy behavior"
 	},
 	"HTERM_NAME_PREF_CTRL_PLUS_MINUS_ZERO_ZOOM": {
-		"description": "Label text shown for the hterm 'ctrl-plus-minus-zero-zoom' preference.",
+		"description": "Label text shown for the hterm 'ctrl-plus-minus-zero-zoom' preference. 'Ctrl', '+', '-', and '0' refer to keys on the keyboard and may be translated accordingly",
 		"message": "Ctrl++/-/0 zoom behavior"
 	},
 	"HTERM_NAME_PREF_CTRL_V_PASTE": {
-		"description": "Label text shown for the hterm 'ctrl-v-paste' preference.",
+		"description": "Label text shown for the hterm 'ctrl-v-paste' preference. 'Ctrl' and 'V' refer to keys on the keyboard and may be translated accordingly",
 		"message": "Ctrl+V paste behavior"
 	},
 	"HTERM_NAME_PREF_CURSOR_BLINK": {
@@ -394,7 +394,7 @@
 		"message": "East Asian Ambiguous use two columns"
 	},
 	"HTERM_NAME_PREF_ENABLE_8_BIT_CONTROL": {
-		"description": "Label text shown for the hterm 'enable-8-bit-control' preference.",
+		"description": "Label text shown for the hterm 'enable-8-bit-control' preference. 'C1' refers to a specification that documents data streams, and 'control characters' are a set of bytes in that specification that control the runtime behavior. 'C1' should not be translated, but 'UTF-8' may be translated as makes sense.",
 		"message": "Support non-UTF-8 C1 control characters"
 	},
 	"HTERM_NAME_PREF_ENABLE_BLINK": {
@@ -414,7 +414,7 @@
 		"message": "Show notification when copying content"
 	},
 	"HTERM_NAME_PREF_ENABLE_CLIPBOARD_WRITE": {
-		"description": "Label text shown for the hterm 'enable-clipboard-write' preference.",
+		"description": "Label text shown for the hterm 'enable-clipboard-write' preference. This allows remote systems to write directly to the user's local clipboard.",
 		"message": "Allow remote clipboard writes"
 	},
 	"HTERM_NAME_PREF_ENABLE_CSI_J_3": {
@@ -466,7 +466,7 @@
 		"message": "Use default OS Keyboard bindings/shortcuts"
 	},
 	"HTERM_NAME_PREF_MEDIA_KEYS_ARE_FKEYS": {
-		"description": "Label text shown for the hterm 'media-keys-are-fkeys' preference.",
+		"description": "Label text shown for the hterm 'media-keys-are-fkeys' preference. 'Media keys' are the keyboard buttons that allow the user to control things like volume & screen brightness. 'Fkeys' refer to function keys which are the keyboard buttons F1/F2/F3/etc... Everything may be translated as makes sense.",
 		"message": "Media keys are Fkeys"
 	},
 	"HTERM_NAME_PREF_META_SENDS_ESCAPE": {
@@ -474,15 +474,15 @@
 		"message": "Meta key modifier handling"
 	},
 	"HTERM_NAME_PREF_MOUSE_PASTE_BUTTON": {
-		"description": "Label text shown for the hterm 'mouse-paste-button' preference.",
+		"description": "Label text shown for the hterm 'mouse-paste-button' preference. This allows the user to pick which mouse button they want to use to paste content from the clipboard when clicking.",
 		"message": "Mouse button paste"
 	},
 	"HTERM_NAME_PREF_MOUSE_RIGHT_CLICK_PASTE": {
-		"description": "Label text shown for the hterm 'mouse-right-click-paste' preference.",
+		"description": "Label text shown for the hterm 'mouse-right-click-paste' preference. This refers to the user action of right clicking with their mouse so that they can paste content from the clipboard.",
 		"message": "Mouse right clicks paste content"
 	},
 	"HTERM_NAME_PREF_PAGE_KEYS_SCROLL": {
-		"description": "Label text shown for the hterm 'page-keys-scroll' preference.",
+		"description": "Label text shown for the hterm 'page-keys-scroll' preference. 'Page Up' and 'Page Down' refer to keyboard buttons and may be translated accordingly.",
 		"message": "Page Up/Down key scroll behavior"
 	},
 	"HTERM_NAME_PREF_PASS_ALT_NUMBER": {
@@ -542,23 +542,23 @@
 		"message": "Emulate arrow keys with scroll wheel"
 	},
 	"HTERM_NAME_PREF_SCROLL_WHEEL_MOVE_MULTIPLIER": {
-		"description": "Label text shown for the hterm 'scroll-wheel-move-multiplier' preference.",
+		"description": "Label text shown for the hterm 'scroll-wheel-move-multiplier' preference. This is a numeric value the user enters and is used as a multiplier to control how fast the page scrolls. 'scroll wheel' refers to the normal computing terms, so everything here may be translated as makes sense.",
 		"message": "Mouse scroll wheel multiplier"
 	},
 	"HTERM_NAME_PREF_SHIFT_INSERT_PASTE": {
-		"description": "Label text shown for the hterm 'shift-insert-paste' preference.",
+		"description": "Label text shown for the hterm 'shift-insert-paste' preference. Shift+Insert refers to the keyboard shortcut used to trigger a paste operation (like pressing Ctrl+V). Both are keys on the keyboard and may be translated accordingly.",
 		"message": "Shift+Insert paste"
 	},
 	"HTERM_NAME_PREF_TERMINAL_ENCODING": {
-		"description": "Label text shown for the hterm 'terminal-encoding' preference.",
+		"description": "Label text shown for the hterm 'terminal-encoding' preference. 'Terminal encoding' refers to the encoding the terminal uses when displaying user content.",
 		"message": "Terminal encoding"
 	},
 	"HTERM_NAME_PREF_USER_CSS": {
-		"description": "Label text shown for the hterm 'user-css' preference.",
+		"description": "Label text shown for the hterm 'user-css' preference. 'CSS' refers to the 'Cascading Style Sheets' web standard and may be translated if possible.",
 		"message": "Custom CSS (URI)"
 	},
 	"HTERM_NAME_PREF_USER_CSS_TEXT": {
-		"description": "Label text shown for the hterm 'user-css-text' preference.",
+		"description": "Label text shown for the hterm 'user-css-text' preference. 'CSS' refers to the 'Cascading Style Sheets' web standard and may be translated if possible. 'inline text' refers to the content the user enters directly into a text field.",
 		"message": "Custom CSS (inline text)"
 	},
 	"HTERM_NAME_PREF_USE_DEFAULT_WINDOW_COPY": {
@@ -566,15 +566,15 @@
 		"message": "Let the browser handle text copying"
 	},
 	"HTERM_NAME_PREF_WORD_BREAK_MATCH_LEFT": {
-		"description": "Label text shown for the hterm 'word-break-match-left' preference.",
+		"description": "Label text shown for the hterm 'word-break-match-left' preference. When automatically expanding the user's selection, this controls when to stop expanding the selection to the left of content. This will be used when double clicking text and deciding how much text to the left of he cursor to automatically select.",
 		"message": "Automatic selection halting (to the left)"
 	},
 	"HTERM_NAME_PREF_WORD_BREAK_MATCH_MIDDLE": {
-		"description": "Label text shown for the hterm 'word-break-match-middle' preference.",
+		"description": "Label text shown for the hterm 'word-break-match-middle' preference. When automatically expanding the user's selection, this determines what characters are used to separate words.",
 		"message": "Word break characters"
 	},
 	"HTERM_NAME_PREF_WORD_BREAK_MATCH_RIGHT": {
-		"description": "Label text shown for the hterm 'word-break-match-right' preference.",
+		"description": "Label text shown for the hterm 'word-break-match-right' preference. When automatically expanding the user's selection, this controls when to stop expanding the selection to the right of content. This will be used when double clicking text and deciding how much text to the right of he cursor to automatically select.",
 		"message": "Automatic selection halting (to the right)"
 	},
 	"HTERM_POPUP_INLINE_IMAGE": {
@@ -614,15 +614,15 @@
 		"message": "The background color for text with no other color attributes."
 	},
 	"HTERM_PREF_BACKGROUND_IMAGE": {
-		"description": "Help text shown for the hterm 'background-image' preference. The example code should not be translated.",
+		"description": "Help text shown for the hterm 'background-image' preference. 'CSS' refers to the 'Cascading Style Sheets' web standard and may be translated if possible. The example code should not be translated.",
 		"message": "CSS value of the background image. Empty string for no image.\n\nFor example:\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
 	},
 	"HTERM_PREF_BACKGROUND_POSITION": {
-		"description": "Help text shown for the hterm 'background-position' preference. The example code should not be translated.",
+		"description": "Help text shown for the hterm 'background-position' preference. 'CSS' refers to the 'Cascading Style Sheets' web standard and may be translated if possible. The example code should not be translated.",
 		"message": "CSS value of the background image position.\n\nFor example:\n  10% 10%\n  center"
 	},
 	"HTERM_PREF_BACKGROUND_SIZE": {
-		"description": "Help text shown for the hterm 'background-size' preference.",
+		"description": "Help text shown for the hterm 'background-size' preference. 'CSS' refers to the 'Cascading Style Sheets' web standard and may be translated if possible.",
 		"message": "CSS value of the background image size."
 	},
 	"HTERM_PREF_BACKSPACE_SENDS_BACKSPACE": {
@@ -642,7 +642,7 @@
 		"message": "Whether to close the window when the command finishes executing."
 	},
 	"HTERM_PREF_COLOR_PALETTE_OVERRIDES": {
-		"description": "Help text shown for the hterm 'color-palette-overrides' preference. Do not translate CSS, 'null', X11, rgb.txt, the #RGB/#RRGGBB/rgb()/rgba() code, or the example code. The quote style around 'null' may be changed as needed.",
+		"description": "Help text shown for the hterm 'color-palette-overrides' preference. 'CSS' refers to the 'Cascading Style Sheets' web standard and may be translated if possible. Do not translate 'null', X11, rgb.txt, the #RGB/#RRGGBB/rgb()/rgba() code, or the example code. The quote style around 'null' may be changed as needed.",
 		"message": "Override colors in the default palette.\n\nThis can be specified as an array or an object. If specified as an object it is assumed to be a sparse array, where each property is a numeric index into the color palette.\n\nValues can be specified as almost any CSS color value. This includes #RGB, #RRGGBB, rgb(...), rgba(...), and any color names that are also part of the standard X11 rgb.txt file.\n\nYou can use 'null' to specify that the default value should be not be changed. This is useful for skipping a small number of indices when the value is specified as an array.\n\nFor example, these both set color index 1 to blue:\n  {1: \"#0000ff\"}\n  [null, \"#0000ff\"]"
 	},
 	"HTERM_PREF_COPY_ON_SELECT": {
@@ -710,8 +710,8 @@
 		"message": "Allow the remote host to write directly to the local system clipboard.\nRead access is never granted regardless of this setting.\n\nThis is used to control access to features like OSC-52."
 	},
 	"HTERM_PREF_ENABLE_CSI_J_3": {
-		"description": "Help text shown for the hterm 'enable-csi-j-3' preference. 'CSI-J' should not be be translated, but 'Erase Display' may be. The scrollback buffer is the screen history.",
-		"message": "Whether CSI-J (Erase Display) mode 3 may clear the terminal scrollback buffer.\n\nEnabling this by default is safe."
+		"description": "Help text shown for the hterm 'enable-csi-j-3' preference. 'CSI-J' should not be be translated, but 'Erase Saved Lines' and 'Erase Display' may be. 'mode 3' refers to the specific subfunction (Erase Saved Lines) of the CSI-J command and may be translated accordingly (as a function, mode of operation, etc...). The scrollback buffer is the screen history.",
+		"message": "Whether the Erase Saved Lines function (mode 3) of the Erase Display command (CSI-J) may clear the terminal scrollback buffer.\n\nEnabling this by default is safe."
 	},
 	"HTERM_PREF_ENABLE_DEC12": {
 		"description": "Help text shown for the hterm 'enable-dec12' preference. 'DEC' should not be translated, but 'Private Mode' may be.",
@@ -734,7 +734,7 @@
 		"message": "The default font size in pixels."
 	},
 	"HTERM_PREF_FONT_SMOOTHING": {
-		"description": "Help text shown for the hterm 'font-smoothing' preference. Do not translate 'font-smoothing'.",
+		"description": "Help text shown for the hterm 'font-smoothing' preference. 'CSS' refers to the 'Cascading Style Sheets' web standard and may be translated if possible. Do not translate 'font-smoothing'.",
 		"message": "CSS font-smoothing property."
 	},
 	"HTERM_PREF_FOREGROUND_COLOR": {
@@ -754,11 +754,11 @@
 		"message": "A map of key sequence to key actions. Key sequences include zero or more modifier keys followed by a key code. Key codes can be decimal or hexadecimal numbers, or a key identifier. Key actions can be specified as a string to send to the host, or an action identifier. For a full explanation of the format, see https://goo.gl/LWRndr.\n\nSample keybindings:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
 	},
 	"HTERM_PREF_KEYBINDINGS_OS_DEFAULTS": {
-		"description": "Help text shown for the hterm 'keybindings-os-defaults' preference.",
+		"description": "Help text shown for the hterm 'keybindings-os-defaults' preference. 'OS' is 'operating system' and may be translated accordingly. 'hterm' should not be translated. 'own use' means that the program will capture & process the keyboard shortcuts itself and prevent the OS from doing anything.",
 		"message": "Whether common OS keyboard bindings should be respected instead of always capturing for hterm's own use."
 	},
 	"HTERM_PREF_MEDIA_KEYS_ARE_FKEYS": {
-		"description": "Help text shown for the hterm 'media-keys-are-fkeys' preference. The true/false words may be translated.",
+		"description": "Help text shown for the hterm 'media-keys-are-fkeys' preference. 'Media keys' are the keyboard buttons that allow the user to control things like volume & screen brightness. 'Fkeys' refer to function keys which are the keyboard buttons F1/F2/F3/etc... Everything (including the true/false words) may be translated as makes sense.",
 		"message": "If true, convert media keys to their Fkey equivalent. If false, let the browser handle the keys."
 	},
 	"HTERM_PREF_META_SENDS_ESCAPE": {
@@ -834,7 +834,7 @@
 		"message": "When using the alternative screen buffer, and DECCKM (Application Cursor Keys) is active, mouse wheel scroll events will emulate arrow keys.\n\nIt can be temporarily disabled by holding the Shift key.\n\nThis frequently comes up when using pagers (less) or reading man pages or text editors (vi/nano) or using screen/tmux."
 	},
 	"HTERM_PREF_SCROLL_WHEEL_MOVE_MULTIPLIER": {
-		"description": "Help text shown for the hterm 'scroll-wheel-move-multiplier' preference. 'scroll wheel' and 'pixels' refer to the normal computing terms, so everything here may be translated as makes sense.",
+		"description": "Help text shown for the hterm 'scroll-wheel-move-multiplier' preference. This is a numeric value the user enters and is used as a multiplier. 'scroll wheel' and 'pixels' refer to the normal computing terms, so everything here may be translated as makes sense.",
 		"message": "The multiplier for scroll wheel events when measured in pixels.\n\nAlters how fast the page scrolls."
 	},
 	"HTERM_PREF_SHIFT_INSERT_PASTE": {
@@ -842,15 +842,15 @@
 		"message": "Whether Shift+Insert is used for pasting or is sent to the remote host."
 	},
 	"HTERM_PREF_TERMINAL_ENCODING": {
-		"description": "Help text shown for the hterm 'terminal-encoding' preference. 'DOCS' and 'ISO-2022' should not be translated, and 'UTF-8' may be translated as makes sense.",
+		"description": "Help text shown for the hterm 'terminal-encoding' preference. 'Terminal encoding' refers to the encoding the terminal uses when displaying user content. 'DOCS' and 'ISO-2022' should not be translated, and 'UTF-8' may be translated as makes sense.",
 		"message": "The default terminal encoding (DOCS).\n\nISO-2022 enables character map translations (like graphics maps).\nUTF-8 disables support for those.\n\nThe locked variant means the encoding cannot be changed at runtime via terminal escape sequences.\n\nYou should stick with UTF-8 unless you notice broken rendering with legacy applications."
 	},
 	"HTERM_PREF_USER_CSS": {
-		"description": "Help text shown for the hterm 'user-css' preference.",
+		"description": "Help text shown for the hterm 'user-css' preference. 'stylesheet' is a technical term in the CSS (Cascading Style Sheets) standard and may be translated if possible. 'terminal document' refers to the web page containing the terminal program.",
 		"message": "URL of user stylesheet to include in the terminal document."
 	},
 	"HTERM_PREF_USER_CSS_TEXT": {
-		"description": "Help text shown for the hterm 'user-css-text' preference.",
+		"description": "Help text shown for the hterm 'user-css-text' preference. 'CSS' refers to the 'Cascading Style Sheets' web standard and may be translated if possible.",
 		"message": "Custom CSS text for styling the terminal."
 	},
 	"HTERM_PREF_USE_DEFAULT_WINDOW_COPY": {
@@ -858,15 +858,15 @@
 		"message": "Whether to use the default browser/OS's copy behavior.\n\nAllow the browser/OS to handle the copy event directly which might improve compatibility with some systems (where copying doesn't work at all), but makes the text selection less robust.\n\nFor example, long lines that were automatically line wrapped will be copied with the newlines still in them."
 	},
 	"HTERM_PREF_WORD_BREAK_MATCH_LEFT": {
-		"description": "Help text shown for the hterm 'word-break-match-left' preference. The quote style may be changed as needed.",
+		"description": "Help text shown for the hterm 'word-break-match-left' preference. When automatically expanding the user's selection, this controls when to stop expanding the selection to the left of content. This will be used when double clicking text and deciding how much text to the left of he cursor to automatically select. 'Regular expression' and 'character class' are computing terms referring to the syntax used by the preference. The quote style may be changed as needed.",
 		"message": "Regular expression to halt matching to the left (start) of a selection.\n\nNormally this is a character class to reject specific characters.\nWe allow \"~\" and \".\" by default as paths frequently start with those."
 	},
 	"HTERM_PREF_WORD_BREAK_MATCH_MIDDLE": {
-		"description": "Help text shown for the hterm 'word-break-match-middle' preference.",
+		"description": "Help text shown for the hterm 'word-break-match-middle' preference. When automatically expanding the user's selection, this determines what characters are used to separate words. 'Regular expression' and 'character class' are computing terms referring to the syntax used by the preference.",
 		"message": "Regular expression to match all the characters in the middle.\n\nNormally this is a character class to reject specific characters.\n\nUsed to expand the selection surrounding the starting point."
 	},
 	"HTERM_PREF_WORD_BREAK_MATCH_RIGHT": {
-		"description": "Help text shown for the hterm 'word-break-match-right' preference.",
+		"description": "Help text shown for the hterm 'word-break-match-right' preference. When automatically expanding the user's selection, this controls when to stop expanding the selection to the right of content. This will be used when double clicking text and deciding how much text to the right of he cursor to automatically select. 'Regular expression' and 'character class' are computing terms referring to the syntax used by the preference. The quote style may be changed as needed.",
 		"message": "Regular expression to halt matching to the right (end) of a selection.\n\nNormally this is a character class to reject specific characters."
 	},
 	"HTERM_SPACE_CHARACTER": {
@@ -956,15 +956,15 @@
 		}
 	},
 	"KNOWN_HOSTS_TITLE": {
-		"description": "Header text displayed before the list of known hosts.",
+		"description": "Header text displayed before the list of known hosts. These are systems that the user has connected to before.",
 		"message": "Known hosts:"
 	},
 	"LICENSES": {
-		"description": "A link to the licenses of open source dependencies.",
+		"description": "A link to the page of all the licenses the project uses.",
 		"message": "Licenses"
 	},
 	"LICENSES_EXPAND_LINK": {
-		"description": "Link that shows the extended details for a specific license.",
+		"description": "Link that shows the extended details for a specific license. It may be reformatted (including case) at translator's discretion.",
 		"message": "show license"
 	},
 	"LICENSES_TITLE": {
@@ -1012,23 +1012,27 @@
 		"message": "Mount Path"
 	},
 	"NASFTP_CMD_CAT": {
-		"description": "Name of the 'cat' command which displays text files on the screen. This should be translated as one word.",
+		"description": "Name of the 'cat' command which displays text files on the screen. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "cat"
 	},
 	"NASFTP_CMD_CAT_HELP": {
 		"description": "Help text for the 'cat' command.",
 		"message": "Dump a file to the terminal"
 	},
+	"NASFTP_CMD_CD": {
+		"description": "Name of the 'cd' ('change directory') command which changes the current working directory. This is the directory where files will be accessed. This does not need to be translated, but if it is, it must be as one word (no spaces).",
+		"message": "cd"
+	},
 	"NASFTP_CMD_CHDIR": {
-		"description": "Name of the 'chdir' command which changes the current working directory. This should be translated as one word.",
+		"description": "Name of the 'chdir' ('change directory') command which changes the current working directory. This is the directory where files will be accessed. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "chdir"
 	},
 	"NASFTP_CMD_CHDIR_HELP": {
-		"description": "Help text for the 'chdir' command.",
+		"description": "Help text for the 'chdir' command. This is the directory where files will be accessed.",
 		"message": "Change working directory"
 	},
 	"NASFTP_CMD_CHGRP": {
-		"description": "Name of the 'chgrp' command which changes the group ownership of paths. This should be translated as one word.",
+		"description": "Name of the 'chgrp' ('change group') command which changes the group ownership of paths. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "chgrp"
 	},
 	"NASFTP_CMD_CHGRP_HELP": {
@@ -1036,7 +1040,7 @@
 		"message": "Change group of paths"
 	},
 	"NASFTP_CMD_CHMOD": {
-		"description": "Name of the 'chmod' command which changes permissions on paths. This should be translated as one word.",
+		"description": "Name of the 'chmod' ('change mode') command which changes permissions (reading, writing, executing) on paths. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "chmod"
 	},
 	"NASFTP_CMD_CHMOD_HELP": {
@@ -1044,7 +1048,7 @@
 		"message": "Change permissions on paths"
 	},
 	"NASFTP_CMD_CHOWN": {
-		"description": "Name of the 'chown' command which changes the user ownership of paths. This should be translated as one word.",
+		"description": "Name of the 'chown' ('change owner') command which changes the user ownership of paths. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "chown"
 	},
 	"NASFTP_CMD_CHOWN_HELP": {
@@ -1052,24 +1056,24 @@
 		"message": "Change owner of paths"
 	},
 	"NASFTP_CMD_CLEAR": {
-		"description": "Name of the 'clear' command which clears the current terminal. This should be translated as one word.",
+		"description": "Name of the 'clear' command which clears the current terminal. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "clear"
 	},
 	"NASFTP_CMD_CLEAR_HELP": {
-		"description": "Help text for the 'clear' command.",
+		"description": "Help text for the 'clear' command. This is used to clear all content from the screen.",
 		"message": "Clear the current terminal screen."
 	},
 	"NASFTP_CMD_CLIP": {
-		"description": "Name of the 'clip' command which copies text to the user's clipboard (for copying & pasting). This should be translated as one word.",
+		"description": "Name of the 'clip' command which copies text to the user's clipboard (for copying & pasting). This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "clip"
 	},
 	"NASFTP_CMD_CLIP_HELP": {
-		"description": "Help text for the 'clip' command.",
-		"message": "Copy a file to the clipboard (default: 10MiB at start)"
+		"description": "Help text for the 'clip' command. 'clipboard' is the user's clipboard which is used for copying & pasting. '10MiB from the start' means the first 10MiB of the file will be copied.",
+		"message": "Copy a file to the clipboard (default: 10MiB from the start)"
 	},
 	"NASFTP_CMD_CLIP_SUMMARY": {
-		"description": "Information shown to the user when the 'clip' command finishes.",
-		"message": "Copying $BYTES$ bytes to the clipboard",
+		"description": "Information shown to the user when the 'clip' command finishes. Everything may be translated as makes sense.",
+		"message": "Copied $BYTES$ bytes to the clipboard",
 		"placeholders": {
 			"BYTES": {
 				"content": "$1",
@@ -1078,7 +1082,7 @@
 		}
 	},
 	"NASFTP_CMD_COLOR": {
-		"description": "Name of the 'color' command which controls use of color in program output. This should be translated as one word.",
+		"description": "Name of the 'color' command which controls use of color in program output. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "color"
 	},
 	"NASFTP_CMD_COLOR_HELP": {
@@ -1086,15 +1090,23 @@
 		"message": "Toggle color usage"
 	},
 	"NASFTP_CMD_COPY": {
-		"description": "Name of the 'copy' command which remotely copies files (from one place on the server to another place on the server). This should be translated as one word.",
+		"description": "Name of the 'copy' command which remotely copies files (from one place on the server to another place on the server). This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "copy"
 	},
 	"NASFTP_CMD_COPY_HELP": {
 		"description": "Help text for the 'copy' command.",
 		"message": "Copy source to destination"
 	},
+	"NASFTP_CMD_DEL": {
+		"description": "Name of the 'del' command which deletes files on the remote server. This does not need to be translated, but if it is, it must be as one word (no spaces).",
+		"message": "del"
+	},
+	"NASFTP_CMD_DEL_HELP": {
+		"description": "Help text for the 'del' command.",
+		"message": "Delete files"
+	},
 	"NASFTP_CMD_DF": {
-		"description": "Name of the 'df' command which remotes disk statistics (free space/etc...). This should be translated as one word.",
+		"description": "Name of the 'df' command which remotes disk statistics (free space/etc...). This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "df"
 	},
 	"NASFTP_CMD_DF_HELP": {
@@ -1136,7 +1148,7 @@
 		}
 	},
 	"NASFTP_CMD_EXIT": {
-		"description": "Name of the 'exit' command which exits the program. This should be translated as one word.",
+		"description": "Name of the 'exit' command which exits the program. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "exit"
 	},
 	"NASFTP_CMD_EXIT_HELP": {
@@ -1144,11 +1156,11 @@
 		"message": "Disconnect"
 	},
 	"NASFTP_CMD_GET": {
-		"description": "Name of the 'get' command which downloads files from the remote server. This should be translated as one word.",
+		"description": "Name of the 'get' command which downloads files from the remote server. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "get"
 	},
 	"NASFTP_CMD_GET_DOWNLOAD_FILE": {
-		"description": "Output for the 'get' command.",
+		"description": "Output for the 'get' command. The first argument is the filename on the remote server, while the second argument is the filename that is used when saving the file to the user's computer. The user may choose to save the file locally using a different name.",
 		"message": "Downloading file: $SRC$ as $DST$",
 		"placeholders": {
 			"DST": {
@@ -1166,7 +1178,7 @@
 		"message": "Download files"
 	},
 	"NASFTP_CMD_HELP": {
-		"description": "Name of the 'help' command which shows help text for using the sftp program. This should be translated as one word.",
+		"description": "Name of the 'help' command which shows help text for using the program. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "help"
 	},
 	"NASFTP_CMD_HELP_HELP": {
@@ -1174,7 +1186,7 @@
 		"message": "This help screen"
 	},
 	"NASFTP_CMD_HELP_LHS": {
-		"description": "A short summary of the command and its arguments for the help screen. The fields will usually be other translations.",
+		"description": "A short summary of the command and its arguments for the help screen. The fields will usually be other translations. The first will be the name of the command while the second will be the arguments to the command.",
 		"message": "$CMD$ $ARGUMENTS$",
 		"placeholders": {
 			"ARGUMENTS": {
@@ -1202,7 +1214,7 @@
 		}
 	},
 	"NASFTP_CMD_LIST": {
-		"description": "Name of the 'list' command which lists details about paths on the remote server. This should be translated as one word.",
+		"description": "Name of the 'list' command which lists details about paths on the remote server. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "list"
 	},
 	"NASFTP_CMD_LIST_HELP": {
@@ -1210,15 +1222,15 @@
 		"message": "List directory details"
 	},
 	"NASFTP_CMD_LN": {
-		"description": "Name of the 'ln' command which creates hard and soft links. This should be translated as one word.",
+		"description": "Name of the 'ln' command which creates hard and soft links. Links are computing terms for 'shortcuts'. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "ln"
 	},
 	"NASFTP_CMD_LN_HELP": {
-		"description": "Help text for the 'ln' command.",
+		"description": "Help text for the 'ln' command. 'link' is a computing term for 'shortcut'. 'path' and 'target' are file system paths the user will be entering as arguments.",
 		"message": "Create a link at path pointing to the target"
 	},
 	"NASFTP_CMD_MKDIR": {
-		"description": "Name of the 'mkdir' command which creaties directories on the remote server. This should be translated as one word.",
+		"description": "Name of the 'mkdir' command which creaties directories on the remote server. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "mkdir"
 	},
 	"NASFTP_CMD_MKDIR_HELP": {
@@ -1226,7 +1238,7 @@
 		"message": "Create directories"
 	},
 	"NASFTP_CMD_MOVE": {
-		"description": "Name of the 'move' command which renames files on the remote server. This should be translated as one word.",
+		"description": "Name of the 'move' command which renames files on the remote server. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "move"
 	},
 	"NASFTP_CMD_MOVE_HELP": {
@@ -1234,7 +1246,7 @@
 		"message": "Rename a file"
 	},
 	"NASFTP_CMD_PROMPT": {
-		"description": "Name of the 'prompt' command which sets the user's interactive prompt string. This should be translated as one word.",
+		"description": "Name of the 'prompt' command which sets the user's interactive prompt string. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "prompt"
 	},
 	"NASFTP_CMD_PROMPT_HELP": {
@@ -1242,7 +1254,7 @@
 		"message": "Set the prompt string"
 	},
 	"NASFTP_CMD_PUT": {
-		"description": "Name of the 'put' command which uploads files. This should be translated as one word.",
+		"description": "Name of the 'put' command which uploads files. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "put"
 	},
 	"NASFTP_CMD_PUT_HELP": {
@@ -1268,7 +1280,7 @@
 		}
 	},
 	"NASFTP_CMD_PWD": {
-		"description": "Name of the 'pwd' command which displays the current working directory. This should be translated as one word.",
+		"description": "Name of the 'pwd' command which displays the current working directory. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "pwd"
 	},
 	"NASFTP_CMD_PWD_HELP": {
@@ -1286,11 +1298,11 @@
 		}
 	},
 	"NASFTP_CMD_QUIT": {
-		"description": "Name of the 'quit' command which exits the program. This should be translated as one word.",
+		"description": "Name of the 'quit' command which exits the program. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "quit"
 	},
 	"NASFTP_CMD_READLINK": {
-		"description": "Name of the 'readlink' command which reads symbolic links (i.e. shortcuts). This should be translated as one word.",
+		"description": "Name of the 'readlink' command which reads symbolic links (i.e. shortcuts). This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "readlink"
 	},
 	"NASFTP_CMD_READLINK_HELP": {
@@ -1298,7 +1310,7 @@
 		"message": "Read symlinks"
 	},
 	"NASFTP_CMD_REALPATH": {
-		"description": "Name of the 'realpath' command which normalizes filesystem paths & symbolic links. This should be translated as one word.",
+		"description": "Name of the 'realpath' command which normalizes filesystem paths & symbolic links. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "realpath"
 	},
 	"NASFTP_CMD_REALPATH_HELP": {
@@ -1306,11 +1318,11 @@
 		"message": "Canonicalize paths"
 	},
 	"NASFTP_CMD_RENAME": {
-		"description": "Name of the 'rename' command which renames files on the remote server. This should be translated as one word.",
+		"description": "Name of the 'rename' command which renames files on the remote server. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "rename"
 	},
 	"NASFTP_CMD_REPUT": {
-		"description": "Name of the 'reput' command which resumes file uploads. This should be translated as one word.",
+		"description": "Name of the 'reput' command which resumes file uploads. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "reput"
 	},
 	"NASFTP_CMD_REPUT_HELP": {
@@ -1318,11 +1330,11 @@
 		"message": "Resume uploading files"
 	},
 	"NASFTP_CMD_RM": {
-		"description": "Name of the 'rm' command which removes files on the remote server. This should be translated as one word.",
+		"description": "Name of the 'rm' command which removes files on the remote server. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "rm"
 	},
 	"NASFTP_CMD_RMDIR": {
-		"description": "Name of the 'rmdir' command which deletes empty directories on the remote server. This should be translated as one word.",
+		"description": "Name of the 'rmdir' command which deletes empty directories on the remote server. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "rmdir"
 	},
 	"NASFTP_CMD_RMDIR_HELP": {
@@ -1331,10 +1343,10 @@
 	},
 	"NASFTP_CMD_RM_HELP": {
 		"description": "Help text for the 'rm' command.",
-		"message": "Delete files"
+		"message": "Remove files"
 	},
 	"NASFTP_CMD_SHOW": {
-		"description": "Name of the 'show' command which is used to display non-text files directly (i.e. display image files inline). This should be translated as one word.",
+		"description": "Name of the 'show' command which is used to display non-text files directly (i.e. display image files inline). This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "show"
 	},
 	"NASFTP_CMD_SHOW_HELP": {
@@ -1342,11 +1354,11 @@
 		"message": "Show files inline"
 	},
 	"NASFTP_CMD_STAT": {
-		"description": "Name of the 'stat' command which shows extensive path metadata (e.g. size, ownership, timestamps). This should be translated as one word.",
+		"description": "Name of the 'stat' command which shows extensive path metadata (e.g. size, ownership, timestamps). This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "stat"
 	},
 	"NASFTP_CMD_STAT_EXTENSIONS_HEADER": {
-		"description": "Header shown before the list of file metadata extensions. The following lines will be KEY=VALUE pairs.",
+		"description": "Standalone header shown before the list of protocol extensions. The following lines will be KEY=VALUE pairs. Indentation need not be maintained. It may be reformatted (including case) at translator's discretion.",
 		"message": "Extensions:"
 	},
 	"NASFTP_CMD_STAT_EXTENSIONS_LINE": {
@@ -1368,7 +1380,7 @@
 		"message": "Show file status"
 	},
 	"NASFTP_CMD_STAT_SUMMARY": {
-		"description": "Output shown to summarize file metadata. Indentation need not be maintained, although fields should be kept aligned if possible. 'UID' and 'GID' refer to the 'user' and 'group' ids and may be translated. 'Access' refers to the read/write/execute permissions and may be translated. 'atime' and 'mtime' refer to the 'accessed' and 'modified' times and may be translated.",
+		"description": "Output shown to summarize file metadata. Indentation need not be maintained, although fields should be kept aligned if possible. 'UID' and 'GID' refer to the 'user' and 'group' ids and may be translated. 'Access' refers to the read/write/execute permissions and may be translated. 'atime' and 'mtime' refer to the 'accessed' and 'modified' times and may be translated. It is preferred to keep aach field/term short, but may be written in whatever form (including multiple words) is necessary for clarity.",
 		"message": "  File: $FILE$\n  Size: $SIZE$ bytes\n   UID: $USERID$\n   GID: $GROUPID$\nAccess: $PERM$\n atime: $ATIME$\n mtime: $MTIME$",
 		"placeholders": {
 			"ATIME": {
@@ -1402,7 +1414,7 @@
 		}
 	},
 	"NASFTP_CMD_SYMLINK": {
-		"description": "Name of the 'symlink' command which creates symbolic links on the remote server (i.e. shortcuts). This should be translated as one word.",
+		"description": "Name of the 'symlink' command which creates symbolic links on the remote server (i.e. shortcuts). This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "symlink"
 	},
 	"NASFTP_CMD_SYMLINK_HELP": {
@@ -1410,7 +1422,7 @@
 		"message": "Create a symlink at path pointing to the target"
 	},
 	"NASFTP_CMD_TRUNCATE": {
-		"description": "Name of the 'truncate' command which truncates files to 0 bytes. This should be translated as one word.",
+		"description": "Name of the 'truncate' command which truncates files to 0 bytes. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "truncate"
 	},
 	"NASFTP_CMD_TRUNCATE_HELP": {
@@ -1418,11 +1430,11 @@
 		"message": "Truncate paths to 0 bytes"
 	},
 	"NASFTP_CMD_VERSION": {
-		"description": "Name of the 'version' command which shows program and network protocol version information. This should be translated as one word.",
+		"description": "Name of the 'version' command which shows program and network protocol version information. This does not need to be translated, but if it is, it must be as one word (no spaces).",
 		"message": "version"
 	},
 	"NASFTP_CMD_VERSION_EXTENSIONS_HEADER": {
-		"description": "Header shown before the list of protocol extensions. The following lines will be KEY=VALUE pairs. Indentation need not be maintained.",
+		"description": "Standalone header shown before the list of protocol extensions. The following lines will be KEY=VALUE pairs. Indentation need not be maintained. It may be reformatted (including case) at translator's discretion.",
 		"message": "  server extensions:"
 	},
 	"NASFTP_CMD_VERSION_EXTENSIONS_LINE": {
@@ -1502,7 +1514,7 @@
 		}
 	},
 	"NASFTP_ERROR_INVALID_NUMBER": {
-		"description": "Error message shown when a number was expected, but the user entered something else.",
+		"description": "Error message shown when a number was expected, but the user entered something else. The command will be whatever command the user entered (which might be translated), while the field will always be a short untranslated code.",
 		"message": "$CMD$: $FIELD$: invalid number: $INPUT$",
 		"placeholders": {
 			"CMD": {
@@ -1648,7 +1660,7 @@
 		}
 	},
 	"NASFTP_PROMPT": {
-		"description": "The interactive prompt shown to the user to show the current program status. 'nasftp' is the name of the program and should not be translated. The '>' separates the prompt from the start of the user's input, so there should be some spacing.",
+		"description": "The interactive prompt shown to the user to show the current program status. 'nasftp' is the name of the program and should not be translated. The '>' separates the prompt from the start of the user's input which will all be on the same line, so there should be some spacing. It is meant to 'point' at the user's input, so it may be flipped for RTL languages. The cwd is the current directory that the user has open.",
 		"message": "nasftp $CWD$ > ",
 		"placeholders": {
 			"CWD": {
@@ -1746,15 +1758,15 @@
 		"message": "The button below will attempt to register handlers for all protocols we support. For example, this allows us to handle ssh:// links directly. A prompt will be displayed by the browser for each protocol, so please confirm/accept each one as it is shown. If no prompts are shown, then please see the next section for troubleshooting tips."
 	},
 	"PROTOCOL_REGISTER_EXPLAIN_SETTINGS": {
-		"description": "Text explaining how to troubleshoot registration errors, and how to navigate the Chrome settings page.",
-		"message": "If we've already registered handlers, or previous registration attempts were denied, then no further prompts will be displayed. Please open the dialog below, then check the registered handler settings in the ssh/sftp/etc... sections. If they're blocked, you can delete them. If they're registered, but this isn't set as the default, you can change that too."
+		"description": "Text explaining how to troubleshoot registration errors, and how to navigate the Chrome settings page. ",
+		"message": "If we've already registered handlers, or previous registration attempts were denied, then no further prompts will be displayed. Please open the dialog below, then check the registered handler settings in the ssh/sftp/etc... sections. If this program is blocked, you can delete those settings which will allow you to retry registration. If this program is already registered, but it isn't set as the default handler, you can change the default handler too."
 	},
 	"PROTOCOL_REGISTER_OPTIONS_LINK": {
 		"description": "Link text to open the URI protocol registration page.",
 		"message": "Protocol Register"
 	},
 	"PROTOCOL_REGISTER_SETTINGS_BUTTON": {
-		"description": "Label for the button that opens a Chrome settings page.",
+		"description": "Label for the button that opens a Chrome settings page. This is where the user can control all of the handlers that they've previously registered. Handlers are programs that will process requests for specific URIs.",
 		"message": "Open registered handlers settings"
 	},
 	"PROTOCOL_REGISTER_TITLE": {
@@ -1826,7 +1838,7 @@
 		"message": "SSH Arguments"
 	},
 	"STREAM_OPEN_ERROR": {
-		"description": "Error message displayed when opening a stream (e.g. a file or a network connection) fails.",
+		"description": "Error message displayed when opening a stream (e.g. a file or a network connection) fails. The stream will be a short internal identifier code (always lower case), while the error message will be an error message from the operating system itself (whose translation will be left to the OS if available). Everything may be translated.",
 		"message": "Opening stream $ID$ failed: $ERROR$",
 		"placeholders": {
 			"ERROR": {
@@ -2088,11 +2100,11 @@
 		"message": "Use Yubikeys and other smart cards for ssh authentication: https://goo.gl/Hu2o3v"
 	},
 	"TIP_13": {
-		"description": "Helpful tip shown to user advertising features.",
+		"description": "Helpful tip shown to user advertising features. 'inline' means the images will be displayed directly instead of being downloaded.",
 		"message": "Display images inline: https://goo.gl/MnSysj"
 	},
 	"TIP_14": {
-		"description": "Helpful tip shown to user advertising features.",
+		"description": "Helpful tip shown to user advertising features. Ctrl/Cmd refer to keyboard buttons. 'macOS' is Apple's operating system also known as 'Mac OS X'. 'Right clicking' refers to clicking with the mouse. 'Context menu' is the popup menu with items for the user to pick from. Everything may be translated as makes sense.",
 		"message": "Holding Ctrl (Cmd on macOS) while right clicking brings up a context menu."
 	},
 	"TIP_2": {
@@ -2146,7 +2158,7 @@
 		"message": "Unmount SFTP"
 	},
 	"WELCOME_CHANGELOG": {
-		"description": "A link to the ChangeLog file, displayed at startup. All the text here may be localized as makes sense.",
+		"description": "A link to the ChangeLog file, displayed at startup. All the text here may be translated as makes sense.",
 		"message": "ChangeLog/release notes: $URL$",
 		"placeholders": {
 			"URL": {
@@ -2156,8 +2168,8 @@
 		}
 	},
 	"WELCOME_FAQ": {
-		"description": "A link to the frequently asked questions, displayed at startup",
-		"message": "Answers to Frequently Asked Questions: $URL$ (ctrl+click on links to open)",
+		"description": "A link to the frequently asked questions documentation displayed at startup. 'Ctrl+Click' refers to holding the keyboard Control button while clicking with the mouse. 'links' refer to website URL links. Everything may be translated.",
+		"message": "Answers to Frequently Asked Questions: $URL$ (Ctrl+Click on links to open)",
 		"placeholders": {
 			"URL": {
 				"content": "$1",
