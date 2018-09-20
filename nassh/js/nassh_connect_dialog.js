@@ -520,7 +520,7 @@ nassh.ConnectDialog.prototype.updatePlaceholders_ = function(fieldName) {
 nassh.ConnectDialog.prototype.updateDetailPlaceholders_ = function() {
   // Try to split the description up into the sub-fields.
   var ary = this.$f('description').value.match(
-      /^([^@]+)@([^:@]+)?(?::(\d+)?)?(?:@(.*))?$/);
+      /^([^@]+)@([^:@\s]+)?(?:(?::)(\d+))?/);
 
   // Set a blank array if the match failed.
   ary = ary || [];
