@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9eb431fb_57267d63",
+        "filename": "libdot/bin/mkzip.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-09-21T17:15:36Z",
+      "side": 1,
+      "message": "Note that keep_version_components takes precedence over appending this value?",
+      "range": {
+        "startLine": 68,
+        "startChar": 3,
+        "endLine": 68,
+        "endChar": 38
+      },
+      "revId": "4b9cfa632cf91a6afa5ab947ef223fa20c3b9e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0db57cc0_4a3d174e",
+        "filename": "libdot/bin/mkzip.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-09-21T17:15:36Z",
+      "side": 1,
+      "message": "Note from which end the components will be removed?\nNote that 0 means \"keep all\"?",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 42
+      },
+      "revId": "4b9cfa632cf91a6afa5ab947ef223fa20c3b9e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
