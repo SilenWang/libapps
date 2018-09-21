@@ -22,6 +22,30 @@
       "revId": "b6a0d5fa20de5920a985f8547c914956674ae94b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b85b705_2017db53",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-09-21T00:39:27Z",
+      "side": 1,
+      "message": "i\u0027ve added a comment ... lemme know if you want it expanded",
+      "parentUuid": "a353e23d_064d1e3b",
+      "range": {
+        "startLine": 521,
+        "startChar": 2,
+        "endLine": 521,
+        "endChar": 57
+      },
+      "revId": "b6a0d5fa20de5920a985f8547c914956674ae94b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
