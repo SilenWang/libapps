@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eb9ee8d0_814eabe4",
+        "filename": "libdot/bin/mkzip.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-09-21T17:21:03Z",
+      "side": 1,
+      "message": "i can invert the check",
+      "parentUuid": "9eb431fb_57267d63",
+      "range": {
+        "startLine": 68,
+        "startChar": 3,
+        "endLine": 68,
+        "endChar": 38
+      },
+      "revId": "4b9cfa632cf91a6afa5ab947ef223fa20c3b9e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0db57cc0_4a3d174e",
         "filename": "libdot/bin/mkzip.sh",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "4b9cfa632cf91a6afa5ab947ef223fa20c3b9e55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cad8318e_6d07ec53",
+        "filename": "libdot/bin/mkzip.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-09-21T17:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0db57cc0_4a3d174e",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 42
+      },
+      "revId": "4b9cfa632cf91a6afa5ab947ef223fa20c3b9e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
