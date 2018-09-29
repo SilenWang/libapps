@@ -11,6 +11,18 @@
 describe('hterm_tests.js', () => {
 
 /**
+ * Sometimes basic instantiating fails because we expect the terminal to be
+ * fully attached+initialized.  Make sure we don't fail if we don't ever call
+ * terminal.decorate().
+ */
+it('instantiate-only', (done) => {
+  const terminal = new hterm.Terminal();
+  // Give time for the terminal to process any latent events.  Even if this
+  // doesn't fail right away, delayed exceptions will be caught in other tests.
+  setTimeout(done, 100);
+});
+
+/**
  * Mock out notifications.
  *
  * Called before each test case in this suite.
