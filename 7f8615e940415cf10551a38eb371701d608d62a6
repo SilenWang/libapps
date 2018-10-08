@@ -22,6 +22,30 @@
       "revId": "7f8615e940415cf10551a38eb371701d608d62a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0652d5b7_8d45960f",
+        "filename": "libdot/bin/common.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-10-08T17:41:50Z",
+      "side": 1,
+      "message": "i meant to include _value but forgot :x",
+      "parentUuid": "f8b588b1_a4830dac",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 16
+      },
+      "revId": "7f8615e940415cf10551a38eb371701d608d62a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
