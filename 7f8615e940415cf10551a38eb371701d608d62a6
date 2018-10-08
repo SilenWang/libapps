@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8b588b1_a4830dac",
+        "filename": "libdot/bin/common.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-10-08T17:40:40Z",
+      "side": 1,
+      "message": "Use either set_manifest_key_value here or get_manifest_key above? I prefer the latter, for brevity.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 16
+      },
+      "revId": "7f8615e940415cf10551a38eb371701d608d62a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
