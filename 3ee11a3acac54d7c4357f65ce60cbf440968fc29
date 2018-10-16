@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16a85a5b_76a92d33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-10-16T19:56:49Z",
+      "side": 1,
+      "message": "how about using the prefix:\n\n nassh: FAQ:",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "3ee11a3acac54d7c4357f65ce60cbf440968fc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48433ca9_ea438620",
+        "filename": "nassh/doc/FAQ.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-10-16T19:56:49Z",
+      "side": 1,
+      "message": "we\u0027ve been putting two blank lines between FAQs rather than one",
+      "revId": "3ee11a3acac54d7c4357f65ce60cbf440968fc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d0d3eb5_a91df5ff",
+        "filename": "nassh/doc/FAQ.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-10-16T19:56:49Z",
+      "side": 1,
+      "message": "we\u0027ve been putting two blank lines between FAQs rather than one",
+      "revId": "3ee11a3acac54d7c4357f65ce60cbf440968fc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
