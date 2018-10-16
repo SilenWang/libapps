@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7b866ad_199a997d",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-10-16T06:58:17Z",
+      "side": 1,
+      "message": "i didn\u0027t note this in the commit, but the asyncWrite func only takes two args",
+      "revId": "1e9db7753caae32431d5f1c139fa585854cf352b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
