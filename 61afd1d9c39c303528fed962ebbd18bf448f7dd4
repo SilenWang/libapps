@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6a9458de_2f3e82d5",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-10-17T18:17:56Z",
+      "side": 1,
+      "message": "i can change them all to \"protocol\".  shouldn\u0027t be a big deal as we don\u0027t really expose protoVersion anywhere, and nassh doesn\u0027t maintain stable API\u0027s since it\u0027s not used as a library (unlike hterm).",
+      "parentUuid": "4e89e51d_ad467978",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 12
+      },
+      "revId": "61afd1d9c39c303528fed962ebbd18bf448f7dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b7304157_1fe71bae",
         "filename": "nassh/js/nassh_sftp_packet_types.js",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-10-17T17:47:40Z",
       "side": 1,
       "message": "Are any checks for empty string or other types of validation appropriate here?",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 36
+      },
+      "revId": "61afd1d9c39c303528fed962ebbd18bf448f7dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cf67095_b9a35b2b",
+        "filename": "nassh/js/nassh_sftp_packet_types.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-10-17T18:17:56Z",
+      "side": 1,
+      "message": "the spec enforces some constraints that we can add here easily enough.\nhttps://tools.ietf.org/html/rfc4251#section-6\n\nthe |data| field is allowed to be anything (including an empty string)",
+      "parentUuid": "b7304157_1fe71bae",
       "range": {
         "startLine": 91,
         "startChar": 4,
