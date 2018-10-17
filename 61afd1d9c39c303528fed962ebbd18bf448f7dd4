@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e89e51d_ad467978",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-10-17T17:47:40Z",
+      "side": 1,
+      "message": "Only partially to this change, but worth discussing now.\n\nCan you use \"this.protocolServerVersion? The word \"proto\" suggest protocol buffers, making it more ambiguous than \"protocol\".\n\nI don\u0027t know visible the change from this.protoVersion to this.protocolVersion above would be...",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 12
+      },
+      "revId": "61afd1d9c39c303528fed962ebbd18bf448f7dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7304157_1fe71bae",
+        "filename": "nassh/js/nassh_sftp_packet_types.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-10-17T17:47:40Z",
+      "side": 1,
+      "message": "Are any checks for empty string or other types of validation appropriate here?",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 36
+      },
+      "revId": "61afd1d9c39c303528fed962ebbd18bf448f7dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
