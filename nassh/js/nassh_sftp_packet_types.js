@@ -79,6 +79,22 @@ nassh.sftp.packets.AttrsPacket = function(packet) {
 };
 
 /**
+ * SFTP Version Packet containing the version and possible extensions.
+ */
+nassh.sftp.packets.VersionPacket = function(packet) {
+  this.requestId = 'init';
+  this.version = packet.getUint32();
+
+  // Pull out all the extensions that might exist.
+  this.extensions = {};
+  while (!packet.eod()) {
+    const name = packet.getString();
+    const data = packet.getString();
+    this.extensions[name] = data;
+  }
+};
+
+/**
  * Unknown Packet containing the request id (potentially garbage) and associated
  * data (also potentially garbage).
  */
@@ -284,6 +300,7 @@ nassh.sftp.packets.RequestPackets = {
  * Possible SFTP Response Packet types
  */
 nassh.sftp.packets.ResponsePackets = {
+  2: nassh.sftp.packets.VersionPacket,
   101: nassh.sftp.packets.StatusPacket,
   102: nassh.sftp.packets.HandlePacket,
   103: nassh.sftp.packets.DataPacket,
