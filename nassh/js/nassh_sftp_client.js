@@ -459,6 +459,76 @@ nassh.sftp.Client.prototype.readChunk = function(handle, offset, len) {
   });
 };
 
+/**
+ * Read all chunks in a remote file.
+ *
+ * Helper to read all the chunks of a file and pass each chunk to the user's
+ * callback as they're read.
+ *
+ * @param {string} handle The handle of the remote file.
+ * @param {function(string)} callback The function called on every chunk.
+ * @param {number?} offset The offset to start reading from.
+ * @param {number?} length The maximum number of bytes to read.
+ */
+nassh.sftp.Client.prototype.readChunks = function(handle, callback,
+                                                  {offset=0, length}={}) {
+  let currLength = 0;
+
+  const doRead = () => {
+    let thisSize = this.readChunkSize;
+
+    if (length !== undefined) {
+      if (currLength >= length) {
+        return;
+      }
+
+      const remaining = length - currLength;
+      if (remaining < thisSize) {
+        thisSize = remaining;
+      }
+    }
+
+    return this.readChunk(handle, offset, thisSize)
+      .then(readChunk);
+  };
+
+  const readChunk = (chunk) => {
+    if (chunk.length == 0) {
+      // We hit the end of the file.
+      return;
+    }
+
+    offset += chunk.length;
+    currLength += chunk.length;
+    if (callback(chunk) === false) {
+      return Promise.reject();
+    }
+
+    return doRead();
+  };
+
+  return doRead();
+};
+
+/**
+ * Open+read+close a file in its entirety.
+ *
+ * Helper to handle opening/closing a file, and processing all the chunks
+ * automatically by calling the user's callback.
+ *
+ * @param {string} handle The handle of the remote file.
+ * @param {function(string)} callback The function called on every chunk.
+ * @param {number?} offset The offset to start reading from.
+ * @param {number?} length The maximum number of bytes to read.
+ */
+nassh.sftp.Client.prototype.readFile = function(path, callback,
+                                                {offset=0, length}={}) {
+  return this.openFile(path, nassh.sftp.packets.OpenFlags.READ)
+    .then((handle) => {
+      return this.readChunks(handle, callback, {offset: offset, length: length})
+        .finally(() => this.closeFile(handle));
+    });
+};
 
 /**
  * Closes a remote file handle.
