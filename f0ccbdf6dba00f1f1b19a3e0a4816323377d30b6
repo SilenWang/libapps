@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7e05fda_4f1cce0e",
+        "filename": "ssh_client/third_party/mandoc/build",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-10-25T08:45:09Z",
+      "side": 1,
+      "message": "Noting this in case you weren\u0027t planning to keep it.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 59
+      },
+      "revId": "f0ccbdf6dba00f1f1b19a3e0a4816323377d30b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
