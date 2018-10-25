@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f39e68b5_7b6eeb52",
+        "filename": "ssh_client/bin/ssh_client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-10-25T21:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45b52486_90619601",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 77
+      },
+      "revId": "c000f59b94aa224094ab63befddfc4301161f051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21913cb1_9182669a",
         "filename": "ssh_client/bin/ssh_client.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "c000f59b94aa224094ab63befddfc4301161f051",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54379076_160c5a7d",
+        "filename": "ssh_client/bin/ssh_client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-10-25T21:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21913cb1_9182669a",
+      "range": {
+        "startLine": 150,
+        "startChar": 6,
+        "endLine": 150,
+        "endChar": 10
+      },
+      "revId": "c000f59b94aa224094ab63befddfc4301161f051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
