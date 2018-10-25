@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af9f38a5_f93b2ec5",
+        "filename": "ssh_client/third_party/openssh-7.8/build",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-10-25T00:18:04Z",
+      "side": 1,
+      "message": "\"need to\" or \"can\"?",
+      "range": {
+        "startLine": 104,
+        "startChar": 75,
+        "endLine": 104,
+        "endChar": 78
+      },
+      "revId": "cb79d60b17e18491697ecadf7389a9bdfaef02e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
