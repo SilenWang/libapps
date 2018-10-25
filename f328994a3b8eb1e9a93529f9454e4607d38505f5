@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28a82884_f6d09f0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-10-25T20:35:52Z",
+      "side": 1,
+      "message": "you\u0027ll want to add a \"hterm:\" prefix here",
+      "revId": "f328994a3b8eb1e9a93529f9454e4607d38505f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "971f0a01_c8e39ba1",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-10-25T20:35:52Z",
+      "side": 1,
+      "message": "how about \"will be ignored\" ?",
+      "range": {
+        "startLine": 477,
+        "startChar": 27,
+        "endLine": 477,
+        "endChar": 42
+      },
+      "revId": "f328994a3b8eb1e9a93529f9454e4607d38505f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4359b59b_09dc9596",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1763,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-10-25T20:35:52Z",
+      "side": 1,
+      "message": "please don\u0027t one-line this -- unwrap it instead",
+      "revId": "f328994a3b8eb1e9a93529f9454e4607d38505f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "339ff663_2e1eb916",
+        "filename": "hterm/js/hterm_scrollport_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-10-25T20:35:52Z",
+      "side": 1,
+      "message": "delete \"not\" here",
+      "range": {
+        "startLine": 717,
+        "startChar": 24,
+        "endLine": 717,
+        "endChar": 27
+      },
+      "revId": "f328994a3b8eb1e9a93529f9454e4607d38505f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
