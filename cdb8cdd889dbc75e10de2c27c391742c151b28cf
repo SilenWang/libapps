@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92b37b99_bf86ba1e",
+        "filename": "ssh_client/bin/ssh_client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-10-25T00:08:26Z",
+      "side": 1,
+      "message": "toolchain_root please; we don\u0027t gain much for loosing this clarity.",
+      "range": {
+        "startLine": 197,
+        "startChar": 4,
+        "endLine": 197,
+        "endChar": 6
+      },
+      "revId": "cdb8cdd889dbc75e10de2c27c391742c151b28cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad544c1c_f461c64e",
+        "filename": "ssh_client/third_party/naclsdk/build",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-10-25T00:08:26Z",
+      "side": 1,
+      "message": "Is this expected to be used outside this module, or should it be made into a private const?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 8
+      },
+      "revId": "cdb8cdd889dbc75e10de2c27c391742c151b28cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
