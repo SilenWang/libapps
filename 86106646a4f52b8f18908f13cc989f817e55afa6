@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "77502e75_1c45f063",
+        "filename": "Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-11-07T03:08:28Z",
+      "side": 1,
+      "message": "hmm, we should fix that at some point, but i can test that later",
+      "parentUuid": "b4bea28b_78c3e6a6",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "86106646a4f52b8f18908f13cc989f817e55afa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42ee3a35_f8752be0",
         "filename": "Dockerfile",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "86106646a4f52b8f18908f13cc989f817e55afa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e8c742f_039a9560",
+        "filename": "Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-11-07T03:08:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42ee3a35_f8752be0",
+      "range": {
+        "startLine": 20,
+        "startChar": 15,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "86106646a4f52b8f18908f13cc989f817e55afa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
