@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4bea28b_78c3e6a6",
+        "filename": "Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1268412
+      },
+      "writtenOn": "2018-11-07T00:31:23Z",
+      "side": 1,
+      "message": "I think python is still needed here. From testing, ssh_client build breaks w/o it.",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "86106646a4f52b8f18908f13cc989f817e55afa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42ee3a35_f8752be0",
+        "filename": "Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1268412
+      },
+      "writtenOn": "2018-11-07T00:31:23Z",
+      "side": 1,
+      "message": "Can we change this to --system (applies setting across entire container) instead of --global (user-specific).\n\nI ran into some docker issues where the running container didn\u0027t pick up this git config setting when it\u0027s --global.",
+      "range": {
+        "startLine": 20,
+        "startChar": 15,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "86106646a4f52b8f18908f13cc989f817e55afa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
