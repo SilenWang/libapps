@@ -22,6 +22,30 @@
       "revId": "c30f43feb00cbbe1a22dcd9c23858fb633157145",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "308b731d_532da1b1",
+        "filename": "nassh/js/nassh_google_relay.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-11-07T17:29:41Z",
+      "side": 1,
+      "message": "does the inline comments below not cover that ?",
+      "parentUuid": "215190da_1e27531c",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 76
+      },
+      "revId": "c30f43feb00cbbe1a22dcd9c23858fb633157145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
