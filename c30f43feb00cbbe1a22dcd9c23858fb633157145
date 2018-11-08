@@ -118,6 +118,30 @@
       "revId": "c30f43feb00cbbe1a22dcd9c23858fb633157145",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c84f818_f992c130",
+        "filename": "nassh/js/nassh_google_relay.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-11-08T23:08:59Z",
+      "side": 1,
+      "message": "only correct code is ever written, so clearly self-documenting correct code is sufficient by definition ?  QED!",
+      "parentUuid": "2ef3b9a8_8ebab31e",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 76
+      },
+      "revId": "c30f43feb00cbbe1a22dcd9c23858fb633157145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
