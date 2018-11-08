@@ -46,6 +46,30 @@
       "revId": "c30f43feb00cbbe1a22dcd9c23858fb633157145",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d3e9000_95238748",
+        "filename": "nassh/js/nassh_google_relay.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-11-08T02:27:40Z",
+      "side": 1,
+      "message": "Hmm, I don\u0027t see any inline comments that accomplish the clarification. What line number(s)?",
+      "parentUuid": "308b731d_532da1b1",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 76
+      },
+      "revId": "c30f43feb00cbbe1a22dcd9c23858fb633157145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
