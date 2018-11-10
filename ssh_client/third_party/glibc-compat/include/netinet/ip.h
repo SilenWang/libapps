@@ -37,8 +37,6 @@
 #ifndef _NETINET_IP_H_
 #define _NETINET_IP_H_
 
-#include <netinet/in_systm.h>
-
 /*
  * Definitions for internet protocol version 4.
  * Per RFC 791, September 1981.
@@ -144,6 +142,7 @@ struct ip {
 /*
  * Time stamp option structure.
  */
+typedef u_int32_t n_long;
 struct	ip_timestamp {
 	u_char	ipt_code;		/* IPOPT_TS */
 	u_char	ipt_len;		/* size of structure (variable) */

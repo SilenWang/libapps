@@ -39,14 +39,7 @@
 
 #include <sys/queue.h>
 #include <sys/socket.h>
-
-/*
- * <net/if.h> does not depend on <sys/time.h> on most other systems.  This
- * helps userland compatibility.  (struct timeval ifi_lastchange)
- */
-#ifndef _KERNEL
 #include <sys/time.h>
-#endif
 
 struct ifnet;
 
@@ -313,14 +306,6 @@ struct if_laddrreq {
 	struct	sockaddr_storage dstaddr; /* out */
 };
 
-#ifdef _KERNEL
-#ifdef MALLOC_DECLARE
-MALLOC_DECLARE(M_IFADDR);
-MALLOC_DECLARE(M_IFMADDR);
-#endif
-#endif
-
-#ifndef _KERNEL
 struct if_nameindex {
 	u_int	if_index;	/* 1, 2, ... */
 	char	*if_name;	/* null terminated name: "le0", ... */
@@ -332,13 +317,5 @@ char	*if_indextoname(u_int, char *);
 struct	 if_nameindex *if_nameindex(void);
 void	 if_freenameindex(struct if_nameindex *);
 __END_DECLS
-#endif
-
-#ifdef _KERNEL
-struct thread;
-
-/* XXX - this should go away soon. */
-#include <net/if_var.h>
-#endif
 
 #endif /* !_NET_IF_H_ */
