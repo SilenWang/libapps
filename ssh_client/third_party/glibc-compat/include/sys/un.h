@@ -9,13 +9,8 @@
 #include <sys/socket.h>
 
 struct sockaddr_un {
-        sa_family_t     sun_family;      /* address family */
-        char            sun_path[108];
+	sa_family_t     sun_family;      /* address family */
+	char            sun_path[108];
 };
-
-/* pulled from freebsd 10.1 sys/sys/un.h */
-/* actual length of an initialized sockaddr_un */
-#define SUN_LEN(su) \
-  (sizeof(*(su)) - sizeof((su)->sun_path) + strlen((su)->sun_path))
 
 #endif /* GLIBCEMU_SYS_UN_H */
