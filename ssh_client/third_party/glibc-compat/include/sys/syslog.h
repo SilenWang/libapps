@@ -32,23 +32,11 @@
 #ifndef _SYS_SYSLOG_H
 #define _SYS_SYSLOG_H 1
 
-/* @LOCALMOD-START */
-/* We do not want those glibc-style headers. */
-#if 0
-#include <features.h>
-#else
 #include <sys/cdefs.h>
-#endif
-/* @LOCALMOD-START */
 #define __need___va_list
 #include <stdarg.h>
 
-#if 0
-/* This file defines _PATH_LOG.  */
-#include <bits/syslog-path.h>
-#else
 #define _PATH_LOG       "/dev/log"
-#endif
 
 /*
  * priorities/facilities are encoded into a single 32-bit quantity, where the

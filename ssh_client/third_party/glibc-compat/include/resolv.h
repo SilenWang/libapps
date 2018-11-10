@@ -151,9 +151,6 @@ struct __res_state {
                         struct sockaddr_in6     *nsaddrs[MAXNS];
                         unsigned long long int  initstamp
                           __attribute__((packed));
-#if 0
-                        unsigned int            _initstamp[2];
-#endif
                 } _ext;
         } _u;
 };
