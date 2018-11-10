@@ -64,11 +64,6 @@
  * SOFTWARE.
  */
 
-#if defined(LIBC_SCCS) && !defined(lint)
-static const char sccsid[] = "@(#)res_send.c	8.1 (Berkeley) 6/4/93";
-static const char rcsid[] = "$BINDId: res_send.c,v 8.38 2000/03/30 20:16:51 vixie Exp $";
-#endif /* LIBC_SCCS and not lint */
-
 #define s6_addr32 __u6_addr.__u6_addr32
 /*
  * Send query to name server and wait for reply.
@@ -98,7 +93,6 @@ static const char rcsid[] = "$BINDId: res_send.c,v 8.38 2000/03/30 20:16:51 vixi
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
-#include "libc-symbols.h"
 
 #if PACKETSZ > 65536
 #define MAXPACKET       PACKETSZ
@@ -279,7 +273,6 @@ res_nameinquery(const char *name, int type, int class,
 	}
 	return (0);
 }
-libresolv_hidden_def (res_nameinquery)
 
 /* int
  * res_queriesmatch(buf1, eom1, buf2, eom2)
@@ -329,7 +322,6 @@ res_queriesmatch(const u_char *buf1, const u_char *eom1,
 	}
 	return (1);
 }
-libresolv_hidden_def (res_queriesmatch)
 
 int
 __libc_res_nsend(res_state statp, const u_char *buf, int buflen,
@@ -338,12 +330,12 @@ __libc_res_nsend(res_state statp, const u_char *buf, int buflen,
 	int gotsomewhere, terrno, try, v_circuit, resplen, ns, n;
 
 	if (statp->nscount == 0) {
-		__set_errno (ESRCH);
+		errno = (ESRCH);
 		return (-1);
 	}
 
 	if (anssiz < HFIXEDSZ) {
-		__set_errno (EINVAL);
+		errno = (EINVAL);
 		return (-1);
 	}
 
@@ -596,11 +588,11 @@ __libc_res_nsend(res_state statp, const u_char *buf, int buflen,
 	res_nclose(statp);
 	if (!v_circuit) {
 		if (!gotsomewhere)
-			__set_errno (ECONNREFUSED);	/* no nameservers found */
+			errno = (ECONNREFUSED);	/* no nameservers found */
 		else
-			__set_errno (ETIMEDOUT);	/* no answer obtained */
+			errno = (ETIMEDOUT);	/* no answer obtained */
 	} else
-		__set_errno (terrno);
+		errno = (terrno);
 	return (-1);
 }
 
@@ -610,7 +602,6 @@ res_nsend(res_state statp,
 {
 	return __libc_res_nsend(statp, buf, buflen, ans, anssiz, NULL);
 }
-libresolv_hidden_def (res_nsend)
 
 /* Private */
 #ifdef __native_client__
@@ -676,7 +667,7 @@ send_vc(res_state statp,
 			Perror(statp, stderr, "socket(vc)", errno);
 			return (-1);
 		}
-		__set_errno (0);
+		errno = (0);
 		if (connect(statp->_vcsock, (struct sockaddr *)nsap,
 			    sizeof *nsap) < 0) {
 			*terrno = errno;
@@ -934,7 +925,7 @@ send_dg(res_state statp,
 		res_nclose(statp);
 		return (0);
 	}
-	__set_errno (0);
+	errno = (0);
 	if (pfd[0].revents & POLLOUT) {
 		if (send(pfd[0].fd, (char*)buf, buflen, 0) != buflen) {
 			if (errno == EINTR || errno == EAGAIN)
@@ -1080,7 +1071,7 @@ Aerror(const res_state statp, FILE *file, const char *string, int error,
 			 : 0),
 			strerror(error));
 	}
-	__set_errno (save);
+	errno = (save);
 }
 #endif
 
@@ -1091,7 +1082,7 @@ Perror(const res_state statp, FILE *file, const char *string, int error) {
 	if ((statp->options & RES_DEBUG) != 0)
 		fprintf(file, "res_send: %s: %s\n",
 			string, strerror(error));
-	__set_errno (save);
+	errno = (save);
 }
 #endif
 

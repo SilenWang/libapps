@@ -27,14 +27,11 @@
 #include <bits/libc-lock.h>
 #endif
 
-#include "libc-symbols.h"
-
-
 /* The following bit is copied from res_data.c (where it is #ifdef'ed
    out) since res_init() should go into libc.so but the rest of that
    file should not.  */
 
-extern unsigned long long int __res_initstamp attribute_hidden;
+extern unsigned long long int __res_initstamp;
 #ifdef __native_client__
 # define atomicinclock(lock) (void) 0
 # define atomicincunlock(lock) (void) 0
@@ -137,7 +134,6 @@ __res_maybe_init (res_state resp, int preinit)
 	} else
 		return __res_ninit (resp);
 }
-libc_hidden_def (__res_maybe_init)
 
 /* This needs to be after the use of _res in res_init, above.  */
 #undef _res
@@ -155,14 +151,4 @@ struct __res_state _res /* __attribute__((section (".bss"))) */;
 #if USE___THREAD
 #undef __resp
 __thread struct __res_state *__resp = &_res;
-#endif
-
-#include <shlib-compat.h>
-
-#if SHLIB_COMPAT(libc, GLIBC_2_0, GLIBC_2_2)
-# undef res_init
-extern int __res_init_weak (void);
-weak_extern (__res_init_weak);
-strong_alias (__res_init, __res_init_weak);
-compat_symbol (libc, __res_init_weak, res_init, GLIBC_2_0);
 #endif

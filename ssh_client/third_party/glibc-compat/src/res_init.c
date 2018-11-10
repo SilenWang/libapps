@@ -64,11 +64,6 @@
  * SOFTWARE.
  */
 
-#if defined(LIBC_SCCS) && !defined(lint)
-static const char sccsid[] = "@(#)res_init.c	8.1 (Berkeley) 6/7/93";
-static const char rcsid[] = "$BINDId: res_init.c,v 8.16 2000/05/09 07:10:12 vixie Exp $";
-#endif /* LIBC_SCCS and not lint */
-
 #include <sys/types.h>
 #include <sys/param.h>
 #include <sys/socket.h>
@@ -87,7 +82,6 @@ static const char rcsid[] = "$BINDId: res_init.c,v 8.16 2000/05/09 07:10:12 vixi
 #include <string.h>
 #include <unistd.h>
 
-#include "local.h"
 #include <resolv.h>
 
 /* Options.  Should all be left alone. */
@@ -99,8 +93,7 @@ static const char rcsid[] = "$BINDId: res_init.c,v 8.16 2000/05/09 07:10:12 vixi
 #define __gethostname gethostname
 #endif
 
-static void res_setoptions (res_state, const char *, const char *)
-     internal_function;
+static void res_setoptions (res_state, const char *, const char *);
 
 #ifdef RESOLVSORT
 static const char sort_mask_chars[] = "/&";
@@ -113,7 +106,7 @@ static u_int32_t net_mask (struct in_addr) __THROW;
 #endif
 
 #ifdef _LIBC
-unsigned long long int __res_initstamp attribute_hidden;
+unsigned long long int __res_initstamp;
 #endif
 
 /*
@@ -147,9 +140,6 @@ res_ninit(res_state statp) {
 
 	return (__res_vinit(statp, 0));
 }
-#ifdef _LIBC
-libc_hidden_def (__res_ninit)
-#endif
 
 /* This function has to be reachable by res_data.c but not publically. */
 int
@@ -247,8 +237,6 @@ __res_vinit(res_state statp, int preinit) {
 	 line[sizeof(name) - 1] == '\t'))
 
 	if ((fp = fopen(_PATH_RESCONF, "rc")) != NULL) {
-		/* No threads use this stream.  */
-		__fsetlocking (fp, FSETLOCKING_BYCALLER);
 	    /* read the config file */
 	    while (fgets(buf, sizeof(buf), fp) != NULL) {
 		/* skip comments */
@@ -454,7 +442,6 @@ __res_vinit(res_state statp, int preinit) {
 }
 
 static void
-internal_function
 res_setoptions(res_state statp, const char *options, const char *source) {
 	const char *cp = options;
 	int i;
@@ -548,9 +535,6 @@ res_randomid(void) {
 	gettimeofday(&now, NULL);
 	return (0xffff & (now.tv_sec ^ now.tv_usec ^ getpid()));
 }
-#ifdef _LIBC
-libc_hidden_def (__res_randomid)
-#endif
 
 
 /*
@@ -581,9 +565,6 @@ res_nclose(res_state statp) {
 		}
 	statp->_u._ext.nsinit = 0;
 }
-#ifdef _LIBC
-libc_hidden_def (__res_nclose)
-#endif
 
 #ifdef _LIBC
 # ifdef _LIBC_REENTRANT

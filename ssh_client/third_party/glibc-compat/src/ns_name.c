@@ -15,10 +15,6 @@
  * SOFTWARE.
  */
 
-#if !defined(_LIBC) && !defined(lint)
-static const char rcsid[] = "$BINDId: ns_name.c,v 8.15 2000/03/30 22:53:46 vixie Exp $";
-#endif
-
 #include <sys/types.h>
 
 #include <netinet/in.h>
@@ -29,7 +25,6 @@ static const char rcsid[] = "$BINDId: ns_name.c,v 8.15 2000/03/30 22:53:46 vixie
 #include <resolv.h>
 #include <string.h>
 #include <ctype.h>
-#include "libc-symbols.h"
 
 /* Data. */
 
@@ -68,12 +63,12 @@ ns_name_ntop(const u_char *src, char *dst, size_t dstsiz) {
 	while ((n = *cp++) != 0) {
 		if ((n & NS_CMPRSFLGS) != 0 && n != 0x41) {
 			/* Some kind of compression pointer. */
-			__set_errno (EMSGSIZE);
+			errno = (EMSGSIZE);
 			return (-1);
 		}
 		if (dn != dst) {
 			if (dn >= eom) {
-				__set_errno (EMSGSIZE);
+				errno = (EMSGSIZE);
 				return (-1);
 			}
 			*dn++ = '.';
@@ -82,7 +77,7 @@ ns_name_ntop(const u_char *src, char *dst, size_t dstsiz) {
 		if (n == 0x41) {
 			n = *cp++ / 8;
 			if (dn + n * 2 + 4 >= eom) {
-				__set_errno (EMSGSIZE);
+				errno = (EMSGSIZE);
 				return (-1);
 			}
 			*dn++ = '\\';
@@ -102,21 +97,21 @@ ns_name_ntop(const u_char *src, char *dst, size_t dstsiz) {
 		}
 
 		if (dn + n >= eom) {
-			__set_errno (EMSGSIZE);
+			errno = (EMSGSIZE);
 			return (-1);
 		}
 		for ((void)NULL; n > 0; n--) {
 			c = *cp++;
 			if (special(c)) {
 				if (dn + 1 >= eom) {
-					__set_errno (EMSGSIZE);
+					errno = (EMSGSIZE);
 					return (-1);
 				}
 				*dn++ = '\\';
 				*dn++ = (char)c;
 			} else if (!printable(c)) {
 				if (dn + 3 >= eom) {
-					__set_errno (EMSGSIZE);
+					errno = (EMSGSIZE);
 					return (-1);
 				}
 				*dn++ = '\\';
@@ -125,7 +120,7 @@ ns_name_ntop(const u_char *src, char *dst, size_t dstsiz) {
 				*dn++ = digits[c % 10];
 			} else {
 				if (dn >= eom) {
-					__set_errno (EMSGSIZE);
+					errno = (EMSGSIZE);
 					return (-1);
 				}
 				*dn++ = (char)c;
@@ -134,19 +129,18 @@ ns_name_ntop(const u_char *src, char *dst, size_t dstsiz) {
 	}
 	if (dn == dst) {
 		if (dn >= eom) {
-			__set_errno (EMSGSIZE);
+			errno = (EMSGSIZE);
 			return (-1);
 		}
 		*dn++ = '.';
 	}
 	if (dn >= eom) {
-		__set_errno (EMSGSIZE);
+		errno = (EMSGSIZE);
 		return (-1);
 	}
 	*dn++ = '\0';
 	return (dn - dst);
 }
-libresolv_hidden_def (ns_name_ntop)
 
 /*
  * ns_name_pton(src, dst, dstsiz)
@@ -176,18 +170,18 @@ ns_name_pton(const char *src, u_char *dst, size_t dstsiz) {
 				n = (cp - digits) * 100;
 				if ((c = *src++) == 0 ||
 				    (cp = strchr(digits, c)) == NULL) {
-					__set_errno (EMSGSIZE);
+					errno = (EMSGSIZE);
 					return (-1);
 				}
 				n += (cp - digits) * 10;
 				if ((c = *src++) == 0 ||
 				    (cp = strchr(digits, c)) == NULL) {
-					__set_errno (EMSGSIZE);
+					errno = (EMSGSIZE);
 					return (-1);
 				}
 				n += (cp - digits);
 				if (n > 255) {
-					__set_errno (EMSGSIZE);
+					errno = (EMSGSIZE);
 					return (-1);
 				}
 				c = n;
@@ -202,13 +196,13 @@ ns_name_pton(const char *src, u_char *dst, size_t dstsiz) {
 					n = *src > '9' ? *src - 'a' + 10 : *src - '0';
 					++src;
 					if (! isxdigit(*src)) {
-						__set_errno (EMSGSIZE);
+						errno = (EMSGSIZE);
 						return (-1);
 					}
 					n <<= 4;
 					n += *src > '9' ? *src - 'a' + 10 : *src - '0';
 					if (bp + 1 >= eom) {
-						__set_errno (EMSGSIZE);
+						errno = (EMSGSIZE);
 						return (-1);
 					}
 					*bp++ = n;
@@ -216,13 +210,13 @@ ns_name_pton(const char *src, u_char *dst, size_t dstsiz) {
 				}
 				*label = (bp - label - 1) * 8;
 				if (*src++ != ']' || *src++ != '.') {
-					__set_errno (EMSGSIZE);
+					errno = (EMSGSIZE);
 					return (-1);
 				}
 				escaped = 0;
 				label = bp++;
 				if (bp >= eom) {
-					__set_errno (EMSGSIZE);
+					errno = (EMSGSIZE);
 					return (-1);
 				}
 				continue;
@@ -234,11 +228,11 @@ ns_name_pton(const char *src, u_char *dst, size_t dstsiz) {
 		} else if (c == '.') {
 			c = (bp - label - 1);
 			if ((c & NS_CMPRSFLGS) != 0) {	/* Label too big. */
-				__set_errno (EMSGSIZE);
+				errno = (EMSGSIZE);
 				return (-1);
 			}
 			if (label >= eom) {
-				__set_errno (EMSGSIZE);
+				errno = (EMSGSIZE);
 				return (-1);
 			}
 			*label = c;
@@ -246,49 +240,49 @@ ns_name_pton(const char *src, u_char *dst, size_t dstsiz) {
 			if (*src == '\0') {
 				if (c != 0) {
 					if (bp >= eom) {
-						__set_errno (EMSGSIZE);
+						errno = (EMSGSIZE);
 						return (-1);
 					}
 					*bp++ = '\0';
 				}
 				if ((bp - dst) > MAXCDNAME) {
-					__set_errno (EMSGSIZE);
+					errno = (EMSGSIZE);
 					return (-1);
 				}
 				return (1);
 			}
 			if (c == 0 || *src == '.') {
-				__set_errno (EMSGSIZE);
+				errno = (EMSGSIZE);
 				return (-1);
 			}
 			label = bp++;
 			continue;
 		}
 		if (bp >= eom) {
-			__set_errno (EMSGSIZE);
+			errno = (EMSGSIZE);
 			return (-1);
 		}
 		*bp++ = (u_char)c;
 	}
 	c = (bp - label - 1);
 	if ((c & NS_CMPRSFLGS) != 0) {		/* Label too big. */
-		__set_errno (EMSGSIZE);
+		errno = (EMSGSIZE);
 		return (-1);
 	}
 	if (label >= eom) {
-		__set_errno (EMSGSIZE);
+		errno = (EMSGSIZE);
 		return (-1);
 	}
 	*label = c;
 	if (c != 0) {
 		if (bp >= eom) {
-			__set_errno (EMSGSIZE);
+			errno = (EMSGSIZE);
 			return (-1);
 		}
 		*bp++ = 0;
 	}
 	if ((bp - dst) > MAXCDNAME) {	/* src too big */
-		__set_errno (EMSGSIZE);
+		errno = (EMSGSIZE);
 		return (-1);
 	}
 	return (0);
@@ -317,12 +311,12 @@ ns_name_ntol(const u_char *src, u_char *dst, size_t dstsiz) {
 	while ((n = *cp++) != 0) {
 		if ((n & NS_CMPRSFLGS) != 0) {
 			/* Some kind of compression pointer. */
-			__set_errno (EMSGSIZE);
+			errno = (EMSGSIZE);
 			return (-1);
 		}
 		*dn++ = n;
 		if (dn + n >= eom) {
-			__set_errno (EMSGSIZE);
+			errno = (EMSGSIZE);
 			return (-1);
 		}
 		for ((void)NULL; n > 0; n--) {
@@ -357,7 +351,7 @@ ns_name_unpack(const u_char *msg, const u_char *eom, const u_char *src,
 	srcp = src;
 	dstlim = dst + dstsiz;
 	if (srcp < msg || srcp >= eom) {
-		__set_errno (EMSGSIZE);
+		errno = (EMSGSIZE);
 		return (-1);
 	}
 	/* Fetch next label in domain name. */
@@ -367,21 +361,21 @@ ns_name_unpack(const u_char *msg, const u_char *eom, const u_char *src,
 		case 0x40:
 			if (n == 0x41) {
 				if (dstp + 1 >= dstlim) {
-					__set_errno (EMSGSIZE);
+					errno = (EMSGSIZE);
 					return (-1);
 			  	}
 				*dstp++ = 0x41;
 				n = *srcp++ / 8;
 				++checked;
 			} else {
-				__set_errno (EMSGSIZE);
+				errno = (EMSGSIZE);
 				return (-1);		/* flag error */
 			}
 			/* FALLTHROUGH */
 		case 0:
 			/* Limit checks. */
 			if (dstp + n + 1 >= dstlim || srcp + n >= eom) {
-				__set_errno (EMSGSIZE);
+				errno = (EMSGSIZE);
 				return (-1);
 			}
 			checked += n + 1;
@@ -391,14 +385,14 @@ ns_name_unpack(const u_char *msg, const u_char *eom, const u_char *src,
 
 		case NS_CMPRSFLGS:
 			if (srcp >= eom) {
-				__set_errno (EMSGSIZE);
+				errno = (EMSGSIZE);
 				return (-1);
 			}
 			if (len < 0)
 				len = srcp - src + 1;
 			srcp = msg + (((n & 0x3f) << 8) | (*srcp & 0xff));
 			if (srcp < msg || srcp >= eom) {  /* Out of range. */
-				__set_errno (EMSGSIZE);
+				errno = (EMSGSIZE);
 				return (-1);
 			}
 			checked += 2;
@@ -408,13 +402,13 @@ ns_name_unpack(const u_char *msg, const u_char *eom, const u_char *src,
 			 * there must be a loop.
 			 */
 			if (checked >= eom - msg) {
-				__set_errno (EMSGSIZE);
+				errno = (EMSGSIZE);
 				return (-1);
 			}
 			break;
 
 		default:
-			__set_errno (EMSGSIZE);
+			errno = (EMSGSIZE);
 			return (-1);			/* flag error */
 		}
 	}
@@ -423,7 +417,6 @@ ns_name_unpack(const u_char *msg, const u_char *eom, const u_char *src,
 		len = srcp - src;
 	return (len);
 }
-libresolv_hidden_def (ns_name_unpack)
 
 /*
  * ns_name_pack(src, dst, dstsiz, dnptrs, lastdnptr)
@@ -469,14 +462,14 @@ ns_name_pack(const u_char *src, u_char *dst, int dstsiz,
 	do {
 		n = *srcp;
 		if ((n & NS_CMPRSFLGS) != 0 && n != 0x41) {
-			__set_errno (EMSGSIZE);
+			errno = (EMSGSIZE);
 			return (-1);
 		}
 		if (n == 0x41)
 			n = *++srcp / 8;
 		l += n + 1;
 		if (l > MAXCDNAME) {
-			__set_errno (EMSGSIZE);
+			errno = (EMSGSIZE);
 			return (-1);
 		}
 		srcp += n + 1;
@@ -528,7 +521,7 @@ ns_name_pack(const u_char *src, u_char *dst, int dstsiz,
 cleanup:
 		if (msg != NULL)
 			*lpp = NULL;
-		__set_errno (EMSGSIZE);
+		errno = (EMSGSIZE);
 		return (-1);
 	}
 	return (dstp - dst);
@@ -620,13 +613,13 @@ ns_name_skip(const u_char **ptrptr, const u_char *eom) {
 			cp++;
 			break;
 		default:		/* illegal type */
-			__set_errno (EMSGSIZE);
+			errno = (EMSGSIZE);
 			return (-1);
 		}
 		break;
 	}
 	if (cp > eom) {
-		__set_errno (EMSGSIZE);
+		errno = (EMSGSIZE);
 		return (-1);
 	}
 	*ptrptr = cp;
@@ -735,7 +728,7 @@ dn_find(const u_char *domain, const u_char *msg,
 					break;
 
 				default:	/* illegal type */
-					__set_errno (EMSGSIZE);
+					errno = (EMSGSIZE);
 					return (-1);
 				}
 			}
@@ -743,6 +736,6 @@ dn_find(const u_char *domain, const u_char *msg,
 			sp += *sp + 1;
 		}
 	}
-	__set_errno (ENOENT);
+	errno = (ENOENT);
 	return (-1);
 }
