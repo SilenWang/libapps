@@ -27,13 +27,7 @@
  * gleb $
  */
 
-#include <sys/cdefs.h>
-__FBSDID("$FreeBSD: release/10.1.0/lib/libc/gen/dirfd.c 235649 2012-05-19 \
-14:30:49Z gleb $");
-
-#include <sys/param.h>
-
-#include <dirent.h>
+#include <sys/dirent.h>
 
 // pull from freebsd 10.1 lib/libc/gen/gen-private.h
 #define _dirfd(dirp) ((dirp)->dd_fd)

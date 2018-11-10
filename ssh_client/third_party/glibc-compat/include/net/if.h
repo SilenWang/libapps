@@ -264,7 +264,7 @@ struct ifmediareq {
 	int	*ifm_ulist;		/* media words */
 };
 
-/* 
+/*
  * Structure used to retrieve aux status data from interfaces.
  * Kernel suppliers to this interface should respect the formatting
  * needed by ifconfig(8): each line starts with a TAB and ends with
