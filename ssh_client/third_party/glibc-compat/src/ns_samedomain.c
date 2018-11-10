@@ -15,16 +15,10 @@
  * SOFTWARE.
  */
 
-#if !defined(_LIBC) && !defined(lint)
-static const char rcsid[] = "$BINDId: ns_samedomain.c,v 8.9 1999/10/15 21:06:51 vixie Exp $";
-#endif
-
 #include <sys/types.h>
 #include <arpa/nameser.h>
 #include <errno.h>
 #include <string.h>
-
-#include "libc-symbols.h"
 
 /*
  * int
@@ -165,7 +159,7 @@ ns_makecanon(const char *src, char *dst, size_t dstsize) {
 	size_t n = strlen(src);
 
 	if (n + sizeof "." > dstsize) {
-		__set_errno (EMSGSIZE);
+		errno = (EMSGSIZE);
 		return (-1);
 	}
 	strcpy(dst, src);

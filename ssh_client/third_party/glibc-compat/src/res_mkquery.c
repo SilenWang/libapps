@@ -64,11 +64,6 @@
  * SOFTWARE.
  */
 
-#if defined(LIBC_SCCS) && !defined(lint)
-static const char sccsid[] = "@(#)res_mkquery.c	8.1 (Berkeley) 6/4/93";
-static const char rcsid[] = "$BINDId: res_mkquery.c,v 8.12 1999/10/13 16:39:40 vixie Exp $";
-#endif /* LIBC_SCCS and not lint */
-
 #include <sys/types.h>
 #include <sys/time.h>
 #include <sys/param.h>
@@ -79,7 +74,6 @@ static const char rcsid[] = "$BINDId: res_mkquery.c,v 8.12 1999/10/13 16:39:40 v
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
-#include "local.h"
 
 /* Options.  Leave them on. */
 /* #define DEBUG */
@@ -90,6 +84,8 @@ static const char rcsid[] = "$BINDId: res_mkquery.c,v 8.12 1999/10/13 16:39:40 v
 #  define RANDOM_BITS(Var) { uint64_t v64; HP_TIMING_NOW (v64); Var = v64; }
 # endif
 #endif
+
+extern const char *_res_opcodes[];
 
 /*
  * Form all types of queries.
@@ -220,4 +216,3 @@ res_nmkquery(res_state statp,
 	}
 	return (cp - buf);
 }
-libresolv_hidden_def (res_nmkquery)

@@ -15,7 +15,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-#include "local.h"
 
 void
 res_pquery(const res_state statp, const u_char *msg, int len, FILE *file) {
