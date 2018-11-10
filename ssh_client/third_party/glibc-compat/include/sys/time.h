@@ -6,12 +6,6 @@
 #ifndef GLIBCEMU_SYS_TIME_H
 #define GLIBCEMU_SYS_TIME_H 1
 
-/* gnulib hack (it builds its own headers sometimes)
- Include guard to prevent gnulib from defining conflicting types
- bug at:
- https://code.google.com/p/nativeclient/issues/detail?id=4198
-*/
-#include <sys/types.h>
 #include_next <sys/time.h>
 
 /* Convenience macros for operations on timevals.
