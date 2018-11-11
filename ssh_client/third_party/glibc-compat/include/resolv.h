@@ -252,7 +252,6 @@ extern const struct res_sym __p_type_syms[];
 
 /* Private routines shared between libc/net, named, nslookup and others. */
 #define	res_hnok	__res_hnok
-#define res_hostalias   __res_hostalias
 #define	res_ownok	__res_ownok
 #define	res_mailok	__res_mailok
 #define	res_dnok	__res_dnok
@@ -266,7 +265,6 @@ extern const struct res_sym __p_type_syms[];
 #define	fp_resstat	__fp_resstat
 #define	dn_skipname	__dn_skipname
 #define	fp_resstat	__fp_resstat
-#define	hostalias	__hostalias
 #define	putlong		__putlong
 #define	putshort	__putshort
 #define	p_class		__p_class
@@ -286,22 +284,15 @@ extern const struct res_sym __p_type_syms[];
 #define	res_init	__res_init
 #define	res_randomid	__res_randomid
 #define	res_query	__res_query
-#define	res_search	__res_search
-#define	res_querydomain	__res_querydomain
 #define	res_mkquery	__res_mkquery
 #define	res_send	__res_send
-#define	res_isourserver	__res_isourserver
-#define	res_nameinquery	__res_nameinquery
 #define res_nclose              __res_nclose
 #define res_ninit               __res_ninit
 #define res_nmkquery            __res_nmkquery
 #define res_npquery             __res_npquery
 #define res_nquery              __res_nquery
-#define res_nquerydomain        __res_nquerydomain
-#define res_nsearch             __res_nsearch
 #define res_nsend               __res_nsend
 #define res_nisourserver        __res_nisourserver
-#define	res_queriesmatch __res_queriesmatch
 #define	res_close	__res_close
 #define	res_opt		__res_opt
 #define	res_mkupdate	__res_mkupdate
@@ -322,7 +313,6 @@ int		loc_aton(const char *, u_char *);
 const char *	loc_ntoa(const u_char *, char *);
 int		dn_skipname(const u_char *, const u_char *);
 void		fp_resstat(struct __res_state *, FILE *);
-const char *	hostalias(const char *);
 void		putlong(u_int32_t, u_char *);
 void		putshort(u_int16_t, u_char *);
 const char *	p_class(int);
@@ -343,29 +333,17 @@ int		dn_expand(const u_char *, const u_char *, const u_char *,
 int		res_init(void);
 u_int		res_randomid(void);
 int		res_query(const char *, int, int, u_char *, int);
-int		res_search(const char *, int, int, u_char *, int);
-int		res_querydomain(const char *, const char *, int, int,
-				u_char *, int);
 int		res_mkquery(int, const char *, int, int, const u_char *,
 			    int, const u_char *, u_char *, int);
 int		res_send(const u_char *, int, u_char *, int);
-int		res_isourserver(const struct sockaddr_in *);
-int		res_nameinquery(const char *, int, int,
-				const u_char *, const u_char *);
 void            res_npquery (const res_state, const u_char *, int, FILE *);
-const char *    res_hostalias (const res_state, const char *, char *, size_t);
 int             res_nquery (res_state, const char *, int, int, u_char *, int);
-int             res_nsearch (res_state, const char *, int, int, u_char *, int);
-int             res_nquerydomain (res_state, const char *, const char *, int,
-                                  int, u_char *, int);
 int             res_nmkquery (res_state, int, const char *, int, int,
                               const u_char *, int, const u_char *, u_char *,
                               int);
 int             res_nsend (res_state, const u_char *, int, u_char *, int);
 void            res_nclose (res_state);
 
-int		res_queriesmatch(const u_char *, const u_char *,
-				 const u_char *, const u_char *);
 void		res_close(void);
 int		res_opt(int, u_char *, int, int);
 const char *	p_section(int, int);
