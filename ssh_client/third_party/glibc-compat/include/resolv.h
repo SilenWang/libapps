@@ -251,9 +251,6 @@ extern const struct res_sym __p_class_syms[];
 extern const struct res_sym __p_type_syms[];
 
 /* Private routines shared between libc/net, named, nslookup and others. */
-#define	res_hnok	__res_hnok
-#define	res_ownok	__res_ownok
-#define	res_mailok	__res_mailok
 #define	sym_ston	__sym_ston
 #define	sym_ntos	__sym_ntos
 #define	sym_ntop	__sym_ntop
@@ -262,7 +259,6 @@ extern const struct res_sym __p_type_syms[];
 #define	loc_ntoa	__loc_ntoa
 #define	loc_aton	__loc_aton
 #define	fp_resstat	__fp_resstat
-#define	dn_skipname	__dn_skipname
 #define	fp_resstat	__fp_resstat
 #define	putlong		__putlong
 #define	putshort	__putshort
@@ -278,7 +274,6 @@ extern const struct res_sym __p_type_syms[];
 #define	p_option	__p_option
 #define	p_secstodate	__p_secstodate
 #define	dn_count_labels	__dn_count_labels
-#define	dn_comp		__dn_comp
 #define	dn_expand	__dn_expand
 #define	res_init	__res_init
 #define	res_randomid	__res_randomid
@@ -298,9 +293,6 @@ extern const struct res_sym __p_type_syms[];
 #define	res_freeupdrec	__res_freeupdrec
 
 __BEGIN_DECLS
-int		res_hnok(const char *);
-int		res_ownok(const char *);
-int		res_mailok(const char *);
 int		sym_ston(const struct res_sym *, const char *, int *);
 const char *	sym_ntos(const struct res_sym *, int, int *);
 const char *	sym_ntop(const struct res_sym *, int, int *);
@@ -308,7 +300,6 @@ int		b64_ntop(u_char const *, size_t, char *, size_t);
 int		b64_pton(char const *, u_char *, size_t);
 int		loc_aton(const char *, u_char *);
 const char *	loc_ntoa(const u_char *, char *);
-int		dn_skipname(const u_char *, const u_char *);
 void		fp_resstat(struct __res_state *, FILE *);
 void		putlong(u_int32_t, u_char *);
 void		putshort(u_int16_t, u_char *);
@@ -324,7 +315,6 @@ const u_char *	p_fqname(const u_char *, const u_char *, FILE *);
 const char *	p_option(u_long);
 char *		p_secstodate(u_long);
 int		dn_count_labels(const char *);
-int		dn_comp(const char *, u_char *, int, u_char **, u_char **);
 int		dn_expand(const u_char *, const u_char *, const u_char *,
 			  char *, int);
 int		res_init(void);
