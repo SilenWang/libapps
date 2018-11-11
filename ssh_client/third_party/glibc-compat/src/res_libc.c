@@ -134,7 +134,7 @@ __res_maybe_init (res_state resp, int preinit)
 	} else
 		return __res_ninit (resp);
 }
-
+
 /* This needs to be after the use of _res in res_init, above.  */
 #undef _res
 
