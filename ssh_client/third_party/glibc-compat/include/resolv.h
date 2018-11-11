@@ -241,12 +241,7 @@ extern struct __res_state _res;
 #define res_nmkquery            __res_nmkquery
 #define res_npquery             __res_npquery
 #define res_nquery              __res_nquery
-#define res_nisourserver        __res_nisourserver
 #define	res_close	__res_close
-#define	res_opt		__res_opt
-#define	res_mkupdate	__res_mkupdate
-#define	res_mkupdrec	__res_mkupdrec
-#define	res_freeupdrec	__res_freeupdrec
 
 __BEGIN_DECLS
 int		b64_ntop(u_char const *, size_t, char *, size_t);
@@ -267,15 +262,6 @@ int             res_nmkquery (res_state, int, const char *, int, int,
 void            res_nclose (res_state);
 
 void		res_close(void);
-int		res_opt(int, u_char *, int, int);
-const char *	p_section(int, int);
-/* XXX The following depend on the ns_updrec typedef in arpa/nameser.h */
-#ifdef _ARPA_NAMESER_H_
-int		res_update(ns_updrec *);
-int		res_mkupdate(ns_updrec *, u_char *, int);
-ns_updrec *	res_mkupdrec(int, const char *, u_int, u_int, u_long);
-void		res_freeupdrec(ns_updrec *);
-#endif
 
 __END_DECLS
 
