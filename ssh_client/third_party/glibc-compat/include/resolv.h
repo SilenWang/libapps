@@ -74,16 +74,6 @@
 #define	__RES	19960801
 
 /*
- * Resolver configuration file.
- * Normally not present, but may contain the address of the
- * inital name server(s) to query and the domain search list.
- */
-
-#ifndef _PATH_RESCONF
-#define	_PATH_RESCONF        "/etc/resolv.conf"
-#endif
-
-/*
  * Global defines and variables for resolver stub.
  */
 #define	MAXNS			3	/* max # name servers we'll track */
@@ -237,43 +227,9 @@ struct __res_state_ext {
     }                                           \
   while (0)
 
-struct res_sym {
-	int	number;		/* Identifying number, like T_MX */
-	char *	name;		/* Its symbolic name, like "MX" */
-	char *	humanname;	/* Its fun name, like "mail exchanger" */
-};
-
 extern struct __res_state _res;
-/* for INET6 */
-extern struct __res_state_ext _res_ext;
-
-extern const struct res_sym __p_class_syms[];
-extern const struct res_sym __p_type_syms[];
 
 /* Private routines shared between libc/net, named, nslookup and others. */
-#define	sym_ston	__sym_ston
-#define	sym_ntos	__sym_ntos
-#define	sym_ntop	__sym_ntop
-#define	b64_ntop	__b64_ntop
-#define	b64_pton	__b64_pton
-#define	loc_ntoa	__loc_ntoa
-#define	loc_aton	__loc_aton
-#define	fp_resstat	__fp_resstat
-#define	fp_resstat	__fp_resstat
-#define	putlong		__putlong
-#define	putshort	__putshort
-#define	p_class		__p_class
-#define	p_rcode		__p_rcode
-#define	p_time		__p_time
-#define	p_type		__p_type
-#define	p_cdnname	__p_cdnname
-#define	p_section	__p_section
-#define	p_cdname	__p_cdname
-#define	p_fqnname	__p_fqnname
-#define	p_fqname	__p_fqname
-#define	p_option	__p_option
-#define	p_secstodate	__p_secstodate
-#define	dn_count_labels	__dn_count_labels
 #define	dn_expand	__dn_expand
 #define	res_init	__res_init
 #define	res_randomid	__res_randomid
@@ -293,28 +249,8 @@ extern const struct res_sym __p_type_syms[];
 #define	res_freeupdrec	__res_freeupdrec
 
 __BEGIN_DECLS
-int		sym_ston(const struct res_sym *, const char *, int *);
-const char *	sym_ntos(const struct res_sym *, int, int *);
-const char *	sym_ntop(const struct res_sym *, int, int *);
 int		b64_ntop(u_char const *, size_t, char *, size_t);
 int		b64_pton(char const *, u_char *, size_t);
-int		loc_aton(const char *, u_char *);
-const char *	loc_ntoa(const u_char *, char *);
-void		fp_resstat(struct __res_state *, FILE *);
-void		putlong(u_int32_t, u_char *);
-void		putshort(u_int16_t, u_char *);
-const char *	p_class(int);
-const char *    p_rcode (int);
-const char *	p_time(u_int32_t);
-const char *	p_type(int);
-const u_char *	p_cdnname(const u_char *, const u_char *, int, FILE *);
-const u_char *	p_cdname(const u_char *, const u_char *, FILE *);
-const u_char *	p_fqnname(const u_char *, const u_char *,
-			  int, char *, int);
-const u_char *	p_fqname(const u_char *, const u_char *, FILE *);
-const char *	p_option(u_long);
-char *		p_secstodate(u_long);
-int		dn_count_labels(const char *);
 int		dn_expand(const u_char *, const u_char *, const u_char *,
 			  char *, int);
 int		res_init(void);

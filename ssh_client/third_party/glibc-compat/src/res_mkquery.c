@@ -95,8 +95,6 @@
 	(cp) += NS_INT32SZ; \
 }
 
-extern const char *_res_opcodes[];
-
 /*
  * Form all types of queries.
  * Returns the size of the result or -1.
