@@ -57,7 +57,7 @@ res_init(void) {
 	if (!(_res.options & RES_INIT))
 		_res.options = RES_DEFAULT;
 	else if (_res.nscount > 0) {
-		__res_nclose (&_res);	/* Close any VC sockets.  */
+		res_nclose (&_res);	/* Close any VC sockets.  */
 		int ns;
 		for (ns = 0; ns < MAXNS; ns++) {
 			free (_res._u._ext.nsaddrs[ns]);
@@ -83,7 +83,7 @@ __res_maybe_init (res_state resp, int preinit)
 	if (resp->options & RES_INIT) {
 		if (__res_initstamp != resp->_u._ext.initstamp) {
 			if (resp->nscount > 0) {
-				__res_nclose (resp);
+				res_nclose (resp);
 				int ns;
 				for (ns = 0; ns < MAXNS; ns++) {
 					free (resp->_u._ext.nsaddrs[ns]);
@@ -103,7 +103,7 @@ __res_maybe_init (res_state resp, int preinit)
 			resp->id = res_randomid ();
 		return __res_vinit (resp, 1);
 	} else
-		return __res_ninit (resp);
+		return res_ninit (resp);
 }
 
 /* This needs to be after the use of _res in res_init, above.  */

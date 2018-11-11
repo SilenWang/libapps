@@ -229,20 +229,6 @@ struct __res_state_ext {
 
 extern struct __res_state _res;
 
-/* Private routines shared between libc/net, named, nslookup and others. */
-#define	dn_expand	__dn_expand
-#define	res_init	__res_init
-#define	res_randomid	__res_randomid
-#define	res_query	__res_query
-#define	res_mkquery	__res_mkquery
-#define	res_send	__res_send
-#define res_nclose              __res_nclose
-#define res_ninit               __res_ninit
-#define res_nmkquery            __res_nmkquery
-#define res_npquery             __res_npquery
-#define res_nquery              __res_nquery
-#define	res_close	__res_close
-
 __BEGIN_DECLS
 int		b64_ntop(u_char const *, size_t, char *, size_t);
 int		b64_pton(char const *, u_char *, size_t);
