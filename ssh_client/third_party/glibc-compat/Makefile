@@ -11,7 +11,6 @@ SOURCES := \
   src/inet_addr.c \
   src/inet_pton.c \
   src/ns_name.c \
-  src/ns_samedomain.c \
   src/res_comp.c \
   src/res_data.c \
   src/res_init.c \
