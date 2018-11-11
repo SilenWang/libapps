@@ -232,6 +232,7 @@ extern struct __res_state _res;
 __BEGIN_DECLS
 int		b64_ntop(u_char const *, size_t, char *, size_t);
 int		b64_pton(char const *, u_char *, size_t);
+int		dn_comp(const char *, u_char *, int, u_char **, u_char **);
 int		dn_expand(const u_char *, const u_char *, const u_char *,
 			  char *, int);
 int		res_init(void);

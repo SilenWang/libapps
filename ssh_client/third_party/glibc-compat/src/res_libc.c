@@ -75,6 +75,8 @@ res_init(void) {
 	return (__res_vinit(&_res, 1));
 }
 
+extern int res_ninit(res_state statp);
+
 /* Initialize resp if RES_INIT is not yet set or if res_init in some other
    thread requested re-initializing.  */
 int

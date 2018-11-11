@@ -3,10 +3,9 @@
 # found in the LICENSE file.
 
 CFLAGS += -Wno-implicit-function-declaration
-CPPFLAGS += -Werror -Wno-unused-value -pthread
+CPPFLAGS += -Wall -Werror -Wno-char-subscripts -Wno-unused-value -pthread
 OUT := out
 SOURCES := \
-  src/dirfd.c \
   src/in6_addr.c \
   src/inet_addr.c \
   src/inet_pton.c \
