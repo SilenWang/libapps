@@ -32,6 +32,8 @@
 #include <string.h>
 #include <unistd.h>
 
+extern int __res_maybe_init (res_state resp, int preinit);
+
 int
 res_query(const char *name,	/* domain name */
 	  int class, int type,	/* class and type of query */

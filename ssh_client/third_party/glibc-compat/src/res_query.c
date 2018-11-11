@@ -79,7 +79,6 @@
 #include <string.h>
 
 /* Options.  Leave them on. */
-/* #undef DEBUG */
 
 #if PACKETSZ > 65536
 #define MAXPACKET	PACKETSZ
@@ -88,6 +87,10 @@
 #endif
 
 #define QUERYSIZE	(HFIXEDSZ + QFIXEDSZ + MAXCDNAME + 1)
+
+extern int
+__libc_res_nsend(res_state statp, const u_char *buf, int buflen,
+		 u_char *ans, int anssiz, u_char **ansp);
 
 /*
  * Formulate a normal query, send, and await answer.
@@ -115,11 +118,6 @@ __libc_res_nquery(res_state statp,
 
 	buf = alloca (QUERYSIZE);
 
-#ifdef DEBUG
-	if (statp->options & RES_DEBUG)
-		printf(";; res_query(%s, %d, %d)\n", name, class, type);
-#endif
-
 	n = res_nmkquery(statp, QUERY, name, class, type, NULL, 0, NULL,
 			 buf, QUERYSIZE);
 	if (__builtin_expect (n <= 0, 0)) {
@@ -133,10 +131,6 @@ __libc_res_nquery(res_state statp,
 		}
 	}
 	if (__builtin_expect (n <= 0, 0)) {
-#ifdef DEBUG
-		if (statp->options & RES_DEBUG)
-			printf(";; res_query: mkquery failed\n");
-#endif
 		RES_SET_H_ERRNO(statp, NO_RECOVERY);
 		if (use_malloc)
 			free (buf);
@@ -146,20 +140,11 @@ __libc_res_nquery(res_state statp,
 	if (use_malloc)
 		free (buf);
 	if (n < 0) {
-#ifdef DEBUG
-		if (statp->options & RES_DEBUG)
-			printf(";; res_query: send error\n");
-#endif
 		RES_SET_H_ERRNO(statp, TRY_AGAIN);
 		return (n);
 	}
 
 	if (hp->rcode != NOERROR || ntohs(hp->ancount) == 0) {
-#ifdef DEBUG
-		if (statp->options & RES_DEBUG)
-			printf(";; rcode = %d, ancount=%d\n", hp->rcode,
-			    ntohs(hp->ancount));
-#endif
 		switch (hp->rcode) {
 		case NXDOMAIN:
 			RES_SET_H_ERRNO(statp, HOST_NOT_FOUND);
