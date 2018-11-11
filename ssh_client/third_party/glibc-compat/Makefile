@@ -15,7 +15,6 @@ SOURCES := \
   src/ns_samedomain.c \
   src/res_comp.c \
   src/res_data.c \
-  src/res_debug.c \
   src/res_init.c \
   src/res_libc.c \
   src/res_mkquery.c \

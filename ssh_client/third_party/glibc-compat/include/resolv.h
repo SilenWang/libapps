@@ -264,11 +264,8 @@ extern const struct res_sym __p_type_syms[];
 #define	loc_ntoa	__loc_ntoa
 #define	loc_aton	__loc_aton
 #define	fp_resstat	__fp_resstat
-#define	p_query		__p_query
 #define	dn_skipname	__dn_skipname
 #define	fp_resstat	__fp_resstat
-#define	fp_query	__fp_query
-#define	fp_nquery	__fp_nquery
 #define	hostalias	__hostalias
 #define	putlong		__putlong
 #define	putshort	__putshort
@@ -276,7 +273,6 @@ extern const struct res_sym __p_type_syms[];
 #define	p_rcode		__p_rcode
 #define	p_time		__p_time
 #define	p_type		__p_type
-#define	p_query		__p_query
 #define	p_cdnname	__p_cdnname
 #define	p_section	__p_section
 #define	p_cdname	__p_cdname
@@ -326,8 +322,6 @@ int		loc_aton(const char *, u_char *);
 const char *	loc_ntoa(const u_char *, char *);
 int		dn_skipname(const u_char *, const u_char *);
 void		fp_resstat(struct __res_state *, FILE *);
-void		fp_query(const u_char *, FILE *);
-void		fp_nquery(const u_char *, int, FILE *);
 const char *	hostalias(const char *);
 void		putlong(u_int32_t, u_char *);
 void		putshort(u_int16_t, u_char *);
@@ -335,7 +329,6 @@ const char *	p_class(int);
 const char *    p_rcode (int);
 const char *	p_time(u_int32_t);
 const char *	p_type(int);
-void		p_query(const u_char *);
 const u_char *	p_cdnname(const u_char *, const u_char *, int, FILE *);
 const u_char *	p_cdname(const u_char *, const u_char *, FILE *);
 const u_char *	p_fqnname(const u_char *, const u_char *,
