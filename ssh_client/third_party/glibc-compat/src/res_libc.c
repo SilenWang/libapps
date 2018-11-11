@@ -14,41 +14,18 @@
  * ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS
  * SOFTWARE.
  */
-#ifndef __native_client__
-#include <machine/atomic.h>
-#endif
 #include <limits.h>
 #include <stdlib.h>
 #include <sys/types.h>
 #include <netinet/in.h>
 #include <arpa/nameser.h>
 #include <resolv.h>
-#ifndef __native_client__
-#include <bits/libc-lock.h>
-#endif
 
 /* The following bit is copied from res_data.c (where it is #ifdef'ed
    out) since res_init() should go into libc.so but the rest of that
    file should not.  */
 
 extern unsigned long long int __res_initstamp;
-#ifdef __native_client__
-# define atomicinclock(lock) (void) 0
-# define atomicincunlock(lock) (void) 0
-# define atomicinc(var) ++var
-#else
-/* We have atomic increment operations on 64-bit platforms.  */
-#if __WORDSIZE == 64
-# define atomicinclock(lock) (void) 0
-# define atomicincunlock(lock) (void) 0
-# define atomicinc(var) atomic_increment (&(var))
-#else
-__libc_lock_define_initialized (static, lock);
-# define atomicinclock(lock) __libc_lock_lock (lock)
-# define atomicincunlock(lock) __libc_lock_unlock (lock)
-# define atomicinc(var) ++var
-#endif
-#endif
 
 extern int __res_vinit(res_state, int);
 int
@@ -95,12 +72,6 @@ res_init(void) {
 	if (!_res.id)
 		_res.id = res_randomid();
 
-	atomicinclock (lock);
-	/* Request all threads to re-initialize their resolver states,
-	   resolv.conf might have changed.  */
-	atomicinc (__res_initstamp);
-	atomicincunlock (lock);
-
 	return (__res_vinit(&_res, 1));
 }
 
@@ -146,9 +117,5 @@ __res_maybe_init (res_state resp, int preinit)
    this trick and trick with removing common definition is not critical. */
 struct __res_state _res /* __attribute__((section (".bss"))) */;
 
-#define USE___THREAD 1
-
-#if USE___THREAD
 #undef __resp
 __thread struct __res_state *__resp = &_res;
-#endif

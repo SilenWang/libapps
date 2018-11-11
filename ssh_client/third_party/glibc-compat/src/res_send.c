@@ -371,13 +371,6 @@ __libc_res_nsend(res_state statp, const u_char *buf, int buflen,
 	return (-1);
 }
 
-int
-res_nsend(res_state statp,
-	  const u_char *buf, int buflen, u_char *ans, int anssiz)
-{
-	return __libc_res_nsend(statp, buf, buflen, ans, anssiz, NULL);
-}
-
 static int
 send_vc(res_state statp,
 	const u_char *buf, int buflen, u_char **ansp, int *anssizp,

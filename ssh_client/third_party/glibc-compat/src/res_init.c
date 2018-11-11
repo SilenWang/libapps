@@ -75,9 +75,6 @@
 
 #include <ctype.h>
 #include <stdio.h>
-#ifndef __native_client__
-#include <stdio_ext.h>
-#endif
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
