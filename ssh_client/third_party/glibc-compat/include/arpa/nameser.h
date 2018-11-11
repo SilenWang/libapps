@@ -439,7 +439,6 @@ int		ns_name_uncompress(const u_char *, const u_char *,
 				   const u_char *, char *, size_t);
 int		ns_name_compress(const char *, u_char *, size_t,
 				 const u_char **, const u_char **);
-int		ns_name_skip(const u_char **, const u_char *);
 __END_DECLS
 
 #include <arpa/nameser_compat.h>
