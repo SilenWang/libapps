@@ -173,9 +173,4 @@ typedef struct {
 #define C_NONE		ns_c_none
 #define C_ANY		ns_c_any
 
-#define	GETSHORT		NS_GET16
-#define	GETLONG			NS_GET32
-#define	PUTSHORT		NS_PUT16
-#define	PUTLONG			NS_PUT32
-
 #endif /* _ARPA_NAMESER_COMPAT_ */

@@ -52,6 +52,7 @@ const char *_res_opcodes[] = {
 };
 
 #ifndef __BIND_NOSTATIC
+#if 0
 int
 res_mkquery(int op,			/* opcode of query */
 	    const char *dname,		/* domain name */
@@ -70,28 +71,19 @@ res_mkquery(int op,			/* opcode of query */
 			     data, datalen,
 			     newrr_in, buf, buflen));
 }
+#endif
 
 int
 res_query(const char *name,	/* domain name */
-	    int class, int type,	/* class and type of query */
-	    u_char *answer,		/* buffer to put answer */
-	    int anslen)       /* size of answer buffer */
+	  int class, int type,	/* class and type of query */
+	  u_char *answer,	/* buffer to put answer */
+	  int anslen)		/* size of answer buffer */
 {
 	if (__res_maybe_init (&_res, 1) == -1) {
 		RES_SET_H_ERRNO(&_res, NETDB_INTERNAL);
 		return (-1);
 	}
 	return (res_nquery(&_res, name, class, type, answer, anslen));
-}
-
-int
-res_send(const u_char *buf, int buflen, u_char *ans, int anssiz) {
-	if (__res_maybe_init (&_res, 1) == -1) {
-		/* errno should have been set by res_init() in this case. */
-		return (-1);
-	}
-
-	return (res_nsend(&_res, buf, buflen, ans, anssiz));
 }
 
 void

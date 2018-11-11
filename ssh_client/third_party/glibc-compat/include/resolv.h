@@ -254,7 +254,6 @@ extern const struct res_sym __p_type_syms[];
 #define	res_hnok	__res_hnok
 #define	res_ownok	__res_ownok
 #define	res_mailok	__res_mailok
-#define	res_dnok	__res_dnok
 #define	sym_ston	__sym_ston
 #define	sym_ntos	__sym_ntos
 #define	sym_ntop	__sym_ntop
@@ -291,7 +290,6 @@ extern const struct res_sym __p_type_syms[];
 #define res_nmkquery            __res_nmkquery
 #define res_npquery             __res_npquery
 #define res_nquery              __res_nquery
-#define res_nsend               __res_nsend
 #define res_nisourserver        __res_nisourserver
 #define	res_close	__res_close
 #define	res_opt		__res_opt
@@ -303,7 +301,6 @@ __BEGIN_DECLS
 int		res_hnok(const char *);
 int		res_ownok(const char *);
 int		res_mailok(const char *);
-int		res_dnok(const char *);
 int		sym_ston(const struct res_sym *, const char *, int *);
 const char *	sym_ntos(const struct res_sym *, int, int *);
 const char *	sym_ntop(const struct res_sym *, int, int *);
@@ -341,7 +338,6 @@ int             res_nquery (res_state, const char *, int, int, u_char *, int);
 int             res_nmkquery (res_state, int, const char *, int, int,
                               const u_char *, int, const u_char *, u_char *,
                               int);
-int             res_nsend (res_state, const u_char *, int, u_char *, int);
 void            res_nclose (res_state);
 
 void		res_close(void);
