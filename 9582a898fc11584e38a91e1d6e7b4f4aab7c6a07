@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa07fe23_9ae74738",
+        "filename": "ssh_client/src/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-11-13T15:01:22Z",
+      "side": 1,
+      "message": "Is it important not to use lowercase values here? Seems like that introduces capitalized names into dir paths...",
+      "range": {
+        "startLine": 6,
+        "startChar": 10,
+        "endLine": 6,
+        "endChar": 15
+      },
+      "revId": "9582a898fc11584e38a91e1d6e7b4f4aab7c6a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
