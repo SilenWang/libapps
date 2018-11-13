@@ -22,6 +22,30 @@
       "revId": "9582a898fc11584e38a91e1d6e7b4f4aab7c6a07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c0aa0b0_e30fc535",
+        "filename": "ssh_client/src/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-11-13T19:28:53Z",
+      "side": 1,
+      "message": "i went with these names purely because they\u0027re the conventions that Chrome itself uses.  i don\u0027t really have a strong opinion here.\n\nconsidering the build is on Linux, doesn\u0027t seem like case is an issue ?  it\u0027s not like we would end up with \"debug\" and \"Debug\" ...",
+      "parentUuid": "aa07fe23_9ae74738",
+      "range": {
+        "startLine": 6,
+        "startChar": 10,
+        "endLine": 6,
+        "endChar": 15
+      },
+      "revId": "9582a898fc11584e38a91e1d6e7b4f4aab7c6a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
