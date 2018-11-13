@@ -70,6 +70,30 @@
       "revId": "9582a898fc11584e38a91e1d6e7b4f4aab7c6a07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ada074d_7f8acf11",
+        "filename": "ssh_client/src/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-11-13T21:41:43Z",
+      "side": 1,
+      "message": "so you\u0027d use just \"debug\" and \"release\" ?  or some other words ?\n\ni feel like in the linux world, we don\u0027t normally split these dirs out ourselves, so there\u0027s no real convention.  \"build\" is where things get built, but whether it\u0027s debug or optimized is completely up to the dev who just made that build.",
+      "parentUuid": "17c7428d_cc812942",
+      "range": {
+        "startLine": 6,
+        "startChar": 10,
+        "endLine": 6,
+        "endChar": 15
+      },
+      "revId": "9582a898fc11584e38a91e1d6e7b4f4aab7c6a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
