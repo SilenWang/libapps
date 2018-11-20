@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5767a9bc_ff26e3c6",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-11-20T01:56:17Z",
+      "side": 1,
+      "message": "\"to the bottom\"",
+      "range": {
+        "startLine": 669,
+        "startChar": 14,
+        "endLine": 669,
+        "endChar": 23
+      },
+      "revId": "1bd4b526448528a0601513b786368e114c44bfd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1165fa0_8d8c4ddc",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-11-20T01:56:17Z",
+      "side": 1,
+      "message": "A nit: this reads a bit like a verb. Maybe \"Transmission encoding\"?",
+      "range": {
+        "startLine": 706,
+        "startChar": 7,
+        "endLine": 706,
+        "endChar": 15
+      },
+      "revId": "1bd4b526448528a0601513b786368e114c44bfd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
