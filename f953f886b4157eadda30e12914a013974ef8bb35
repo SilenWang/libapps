@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a00ddbc8_7dd68bb8",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-11-20T01:26:27Z",
+      "side": 1,
+      "message": "Perhaps we should have named this s/path/link/ in the earlier changes...",
+      "range": {
+        "startLine": 599,
+        "startChar": 55,
+        "endLine": 599,
+        "endChar": 59
+      },
+      "revId": "f953f886b4157eadda30e12914a013974ef8bb35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
