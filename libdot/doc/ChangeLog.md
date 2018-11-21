@@ -1,3 +1,9 @@
+# 1.25, 2018-11-20, Minor improvements.
+
+* polyfill: add Promise.finally.
+* prefs: coalesce writes when importing json files.
+* pylint: set 80 col limits.
+
 # 1.24, 2018-10-24, Tool improvements for supporting nightly builds.
 
 * concat: specify subprocess args
