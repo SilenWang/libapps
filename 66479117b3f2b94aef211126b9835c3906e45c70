@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80b89403_e86b8bf5",
+        "filename": "nassh/js/nassh_sftp_packet.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-11-27T10:25:35Z",
+      "side": 1,
+      "message": "\"53 bits\" or \"53-bit values\"?",
+      "range": {
+        "startLine": 35,
+        "startChar": 26,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "66479117b3f2b94aef211126b9835c3906e45c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "213e97e0_5e37d14a",
+        "filename": "nassh/js/nassh_sftp_packet.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-11-27T10:25:35Z",
+      "side": 1,
+      "message": "\"an\"",
+      "range": {
+        "startLine": 204,
+        "startChar": 13,
+        "endLine": 204,
+        "endChar": 14
+      },
+      "revId": "66479117b3f2b94aef211126b9835c3906e45c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
