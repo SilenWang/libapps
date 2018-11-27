@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e98e9fd6_99ce8b18",
+        "filename": "nassh/js/nassh_sftp_packet.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-11-27T23:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80b89403_e86b8bf5",
+      "range": {
+        "startLine": 35,
+        "startChar": 26,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "66479117b3f2b94aef211126b9835c3906e45c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "213e97e0_5e37d14a",
         "filename": "nassh/js/nassh_sftp_packet.js",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "66479117b3f2b94aef211126b9835c3906e45c70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "930e6b14_bf8e24cc",
+        "filename": "nassh/js/nassh_sftp_packet.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-11-27T23:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "213e97e0_5e37d14a",
+      "range": {
+        "startLine": 204,
+        "startChar": 13,
+        "endLine": 204,
+        "endChar": 14
+      },
+      "revId": "66479117b3f2b94aef211126b9835c3906e45c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
