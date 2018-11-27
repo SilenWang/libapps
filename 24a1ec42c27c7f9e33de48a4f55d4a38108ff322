@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b0b67d9d_3ec00295",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-11-27T21:36:29Z",
+      "side": 1,
+      "message": "sure.  i kept it split this way so i wouldn\u0027t have to line wrap this one ;).",
+      "parentUuid": "938085eb_4795ebcb",
+      "range": {
+        "startLine": 186,
+        "startChar": 12,
+        "endLine": 186,
+        "endChar": 20
+      },
+      "revId": "24a1ec42c27c7f9e33de48a4f55d4a38108ff322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4270e6b_71b4cfe3",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "24a1ec42c27c7f9e33de48a4f55d4a38108ff322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9c160ea_5ef07a9c",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-11-27T21:36:29Z",
+      "side": 1,
+      "message": "i\u0027ve never found it useful myself.  if people want to know if the session is dev or tot, that\u0027s already easy to see in the first line:\n\n Welcome to Secure Shell App (dev) version 0.10.6911.24866.\n Welcome to Secure Shell App (tot) version 0.10.\n\ni think it was meant more as a marker like \"this line is normally only shown in the TOT version\".  but it\u0027s now being shown for all development versions, and arguably TOT is that :).",
+      "parentUuid": "c4270e6b_71b4cfe3",
+      "range": {
+        "startLine": 188,
+        "startChar": 24,
+        "endLine": 188,
+        "endChar": 27
+      },
+      "revId": "24a1ec42c27c7f9e33de48a4f55d4a38108ff322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
