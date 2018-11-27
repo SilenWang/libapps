@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "938085eb_4795ebcb",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-11-27T10:13:58Z",
+      "side": 1,
+      "message": "Consider making it htermAgeMinutes and doing all math in one place here (move \" / 60\" to here).",
+      "range": {
+        "startLine": 186,
+        "startChar": 12,
+        "endLine": 186,
+        "endChar": 20
+      },
+      "revId": "24a1ec42c27c7f9e33de48a4f55d4a38108ff322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4270e6b_71b4cfe3",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-11-27T10:13:58Z",
+      "side": 1,
+      "message": "Is it useful to speficy \"tot\" vs \"dev\" here?",
+      "range": {
+        "startLine": 188,
+        "startChar": 24,
+        "endLine": 188,
+        "endChar": 27
+      },
+      "revId": "24a1ec42c27c7f9e33de48a4f55d4a38108ff322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
