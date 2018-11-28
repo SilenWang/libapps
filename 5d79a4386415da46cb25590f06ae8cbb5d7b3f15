@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6c4e5ed_38d801ee",
+        "filename": "nassh/_locales/en_GB/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-11-28T18:25:03Z",
+      "side": 1,
+      "message": "Note that these are no longer in order, unlike the \"en\" origin .json.",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 33
+      },
+      "revId": "5d79a4386415da46cb25590f06ae8cbb5d7b3f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae471e31_6f7bc26d",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-11-28T18:25:03Z",
+      "side": 1,
+      "message": "This needs updated.",
+      "range": {
+        "startLine": 786,
+        "startChar": 7,
+        "endLine": 788,
+        "endChar": 13
+      },
+      "revId": "5d79a4386415da46cb25590f06ae8cbb5d7b3f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24a095dd_97c622be",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-11-28T18:25:03Z",
+      "side": 1,
+      "message": "Should this be updated?",
+      "range": {
+        "startLine": 555,
+        "startChar": 36,
+        "endLine": 555,
+        "endChar": 48
+      },
+      "revId": "5d79a4386415da46cb25590f06ae8cbb5d7b3f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
