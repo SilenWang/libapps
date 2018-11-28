@@ -22,6 +22,30 @@
       "revId": "b74bb399c4e9ad8fcab3cccdaab37953973091e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9ea5096_90fc2e2c",
+        "filename": "libdot/js/lib_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-11-28T08:56:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c27cdb0c_e33b77b4",
+      "range": {
+        "startLine": 607,
+        "startChar": 31,
+        "endLine": 607,
+        "endChar": 75
+      },
+      "revId": "b74bb399c4e9ad8fcab3cccdaab37953973091e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
