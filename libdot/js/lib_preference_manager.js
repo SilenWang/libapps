@@ -605,9 +605,16 @@ lib.PreferenceManager.prototype.resetAll = function() {
  */
 lib.PreferenceManager.prototype.diff = function(a, b) {
   // If the types are different, or the type is not a simple primitive one.
-  if ((typeof a) !== (typeof b) ||
-      !(/^(undefined|boolean|number|string)$/.test(typeof a))) {
+  if ((typeof a) !== (typeof b)) {
     return true;
+  }
+  if (!(/^(undefined|boolean|number|string)$/.test(typeof a))) {
+    // Special case the null object.
+    if (a === null && b === null) {
+      return false;
+    } else {
+      return true;
+    }
   }
 
   return a !== b;
