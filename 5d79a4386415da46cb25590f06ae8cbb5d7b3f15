@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "383c950f_f12a9e2a",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-11-28T18:28:29Z",
+      "side": 1,
+      "message": "Disregard this, I see what happens in the next CL.",
+      "parentUuid": "ae471e31_6f7bc26d",
+      "range": {
+        "startLine": 786,
+        "startChar": 7,
+        "endLine": 788,
+        "endChar": 13
+      },
+      "revId": "5d79a4386415da46cb25590f06ae8cbb5d7b3f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24a095dd_97c622be",
         "filename": "nassh/js/nassh_connect_dialog.js",
         "patchSetId": 1
