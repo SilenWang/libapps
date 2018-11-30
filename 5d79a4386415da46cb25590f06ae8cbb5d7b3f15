@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cb22b2c9_9a6b0a12",
+        "filename": "nassh/_locales/en_GB/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-11-30T07:30:08Z",
+      "side": 1,
+      "message": "i was going to delay that resort to the next time i import translation updates since i\u0027ll need to thrash the file anyways ...",
+      "parentUuid": "a6c4e5ed_38d801ee",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 33
+      },
+      "revId": "5d79a4386415da46cb25590f06ae8cbb5d7b3f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae471e31_6f7bc26d",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 1
@@ -92,6 +116,30 @@
       "revId": "5d79a4386415da46cb25590f06ae8cbb5d7b3f15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5618a87_a3a62a6c",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-11-30T07:30:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24a095dd_97c622be",
+      "range": {
+        "startLine": 555,
+        "startChar": 36,
+        "endLine": 555,
+        "endChar": 48
+      },
+      "revId": "5d79a4386415da46cb25590f06ae8cbb5d7b3f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
