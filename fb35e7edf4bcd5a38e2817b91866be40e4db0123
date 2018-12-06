@@ -22,6 +22,30 @@
       "revId": "fb35e7edf4bcd5a38e2817b91866be40e4db0123",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4aebae0_1babaf77",
+        "filename": "ssh_client/src/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-12-06T07:49:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5daede1f_07adf3b9",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 13
+      },
+      "revId": "fb35e7edf4bcd5a38e2817b91866be40e4db0123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
