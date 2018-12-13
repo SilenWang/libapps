@@ -342,7 +342,7 @@ nassh.CommandInstance.prototype.promptForDestination_ = function(opt_default) {
       lib.f.getURL('/html/nassh_connect_dialog.html'), null);
 
   connectDialog.onMessage = (event) => {
-    event.data.argv.unshift(connectDialog);
+    event.data.arguments.unshift(connectDialog);
     this.dispatchMessage_('connect-dialog', this.onConnectDialog_, event.data);
   };
 
@@ -1004,7 +1004,7 @@ nassh.CommandInstance.tokenizeOptions = function(optionString='', hostname='') {
 nassh.CommandInstance.prototype.dispatchMessage_ = function(
     desc, handlers, msg) {
   if (msg.name in handlers) {
-    handlers[msg.name].apply(this, msg.argv);
+    handlers[msg.name].apply(this, msg.arguments);
   } else {
     console.log('Unknown "' + desc + '" message: ' + msg.name);
   }
@@ -1203,8 +1203,6 @@ nassh.CommandInstance.prototype.onBeforeUnload_ = function(e) {
  * plugin message into something dispatchMessage_ can digest.
  */
 nassh.CommandInstance.prototype.onPluginMessage_ = function(e) {
-  // TODO: We should adjust all our callees to avoid this.
-  e.data.argv = e.data.arguments;
   this.dispatchMessage_('plugin', this.onPlugin_, e.data);
 };
 

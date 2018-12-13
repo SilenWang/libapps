@@ -474,7 +474,7 @@ nassh.ConnectDialog.prototype.connect = function() {
  * Send a message back to the terminal.
  */
 nassh.ConnectDialog.prototype.postMessage = function(name, argv) {
-  this.messagePort_.postMessage({name: name, argv: argv || null});
+  this.messagePort_.postMessage({name: name, arguments: argv || null});
 };
 
 /**
