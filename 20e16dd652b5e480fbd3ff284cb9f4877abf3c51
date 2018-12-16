@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a018817_2b109478",
+        "filename": "ssh_client/third_party/openssh-7.8/build",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-12-16T17:44:09Z",
+      "side": 1,
+      "message": "Move out of \"features we don\u0027t use\"?",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 22
+      },
+      "revId": "20e16dd652b5e480fbd3ff284cb9f4877abf3c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34cd3d1a_3f881c16",
+        "filename": "ssh_client/third_party/openssh-7.9/build",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-12-16T17:44:09Z",
+      "side": 1,
+      "message": "Same here?",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 22
+      },
+      "revId": "20e16dd652b5e480fbd3ff284cb9f4877abf3c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
