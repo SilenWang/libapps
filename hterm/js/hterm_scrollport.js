@@ -100,6 +100,10 @@ hterm.ScrollPort = function(rowProvider) {
 
   this.observers_ = {};
 
+  this.whenReadyTasks_ = [];
+
+  this.scrollPortReady_ = false;
+
   this.DEBUG_ = false;
 };
 
@@ -292,12 +296,44 @@ hterm.ScrollPort.prototype.decorate = function(div) {
       'position: absolute;' +
       'width: 100%');
 
-  // Set the iframe src to # in FF.  Otherwise when the frame's
-  // load event fires in FF it clears out the content of the iframe.
-  if ('mozInnerScreenX' in window)  // detect a FF only property
-    this.iframe_.src = '#';
-
   div.appendChild(this.iframe_);
+
+  // Insert Iframe content asynchronously in FF.  Otherwise when the frame's
+  // load event fires in FF it clears out the content of the iframe.
+  if ('mozInnerScreenX' in window) { // detect a FF only property
+    this.iframe_.addEventListener('load', () => this.onScrollPortLoaded_());
+  } else {
+    this.onScrollPortLoaded_();
+  }
+
+  this.whenScrollPortReady(() => this.paintIframeContents_());
+};
+
+hterm.ScrollPort.prototype.whenScrollPortReady = function(task) {
+  if (this.scrollPortReady_) {
+    task();
+  } else {
+    this.whenReadyTasks_.push(task);
+  }
+};
+
+/** @private */
+hterm.ScrollPort.prototype.onScrollPortLoaded_ = function() {
+  if(this.scrollPortReady_) {
+    return;
+  }
+  this.scrollPortReady_ = true;
+  for (const task of this.whenReadyTasks_) {
+    task();
+  }
+};
+
+/**
+ * Initialises the content of this.iframe_. This needs to be done asynchronously
+ * in FF after the Iframe's load event has fired.
+ * @private
+ */
+hterm.ScrollPort.prototype.paintIframeContents_ = function() {
 
   this.iframe_.contentWindow.addEventListener('resize',
                                               this.onResize_.bind(this));
