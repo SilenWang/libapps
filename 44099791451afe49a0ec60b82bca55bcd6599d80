@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb47781b_f79e2358",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-12-20T07:10:47Z",
+      "side": 1,
+      "message": "please add some more details to the commit message",
+      "revId": "44099791451afe49a0ec60b82bca55bcd6599d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faf3c34e_afaa2772",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-12-20T07:10:47Z",
+      "side": 1,
+      "message": "add above this:\n\n Bug: b/121029330",
+      "revId": "44099791451afe49a0ec60b82bca55bcd6599d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc6cbc93_9d11eb3c",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-12-20T07:10:47Z",
+      "side": 1,
+      "message": "once you pass in a callback (see comment in hterm_terminal.js), you can structure this like so:\n\n const onLoad \u003d () \u003d\u003e {\n   this.paintIframeContents_();\n   callback();\n };\n\nthen you can write here:\n\n if (\u0027mozInnerScreenX\u0027 in window) {\n   this.iframe_.addEventListener(\u0027load\u0027, () \u003d\u003e onLoad());\n } else {\n   onLoad();\n }\n\nthen you can delete whenScrollPortReady \u0026 onScrollPortLoaded_ \u0026 whenReadyTasks_ \u0026 scrollPortReady_.",
+      "revId": "44099791451afe49a0ec60b82bca55bcd6599d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2b4c020_aeed8cfb",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-12-20T07:10:47Z",
+      "side": 1,
+      "message": "delete this blank line",
+      "revId": "44099791451afe49a0ec60b82bca55bcd6599d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9caf643_1f1a923e",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-12-20T07:10:47Z",
+      "side": 1,
+      "message": "move this to a callback to the decorate func\n\n this.scrollPort_.decorate(div, () \u003d\u003e this.setupScrollPort_());",
+      "revId": "44099791451afe49a0ec60b82bca55bcd6599d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8618ef2b_aa0a8eb2",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1466,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-12-20T07:10:47Z",
+      "side": 1,
+      "message": "please add a proper comment block here documenting what this func does",
+      "revId": "44099791451afe49a0ec60b82bca55bcd6599d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
