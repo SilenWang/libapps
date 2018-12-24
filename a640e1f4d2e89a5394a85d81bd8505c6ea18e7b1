@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9deab457_75219682",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-12-24T02:58:17Z",
+      "side": 1,
+      "message": "i list three phases above and list the Phases in the diagram.  this section talks about the sub-phase step.\n\ngitiles doesn\u0027t support any other number style, so i could try using phases with roman numerals and steps using arabic numerals ?\n\n *   (I) Client talks to a cookie ...\n *   (II) Client talks to the relay ...\n *   (III) Client talks to the ssh ...",
+      "parentUuid": "7f18acf3_c994e1cb",
+      "range": {
+        "startLine": 54,
+        "startChar": 27,
+        "endLine": 54,
+        "endChar": 37
+      },
+      "revId": "a640e1f4d2e89a5394a85d81bd8505c6ea18e7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd50b66d_49e1d946",
         "filename": "nassh/doc/relay-protocol.md",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "a640e1f4d2e89a5394a85d81bd8505c6ea18e7b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "659334a8_f79c8afc",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-12-24T02:58:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd50b66d_49e1d946",
+      "range": {
+        "startLine": 101,
+        "startChar": 17,
+        "endLine": 101,
+        "endChar": 20
+      },
+      "revId": "a640e1f4d2e89a5394a85d81bd8505c6ea18e7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "899ea57e_2ae9fa4c",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-12-24T02:58:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1124a7b9_17c08680",
+      "range": {
+        "startLine": 106,
+        "startChar": 15,
+        "endLine": 106,
+        "endChar": 16
+      },
+      "revId": "a640e1f4d2e89a5394a85d81bd8505c6ea18e7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9ca2c07_0563cd41",
         "filename": "nassh/doc/relay-protocol.md",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "83fb28ea_cd98e3f9",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-12-24T02:58:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9ca2c07_0563cd41",
+      "range": {
+        "startLine": 119,
+        "startChar": 17,
+        "endLine": 119,
+        "endChar": 47
+      },
+      "revId": "a640e1f4d2e89a5394a85d81bd8505c6ea18e7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c7ce3a5_7fa0bbf8",
         "filename": "nassh/doc/relay-protocol.md",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "a640e1f4d2e89a5394a85d81bd8505c6ea18e7b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86f60606_f273c41c",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-12-24T02:58:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c7ce3a5_7fa0bbf8",
+      "range": {
+        "startLine": 122,
+        "startChar": 22,
+        "endLine": 122,
+        "endChar": 26
+      },
+      "revId": "a640e1f4d2e89a5394a85d81bd8505c6ea18e7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
