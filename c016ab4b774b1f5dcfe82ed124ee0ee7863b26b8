@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f70c5fa7_334b7d86",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-12-24T05:54:46Z",
+      "side": 1,
+      "message": "I have a mild preference for EXT_ID, for visual readability. Unless EXTID is a convention, in which case ignore this comment.",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 14
+      },
+      "revId": "c016ab4b774b1f5dcfe82ed124ee0ee7863b26b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
