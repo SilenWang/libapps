@@ -9,6 +9,13 @@ various terminal preferences (like colors or fonts).
 This is a shortcut for setting other options so people don't have to remember
 the full list.  At the moment, the only config supported is `google`.
 
+## `--proxy-mode=<implementation>`
+
+Select the relay server implementation.  For more details, see the
+[Relay Protocol](./relay-protocol.md) document.
+
+The default value is `corp-relay@google.com`.
+
 ## `--proxy-host=<host>`
 
 The host to use as a relay server.  All connections will be made via this
