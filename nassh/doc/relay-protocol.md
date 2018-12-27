@@ -16,7 +16,7 @@ See the [Options] document for those details.
 
 [TOC]
 
-## Corp Relay
+## Corp Relay (corp-relay@google.com)
 
 The main implementation for this can be found in [nassh_google_relay.js] with
 supporting stream logic in [nassh_stream_google_relay.js].
