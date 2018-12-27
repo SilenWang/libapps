@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "886e7553_5e8f570f",
+        "filename": "nassh/doc/options.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-12-27T23:06:08Z",
+      "side": 1,
+      "message": "Is it worth calling out (here or in relay-protocol.md) that the values are not email addresses but rather follow the SSH protocol extensions convention?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 45
+      },
+      "revId": "d398f2dce73f05f4d6bdc370ff1d30ed46e2bc14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
