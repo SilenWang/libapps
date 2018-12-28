@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e348eed0_97a3d0b0",
+        "filename": "nassh/js/nassh_relay_ssh_fe.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-12-28T00:22:38Z",
+      "side": 1,
+      "message": "Similar to how \"Sshfe\" is in nassh.Relay.Sshfe, can the files please be renamed to have \"_sshfe\", e.g. nassh_relay_sshfe.js? Because of http://go/ssh-fe-faq#naming.",
+      "revId": "56a57c89f33e18acf3813bed0a35709a17d33e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5347702d_6a9f4138",
+        "filename": "nassh/js/nassh_stream_relay_ssh_fe.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-12-28T00:22:38Z",
+      "side": 1,
+      "message": "Same for this file.",
+      "revId": "56a57c89f33e18acf3813bed0a35709a17d33e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
