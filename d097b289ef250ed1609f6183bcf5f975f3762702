@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d56c725_892f73af",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-12-31T21:54:05Z",
+      "side": 1,
+      "message": "I found the code in readChunks a bit hard to read, mainly due to naming of different variables, like these three. Up to you if you want to make any improvements.",
+      "range": {
+        "startLine": 485,
+        "startChar": 12,
+        "endLine": 485,
+        "endChar": 43
+      },
+      "revId": "d097b289ef250ed1609f6183bcf5f975f3762702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84e19edd_57d83e75",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2018-12-31T21:54:05Z",
+      "side": 1,
+      "message": "Having a local function with the same name as this.readChunk is a little confusing.",
+      "range": {
+        "startLine": 495,
+        "startChar": 8,
+        "endLine": 495,
+        "endChar": 17
+      },
+      "revId": "d097b289ef250ed1609f6183bcf5f975f3762702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
