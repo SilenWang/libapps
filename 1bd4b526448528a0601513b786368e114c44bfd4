@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b40a5e2a_e4c50047",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-01-02T07:50:25Z",
+      "side": 1,
+      "message": "i\u0027ll adjust above to say \"Scroll to bottom\" to match\n\nnot sure if we have guidelines here for best phrasing.  i\u0027ve been going for shorter is better here to try since the help text is more extensive, and this short desc is always displayed as a column.",
+      "parentUuid": "5767a9bc_ff26e3c6",
+      "range": {
+        "startLine": 669,
+        "startChar": 14,
+        "endLine": 669,
+        "endChar": 23
+      },
+      "revId": "1bd4b526448528a0601513b786368e114c44bfd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1165fa0_8d8c4ddc",
         "filename": "hterm/js/hterm_preference_manager.js",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "1bd4b526448528a0601513b786368e114c44bfd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "295a1546_4dfcc433",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-01-02T07:50:25Z",
+      "side": 1,
+      "message": "\"Transmit\" seems to line up better with the corresponding \"Receive\" setting ?\n\ni have a CL locally that deletes this pref entirely once i switch from UTF-16 strings to UTF-8 ArrayBuffers.  i haven\u0027t found any need for this so far and seems more of a hack related to the UTF-16/UTF-8 conversion we do everywhere.  we\u0027ve taken the position of being pure UTF-8, so we can just keep moving that way.\n\nso i\u0027ll just leave this alone since i\u0027m going to delete it soon.",
+      "parentUuid": "c1165fa0_8d8c4ddc",
+      "range": {
+        "startLine": 706,
+        "startChar": 7,
+        "endLine": 706,
+        "endChar": 15
+      },
+      "revId": "1bd4b526448528a0601513b786368e114c44bfd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
