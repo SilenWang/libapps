@@ -178,7 +178,7 @@ nassh.sftp.Client.prototype.sendRequest_ = function(type, data) {
 
   return new Promise(resolve => {
     this.pendingRequests_[requestId] = resolve;
-    this.sendToPlugin_('onRead', [0, btoa(packet.toString())]);
+    this.sendToPlugin_('onRead', [0, packet.toByteArray()]);
   });
 };
 
@@ -256,7 +256,7 @@ nassh.sftp.Client.prototype.init = function() {
     this.protocolServerExtensions = packet.extensions;
     this.isInitialised = true;
   };
-  this.sendToPlugin_('onRead', [0, btoa(packet.toString())]);
+  this.sendToPlugin_('onRead', [0, packet.toByteArray()]);
 };
 
 
