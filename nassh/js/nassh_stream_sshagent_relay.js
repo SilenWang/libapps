@@ -31,14 +31,19 @@ nassh.Stream.SSHAgentRelay.prototype.asyncOpen_ = function(args, onComplete) {
 
   var normalOnMessage = (msg) => {
     if (msg.data) {
+      const size = msg.data.length;
+      const buffer = new ArrayBuffer(size + 4);
+
       // Prepare header.
-      var size = msg.data.length;
-      var hdr = lib.array.uint32ToArrayBigEndian(size);
+      const dv = new DataView(buffer);
+      dv.setUint32(0, size);
+
       // Append body.
-      var bData = hdr.concat(msg.data);
+      const body = new Uint8Array(buffer, 4);
+      body.set(msg.data);
 
       // Report to client.
-      this.onDataAvailable(nassh.Stream.binaryToAscii(bData));
+      this.onDataAvailable(buffer);
 
       // Re-examine write buffer; there might be more data in it.
       setTimeout(this.trySendPacket_.bind(this), 0);
