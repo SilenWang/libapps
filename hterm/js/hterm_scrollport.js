@@ -1719,7 +1719,9 @@ hterm.ScrollPort.prototype.onBodyKeyDown_ = function(e) {
   if (!this.ctrlVPaste)
     return;
 
-  if ((e.ctrlKey || e.metaKey) && e.keyCode == 118 /* 'v' */)
+  var key = String.fromCharCode(e.which);
+  var lowerKey = key.toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && lowerKey == "v")
     this.pasteTarget_.focus();
 };
 
