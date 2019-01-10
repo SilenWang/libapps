@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25d4d1bd_0a8e7433",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-01-10T20:15:20Z",
+      "side": 1,
+      "message": "hmm the unittests fail because callback is not defined.  prob need to write instead:\n\n    if (callback) {\n      callback();\n    }",
+      "revId": "180574a35f661a912d2df82a06d28bb9629a4172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
