@@ -192,10 +192,11 @@ def append_resource(name, mime, resource, header_files):
             line = f.readline()
         line = line.lstrip('#')
 
+        fields = line.split(',')
         if key == 'date':
-            data = line.split(',', 1)[1]
+            data = fields[1]
         elif key == 'version':
-            data = line.split(',', 2)[0]
+            data = fields[0]
         else:
             raise ValueError('Unknown changelog key: %s' % (key,))
 
