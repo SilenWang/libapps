@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "243688e5_e1d5eb1e",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-01-17T07:15:16Z",
+      "side": 1,
+      "message": "Why not use \u0027example\u0027, here and in the next block?",
+      "range": {
+        "startLine": 216,
+        "startChar": 26,
+        "endLine": 216,
+        "endChar": 38
+      },
+      "revId": "099cf079d43473249dfc47f6c0918481e8053108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
