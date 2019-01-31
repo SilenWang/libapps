@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2826c30b_cd09d9e0",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 1514,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-01-31T20:45:47Z",
+      "side": 1,
+      "message": "we should start omitting \u0027utf-8\u0027 in TextEncoder/TextDecoder invocations.  it\u0027s listed as optional, and \u0027utf-8\u0027 is the default, and it\u0027s unlikely any implementation will ever support anything else.  they\u0027ve actually been removing support for anything else.\n\nyou don\u0027t have to update existing callers, just make the changes as you go.",
+      "revId": "a8a47767fbe264d9d6e089bd8550ab28905114d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3506538b_5604a208",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-01-31T20:45:47Z",
+      "side": 1,
+      "message": "please don\u0027t one-line if statements",
+      "revId": "a8a47767fbe264d9d6e089bd8550ab28905114d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34828e21_16094013",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-01-31T20:45:47Z",
+      "side": 1,
+      "message": "as noted above, \u0027ascii\u0027 is not a valid value.  i\u0027m not even sure what you\u0027d expect to happen here ?  if pin contains code points outside of the ASCII range, what do you want to happen ?  throw an error ?\n\nat any rate, we now have lib.codec.stringToCodeUnitArray which i think is what you want.  basically decompose pin into its code units.\n\n const paddedPinBytes \u003d lib.array.concatTyped(\n     lib.codec.stringToCodeUnitArray(pin, Uint8Array),\n     new Uint8Array([0xFF, 0xFF])).slice(0, 8);",
+      "revId": "a8a47767fbe264d9d6e089bd8550ab28905114d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cf57d54_fbcba930",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-01-31T20:45:47Z",
+      "side": 1,
+      "message": "use .subarray instead of .slice so you get back a view rather than a copy.  i know in this case it\u0027s not a huge perf issue, but we should use .subarray\u0027s everywhere whenever possible if only for the muscle memory :).",
+      "revId": "a8a47767fbe264d9d6e089bd8550ab28905114d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99c12d38_9860fc46",
+        "filename": "nassh/rollup.config.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-01-31T20:45:47Z",
+      "side": 1,
+      "message": "add a dangling comma",
+      "revId": "a8a47767fbe264d9d6e089bd8550ab28905114d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
