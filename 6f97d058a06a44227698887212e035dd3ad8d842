@@ -22,6 +22,30 @@
       "revId": "6f97d058a06a44227698887212e035dd3ad8d842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1de09887_c870531d",
+        "filename": "nassh/js/nassh_sftp_fsp.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-01T21:32:57Z",
+      "side": 1,
+      "message": "the APIs around readDirectory have long used different names depending on the context even though they all operate on the same data.  i agree it\u0027s confusing.\n\nreadDirectory is like getdents/readdir ... it returns a directory entry.  it might be for a file, or a directory, or a symlink, or something else.  we\u0027ve referred to that structure as \"file\" and \"metadata\" in different places in the code base.\n\nnassh.sftp.fsp.sanitizeMetadata is basically consulting every directory entry and then extracting the fields that the FSP layers (in Chrome) have requested.  so it\u0027s effectively converting directory entries into an arbitrary metadata structure.\n\nhow about i rename \"file\" and \"files\" everywhere to \"entry\" and \"entries\" ?",
+      "parentUuid": "b753e538_5ec5ac8b",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 12
+      },
+      "revId": "6f97d058a06a44227698887212e035dd3ad8d842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
