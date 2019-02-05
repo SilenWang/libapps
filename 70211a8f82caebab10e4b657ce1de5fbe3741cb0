@@ -34,6 +34,24 @@
       "revId": "70211a8f82caebab10e4b657ce1de5fbe3741cb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f5abff5_483ff180",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-05T18:21:59Z",
+      "side": 1,
+      "message": "yeah, i played with the permutations like those.  none of them make me happy :/.",
+      "parentUuid": "553bc4a7_d52e10db",
+      "revId": "70211a8f82caebab10e4b657ce1de5fbe3741cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
