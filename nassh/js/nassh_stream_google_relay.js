@@ -20,7 +20,8 @@ nassh.Stream.GoogleRelay = function(fd) {
   this.backoffMS_ = 0;
   this.backoffTimeout_ = null;
 
-  this.writeBuffer_ = '';
+  this.writeArrayBuffer = true;
+  this.writeBuffer_ = new nassh.Buffer();
   this.writeCount_ = 0;
   this.onWriteSuccess_ = null;
 
@@ -82,10 +83,10 @@ nassh.Stream.GoogleRelay.prototype.resumeRead_ = function() {
  * Queue up some data to write.
  */
 nassh.Stream.GoogleRelay.prototype.asyncWrite = function(data, onSuccess) {
-  if (!data.length)
+  if (!data.byteLength)
     return;
 
-  this.writeBuffer_ = this.writeBuffer_ + atob(data);
+  this.writeBuffer_.write(data);
   this.onWriteSuccess_ = onSuccess;
 
   if (!this.backoffTimeout_)
@@ -218,7 +219,8 @@ nassh.Stream.GoogleRelayXHR.prototype.resumeRead_ = function() {
  * Send the next pending write.
  */
 nassh.Stream.GoogleRelayXHR.prototype.sendWrite_ = function() {
-  if (!this.writeBuffer_.length || this.isRequestBusy_(this.writeRequest_)) {
+  if (this.writeBuffer_.getQueuedBytes() == 0 ||
+      this.isRequestBusy_(this.writeRequest_)) {
     // Nothing to write, or a write is in progress.
     return;
   }
@@ -228,14 +230,14 @@ nassh.Stream.GoogleRelayXHR.prototype.sendWrite_ = function() {
     return;
   }
 
-  var size = Math.min(this.writeBuffer_.length, this.maxMessageLength);
-  var data = this.writeBuffer_.substr(0, size);
-  data = nassh.base64ToBase64Url(btoa(data));
+  const readBuffer = this.writeBuffer_.read(this.maxMessageLength);
+  const data = nassh.base64ToBase64Url(btoa(
+      lib.codec.codeUnitArrayToString(readBuffer)));
   this.writeRequest_.open('GET', this.relay_.relayServer +
                           'write?sid=' + this.sessionID_ +
                           '&wcnt=' + this.writeCount_ + '&data=' + data, true);
   this.writeRequest_.send();
-  this.lastWriteSize_ = size;
+  this.lastWriteSize_ = readBuffer.length;
 };
 
 /**
@@ -285,7 +287,7 @@ nassh.Stream.GoogleRelayXHR.prototype.onWriteDone_ = function(e) {
   if (this.writeRequest_.status != 200)
     return this.onRequestError_(e);
 
-  this.writeBuffer_ = this.writeBuffer_.substr(this.lastWriteSize_);
+  this.writeBuffer_.ack(this.lastWriteSize_);
   this.writeCount_ += this.lastWriteSize_;
 
   this.requestSuccess_(false);
@@ -316,9 +318,6 @@ nassh.Stream.GoogleRelayWS = function(fd) {
   nassh.Stream.GoogleRelay.apply(this, [fd]);
 
   this.socket_ = null;
-
-  // Amount of data in buffer that were sent but not acknowledged yet.
-  this.sentCount_ = 0;
 
   // Time when data was sent most recently.
   this.ackTime_ = 0;
@@ -368,8 +367,6 @@ nassh.Stream.GoogleRelayWS.prototype.resumeRead_ = function() {
     this.socket_.onmessage = this.onSocketData_.bind(this);
     this.socket_.onclose = this.socket_.onerror =
         this.onSocketError_.bind(this);
-
-    this.sentCount_ = 0;
   }
 };
 
@@ -423,8 +420,7 @@ nassh.Stream.GoogleRelayWS.prototype.onSocketData_ = function(e) {
 
   // Unsigned 24 bits wrap-around delta.
   var delta = ((ack & 0xffffff) - (this.writeCount_ & 0xffffff)) & 0xffffff;
-  this.writeBuffer_ = this.writeBuffer_.substr(delta);
-  this.sentCount_ -= delta;
+  this.writeBuffer_.ack(delta);
   this.writeCount_ += delta;
 
   // This creates a copy of the ArrayBuffer, but there doesn't seem to be an
@@ -457,7 +453,7 @@ nassh.Stream.GoogleRelayWS.prototype.onSocketError_ = function(e) {
 
 nassh.Stream.GoogleRelayWS.prototype.sendWrite_ = function() {
   if (!this.socket_ || this.socket_.readyState != 1 ||
-      this.sentCount_ == this.writeBuffer_.length) {
+      this.writeBuffer_.getQueuedBytes() == 0) {
     // Nothing to write or socket is not ready.
     return;
   }
@@ -467,32 +463,30 @@ nassh.Stream.GoogleRelayWS.prototype.sendWrite_ = function() {
     return;
   }
 
-  var size = Math.min(this.maxMessageLength,
-                      this.writeBuffer_.length - this.sentCount_);
-  var buf = new ArrayBuffer(size + 4);
-  var u8 = new Uint8Array(buf);
+  const readBuffer = this.writeBuffer_.read(this.maxMessageLength);
+  const buf = new ArrayBuffer(readBuffer.length + 4);
+  const u8 = new Uint8Array(buf, 4);
   const dv = new DataView(buf);
 
   // Every ws.send() maps to a Websocket frame on wire.
   // Use first 4 bytes to send ack.
   dv.setUint32(0, this.readCount_ & 0xffffff);
 
-  for (var i = 0; i < size; ++i)
-    u8[i + 4] = this.writeBuffer_.charCodeAt(this.sentCount_ + i);
+  // Copy over the read buffer.
+  u8.set(readBuffer);
 
   this.socket_.send(buf);
-  this.sentCount_ += size;
 
   // Track ack latency.
   this.ackTime_ = Date.now();
-  this.expectedAck_ = (this.writeCount_ + this.sentCount_) & 0xffffff;
+  this.expectedAck_ = this.writeCount_ & 0xffffff;
 
   if (typeof this.onWriteSuccess_ == 'function') {
     // Notify nassh that we are ready to consume more data.
-    this.onWriteSuccess_(this.writeCount_ + this.sentCount_);
+    this.onWriteSuccess_(this.writeCount_);
   }
 
-  if (this.sentCount_ < this.writeBuffer_.length) {
+  if (this.writeBuffer_.getQueuedBytes()) {
     // We have more data to send but due to message limit we didn't send it.
     // We don't know when data was sent so just send new portion async.
     setTimeout(this.sendWrite_.bind(this), 0);
