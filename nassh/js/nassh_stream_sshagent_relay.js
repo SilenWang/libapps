@@ -11,9 +11,11 @@
 nassh.Stream.SSHAgentRelay = function(fd) {
   nassh.Stream.apply(this, [fd]);
 
+  this.writeArrayBuffer = true;
   this.authAgentAppID_ = null;
   this.port_ = null;
-  this.writeBuffer_ = [];
+  this.pendingMessageSize_ = null;
+  this.writeBuffer_ = new nassh.Buffer(true);
 };
 
 /**
@@ -92,21 +94,32 @@ nassh.Stream.SSHAgentRelay.prototype.close = function(reason) {
  * If so, send packet and handle reply.
  */
 nassh.Stream.SSHAgentRelay.prototype.trySendPacket_ = function() {
-  // Message header, 4 bytes of length.
-  if (this.writeBuffer_.length < 4) return;
+  // See if we've scanned the message length yet (first 4 bytes).
+  if (this.pendingMessageSize_ === null) {
+    if (this.writeBuffer_.getQueuedBytes() < 4) {
+      return;
+    }
 
-  var size = lib.array.arrayBigEndianToUint32(this.writeBuffer_);
+    // Pull out the 32-bit message length.
+    const bytes = this.writeBuffer_.read(4);
+    const dv = new DataView(bytes.buffer);
+    this.pendingMessageSize_ = dv.getUint32(0);
+  }
 
-  // Message body.
-  if (this.writeBuffer_.length < 4 + size) return;
+  // See if we've got the message body yet.
+  if (this.writeBuffer_.getQueuedBytes() < this.pendingMessageSize_) {
+    return;
+  }
 
-  this.writeBuffer_.splice(0, 4);  // Consume header.
-  var reqData = this.writeBuffer_.splice(0, size);  // Consume body.
+  // Send the body to the extension.
+  const data = this.writeBuffer_.read(this.pendingMessageSize_);
+  // Restart the message process.
+  this.pendingMessageSize_ = null;
 
   try {
     this.port_.postMessage({
-        'type': 'auth-agent@openssh.com',
-        'data': reqData
+      'type': 'auth-agent@openssh.com',
+      'data': Array.from(data),
     });
   } catch (e) {
     this.close();
@@ -117,14 +130,13 @@ nassh.Stream.SSHAgentRelay.prototype.trySendPacket_ = function() {
  * Append data to write buffer.
  */
 nassh.Stream.SSHAgentRelay.prototype.asyncWrite = function(data, onSuccess) {
-  if (!data.length)
+  if (!data.byteLength)
     return;
 
-  var bData = nassh.Stream.asciiToBinary(data);
-  this.writeBuffer_ = this.writeBuffer_.concat(bData);
+  this.writeBuffer_.write(data);
 
   setTimeout(this.trySendPacket_.bind(this), 0);
 
   // Note: report binary length written.
-  onSuccess(bData.length);
+  onSuccess(data.byteLength);
 };
