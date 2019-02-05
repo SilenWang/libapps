@@ -101,6 +101,9 @@ nassh.buffer.new = function(...args) {
     case 'scatgat':
       return new nassh.buffer.ScatGat(...args);
 
+    case 'sink':
+      return new nassh.buffer.Sink(...args);
+
     default:
       console.warn(`Unknown buffer type '${nassh.buffer.backend}'; ` +
                    `using 'concat' instead.`);
