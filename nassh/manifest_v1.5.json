@@ -41,6 +41,7 @@
       "js/nassh_deps.concat.js",
       "third_party/google-smart-card/google-smart-card-client-library.js",
       "js/nassh.js",
+      "js/nassh_buffer.js",
       "js/nassh_agent_message.js",
       "js/nassh_agent_message_types.js",
       "js/nassh_agent.js",
