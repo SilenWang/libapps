@@ -34,11 +34,9 @@ nassh.Stream.RelaySshfeWS = function(fd) {
   // The ssh-agent we talk to for the SSH-FE challenge.
   this.sshAgent_ = null;
 
+  this.writeArrayBuffer = true;
   // All the data we've queued but not yet sent out.
-  this.writeBuffer_ = '';
-  // An array buffer cache so we don't have to create a new one everytime
-  // sendWrite is called.  The contents of this are not retained.
-  this.writeBufferCache_ = new ArrayBuffer(this.maxMessageLength + 4);
+  this.writeBuffer_ = new nassh.Buffer(true);
   // Callback function when asyncWrite is used.
   this.onWriteSuccess_ = null;
 
@@ -345,7 +343,7 @@ nassh.Stream.RelaySshfeWS.prototype.asyncWrite = function(data, onSuccess) {
     return;
   }
 
-  this.writeBuffer_ += atob(data);
+  this.writeBuffer_.write(data);
   this.onWriteSuccess_ = onSuccess;
   this.sendWrite_();
 };
@@ -355,31 +353,29 @@ nassh.Stream.RelaySshfeWS.prototype.asyncWrite = function(data, onSuccess) {
  */
 nassh.Stream.RelaySshfeWS.prototype.sendWrite_ = function() {
   if (!this.socket_ || this.socket_.readyState != 1 ||
-      this.writeBuffer_.length == 0) {
+      this.writeBuffer_.getQueuedBytes() == 0) {
     // Nothing to write or socket is not ready.
     return;
   }
 
-  const size = Math.min(this.maxMessageLength, this.writeBuffer_.length);
-  const u8 = new Uint8Array(this.writeBufferCache_, 0, size + 4);
-  const dv = new DataView(this.writeBufferCache_);
+  const readBuffer = this.writeBuffer_.read(this.maxMessageLength);
+  const buf = new ArrayBuffer(readBuffer.length + 4);
+  const u8 = new Uint8Array(buf, 4);
+  const dv = new DataView(buf);
 
   dv.setUint32(0, this.readCount_);
 
-  const data = u8.subarray(4);
-  for (let i = 0; i < size; ++i) {
-    data[i] = this.writeBuffer_.charCodeAt(i);
-  }
+  // Copy over the read buffer.
+  u8.set(readBuffer);
 
-  this.socket_.send(u8);
-  this.writeBuffer_ = this.writeBuffer_.slice(size);
+  this.socket_.send(buf);
 
   if (this.onWriteSuccess_ !== null) {
     // Notify nassh that we are ready to consume more data.
     this.onWriteSuccess_(size);
   }
 
-  if (this.writeBuffer_.length) {
+  if (this.writeBuffer_.getQueuedBytes()) {
     // We have more data to send but due to message limit we didn't send it.
     setTimeout(this.sendWrite_.bind(this), 0);
   }
