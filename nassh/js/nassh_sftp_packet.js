@@ -10,6 +10,8 @@
 nassh.sftp.Packet = function(opt_packet) {
   this.offset_ = 0;
   this.packet_ = opt_packet || '';
+  this.encoder_ = new TextEncoder();
+  this.decoder_ = new TextDecoder();
 };
 
 /**
@@ -62,7 +64,8 @@ nassh.sftp.Packet.prototype.setString = function(string) {
  * @param {string} string The string to write with UTF-8 encoding.
  */
 nassh.sftp.Packet.prototype.setUtf8String = function(string) {
-  this.setString(lib.encodeUTF8(string));
+  const data = lib.codec.codeUnitArrayToString(this.encoder_.encode(string));
+  this.setString(data);
 };
 
 /**
@@ -149,7 +152,8 @@ nassh.sftp.Packet.prototype.getString = function() {
  * @return {string} The UTF-8 encoded string.
  */
 nassh.sftp.Packet.prototype.getUtf8String = function() {
-  return lib.decodeUTF8(this.getString());
+  return this.decoder_.decode(new Uint8Array(
+      lib.codec.stringToCodeUnitArray(this.getString())));
 };
 
 /**
