@@ -17,9 +17,8 @@ nassh.sftp.packets.Tests.addTest('sftpPacket', function(result, cx) {
   let packet = new nassh.sftp.Packet();
   result.assertEQ(0, packet.offset_);
   result.assertEQ(0, packet.getLength());
-  result.assertEQ('', packet.packet_);
   result.assertEQ('', packet.toString());
-  let ret = packet.toByteArray();
+  let ret = packet.toArrayBuffer();
   result.assert(ret instanceof ArrayBuffer);
   result.assertEQ(new Uint8Array([]), new Uint8Array(ret));
   result.assertEQ(true, packet.eod());
@@ -27,10 +26,8 @@ nassh.sftp.packets.Tests.addTest('sftpPacket', function(result, cx) {
   packet = new nassh.sftp.Packet('abc');
   result.assertEQ(0, packet.offset_);
   result.assertEQ(3, packet.getLength());
-  result.assertEQ('abc', packet.packet_);
   result.assertEQ('abc', packet.toString());
-  result.assertEQ(new Uint8Array([97, 98, 99]),
-                  new Uint8Array(packet.toByteArray()));
+  result.assertEQ(new Uint8Array([97, 98, 99]), packet.toByteArray());
   result.assertEQ(false, packet.eod());
 
   result.pass();
@@ -45,18 +42,19 @@ nassh.sftp.packets.Tests.addTest('sftpPacketSetUint8', function(result, cx) {
   // Start with a NUL byte.
   packet.setUint8(0);
   result.assertEQ(1, packet.getLength());
-  result.assertEQ('\x00', packet.packet_);
+  result.assertEQ(new Uint8Array([0x00]), packet.toByteArray());
 
   // Then some more edge case bytes.
   packet.setUint8(127);
   packet.setUint8(255);
   result.assertEQ(3, packet.getLength());
-  result.assertEQ('\x00\x7f\xff', packet.packet_);
+  result.assertEQ(new Uint8Array([0x00, 0x7f, 0xff]), packet.toByteArray());
 
   // Then a value that's too large for uint8.
   packet.setUint8(0xabcdef);
   result.assertEQ(4, packet.getLength());
-  result.assertEQ('\x00\x7f\xff\xef', packet.packet_);
+  result.assertEQ(new Uint8Array([0x00, 0x7f, 0xff, 0xef]),
+                  packet.toByteArray());
 
   result.pass();
 });
@@ -70,20 +68,25 @@ nassh.sftp.packets.Tests.addTest('sftpPacketSetUint32', function(result, cx) {
   // Start with a NUL byte.
   packet.setUint32(0);
   result.assertEQ(4, packet.getLength());
-  result.assertEQ('\x00\x00\x00\x00', packet.packet_);
+  result.assertEQ(new Uint8Array([0x00, 0x00, 0x00, 0x00]),
+                  packet.toByteArray());
 
   // Then some more edge case bytes.
   packet.setUint32(0x7faabbcc);
   packet.setUint32(0xffffffff);
   result.assertEQ(12, packet.getLength());
-  result.assertEQ('\x00\x00\x00\x00\x7f\xaa\xbb\xcc\xff\xff\xff\xff',
-                  packet.packet_);
+  result.assertEQ(
+      new Uint8Array([0x00, 0x00, 0x00, 0x00, 0x7f, 0xaa, 0xbb, 0xcc,
+                      0xff, 0xff, 0xff, 0xff]),
+      packet.toByteArray());
 
   // Then a value that's too large for uint32.
   packet.setUint32(0xaabbccddeeff);
   result.assertEQ(16, packet.getLength());
-  result.assertEQ('\x00\x00\x00\x00\x7f\xaa\xbb\xcc\xff\xff\xff\xff\xcc\xdd\xee\xff',
-                  packet.packet_);
+  result.assertEQ(
+      new Uint8Array([0x00, 0x00, 0x00, 0x00, 0x7f, 0xaa, 0xbb, 0xcc,
+                      0xff, 0xff, 0xff, 0xff, 0xcc, 0xdd, 0xee, 0xff]),
+      packet.toByteArray());
 
   result.pass();
 });
@@ -97,23 +100,27 @@ nassh.sftp.packets.Tests.addTest('sftpPacketSetUint64', function(result, cx) {
   // Start with a NUL byte.
   packet.setUint64(0);
   result.assertEQ(8, packet.getLength());
-  result.assertEQ('\x00\x00\x00\x00\x00\x00\x00\x00', packet.packet_);
+  result.assertEQ(
+      new Uint8Array([0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00]),
+      packet.toByteArray());
 
   // Then some more edge case bytes.
   packet.setUint64(0xffffffff);
   result.assertEQ(16, packet.getLength());
-  result.assertEQ('\x00\x00\x00\x00\x00\x00\x00\x00' +
-                  '\x00\x00\x00\x00\xff\xff\xff\xff',
-                  packet.packet_);
+  result.assertEQ(
+      new Uint8Array([0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                      0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff]),
+      packet.toByteArray());
 
   // We can't actually test 64-bit values since JavaScript doesn't have a
   // native int type that large.
   packet.setUint64(0xaabbccddeeff);
   result.assertEQ(24, packet.getLength());
-  result.assertEQ('\x00\x00\x00\x00\x00\x00\x00\x00' +
-                  '\x00\x00\x00\x00\xff\xff\xff\xff' +
-                  '\x00\x00\xaa\xbb\xcc\xdd\xee\xff',
-                  packet.packet_);
+  result.assertEQ(
+      new Uint8Array([0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                      0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff,
+                      0x00, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff]),
+      packet.toByteArray());
 
   result.pass();
 });
@@ -127,13 +134,17 @@ nassh.sftp.packets.Tests.addTest('sftpPacketSetString', function(result, cx) {
   // Start with a NUL byte.
   packet.setString('\u{0}');
   result.assertEQ(5, packet.getLength());
-  result.assertEQ('\x00\x00\x00\x01\x00', packet.packet_);
+  result.assertEQ(
+      new Uint8Array([0x00, 0x00, 0x00, 0x01, 0x00]),
+      packet.toByteArray());
 
   // Then another binary string.
   packet.setString('abc\xff');
   result.assertEQ(13, packet.getLength());
-  result.assertEQ('\x00\x00\x00\x01\x00\x00\x00\x00\x04abc\xff',
-                  packet.packet_);
+  result.assertEQ(
+      new Uint8Array([0x00, 0x00, 0x00, 0x01, 0x00,
+                      0x00, 0x00, 0x00, 0x04, 97, 98, 99, 0xff]),
+      packet.toByteArray());
 
   result.pass();
 });
@@ -147,13 +158,17 @@ nassh.sftp.packets.Tests.addTest('sftpPacketSetUtf8String', function(result, cx)
   // Start with a NUL byte.
   packet.setUtf8String('\u{0}');
   result.assertEQ(5, packet.getLength());
-  result.assertEQ('\x00\x00\x00\x01\x00', packet.packet_);
+  result.assertEQ(
+      new Uint8Array([0x00, 0x00, 0x00, 0x01, 0x00]),
+      packet.toByteArray());
 
   // Then another normal string.
   packet.setUtf8String('abcdß');
   result.assertEQ(15, packet.getLength());
-  result.assertEQ('\x00\x00\x00\x01\x00\x00\x00\x00\x06abcd\xc3\x9f',
-                  packet.packet_);
+  result.assertEQ(
+      new Uint8Array([0x00, 0x00, 0x00, 0x01, 0x00,
+                      0x00, 0x00, 0x00, 0x06, 97, 98, 99, 100, 0xc3, 0x9f]),
+      packet.toByteArray());
 
   result.pass();
 });
@@ -167,12 +182,13 @@ nassh.sftp.packets.Tests.addTest('sftpPacketSetData', function(result, cx) {
   // Start with a NUL byte.
   packet.setData('\x00');
   result.assertEQ(1, packet.getLength());
-  result.assertEQ('\x00', packet.packet_);
+  result.assertEQ(new Uint8Array([0x00]), packet.toByteArray());
 
   // Then another normal string.
   packet.setData('abcd');
   result.assertEQ(5, packet.getLength());
-  result.assertEQ('\x00abcd', packet.packet_);
+  result.assertEQ(new Uint8Array([0x00, 97, 98, 99, 100]),
+                  packet.toByteArray());
 
   result.pass();
 });
