@@ -907,3 +907,32 @@ nassh.sftp.Client.prototype.hardLink = function(oldpath, newpath) {
   return this.sendRequest_('hardlink@openssh.com', packet)
     .then((response) => this.isSuccessResponse_(response, 'HARDLINK'));
 };
+
+/**
+ * Stat the filesystem.
+ *
+ * This requires the statvfs@openssh.com extension.
+ *
+ * @param {string} path The path to stat the underlying filesystem.
+ * @return {!Promise<!StatusPacket>} A Promise that resolves or rejects with
+ *    a nassh.sftp.StatusError.
+ */
+nassh.sftp.Client.prototype.statvfs = function(path) {
+  const packet = new nassh.sftp.Packet();
+
+  if (this.protocolServerExtensions['statvfs@openssh.com'] != '2') {
+    throw new nassh.sftp.StatusError({
+      'code': nassh.sftp.packets.StatusCodes.OP_UNSUPPORTED,
+      'message': 'statvfs@openssh.com not supported',
+    }, 'STATVFS');
+  }
+
+  packet.setUtf8String(this.basePath_ + path);
+
+  return this.sendRequest_('statvfs@openssh.com', packet)
+    .then((response) => {
+      return this.isExpectedResponse_(
+          response, nassh.sftp.packets.ExtendedReplyPacket, 'STATVFS');
+    })
+    .then((response) => new nassh.sftp.packets.DiskFreePacket(response));
+};
