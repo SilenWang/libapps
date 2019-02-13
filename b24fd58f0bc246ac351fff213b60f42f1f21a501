@@ -46,6 +46,30 @@
       "revId": "b24fd58f0bc246ac351fff213b60f42f1f21a501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6b7f675_38a2e5eb",
+        "filename": "nassh/js/nassh_sftp_packet.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-13T18:27:39Z",
+      "side": 1,
+      "message": "i\u0027ve renamed \"string\" in the context of binary-stuffed-string to refer to it as a \"binary string\" everywhere and stick to using \"string\" in the comments only when referring to native JS strings",
+      "parentUuid": "2bceda7a_04d8ee7b",
+      "range": {
+        "startLine": 62,
+        "startChar": 26,
+        "endLine": 62,
+        "endChar": 36
+      },
+      "revId": "b24fd58f0bc246ac351fff213b60f42f1f21a501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
