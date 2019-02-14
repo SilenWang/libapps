@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "164d1099_a5be2c4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-14T23:44:12Z",
+      "side": 1,
+      "message": "please line wrap commits messages to like 72 cols (or at least \u003c80)",
+      "revId": "996bba1a8c17cd5fda1bef0e63fcf7c509be79fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6119b22b_039babe2",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-14T23:44:12Z",
+      "side": 1,
+      "message": "we just went through confusion here in the SFTP layers which has the same exact helpers (getString \u0026 setString)\nhttps://chromium-review.googlesource.com/1459661\n\ni\u0027m inclined to avoid using plain \"string\" in function \u0026 variable names unless we\u0027re talking about native JS strings.  how about qualifying this like encodeAsSshProtocolString ?",
+      "revId": "996bba1a8c17cd5fda1bef0e63fcf7c509be79fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60424c23_63ce57c2",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-14T23:44:12Z",
+      "side": 1,
+      "message": "use \"data\" instead of \"str\" since it\u0027s not a native JS string",
+      "revId": "996bba1a8c17cd5fda1bef0e63fcf7c509be79fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcd4a06e_8472ed12",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-14T23:44:12Z",
+      "side": 1,
+      "message": "i\u0027m still trying to figure out a less verbose way of writing this pattern\n\nrandom idea:\n\n lib.codec.textEncoder \u003d new TextEncoder();\n lib.codec.textEncode \u003d function(str) {\n   return nassh.textEncoder.encode(str);\n };\n\nand same for TextDecoder ...",
+      "revId": "996bba1a8c17cd5fda1bef0e63fcf7c509be79fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
