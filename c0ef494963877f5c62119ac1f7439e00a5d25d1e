@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57944065_64e61139",
+        "filename": "nassh/js/nassh_stream_sshagent.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-02-14T08:36:40Z",
+      "side": 1,
+      "message": "Given the changes here, we should probably add type info to the @param now.",
+      "revId": "c0ef494963877f5c62119ac1f7439e00a5d25d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
