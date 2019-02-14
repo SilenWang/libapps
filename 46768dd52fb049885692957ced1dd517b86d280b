@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "267da438_06b114de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-14T23:47:18Z",
+      "side": 1,
+      "message": "suggest putting \"(e.g. Ed25519)\" after \"EdDSA\" as i think that\u0027s the curve most people care about nowadays",
+      "revId": "46768dd52fb049885692957ced1dd517b86d280b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14ddb665_673c12f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-14T23:47:18Z",
+      "side": 1,
+      "message": "please line wrap the commit message",
+      "revId": "46768dd52fb049885692957ced1dd517b86d280b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9868b451_8c5d3666",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-14T23:47:18Z",
+      "side": 1,
+      "message": "i\u0027ve been using toString to get hex output but completely missed this could be used for binary strings",
+      "revId": "46768dd52fb049885692957ced1dd517b86d280b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
