@@ -52,6 +52,24 @@
       "revId": "15f8bb546a886cfeef8a9d34d1722d22e2c44aa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c54368d6_3f739ea6",
+        "filename": "nassh/js/nassh_stream_sshagent.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-02-15T08:25:02Z",
+      "side": 1,
+      "message": "Yes, that it is what I intended to say. I need to allocate more muscle memory to JS :)",
+      "parentUuid": "1e8973d1_194be406",
+      "revId": "15f8bb546a886cfeef8a9d34d1722d22e2c44aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
