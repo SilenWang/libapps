@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43b54707_3ca22012",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-15T00:01:53Z",
+      "side": 1,
+      "message": "this will write out the binary string w/out a prefix, so it might not be obvious (depending on the flags) that this is actually a binary string.  so you could add an explicit \"0b\" string in the error message before this toString output.\n\nshould we be using hex instead ?  it seems like most people are accustomed to reading hex constants even when looking at bit fields.  wdyt?",
+      "revId": "e7fb47241db7c5752360c268f556bef2db3e0fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc6f5897_47d6ceed",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-15T00:01:53Z",
+      "side": 1,
+      "message": "use template strings when possible\n\n throw new Error(`GSC.signRequest: unsupported key type: ${keyInfo}`);",
+      "revId": "e7fb47241db7c5752360c268f556bef2db3e0fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d909f8e_414c1fb1",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-15T00:01:53Z",
+      "side": 1,
+      "message": "i haven\u0027t seen this style before.  looks like it should be supported everywhere that we care about (not IE, but i think IE is a lost cause).\n\nlooks like it\u0027s explicitly permitted in the Google JS style guide, so OK, i learned something today.",
+      "revId": "e7fb47241db7c5752360c268f556bef2db3e0fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39c12151_6a948fe1",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-15T00:01:53Z",
+      "side": 1,
+      "message": "period at the end",
+      "revId": "e7fb47241db7c5752360c268f556bef2db3e0fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b784a00_57b54192",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-15T00:01:53Z",
+      "side": 1,
+      "message": "include this.appletSelected_ at the end of the error message ?",
+      "revId": "e7fb47241db7c5752360c268f556bef2db3e0fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c161e892_0e42550c",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-15T00:01:53Z",
+      "side": 1,
+      "message": "prefer a blank line above this",
+      "revId": "e7fb47241db7c5752360c268f556bef2db3e0fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
