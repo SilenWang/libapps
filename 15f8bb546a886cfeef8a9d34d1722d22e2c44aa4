@@ -16,6 +16,24 @@
       "revId": "15f8bb546a886cfeef8a9d34d1722d22e2c44aa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec446ecc_bce5d94c",
+        "filename": "nassh/js/nassh_stream_sshagent.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-15T02:21:06Z",
+      "side": 1,
+      "message": "are you sure ?\n\nthe previous code (and the new version) consume the header \u0026 body simultaneously below:\n\n const reqData \u003d this.writeBuffer_.splice(0, 4 + size);",
+      "parentUuid": "1df4a636_f9a112da",
+      "revId": "15f8bb546a886cfeef8a9d34d1722d22e2c44aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
