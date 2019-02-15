@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3947e827_b70290c2",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-15T19:37:14Z",
+      "side": 1,
+      "message": "what\u0027s with this trailing $ ?",
+      "range": {
+        "startLine": 379,
+        "startChar": 74,
+        "endLine": 379,
+        "endChar": 75
+      },
+      "revId": "bdb341fb1e78784b9e83b0e3927826abd67d4e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
