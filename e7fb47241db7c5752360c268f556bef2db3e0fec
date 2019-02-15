@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ee6bbe4a_9ea21cd6",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-02-15T08:55:11Z",
+      "side": 1,
+      "message": "You are right, maybe hex is just better. Done.",
+      "parentUuid": "43b54707_3ca22012",
+      "revId": "e7fb47241db7c5752360c268f556bef2db3e0fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc6f5897_47d6ceed",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "e7fb47241db7c5752360c268f556bef2db3e0fec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0a2a972_2901061b",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-02-15T08:55:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc6f5897_47d6ceed",
+      "revId": "e7fb47241db7c5752360c268f556bef2db3e0fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "9d38c6de_d7c16cba",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-02-15T08:55:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39c12151_6a948fe1",
+      "revId": "e7fb47241db7c5752360c268f556bef2db3e0fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b784a00_57b54192",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "bf9bc0cd_ef78a6d3",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-02-15T08:55:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b784a00_57b54192",
+      "revId": "e7fb47241db7c5752360c268f556bef2db3e0fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c161e892_0e42550c",
         "filename": "nassh/js/nassh_agent_message_types.js",
         "patchSetId": 1
@@ -101,6 +173,24 @@
       "revId": "e7fb47241db7c5752360c268f556bef2db3e0fec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "487fb865_8b135f0d",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-02-15T08:55:11Z",
+      "side": 1,
+      "message": "Also added one below it, as this groups the function into special case, first byte, other bytes.",
+      "parentUuid": "c161e892_0e42550c",
+      "revId": "e7fb47241db7c5752360c268f556bef2db3e0fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
