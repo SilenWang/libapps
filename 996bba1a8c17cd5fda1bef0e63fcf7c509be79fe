@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "fd675dd6_fb429ed6",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-15T19:36:08Z",
+      "side": 1,
+      "message": "that should be good enough for now\n\ni\u0027m thinking of having a common DataView/ArrayBuffer-like object in the future and ripping out all the logic from the agent/sftp layers, so this helper would be thrown away at that point anyways",
+      "parentUuid": "3f485725_8b9e5861",
+      "revId": "996bba1a8c17cd5fda1bef0e63fcf7c509be79fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60424c23_63ce57c2",
         "filename": "nassh/js/nassh_agent_message_types.js",
         "patchSetId": 1
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "\u0027lib.codec.textEncode\u0027 saves only 4 characters compared to \u0027new TextEncoder().encode\u0027, but is much less intuitive and probably has to be looked up on first use. In such a case I would always stick with the idiomatic solution, even though the pattern it creates is quite verbose.",
       "parentUuid": "bcd4a06e_8472ed12",
+      "revId": "996bba1a8c17cd5fda1bef0e63fcf7c509be79fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56585746_8562ed0a",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-15T19:36:08Z",
+      "side": 1,
+      "message": "i guess if we had a more npm-like package we could use something even shorter like \"Utf8Encode\", but it\u0027ll have to wait until then",
+      "parentUuid": "eb933040_8922ec3d",
       "revId": "996bba1a8c17cd5fda1bef0e63fcf7c509be79fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
