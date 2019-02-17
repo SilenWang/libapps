@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8edc003b_02c00873",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-02-17T23:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cbeaec9_33e64fc8",
+      "revId": "a80df14361133325ea5d645fdb73aec4094f2af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e4627c9_5510dbc8",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 1
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "3ed28ddd_25f1e35f",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-02-17T23:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9396625_cd023a91",
+      "revId": "a80df14361133325ea5d645fdb73aec4094f2af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b93321bc_25a27f82",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 1
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "659dd429_80c0124f",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-02-17T23:28:59Z",
+      "side": 1,
+      "message": "I also moved the check for \u0027--ssh-agent\u0027 down as far as possible.",
+      "parentUuid": "b93321bc_25a27f82",
+      "revId": "a80df14361133325ea5d645fdb73aec4094f2af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85d7c0c2_71421e25",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 1
@@ -85,6 +139,24 @@
       "revId": "a80df14361133325ea5d645fdb73aec4094f2af6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b9225a8_d2502077",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-02-17T23:28:59Z",
+      "side": 1,
+      "message": "Thanks, I didn\u0027t even know -a existed. But it does make sense, in particular here in conjunction with \u0027auth-agent-forward\u0027.",
+      "parentUuid": "85d7c0c2_71421e25",
+      "revId": "a80df14361133325ea5d645fdb73aec4094f2af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
