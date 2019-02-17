@@ -853,7 +853,14 @@ nassh.CommandInstance.prototype.connectToFinalize_ = function(params, options) {
   // built-in agent backends based on nassh.agent.Backend.
   if (this.authAgentAppID_ && !/^[a-z]{32}$/.test(this.authAgentAppID_)) {
     const backendIDs = this.authAgentAppID_.split(',');
-    this.authAgent_ = new nassh.agent.Agent(backendIDs, this.io.terminal_);
+    let forwardAgent = false;
+    if (options['auth-agent-forward'] ||
+        nassh.CommandInstance.splitCommandLine(params.argstr)
+            .args.includes('-A')) {
+      forwardAgent = true;
+    }
+    this.authAgent_ = new nassh.agent.Agent(
+        backendIDs, this.io.terminal_, forwardAgent);
   }
 
   this.io.setTerminalProfile(params.terminalProfile || 'default');
