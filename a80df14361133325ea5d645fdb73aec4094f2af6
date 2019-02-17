@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "2cbeaec9_33e64fc8",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-17T16:46:10Z",
+      "side": 1,
+      "message": "i think it\u0027s OK to leave the translation as-is",
+      "revId": "a80df14361133325ea5d645fdb73aec4094f2af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e4627c9_5510dbc8",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 1
@@ -13,6 +30,58 @@
       "writtenOn": "2019-02-17T10:15:23Z",
       "side": 1,
       "message": "I am not sure about what \u0027auth-agent-forward\u0027 is for, I just picked it up from below.",
+      "revId": "a80df14361133325ea5d645fdb73aec4094f2af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9396625_cd023a91",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-17T16:46:10Z",
+      "side": 1,
+      "message": "it\u0027s just a way for relay options to specify default ssh command line options.  probably should turn it into \"default-ssh-args\" or something.",
+      "parentUuid": "6e4627c9_5510dbc8",
+      "revId": "a80df14361133325ea5d645fdb73aec4094f2af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b93321bc_25a27f82",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-17T16:46:10Z",
+      "side": 1,
+      "message": "we split the cmdline below.  we shouldn\u0027t resplit it here just to inspect it.\n\nprobably want to move this if block down to just before this.initPlugin_ so you can parse the fully completed argv.arguments array.",
+      "revId": "a80df14361133325ea5d645fdb73aec4094f2af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85d7c0c2_71421e25",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-17T16:46:10Z",
+      "side": 1,
+      "message": "this doesn\u0027t handle \u0027-A -a\u0027 correctly",
       "revId": "a80df14361133325ea5d645fdb73aec4094f2af6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
