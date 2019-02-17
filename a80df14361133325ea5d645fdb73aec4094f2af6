@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e4627c9_5510dbc8",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-02-17T10:15:23Z",
+      "side": 1,
+      "message": "I am not sure about what \u0027auth-agent-forward\u0027 is for, I just picked it up from below.",
+      "revId": "a80df14361133325ea5d645fdb73aec4094f2af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
