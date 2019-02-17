@@ -845,17 +845,6 @@ nassh.CommandInstance.prototype.connectToFinalize_ = function(params, options) {
     return;
   }
 
-  if (options['--ssh-agent']) {
-    params.authAgentAppID = options['--ssh-agent'];
-  }
-  this.authAgentAppID_ = params.authAgentAppID;
-  // If the agent app ID is not just an app ID, we parse it for the IDs of
-  // built-in agent backends based on nassh.agent.Backend.
-  if (this.authAgentAppID_ && !/^[a-z]{32}$/.test(this.authAgentAppID_)) {
-    const backendIDs = this.authAgentAppID_.split(',');
-    this.authAgent_ = new nassh.agent.Agent(backendIDs, this.io.terminal_);
-  }
-
   this.io.setTerminalProfile(params.terminalProfile || 'default');
 
   // If they're using an internationalized domain name (IDN), then punycode
@@ -882,6 +871,9 @@ nassh.CommandInstance.prototype.connectToFinalize_ = function(params, options) {
 
   argv.arguments = [];
 
+  if (options['--ssh-agent']) {
+    params.authAgentAppID = options['--ssh-agent'];
+  }
   if (params.authAgentAppID) {
     argv.authAgentAppID = params.authAgentAppID;
     if (options['auth-agent-forward']) {
@@ -916,6 +908,16 @@ nassh.CommandInstance.prototype.connectToFinalize_ = function(params, options) {
     argv.arguments = argv.arguments.concat(extraArgs.args);
   if (extraArgs.command)
     argv.arguments.push('--', extraArgs.command);
+
+  this.authAgentAppID_ = params.authAgentAppID;
+  // If the agent app ID is not just an app ID, we parse it for the IDs of
+  // built-in agent backends based on nassh.agent.Backend.
+  if (this.authAgentAppID_ && !/^[a-z]{32}$/.test(this.authAgentAppID_)) {
+    const backendIDs = this.authAgentAppID_.split(',');
+    const forwardAgent = extraArgs.includes('-A') && !extraArgs.includes('-a');
+    this.authAgent_ = new nassh.agent.Agent(
+        backendIDs, this.io.terminal_, forwardAgent);
+  }
 
   this.initPlugin_(() => {
     if (!nassh.v2)
