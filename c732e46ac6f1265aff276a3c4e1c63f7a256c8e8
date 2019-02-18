@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f778e6d4_bbcb2590",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-18T18:08:40Z",
+      "side": 1,
+      "message": "lets keep this block above where it was.  the code is very roughly processing options-\u003eparams first and then doing params-\u003eargv down here.\n\ni know the auth-agent-forward bool doesn\u0027t follow that, but that\u0027s something to fix at some point ;).",
+      "revId": "c732e46ac6f1265aff276a3c4e1c63f7a256c8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d529b25a_c9b2aeec",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-18T18:08:40Z",
+      "side": 1,
+      "message": "this doesn\u0027t handle the pathological -a -A setting.  i don\u0027t think you can get away from processing the whole argv.\n\n // Process the cmdline to see whether -a or -A comes last.\n const forwardAgent \u003d argv.arguments.reduce((acc, curr) \u003d\u003e {\n   return curr \u003d\u003d \u0027-a\u0027 ? false : curr \u003d\u003d \u0027-A\u0027 ?  true : acc;\n }, false);\n\nor you could do an index search:\n\n // Process the cmdline to see whether -a or -A comes last.\n const enableForward \u003d argv.arguments.lastIndexOf(\u0027-A\u0027);\n const disableForward \u003d argv.arguments.lastIndexOf(\u0027-a\u0027);\n const forwardAgent \u003d enableForward \u003e disableForward;\n\ni\u0027ve only lightly tested both, but they seem to work.",
+      "revId": "c732e46ac6f1265aff276a3c4e1c63f7a256c8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
