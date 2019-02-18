@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e33b0d1_b3a209ff",
+        "filename": "nassh/js/nassh_deps_rollup_shim.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-18T18:19:54Z",
+      "side": 1,
+      "message": "can you add a copyright/license block in this file like other js files ?\n\nand add a @fileoverview block ?\n\nand then add a /*...*/ block for each chunk of code explaining why it\u0027s being bundled ?",
+      "revId": "248b94584254eefbab2de6d2ae29e8aebedceeee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df4c9c64_33631c56",
+        "filename": "nassh/rollup.config.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-18T18:19:54Z",
+      "side": 1,
+      "message": "should add a copyright/license block like other js files",
+      "revId": "248b94584254eefbab2de6d2ae29e8aebedceeee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "679dce19_d263dd62",
+        "filename": "nassh/rollup.config.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-18T18:19:54Z",
+      "side": 1,
+      "message": "i think comment needs updating ?  it\u0027s no longer GSC specific.",
+      "revId": "248b94584254eefbab2de6d2ae29e8aebedceeee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
