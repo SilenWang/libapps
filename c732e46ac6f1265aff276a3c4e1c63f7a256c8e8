@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3330d81c_1871fdfb",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-02-19T09:15:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f778e6d4_bbcb2590",
+      "revId": "c732e46ac6f1265aff276a3c4e1c63f7a256c8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d529b25a_c9b2aeec",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "c732e46ac6f1265aff276a3c4e1c63f7a256c8e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ad50d0c_75062266",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-02-19T09:15:46Z",
+      "side": 1,
+      "message": "Wouldn\u0027t have expected them to interact in this way, but now that I think about it, it probably makes sense. Thanks for the example code! I went with the second one as it\u0027s easier to read, even though I find the first one more elegant.",
+      "parentUuid": "d529b25a_c9b2aeec",
+      "revId": "c732e46ac6f1265aff276a3c4e1c63f7a256c8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
