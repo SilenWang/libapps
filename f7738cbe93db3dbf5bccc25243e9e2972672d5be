@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d71b22b_c1a06c1d",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-02-19T23:15:58Z",
+      "side": 1,
+      "message": "I noticed that the fingerprint I was computing was a hash over the certificate. That is not correct in the setting of SSH, as there only the public key matters. What we want instead is a hash over the entire \"subjectPublicKeyInfo\". \n\nBut pkijs does not seem to expose the underlying bytes of this section through its public interface. As a rather hacky solution, I use one of the internal intermediate fields created by pkijs while parsing an ASN.1 structure. Accordingly, I have pinned the exact version of pkijs in the package.json which creates these fields. \n\nIs this an acceptable solution? I do not know how to solve this in any other way short of asking the authors of the library to add this functionality to pkijs, but I may have overlooked something.",
+      "revId": "f7738cbe93db3dbf5bccc25243e9e2972672d5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
