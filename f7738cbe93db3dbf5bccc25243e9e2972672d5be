@@ -16,6 +16,41 @@
       "revId": "f7738cbe93db3dbf5bccc25243e9e2972672d5be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f17de7a_fa2935ca",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-19T23:24:15Z",
+      "side": 1,
+      "message": "how about:\n\n* file an issue in https://github.com/PeculiarVentures/PKI.js discussing things\n* link to that issue here in the comments and note the workaround\n* note in package.json why you\u0027re pinning the specific version",
+      "parentUuid": "2d71b22b_c1a06c1d",
+      "revId": "f7738cbe93db3dbf5bccc25243e9e2972672d5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7629688d_050b9c7d",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-19T23:24:15Z",
+      "side": 1,
+      "message": "single quotes",
+      "revId": "f7738cbe93db3dbf5bccc25243e9e2972672d5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
