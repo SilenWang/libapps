@@ -70,6 +70,24 @@
       "revId": "e8ef46789245effa9e857798893bb7aec4852781",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "833454c6_fdcaa5be",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000232
+      },
+      "writtenOn": "2019-02-20T20:58:06Z",
+      "side": 1,
+      "message": "yup, Respond(Error()) guarantees that the return value is undefined.\n\n(in general, it might be possible for extension function to explicitly SetResult before calling Respond(Error()) - I\u0027m not 100% sure whether the result values would get reset there, but this is not the case for this API)",
+      "parentUuid": "0c80429e_f3c31a40",
+      "revId": "e8ef46789245effa9e857798893bb7aec4852781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
