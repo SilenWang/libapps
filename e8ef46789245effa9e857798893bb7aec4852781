@@ -16,6 +16,24 @@
       "revId": "e8ef46789245effa9e857798893bb7aec4852781",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c7943bb_4304fecc",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-20T18:36:38Z",
+      "side": 1,
+      "message": "imo, chrome.runtime.lastError is an anti-pattern that should be avoided whenever possible.  failures should be communicated either through explicit return values (as is done here) or through exceptions.",
+      "parentUuid": "745c355e_2fa2810b",
+      "revId": "e8ef46789245effa9e857798893bb7aec4852781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
