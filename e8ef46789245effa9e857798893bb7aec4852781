@@ -52,6 +52,24 @@
       "revId": "e8ef46789245effa9e857798893bb7aec4852781",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c80429e_f3c31a40",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-20T19:50:44Z",
+      "side": 1,
+      "message": "it wasn\u0027t clear to me whether the lower return values were being bubbled up (-1/false).  if Respond(Error(...)) guarantees the arg is undefined, i\u0027m fine with that.  seems like that\u0027s what the code paths have \"always done\", so that\u0027d be nice too as i don\u0027t have worry about old Chrome versions.\n\nnote that we do read out chrome.runtime.lastError below for diagnostics, but not for whether \"an error has occurred\".",
+      "parentUuid": "44b8a55f_38d51e3f",
+      "revId": "e8ef46789245effa9e857798893bb7aec4852781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
