@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "eea8d9a8_12aabf18",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-02-20T08:39:38Z",
+      "side": 1,
+      "message": "Turns out that there is a much better solution that I missed. Nothing hacky anymore.",
+      "parentUuid": "8f17de7a_fa2935ca",
+      "revId": "f7738cbe93db3dbf5bccc25243e9e2972672d5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7629688d_050b9c7d",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 15
@@ -51,6 +69,24 @@
       "revId": "f7738cbe93db3dbf5bccc25243e9e2972672d5be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "664fe7ff_e015c365",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-02-20T08:39:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7629688d_050b9c7d",
+      "revId": "f7738cbe93db3dbf5bccc25243e9e2972672d5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
