@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "745c355e_2fa2810b",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000232
+      },
+      "writtenOn": "2019-02-20T17:34:23Z",
+      "side": 1,
+      "message": "checking chrome.runtime.lastError should work for both (and is probably what should have been done in the first place)",
+      "revId": "e8ef46789245effa9e857798893bb7aec4852781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
