@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cb00cb27_53e86958",
+        "filename": "nassh/js/nassh_deps_rollup_shim.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-02-20T20:17:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e33b0d1_b3a209ff",
+      "revId": "248b94584254eefbab2de6d2ae29e8aebedceeee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df4c9c64_33631c56",
         "filename": "nassh/rollup.config.js",
         "patchSetId": 14
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "39a3f53f_c318c667",
+        "filename": "nassh/rollup.config.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-02-20T20:17:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df4c9c64_33631c56",
+      "revId": "248b94584254eefbab2de6d2ae29e8aebedceeee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "679dce19_d263dd62",
         "filename": "nassh/rollup.config.js",
         "patchSetId": 14
@@ -50,6 +86,24 @@
       "revId": "248b94584254eefbab2de6d2ae29e8aebedceeee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38170f33_51b0c8f2",
+        "filename": "nassh/rollup.config.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-02-20T20:17:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "679dce19_d263dd62",
+      "revId": "248b94584254eefbab2de6d2ae29e8aebedceeee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
