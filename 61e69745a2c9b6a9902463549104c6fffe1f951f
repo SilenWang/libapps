@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ddf1dadd_17d80c21",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-02-21T08:45:16Z",
+      "side": 1,
+      "message": "Any reason to define this before deciding whether to throw the exception below?",
+      "range": {
+        "startLine": 921,
+        "startChar": 0,
+        "endLine": 921,
+        "endChar": 41
+      },
+      "revId": "61e69745a2c9b6a9902463549104c6fffe1f951f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
