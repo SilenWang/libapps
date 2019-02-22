@@ -51,7 +51,7 @@ nassh.sftp.packets.Tests.addTest('sftpDataPacket', function(result, cx) {
   result.assertEQ(true, dataPacket.eod());
 
   result.assertEQ(0x01020304, packet.requestId);
-  result.assertEQ('data', packet.data);
+  result.assertEQ(new Uint8Array([100, 97, 116, 97]), packet.data);
 
   result.pass();
 });
@@ -297,7 +297,7 @@ nassh.sftp.packets.Tests.addTest('sftpUnknownPacket', function(result, cx) {
   result.assertEQ(true, dataPacket.eod());
 
   result.assertEQ(0x01020304, packet.requestId);
-  result.assertEQ('abc', packet.data);
+  result.assertEQ(new Uint8Array([97, 98, 99]), packet.data);
 
   result.pass();
 });

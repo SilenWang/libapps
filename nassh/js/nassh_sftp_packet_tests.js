@@ -325,10 +325,10 @@ nassh.sftp.packets.Tests.addTest('sftpPacketGetData', function(result, cx) {
   result.assertEQ(4, packet.getLength());
 
   // Read the strings.
-  result.assertEQ('abcd', packet.getData());
+  result.assertEQ(new Uint8Array([97, 98, 99, 100]), packet.getData());
   result.assertEQ(true, packet.eod());
 
-  result.assertEQ('', packet.getData());
+  result.assertEQ(new Uint8Array(), packet.getData());
   result.assertEQ(true, packet.eod());
 
   result.pass();
