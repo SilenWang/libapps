@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Secure Shell - Open Source Licenses</title>
+  <link rel='stylesheet' href='../third_party/chrome-bootstrap/chrome-bootstrap.css'></link>
+</head>
+<body class='chrome-bootstrap'>
+<style>
+body {
+  padding: 1em;
+}
+pre {
+  font-size: smaller;
+}
+</style>
+<h1>Secure Shell - Open Source Licenses</h1>
+%%LICENSES%%
+</body>
+</html>
