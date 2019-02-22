@@ -8,7 +8,10 @@
 from __future__ import print_function
 
 import argparse
+from html import escape
+import json
 import os
+import subprocess
 import sys
 
 import nassh
@@ -16,11 +19,59 @@ import libdot
 
 import concat
 
+LICENSE_FILE = os.path.join(nassh.DIR, 'html', 'licenses.html')
+LICENSE_FILE_TITLE = 'Secure Shell - Open Source License'
+
 
 def mkdeps():
     """Build the dependencies."""
     concat.concat(os.path.join(nassh.DIR, 'concat', 'nassh_deps.concat'),
                   os.path.join(nassh.DIR, 'js', 'nassh_deps.concat.js'))
+
+
+def concat_licenses():
+    """Concatenate all licenses of dependencies."""
+    ret = subprocess.run([
+        'node_modules/.bin/license-checker', '--search', '.', '--onlyunknown',
+        '--production', '--csv'
+    ],
+                         capture_output=True)
+    # 'Found error' in stderr indicates that no packages with unspecified
+    # licenses were found
+    if 'Found error' in ret.stderr.decode('ascii'):
+        ret = subprocess.run([
+            'node_modules/.bin/license-checker', '--search', '.', '--unknown',
+            '--production', '--json'
+        ],
+                             capture_output=True)
+        res = json.loads(ret.stdout.decode('ascii'))
+        licenses = {}
+        for package in res:
+            if package.startswith('nassh@'):
+                continue
+            with open(res[package]['licenseFile'], 'r') as file:
+                licenses[package] = file.read()
+        generate_html(licenses)
+    else:
+        print('Error: The following packages did not specify their licenses:')
+        print(ret.stdout.decode('ascii'))
+
+
+def generate_html(licenses):
+    """Write the collected licenses to an HTML file."""
+    output = ('<!DOCTYPE html>\n'
+              '<html>\n'
+              '<head>\n'
+              '<title>' + LICENSE_FILE_TITLE + '</title>\n'
+              '</head>\n'
+              '<body>\n'
+              '<h1>' + LICENSE_FILE_TITLE + '</h1>\n')
+    for package in sorted(licenses):
+        output += '<h2>{}</h2>\n'.format(escape(package))
+        output += ('<pre>\n{}</pre>\n'.format(escape(licenses[package])))
+    output += ('</body>\n</html>')
+    with open(LICENSE_FILE, 'w') as out:
+        out.write(output)
 
 
 def get_parser():
@@ -37,6 +88,14 @@ def main(argv):
     opts = parser.parse_args(argv)
     libdot.setup_logging(debug=opts.debug)
     mkdeps()
+
+    print('\nConcatenating licenses...')
+    # We use nassh's package.json, but reuse libapps' node_modules
+    os.symlink(
+        os.path.join(nassh.DIR, '..', 'node_modules'),
+        os.path.join(nassh.DIR, 'node_modules'))
+    concat_licenses()
+    os.unlink(os.path.join(nassh.DIR, 'node_modules'))
 
 
 if __name__ == '__main__':
