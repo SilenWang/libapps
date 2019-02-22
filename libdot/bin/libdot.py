@@ -136,6 +136,7 @@ def run(cmd, check=True, cwd=None, **kwargs):
     if check and result.returncode:
         logging.error('Running %s failed!', cmd[0])
         sys.exit(result.returncode)
+    return result
 
 
 def unpack(archive, cwd=None):
