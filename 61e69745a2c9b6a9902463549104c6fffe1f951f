@@ -22,6 +22,30 @@
       "revId": "61e69745a2c9b6a9902463549104c6fffe1f951f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20aca8b3_708227ad",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-22T01:11:09Z",
+      "side": 1,
+      "message": "hmm, not really.  i can move it down.",
+      "parentUuid": "ddf1dadd_17d80c21",
+      "range": {
+        "startLine": 921,
+        "startChar": 0,
+        "endLine": 921,
+        "endChar": 41
+      },
+      "revId": "61e69745a2c9b6a9902463549104c6fffe1f951f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
