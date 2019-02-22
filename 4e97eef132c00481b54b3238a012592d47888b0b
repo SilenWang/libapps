@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e25bcbc_92a2306b",
+        "filename": "nassh/bin/mkdeps.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-22T19:29:04Z",
+      "side": 1,
+      "message": "$LIBDOT_BIN_DIR is added to $PATH so you don\u0027t need to fully qualify it",
+      "revId": "4e97eef132c00481b54b3238a012592d47888b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d241fdac_390775f7",
+        "filename": "package.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-22T19:29:04Z",
+      "side": 1,
+      "message": "need to make sure node_modules_create_bundle still finds all the deps",
+      "revId": "4e97eef132c00481b54b3238a012592d47888b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
