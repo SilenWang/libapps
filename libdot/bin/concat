@@ -120,6 +120,9 @@ def append_string(s):
 
     Single quotes found in the input are escaped.
     """
+    # File contents arrive as byte arrays and require decoding.
+    if isinstance(s, bytes):
+        s = s.decode('utf-8')
     ret = ''
     if '\\' in s:
         lines = s.splitlines()
