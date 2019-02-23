@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1e8e6f4a_e73d265b",
+        "filename": "nassh/bin/mkdeps.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-02-23T00:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e25bcbc_92a2306b",
+      "revId": "4e97eef132c00481b54b3238a012592d47888b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d241fdac_390775f7",
         "filename": "package.json",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2019-02-22T19:29:04Z",
       "side": 1,
       "message": "need to make sure node_modules_create_bundle still finds all the deps",
+      "revId": "4e97eef132c00481b54b3238a012592d47888b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cfd82bd_dae0a509",
+        "filename": "package.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-02-23T00:10:13Z",
+      "side": 1,
+      "message": "I think that this doesn\u0027t make a difference, but could you check that the hash does not change? \nOn a different note: Should we add a call to npm dedupe to \"node_modules_create_bundle?",
+      "parentUuid": "d241fdac_390775f7",
       "revId": "4e97eef132c00481b54b3238a012592d47888b0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
