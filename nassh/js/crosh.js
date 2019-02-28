@@ -89,13 +89,7 @@ Crosh.init = function() {
     [nassh.msg('TERMINAL_RESET_MENU_LABEL'),
      function() { terminal.reset(); }],
     [nassh.msg('NEW_WINDOW_MENU_LABEL'),
-     function() {
-       // Preserve the full URI in case it has args like for vmshell.
-       lib.f.openWindow(document.location.href, '',
-                        'chrome=no,close=yes,resize=yes,scrollbars=yes,' +
-                        `minimizable=yes,width=${window.innerWidth},` +
-                        `height=${window.innerHeight}`);
-     }],
+     function() { Crosh.openNewWindow_(); }],
     [nassh.msg('FAQ_MENU_LABEL'),
      function() { lib.f.openWindow('https://goo.gl/muppJj', '_blank'); }],
     [nassh.msg('OPTIONS_BUTTON_LABEL'),
@@ -109,6 +103,24 @@ Crosh.init = function() {
       ['Ctrl-Shift-P', lib.f.getURL('/html/nassh_preferences_editor.html')]));
 
   return true;
+};
+
+/**
+ * Open a new session in a window.
+ *
+ * @returns {Promise} A promise resolving once the window opens.
+ */
+Crosh.openNewWindow_ = function() {
+  // Preserve the full URI in case it has args like for vmshell.
+  // We use chrome.windows.create instead of lib.f.openWindow as the latter
+  // might not always have permission to create a new window w/chrome=no.
+  chrome.windows.create({
+    url: document.location.href,
+    width: window.innerWidth,
+    height: window.innerHeight,
+    focused: true,
+    type: 'popup',
+  });
 };
 
 /**
