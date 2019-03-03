@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73d7f488_3dc3b791",
+        "filename": "nassh/js/nassh_sftp_packet.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-03-03T19:47:08Z",
+      "side": 1,
+      "message": "I\u0027m curious why these functions don\u0027t have @return defined.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 58
+      },
+      "revId": "c6914b2d7ec94c02de699b89e0a7de174b18cc19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
