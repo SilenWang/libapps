@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f5f6ef9_e7b5a57c",
+        "filename": "nassh/js/nasftp_cli.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-03-03T23:13:42Z",
+      "side": 1,
+      "message": "Syntax highlighting is broken in chromium-review; do you see that too? Maybe your could change the print statement to avoid this bug?",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 145,
+        "endChar": 62
+      },
+      "revId": "b5d93a3b8fac39e8c877aacc3d19fc20227f83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1634d3ca_f5bedc28",
+        "filename": "nassh/js/nasftp_cli.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-03-03T23:13:42Z",
+      "side": 1,
+      "message": "It\u0027s distracting to see inconsistent capitalization. :) Do msgId?",
+      "range": {
+        "startLine": 266,
+        "startChar": 36,
+        "endLine": 266,
+        "endChar": 50
+      },
+      "revId": "b5d93a3b8fac39e8c877aacc3d19fc20227f83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
