@@ -22,6 +22,30 @@
       "revId": "c6914b2d7ec94c02de699b89e0a7de174b18cc19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f99b6a0_4f8d0ef2",
+        "filename": "nassh/js/nassh_sftp_packet.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-03-03T20:15:29Z",
+      "side": 1,
+      "message": "we haven\u0027t gotten to enforcing linting so we often miss incomplete jsdocs",
+      "parentUuid": "73d7f488_3dc3b791",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 58
+      },
+      "revId": "c6914b2d7ec94c02de699b89e0a7de174b18cc19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
