@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aefa21f3_e235a759",
+        "filename": "nassh/js/nasftp_cli.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-03-04T00:10:18Z",
+      "side": 1,
+      "message": "i\u0027ve reworked it and filed https://bugs.chromium.org/p/gerrit/issues/detail?id\u003d10544",
+      "parentUuid": "2f5f6ef9_e7b5a57c",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 145,
+        "endChar": 62
+      },
+      "revId": "b5d93a3b8fac39e8c877aacc3d19fc20227f83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1634d3ca_f5bedc28",
         "filename": "nassh/js/nasftp_cli.js",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "b5d93a3b8fac39e8c877aacc3d19fc20227f83ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8fe4227_00df9df4",
+        "filename": "nassh/js/nasftp_cli.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-03-04T00:10:18Z",
+      "side": 1,
+      "message": "i\u0027ll use msgId",
+      "parentUuid": "1634d3ca_f5bedc28",
+      "range": {
+        "startLine": 266,
+        "startChar": 36,
+        "endLine": 266,
+        "endChar": 50
+      },
+      "revId": "b5d93a3b8fac39e8c877aacc3d19fc20227f83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
