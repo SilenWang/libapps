@@ -121,7 +121,7 @@ def append_string(s):
     Single quotes found in the input are escaped.
     """
     ret = ''
-    if '\\' in s:
+    if '\\' in s or ' ' in s:
         lines = s.splitlines()
     else:
         lines = textwrap.wrap(s, 76)
