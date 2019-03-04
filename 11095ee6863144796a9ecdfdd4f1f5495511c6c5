@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2aa33659_90fe8d17",
+        "filename": "libdot/bin/concat",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-03-04T22:03:13Z",
+      "side": 1,
+      "message": "Should this be updated too?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 56
+      },
+      "revId": "11095ee6863144796a9ecdfdd4f1f5495511c6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
