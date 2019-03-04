@@ -22,6 +22,30 @@
       "revId": "11095ee6863144796a9ecdfdd4f1f5495511c6c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c09749a5_bcda7563",
+        "filename": "libdot/bin/concat",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-03-04T22:07:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aa33659_90fe8d17",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 56
+      },
+      "revId": "11095ee6863144796a9ecdfdd4f1f5495511c6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
