@@ -22,6 +22,30 @@
       "revId": "e7bf7c2fffd1cd6476ce000c38a19462b775ff97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae17c57b_d29de2c9",
+        "filename": "nassh/js/nassh_sftp_packet.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-03-15T17:56:15Z",
+      "side": 1,
+      "message": "JS treats all numbers as doubles.  bit operations, while more logical, usually ends up being less performant as it requires converting types internally.  it can also cause unexpected behavior wrt JS\u0027s weird type coercion rules.\n\ntbh, in this particular case, i didn\u0027t benchmark it.  this is just what my current muscle memory writes when we get into large numbers like this.",
+      "parentUuid": "caf37e73_45479b0f",
+      "range": {
+        "startLine": 65,
+        "startChar": 34,
+        "endLine": 65,
+        "endChar": 56
+      },
+      "revId": "e7bf7c2fffd1cd6476ce000c38a19462b775ff97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
