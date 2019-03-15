@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "caf37e73_45479b0f",
+        "filename": "nassh/js/nassh_sftp_packet.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-03-15T10:10:17Z",
+      "side": 1,
+      "message": "I\u0027m curious why bit shift operations weren\u0027t a good fit here and in the getter.",
+      "range": {
+        "startLine": 65,
+        "startChar": 34,
+        "endLine": 65,
+        "endChar": 56
+      },
+      "revId": "e7bf7c2fffd1cd6476ce000c38a19462b775ff97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
