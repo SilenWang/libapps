@@ -61,7 +61,8 @@ nassh.msg = function(name, opt_args) {
  */
 nassh.getFileSystem = function(onSuccess, opt_onError) {
   function onFileSystem(fileSystem) {
-    lib.fs.getOrCreateDirectory(fileSystem.root, '/.ssh',
+    // We create /.ssh/identity/ subdir for storing keys.
+    lib.fs.getOrCreateDirectory(fileSystem.root, '/.ssh/identity',
                                 onSuccess.bind(null, fileSystem),
                                 lib.fs.err('Error creating /.ssh',
                                            opt_onError));
