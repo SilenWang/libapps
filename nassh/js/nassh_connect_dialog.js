@@ -689,6 +689,8 @@ nassh.ConnectDialog.prototype.syncIdentityDropdown_ = function(opt_onSuccess) {
       var ary = key.match(/^(.*)\.pub/);
       if (ary && ary[1] in entries)
         keyfileNames.push(ary[1]);
+      else if (key.startsWith('id_') && !key.endsWith('.pub'))
+        keyfileNames.push(key);
     }
 
     clearSelect();
