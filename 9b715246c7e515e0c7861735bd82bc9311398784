@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8c3aca3_71ae1577",
+        "filename": "nassh/js/nassh_stream_relay_sshfe.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-03-19T05:20:26Z",
+      "side": 1,
+      "message": "Is there a reason this assignment is here, instead of line 375 as before?\n\nMainly asking because assigning here make size- and buf-related manipulations harder to read.",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 55
+      },
+      "revId": "9b715246c7e515e0c7861735bd82bc9311398784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
