@@ -58,6 +58,10 @@ nassh.App.prototype.omniboxOnInputStarted_ = function() {
 
     chrome.storage.local.get('/nassh/connectDialog/lastProfileId',
       (items) => {
+        if (!items) {
+          return;
+        }
+
         var lastProfileId = items['/nassh/connectDialog/lastProfileId'];
         if (lastProfileId) {
           this.omniDefault_ = profileIdToOmni.call(this, lastProfileId);
