@@ -1004,8 +1004,6 @@ hterm.Terminal.prototype.setFontSize = function(px) {
   }
 
   this.scrollPort_.setFontSize(px);
-  this.setCssVar('font-size', `${px}px`);
-  this.updateCssCharsize_();
 };
 
 /**
@@ -4123,6 +4121,10 @@ hterm.Terminal.prototype.onResize_ = function() {
   if (isNewSize) {
     this.overlaySize();
   }
+
+  this.setCssVar('charsize-width', this.scrollPort_.characterSize.width + 'px');
+  this.setCssVar('charsize-height',
+                 this.scrollPort_.characterSize.height + 'px');
 
   this.restyleCursor_();
   this.scheduleSyncCursorPosition_();

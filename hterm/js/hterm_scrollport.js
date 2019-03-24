@@ -598,6 +598,7 @@ hterm.ScrollPort.prototype.paintIframeContents_ = function() {
 
   this.userCssLink_ = doc.createElement('link');
   this.userCssLink_.setAttribute('rel', 'stylesheet');
+  this.userCssLink_.onload = this.scheduleFontMetricsUpdate.bind(this);
 
   this.userCssText_ = doc.createElement('style');
   doc.head.appendChild(this.userCssText_);
@@ -886,10 +887,16 @@ hterm.ScrollPort.prototype.scrollPageDown = function() {
  */
 hterm.ScrollPort.prototype.setFontFamily = function(
     fontFamily, smoothing = '') {
+  if (this.screen_.style.fontFamily == fontFamily &&
+      this.screen_.style.webkitFontSmoothing == smoothing) {
+    // If nothing changed, there's no need to recheck font metrics.
+    return;
+  }
+
   this.screen_.style.fontFamily = fontFamily;
   this.screen_.style.webkitFontSmoothing = smoothing;
 
-  this.syncCharacterSize();
+  this.scheduleFontMetricsUpdate();
 };
 
 /** @return {string} */
@@ -914,12 +921,22 @@ hterm.ScrollPort.prototype.setUserCssUrl = function(url) {
     }
   } else if (this.userCssLink_.parentNode) {
     this.document_.head.removeChild(this.userCssLink_);
+  } else {
+    // If nothing changed, there's no need to recheck font metrics.
+    return;
   }
+
+  this.scheduleFontMetricsUpdate();
 };
 
 /** @param {string} text */
 hterm.ScrollPort.prototype.setUserCssText = function(text) {
+  if (this.userCssText_.textContent == text) {
+    // If nothing changed, there's no need to recheck font metrics.
+    return;
+  }
   this.userCssText_.textContent = text;
+  this.scheduleFontMetricsUpdate();
 };
 
 /** Focus. */
@@ -1108,8 +1125,13 @@ hterm.ScrollPort.prototype.scheduleInvalidate = function() {
  * @param {number} px
  */
 hterm.ScrollPort.prototype.setFontSize = function(px) {
-  this.screen_.style.fontSize = px + 'px';
-  this.syncCharacterSize();
+  const fontSize = `${px}px`;
+  if (this.screen_.style.fontSize == fontSize) {
+    // If nothing changed, there's no need to recheck font metrics.
+    return;
+  }
+  this.screen_.style.fontSize = fontSize;
+  this.scheduleFontMetricsUpdate(0, false);
 };
 
 /**
@@ -1155,6 +1177,63 @@ hterm.ScrollPort.prototype.syncCharacterSize = function() {
   this.characterSize = this.measureCharacterSize();
 
   this.resize();
+};
+
+/**
+ * Schedule a recalculation of font related metrics.
+ *
+ * The web platform today lacks functionality to keep track of font related
+ * changes.  The CSS Font Loading API allows you to keep track of the loading
+ * state of a specific font, but that's the tip of the iceberg.
+ *
+ * Ignoring the pathological scenarios (custom CSS being applied outside the
+ * control of hterm by implementers or users/extensions), we can't reliably
+ * even track CSS content we're loading ourselves.  When the user gives us a
+ * CSS file to load, it could in turn @import other files which could import
+ * yet more files.  They can also define web fonts via @font-face which would
+ * trigger font loading.
+ *
+ * Most implementations out there involve polling CSS state indirectly, or by
+ * creating an element that continually polls for changes for the life of the
+ * web app.  Neither of those are palatable.  See https://crbug.com/802087.
+ *
+ * So until we get better support from the web platform, we'll take a middle
+ * ground approach where we try to catch the common case: the user defines some
+ * custom CSS settings in hterm's prefs, and those might import a webfont.  If
+ * our API is used to change the CSS/font settings, we schedule a few delayed
+ * updates to can give the client time to download & parse files.
+ *
+ * @param {number=} delay How long (in milliseconds) to delay the first
+ *    recalculation callback.
+ * @param {boolean=} backoff Whether to schedule further updates.
+ */
+hterm.ScrollPort.prototype.scheduleFontMetricsUpdate = function(
+    delay=5, backoff=true) {
+  // If we already have a pending schedule, then let it run.
+  if (this.timeouts_.fontMetrics) {
+    return;
+  }
+
+  this.timeouts_.fontMetrics = setTimeout(() => {
+    // If we're being removed from the DOM, then these fields might not exist.
+    if (!this.document_.fonts.ready) {
+      return;
+    }
+
+    this.document_.fonts.ready.then(() => {
+      this.syncCharacterSize();
+      delete this.timeouts_.fontMetrics;
+
+      // Schedule another call if need be.
+      if (backoff) {
+        // Add one just in case delay was 0 initially.
+        delay = (delay + 1) * 10;
+        if (delay <= 1000) {
+          this.scheduleFontMetricsUpdate(delay);
+        }
+      }
+    });
+  }, delay);
 };
 
 /**
