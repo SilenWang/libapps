@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43eb6c17_25414b67",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-03-30T17:09:41Z",
+      "side": 1,
+      "message": "Perhaps add here some details from CL description?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 57
+      },
+      "revId": "8851b21379d1533b6239678f86cd3f7970baf7a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0474ae4f_24220229",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-03-30T17:09:41Z",
+      "side": 1,
+      "message": "Outdated now.",
+      "range": {
+        "startLine": 67,
+        "startChar": 59,
+        "endLine": 67,
+        "endChar": 64
+      },
+      "revId": "8851b21379d1533b6239678f86cd3f7970baf7a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "131c918a_41b620f6",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-03-30T17:09:41Z",
+      "side": 1,
+      "message": "\"long enough after April 2019 to be sure all uses are gone.\"",
+      "range": {
+        "startLine": 719,
+        "startChar": 25,
+        "endLine": 719,
+        "endChar": 39
+      },
+      "revId": "8851b21379d1533b6239678f86cd3f7970baf7a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
