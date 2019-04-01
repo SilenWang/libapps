@@ -94,6 +94,13 @@ it('parseURI', () => {
 
     // Fingerprints.
     ['u;fingerprint=foo@h', {'user': 'u', 'host': 'h', 'fingerprint': 'foo'}],
+
+    // nassh params.
+    ['u;-nassh-args=--some-param=some-value@h', {'user': 'u', 'host': 'h', 'nasshArgs': '--some-param=some-value'}],
+
+    // ssh params.
+    ['u;-nassh-ssh-args=--proxy-mode=ssh-fe@h', {'user': 'u', 'host': 'h', 'sshArgs': '--proxy-mode=ssh-fe'}],
+
   ];
 
   let dataSet;
@@ -107,6 +114,9 @@ it('parseURI', () => {
       assert.equal(dataSet[1].port, rv.port, dataSet[0]);
       assert.equal(dataSet[1].relay, rv.relayHostname, dataSet[0]);
       assert.equal(dataSet[1].relayPort, rv.relayPort, dataSet[0]);
+      assert.equal(dataSet[1].fingerprint, rv.fingerprint, dataSet[0]);
+      assert.equal(dataSet[1].nasshArgs, rv.nasshArgs, dataSet[0]);
+      assert.equal(dataSet[1].sshArgs, rv.sshArgs, dataSet[0]);
     }
   });
 });
