@@ -568,6 +568,8 @@ nassh.CommandInstance.parseURI = function(uri, stripSchema=true,
     return false;
 
   let fingerprint;
+  let nasshArgs;
+  let sshArgs;
   var username = ary[1];
   var hostname = ary[2];
   var port = ary[3];
@@ -583,13 +585,26 @@ nassh.CommandInstance.parseURI = function(uri, stripSchema=true,
       relayPort = ary[5];
   }
 
-  // See if the username has an embedded fingerprint.
+  // See if the username has an embedded fingerprint or ssh argument.
+  // If there is more than one, they should be passed in the following order:
+  // 1 - nassh-ssh-args 2 - nassh-args 3 - fingerprint.
   if (username) {
     ary = username.match(/^(.*);fingerprint=(.+)$/);
     if (ary) {
       username = ary[1];
       // Should we parse the format here?
       fingerprint = ary[2];
+    }
+    let nasshArgsParsed = username.match(/^(.*);-nassh-args=(.+)$/);
+    if (nasshArgsParsed) {
+      username = nasshArgsParsed[1];
+      nasshArgs = nasshArgsParsed[2];
+    }
+
+    let sshArgsParsed = username.match(/^(.*);-nassh-ssh-args=(.+)$/);
+    if (sshArgsParsed) {
+      username = sshArgsParsed[1];
+      sshArgs = sshArgsParsed[2];
     }
   }
 
@@ -599,11 +614,13 @@ nassh.CommandInstance.parseURI = function(uri, stripSchema=true,
   return {
     username: decode(username),
     hostname: hostname,
-    fingerprint: decode(fingerprint),
+    fingerprint: fingerprint,
     port: port,
     relayHostname: relayHostname,
     relayPort: relayPort,
     uri: uri,
+    nasshArgs: nasshArgs,
+    sshArgs: sshArgs,
   };
 };
 
