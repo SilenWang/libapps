@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fbfee0c_1ba413af",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-01T23:20:46Z",
+      "side": 0,
+      "message": "we need to decode all of the \u003d args so they can embedded reserved chars like ; and \u003d and @ and such",
+      "revId": "99b17e298959d22715d8230fef09967b0efa6608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

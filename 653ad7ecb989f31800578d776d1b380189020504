@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e08353a_fe4de585",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-01T23:20:46Z",
+      "side": 1,
+      "message": "how about:\n\n nassh: Add support for parsing ssh arguments in ssh:// URIs",
+      "revId": "653ad7ecb989f31800578d776d1b380189020504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "980415bb_4c6ba373",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-01T23:20:46Z",
+      "side": 1,
+      "message": "for open bugs, we add Bug tags\n\n Bug: chromium:####\n Bug: b:####",
+      "revId": "653ad7ecb989f31800578d776d1b380189020504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab98d72a_6ccc9c28",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-01T23:20:46Z",
+      "side": 1,
+      "message": "we don\u0027t want to enforce any order",
+      "revId": "653ad7ecb989f31800578d776d1b380189020504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5f0629b_451ac9ad",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-01T23:20:46Z",
+      "side": 1,
+      "message": "should wrap long lines\n\n     [\u0027u;-nassh-args\u003d--some-param\u003dsome-value@h\u0027,\n      {\u0027user\u0027: \u0027u\u0027, \u0027host\u0027: \u0027h\u0027, \u0027nasshArgs\u0027: \u0027--some-param\u003dsome-value\u0027}],",
+      "revId": "653ad7ecb989f31800578d776d1b380189020504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2558799d_62a88210",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-01T23:20:46Z",
+      "side": 1,
+      "message": "should have a test that combines all the 3 fields at once",
+      "revId": "653ad7ecb989f31800578d776d1b380189020504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
