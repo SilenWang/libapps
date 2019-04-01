@@ -94,6 +94,38 @@ it('parseURI', () => {
 
     // Fingerprints.
     ['u;fingerprint=foo@h', {'user': 'u', 'host': 'h', 'fingerprint': 'foo'}],
+
+    // nassh params.
+    ['u;-nassh-args=--some-param=some-value@h',
+     {'user': 'u', 'host': 'h', 'nassh-args': '--some-param=some-value'}],
+
+    // ssh params.
+    ['u;-nassh-ssh-args=--proxy-mode=some-mode@h',
+     {'user': 'u', 'host': 'h', 'nassh-ssh-args': '--proxy-mode=some-mode'}],
+
+    // empty args.
+    ['u;-nassh-ssh-args=@h', {'user': 'u', 'host': 'h'}],
+
+    // valid incomplete param.
+    ['u;-nassh-ssh-args=--proxy-mode=@h',
+     {'user': 'u', 'host': 'h', 'nassh-ssh-args': '--proxy-mode='}],
+
+        // params combined.
+    ['u;-nassh-ssh-args=--proxy-mode=some-mode;fingerprint=foo#;' +
+        '-nassh-args="usingQuotMarks"@h',
+     {'user': 'u', 'host': 'h', 'nassh-ssh-args': '--proxy-mode=some-mode',
+        'fingerprint': 'foo#', 'nassh-args': '"usingQuotMarks"'}],
+
+    // different order.
+    ['u;fingerprint=foo#;-nassh-args="usingQuotMarks";' +
+        '-nassh-ssh-args=--proxy-mode=some-mode@h',
+     {'user': 'u', 'host': 'h', 'nassh-ssh-args': '--proxy-mode=some-mode',
+        'fingerprint': 'foo#', 'nassh-args': '"usingQuotMarks"'}],
+
+    // unknown param is not added to the returning object.
+    ['u;-unknown-param="dropTable"@h',
+     {'user': 'u', 'host': 'h'}],
+
   ];
 
   let dataSet;
@@ -107,6 +139,10 @@ it('parseURI', () => {
       assert.equal(dataSet[1].port, rv.port, dataSet[0]);
       assert.equal(dataSet[1].relay, rv.relayHostname, dataSet[0]);
       assert.equal(dataSet[1].relayPort, rv.relayPort, dataSet[0]);
+      assert.equal(dataSet[1].fingerprint, rv.fingerprint, dataSet[0]);
+      assert.equal(dataSet[1]['nassh-args'], rv['nassh-args'], dataSet[0]);
+      assert.equal(dataSet[1]['nassh-ssh-args'], rv['nassh-ssh-args'], dataSet[0]);
+      assert.equal(dataSet[1]['unknown-param'], rv['unknown-param'], dataSet[0]);
     }
   });
 });
