@@ -568,6 +568,8 @@ nassh.CommandInstance.parseURI = function(uri, stripSchema=true,
     return false;
 
   let fingerprint;
+  let nasshArgs;
+  let sshArgs;
   var username = ary[1];
   var hostname = ary[2];
   var port = ary[3];
@@ -591,6 +593,17 @@ nassh.CommandInstance.parseURI = function(uri, stripSchema=true,
       // Should we parse the format here?
       fingerprint = ary[2];
     }
+    let nasshArgsParsed = username.match(/^(.*);-nassh-args=(.+)$/);
+    if (nasshArgsParsed) {
+      username = nasshArgsParsed[1];
+      nasshArgs = nasshArgsParsed[2];
+    }
+
+    let sshArgsParsed = username.match(/^(.*);-nassh-ssh-args=(.+)$/);
+    if (sshArgsParsed) {
+      username = sshArgsParsed[1];
+      sshArgs = sshArgsParsed[2];
+    }
   }
 
   // We don't decode the hostname or port.  Valid values for both shouldn't
@@ -599,11 +612,13 @@ nassh.CommandInstance.parseURI = function(uri, stripSchema=true,
   return {
     username: decode(username),
     hostname: hostname,
-    fingerprint: decode(fingerprint),
+    fingerprint: fingerprint,
     port: port,
     relayHostname: relayHostname,
     relayPort: relayPort,
     uri: uri,
+    nasshArgs: nasshArgs,
+    sshArgs: sshArgs,
   };
 };
 
