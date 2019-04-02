@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "2175d251_e6699cf1",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-02T00:57:21Z",
+      "side": 0,
+      "message": "how about this monstrosity:\n\n const keys \u003d [\u0027fingerprint\u0027, \u0027-nassh-args\u0027, \u0027-nassh-ssh-args\u0027];\n const re \u003d new RegExp(`^(.*?)((?:;(?:${keys.join(\u0027|\u0027)})\u003d(?:[^;]*))+)$`);\n ary \u003d username.match(re);\n if (ary) {\n   username \u003d ary[1];\n   ary[2].split(\u0027;\u0027).forEach((element) \u003d\u003e {\n     const match \u003d element.match(/^([^\u003d]+)\u003d(.*)$/);\n     const key \u003d match[1];\n     const value \u003d match[2];\n     switch (key) {\n       case \u0027fingerprint\u0027: ...\n     }\n   });\n }",
+      "revId": "99b17e298959d22715d8230fef09967b0efa6608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0fbfee0c_1ba413af",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 3
