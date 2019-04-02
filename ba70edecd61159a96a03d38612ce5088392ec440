@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "5d67eca7_0ab38552",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1120214
+      },
+      "writtenOn": "2019-04-02T17:25:45Z",
+      "side": 1,
+      "message": "o\nor dd the blank line on 603",
+      "revId": "ba70edecd61159a96a03d38612ce5088392ec440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b78c623e_370ae18a",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1120214
+      },
+      "writtenOn": "2019-04-02T17:25:45Z",
+      "side": 1,
+      "message": "Is this what we want?  Only able to specify one argument at a time?\n\nI think if you just drop the $ things will work with multiple",
+      "revId": "ba70edecd61159a96a03d38612ce5088392ec440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d7e7db9_364830f3",
         "filename": "nassh/js/nassh_command_instance_tests.js",
         "patchSetId": 4
