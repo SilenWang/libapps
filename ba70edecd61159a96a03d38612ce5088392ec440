@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d7e7db9_364830f3",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-04-02T00:34:41Z",
+      "side": 1,
+      "message": "IIRC, the --proxy-mode value is \u0027ssh-fe@google.com\u0027, not \u0027ssh-fe\u0027.",
+      "range": {
+        "startLine": 102,
+        "startChar": 100,
+        "endLine": 102,
+        "endChar": 106
+      },
+      "revId": "ba70edecd61159a96a03d38612ce5088392ec440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
