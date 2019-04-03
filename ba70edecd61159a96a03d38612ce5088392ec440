@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8466e378_6c4abc99",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-03T01:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d67eca7_0ab38552",
+      "revId": "ba70edecd61159a96a03d38612ce5088392ec440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b78c623e_370ae18a",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "c6369a65_33d256ae",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-03T01:23:48Z",
+      "side": 1,
+      "message": "Mm I don\u0027t think droping the $ will allow me to parse more arguments. I\u0027m trying a different approach without using match at all and instead using split. Let me know what do you think",
+      "parentUuid": "b78c623e_370ae18a",
+      "revId": "ba70edecd61159a96a03d38612ce5088392ec440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d7e7db9_364830f3",
         "filename": "nassh/js/nassh_command_instance_tests.js",
         "patchSetId": 4
@@ -47,6 +83,30 @@
       "writtenOn": "2019-04-02T00:34:41Z",
       "side": 1,
       "message": "IIRC, the --proxy-mode value is \u0027ssh-fe@google.com\u0027, not \u0027ssh-fe\u0027.",
+      "range": {
+        "startLine": 102,
+        "startChar": 100,
+        "endLine": 102,
+        "endChar": 106
+      },
+      "revId": "ba70edecd61159a96a03d38612ce5088392ec440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97589470_62bef6f6",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-03T01:23:48Z",
+      "side": 1,
+      "message": "According to what we spoke in person, I\u0027m adding a comment saying that params cannot have the @ character at the moment. I also added a TODO assigned to myself saying that we should allow params with values containing \u0027@\u0027",
+      "parentUuid": "3d7e7db9_364830f3",
       "range": {
         "startLine": 102,
         "startChar": 100,

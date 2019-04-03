@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "29b77132_8e92d127",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-03T01:23:48Z",
+      "side": 0,
+      "message": "I tried something different, using split instead of match. The way I did it allows to parse any parameter but will only add that parameter to the return value if its one among [\u0027fingerprint\u0027, \u0027-nassh-args\u0027, \u0027-nassh-ssh-args\u0027]. Let me know if you think it\u0027s ok. Otherwise I can use your code.",
+      "parentUuid": "2175d251_e6699cf1",
+      "revId": "99b17e298959d22715d8230fef09967b0efa6608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fbfee0c_1ba413af",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "99b17e298959d22715d8230fef09967b0efa6608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c50a1f6_6a8da8b1",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-03T01:23:48Z",
+      "side": 0,
+      "message": "The reason why I removed this is because decode return a string and currently when the ssh:// URI doesn\u0027t have a fingerprint value, the returned object in this function includes a \"fingerprint\" field with the value \"undefined\" as a string.\n\nI noticed that tests weren\u0027t testing if the fingerprint was being parsed ok and when I added a test, it failed because it expected an undefined object and it was getting an \"undefined\" string value. Now I added the \u0027decode\u0027 function again because if there is no fingerprint, I\u0027m not adding a \u0027fingerprint\u0027 field to the returned object",
+      "parentUuid": "0fbfee0c_1ba413af",
+      "revId": "99b17e298959d22715d8230fef09967b0efa6608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
