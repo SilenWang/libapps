@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d1b976f_72f9b6bc",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-04-03T23:33:39Z",
+      "side": 1,
+      "message": "I think this should go inside the if-statement, to line 594.",
+      "range": {
+        "startLine": 590,
+        "startChar": 0,
+        "endLine": 591,
+        "endChar": 71
+      },
+      "revId": "a3a38ca178e03248b0a60bf53c996a1782dc2fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d12fa4a4_00a36a50",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-04-03T23:33:39Z",
+      "side": 1,
+      "message": "Please be specific. This is \"param\", not \"argument\" in the sense of --nassh-args, right?",
+      "range": {
+        "startLine": 596,
+        "startChar": 62,
+        "endLine": 596,
+        "endChar": 70
+      },
+      "revId": "a3a38ca178e03248b0a60bf53c996a1782dc2fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9946e124_59ac6f14",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-04-03T23:33:39Z",
+      "side": 1,
+      "message": "Please use \"foo\" here, since \"ssh-fe\" is not an accurate value. It\u0027s better not to add malformed versions of \"ssh-fe@google.com\" when we don\u0027t have to.",
+      "range": {
+        "startLine": 600,
+        "startChar": 35,
+        "endLine": 600,
+        "endChar": 41
+      },
+      "revId": "a3a38ca178e03248b0a60bf53c996a1782dc2fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2cb0a07_44c0be4c",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-04-03T23:33:39Z",
+      "side": 1,
+      "message": "paramSplit",
+      "range": {
+        "startLine": 602,
+        "startChar": 10,
+        "endLine": 602,
+        "endChar": 18
+      },
+      "revId": "a3a38ca178e03248b0a60bf53c996a1782dc2fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "248bd9a3_19c164db",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-04-03T23:33:39Z",
+      "side": 1,
+      "message": "paramName",
+      "range": {
+        "startLine": 603,
+        "startChar": 10,
+        "endLine": 603,
+        "endChar": 14
+      },
+      "revId": "a3a38ca178e03248b0a60bf53c996a1782dc2fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee86a134_58d534fd",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-04-03T23:33:39Z",
+      "side": 1,
+      "message": "Should we log to console when an unrecognized param is provided?",
+      "range": {
+        "startLine": 604,
+        "startChar": 6,
+        "endLine": 606,
+        "endChar": 7
+      },
+      "revId": "a3a38ca178e03248b0a60bf53c996a1782dc2fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc986f79_9569d978",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-04-03T23:33:39Z",
+      "side": 1,
+      "message": "Let\u0027s omit \"ssh-fe\" here and instead use \"some-mode\"?",
+      "range": {
+        "startLine": 103,
+        "startChar": 37,
+        "endLine": 103,
+        "endChar": 43
+      },
+      "revId": "a3a38ca178e03248b0a60bf53c996a1782dc2fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6bffa88_5e25bb88",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-04-03T23:33:39Z",
+      "side": 1,
+      "message": "\"Quote\"",
+      "range": {
+        "startLine": 113,
+        "startChar": 43,
+        "endLine": 113,
+        "endChar": 47
+      },
+      "revId": "a3a38ca178e03248b0a60bf53c996a1782dc2fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
