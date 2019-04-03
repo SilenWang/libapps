@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "922ca93a_27288443",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1120214
+      },
+      "writtenOn": "2019-04-03T17:05:38Z",
+      "side": 1,
+      "message": "Maybe cleaner:\nlet argSplit \u003d argument.split(\u0027\u003d\u0027, 1);\n...\nparams[name] \u003d decode(argument.substr(argSplit[0].length + 1))",
+      "revId": "f3e1c3e2050be9c48bbfb28e9aef6cf76a4aebe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
