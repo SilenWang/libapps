@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f694c1dd_a6a6feed",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-04-04T02:28:13Z",
+      "side": 1,
+      "message": "Maybe also add tests for:\n\n-nassh-args\u003d\n-nassh-args\u003d--some-param\u003d\n\n?",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 33
+      },
+      "revId": "5270ccf6364a81d7269ec0c366aa5812c204c2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06da044b_ac789c0d",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-04-04T02:28:13Z",
+      "side": 1,
+      "message": "-unknown-param is short and readable. :)",
+      "range": {
+        "startLine": 119,
+        "startChar": 9,
+        "endLine": 119,
+        "endChar": 34
+      },
+      "revId": "5270ccf6364a81d7269ec0c366aa5812c204c2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
