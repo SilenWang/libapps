@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "5fa11b29_7e950877",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-05T04:22:26Z",
+      "side": 0,
+      "message": "I understand the issue you\u0027re running into. the answer isn\u0027t to break/drop support for the decoding.",
+      "parentUuid": "0c50a1f6_6a8da8b1",
+      "revId": "99b17e298959d22715d8230fef09967b0efa6608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea47bd9d_86285977",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 11
