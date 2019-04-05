@@ -1,0 +1,324 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6ed6af5_7f0b1746",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-05T04:02:08Z",
+      "side": 1,
+      "message": "if you have an object now, you can use `const` instead of `let`",
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a5d7633_21047fc3",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-05T04:02:08Z",
+      "side": 1,
+      "message": "use decode() below when reading out the value and we don\u0027t have to worry about any embedding of special characters.  that\u0027s why fingerprint was being run through decode.",
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "644e3821_99dfbccc",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-05T04:02:08Z",
+      "side": 1,
+      "message": "i would delete this, or rephrase to say arguments should be URI encoding their values",
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "197d452d_266229ff",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-05T04:02:08Z",
+      "side": 1,
+      "message": "this should be `const` instead of `let`",
+      "range": {
+        "startLine": 594,
+        "startChar": 4,
+        "endLine": 594,
+        "endChar": 7
+      },
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff40fdf0_887b32ac",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-05T04:02:08Z",
+      "side": 1,
+      "message": "the reason for my suggestion about parsing out known fields only is to support usernames with embedded semi-colons.  so this URI:\n\n ssh://foo;bar@host\n\nwould be parsed as username\u003d\"foo;bar\".  by only peeling out supported semi-colon keys, it wouldn\u0027t break existing ones.  the reason for this is IANA only talks about the fingerprint field:\n\n https://www.iana.org/assignments/uri-schemes/prov/ssh\n\nthat said, the IANA spec also references the RFC for sftp:// \u0026 ssh:// which contains quite a bit more detail:\n\n https://tools.ietf.org/html/draft-ietf-secsh-scp-sftp-ssh-uri-04#section-3.3\n\nso OK, that says we can parse out all the ; fields.\n\nwe have a ssh:// FAQ that documents what we support.  i guess it\u0027s time we split that out into a dedicated doc.  can you create nassh/doc/uri.md, move the existing content out of the FAQ, link to that from the FAQ, and expand with your updates here ?",
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8baa1935_755465c3",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-05T04:02:08Z",
+      "side": 1,
+      "message": "use an arrow func, and add a space in front of the {",
+      "range": {
+        "startLine": 596,
+        "startChar": 53,
+        "endLine": 596,
+        "endChar": 69
+      },
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d261c33_f1cbdbaf",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-05T04:02:08Z",
+      "side": 1,
+      "message": "let-\u003econst",
+      "range": {
+        "startLine": 602,
+        "startChar": 6,
+        "endLine": 602,
+        "endChar": 9
+      },
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29b36e62_819ac212",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-05T04:02:08Z",
+      "side": 1,
+      "message": "let-\u003econst",
+      "range": {
+        "startLine": 603,
+        "startChar": 6,
+        "endLine": 603,
+        "endChar": 9
+      },
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72446651_05c46447",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-05T04:02:08Z",
+      "side": 1,
+      "message": "the leading - stripping here means that we accept \"nassh-args\" in addition to \"-nassh-args\".  you should delay the strip until the assignment below:\n\n params[paramName.replace(/^-/)] \u003d paramValue;",
+      "range": {
+        "startLine": 603,
+        "startChar": 22,
+        "endLine": 603,
+        "endChar": 94
+      },
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b09a27f3_c7151afb",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-05T04:02:08Z",
+      "side": 1,
+      "message": "let\u0027s call this \"key\" instead of \"paramName\" ... hopefully be a little more clear/succinct ?",
+      "range": {
+        "startLine": 603,
+        "startChar": 10,
+        "endLine": 603,
+        "endChar": 19
+      },
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "628667af_d5c7a323",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-05T04:02:08Z",
+      "side": 1,
+      "message": "hoist these fields out into a `const Set` above the for loop",
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f584196f_47d48eee",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-05T04:02:08Z",
+      "side": 1,
+      "message": "let-\u003econst",
+      "range": {
+        "startLine": 605,
+        "startChar": 8,
+        "endLine": 605,
+        "endChar": 11
+      },
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "418bff9d_bf5b097e",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-05T04:02:08Z",
+      "side": 1,
+      "message": "this should be `console.error` at least",
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c7ad88b_0082e05f",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-05T04:02:08Z",
+      "side": 1,
+      "message": "the { would be aligned to the string above, not indented 4 more spaces\n\n [\u0027.......\u0027,\n  {.......}],",
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22452aa2_dfd135cf",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-05T04:02:08Z",
+      "side": 1,
+      "message": "bad indentation",
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fbc0882_682dbd0c",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-05T04:02:08Z",
+      "side": 1,
+      "message": "you don\u0027t set some-strange-or-malicious-param anywhere, so i don\u0027t know what this test is about",
+      "range": {
+        "startLine": 145,
+        "startChar": 31,
+        "endLine": 145,
+        "endChar": 62
+      },
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
