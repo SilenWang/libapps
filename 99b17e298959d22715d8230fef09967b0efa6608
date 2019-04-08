@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "04372c10_585e27d3",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-08T21:27:34Z",
+      "side": 0,
+      "message": "I added decoding while constructing the new \u0027params\u0027 object. This way we are giving support for decoding and at the same time avoiding the issue addressed here.",
+      "parentUuid": "5fa11b29_7e950877",
+      "revId": "99b17e298959d22715d8230fef09967b0efa6608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea47bd9d_86285977",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 11
@@ -104,6 +122,24 @@
       "revId": "99b17e298959d22715d8230fef09967b0efa6608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2843533e_e6f59dcd",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-08T21:27:34Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "ea47bd9d_86285977",
+      "revId": "99b17e298959d22715d8230fef09967b0efa6608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

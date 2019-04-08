@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ad6066a7_68a0dbb7",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-08T21:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6ed6af5_7f0b1746",
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a5d7633_21047fc3",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 11
@@ -30,6 +48,24 @@
       "writtenOn": "2019-04-05T04:02:08Z",
       "side": 1,
       "message": "use decode() below when reading out the value and we don\u0027t have to worry about any embedding of special characters.  that\u0027s why fingerprint was being run through decode.",
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac9e62c7_f3dc6677",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-08T21:27:34Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand the comment, sorry. I added the decode function for all the parameters though I don\u0027t think that was the problem. The problem is when running uri.match above because as it is right now, it will understand everything before the first @ as the username and the rest as the host. In that case, if you want to use \u0027ssh-fe@google.com\u0027 as the --proxy-mode arg value (having something like u;-nassh-args\u003d--proxy-mode\u003dssh-fe@google.com@h) then the host will be google.com when it should be h. The solution for this is tricky because you may have one \u0027@\u0027 or two if there is a relay server so we need to somehow identify the \u0027@\u0027 inside an argument in order to ignore it when we are parsing username and host on line 563.",
+      "parentUuid": "7a5d7633_21047fc3",
       "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b90f707_9ee006af",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-08T21:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "644e3821_99dfbccc",
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +147,48 @@
     },
     {
       "key": {
+        "uuid": "269ac016_4e8243c2",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-08T21:27:34Z",
+      "side": 1,
+      "message": "I\u0027m going to create nassh/doc/uri.md and update the documentation. But if you want to support usernames including \u0027;\u0027 it can be done. We can check if ALL the parsed paramName are one of \u0027fingerprint\u0027, \u0027nassh-args\u0027, \u0027nassh-ssh-args\u0027 (line 602) and if NONE of them are, we can take the original username as before being parsed. Let me know if you think this is a better solution.\n\nP.S: Also, reading the doc on the second link you sent, it seems to say that params (ssh-info) are separated from the username by a \u0027;\u0027 and then, if multiple params, they are separated among themselves using \u0027,\u0027 is this correct? Should I change my code to comply with this?",
+      "parentUuid": "ff40fdf0_887b32ac",
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2d60c04_129a0a8d",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-08T21:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "197d452d_266229ff",
+      "range": {
+        "startLine": 594,
+        "startChar": 4,
+        "endLine": 594,
+        "endChar": 7
+      },
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8baa1935_755465c3",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 11
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "76232367_f4fce918",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-08T21:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8baa1935_755465c3",
+      "range": {
+        "startLine": 596,
+        "startChar": 53,
+        "endLine": 596,
+        "endChar": 69
+      },
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d261c33_f1cbdbaf",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 11
@@ -136,6 +256,30 @@
       "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8abf1def_ea0f3fae",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-08T21:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d261c33_f1cbdbaf",
+      "range": {
+        "startLine": 602,
+        "startChar": 6,
+        "endLine": 602,
+        "endChar": 9
+      },
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -208,6 +352,78 @@
     },
     {
       "key": {
+        "uuid": "76219009_f1de13fc",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-08T21:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29b36e62_819ac212",
+      "range": {
+        "startLine": 603,
+        "startChar": 6,
+        "endLine": 603,
+        "endChar": 9
+      },
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d87a541_c271e729",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-08T21:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72446651_05c46447",
+      "range": {
+        "startLine": 603,
+        "startChar": 22,
+        "endLine": 603,
+        "endChar": 94
+      },
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11562fa8_481883af",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-08T21:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b09a27f3_c7151afb",
+      "range": {
+        "startLine": 603,
+        "startChar": 10,
+        "endLine": 603,
+        "endChar": 19
+      },
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "628667af_d5c7a323",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 11
@@ -222,6 +438,24 @@
       "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffb7bd99_33be656b",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-08T21:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "628667af_d5c7a323",
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -248,6 +482,30 @@
     },
     {
       "key": {
+        "uuid": "9140908a_6e20b4c8",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-08T21:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f584196f_47d48eee",
+      "range": {
+        "startLine": 605,
+        "startChar": 8,
+        "endLine": 605,
+        "endChar": 11
+      },
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "418bff9d_bf5b097e",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 11
@@ -262,6 +520,24 @@
       "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94288832_7d88b8c0",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-08T21:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "418bff9d_bf5b097e",
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -282,6 +558,24 @@
     },
     {
       "key": {
+        "uuid": "a8c25adb_0c67bbb2",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-08T21:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c7ad88b_0082e05f",
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22452aa2_dfd135cf",
         "filename": "nassh/js/nassh_command_instance_tests.js",
         "patchSetId": 11
@@ -296,6 +590,24 @@
       "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "861ab87e_836b882e",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-08T21:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22452aa2_dfd135cf",
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -319,6 +631,30 @@
       "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8509d07f_94af6e4e",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-08T21:27:34Z",
+      "side": 1,
+      "message": "Changed this to \"unknown-parameter\". The idea is to test that if you have a parameter that is not within the accepted set it won\u0027t be parsed.",
+      "parentUuid": "4fbc0882_682dbd0c",
+      "range": {
+        "startLine": 145,
+        "startChar": 31,
+        "endLine": 145,
+        "endChar": 62
+      },
+      "revId": "e3c9d3e0408a509700fdfb580fe1bb26212fe8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
