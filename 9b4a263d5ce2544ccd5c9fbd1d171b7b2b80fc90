@@ -22,6 +22,30 @@
       "revId": "9b4a263d5ce2544ccd5c9fbd1d171b7b2b80fc90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce8952cc_6334a54a",
+        "filename": "libdot/js/lib_test.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-09T23:39:18Z",
+      "side": 1,
+      "message": "Ok, finally, with Mike\u0027s help, I was able to make this rebase-ish",
+      "parentUuid": "dad9e723_d2af7cc2",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "9b4a263d5ce2544ccd5c9fbd1d171b7b2b80fc90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
