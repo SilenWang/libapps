@@ -1,0 +1,276 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9b8d479_06223c5b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-09T04:19:59Z",
+      "side": 1,
+      "message": "no space before the Bug: tag, and no space after the \":\" in the links",
+      "revId": "70a12f06df83e5e65dede76c3855586a7741af31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "354461e4_095ec2d9",
+        "filename": "nassh/doc/uri.md",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-09T04:19:59Z",
+      "side": 1,
+      "message": "add a # title here",
+      "revId": "70a12f06df83e5e65dede76c3855586a7741af31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5579d7f7_000dcae5",
+        "filename": "nassh/doc/uri.md",
+        "patchSetId": 15
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-09T04:19:59Z",
+      "side": 1,
+      "message": "de-indent all this text",
+      "revId": "70a12f06df83e5e65dede76c3855586a7741af31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f675a0ad_e248ad63",
+        "filename": "nassh/doc/uri.md",
+        "patchSetId": 15
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-09T04:19:59Z",
+      "side": 1,
+      "message": "this line doesn\u0027t make sense anymore, so you can delete this",
+      "revId": "70a12f06df83e5e65dede76c3855586a7741af31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cadda9f_d9c403f6",
+        "filename": "nassh/doc/uri.md",
+        "patchSetId": 15
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-09T04:19:59Z",
+      "side": 1,
+      "message": "how about simpler:\n\n `ssh://user[;option\u003dvalue]@host[:port][@proxyhost[:proxyport]]`\n\nthen below you mention that multiple option\u003dvalue pairs are supported as long as they\u0027re delimited by semi-colons",
+      "revId": "70a12f06df83e5e65dede76c3855586a7741af31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6582995e_7408be7a",
+        "filename": "nassh/doc/uri.md",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-09T04:19:59Z",
+      "side": 1,
+      "message": "add a subsection talking about supported options\n\n ## Supported Options\n\n ### fingerprint\n\n ...\n\n ### -nassh-args\n\n ...",
+      "revId": "70a12f06df83e5e65dede76c3855586a7741af31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f92bb1f4_a2ed9872",
+        "filename": "nassh/doc/uri.md",
+        "patchSetId": 15
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-09T04:19:59Z",
+      "side": 1,
+      "message": "also link in this RFC: http://tools.ietf.org/html/draft-ietf-secsh-scp-sftp-ssh-uri",
+      "revId": "70a12f06df83e5e65dede76c3855586a7741af31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25b6edf0_6c33aeab",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-09T04:19:59Z",
+      "side": 1,
+      "message": "this todo is done since we decode() the value so you can delete it",
+      "revId": "70a12f06df83e5e65dede76c3855586a7741af31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94e3865c_ddd72af0",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-09T04:19:59Z",
+      "side": 1,
+      "message": "how about:\n\n // See if there are semi-colon delimited options following the username.",
+      "revId": "70a12f06df83e5e65dede76c3855586a7741af31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d30e40e_66841044",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-09T04:19:59Z",
+      "side": 1,
+      "message": "this is over 80 cols so you\u0027ll want to wrap it\n\n const validKeys \u003d new Set([\n   \u0027fingerprint\u0027, \u0027-nassh-args\u0027, \u0027-nassh-ssh-args\u0027,\n ]);",
+      "revId": "70a12f06df83e5e65dede76c3855586a7741af31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd8ffa09_ae99af38",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-09T04:19:59Z",
+      "side": 1,
+      "message": "\"Empty\"",
+      "revId": "70a12f06df83e5e65dede76c3855586a7741af31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5b5e228_27cfec88",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-09T04:19:59Z",
+      "side": 1,
+      "message": "\"Valid\"",
+      "revId": "70a12f06df83e5e65dede76c3855586a7741af31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55a6c27b_5d1353c7",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-09T04:19:59Z",
+      "side": 1,
+      "message": "bad indentation",
+      "revId": "70a12f06df83e5e65dede76c3855586a7741af31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08e8dfa5_630d23f1",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-09T04:19:59Z",
+      "side": 1,
+      "message": "\"Different\"",
+      "revId": "70a12f06df83e5e65dede76c3855586a7741af31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d503610_5c3e4259",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-09T04:19:59Z",
+      "side": 1,
+      "message": "\"Unknown\"",
+      "revId": "70a12f06df83e5e65dede76c3855586a7741af31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "903b29a4_cb75f0de",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-09T04:19:59Z",
+      "side": 1,
+      "message": "drop this blank line",
+      "revId": "70a12f06df83e5e65dede76c3855586a7741af31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
