@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dad9e723_d2af7cc2",
+        "filename": "libdot/js/lib_test.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-04-09T22:13:43Z",
+      "side": 1,
+      "message": "Seeing edits like this doesn\u0027t look like a rebase to the recent CLs by vapier@.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "9b4a263d5ce2544ccd5c9fbd1d171b7b2b80fc90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
