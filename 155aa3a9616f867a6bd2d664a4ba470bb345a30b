@@ -1,0 +1,327 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1849fe2_b3356e08",
+        "filename": "nassh/doc/FAQ.md",
+        "patchSetId": 21
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-10T00:20:07Z",
+      "side": 1,
+      "message": "trim trailing whitespace",
+      "revId": "155aa3a9616f867a6bd2d664a4ba470bb345a30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21284f6f_0b52ed05",
+        "filename": "nassh/doc/uri.md",
+        "patchSetId": 21
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-10T00:20:07Z",
+      "side": 1,
+      "message": "put [TOC] here\n\n semi-colons.\n\n [TOC]\n\n ## Supported Options",
+      "revId": "155aa3a9616f867a6bd2d664a4ba470bb345a30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "376eb036_040bb22b",
+        "filename": "nassh/doc/uri.md",
+        "patchSetId": 21
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-10T00:20:07Z",
+      "side": 1,
+      "message": "this is the remote server\u0027s ssh fingerprint\n\nput a period at the end of sentences",
+      "revId": "155aa3a9616f867a6bd2d664a4ba470bb345a30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3eb7c54_4825f2e8",
+        "filename": "nassh/doc/uri.md",
+        "patchSetId": 21
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-10T00:20:07Z",
+      "side": 1,
+      "message": "use backticks here, and omit the semi-colon\n\n Format: `fingerprint\u003d\u003cfingerprint value\u003e`",
+      "revId": "155aa3a9616f867a6bd2d664a4ba470bb345a30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "775883da_88d50d64",
+        "filename": "nassh/doc/uri.md",
+        "patchSetId": 21
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-10T00:20:07Z",
+      "side": 1,
+      "message": "put a period at the end of sentences\n\nlink to the options.md document for more details here",
+      "revId": "155aa3a9616f867a6bd2d664a4ba470bb345a30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87aa97ba_95410659",
+        "filename": "nassh/doc/uri.md",
+        "patchSetId": 21
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-10T00:20:07Z",
+      "side": 1,
+      "message": "how about:\n\n SSH command line arguments.\n See [ssh(1)](https://man.openbsd.org/ssh.1) for details in general.",
+      "revId": "155aa3a9616f867a6bd2d664a4ba470bb345a30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a76bf23d_ab235070",
+        "filename": "nassh/doc/uri.md",
+        "patchSetId": 21
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-10T00:20:07Z",
+      "side": 1,
+      "message": "style guide says to put blank lines after # headers",
+      "revId": "155aa3a9616f867a6bd2d664a4ba470bb345a30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1016e6dd_b3c73bef",
+        "filename": "nassh/doc/uri.md",
+        "patchSetId": 21
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-10T00:20:07Z",
+      "side": 1,
+      "message": "how about moving this to the specific sections above as an aside ?\n\n *** note\n This option is parsed out of the URI, but not currently used.\n ***\n\nyou can then update that note as you do expand their support to mention which options are respected",
+      "revId": "155aa3a9616f867a6bd2d664a4ba470bb345a30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9898f98f_cb71f613",
+        "filename": "nassh/doc/uri.md",
+        "patchSetId": 21
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-10T00:20:07Z",
+      "side": 1,
+      "message": "how about:\n\n ## Future work\n\n See these bugs for future work in this area:\n\n * ...\n * ...\n * ...",
+      "revId": "155aa3a9616f867a6bd2d664a4ba470bb345a30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a87b2b2_e81643c4",
+        "filename": "nassh/doc/uri.md",
+        "patchSetId": 21
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-10T00:20:07Z",
+      "side": 1,
+      "message": "lets turn this into a ## References section\n\n We try to be compliant with these specifications:\n\n * [IANA spec](.....)\n * [Uniform Resource Identifier for Secure Shell](.....)",
+      "revId": "155aa3a9616f867a6bd2d664a4ba470bb345a30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bff9d37b_a3692ce3",
+        "filename": "nassh/doc/uri.md",
+        "patchSetId": 21
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-10T00:20:07Z",
+      "side": 1,
+      "message": "trim trailing blank lines",
+      "revId": "155aa3a9616f867a6bd2d664a4ba470bb345a30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e8e1a0d_4105a979",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-10T00:20:07Z",
+      "side": 1,
+      "message": "hmm, do we need paramSplit at all ?\n\n const key \u003d param.split(\u0027\u003d\u0027, 1)[0];\n\nthen you can use key.length below when computing value",
+      "revId": "155aa3a9616f867a6bd2d664a4ba470bb345a30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a0122cb_475a2df2",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-10T00:20:07Z",
+      "side": 1,
+      "message": "add a dangling comma",
+      "revId": "155aa3a9616f867a6bd2d664a4ba470bb345a30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b1e3149_dce5c716",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-10T00:20:07Z",
+      "side": 1,
+      "message": "you could rename this to \"value\" to simplify the code a bit",
+      "revId": "155aa3a9616f867a6bd2d664a4ba470bb345a30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0af65ce3_06c510c7",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-10T00:20:07Z",
+      "side": 1,
+      "message": "add a space after the comma",
+      "revId": "155aa3a9616f867a6bd2d664a4ba470bb345a30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c6283c6_12a69ac4",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-10T00:20:07Z",
+      "side": 1,
+      "message": "indent was correct before, so you\u0027ll want to leave it alone",
+      "revId": "155aa3a9616f867a6bd2d664a4ba470bb345a30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67c0fe22_a0bdefb1",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-10T00:20:07Z",
+      "side": 1,
+      "message": "for these lines over 80 cols, you\u0027ll need to wrap them.  see \u0027u@h@relay:2234\u0027 above as an example.",
+      "revId": "155aa3a9616f867a6bd2d664a4ba470bb345a30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc17d5bd_39ef330d",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-10T00:20:07Z",
+      "side": 1,
+      "message": "i think indentation wise, this should be aligned with the string above.\n\n [\u0027........\u0027 +\n  \u0027.......\u0027,",
+      "revId": "155aa3a9616f867a6bd2d664a4ba470bb345a30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73691ef9_3800f7d8",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-10T00:20:07Z",
+      "side": 1,
+      "message": "can you add a test involving URI encoding ?  e.g. make sure you can embed %3b %40 %3d into the value.",
+      "revId": "155aa3a9616f867a6bd2d664a4ba470bb345a30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
