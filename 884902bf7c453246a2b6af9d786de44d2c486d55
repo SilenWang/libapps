@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "430f14f7_8d39fc03",
+        "filename": "nassh/doc/uri.md",
+        "patchSetId": 22
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-10T06:14:42Z",
+      "side": 1,
+      "message": "ssh-\u003ekey",
+      "revId": "884902bf7c453246a2b6af9d786de44d2c486d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3ee84bb_afb96d77",
+        "filename": "nassh/doc/uri.md",
+        "patchSetId": 22
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-10T06:14:42Z",
+      "side": 1,
+      "message": "how about moving this to the ***note in the SSH arguments section above ?\n\n *** note\n This option is parsed out of the URI, but not currently used.\n Star https://crbug.com/217785 for updates.\n ***",
+      "revId": "884902bf7c453246a2b6af9d786de44d2c486d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "145948c1_29c15cee",
+        "filename": "nassh/doc/uri.md",
+        "patchSetId": 22
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-10T06:14:42Z",
+      "side": 1,
+      "message": "how about moving this to the ***note in the fingerprint section above ?\n\n *** note\n This option is parsed out of the URI, but not currently used.\n Star https://crbug.com/706536 for updates.\n ***",
+      "revId": "884902bf7c453246a2b6af9d786de44d2c486d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36ecc426_21de6dd4",
+        "filename": "nassh/doc/uri.md",
+        "patchSetId": 22
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-10T06:14:42Z",
+      "side": 1,
+      "message": "no period at the end",
+      "revId": "884902bf7c453246a2b6af9d786de44d2c486d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
