@@ -662,6 +662,16 @@ nassh.CommandInstance.parseDestination = function(destination) {
     if (rv.relayPort !== undefined)
       nasshOptions += ' --proxy-port=' + rv.relayPort;
   }
+
+  const nasshSshArgs = rv['nassh-ssh-args'];
+  if (
+      nasshSshArgs !== undefined &&
+      nasshSshArgs.startsWith('--proxy-mode=') &&
+      // This line below is so we know there are no more parameters stuffed.
+      !nasshSshArgs.includes(' ')
+     ) {
+    nasshOptions += (' ' + nasshSshArgs);
+  }
   rv.nasshOptions = nasshOptions;
 
   // If the fingerprint is set, maybe add it to the known keys list.

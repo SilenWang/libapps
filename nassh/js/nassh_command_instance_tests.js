@@ -186,6 +186,25 @@ it('parseDestination', () => {
 
     // Reject missing usernames.
     ['localhost', false],
+
+    // Valid proxy-mode options.
+    ['uri:ssh://user;-nassh-ssh-args=' +
+     '--proxy-mode=mode%2540google.com@host@relayhost:1234',
+     {'user': 'user', 'host': 'host', 'nasshOptions':
+      '--proxy-host=relayhost --proxy-port=1234 --proxy-mode=mode@google.com'}],
+
+    // Non-suported options are not added to nasshOptions.
+    ['uri:ssh://user;-nassh-ssh-args=--not-proxy-mode=val@host@relayhost:1234',
+     {'user': 'user', 'host': 'host', 'nasshOptions':
+      '--proxy-host=relayhost --proxy-port=1234'}],
+
+    // Valid proxy-mode options with extra parameters are also not added.
+    ['uri:ssh://user;-nassh-ssh-args=' +
+     '--proxy-mode=mode%2540google.com -o ProxyCommand="rm -rf /"'+
+     '@host@relayhost:1234',
+     {'user': 'user', 'host': 'host', 'nasshOptions':
+      '--proxy-host=relayhost --proxy-port=1234'}],
+
   ];
 
   let dataSet;
