@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86b76dac_ce5e812e",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-11T03:34:09Z",
+      "side": 1,
+      "message": "i think you should leverage nassh.CommandInstance.tokenizeOptions\n\nin this func, do:\n\n rv.nasshUserOptions \u003d rv[\u0027nassh-ssh-args\u0027];\n\nthen in nassh.CommandInstance.prototype.connectTo, after we initialize options from nassh.CommandInstance.tokenizeOptions, do something like:\n\n let userOptions \u003d {};\n try {\n   userOptions \u003d nassh.CommandInstance.tokenizeOptions(params.nasshUserOptions,\n                                      params.hostname);\n } catch (e) {\n   ...\n }\n const safeNasshOptions \u003d new Set([\n   \u0027--config\u0027, \u0027--proxy-mode\u0027, \u0027--proxy-host\u0027, \u0027--proxy-port\u0027,\n ]);\n Object.keys(userOptions).forEach((option) \u003d\u003e {\n   ...check if option is permitted and warn/merge with nasshOptions...\n });",
+      "revId": "845577da3e9041efc74e34fd90a7c74e424e91bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
