@@ -16,6 +16,24 @@
       "revId": "845577da3e9041efc74e34fd90a7c74e424e91bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "996e827c_b26d9cfb",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-11T21:26:47Z",
+      "side": 1,
+      "message": "Added \"rv.nasshUserOptions \u003d rv[\u0027nassh-ssh-args\u0027];\" on parseDestination and removed the old code.\n\nImplemented your suggestion after the first call to tokenizeOptions adding the parsed options to \u0027options\u0027.\n\nWhat I don\u0027t understand is that it seems that there were already some kind of support for --proxy-mode. The code assumes it was possible to get a --proxy-mode value without the need of the changes I did. That confuses me. Was that code added in case support for proxy mode were added in the future?\n\nAlso, I couldn\u0027t find a proper place to test my changes. Do you think I should add a new test set for connectTo? Or maybe split connectTo in two different functions? One for parsing options and other to do the actual connection?",
+      "parentUuid": "86b76dac_ce5e812e",
+      "revId": "845577da3e9041efc74e34fd90a7c74e424e91bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
