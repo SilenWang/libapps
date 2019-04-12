@@ -34,6 +34,24 @@
       "revId": "845577da3e9041efc74e34fd90a7c74e424e91bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58ff8083_a8d67a0d",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-12T03:57:00Z",
+      "side": 1,
+      "message": "--proxy-mode and such are permitted in the connection dialog under the \"relay options\" field where --config\u003dgoogle often shows up.  that\u0027s what params.nasshOptions holds here.\n\nas for unittests, that\u0027d be nice, but as you point out, we currently don\u0027t have any and it\u0027s not easy to add them.  so it\u0027s OK if you want to just do ad-hoc testing for now with ssh:// links in a custom html page.",
+      "parentUuid": "996e827c_b26d9cfb",
+      "revId": "845577da3e9041efc74e34fd90a7c74e424e91bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

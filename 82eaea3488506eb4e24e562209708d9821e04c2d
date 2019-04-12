@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f89ab33_6f565305",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-12T03:57:00Z",
+      "side": 1,
+      "message": "missing space before the {",
+      "revId": "82eaea3488506eb4e24e562209708d9821e04c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1e1a856_a90dfae2",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-12T03:57:00Z",
+      "side": 1,
+      "message": "indentation is off.  you prob want to wrap all the args.\n\n   userOptions \u003d nassh.CommandInstance.tokenizeOptions(\n       params.nasshUserOptions, params.hostname);",
+      "revId": "82eaea3488506eb4e24e562209708d9821e04c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cd68110_7462ad01",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-12T03:57:00Z",
+      "side": 1,
+      "message": "add a comment above this like:\n\n // Merge options from the ssh:// URI that we believe are safe.",
+      "revId": "82eaea3488506eb4e24e562209708d9821e04c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1616f444_aa0e811b",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-12T03:57:00Z",
+      "side": 1,
+      "message": "omit this blank line",
+      "revId": "82eaea3488506eb4e24e562209708d9821e04c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab03c972_463b7073",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-12T03:57:00Z",
+      "side": 1,
+      "message": "you can put this into console.warning if you want.  otherwise it\u0027ll need to be translated (see below with nassh.msg).",
+      "revId": "82eaea3488506eb4e24e562209708d9821e04c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
