@@ -664,7 +664,8 @@ nassh.CommandInstance.parseDestination = function(destination) {
   }
   rv.nasshOptions = nasshOptions;
 
-  rv.nasshUserOptions = rv['nassh-ssh-args'];
+  rv.nasshUserSshOptions = rv['nassh-ssh-args'];
+  rv.nasshUserOptions = rv['nassh-args'];
 
   // If the fingerprint is set, maybe add it to the known keys list.
 
@@ -850,6 +851,7 @@ nassh.CommandInstance.prototype.connectTo = function(params) {
     return;
   }
 
+
   let userOptions = {};
   try {
     userOptions = nassh.CommandInstance.tokenizeOptions(
@@ -868,7 +870,18 @@ nassh.CommandInstance.prototype.connectTo = function(params) {
     if (safeNasshOptions.has(option)) {
       options[option] = userOptions[option];
     } else {
-      console.warning(`Warning: option ${option} not currently supported`);
+      console.log(`Warning: option ${option} not currently supported`);
+    }
+  });
+
+  let userSshOptionsList = nassh.CommandInstance.splitCommandLine(
+      params.nasshUserSshOptions).args;
+  const safeSshOptions = new Set(['-v', '-A']);
+  userSshOptionsList.forEach((option) => {
+    if (safeSshOptions.has(option)) {
+      options[option] = true;
+    } else {
+      console.log(`Warning: option ${option} not currently supported`);
     }
   });
 
