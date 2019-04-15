@@ -664,7 +664,7 @@ nassh.CommandInstance.parseDestination = function(destination) {
   }
   rv.nasshOptions = nasshOptions;
 
-  rv.nasshUserOptions = rv['nassh-ssh-args'];
+  rv.nasshArgs = rv['nassh-args'];
 
   // If the fingerprint is set, maybe add it to the known keys list.
 
@@ -850,10 +850,10 @@ nassh.CommandInstance.prototype.connectTo = function(params) {
     return;
   }
 
-  let userOptions = {};
+  let nasshOptions = {};
   try {
-    userOptions = nassh.CommandInstance.tokenizeOptions(
-        params.nasshUserOptions, params.hostname);
+    nasshOptions = nassh.CommandInstance.tokenizeOptions(
+        params.nasshArgs, params.hostname);
   } catch (e) {
     this.io.println(nassh.msg('NASSH_OPTIONS_ERROR', [e]));
     this.exit(nassh.CommandInstance.EXIT_INTERNAL_ERROR, true);
@@ -862,11 +862,11 @@ nassh.CommandInstance.prototype.connectTo = function(params) {
 
   // Merge options from the ssh:// URI that we believe are safe.
   const safeNasshOptions = new Set([
-    '--config', '--proxy-mode', '--proxy-host', '--proxy-port',
+    '--config', '--proxy-mode', '--proxy-host', '--proxy-port', '--ssh-agent',
   ]);
-  Object.keys(userOptions).forEach((option) => {
+  Object.keys(nasshOptions).forEach((option) => {
     if (safeNasshOptions.has(option)) {
-      options[option] = userOptions[option];
+      options[option] = nasshOptions[option];
     } else {
       console.warning(`Warning: option ${option} not currently supported`);
     }
