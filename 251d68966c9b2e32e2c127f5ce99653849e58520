@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35202776_525debcc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-19T15:55:35Z",
+      "side": 1,
+      "message": "please fix your ~/.gitconfig settings to set your name correctly\n\nhttps://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup",
+      "revId": "251d68966c9b2e32e2c127f5ce99653849e58520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
