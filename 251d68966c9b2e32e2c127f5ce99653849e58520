@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2436ef8_ba014e5b",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-22T22:45:25Z",
+      "side": 0,
+      "message": "how about we keep the plumbing even if we don\u0027t use it later ?\n\n rv.sshUserOptions \u003d ...",
+      "revId": "251d68966c9b2e32e2c127f5ce99653849e58520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01a9d67c_b4443773",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-22T22:45:25Z",
+      "side": 0,
+      "message": "i don\u0027t think you need to rename these tests at all.  they should still pass right ?",
+      "revId": "251d68966c9b2e32e2c127f5ce99653849e58520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
