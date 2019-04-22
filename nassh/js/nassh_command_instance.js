@@ -664,8 +664,8 @@ nassh.CommandInstance.parseDestination = function(destination) {
   }
   rv.nasshOptions = nasshOptions;
 
-  rv.nasshUserOptions = rv['nassh-ssh-args'];
-  rv.nasshArgs = rv['nassh-args'];
+  rv.nasshSshUserOptions = rv['nassh-ssh-args'];
+  rv.nasshUserOptions = rv['nassh-args'];
 
   // If the fingerprint is set, maybe add it to the known keys list.
 
@@ -854,7 +854,7 @@ nassh.CommandInstance.prototype.connectTo = function(params) {
   let userOptions = {};
   try {
     userOptions = nassh.CommandInstance.tokenizeOptions(
-        params.nasshUserOptions, params.hostname);
+        params.nasshSshUserOptions, params.hostname);
   } catch (e) {
     this.io.println(nassh.msg('NASSH_OPTIONS_ERROR', [e]));
     this.exit(nassh.CommandInstance.EXIT_INTERNAL_ERROR, true);
@@ -864,14 +864,14 @@ nassh.CommandInstance.prototype.connectTo = function(params) {
   let nasshOptions = {};
   try {
     nasshOptions = nassh.CommandInstance.tokenizeOptions(
-        params.nasshArgs, params.hostname);
+        params.nasshUserOptions, params.hostname);
   } catch (e) {
     this.io.println(nassh.msg('NASSH_OPTIONS_ERROR', [e]));
     this.exit(nassh.CommandInstance.EXIT_INTERNAL_ERROR, true);
     return;
   }
 
-  const safeNasshArgs = new Set(['-v',]);
+  const safeNasshArgs = new Set(['-v', '-A']);
   Object.keys(nasshOptions).forEach((option) => {
     if (safeNasshArgs.has(option)) {
       options[option] = nasshOptions[option];
