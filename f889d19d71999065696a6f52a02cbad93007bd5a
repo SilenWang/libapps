@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e8b904bd_395d6e7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-23T00:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b498897_3d20474a",
+      "revId": "f889d19d71999065696a6f52a02cbad93007bd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2d0768d_dddcabe0",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 2
