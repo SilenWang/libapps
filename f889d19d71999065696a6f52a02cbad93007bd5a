@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "7fe9ef11_0ea2394d",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-23T00:54:43Z",
+      "side": 1,
+      "message": "Considering both of your comments here I decided to implement both options. That is, keeping the nasshArgs with the rv[\u0027nassh-args\u0027] and also adding nasshUserOptions with rv[\u0027nassh-ssh-args\u0027]",
+      "parentUuid": "a2d0768d_dddcabe0",
+      "revId": "f889d19d71999065696a6f52a02cbad93007bd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42d6c834_6a7f7b93",
         "filename": "nassh/js/nassh_command_instance_tests.js",
         "patchSetId": 2
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "d2730c00_2d625170",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-23T00:54:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42d6c834_6a7f7b93",
+      "revId": "f889d19d71999065696a6f52a02cbad93007bd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08cc7ec5_9c8844c9",
         "filename": "nassh/js/nassh_command_instance_tests.js",
         "patchSetId": 2
@@ -64,6 +100,24 @@
       "writtenOn": "2019-04-22T22:45:25Z",
       "side": 1,
       "message": "did you need to relocate this down here ?  seems like you should leave it where it was above to avoid shuffling.",
+      "revId": "f889d19d71999065696a6f52a02cbad93007bd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96f0deac_afb606a9",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-23T00:54:43Z",
+      "side": 1,
+      "message": "I didn\u0027t relocate this. Is the same code, I only changed \"ssh params\" for \"nassh params\" and \"-nassh-ssh-args\" for \"nassh-args\", but for some reason git got confused about this change and is not recognizing it as a change",
+      "parentUuid": "08cc7ec5_9c8844c9",
       "revId": "f889d19d71999065696a6f52a02cbad93007bd5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

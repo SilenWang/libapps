@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a69329d8_c488da77",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-23T00:54:43Z",
+      "side": 0,
+      "message": "Considering both of your comments here I decided to implement both options. That is, keeping the nasshArgs with the rv[\u0027nassh-args\u0027] and also adding nasshUserOptions with rv[\u0027nassh-ssh-args\u0027]",
+      "parentUuid": "a2436ef8_ba014e5b",
+      "revId": "251d68966c9b2e32e2c127f5ce99653849e58520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "01a9d67c_b4443773",
         "filename": "nassh/js/nassh_command_instance_tests.js",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2019-04-22T22:45:25Z",
       "side": 0,
       "message": "i don\u0027t think you need to rename these tests at all.  they should still pass right ?",
+      "revId": "251d68966c9b2e32e2c127f5ce99653849e58520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7312074a_b421e202",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1338752
+      },
+      "writtenOn": "2019-04-23T00:54:43Z",
+      "side": 0,
+      "message": "Yes, they should still pass but proxy-mode is not supposed to be parsed as nassh-ssh-args but as nassh-args and I though letting it the way it was could be confusing for someone trying to understand how the parameters passing works by looking the tests. With the change I made, passing proxy-mode as nassh-ssh-args will have no efect.",
+      "parentUuid": "01a9d67c_b4443773",
       "revId": "251d68966c9b2e32e2c127f5ce99653849e58520",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
