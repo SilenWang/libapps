@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1e9841a_1993b62a",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-25T00:07:36Z",
+      "side": 1,
+      "message": "this should be safeSshOptions if we follow the naming above\n\nthis also has a typo relative to the code below in that this has a \"i\" in it for some reason",
+      "revId": "601292073aa6efd7911da5a4e9dbf563cf7a5784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

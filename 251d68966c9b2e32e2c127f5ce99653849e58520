@@ -90,6 +90,23 @@
     },
     {
       "key": {
+        "uuid": "85dc8b12_8aecc3fa",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-04-25T00:07:36Z",
+      "side": 0,
+      "message": "this is tokenizing the ssh options, so this should be userSshOptions, and nasshOptions below should be userOptions",
+      "revId": "251d68966c9b2e32e2c127f5ce99653849e58520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "01a9d67c_b4443773",
         "filename": "nassh/js/nassh_command_instance_tests.js",
         "patchSetId": 2
