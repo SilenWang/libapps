@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59e42a86_ce68ca3e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-05-06T10:37:00Z",
+      "side": 1,
+      "message": "\"ENTER\" -\u003e \"Enter key\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 38,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "9d9b33d8f56edc11531f174c1c4e9ec37d252848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b1a8328_b7cd7db6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-05-06T10:37:00Z",
+      "side": 1,
+      "message": "\"Meta-Enter\" and \"Ctrl-Enter\"",
+      "revId": "9d9b33d8f56edc11531f174c1c4e9ec37d252848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4c8891e_cffd13de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-05-06T10:37:00Z",
+      "side": 1,
+      "message": "\"ENTER\" -\u003e \"Ener\"",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "9d9b33d8f56edc11531f174c1c4e9ec37d252848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24fb4014_19e1fc7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-05-06T10:37:00Z",
+      "side": 1,
+      "message": "i think you can move \"applications\" to the previous line ?",
+      "revId": "9d9b33d8f56edc11531f174c1c4e9ec37d252848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd2a7f98_7f193265",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-05-06T10:37:00Z",
+      "side": 1,
+      "message": "\"Secure Shell\"",
+      "range": {
+        "startLine": 18,
+        "startChar": 20,
+        "endLine": 18,
+        "endChar": 31
+      },
+      "revId": "9d9b33d8f56edc11531f174c1c4e9ec37d252848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78b3114d_0517e45e",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-05-06T10:37:00Z",
+      "side": 1,
+      "message": "i think you meant \"Enter\" rather than \"RET\".  \"return\" and \"enter\" are different keys ;).",
+      "range": {
+        "startLine": 287,
+        "startChar": 62,
+        "endLine": 287,
+        "endChar": 65
+      },
+      "revId": "9d9b33d8f56edc11531f174c1c4e9ec37d252848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d408dab4_790bd8a9",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-05-06T10:37:00Z",
+      "side": 1,
+      "message": "use \"Alt-Enter\" style for key presses.  it\u0027s what we\u0027ve been slowly standardizing on in comments \u0026 documentation.",
+      "range": {
+        "startLine": 288,
+        "startChar": 44,
+        "endLine": 288,
+        "endChar": 55
+      },
+      "revId": "9d9b33d8f56edc11531f174c1c4e9ec37d252848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "887abad0_570b58af",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-05-06T10:37:00Z",
+      "side": 1,
+      "message": "RET-\u003eEnter",
+      "range": {
+        "startLine": 289,
+        "startChar": 40,
+        "endLine": 289,
+        "endChar": 43
+      },
+      "revId": "9d9b33d8f56edc11531f174c1c4e9ec37d252848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
