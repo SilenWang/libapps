@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68c7454c_19e36709",
+        "filename": "hterm/js/hterm_scrollport_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-05-24T06:14:28Z",
+      "side": 1,
+      "message": "indent is off -- it should be 2 spaces.  i know existing tests are bad, but we\u0027re trying to avoid it for new code to avoid shuffling when we fix it later.",
+      "revId": "f15a8b28a8e1ff2821b03bf0c035873e579bca0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8167a6f5_20133dc5",
+        "filename": "hterm/js/hterm_scrollport_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-05-24T06:14:28Z",
+      "side": 1,
+      "message": "put parens around (options).  that\u0027s the style i\u0027ve been using in the codebase even for single arg funcs.",
+      "revId": "f15a8b28a8e1ff2821b03bf0c035873e579bca0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
