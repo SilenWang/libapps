@@ -1827,6 +1827,21 @@ hterm.Terminal.prototype.print = function(str) {
   // Basic accessibility output for the screen reader.
   this.accessibilityReader_.announce(str);
 
+  // Get a handle to the current text attributes.  This makes the code below a
+  // little bit easier as we update the fields.
+  const tattrs = this.screen_.textAttributes;
+
+  // Helper to avoid retesting insertMode inside the loop body.  We know it'll
+  // never change while this function executes on all of its data.
+  const outputString =
+      this.options_.insertMode ?
+      this.screen_.insertString.bind(this.screen_) :
+      this.screen_.overwriteString.bind(this.screen_);
+
+  // A bunch of terminal/screen settings are frozen for the life of this call.
+  const screenWidth = this.screenSize.width;
+  const wraparound = this.options_.wraparound;
+
   var startOffset = 0;
 
   var strWidth = lib.wc.strWidth(str);
@@ -1836,7 +1851,7 @@ hterm.Terminal.prototype.print = function(str) {
     strWidth = 1;
 
   while (startOffset < strWidth) {
-    if (this.options_.wraparound && this.screen_.cursorPosition.overflow) {
+    if (wraparound && this.screen_.cursorPosition.overflow) {
       this.screen_.commitLineOverflow();
       this.newLine(true);
     }
@@ -1845,12 +1860,12 @@ hterm.Terminal.prototype.print = function(str) {
     var didOverflow = false;
     var substr;
 
-    if (this.screen_.cursorPosition.column + count >= this.screenSize.width) {
+    if (this.screen_.cursorPosition.column + count >= screenWidth) {
       didOverflow = true;
-      count = this.screenSize.width - this.screen_.cursorPosition.column;
+      count = screenWidth - this.screen_.cursorPosition.column;
     }
 
-    if (didOverflow && !this.options_.wraparound) {
+    if (didOverflow && !wraparound) {
       // If the string overflowed the line but wraparound is off, then the
       // last printed character should be the last of the string.
       // TODO: This will add to our problems with multibyte UTF-16 characters.
@@ -1863,21 +1878,17 @@ hterm.Terminal.prototype.print = function(str) {
 
     var tokens = hterm.TextAttributes.splitWidecharString(substr);
     for (var i = 0; i < tokens.length; i++) {
-      this.screen_.textAttributes.wcNode = tokens[i].wcNode;
-      this.screen_.textAttributes.asciiNode = tokens[i].asciiNode;
+      tattrs.wcNode = tokens[i].wcNode;
+      tattrs.asciiNode = tokens[i].asciiNode;
 
-      if (this.options_.insertMode) {
-        this.screen_.insertString(tokens[i].str, tokens[i].wcStrWidth);
-      } else {
-        this.screen_.overwriteString(tokens[i].str, tokens[i].wcStrWidth);
-      }
-      this.screen_.textAttributes.wcNode = false;
-      this.screen_.textAttributes.asciiNode = true;
+      outputString(tokens[i].str, tokens[i].wcStrWidth);
     }
 
     this.screen_.maybeClipCurrentRow();
     startOffset += count;
   }
+  tattrs.wcNode = false;
+  tattrs.asciiNode = true;
 
   if (this.scrollOnOutput_)
     this.scrollPort_.scrollRowToBottom(this.getRowCount());
