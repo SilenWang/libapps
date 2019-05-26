@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2b143ce_83f6e65d",
+        "filename": "libdot/js/lib_fs_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-05-26T07:57:28Z",
+      "side": 1,
+      "message": "Is there a URL you could add here, to cite for details? Purely FYI for a future reader.",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 34
+      },
+      "revId": "da50c7ae37ed4cb062c02638131d7993583c74b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
