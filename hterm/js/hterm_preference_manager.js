@@ -235,6 +235,14 @@ hterm.PreferenceManager.defaultPreferences = {
       `runtime via terminal escape sequences.`
   ),
 
+  'cursor-shape': hterm.PreferenceManager.definePref_(
+      'Cursor shape',
+      hterm.PreferenceManager.categories.Appearance,
+      'BLOCK', 'string',
+      `Shape of the cursor. BLOCK, BEAM, UNDERLINE. This can be toggled at ` +
+      `runtime via terminal escape sequences.`
+  ),
+
   'cursor-blink-cycle': hterm.PreferenceManager.definePref_(
       'Cursor blink rate',
       hterm.PreferenceManager.categories.Appearance,

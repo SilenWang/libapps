@@ -305,6 +305,10 @@ hterm.Terminal.prototype.setProfile = function(profileId, opt_callback) {
       terminal.setCursorBlink(!!v);
     },
 
+    'cursor-shape': function(v) {
+      terminal.setCursorShape(v);
+    },
+
     'cursor-blink-cycle': function(v) {
         if (v instanceof Array &&
             typeof v[0] == 'number' &&
@@ -2868,10 +2872,9 @@ hterm.Terminal.prototype.restyleCursor_ = function() {
       break;
 
     case hterm.Terminal.cursorShape.UNDERLINE:
-      style.height = this.scrollPort_.characterSize.baseline + 'px';
+      style.height = 'var(--hterm-charsize-height)';
       style.backgroundColor = 'transparent';
       style.borderBottomStyle = 'solid';
-      // correct the size to put it exactly at the baseline
       style.borderLeftStyle = null;
       break;
 
