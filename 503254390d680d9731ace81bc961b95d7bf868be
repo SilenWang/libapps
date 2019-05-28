@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "659af6d0_92a83e5b",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 2874,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-05-28T08:30:21Z",
+      "side": 0,
+      "message": "I couldn\u0027t really work out what baseline was doing, but when I set cursor to UNDERLINE it doesn\u0027t appear on the screen.\n\nIn my terminal, scrollPort_.characterSize.height is 18 (same as --hterm-charsize-height), baseline is 1800.",
+      "revId": "503254390d680d9731ace81bc961b95d7bf868be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
