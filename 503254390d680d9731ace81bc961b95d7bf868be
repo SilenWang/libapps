@@ -16,6 +16,24 @@
       "revId": "503254390d680d9731ace81bc961b95d7bf868be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df8dbfb1_4895f5ea",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 2874,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-05-28T12:58:57Z",
+      "side": 0,
+      "message": "i couldn\u0027t tell you offhand.  looks like this code has been this way since it was first added in Aug 2013.\n\nthe fact that we\u0027re now setting height to the same value for all cases implies we should hoist it out.  and maybe we don\u0027t need to change it at all anymore ?\n\nprob should split this out into a sep CL",
+      "parentUuid": "659af6d0_92a83e5b",
+      "revId": "503254390d680d9731ace81bc961b95d7bf868be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

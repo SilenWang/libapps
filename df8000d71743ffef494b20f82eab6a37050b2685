@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f218a071_c1874130",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-05-28T12:58:57Z",
+      "side": 1,
+      "message": "this should be after \u0027cursor-blink-cycle\u0027",
+      "revId": "df8000d71743ffef494b20f82eab6a37050b2685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49aeab17_8add3687",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-05-28T12:58:57Z",
+      "side": 1,
+      "message": "look at alt-gr-mode above as an example of providing a choice from a list so users don\u0027t have to type in the names",
+      "revId": "df8000d71743ffef494b20f82eab6a37050b2685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
