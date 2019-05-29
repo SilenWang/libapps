@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffa1a0e3_9d1bc1c2",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-05-29T08:02:09Z",
+      "side": 1,
+      "message": "i\u0027ve been trying to use the phrase \"text cursor\" to disambiguate from the mouse cursor.  i think when people see just \"cursor\" it can be confusing which one it\u0027s referring to.",
+      "revId": "851c95b20eacf391081cb8a798984f6b64bddbb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
