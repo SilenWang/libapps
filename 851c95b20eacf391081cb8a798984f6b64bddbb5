@@ -16,6 +16,24 @@
       "revId": "851c95b20eacf391081cb8a798984f6b64bddbb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6996287d_ef0dc127",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-05-29T08:56:17Z",
+      "side": 1,
+      "message": "I agree that \u0027text cursor\u0027 is better.  Updated.",
+      "parentUuid": "ffa1a0e3_9d1bc1c2",
+      "revId": "851c95b20eacf391081cb8a798984f6b64bddbb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
