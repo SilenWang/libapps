@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f88bc44_2b19b67f",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1832,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-05-31T04:55:14Z",
+      "side": 1,
+      "message": "Curious why not textAttrs, which would be more readable...",
+      "range": {
+        "startLine": 1832,
+        "startChar": 8,
+        "endLine": 1832,
+        "endChar": 14
+      },
+      "revId": "b6e3bba959d0c13b9242fad9586c5c5299c496d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
