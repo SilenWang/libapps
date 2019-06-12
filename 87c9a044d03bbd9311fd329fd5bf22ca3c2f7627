@@ -22,6 +22,30 @@
       "revId": "87c9a044d03bbd9311fd329fd5bf22ca3c2f7627",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "573323ca_044e966f",
+        "filename": "libdot/bin/libdot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-06-12T20:16:59Z",
+      "side": 1,
+      "message": "i can merge them ... i can\u0027t think of a scenario where we\u0027d do one but not the other, and if it does come up, can easily split it out later",
+      "parentUuid": "2df780b6_fa513a39",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 0
+      },
+      "revId": "87c9a044d03bbd9311fd329fd5bf22ca3c2f7627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
