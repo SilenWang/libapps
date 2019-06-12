@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2df780b6_fa513a39",
+        "filename": "libdot/bin/libdot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-06-12T19:25:28Z",
+      "side": 1,
+      "message": "These two are not (at least not yet) used separately. Their naming is a little confusing when compared agains the other *_update ones.\n\nMaybe combine into a single one, like setup_node() or prepare_node()? It would be similar to setup_logging()...",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 0
+      },
+      "revId": "87c9a044d03bbd9311fd329fd5bf22ca3c2f7627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
