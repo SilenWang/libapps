@@ -195,7 +195,7 @@ hterm.Terminal = function({profileId, storage} = {}) {
   this.alwaysUseLegacyPasting = false;
 
   this.setProfile(profileId || hterm.Terminal.DEFAULT_PROFILE_ID,
-                  function() { this.onTerminalReady(); }.bind(this));
+                  this.onTerminalReady_.bind(this));
 
   /** @const */
   this.findBar = new hterm.FindBar(this);
@@ -215,6 +215,24 @@ hterm.Terminal.cursorShape = {
   BLOCK: 'BLOCK',
   BEAM: 'BEAM',
   UNDERLINE: 'UNDERLINE',
+};
+
+/**
+ */
+hterm.Terminal.prototype.onTerminalReady_ = function() {
+/*
+  if (this.div_.style.height && this.div_.style.height != '100%') {
+    this.div_.style.height =
+        this.scrollPort_.characterSize.height * this.screenSize.height + 'px';
+    this.div_.style.width =
+        this.scrollPort_.characterSize.width * this.screenSize.width + 'px';
+  }
+*/
+console.log(this.screenSize.width, this.screenSize.height);
+//  this.setWidth(this.screenSize.width);
+//  this.setHeight(this.screenSize.height);
+
+  this.onTerminalReady();
 };
 
 /**

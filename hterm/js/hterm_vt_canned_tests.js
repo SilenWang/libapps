@@ -92,6 +92,7 @@ beforeEach(function(done) {
   this.terminal.vt.allowColumnWidthChanges_ = true;
 
   this.terminal.decorate(div);
+console.log(this.visibleColumnCount, this.visibleRowCount);
   this.terminal.setWidth(this.visibleColumnCount);
   this.terminal.setHeight(this.visibleRowCount);
   this.terminal.onTerminalReady = () => {

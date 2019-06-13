@@ -68,6 +68,8 @@ beforeEach(function(done) {
   this.terminal.setWidth(this.visibleColumnCount);
   this.terminal.setHeight(this.visibleRowCount);
   this.terminal.onTerminalReady = () => {
+  this.terminal.setWidth(this.visibleColumnCount);
+  this.terminal.setHeight(this.visibleRowCount);
     this.terminal.setCursorPosition(0, 0);
     this.terminal.setCursorVisible(true);
     done();
