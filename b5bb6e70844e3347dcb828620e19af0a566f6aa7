@@ -22,6 +22,30 @@
       "revId": "b5bb6e70844e3347dcb828620e19af0a566f6aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f365fc95_8fa21009",
+        "filename": "OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-06-24T23:00:43Z",
+      "side": 1,
+      "message": "ask for forgiveness, not permission.  keeping the *.",
+      "parentUuid": "a15ed1b4_a5065f78",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 1
+      },
+      "revId": "b5bb6e70844e3347dcb828620e19af0a566f6aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
