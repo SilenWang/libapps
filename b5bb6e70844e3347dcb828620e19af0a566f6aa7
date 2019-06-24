@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a15ed1b4_a5065f78",
+        "filename": "OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1301133
+      },
+      "writtenOn": "2019-06-24T21:02:16Z",
+      "side": 1,
+      "message": "Users can bypass OWNERS with `Exempt-From-Owner-Approval:` in the commit message if there\u0027s an emergency. I\u0027d only include this if you\u0027re alright with developers landing changes without your review as part of the normal development process.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 1
+      },
+      "revId": "b5bb6e70844e3347dcb828620e19af0a566f6aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
