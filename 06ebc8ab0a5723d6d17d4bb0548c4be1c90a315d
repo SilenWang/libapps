@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86eb8743_6d43f5fd",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1327553
+      },
+      "writtenOn": "2019-06-25T21:13:23Z",
+      "side": 1,
+      "message": "If the delay here is zero, does it make sense to process synchronously? Or, more generally, if the delay given is less than the delay left, should the delay be shortened?",
+      "revId": "06ebc8ab0a5723d6d17d4bb0548c4be1c90a315d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
