@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c374300d_27153bdb",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-07-03T11:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ba8ddc3_6f560c67",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94637254_cd78975f",
         "filename": "nassh/bin/mkdeps",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2019-07-03T09:56:12Z",
       "side": 1,
       "message": "use libdot.run instead.  it provides automatic logging of commands it runs.",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8f941bc_e7df6632",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-07-03T11:39:08Z",
+      "side": 1,
+      "message": "Done, but this required a small tweak to libdot.run to make it return the subprocess.run result. Is that okay?",
+      "parentUuid": "94637254_cd78975f",
       "revId": "584caff78c8f12596516289e32cf2329560e0518",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c494bcbd_a7828d9e",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-07-03T11:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "700a80c7_a4abe8d0",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ef925df_b2f3dc10",
         "filename": "nassh/bin/mkdeps",
         "patchSetId": 7
@@ -67,6 +121,24 @@
       "revId": "584caff78c8f12596516289e32cf2329560e0518",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c6cd6d9_8c1d9073",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-07-03T11:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ef925df_b2f3dc10",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "46b525fe_ea8fea5e",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-07-03T11:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f72a0af6_d21acae4",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1664405_50d54fb0",
         "filename": "nassh/bin/mkdeps",
         "patchSetId": 7
@@ -101,6 +191,24 @@
       "revId": "584caff78c8f12596516289e32cf2329560e0518",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9b68712_124d601f",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-07-03T11:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1664405_50d54fb0",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "4918fa60_9b8a828a",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-07-03T11:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "032dc5ae_900489e1",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24731519_e843d86f",
         "filename": "nassh/bin/mkdeps",
         "patchSetId": 7
@@ -135,6 +261,24 @@
       "revId": "584caff78c8f12596516289e32cf2329560e0518",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5b9d3f2_f13f22e4",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-07-03T11:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24731519_e843d86f",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "2d2d9473_af9fdb84",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-07-03T11:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6228062_4996d702",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "032ea4cc_9c99ff29",
         "filename": "nassh/bin/mkdeps",
         "patchSetId": 7
@@ -169,6 +331,24 @@
       "revId": "584caff78c8f12596516289e32cf2329560e0518",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c564dafc_210298a5",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-07-03T11:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "032ea4cc_9c99ff29",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "1a92ba01_803c66d9",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-07-03T11:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a52f2cff_44fa16a0",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b348f3ae_ce13994f",
         "filename": "nassh/bin/mkdeps",
         "patchSetId": 7
@@ -203,6 +401,24 @@
       "revId": "584caff78c8f12596516289e32cf2329560e0518",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21e64221_83a5c990",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-07-03T11:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b348f3ae_ce13994f",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "e1d91143_48d4062a",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-07-03T11:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a5c8d6f_acfb938e",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8e0b1d2_ecfc33ce",
         "filename": "nassh/bin/mkdeps",
         "patchSetId": 7
@@ -240,6 +474,24 @@
     },
     {
       "key": {
+        "uuid": "8c146367_238b091a",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-07-03T11:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8e0b1d2_ecfc33ce",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90159137_cca3635f",
         "filename": "nassh/bin/mkdeps",
         "patchSetId": 7
@@ -254,6 +506,24 @@
       "revId": "584caff78c8f12596516289e32cf2329560e0518",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d182b44_eea579e7",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-07-03T11:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90159137_cca3635f",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
