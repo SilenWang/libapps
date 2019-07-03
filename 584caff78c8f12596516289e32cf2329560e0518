@@ -1,0 +1,259 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ba8ddc3_6f560c67",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-07-03T09:56:12Z",
+      "side": 1,
+      "message": "unless we have a good reason, we avoid importing parts of modules\n\n import html\n ...\n html.escape(...)",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94637254_cd78975f",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-07-03T09:56:12Z",
+      "side": 1,
+      "message": "use libdot.run instead.  it provides automatic logging of commands it runs.",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "700a80c7_a4abe8d0",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-07-03T09:56:12Z",
+      "side": 1,
+      "message": "two blank lines",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ef925df_b2f3dc10",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-07-03T09:56:12Z",
+      "side": 1,
+      "message": "could you use bytes ?\n\n if b\u0027Found error\u0027 in ret.stderr:",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f72a0af6_d21acae4",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-07-03T09:56:12Z",
+      "side": 1,
+      "message": "call libdot.node_and_npm_setup() in the main func and these tools should then be in $PATH",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1664405_50d54fb0",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-07-03T09:56:12Z",
+      "side": 1,
+      "message": "decode as utf-8",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "032dc5ae_900489e1",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-07-03T09:56:12Z",
+      "side": 1,
+      "message": "use \"fp\" -- \"file\" is a builtin (at least in Python 2)",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24731519_e843d86f",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-07-03T09:56:12Z",
+      "side": 1,
+      "message": "we use |licenses| when referring to func args in the docstring",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6228062_4996d702",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-07-03T09:56:12Z",
+      "side": 1,
+      "message": "rather than inlining this stock content, can we keep this in a template file like nassh/html/licensing.html.in ?  that\u0027ll make it easier to edit, and easier for us to add localization tags later on (which we\u0027ll want to do at some point).\n\nyou can add a marker like %%DATA%% or something so you know where to insert.\n\nwe\u0027ll have to keep the appending logic below here of course.",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "032ea4cc_9c99ff29",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-07-03T09:56:12Z",
+      "side": 1,
+      "message": "stick to % rather than .format\n\nonce we can require Python 3.6, i\u0027d like to move to fsrings ...",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a52f2cff_44fa16a0",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-07-03T09:56:12Z",
+      "side": 1,
+      "message": "specify encoding\u003d\u0027utf-8\u0027 whenever using open.  it prob doesn\u0027t matter for these simple files, but better to be safe.  we\u0027ve seen issues on systems where the default encoding isn\u0027t utf-8 so open ends up reading/writing with a different encoding on us.",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b348f3ae_ce13994f",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-07-03T09:56:12Z",
+      "side": 1,
+      "message": "stick to using the logging module rather than print()",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a5c8d6f_acfb938e",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-07-03T09:56:12Z",
+      "side": 1,
+      "message": "use libdot.symlink as that takes care of existing symlinks (which might happen if the cleanup fails)",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8e0b1d2_ecfc33ce",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-07-03T09:56:12Z",
+      "side": 1,
+      "message": "you can omit nassh.DIR here as it\u0027ll be a relative symlink",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90159137_cca3635f",
+        "filename": "nassh/bin/mkdeps",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-07-03T09:56:12Z",
+      "side": 1,
+      "message": "not likely to be an issue due to how the links are created, but libdot.unlink should be used at least for consistency",
+      "revId": "584caff78c8f12596516289e32cf2329560e0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
