@@ -22,6 +22,7 @@ TEST_PAGE = os.path.join(hterm.DIR, 'html', 'hterm_test.html')
 def main(argv):
     """The main func!"""
     subprocess.check_call([os.path.join(hterm.BIN_DIR, 'mkdist')])
+    libdot.node_and_npm_setup()
     return libdot.html_test_runner_main(argv, 'file://%s' % (TEST_PAGE,))
 
 
