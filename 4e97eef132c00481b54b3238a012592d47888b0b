@@ -87,6 +87,24 @@
       "revId": "4e97eef132c00481b54b3238a012592d47888b0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f829e7a_aec0a9fb",
+        "filename": "package.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-07-04T05:51:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59da4010_10c6fdaf",
+      "revId": "4e97eef132c00481b54b3238a012592d47888b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
