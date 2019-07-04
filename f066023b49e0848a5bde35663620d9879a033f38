@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "213b5fc2_15ddf797",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-07-04T07:12:02Z",
+      "side": 1,
+      "message": "https://\n\nshould update all the NIST gov links below too",
+      "revId": "f066023b49e0848a5bde35663620d9879a033f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
