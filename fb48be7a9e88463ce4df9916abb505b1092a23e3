@@ -87,6 +87,24 @@
       "revId": "fb48be7a9e88463ce4df9916abb505b1092a23e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edf067ab_7041d8f4",
+        "filename": "nassh/rollup.config.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2019-07-05T18:50:40Z",
+      "side": 1,
+      "message": "In that case I think the issue is caused by mode shipping with its own punycode module: https://nodejs.org/api/punycode.html\nSo this seams to be about node builtins, not browser or rollup builtins.",
+      "parentUuid": "0b50facf_874420f3",
+      "revId": "fb48be7a9e88463ce4df9916abb505b1092a23e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
