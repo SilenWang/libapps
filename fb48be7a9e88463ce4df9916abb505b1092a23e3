@@ -69,6 +69,24 @@
       "revId": "fb48be7a9e88463ce4df9916abb505b1092a23e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b50facf_874420f3",
+        "filename": "nassh/rollup.config.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-07-05T18:29:11Z",
+      "side": 1,
+      "message": "tbh, i have no idea either :).  here\u0027s what i see after adding punycode to the shim file:\n\njs/nassh_deps_rollup_shim.js → js/nassh_deps.rollup.js...\n(!) Plugin node-resolve: preferring built-in module \u0027punycode\u0027 over local alternative at \u0027/usr/local/src/chrome-ext/apps/libapps/node_modules/punycode/punycode.es6.js\u0027, pass \u0027preferBuiltins: false\u0027 to disable this behavior or \u0027preferBuiltins: true\u0027 to disable this warning\n(!) Unresolved dependencies\nhttps://rollupjs.org/guide/en/#warning-treating-module-as-external-dependency\npunycode (imported by js/nassh_deps_rollup_shim.js)\n\nand the generated rollup file doesn\u0027t have punycode in there.  if i set this option to false as it says, then punycode is included and everything works.\n\nthe docs on the option are pretty thin:\nhttps://github.com/rollup/rollup-plugin-node-resolve\n\n      // whether to prefer built-in modules (e.g. `fs`, `path`) or\n      // local ones with the same names\n      preferBuiltins: false,  // Default: true",
+      "parentUuid": "f9db6b71_e4a71e67",
+      "revId": "fb48be7a9e88463ce4df9916abb505b1092a23e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
