@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6aff9187_9a352d93",
+        "filename": "nassh/js/nassh_deps_rollup_shim.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-07-05T06:25:37Z",
+      "side": 1,
+      "message": "i guess the reason you don\u0027t import everything is that terser is able to strip out all the unused code ?  it makes managing these deps a little more work (we explicitly list the funcs we use), but that\u0027s prob worth the savings in not shipping those unused funcs.",
+      "revId": "fb48be7a9e88463ce4df9916abb505b1092a23e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f038a86b_0ab4f7e7",
+        "filename": "nassh/rollup.config.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-07-05T06:25:37Z",
+      "side": 1,
+      "message": "we should set preferBuiltins:false here.  i experimented with rolling punycode (instead of our manual import via libdot that we have today) and that doesn\u0027t work w/out that setting.",
+      "revId": "fb48be7a9e88463ce4df9916abb505b1092a23e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
