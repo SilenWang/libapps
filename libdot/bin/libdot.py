@@ -61,7 +61,7 @@ def html_test_runner_parser():
     return parser
 
 
-def html_test_runner_main(argv, path):
+def html_test_runner_main(argv, path, serve=False):
     """Open the test page at |path|."""
     parser = html_test_runner_parser()
     opts = parser.parse_args(argv)
@@ -92,10 +92,24 @@ def html_test_runner_main(argv, path):
         else:
             parser.error('Could not find a browser; please use --browser.')
 
+    # Kick off server if needed.
+    if serve:
+        server = subprocess.Popen(['http-server', '-a', 'localhost', '-c-1',
+                                   '--cors'],
+                                  cwd=LIBAPPS_DIR)
+        path = 'http://localhost:8080/%s' % path
+
     # Kick off test runner in the background so we exit.
     logging.info('Running tests against browser "%s".', browser)
     logging.info('Tests page: %s', path)
     subprocess.Popen([browser, '--user-data-dir=%s' % (profile_dir,), path])
+
+    # Wait for the server if it exists.
+    if serve:
+        try:
+            server.wait()
+        except KeyboardInterrupt:
+            pass
 
 
 def touch(path):
