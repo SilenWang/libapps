@@ -35,7 +35,7 @@ nassh.GoogleRelay.prototype.cookieServerPattern = function() {
       '?ext=%encodeURIComponent(return_to)' +
       '&path=html/nassh_google_relay.html';
   if (this.relayProtocol == 'v2') {
-    template += '&version=2&method=js-redirect';
+    template += '&version=2&method=direct';
   }
   return template;
 };
@@ -56,7 +56,7 @@ nassh.GoogleRelay.prototype.redirect = function(opt_resumePath) {
   // proxy page.
   this.storage.setItem('googleRelay.resumePath', resumePath);
 
-  this.location.href = lib.f.replaceVars(
+  const uri = lib.f.replaceVars(
     this.cookieServerPattern(),
     { host: this.proxyHost,
       port: this.proxyPort,
@@ -65,6 +65,37 @@ nassh.GoogleRelay.prototype.redirect = function(opt_resumePath) {
       // host out of the reply.  From there we continue on to the resumePath.
       return_to:  this.location.host
     });
+
+if (true) {
+  const req = new XMLHttpRequest();
+
+  const onError = () => {
+    console.error('Failed to get session id:', req);
+  };
+
+  const onReady = () => {
+    if (req.readyState != XMLHttpRequest.DONE)
+      return;
+
+    if (req.status != 200)
+      return onError();
+
+    console.log('ready!', req);
+  };
+
+  req.open('GET', uri, true);
+  req.withCredentials = true;  // We need to see cookies for /proxy.
+  req.onabort = req.ontimeout =
+      req.onerror = onError;
+  req.onloadend = onReady;
+  req.send();
+} else {
+  const req = new Request(uri);
+  return fetch(req, {mode: 'no-cors', headers: {'Origin': 'chrome-extension://okddffdblfhhnmhodogpojmfkjmhinfp', 'X-Test': 'yes'}})
+    .then((response) => {
+      console.log(response);
+    });
+}
 };
 
 /**
