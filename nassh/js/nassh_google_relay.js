@@ -82,12 +82,14 @@ nassh.GoogleRelay.prototype.redirect = function(resumePath) {
   // Since the proxy settings are coming from the user, make sure we catch bad
   // values (hostnames/etc...) directly.
   try {
-    this.location.href = uri;
+    new URL(uri);
   } catch(e) {
     this.io.println(e);
+    this.io.println(uri);
     return false;
   }
 
+  this.location.href = uri;
   return true;
 };
 

@@ -16,7 +16,7 @@ See the [Options] document for those details.
 
 [TOC]
 
-## Corp Relay
+## Corp Relay {#corp-relay}
 
 This uses the id `corp-relay@google.com` (e.g. when using `--proxy-mode=`).
 
@@ -298,13 +298,41 @@ All other HTTP errors are ignored.
 Data will continue to be sent via new `/write` requests until [HTTP 410] is
 returned.
 
+## SSH Relay v4
+
+This uses the id `corp-relay-v4@google.com` (e.g. when using `--proxy-mode=`).
+
+The main implementation for this can be found in [nassh_relay_corpv4.js] with
+supporting stream logic in [nassh_stream_relay_corpv4.js].
+
+Googlers can access the internal design doc at [go/ssh-relay-protocol-4].
+
+### Elevator Pitch
+
+The selling points for this protocol over the older [Corp Relay]:
+
+*   Support for resuming connections even when your IP changes.
+*   Support for passing error messages back to the client.
+
+### Protocol Overview
+
+The API endpoints have been chosen such that they can be implemented by the same
+service as the older [Corp Relay].
+
+*  `/v4/connect?host=HOST&port=PORT`
+*  `/v4/reconnect?sid=SID&ack=ACK`
+
 ## SSH-FE
 
 This uses the id `ssh-fe@google.com` (e.g. when using `--proxy-mode=`).
 
+The main implementation for this can be found in [nassh_relay_sshfe.js] with
+supporting stream logic in [nassh_stream_relay_sshfe.js].
+
 TODO
 
 
+[Corp Relay]: #corp-relay
 [method field]: #corp-relay-method
 [/connect]: #corp-relay-connect
 [/cookie]: #corp-relay-cookie
@@ -326,7 +354,11 @@ TODO
 [XHR]: https://en.wikipedia.org/wiki/XMLHttpRequest
 [XSSI header]: https://security.stackexchange.com/questions/110539/
 
+[go/ssh-relay-protocol-4]: https://goto.google.com/ssh-relay-protocol-4
+
 [FAQ]: ./FAQ.md
 [nassh_google_relay.js]: ../js/nassh_google_relay.js
+[nassh_relay_sshfe.js]: ../js/nassh_relay_sshfe.js
 [nassh_stream_google_relay.js]: ../js/nassh_stream_google_relay.js
+[nassh_stream_relay_sshfe.js]: ../js/nassh_stream_relay_sshfe.js
 [Options]: ./options.md
