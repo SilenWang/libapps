@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b024b91_54646d48",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-07-16T23:49:35Z",
+      "side": 1,
+      "message": "I prefer to pass e into console.error since you often get more info than just a string.  Given that we are just ignoring this error, I guess it doesn\u0027t matter so much - up to you.\n\n  console.error(`Unable to register \u0027${proto}\u0027 handler`, e);",
+      "revId": "53d648846823699d4e1e38221a14bb9c553d52c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
