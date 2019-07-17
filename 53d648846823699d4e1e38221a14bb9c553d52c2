@@ -16,6 +16,24 @@
       "revId": "53d648846823699d4e1e38221a14bb9c553d52c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb7ece6b_523635bd",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-07-17T05:20:37Z",
+      "side": 1,
+      "message": "i don\u0027t feel strongly either way, so moved out",
+      "parentUuid": "1b024b91_54646d48",
+      "revId": "53d648846823699d4e1e38221a14bb9c553d52c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
