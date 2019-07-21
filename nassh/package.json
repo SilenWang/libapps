@@ -26,7 +26,7 @@
   "scripts": {
     "prepare": "./bin/mkdeps",
     "start": "http-server -a localhost -c-1 --cors ..",
-    "test": "./bin/load_tests"
+    "test": "../libdot/bin/headless-chrome -f http://localhost:8080/nassh/html/nassh_test.html"
   },
   "devDependencies": {
     "chai": "~4",
@@ -35,6 +35,7 @@
     "http-server": "~0",
     "license-checker": "~25",
     "mocha": "~6",
+    "mocha-headless-chrome": "~2",
     "rollup": ">=1.16",
     "rollup-plugin-node-resolve": ">=5",
     "rollup-plugin-terser": ">=5",
