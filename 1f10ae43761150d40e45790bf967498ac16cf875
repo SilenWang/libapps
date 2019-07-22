@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "07b45b78_2d00748c",
+        "filename": "libdot/bin/headless-chrome",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-07-22T13:21:40Z",
+      "side": 1,
+      "message": "our linter/style guide says to always use this\n\nwe might reconsider as we formalize our Python3 migration, but for now, this is the same as the rest of the codebase",
+      "parentUuid": "2ef44593_9b4ccc4e",
+      "revId": "1f10ae43761150d40e45790bf967498ac16cf875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83d3bc7f_982f5deb",
         "filename": "libdot/bin/libdot.py",
         "patchSetId": 3
@@ -50,6 +68,24 @@
       "revId": "1f10ae43761150d40e45790bf967498ac16cf875",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05229e41_06f6cfcd",
+        "filename": "nassh/package.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-07-22T13:21:40Z",
+      "side": 1,
+      "message": "i had been trying to write package.json files so they were independent of libdot, but i\u0027ve already failed at that, so i guess we should go all in until i can figure out a comprehensive solution\n\nmaybe i can make the bin/nassh.py code probe node_modules/ for a libdot dir and use that automatically",
+      "parentUuid": "1db5c611_f2d798f2",
+      "revId": "1f10ae43761150d40e45790bf967498ac16cf875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
