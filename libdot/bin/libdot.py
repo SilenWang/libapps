@@ -203,8 +203,11 @@ def node_and_npm_setup():
     # We have to update modules first as it'll nuke the dir node lives under.
     node.modules_update()
     node.update()
+    node_env_setup()
 
-    # Make sure our tools show up first in $PATH to override the system.
+
+def node_env_setup():
+    """Add node/npm to the start of $PATH to override the system."""
     path = os.getenv('PATH')
     os.environ['PATH'] = '%s:%s' % (node.NODE_BIN_DIR, path)
 
