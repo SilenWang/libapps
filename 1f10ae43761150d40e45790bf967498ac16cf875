@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ef44593_9b4ccc4e",
+        "filename": "libdot/bin/headless-chrome",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-07-22T05:28:22Z",
+      "side": 1,
+      "message": "print isn\u0027t called",
+      "revId": "1f10ae43761150d40e45790bf967498ac16cf875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83d3bc7f_982f5deb",
+        "filename": "libdot/bin/libdot.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-07-22T05:28:22Z",
+      "side": 1,
+      "message": "Comment doesn\u0027t apply so much now",
+      "revId": "1f10ae43761150d40e45790bf967498ac16cf875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
