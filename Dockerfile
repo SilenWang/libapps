@@ -20,4 +20,4 @@ RUN apt-get --assume-yes install \
 RUN git config --system user.email "secureshelldummyemail@google.com"
 RUN git config --system user.name "Secure Shell Dummy Name"
 
-CMD /ssh_client/build.sh
+CMD /kokoro/build
