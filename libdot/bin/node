@@ -10,6 +10,7 @@ from __future__ import print_function
 
 import glob
 import os
+import platform
 import shutil
 import sys
 
@@ -52,7 +53,7 @@ NODE_DIR = os.path.join(NODE_MODULES_DIR, '.node')
 
 def update():
     """Download & update our copy of node."""
-    osname = os.uname().sysname
+    osname = platform.system()
     if osname == 'Linux':
         node_hash = NODE_LINUX_HASH
     elif osname == 'Darwin':
