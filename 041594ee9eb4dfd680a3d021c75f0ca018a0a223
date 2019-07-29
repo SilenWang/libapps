@@ -22,6 +22,30 @@
       "revId": "041594ee9eb4dfd680a3d021c75f0ca018a0a223",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8826173_42c33848",
+        "filename": "kokoro/build",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-07-29T18:43:32Z",
+      "side": 1,
+      "message": "for now, yes.  i want to cut over kokoro maintaining the status quo before flipping on tests (which we haven\u0027t had before).  i can pull out the test code entirely if you prefer ... i was def being lazy here.",
+      "parentUuid": "386a9db9_31053c69",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 11
+      },
+      "revId": "041594ee9eb4dfd680a3d021c75f0ca018a0a223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
