@@ -186,7 +186,9 @@ def unpack(archive, cwd=None):
     if cwd is None:
         cwd = os.getcwd()
     logging.info('Unpacking %s', os.path.basename(archive))
-    run(['tar', '-xf', archive], cwd=cwd)
+    # We use relpath here to help out tar on platforms where it doesn't like
+    # paths with colons in them (e.g. Windows).
+    run(['tar', '-xf', os.path.relpath(archive, cwd)], cwd=cwd)
 
 
 def fetch(uri, output):
@@ -296,7 +298,7 @@ def node_update():
         os.makedirs(NODE_DIR, exist_ok=True)
 
         # Download & unpack the archive.
-        uri = os.path.join(NODE_BASE_URI, NODE_VER, node_hash)
+        uri = '/'.join((NODE_BASE_URI, NODE_VER, node_hash))
         output = os.path.join(NODE_DIR, node_hash)
         fetch(uri, output)
         unpack(output, cwd=NODE_DIR)
@@ -334,7 +336,7 @@ def node_modules_update():
     if not os.path.exists(hash_file):
         # Download & unpack the archive.
         tar = 'node_modules-%s.tar.xz' % (NODE_MODULES_HASH,)
-        uri = os.path.join(NODE_MODULES_BASE_URI, tar)
+        uri = '/'.join((NODE_MODULES_BASE_URI, tar))
         output = os.path.join(LIBAPPS_DIR, tar)
         fetch(uri, output)
         unpack(output, cwd=LIBAPPS_DIR)
