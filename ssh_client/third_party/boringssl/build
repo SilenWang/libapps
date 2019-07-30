@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+# Copyright 2018 The Chromium OS Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+"""Build openssl package."""
+
+from __future__ import print_function
+
+import glob
+import logging
+import os
+import sys
+
+FILESDIR = os.path.dirname(os.path.realpath(__file__))
+sys.path.insert(0, os.path.join(FILESDIR, '..', '..', 'bin'))
+
+import ssh_client  # pylint: disable=wrong-import-position
+
+
+ARCHIVES = ('%(p)s.tar.xz',)
+PATCHES = (
+#    'nacl.patch',
+)
+S = '%(workdir)s'
+
+
+def src_configure(metadata):
+    """Configure the source."""
+    if os.path.exists(os.path.join(metadata['S'], 'Makefile')):
+        return
+
+    build_dir = os.path.join(metadata['S'], 'build')
+    os.makedirs(build_dir, exist_ok=True)
+    env = ssh_client.pnacl_env()
+    env['CFLAGS'] = '-std=c11 -O2'
+    env['CXXFLAGS'] = '-std=c++11 -O2'
+    ssh_client.run(['cmake',
+'-DCMAKE_TOOLCHAIN_FILE=%s' % (os.path.join(ssh_client.DIR, 'cmake.toolchain'),),
+'-DCMAKE_C_COMPILER=%s' % (env['CC'],),
+'-DCMAKE_CXX_COMPILER=%s' % (env['CXX'],),
+'-DCMAKE_LINKER=%s' % (env['CC'],),
+'-DCMAKE_AR=%s' % (env['AR'],),
+'-DCMAKE_RANLIB=%s' % (env['RANLIB'],),
+'-DOPENSSL_NO_ASM=on', '-DBUILD_SHARED_LIBS=off', metadata['S']], cwd=build_dir, env=env)
+
+
+def src_compile(metadata):
+    """Compile the source."""
+    build_dir = os.path.join(metadata['S'], 'build')
+    ssh_client.emake('-C', 'crypto', 'crypto', cwd=build_dir)
+    ssh_client.emake('-C', 'ssl', 'ssl', cwd=build_dir)
+
+
+def src_install(metadata):
+    """Install the package."""
+    build_dir = os.path.join(metadata['S'], 'build')
+    env = ssh_client.pnacl_env()
+
+    ssh_client.copy(os.path.join(build_dir, 'crypto', 'libcrypto.a'),
+                    os.path.join(env['SYSROOT_LIBDIR'], 'libcrypto.a'))
+    ssh_client.copy(os.path.join(build_dir, 'ssl', 'libssl.a'),
+                    os.path.join(env['SYSROOT_LIBDIR'], 'libssl.a'))
+
+    srcdir = os.path.join(metadata['S'], 'include', 'openssl')
+    dstdir = os.path.join(env['SYSROOT_INCDIR'], 'openssl')
+    os.makedirs(dstdir, exist_ok=True)
+    for header in os.listdir(srcdir):
+        ssh_client.copy(os.path.join(srcdir, header),
+                        os.path.join(dstdir, header))
+
+
+ssh_client.build_package(sys.modules[__name__])

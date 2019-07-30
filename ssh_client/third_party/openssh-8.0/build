@@ -31,7 +31,7 @@ def src_configure(metadata):
 
     env = ssh_client.pnacl_env()
 
-    EXTRA_LIBS = ['-lcrypto']
+    EXTRA_LIBS = ['-lcrypto', '-lpthread']
     EXTRA_CFLAGS = [
         '-DHAVE_SIGACTION',
         '-DHAVE_TRUNCATE',

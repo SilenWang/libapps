@@ -1,0 +1,14 @@
+name: "boringssl"
+description: "general-purpose cryptography library"
+
+third_party {
+  url {
+    type: HOMEPAGE
+    value: "https://boringssl.googlesource.com/boringssl/"
+  }
+  version: "3538"
+  last_upgrade_date { year: 2018 month: 8 day: 23 }
+
+  local_modifications:
+      "See the patches in this directory for more details."
+}
