@@ -10,6 +10,7 @@ from __future__ import print_function
 
 import argparse
 import glob
+import logging
 import os
 import shutil
 import sys
@@ -44,13 +45,21 @@ def build():
 
 def test():
     """Test the various components."""
+    errors = False
     for pkg in ('libdot', 'hterm', 'nassh'):
         pkg_dir = os.path.join(kokoro.LIBAPPS_DIR, pkg)
         if os.path.exists(os.path.join(pkg_dir, 'package.json')):
-            cmd = ['npm', 'test']
+            cmd = ['npm', 'test', '--', '--no-sandbox']
         else:
-            cmd = ['./bin/load_tests']
-        libdot.run(cmd, cwd=pkg_dir)
+            cmd = ['./bin/load_tests', '--no-sandbox']
+        result = libdot.run(cmd, check=False, cwd=pkg_dir)
+        if result.returncode:
+            logging.error('%s test suite exited %i', pkg, result.returncode)
+            errors = True
+
+    # Run all the unittests before aborting.
+    if errors:
+        sys.exit(1)
 
 
 def get_parser():
@@ -66,9 +75,10 @@ def main(argv):
     parser = get_parser()
     opts = parser.parse_args(argv)
     libdot.setup_logging(debug=opts.debug)
+    libdot.node_and_npm_setup()
 
     build()
-    #test()
+    test()
 
 
 if __name__ == '__main__':
