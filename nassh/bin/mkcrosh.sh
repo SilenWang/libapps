@@ -43,11 +43,19 @@ cat <<EOF >./dist/zip/tmp/crosh.json
   "version": "0"
 }
 EOF
-rm -f ./dist/zip/crosh-0.zip
+
+CROSH_ZIPFILE=./dist/zip/crosh-0.zip
+rm -f ${CROSH_ZIPFILE} 
+
 mkzip.sh \
   --nopromote_channel \
   -s "." -w ./dist/zip/ -m "./dist/zip/tmp/crosh.json"
 rm ./dist/zip/tmp/crosh.json
+
+# Add chrome://terminal pwa.html and terminal_pwa_manifest.json
+TERMINAL_DIR="$(dirname -- "$0")/../../terminal"
+zip -rj ${CROSH_ZIPFILE} ${TERMINAL_DIR}/pwa.html
+zip -rj ${CROSH_ZIPFILE} ${TERMINAL_DIR}/terminal_pwa_manifest.json
 
 echo
 echo "HEY!"
