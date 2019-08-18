@@ -238,6 +238,7 @@ function init_from_dir() {
   insist
 
   echo_err "Copying from source: $(get_relative_path "$source")"
+  echo_err "FLAGS_source=$FLAGS_source"
   cd "$FLAGS_source"
 
   set -f  # Disable filename expansion.
