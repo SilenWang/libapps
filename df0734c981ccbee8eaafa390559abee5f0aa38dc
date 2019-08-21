@@ -1,0 +1,180 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73d9ac7d_78169354",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-21T06:04:57Z",
+      "side": 1,
+      "message": "i think \"initial\" makes more sense",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "df0734c981ccbee8eaafa390559abee5f0aa38dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d52cfc6_2e3c166a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-21T06:04:57Z",
+      "side": 1,
+      "message": "there\u0027s an open Bug: or two you could link here isn\u0027t there ?",
+      "revId": "df0734c981ccbee8eaafa390559abee5f0aa38dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d257f764_f8605090",
+        "filename": "nassh/bin/mkcrosh.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-21T06:04:57Z",
+      "side": 1,
+      "message": "quote the path vars",
+      "revId": "df0734c981ccbee8eaafa390559abee5f0aa38dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe925337_b27e5a25",
+        "filename": "nassh/bin/mkcrosh.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-21T06:04:57Z",
+      "side": 1,
+      "message": "i think the -r is meaningless here (and below) since you\u0027re just adding files ?",
+      "revId": "df0734c981ccbee8eaafa390559abee5f0aa38dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c02af676_17797048",
+        "filename": "terminal/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-21T06:04:57Z",
+      "side": 1,
+      "message": "linkify crostini to the containers/vms doc ?",
+      "revId": "df0734c981ccbee8eaafa390559abee5f0aa38dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5717b78_787c52c9",
+        "filename": "terminal/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-21T06:04:57Z",
+      "side": 1,
+      "message": "link at footer is missing",
+      "revId": "df0734c981ccbee8eaafa390559abee5f0aa38dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b81dac3_3532949f",
+        "filename": "terminal/pwa.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-21T06:04:57Z",
+      "side": 1,
+      "message": "\u003c!DOCTYPE html\u003e at the top",
+      "revId": "df0734c981ccbee8eaafa390559abee5f0aa38dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cf04062_0a306f24",
+        "filename": "terminal/pwa.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-21T06:04:57Z",
+      "side": 1,
+      "message": "i\u0027m assuming the manifest takes care of populating \u003ctitle\u003e and all that fun stuff",
+      "revId": "df0734c981ccbee8eaafa390559abee5f0aa38dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4da9e6b7_5d931ed8",
+        "filename": "terminal/pwa.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-21T06:04:57Z",
+      "side": 1,
+      "message": "\u003cmeta charset\u003d\u0027utf-8\u0027/\u003e inside of \u003chead\u003e",
+      "revId": "df0734c981ccbee8eaafa390559abee5f0aa38dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ffc5da3_4e5dd440",
+        "filename": "terminal/pwa.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-21T06:04:57Z",
+      "side": 1,
+      "message": "use single quotes",
+      "revId": "df0734c981ccbee8eaafa390559abee5f0aa38dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
