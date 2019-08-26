@@ -4,9 +4,11 @@
 
 'use strict';
 
-// CSP means that we can't kick off the initialization from the html file,
-// so we do it like this instead.
-window.onload = function() {
+/**
+ * CSP means that we can't kick off the initialization from the html file,
+ * so we do it like this instead.
+ */
+window.addEventListener('DOMContentLoaded', (event) => {
   // TODO(crbug.com/999028): Make sure system web apps are not discarded as
   // part of lifecycle API.  This fix used by crosh and nassh are not
   // guaranteed to be a long term solution.
@@ -14,7 +16,7 @@ window.onload = function() {
     chrome.tabs.update(tab.id, {autoDiscardable: false});
   });
   lib.init(Terminal.init);
-};
+});
 
 /**
  * The Terminal command.
@@ -23,7 +25,7 @@ window.onload = function() {
  * The Terminal command uses the terminalPrivate extension API to create and
  * use the vmshell process on a Chrome OS machine.
  *
- * @param {Object} argv The argument object passed in from the Terminal.
+ * @param {!Object} argv The argument object passed in from the Terminal.
  */
 function Terminal(argv) {
   this.commandName = argv.commandName;
@@ -38,6 +40,8 @@ function Terminal(argv) {
  *
  * This constructs a new Terminal instance and instructs it to run the Terminal
  * command.
+ *
+ * @return {boolean}
  */
 Terminal.init = function() {
   const params = new URLSearchParams(document.location.search);
@@ -142,6 +146,10 @@ Terminal.prototype.run = function() {
       this.commandName, this.argv_.args, pidInit);
 };
 
+/**
+ * @param {!Event} e
+ * @return {string}
+ */
 Terminal.prototype.onBeforeUnload_ = function(e) {
   // Note: This message doesn't seem to be shown by browsers.
   const msg = `Closing this tab will exit ${this.commandName}.`;
@@ -175,8 +183,8 @@ Terminal.prototype.close_ = function() {
 /**
  * Notify process about new terminal size.
  *
- * @param {string|integer} terminal width.
- * @param {string|integer} terminal height.
+ * @param {string|number} width
+ * @param {string|number} height
  */
 Terminal.prototype.onTerminalResize_ = function(width, height) {
   if (this.id_ === null) {
@@ -192,6 +200,8 @@ Terminal.prototype.onTerminalResize_ = function(width, height) {
 
 /**
  * Exit the terminal command.
+ *
+ * @param {number} code
  */
 Terminal.prototype.exit = function(code) {
   this.close_();
