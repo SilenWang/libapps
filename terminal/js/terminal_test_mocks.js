@@ -164,3 +164,12 @@ MockTerminalPrivate.prototype.onTerminalResize = function(
 MockTerminalPrivate.prototype.ackOutput = function(tabId, id) {
   this.notifyObservers_('ackOutput', arguments);
 };
+
+/**
+ * Fired when an opened process writes something to its output. Observing
+ * further process output will be blocked until |ackOutput| for the terminal is
+ * called. Internally, first event argument will be ID of the tab that contains
+ * terminal instance for which this event is intended. This argument will be
+ * stripped before passing the event to the extension.
+ */
+MockTerminalPrivate.prototype.onProcessOutput = new MockEvent();

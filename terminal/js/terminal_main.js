@@ -17,6 +17,8 @@ window.addEventListener('DOMContentLoaded', (event) => {
 
   lib.init(() => {
     window.term_ = terminal.init();
-    window.addEventListener('hashchange', terminal.Menu.onHashChange);
+    window.addEventListener(
+        'hashchange',
+        /** @type {!EventListener} */ (terminal.Menu.onHashChange));
   });
 });
