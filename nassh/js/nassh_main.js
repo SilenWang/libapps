@@ -65,7 +65,7 @@ window.onload = function() {
     const runNassh = function() {
       terminal.setCursorPosition(0, 0);
       terminal.setCursorVisible(true);
-      terminal.runCommandClass(nassh.CommandInstance,
+      terminal.runCommandClass(nassh.CommandInstance, 'nassh',
                                document.location.hash.substr(1));
     };
     terminal.onTerminalReady = function() {
