@@ -14,10 +14,10 @@ describe('terminal_menu_tests.js', () => {
       return;
     }
     return new Promise(resolve => {
-      const listener = () => {
+      const listener = /** @type {!EventListener} */ (() => {
         window.removeEventListener('hashchange', listener);
         resolve();
-      };
+      });
       window.addEventListener('hashchange', listener);
       window.location.hash = hash;
     });
@@ -29,7 +29,9 @@ describe('terminal_menu_tests.js', () => {
     await changeHash('');
 
     // Callback is triggered, even for the same hash repeatedly.
-    window.addEventListener('hashchange', terminal.Menu.onHashChange);
+    window.addEventListener(
+        'hashchange',
+        /** @type {!EventListener} */ (terminal.Menu.onHashChange));
     await changeHash('test');
     assert.equal(callCount, 1);
     await changeHash('test');
@@ -38,7 +40,9 @@ describe('terminal_menu_tests.js', () => {
     assert.equal(callCount, 2);
 
     // Not triggered after uninstall.
-    window.removeEventListener('hashchange', terminal.Menu.onHashChange);
+    window.removeEventListener(
+        'hashchange',
+        /** @type {!EventListener} */ (terminal.Menu.onHashChange));
     await changeHash('test');
     assert.equal(callCount, 2);
   });

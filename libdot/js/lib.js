@@ -71,3 +71,17 @@ lib.init = function(onInit, opt_logFunction) {
 
   setTimeout(initNext, 0);
 };
+
+/**
+ * Verify |condition| is truthy and return |condition| if so, else throw Error.
+ * @template T
+ * @param {T} condition A condition to check for truthiness.
+ * @return {T} A non-null |condition|.
+ * @closurePrimitive {asserts.truthy}
+ */
+lib.assert = function(condition) {
+  if (!condition) {
+    throw new Error('Assertion failed');
+  }
+  return condition;
+};

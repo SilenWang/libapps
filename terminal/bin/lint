@@ -30,12 +30,13 @@ def main(argv):
 
     # We know our tools are first in $PATH now.
     libdot.run(['eslint'] + argv)
-    # TODO(crbug.com/998928): Update checks beyond just 'lintChecks'.
-    # E.g. --jscomp_error=*.
+    externs = glob.glob(os.path.join(libdot.DIR, 'externs', '*'))
+    # All checks except strictMissingRequire.
     libdot.run([
         os.path.join(libdot.BIN_DIR, 'closure-compiler'),
-        '--checks-only', '--jscomp_error=lintChecks',
-        '--language_in=ECMASCRIPT_2018'] + argv)
+        '--checks-only', '--language_in=ECMASCRIPT_2018',
+        '--jscomp_error=*', '--jscomp_off=strictMissingRequire']
+        + ['--externs=%s' % f for f in externs] + argv)
 
 
 if __name__ == '__main__':
