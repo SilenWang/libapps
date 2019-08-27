@@ -8,6 +8,9 @@ module.exports = {
     'browser': true,
     'es6': true
   },
+  'parserOptions': {
+    'ecmaVersion': 2017,
+  },
   'rules': {
     // Enabled checks.
     'no-extra-semi': 'error',

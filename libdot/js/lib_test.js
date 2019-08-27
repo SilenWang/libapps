@@ -15,13 +15,13 @@ mocha.checkLeaks();
 // Add a global shortcut to the assert API.
 const assert = chai.assert;
 
-// Catch any random errors before the test runner runs.
 let earlyError = null;
+/** Catch any random errors before the test runner runs. */
 window.onerror = function() {
   earlyError = Array.from(arguments);
 };
 
-// Run the test framework once everything is finished.
+/** Run the test framework once everything is finished. */
 window.onload = function() {
   lib.init(() => {
     mocha.run();

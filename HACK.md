@@ -61,8 +61,13 @@ You can use [eslint](https://eslint.org/) to quickly check code, or
 [closure compiler](https://developers.google.com/closure/compiler/).
 
 The [bin/lint](./libdot/bin/lint) helper script will run both for you.
+You will need to download the `closure-compiler-yyyymmdd.jar` file and create
+a shell wrapper for `closure-compiler` such as:
 
-The [.eslintrc.js](./.eslintrc.js) is copied from the
+    #!/bin/sh
+    java -jar closure-compiler-v20190819.jar "$@"
+
+The [.eslintrc.js](./.eslintrc.js) is forked from the
 [Chromium project](https://chromium.googlesource.com/chromium/src/+/master/.eslintrc.js).
 
 For build tools writtin in Python, you can use [bin/pylint](./libdot/bin/pylint)
