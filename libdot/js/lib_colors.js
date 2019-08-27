@@ -100,6 +100,8 @@ lib.colors.rgbToX11 = function(value) {
  * These are the most significant bits.
  *
  * Truncate values back down to 24 bit since that's all CSS supports.
+ * @param {string} v
+ * @return {string}
  */
 lib.colors.x11HexToCSS = function(v) {
   if (!v.startsWith('#'))
@@ -138,7 +140,7 @@ lib.colors.x11HexToCSS = function(v) {
  * rgb:hhhh/hhhh/hhhh.  If a component value is less than 4 digits it is
  * padded out to 4, then scaled down to fit in a single byte.
  *
- * @param {string} value The X11 color value to convert.
+ * @param {string} v The X11 color value to convert.
  * @return {string} The CSS color value or null if the value could not be
  *     converted.
  */
@@ -194,9 +196,9 @@ lib.colors.x11ToCSS = function(v) {
  * Arrays are converted in place. If a value cannot be converted, it is
  * replaced with null.
  *
- * @param {string|Array.<string>} A single RGB value or array of RGB values to
- *     convert.
- * @return {string|Array.<string>} The converted value or values.
+ * @param {string|!Array<string>} arg A single RGB value or array of RGB values
+ *     to convert.
+ * @return {string|!Array<string>} The converted value or values.
  */
 lib.colors.hexToRGB = function(arg) {
   var hex16 = lib.colors.re_.hex16;
@@ -236,9 +238,9 @@ lib.colors.hexToRGB = function(arg) {
  * Arrays are converted in place. If a value cannot be converted, it is
  * replaced with null.
  *
- * @param {string|Array.<string>} A single rgb(...) value or array of rgb(...)
- *     values to convert.
- * @return {string|Array.<string>} The converted value or values.
+ * @param {string|!Array<string>} arg A single rgb(...) value or array of
+ *     rgb(...) values to convert.
+ * @return {string|!Array<string>} The converted value or values.
  */
 lib.colors.rgbToHex = function(arg) {
   function convert(rgb) {
@@ -265,6 +267,8 @@ lib.colors.rgbToHex = function(arg) {
  * Take any valid css color definition and turn it into an rgb or rgba value.
  *
  * Returns null if the value could not be normalized.
+ * @param {string} def
+ * @return {string}
  */
 lib.colors.normalizeCSS = function(def) {
   if (def.startsWith('#'))
@@ -278,6 +282,8 @@ lib.colors.normalizeCSS = function(def) {
 
 /**
  * Convert a 3 or 4 element array into an rgba(...) string.
+ * @param {!Array<string>} ary
+ * @return {string}
  */
 lib.colors.arrayToRGBA = function(ary) {
   var alpha = (ary.length > 3) ? ary[3] : 1;
@@ -286,6 +292,9 @@ lib.colors.arrayToRGBA = function(ary) {
 
 /**
  * Overwrite the alpha channel of an rgb/rgba color.
+ * @param {string} rgb
+ * @param {string} alpha
+ * @return {string}
  */
 lib.colors.setAlpha = function(rgb, alpha) {
   var ary = lib.colors.crackRGB(rgb);
@@ -295,6 +304,10 @@ lib.colors.setAlpha = function(rgb, alpha) {
 
 /**
  * Mix a percentage of a tint color into a base color.
+ * @param  {string} base
+ * @param  {string} tint
+ * @param  {number} percent
+ * @return {string}
  */
 lib.colors.mix = function(base, tint, percent) {
   var ary1 = lib.colors.crackRGB(base);
@@ -313,6 +326,8 @@ lib.colors.mix = function(base, tint, percent) {
  *
  * On success, a 4 element array will be returned.  For rgb values, the alpha
  * will be set to 1.
+ * @param {string} color
+ * @return {?Array<string>}
  */
 lib.colors.crackRGB = function(color) {
   if (color.startsWith('rgba')) {
