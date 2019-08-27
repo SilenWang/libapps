@@ -21,6 +21,10 @@ lib.f = {};
  *                       name: "Google+" });
  *
  * Will result in "Hello, Google%2B".
+ *
+ * @param {string} str
+ * @param {!Array<string>} vars
+ * @return {string}
  */
 lib.f.replaceVars = function(str, vars) {
   return str.replace(/%([a-z]*)\(([^\)]+)\)/gi, function(match, fn, varname) {
@@ -60,6 +64,10 @@ lib.f.replaceVars.functions = {
   }
 };
 
+/**
+ * @param {string} path
+ * @return {string}
+ */
 lib.f.getURL = function(path) {
   if (lib.f.getURL.chromeSupported())
     return chrome.runtime.getURL(path);
@@ -67,6 +75,7 @@ lib.f.getURL = function(path) {
   return path;
 };
 
+/** @return {boolean} */
 lib.f.getURL.chromeSupported = function() {
   return window.chrome && chrome.runtime && chrome.runtime.getURL;
 };
@@ -74,9 +83,10 @@ lib.f.getURL.chromeSupported = function() {
 /**
  * Clamp a given integer to a specified range.
  *
- * @param {integer} v The value to be clamped.
- * @param {integer} min The minimum acceptable value.
- * @param {integer} max The maximum acceptable value.
+ * @param {number} v The value to be clamped.
+ * @param {number} min The minimum acceptable value.
+ * @param {number} max The maximum acceptable value.
+ * @return {number}
  */
 lib.f.clamp = function(v, min, max) {
   if (v < min)
@@ -89,8 +99,8 @@ lib.f.clamp = function(v, min, max) {
 /**
  * Left pad a number to a given length with leading zeros.
  *
- * @param {string|integer} number The number to pad.
- * @param {integer} length The desired length.
+ * @param {string|number} number The number to pad.
+ * @param {number} length The desired length.
  * @return {string} The padded number as a string.
  */
 lib.f.zpad = function(number, length) {
@@ -115,6 +125,7 @@ lib.f.zpad = function(number, length) {
  * @param {number=} ignoreFrames How many inner stack frames to ignore.  The
  *     innermost 'getStack' call is always ignored.
  * @param {number=} count How many frames to return.
+ * @return {!Array<string>}
  */
 lib.f.getStack = function(ignoreFrames = 0, count = undefined) {
   const stackArray = (new Error()).stack.split('\n');
@@ -174,7 +185,7 @@ lib.f.randomInt = function(min, max) {
 /**
  * Get the current OS.
  *
- * @return {Promise<string>} A promise that resolves to a constant in
+ * @return {!Promise<string>} A promise that resolves to a constant in
  *     runtime.PlatformOs.
  */
 lib.f.getOs = function() {
@@ -261,7 +272,7 @@ lib.f.lastError = function(defaultMsg = null) {
  * @param {string=} url The URL to point the new window to.
  * @param {string=} name The name of the new window.
  * @param {string=} features The window features to enable.
- * @return {Window} The newly opened window.
+ * @return {!Window} The newly opened window.
  */
 lib.f.openWindow = function(url, name=undefined, features=undefined) {
   // We create the window first without the URL loaded.
