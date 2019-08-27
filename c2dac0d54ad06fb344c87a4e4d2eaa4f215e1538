@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "708cfa8f_5f50b037",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-27T16:59:15Z",
+      "side": 1,
+      "message": "I\u0027ve looked through things a bit more and we have some inconsistency right now.\n\ncrosh is passing an array here |URLSearchParams.getAll()|, and is passing this value into terminalPrivate.openTerminalProcess which expects an array.\n\nnassh is passing a string |document.location.hash.substr(1)| and uses this value for nassh.CommandInstance.prototype.connectToArgString which expects a string.\n\nI think !Array\u003cstring\u003e is the right type to use, so I\u0027ve updated nassh to be compliant.",
+      "parentUuid": "e29b619f_1ec46c53",
+      "revId": "c2dac0d54ad06fb344c87a4e4d2eaa4f215e1538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c695d025_6ee9856c",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "106b5a5f_824b795b",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-27T16:59:15Z",
+      "side": 1,
+      "message": "Done.\n\nOut of curiosity, do we have any formatting scripts as part of this repo?  I can only see the /bin/lint scripts.  I\u0027ll probably start using the chromium \u0027git cl format --js\u0027 on patches.",
+      "parentUuid": "c695d025_6ee9856c",
+      "revId": "c2dac0d54ad06fb344c87a4e4d2eaa4f215e1538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f689b47f_f42cec97",
         "filename": "nassh/js/crosh.js",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "c2dac0d54ad06fb344c87a4e4d2eaa4f215e1538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "913aa7cf_c3b4f661",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-27T16:59:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f689b47f_f42cec97",
+      "revId": "c2dac0d54ad06fb344c87a4e4d2eaa4f215e1538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
