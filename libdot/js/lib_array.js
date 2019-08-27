@@ -38,7 +38,7 @@ lib.array.concatTyped = function(...arrays) {
  * @template ARRAY_LIKE
  * @param {?ARRAY_LIKE} a
  * @param {?ARRAY_LIKE} b
- * @returns {!boolean} true if both arrays are null or they agree entrywise;
+ * @return {boolean} true if both arrays are null or they agree entrywise;
  *     false otherwise.
  */
 lib.array.compare = function(a, b) {
