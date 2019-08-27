@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e29b619f_1ec46c53",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-27T06:49:41Z",
+      "side": 1,
+      "message": "i think you\u0027re saying it\u0027s optional ?  if so we should write \"string\u003d\" instead.\n\nand prob should adapt the API below to use argString\u003d\u0027\u0027 and drop the || \u0027\u0027 logic.",
+      "revId": "c2dac0d54ad06fb344c87a4e4d2eaa4f215e1538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c695d025_6ee9856c",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-27T06:49:41Z",
+      "side": 1,
+      "message": "line is too long now -- needs wrapping",
+      "revId": "c2dac0d54ad06fb344c87a4e4d2eaa4f215e1538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f689b47f_f42cec97",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-27T06:49:41Z",
+      "side": 1,
+      "message": "couldn\u0027t you merge this with above ?\n\n const commandName \u003d params.get(\u0027command\u0027) || \u0027crosh\u0027;",
+      "revId": "c2dac0d54ad06fb344c87a4e4d2eaa4f215e1538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
