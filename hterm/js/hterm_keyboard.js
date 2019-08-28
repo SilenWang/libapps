@@ -12,7 +12,9 @@
  *
  * See also: [XTERM] as referenced in vt.js.
  *
- * @param {hterm.Terminal} The Terminal object associated with this keyboard.
+ * @param {!hterm.Terminal} terminal The Terminal object associated with this
+ *     keyboard.
+ * @constructor
  */
 hterm.Keyboard = function(terminal) {
   // The parent vt interpreter.
@@ -231,7 +233,7 @@ hterm.Keyboard.KeyActions = {
  *
  * Passing a null element will uninstall the keyboard handlers.
  *
- * @param {HTMLElement} element The element whose events should be captured, or
+ * @param {!HTMLElement} element The element whose events should be captured, or
  *     null to disable the keyboard.
  */
 hterm.Keyboard.prototype.installKeyboard = function(element) {
@@ -267,6 +269,8 @@ hterm.Keyboard.prototype.uninstallKeyboard = function() {
  *
  * These are generated when using IMEs, Virtual Keyboards (VKs), compose keys,
  * Unicode input, etc...
+ *
+ * @param {!KeyboardEvent} e
  */
 hterm.Keyboard.prototype.onTextInput_ = function(e) {
   if (!e.data)
@@ -281,6 +285,8 @@ hterm.Keyboard.prototype.onTextInput_ = function(e) {
  * Handle onKeyPress events.
  *
  * TODO(vapier): Drop this event entirely and only use keydown.
+ *
+ * @param {!KeyboardEvent} e
  */
 hterm.Keyboard.prototype.onKeyPress_ = function(e) {
   // FF doesn't set keyCode reliably in keypress events.  Stick to the which
@@ -329,6 +335,8 @@ hterm.Keyboard.prototype.onKeyPress_ = function(e) {
  * When combined with Chrome permission 'app.window.fullscreen.overrideEsc',
  * and called for both key down and key up events,
  * the ESC key remains usable within fullscreen Chrome app windows.
+ *
+ * @param {!KeyboardEvent} e
  */
 hterm.Keyboard.prototype.preventChromeAppNonCtrlShiftDefault_ = function(e) {
   if (!window.chrome || !window.chrome.app || !window.chrome.app.window)
@@ -337,10 +345,12 @@ hterm.Keyboard.prototype.preventChromeAppNonCtrlShiftDefault_ = function(e) {
     e.preventDefault();
 };
 
+/** @param {!KeyboardEvent} e */
 hterm.Keyboard.prototype.onFocusOut_ = function(e) {
   this.altKeyPressed = 0;
 };
 
+/** @param {!KeyboardEvent} e */
 hterm.Keyboard.prototype.onKeyUp_ = function(e) {
   if (e.keyCode == 18)
     this.altKeyPressed = this.altKeyPressed & ~(1 << (e.location - 1));
@@ -351,6 +361,8 @@ hterm.Keyboard.prototype.onKeyUp_ = function(e) {
 
 /**
  * Handle onKeyDown events.
+ *
+ * @param {!KeyboardEvent} e
  */
 hterm.Keyboard.prototype.onKeyDown_ = function(e) {
   if (e.keyCode == 18)
