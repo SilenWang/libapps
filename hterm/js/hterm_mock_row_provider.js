@@ -4,6 +4,11 @@
 
 'use strict';
 
+/**
+ * @param {!Document} document
+ * @param {number} count
+ * @constructor
+ */
 function MockRowProvider(document, count) {
   this.document_ = document;
   this.rows_ = new Array();
@@ -16,10 +21,15 @@ function MockRowProvider(document, count) {
   };
 }
 
+/** @param {string} name */
 MockRowProvider.prototype.resetCallCount = function(name) {
   this.callCounts_[name] = 0;
 };
 
+/**
+ * @param {string} name
+ * @return {number}
+ */
 MockRowProvider.prototype.getCallCount = function(name) {
   if (!(name in this.callCounts_))
     throw 'Unknown name: ' + name;
@@ -27,6 +37,7 @@ MockRowProvider.prototype.getCallCount = function(name) {
   return this.callCounts_[name];
 };
 
+/** @param {string} name */
 MockRowProvider.prototype.addCallCount = function(name) {
   if (!(name in this.callCounts_)) {
     this.callCounts_[name] = 1;
@@ -35,14 +46,20 @@ MockRowProvider.prototype.addCallCount = function(name) {
   }
 };
 
+/** @param {boolean} state */
 MockRowProvider.prototype.setCacheEnabled = function(state) {
   this.rowNodeCache_ = state ? {} : null;
 };
 
+/** @return {number} */
 MockRowProvider.prototype.getRowCount = function() {
   return this.rows_.length;
 };
 
+/**
+ * @param {number} index
+ * @return {!Object}
+ */
 MockRowProvider.prototype.getRowRecord_ = function(index) {
   if (index < 0 || index >= this.rows_.length)
     throw 'Index out of bounds: ' + index;
@@ -66,6 +83,11 @@ MockRowProvider.prototype.getRowRecord_ = function(index) {
   return this.rows_[index];
 };
 
+/**
+ * @param {number} start
+ * @param {number} end
+ * @return {string}
+ */
 MockRowProvider.prototype.getRowsText = function(start, end) {
   if (start < 0 || end >= this.rows_.length)
     throw 'Index out of bounds.';
@@ -74,11 +96,19 @@ MockRowProvider.prototype.getRowsText = function(start, end) {
   return text.map(function (e) { return e.text; }).join('\n');
 };
 
+/**
+ * @param {number} index
+ * @return {string}
+ */
 MockRowProvider.prototype.getRowText = function(index) {
   var rec = this.getRowRecord_(index);
   return rec.text;
 };
 
+/**
+ * @param {number} index
+ * @return {!Node}
+ */
 MockRowProvider.prototype.getRowNode = function(index) {
   this.addCallCount('getRowNode');
 
