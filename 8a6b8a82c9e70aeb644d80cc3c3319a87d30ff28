@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "36bcc6f2_51fac5f6",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-28T22:09:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "254fb783_21eb46e0",
+      "revId": "8a6b8a82c9e70aeb644d80cc3c3319a87d30ff28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5912e3a8_7e9046f6",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "8a6b8a82c9e70aeb644d80cc3c3319a87d30ff28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "869989c5_b9479217",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-28T22:09:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5912e3a8_7e9046f6",
+      "revId": "8a6b8a82c9e70aeb644d80cc3c3319a87d30ff28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1daca37b_099b7b0c",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-28T22:09:07Z",
+      "side": 1,
+      "message": "Terminal will implement settings using the titlebar menu.  It may also use a shortcut, but this is not decided yet.\n\nSee https://docs.google.com/presentation/d/1Doz3ZiNoOXTJxw612DLdH-lSPYPpr9BHbiRQsAlFi7M/edit#slide\u003did.p",
+      "parentUuid": "485ce75d_471f14b1",
+      "revId": "8a6b8a82c9e70aeb644d80cc3c3319a87d30ff28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d059a62a_93c0a4ea",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "8a6b8a82c9e70aeb644d80cc3c3319a87d30ff28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e97d946_50c29d40",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-28T22:09:07Z",
+      "side": 1,
+      "message": "Added TODO.  System apps don\u0027t support chrome.i18n.  I need to find another way to have translated strings.",
+      "parentUuid": "d059a62a_93c0a4ea",
+      "revId": "8a6b8a82c9e70aeb644d80cc3c3319a87d30ff28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
