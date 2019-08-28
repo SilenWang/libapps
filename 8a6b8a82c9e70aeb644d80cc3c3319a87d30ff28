@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "254fb783_21eb46e0",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-28T19:52:42Z",
+      "side": 1,
+      "message": "missing nassh.disableTabDiscarding\n\nif it\u0027s not necessary, then this needs a comment explaining why",
+      "revId": "8a6b8a82c9e70aeb644d80cc3c3319a87d30ff28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5912e3a8_7e9046f6",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-28T19:52:42Z",
+      "side": 1,
+      "message": "use the form that you just used in crosh.js\n\n  const commandName \u003d params.get(\u0027command\u0027) || \u0027crosh\u0027;",
+      "revId": "8a6b8a82c9e70aeb644d80cc3c3319a87d30ff28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "485ce75d_471f14b1",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-28T19:52:42Z",
+      "side": 1,
+      "message": "this is missing the Ctrl-Shift-P shortcut for preferences",
+      "revId": "8a6b8a82c9e70aeb644d80cc3c3319a87d30ff28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d059a62a_93c0a4ea",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-28T19:52:42Z",
+      "side": 1,
+      "message": "missing terminal.contextMenu.setItems",
+      "revId": "8a6b8a82c9e70aeb644d80cc3c3319a87d30ff28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
