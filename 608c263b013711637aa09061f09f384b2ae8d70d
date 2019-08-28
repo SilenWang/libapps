@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9c8ae65b_038f3d0c",
+        "filename": ".eslintrc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-28T06:10:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d06561ed_fee979c8",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d84b3f98_6e1c248b",
         "filename": ".eslintrc.js",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e084cddb_0607215f",
+        "filename": ".eslintrc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-28T06:10:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d84b3f98_6e1c248b",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f5a307c0_5dd5b77e",
+        "filename": "HACK.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-28T06:10:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acf7f562_35d813d9",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30651c3c_62dc8536",
         "filename": "HACK.md",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0218f87b_049b180f",
+        "filename": "HACK.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-28T06:10:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30651c3c_62dc8536",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "208d0ed5_a29a54e5",
+        "filename": "HACK.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-28T06:10:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c340d9d4_9865128a",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74ace1fc_e40d3d5e",
         "filename": "libdot/bin/lint",
         "patchSetId": 4
@@ -101,6 +191,24 @@
       "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2550960e_3079b867",
+        "filename": "libdot/bin/lint",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-28T06:10:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74ace1fc_e40d3d5e",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "21601a2d_ff052755",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-28T06:10:06Z",
+      "side": 1,
+      "message": "Done.\n\nI ran `git cl format --js .` which should fix all line wrapping in docs.",
+      "parentUuid": "b1d8100c_8fb65a28",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "401d74e1_3f148ed1",
         "filename": "libdot/js/lib.js",
         "patchSetId": 4
@@ -135,6 +261,24 @@
       "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb67a53a_a2d68181",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-28T06:10:06Z",
+      "side": 1,
+      "message": "I didn\u0027t realize the styel guide had that directive.  It can be done as a followup.  Right now, I just want to get lint and closure-compile passing so that I can use that as a presubmit.\n\nhttps://google.github.io/styleguide/jsguide.html#features-functions-parameter-return-types",
+      "parentUuid": "401d74e1_3f148ed1",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "7a7113e0_7515ac48",
+        "filename": "libdot/js/lib_codec.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-28T06:10:06Z",
+      "side": 1,
+      "message": "The type param is not an instance of Array|Unit8Array.  It is a constructor function.  I\u0027m not sure that closure allows this level of meta-typing.  I will go wih function for now.",
+      "parentUuid": "ae747374_a425afbc",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d095846_814826d4",
         "filename": "libdot/js/lib_colors.js",
         "patchSetId": 4
@@ -169,6 +331,24 @@
       "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de214571_5286e61e",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-28T06:10:06Z",
+      "side": 1,
+      "message": "Ack.  I still see a real value in getting types annotated.  The JS closure checker has caught many of my bugs over the years.",
+      "parentUuid": "7d095846_814826d4",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "15980db5_9102ba14",
+        "filename": "libdot/js/lib_credential_cache.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-28T06:10:06Z",
+      "side": 1,
+      "message": "Done.  strange, I\u0027m sure that this was previously being flagged as a problem which is why I changed it.",
+      "parentUuid": "3cdf1620_b13dc55f",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c6f9c31_93436f7a",
         "filename": "libdot/js/lib_credential_cache.js",
         "patchSetId": 4
@@ -203,6 +401,24 @@
       "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9d4767e_ff423bf5",
+        "filename": "libdot/js/lib_credential_cache.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-28T06:10:06Z",
+      "side": 1,
+      "message": "In this case, I changed from \"!string\" to \"string\" since \"string\" is already a primitive, non-nullable.  There is no need to start with the \"!\" and closure complains if you do.",
+      "parentUuid": "0c6f9c31_93436f7a",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "5a37c1d7_b228eaf8",
+        "filename": "libdot/js/lib_test.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-28T06:10:06Z",
+      "side": 1,
+      "message": "Closure was complaining that |window.onerror| didn\u0027t have any function-level jsdoc.  I\u0027ll put this back as a comment above and make a new comment for the function.",
+      "parentUuid": "11b83a8b_aacd37ce",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5639cec7_6902ec3e",
         "filename": "libdot/js/test_node.js",
         "patchSetId": 4
@@ -240,6 +474,24 @@
     },
     {
       "key": {
+        "uuid": "61f9bde9_1905af77",
+        "filename": "libdot/js/test_node.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-28T06:10:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5639cec7_6902ec3e",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c0c83ba_2dcc2ac3",
         "filename": "libdot/js/test_node.js",
         "patchSetId": 4
@@ -254,6 +506,24 @@
       "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec38bfee_a5ee28f3",
+        "filename": "libdot/js/test_node.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-28T06:10:06Z",
+      "side": 1,
+      "message": "Closure complains about this redefinition.  I tried adding a suppression just for this statement, but I couldn\u0027t get it to work like I expected.\n\nIn the end, I see that tests and everything still runs fine without that line.",
+      "parentUuid": "3c0c83ba_2dcc2ac3",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
