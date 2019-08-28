@@ -14,7 +14,7 @@ describe('hterm_parser_tests.js', () => {
  * Helper to check parseKeySequence failing behavior.
  *
  * @param {string} input The key sequence to parse.
- * @param {RegExp} pattern The error message checker.
+ * @param {!RegExp} pattern The error message checker.
  */
 const negKeySeq = function(input, pattern) {
   try {
@@ -43,113 +43,124 @@ it('sequence-identifiers', () => {
     assert.isFalse(rv.meta);
   };
 
-  checkResult('X', 88);
-  checkResult('x', 88);
-  checkResult('ENTER', 13);
-  checkResult('Ent', 13);
-  checkResult('esc', 27);
+  it('sequence-identifiers', () => {
+    var p = new hterm.Parser();
 
-  negKeySeq('FOO', /Unknown key: FOO/);
-});
+    var checkResult = function(input, output) {
+      p.reset(input);
+      var rv = p.parseKeySequence();
+      assert.equal(rv.keyCode, output);
+      assert.isFalse(rv.shift);
+      assert.isFalse(rv.ctrl);
+      assert.isFalse(rv.alt);
+      assert.isFalse(rv.meta);
+    };
 
-it('modifiers', () => {
-  var p = new hterm.Parser();
+    checkResult('X', 88);
+    checkResult('x', 88);
+    checkResult('ENTER', 13);
+    checkResult('Ent', 13);
+    checkResult('esc', 27);
 
-  var checkResult = function(input, shift, ctrl, alt, meta) {
-    p.reset(input);
-    var rv = p.parseKeySequence();
-    assert.equal(rv.keyCode, 88);
-    assert.equal(rv.shift, shift);
-    assert.equal(rv.ctrl, ctrl);
-    assert.equal(rv.alt, alt);
-    assert.equal(rv.meta, meta);
-  };
+    negKeySeq('FOO', /Unknown key: FOO/);
+  });
 
-  checkResult('Shift-X', true, false, false, false);
-  checkResult('Ctrl-X', false, true, false, false);
-  checkResult('Control-X', false, true, false, false);
-  checkResult('Alt-X', false, false, true, false);
-  checkResult('Meta-X', false, false, false, true);
+  it('modifiers', () => {
+    var p = new hterm.Parser();
 
-  checkResult('SHIFT-X', true, false, false, false);
-  checkResult('CTRL-X', false, true, false, false);
-  checkResult('CONTROL-X', false, true, false, false);
-  checkResult('ALT-X', false, false, true, false);
-  checkResult('META-X', false, false, false, true);
+    var checkResult = function(input, shift, ctrl, alt, meta) {
+      p.reset(input);
+      var rv = p.parseKeySequence();
+      assert.equal(rv.keyCode, 88);
+      assert.equal(rv.shift, shift);
+      assert.equal(rv.ctrl, ctrl);
+      assert.equal(rv.alt, alt);
+      assert.equal(rv.meta, meta);
+    };
 
-  checkResult('Shift-Ctrl-X', true, true, false, false);
-  checkResult('ShIfT-cTrL-x', true, true, false, false);
-  checkResult('Shift-Alt-X', true, false, true, false);
-  checkResult('Shift-Meta-X', true, false, false, true);
-  checkResult('Shift-Ctrl-Alt-Meta-X', true, true, true, true);
+    checkResult('Shift-X', true, false, false, false);
+    checkResult('Ctrl-X', false, true, false, false);
+    checkResult('Control-X', false, true, false, false);
+    checkResult('Alt-X', false, false, true, false);
+    checkResult('Meta-X', false, false, false, true);
 
-  checkResult('Shift-*-X', true, '*', '*', '*');
-  checkResult('Shift-Ctrl-*-X', true, true, '*', '*');
-  checkResult('Shift-Ctrl-Alt-*-X', true, true, true, '*');
-  checkResult('Shift-Ctrl-Alt-Meta-*-X', true, true, true, true);
+    checkResult('SHIFT-X', true, false, false, false);
+    checkResult('CTRL-X', false, true, false, false);
+    checkResult('CONTROL-X', false, true, false, false);
+    checkResult('ALT-X', false, false, true, false);
+    checkResult('META-X', false, false, false, true);
 
-  negKeySeq('shft-X', /Unknown key: shft$/);
-  negKeySeq('SHFT-X', /Unknown key: SHFT$/);
-  negKeySeq('Foo-X', /Unknown key: Foo$/);
-  negKeySeq('Ctrl-Foo-X', /Unknown key: Foo$/);
-  negKeySeq('Ctrl-Ctrl-X', /Duplicate modifier: Ctrl$/);
-  negKeySeq('Control-Ctrl-X', /Duplicate modifier: Ctrl$/);
-  negKeySeq('Ctrl', /Missing target key$/);
-  negKeySeq('Ctrl-Alt"', /Missing target key$/);
-  negKeySeq('Ctrl-', /Missing target key$/);
-  negKeySeq('Ctrl-X-Alt', /Extra definition after target key$/);
-  negKeySeq('toString-X', /Unknown key: toString$/);
-});
+    checkResult('Shift-Ctrl-X', true, true, false, false);
+    checkResult('ShIfT-cTrL-x', true, true, false, false);
+    checkResult('Shift-Alt-X', true, false, true, false);
+    checkResult('Shift-Meta-X', true, false, false, true);
+    checkResult('Shift-Ctrl-Alt-Meta-X', true, true, true, true);
 
-it('keycodes', () => {
-  var p = new hterm.Parser();
+    checkResult('Shift-*-X', true, '*', '*', '*');
+    checkResult('Shift-Ctrl-*-X', true, true, '*', '*');
+    checkResult('Shift-Ctrl-Alt-*-X', true, true, true, '*');
+    checkResult('Shift-Ctrl-Alt-Meta-*-X', true, true, true, true);
 
-  var checkResult = function(input, target, shift, ctrl, alt, meta) {
-    p.reset(input);
-    var rv = p.parseKeySequence();
-    assert.equal(rv.keyCode, target);
-    assert.equal(rv.shift, shift);
-    assert.equal(rv.ctrl, ctrl);
-    assert.equal(rv.alt, alt);
-    assert.equal(rv.meta, meta);
-  };
+    negKeySeq('shft-X', /Unknown key: shft$/);
+    negKeySeq('SHFT-X', /Unknown key: SHFT$/);
+    negKeySeq('Foo-X', /Unknown key: Foo$/);
+    negKeySeq('Ctrl-Foo-X', /Unknown key: Foo$/);
+    negKeySeq('Ctrl-Ctrl-X', /Duplicate modifier: Ctrl$/);
+    negKeySeq('Control-Ctrl-X', /Duplicate modifier: Ctrl$/);
+    negKeySeq('Ctrl', /Missing target key$/);
+    negKeySeq('Ctrl-Alt"', /Missing target key$/);
+    negKeySeq('Ctrl-', /Missing target key$/);
+    negKeySeq('Ctrl-X-Alt', /Extra definition after target key$/);
+    negKeySeq('toString-X', /Unknown key: toString$/);
+  });
 
-  checkResult('88', 88, false, false, false, false);
-  checkResult('Shift-88', 88, true, false, false, false);
-  checkResult('Shift-Ctrl-Alt-Meta-88', 88, true, true, true, true);
+  it('keycodes', () => {
+    var p = new hterm.Parser();
 
-  checkResult('0', 0, false, false, false, false);
-  checkResult('Shift-0', 0, true, false, false, false);
-  checkResult('Shift-Ctrl-Alt-Meta-0', 0, true, true, true, true);
+    var checkResult = function(input, target, shift, ctrl, alt, meta) {
+      p.reset(input);
+      var rv = p.parseKeySequence();
+      assert.equal(rv.keyCode, target);
+      assert.equal(rv.shift, shift);
+      assert.equal(rv.ctrl, ctrl);
+      assert.equal(rv.alt, alt);
+      assert.equal(rv.meta, meta);
+    };
 
-  checkResult('0x123456789abcdef', 0x123456789abcdef,
-              false, false, false, false);
+    checkResult('88', 88, false, false, false, false);
+    checkResult('Shift-88', 88, true, false, false, false);
+    checkResult('Shift-Ctrl-Alt-Meta-88', 88, true, true, true, true);
 
+    checkResult('0', 0, false, false, false, false);
+    checkResult('Shift-0', 0, true, false, false, false);
+    checkResult('Shift-Ctrl-Alt-Meta-0', 0, true, true, true, true);
 
-  checkResult('0xf', 15, false, false, false, false);
-  checkResult('Ctrl-0xf', 15, false, true, false, false);
-  checkResult('Ctrl-0x0f', 15, false, true, false, false);
-  checkResult('Ctrl-Alt-0xf', 15, false, true, true, false);
-  checkResult('0xff', 255, false, false, false, false);
-  checkResult('Ctrl-0xff', 255, false, true, false, false);
-  checkResult('Ctrl-Alt-0xff', 255, false, true, true, false);
-});
+    checkResult(
+        '0x123456789abcdef', 0x123456789abcdef, false, false, false, false);
 
-it('actions', () => {
-  var p = new hterm.Parser();
+    checkResult('0xf', 15, false, false, false, false);
+    checkResult('Ctrl-0xf', 15, false, true, false, false);
+    checkResult('Ctrl-0x0f', 15, false, true, false, false);
+    checkResult('Ctrl-Alt-0xf', 15, false, true, true, false);
+    checkResult('0xff', 255, false, false, false, false);
+    checkResult('Ctrl-0xff', 255, false, true, false, false);
+    checkResult('Ctrl-Alt-0xff', 255, false, true, true, false);
+  });
 
-  var checkResult = function(input, output) {
-    p.reset(input);
-    var rv = p.parseKeyAction();
+  it('actions', () => {
+    var p = new hterm.Parser();
 
-    assert.strictEqual(rv, output);
-  };
+    var checkResult = function(input, output) {
+      p.reset(input);
+      var rv = p.parseKeyAction();
 
-  checkResult('CANCEL', hterm.Keyboard.KeyActions.CANCEL);
-  checkResult('PASS', hterm.Keyboard.KeyActions.PASS);
-  checkResult('DEFAULT', hterm.Keyboard.KeyActions.DEFAULT);
+      assert.strictEqual(rv, output);
+    };
 
-  checkResult('"123"', '123');
-});
+    checkResult('CANCEL', hterm.Keyboard.KeyActions.CANCEL);
+    checkResult('PASS', hterm.Keyboard.KeyActions.PASS);
+    checkResult('DEFAULT', hterm.Keyboard.KeyActions.DEFAULT);
 
+    checkResult('"123"', '123');
+  });
 });

@@ -197,6 +197,9 @@ hterm.Parser.identifiers.actions = {
 
   /**
    * Scroll the terminal one line up.
+   *
+   * @param {!hterm.Terminal} terminal
+   * @return {string}
    */
   scrollLineUp: function(terminal) {
     terminal.scrollLineUp();
@@ -205,6 +208,9 @@ hterm.Parser.identifiers.actions = {
 
   /**
    * Scroll the terminal one line down.
+   *
+   * @param {!hterm.Terminal} terminal
+   * @return {string}
    */
   scrollLineDown: function(terminal) {
     terminal.scrollLineDown();
@@ -213,6 +219,8 @@ hterm.Parser.identifiers.actions = {
 
   /**
    * Scroll the terminal one page up.
+   * @param {!hterm.Terminal} terminal
+   * @return {string}
    */
   scrollPageUp: function(terminal) {
     terminal.scrollPageUp();
@@ -221,6 +229,8 @@ hterm.Parser.identifiers.actions = {
 
   /**
    * Scroll the terminal one page down.
+   * @param {!hterm.Terminal} terminal
+   * @return {string}
    */
   scrollPageDown: function(terminal) {
     terminal.scrollPageDown();
@@ -229,6 +239,8 @@ hterm.Parser.identifiers.actions = {
 
   /**
    * Scroll the terminal to the top.
+   * @param {!hterm.Terminal} terminal
+   * @return {string}
    */
   scrollToTop: function(terminal) {
     terminal.scrollHome();
@@ -237,6 +249,8 @@ hterm.Parser.identifiers.actions = {
 
   /**
    * Scroll the terminal to the bottom.
+   * @param {!hterm.Terminal} terminal
+   * @return {string}
    */
   scrollToBottom: function(terminal) {
     terminal.scrollEnd();
@@ -245,6 +259,8 @@ hterm.Parser.identifiers.actions = {
 
   /**
    * Clear the active screen and move the cursor to (0,0).
+   * @param {!hterm.Terminal} terminal
+   * @return {string}
    */
   clearScreen: function(terminal) {
     terminal.clearHome();
@@ -253,6 +269,8 @@ hterm.Parser.identifiers.actions = {
 
   /**
    * Clear the scrollback buffer.
+   * @param {!hterm.Terminal} terminal
+   * @return {string}
    */
   clearScrollback: function(terminal) {
     terminal.clearScrollback();
@@ -261,6 +279,8 @@ hterm.Parser.identifiers.actions = {
 
   /**
    * Clear the terminal and scrollback buffer and move the cursor to (0,0).
+   * @param {!hterm.Terminal} terminal
+   * @return {string}
    */
   clearTerminal: function(terminal) {
     terminal.wipeContents();
@@ -269,6 +289,8 @@ hterm.Parser.identifiers.actions = {
 
   /**
    * Perform a full terminal reset.
+   * @param {!hterm.Terminal} terminal
+   * @return {string}
    */
   fullReset: function(terminal) {
     terminal.reset();
@@ -277,6 +299,8 @@ hterm.Parser.identifiers.actions = {
 
   /**
    * Perform a soft terminal reset.
+   * @param {!hterm.Terminal} terminal
+   * @return {string}
    */
   softReset: function(terminal) {
     terminal.softReset();
