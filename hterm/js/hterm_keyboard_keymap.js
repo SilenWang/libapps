@@ -5,6 +5,12 @@
 'use strict';
 
 /**
+ * @typedef {{keyCap:number, normal:string, control:boolean, alt:boolean,
+ * meta:boolean}}
+ */
+hterm.Keyboard.KeyDef;
+
+/**
  * The default key map for hterm.
  *
  * Contains a mapping of keyCodes to keyDefs (aka key definitions).  The key
@@ -24,9 +30,13 @@
  *
  * The sequences defined in this key map come from [XTERM] as referenced in
  * vt.js, starting with the section titled "Alt and Meta Keys".
+ *
+ * @param {!hterm.Keyboard} keyboard
+ * @constructor
  */
 hterm.Keyboard.KeyMap = function(keyboard) {
   this.keyboard = keyboard;
+  /** @type {!Object<!hterm.Keyboard.KeyDef} */
   this.keyDefs = {};
   this.reset();
 };
@@ -63,6 +73,9 @@ hterm.Keyboard.KeyMap = function(keyboard) {
  * The second-to-last element of the array will be overwritten with the
  * state of the modifier keys, as specified in the final table of "PC-Style
  * Function Keys" from [XTERM].
+ *
+ * @param {number} keyCode
+ * @param {!hterm.Keyboard.KeyDef} def
  */
 hterm.Keyboard.KeyMap.prototype.addKeyDef = function(keyCode, def) {
   if (keyCode in this.keyDefs)
@@ -83,6 +96,8 @@ hterm.Keyboard.KeyMap.prototype.addKeyDef = function(keyCode, def) {
  * Each key definition should have 6 elements: (keyCode, keyCap, normal action,
  * control action, alt action and meta action).  See KeyMap.addKeyDef for the
  * meaning of these elements.
+ *
+ * @param {!Array<!hterm.Keybaord.KeyDef>} var_args
  */
 hterm.Keyboard.KeyMap.prototype.addKeyDefs = function(var_args) {
   for (var i = 0; i < arguments.length; i++) {
@@ -411,6 +426,9 @@ hterm.Keyboard.KeyMap.prototype.reset = function() {
 
 /**
  * Either allow the paste or send a key sequence.
+ *
+ * @param {!KeyboardEvent} e
+ * @return {string}
  */
 hterm.Keyboard.KeyMap.prototype.onKeyInsert_ = function(e) {
   if (this.keyboard.shiftInsertPaste && e.shiftKey)
@@ -421,6 +439,9 @@ hterm.Keyboard.KeyMap.prototype.onKeyInsert_ = function(e) {
 
 /**
  * Either scroll the scrollback buffer or send a key sequence.
+ *
+ * @param {!KeyboardEvent} e
+ * @return {string}
  */
 hterm.Keyboard.KeyMap.prototype.onKeyHome_ = function(e) {
   if (!this.keyboard.homeKeysScroll ^ e.shiftKey) {
@@ -438,6 +459,9 @@ hterm.Keyboard.KeyMap.prototype.onKeyHome_ = function(e) {
 
 /**
  * Either scroll the scrollback buffer or send a key sequence.
+ *
+ * @param {!KeyboardEvent} e
+ * @return {string}
  */
 hterm.Keyboard.KeyMap.prototype.onKeyEnd_ = function(e) {
   if (!this.keyboard.homeKeysScroll ^ e.shiftKey) {
@@ -455,6 +479,9 @@ hterm.Keyboard.KeyMap.prototype.onKeyEnd_ = function(e) {
 
 /**
  * Either scroll the scrollback buffer or send a key sequence.
+ *
+ * @param {!KeyboardEvent} e
+ * @return {string}
  */
 hterm.Keyboard.KeyMap.prototype.onKeyPageUp_ = function(e) {
   if (!this.keyboard.pageKeysScroll ^ e.shiftKey)
@@ -471,6 +498,9 @@ hterm.Keyboard.KeyMap.prototype.onKeyPageUp_ = function(e) {
  * claims that the alt key is not pressed, we know the DEL was a synthetic
  * one from a user that hit alt-backspace. Based on a user pref, we can sub
  * in meta-backspace in this case.
+ *
+ * @param {!KeyboardEvent} e
+ * @return {string}
  */
 hterm.Keyboard.KeyMap.prototype.onKeyDel_ = function(e) {
   if (this.keyboard.altBackspaceIsMetaBackspace &&
@@ -481,6 +511,9 @@ hterm.Keyboard.KeyMap.prototype.onKeyDel_ = function(e) {
 
 /**
  * Either scroll the scrollback buffer or send a key sequence.
+ *
+ * @param {!KeyboardEvent} e
+ * @return {string}
  */
 hterm.Keyboard.KeyMap.prototype.onKeyPageDown_ = function(e) {
   if (!this.keyboard.pageKeysScroll ^ e.shiftKey)
@@ -492,6 +525,9 @@ hterm.Keyboard.KeyMap.prototype.onKeyPageDown_ = function(e) {
 
 /**
  * Either scroll the scrollback buffer or send a key sequence.
+ *
+ * @param {!KeyboardEvent} e
+ * @return {string}
  */
 hterm.Keyboard.KeyMap.prototype.onKeyArrowUp_ = function(e) {
   if (!this.keyboard.applicationCursor && e.shiftKey) {
@@ -505,6 +541,9 @@ hterm.Keyboard.KeyMap.prototype.onKeyArrowUp_ = function(e) {
 
 /**
  * Either scroll the scrollback buffer or send a key sequence.
+ *
+ * @param {!KeyboardEvent} e
+ * @return {string}
  */
 hterm.Keyboard.KeyMap.prototype.onKeyArrowDown_ = function(e) {
   if (!this.keyboard.applicationCursor && e.shiftKey) {
@@ -518,6 +557,10 @@ hterm.Keyboard.KeyMap.prototype.onKeyArrowDown_ = function(e) {
 
 /**
  * Clear the primary/alternate screens and the scrollback buffer.
+ *
+ * @param {!KeyboardEvent} e
+ * @param {!hterm.Keyboard.KeyDef} keyDef
+ * @return {string}
  */
 hterm.Keyboard.KeyMap.prototype.onClear_ = function(e, keyDef) {
   this.keyboard.terminal.wipeContents();
@@ -530,6 +573,10 @@ hterm.Keyboard.KeyMap.prototype.onClear_ = function(e, keyDef) {
  * It would be nice to use the Fullscreen API, but the UX is slightly different
  * a bad way: the Escape key is automatically registered for exiting.  If we let
  * the browser handle F11 directly though, we still get to capture Escape.
+ *
+ * @param {!KeyboardEvent} e
+ * @param {!hterm.Keyboard.KeyDef} keyDef
+ * @return {string}
  */
 hterm.Keyboard.KeyMap.prototype.onF11_ = function(e, keyDef) {
   if (hterm.windowType != 'popup')
@@ -544,6 +591,10 @@ hterm.Keyboard.KeyMap.prototype.onF11_ = function(e, keyDef) {
  * Note that Ctrl-1 and Ctrl-9 don't actually have special sequences mapped
  * to them in xterm or gnome-terminal.  The range is really Ctrl-2..8, but
  * we handle 1..9 since Chrome treats the whole range special.
+ *
+ * @param {!KeyboardEvent} e
+ * @param {!hterm.Keyboard.KeyDef} keyDef
+ * @return {string}
  */
 hterm.Keyboard.KeyMap.prototype.onCtrlNum_ = function(e, keyDef) {
   // Compute a control character for a given character.
@@ -567,6 +618,10 @@ hterm.Keyboard.KeyMap.prototype.onCtrlNum_ = function(e, keyDef) {
 
 /**
  * Either pass Alt-1..9 to the browser or send them to the host.
+ *
+ * @param {!KeyboardEvent} e
+ * @param {!hterm.Keyboard.KeyDef} keyDef
+ * @return {string}
  */
 hterm.Keyboard.KeyMap.prototype.onAltNum_ = function(e, keyDef) {
   if (this.keyboard.terminal.passAltNumber && !e.shiftKey)
@@ -577,6 +632,10 @@ hterm.Keyboard.KeyMap.prototype.onAltNum_ = function(e, keyDef) {
 
 /**
  * Either pass Meta-1..9 to the browser or send them to the host.
+ *
+ * @param {!KeyboardEvent} e
+ * @param {!hterm.Keyboard.KeyDef} keyDef
+ * @return {string}
  */
 hterm.Keyboard.KeyMap.prototype.onMetaNum_ = function(e, keyDef) {
   if (this.keyboard.terminal.passMetaNumber && !e.shiftKey)
@@ -587,6 +646,10 @@ hterm.Keyboard.KeyMap.prototype.onMetaNum_ = function(e, keyDef) {
 
 /**
  * Either send a ^C or interpret the keystroke as a copy command.
+ *
+ * @param {!KeyboardEvent} e
+ * @param {!hterm.Keyboard.KeyDef} keyDef
+ * @return {string}
  */
 hterm.Keyboard.KeyMap.prototype.onCtrlC_ = function(e, keyDef) {
   var selection = this.keyboard.terminal.getDocument().getSelection();
@@ -620,6 +683,10 @@ hterm.Keyboard.KeyMap.prototype.onCtrlC_ = function(e, keyDef) {
 
 /**
  * Either send a ^N or open a new window to the same location.
+ *
+ * @param {!KeyboardEvent} e
+ * @param {!hterm.Keyboard.KeyDef} keyDef
+ * @return {string}
  */
 hterm.Keyboard.KeyMap.prototype.onCtrlN_ = function(e, keyDef) {
   if (e.shiftKey) {
@@ -640,6 +707,9 @@ hterm.Keyboard.KeyMap.prototype.onCtrlN_ = function(e, keyDef) {
  * a ^V if the user presses Ctrl-V. This can be flipped with the
  * 'ctrl-v-paste' preference.
  *
+ * @param {!KeyboardEvent} e
+ * @param {!hterm.Keyboard.KeyDef} keyDef
+ * @return {string}
  */
 hterm.Keyboard.KeyMap.prototype.onCtrlV_ = function(e, keyDef) {
   if ((!e.shiftKey && this.keyboard.ctrlVPaste) ||
@@ -659,6 +729,10 @@ hterm.Keyboard.KeyMap.prototype.onCtrlV_ = function(e, keyDef) {
 
 /**
  * Either the default action or open a new window to the same location.
+ *
+ * @param {!KeyboardEvent} e
+ * @param {!hterm.Keyboard.KeyDef} keyDef
+ * @return {string}
  */
 hterm.Keyboard.KeyMap.prototype.onMetaN_ = function(e, keyDef) {
   if (e.shiftKey) {
@@ -682,6 +756,10 @@ hterm.Keyboard.KeyMap.prototype.onMetaN_ = function(e, keyDef) {
  * If there is a selection, we defer to the browser.  In this case we clear out
  * the selection so the user knows we heard them, and also to give them a
  * chance to send a Meta-C by just hitting the key again.
+ *
+ * @param {!KeyboardEvent} e
+ * @param {!hterm.Keyboard.KeyDef} keyDef
+ * @return {string}
  */
 hterm.Keyboard.KeyMap.prototype.onMetaC_ = function(e, keyDef) {
   var document = this.keyboard.terminal.getDocument();
@@ -704,6 +782,10 @@ hterm.Keyboard.KeyMap.prototype.onMetaC_ = function(e, keyDef) {
  *
  * Always PASS Meta-Shift-V to allow browser to interpret the keystroke as
  * a paste command.
+ *
+ * @param {!KeyboardEvent} e
+ * @param {!hterm.Keyboard.KeyDef} keyDef
+ * @return {string}
  */
 hterm.Keyboard.KeyMap.prototype.onMetaV_ = function(e, keyDef) {
   if (e.shiftKey)
@@ -723,6 +805,10 @@ hterm.Keyboard.KeyMap.prototype.onMetaV_ = function(e, keyDef) {
  *
  * We override the browser zoom keys to change the ScrollPort's font size to
  * avoid the issue.
+ *
+ * @param {!Event} e
+ * @param {!Object} keyDef
+ * @return {string}
  */
 hterm.Keyboard.KeyMap.prototype.onPlusMinusZero_ = function(e, keyDef) {
   if (!(this.keyboard.ctrlPlusMinusZeroZoom ^ e.shiftKey)) {
