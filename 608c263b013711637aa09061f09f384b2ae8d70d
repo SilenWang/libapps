@@ -1,0 +1,259 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d06561ed_fee979c8",
+        "filename": ".eslintrc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-28T05:33:11Z",
+      "side": 1,
+      "message": "add the comment:\n\n // This allows the runtime environment (i.e. objects).",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d84b3f98_6e1c248b",
+        "filename": ".eslintrc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-28T05:33:11Z",
+      "side": 1,
+      "message": "add the comment:\n\n // This sets the syntax parsing level.\n\nincrease 2017 to 2018 too",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acf7f562_35d813d9",
+        "filename": "HACK.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-28T05:33:11Z",
+      "side": 1,
+      "message": "should link to https://github.com/google/closure-compiler/wiki/Binary-Downloads",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30651c3c_62dc8536",
+        "filename": "HACK.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-28T05:33:11Z",
+      "side": 1,
+      "message": "use ```bash block here to avoid indentation",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c340d9d4_9865128a",
+        "filename": "HACK.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-28T05:33:11Z",
+      "side": 1,
+      "message": "add `exec` to the start of the line",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74ace1fc_e40d3d5e",
+        "filename": "libdot/bin/lint",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-28T05:33:11Z",
+      "side": 1,
+      "message": "switch to 2018",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1d8100c_8fb65a28",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-28T05:33:11Z",
+      "side": 1,
+      "message": "line is too long",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "401d74e1_3f148ed1",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-28T05:33:11Z",
+      "side": 1,
+      "message": "i\u0027d been sitting on cleaning up these because i wanted to drop the \"opt_\" prefix per the style guide in the process ...",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae747374_a425afbc",
+        "filename": "libdot/js/lib_codec.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-28T05:33:11Z",
+      "side": 1,
+      "message": "this would be better as Array|Uint8Array.  those are the only reasonable types here.",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d095846_814826d4",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-28T05:33:11Z",
+      "side": 1,
+      "message": "i\u0027m not a fan of adding stubs like this just to satisfy the linter.  another reason i haven\u0027t finished the cleanup :).",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cdf1620_b13dc55f",
+        "filename": "libdot/js/lib_credential_cache.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-28T05:33:11Z",
+      "side": 1,
+      "message": "the closure compiler wiki says \"?boolean\" is what we want ?\nhttps://github.com/google/closure-compiler/wiki/Types-in-the-Closure-Type-System\n\n\u003e Nullable type\n\u003e ?number A number or null.\n\u003e Shorthand for the union of the null type with any other type.",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c6f9c31_93436f7a",
+        "filename": "libdot/js/lib_credential_cache.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-28T05:33:11Z",
+      "side": 1,
+      "message": "the closure compiler wiki says \"?string\" is what we want ?\nhttps://github.com/google/closure-compiler/wiki/Types-in-the-Closure-Type-System\n\n\u003e Non-nullable type",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11b83a8b_aacd37ce",
+        "filename": "libdot/js/lib_test.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-28T05:33:11Z",
+      "side": 1,
+      "message": "this was above the variable above to make it clear the var is bound to this block ... not exactly the best style, but that\u0027s why",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5639cec7_6902ec3e",
+        "filename": "libdot/js/test_node.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-28T05:33:11Z",
+      "side": 1,
+      "message": "delete this blank line",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c0c83ba_2dcc2ac3",
+        "filename": "libdot/js/test_node.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-28T05:33:11Z",
+      "side": 1,
+      "message": "why ?  redefinition or something ?",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
