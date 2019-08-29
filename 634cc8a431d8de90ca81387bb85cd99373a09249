@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "ade01898_ccfcd6b4",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T19:28:21Z",
+      "side": 1,
+      "message": "Done.  You\u0027ve also convinced me that it is worth putting the current tab discard fix in until I know I have a guarantted solution.",
+      "parentUuid": "57335670_2d752dd5",
+      "revId": "634cc8a431d8de90ca81387bb85cd99373a09249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "098b97df_5a30e48d",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 3
