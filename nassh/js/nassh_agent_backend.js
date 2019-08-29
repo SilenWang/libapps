@@ -33,7 +33,7 @@ nassh.agent.Backend = function(userIO) {
  * relay options and must not match the regexp /^[a-z]{32}$/.
  *
  * @readonly
- * @const {!string}
+ * @const {string}
  */
 nassh.agent.Backend.prototype.BACKEND_ID = 'stub';
 
@@ -79,7 +79,7 @@ nassh.agent.Backend.prototype.requestIdentities = function() {
  * @param {!Uint8Array} keyBlob The key blob of the key requested to perform
  *     the signature.
  * @param {!Uint8Array} data The challenge data to be signed.
- * @param {!number} flags A uint32 treated as a bitfield of signature flags.
+ * @param {number} flags A uint32 treated as a bitfield of signature flags.
  *
  * @returns {!Promise<!Uint8Array>|!Promise<!Error>} A promise resolving to
  *     the computed signature; a rejecting promise with an error message if the
@@ -92,7 +92,7 @@ nassh.agent.Backend.prototype.signRequest = function(keyBlob, data, flags) {
 /**
  * Show a message in the terminal window.
  *
- * @param {!string} message The message to be shown. Note: The message should
+ * @param {string} message The message to be shown. Note: The message should
  *     consist of a localized string obtained via nassh.msg.
  */
 nassh.agent.Backend.prototype.showMessage = function(message) {
@@ -102,10 +102,10 @@ nassh.agent.Backend.prototype.showMessage = function(message) {
 /**
  * Show a message in the terminal window and prompt the user for a string.
  *
- * @param {!string} promptMessage The message that should precede the prompt.
+ * @param {string} promptMessage The message that should precede the prompt.
  *     Note: The message should consist of a localized string obtained via
  *     nassh.msg.
- * @returns {!Promise<!string>|!Promise<void>} A promise resolving to the input
+ * @returns {!Promise<string>|!Promise<void>} A promise resolving to the input
  *     if the user confirms it by pressing enter; a rejecting promise if the
  *     user cancels the prompt by pressing ESC.
  */
