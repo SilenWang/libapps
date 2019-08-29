@@ -139,6 +139,24 @@
       "revId": "8a6b8a82c9e70aeb644d80cc3c3319a87d30ff28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a680bb8c_3751fc66",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T06:00:40Z",
+      "side": 1,
+      "message": "surely they do i18n somehow ?\n\ni\u0027ll note that libdot provides a lib.MessageManager API that we could manually load our translations into and then pull from ...",
+      "parentUuid": "1e97d946_50c29d40",
+      "revId": "8a6b8a82c9e70aeb644d80cc3c3319a87d30ff28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

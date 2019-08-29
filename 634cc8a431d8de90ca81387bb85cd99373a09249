@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a503e0b_91e40c18",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T06:00:40Z",
+      "side": 1,
+      "message": "is this accurate ?  iiuc, the plan is to make the page lifecycle active for all web based tabs.  imo we should be planning for it rather than waiting for it to bite us.  last time it bit us, users felt the pain and we had to rush to get out updates to ToT \u0026 branches.\n\nhttps://crbug.com/870431",
+      "revId": "634cc8a431d8de90ca81387bb85cd99373a09249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "098b97df_5a30e48d",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T06:00:40Z",
+      "side": 1,
+      "message": "what is \"strings.js\" ?",
+      "revId": "634cc8a431d8de90ca81387bb85cd99373a09249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
