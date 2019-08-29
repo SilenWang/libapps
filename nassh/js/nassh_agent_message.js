@@ -42,7 +42,7 @@ nassh.agent.Message = function(type, data) {
    * The current offset into the raw message data. This is only used when
    * reading raw messages (i.e. requests).
    *
-   * @member {!number}
+   * @member {number}
    * @private
    */
   this.offset_ = 0;
@@ -74,7 +74,7 @@ nassh.agent.Message.prototype.rawMessage = function() {
 /**
  * Check whether the end of the raw message data has been reached.
  *
- * @returns {!boolean} true if the end of the raw message data has been reached;
+ * @returns {boolean} true if the end of the raw message data has been reached;
  *  false otherwise.
  */
 nassh.agent.Message.prototype.eom = function() {
@@ -86,7 +86,7 @@ nassh.agent.Message.prototype.eom = function() {
  * @see https://tools.ietf.org/html/rfc4251#section-5
  * @throws Will throw an error if there are less than four more bytes available.
  *
- * @returns {!number}
+ * @returns {number}
  */
 nassh.agent.Message.prototype.readUint32 = function() {
   if (this.data_.length < this.offset_ + 4) {
@@ -101,7 +101,7 @@ nassh.agent.Message.prototype.readUint32 = function() {
 /**
  * Write a uint32 to the raw message data.
  * @see https://tools.ietf.org/html/rfc4251#section-5
- * @param {!number} uint32 An unsigned 32-bit integer.
+ * @param {number} uint32 An unsigned 32-bit integer.
  */
 nassh.agent.Message.prototype.writeUint32 = function(uint32) {
   if (!Number.isSafeInteger(uint32)) {

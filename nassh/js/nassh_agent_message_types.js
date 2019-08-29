@@ -17,7 +17,7 @@ nassh.agent.messages = {};
  * @see https://tools.ietf.org/id/draft-miller-ssh-agent-00.html#rfc.section.5.1
  *
  * @readonly
- * @enum {!number}
+ * @enum {number}
  */
 nassh.agent.messages.Numbers = {
   AGENT_FAILURE: 5,
@@ -44,7 +44,7 @@ nassh.agent.messages.FAILURE =
 /**
  * Map message types to reader function.
  *
- * @type {Object<!nassh.agent.messages.Numbers, function(!nassh.agent.Message):
+ * @type {!Object<!nassh.agent.messages.Numbers, function(!nassh.agent.Message):
  *     void>}
  * @private
  */
@@ -54,7 +54,8 @@ nassh.agent.messages.readers_ = {};
  * Read the contents of a message into fields according to the format specified
  * by its type.
  *
- * @param {nassh.agent.Message} message
+ * @param {!nassh.agent.Message} message
+ * @return {?nassh.agent.Message}
  */
 nassh.agent.messages.read = function(message) {
   if (nassh.agent.messages.readers_.hasOwnProperty(message.type)) {
@@ -76,6 +77,8 @@ nassh.agent.messages.read = function(message) {
  *
  * @param {!nassh.agent.Message} message A message of type
  *     AGENTC_REQUEST_IDENTITIES.
+ * @param {!nassh.agent.Message} message A message of type AGENTC_SIGN_REQUEST.
+ * @return {!nassh.agent.Message}
  */
 nassh.agent.messages
     .readers_[nassh.agent.messages.Numbers.AGENTC_REQUEST_IDENTITIES] =
@@ -92,6 +95,7 @@ nassh.agent.messages
  * @see https://tools.ietf.org/id/draft-miller-ssh-agent-00.html#rfc.section.4.5
  *
  * @param {!nassh.agent.Message} message A message of type AGENTC_SIGN_REQUEST.
+ * @return {!nassh.agent.Message}
  */
 nassh.agent.messages
     .readers_[nassh.agent.messages.Numbers.AGENTC_SIGN_REQUEST] = function(
@@ -110,7 +114,9 @@ nassh.agent.messages
  *
  * This is a Google extension.
  *
- * @param {!nassh.agent.Message} message A message of type AGENT_PUBLIC_KEY_RESPONSE.
+ * @param {!nassh.agent.Message} message A message of type
+ *     AGENT_PUBLIC_KEY_RESPONSE.
+ * @return {!nassh.agent.Message}
  */
 nassh.agent.messages
     .readers_[nassh.agent.messages.Numbers.AGENT_PUBLIC_KEY_RESPONSE] =
@@ -164,7 +170,7 @@ nassh.agent.messages
 /**
  * Map message types to writer function.
  *
- * @type {Object<!nassh.agent.messages.Numbers, function(...[*]):
+ * @type {!Object<!nassh.agent.messages.Numbers, function(...[*]):
  *     !nassh.agent.Message>}
  * @private
  */
@@ -260,7 +266,7 @@ nassh.agent.messages
  * Types of SSH identity keys.
  *
  * @readonly
- * @enum {!number}
+ * @enum {number}
  */
 nassh.agent.messages.KeyTypes = {
   RSA: 1,
@@ -315,7 +321,7 @@ nassh.agent.messages.decodeOid = function(asn1Bytes) {
 /**
  * Map OIDs to information about their associated elliptic curve.
  *
- * @type {Object<!string, CurveInfo>}
+ * @type {!Object<!CurveInfo>}
  * @private
  * @see https://tools.ietf.org/html/rfc5656
  * @see https://tools.ietf.org/html/draft-ietf-curdle-ssh-ed25519-02
@@ -347,7 +353,7 @@ nassh.agent.messages.OidToCurveInfo = {
 /**
  * Map key types to generator function.
  *
- * @type {Object<!nassh.agent.messages.KeyTypes,
+ * @type {!Object<!nassh.agent.messages.KeyTypes,
  *     function(...[*]): !Uint8Arrays>}
  * @private
  */
@@ -356,7 +362,7 @@ nassh.agent.messages.keyBlobGenerators_ = {};
 /**
  * Generate a key blob of a given type.
  *
- * @param {!nassh.agent.messages.KeyTypes} type
+ * @param {!nassh.agent.messages.KeyTypes} keyType
  * @param {...*} args Any number of arguments dictated by the key blob type.
  * @returns {!Uint8Array} A key blob for use in the SSH agent protocol.
  */
@@ -433,7 +439,7 @@ nassh.agent.messages.keyBlobGenerators_[nassh.agent.messages.KeyTypes.RSA] =
 /**
  * Generate a key blob for an ECDSA public key.
  *
- * @param {!string} curveOid The OID of the elliptic curve.
+ * @param {string} curveOid The OID of the elliptic curve.
  * @param {!Uint8Array} key The public key.
  * @returns {!Uint8Array} A key blob for use in the SSH agent protocol.
  * @throws Will throw if curveOid represents an unsupported curve.
@@ -459,7 +465,7 @@ nassh.agent.messages.keyBlobGenerators_[nassh.agent.messages.KeyTypes.ECDSA] =
 /**
  * Generate a key blob for an EDDSA public key.
  *
- * @param {!string} curveOid The OID of the elliptic curve.
+ * @param {string} curveOid The OID of the elliptic curve.
  * @param {!Uint8Array} key The public key.
  * @returns {!Uint8Array} A key blob for use in the SSH agent protocol.
  * @throws Will throw if curveOid represents an unsupported curve.
