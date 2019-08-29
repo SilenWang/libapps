@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3bf4935c_b5dbb567",
+        "filename": "nassh/bin/lint",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T19:17:29Z",
+      "side": 1,
+      "message": "Changed to a list comprehension",
+      "parentUuid": "443d5adb_c291e755",
+      "revId": "58411c38051b14dd23c53eda70f0d39a81882b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ceb6a214_304c74ba",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "58411c38051b14dd23c53eda70f0d39a81882b82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c01118bc_340e7d08",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T19:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ceb6a214_304c74ba",
+      "revId": "58411c38051b14dd23c53eda70f0d39a81882b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
