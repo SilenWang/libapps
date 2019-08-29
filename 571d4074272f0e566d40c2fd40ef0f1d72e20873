@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "26e4e5db_32269e16",
+        "filename": "HACK.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T18:18:05Z",
+      "side": 1,
+      "message": "I want to land these lint fixes first.\n\nI agree we should make closure-compiler part of the project rather than require users to do this sort of thing, and putting it in load_tests sgtm.\n\nI don\u0027t think we need to get that set up though before we can land these lint fixes.  If anything, we need to get these fixes landed before we can set up the automated checking.",
+      "parentUuid": "5ffad750_ca44d435",
+      "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e02b4fe2_d278e15b",
         "filename": "libdot/js/lib_colors.js",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d30b7964_383acf19",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T18:18:05Z",
+      "side": 1,
+      "message": "blank line is good for me.  This was a momentary lapse in concentration as I fixed a few hundred lint errors.",
+      "parentUuid": "e02b4fe2_d278e15b",
+      "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "a0218e96_4e003006",
+        "filename": "libdot/js/lib_credential_cache.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T18:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b9d6dda_81a5d930",
+      "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "273b1545_45b64660",
         "filename": "libdot/js/lib_event.js",
         "patchSetId": 8
@@ -67,6 +121,24 @@
       "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c9b895c_e62a6ce0",
+        "filename": "libdot/js/lib_event.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T18:18:05Z",
+      "side": 1,
+      "message": "Happy to put it back.  I\u0027m not so familiar with the ellipsis or spread syntax for the js compiler.",
+      "parentUuid": "273b1545_45b64660",
+      "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "3b9422bc_0c083752",
+        "filename": "libdot/js/lib_f.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T18:18:05Z",
+      "side": 1,
+      "message": "Right now I just want to focus on getting the linter happy.  I\u0027m more inclined to make some small progress quicker than get stalled in the process of tring to take a larger step.",
+      "parentUuid": "a603ccc3_894f78da",
+      "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "315a6c8a_bbd22dda",
         "filename": "libdot/js/lib_f.js",
         "patchSetId": 8
@@ -101,6 +191,24 @@
       "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34f9f22e_d731de6a",
+        "filename": "libdot/js/lib_f.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T18:18:05Z",
+      "side": 1,
+      "message": "Fixed.  In cases like these, the js compiler will pick up these sorts of things once we start adding more checks than just\n\u0027--jscomp_warning\u003dlintChecks\u0027\n\nSo right now I\u0027m not too worried if some of the annotation are wrong.",
+      "parentUuid": "315a6c8a_bbd22dda",
+      "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "eab7d795_dcb1b9b2",
+        "filename": "libdot/js/lib_fs.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T18:18:05Z",
+      "side": 1,
+      "message": "I believe the old syntax is stating that we pass a single argument of any type.  My guess is that we pass a variable number of args of any type.  Again the validation of these annotations will happen when we actually turn on the js checks to validate things.",
+      "parentUuid": "a5bd2547_7624102c",
+      "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d23bd04_a1b7d26f",
         "filename": "libdot/js/lib_message_manager.js",
         "patchSetId": 8
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "29205840_213231f1",
+        "filename": "libdot/js/lib_message_manager.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T18:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d23bd04_a1b7d26f",
+      "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57125759_58c3002c",
         "filename": "libdot/js/lib_polyfill.js",
         "patchSetId": 8
@@ -152,6 +296,24 @@
       "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08728c60_706ce309",
+        "filename": "libdot/js/lib_polyfill.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T18:18:05Z",
+      "side": 1,
+      "message": "It needs to have docs to make linter happy.  I either add docs, or add a suppression annoation, and docs is just as easy.",
+      "parentUuid": "57125759_58c3002c",
+      "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

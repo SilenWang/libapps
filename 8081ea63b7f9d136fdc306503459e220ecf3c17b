@@ -16,6 +16,24 @@
       "revId": "8081ea63b7f9d136fdc306503459e220ecf3c17b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53a4f08c_9cb4440a",
+        "filename": "libdot/js/lib_credential_cache.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T18:18:05Z",
+      "side": 0,
+      "message": "My intention with this change is primarily to get the linter happy.  I prefer to change as little as possible.  The \"null otherwise\" is kind of redundant, but I think this is fine to have text description which confirms the type declarations.",
+      "parentUuid": "c8b6127e_40f0c4b7",
+      "revId": "8081ea63b7f9d136fdc306503459e220ecf3c17b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
