@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "19994c30_219768d5",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T18:40:34Z",
+      "side": 1,
+      "message": "Fixed.  I was careless here.  I can keep the comments here that describe each type like I did for hterm.Terminal.prototype.displayImage",
+      "parentUuid": "6186bd85_490564a3",
+      "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4720496_8ced33e0",
         "filename": "hterm/js/hterm_contextmenu.js",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bda18689_f554ccfe",
+        "filename": "hterm/js/hterm_contextmenu.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T18:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4720496_8ced33e0",
+      "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d150d5ff_a3dda14d",
+        "filename": "hterm/js/hterm_frame.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T18:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f8d30ed_07f94a1a",
+      "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef3bb853_d78a240e",
         "filename": "hterm/js/hterm_keyboard.js",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8ca6a58_e695c46f",
+        "filename": "hterm/js/hterm_keyboard.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T18:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef3bb853_d78a240e",
+      "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "1784ca9c_7936d541",
+        "filename": "hterm/js/hterm_keyboard.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T18:40:34Z",
+      "side": 1,
+      "message": "I think functions need an explicit @private annotation, but I don\u0027t want to add more than needed for this CL.  I\u0027m pretty sure there are checks that can be turned on to detect when you have one without the other.",
+      "parentUuid": "1965224e_f7750e04",
+      "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bbfbc12_126dab43",
         "filename": "hterm/js/hterm_keyboard_bindings.js",
         "patchSetId": 3
@@ -101,6 +191,24 @@
       "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d57ba3e8_711656c3",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T18:40:34Z",
+      "side": 1,
+      "message": "Updated format to be more readable.",
+      "parentUuid": "7bbfbc12_126dab43",
+      "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "f826f15f_dd2ae295",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T18:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c24fe1e_d0591f7b",
+      "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "192d551a_b19a36ab",
         "filename": "hterm/js/hterm_parser.js",
         "patchSetId": 3
@@ -135,6 +261,24 @@
       "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "242f31c3_8af76caf",
+        "filename": "hterm/js/hterm_parser.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T18:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "192d551a_b19a36ab",
+      "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
