@@ -36,7 +36,8 @@ lib.registerInit('nassh', function(onInit) {
  * Return a formatted message in the current locale.
  *
  * @param {string} name The name of the message to return.
- * @param {Array} opt_args The message arguments, if required.
+ * @param {!Array=} opt_args The message arguments, if required.
+ * @return {string}
  */
 nassh.msg = function(name, opt_args) {
   const rv = lib.i18n.getMessage(name, opt_args, name);
@@ -85,7 +86,8 @@ nassh.getFileSystem = function() {
  * This is method must be given a completion callback because the hterm
  * profiles need to be loaded asynchronously.
  *
- * @param {function(Object)} Callback to be invoked when export is complete.
+ * @param {function(!Object)} onComplete Callback to be invoked when export is
+ *     complete.
  *   The callback will receive a plan js object representing the state of
  *   nassh preferences.  The object can be passed back to
  *   nassh.importPreferences.
@@ -129,9 +131,9 @@ nassh.exportPreferences = function(onComplete) {
  *
  * This will not overwrite any existing preferences.
  *
- * @param {Object} prefsObject A preferences object created with
+ * @param {!Object} prefsObject A preferences object created with
  *   nassh.exportPreferences.
- * @param {function()} opt_onComplete An optional callback to be invoked when
+ * @param {function()=} opt_onComplete An optional callback to be invoked when
  *   the import is complete.
  */
 nassh.importPreferences = function(prefsObject, opt_onComplete) {
@@ -181,6 +183,7 @@ nassh.openOptionsPage = function() {
     fallback();
 };
 
+/** Reload window. */
 nassh.reloadWindow = function() {
   if (!nassh.v2) {
     document.location.hash = '';
@@ -299,6 +302,8 @@ nassh.base64ToBase64Url = function(data) {
  * While this is fixed in R72+, we unfortunately have EOL Chromebooks that will
  * never be able to upgrade to that version, so we have to keep this around for
  * a long time -- once we update minimum_chrome_version in the manifest to 72+.
+ *
+ * @return {boolean}
  */
 nassh.workaroundMissingChromeRuntime = function() {
   // Chrome has a bug where it sometimes doesn't initialize chrome.runtime.
@@ -322,7 +327,8 @@ nassh.workaroundMissingChromeRuntime = function() {
  * then try to call funcs in it directly before it's finished initializing which
  * will cause random failures as it hits race conditions.
  *
- * @return {Promise<Window>} A promise resolving to the background page once it
+ * @return {!Promise<!Window>} A promise resolving to the background page once
+ *     it
  *    is fully initialized.
  */
 nassh.getBackgroundPage = function() {
