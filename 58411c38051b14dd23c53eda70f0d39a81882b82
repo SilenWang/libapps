@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "443d5adb_c291e755",
+        "filename": "nassh/bin/lint",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T07:13:52Z",
+      "side": 1,
+      "message": "don\u0027t use `filter`.  i\u0027ll send you a CL.",
+      "revId": "58411c38051b14dd23c53eda70f0d39a81882b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceb6a214_304c74ba",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T07:13:52Z",
+      "side": 1,
+      "message": "all suppressions must be accompanied by a comment",
+      "revId": "58411c38051b14dd23c53eda70f0d39a81882b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

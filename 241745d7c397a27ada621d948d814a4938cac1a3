@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "088e91d7_028da9ba",
+        "filename": ".eslintrc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T07:13:52Z",
+      "side": 0,
+      "message": "seems like you should squash this into the earlier CL",
+      "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "507a13c9_f6d944bf",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T07:13:52Z",
+      "side": 0,
+      "message": "bad wrapping",
+      "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7beea29c_63c9d86e",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T07:13:52Z",
+      "side": 0,
+      "message": "why ?",
+      "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
