@@ -352,6 +352,24 @@
     },
     {
       "key": {
+        "uuid": "c3edf587_01e68b4f",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T06:37:04Z",
+      "side": 1,
+      "message": "imo if we\u0027re going to go through the effort, we should go all the way and not half-ass it",
+      "parentUuid": "de214571_5286e61e",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cdf1620_b13dc55f",
         "filename": "libdot/js/lib_credential_cache.js",
         "patchSetId": 4
@@ -416,6 +434,24 @@
       "side": 1,
       "message": "In this case, I changed from \"!string\" to \"string\" since \"string\" is already a primitive, non-nullable.  There is no need to start with the \"!\" and closure complains if you do.",
       "parentUuid": "0c6f9c31_93436f7a",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c85e9aa_0c552e03",
+        "filename": "libdot/js/lib_credential_cache.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T06:37:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b9d4767e_ff423bf5",
       "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -521,6 +557,24 @@
       "side": 1,
       "message": "Closure complains about this redefinition.  I tried adding a suppression just for this statement, but I couldn\u0027t get it to work like I expected.\n\nIn the end, I see that tests and everything still runs fine without that line.",
       "parentUuid": "3c0c83ba_2dcc2ac3",
+      "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cecabc19_14a06c08",
+        "filename": "libdot/js/test_node.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T06:37:04Z",
+      "side": 1,
+      "message": "i\u0027m fine with this transition, was just looking for the reason behind it",
+      "parentUuid": "ec38bfee_a5ee28f3",
       "revId": "608c263b013711637aa09061f09f384b2ae8d70d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

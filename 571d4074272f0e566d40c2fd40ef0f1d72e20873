@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e02b4fe2_d278e15b",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T06:37:04Z",
+      "side": 1,
+      "message": "our style thus far has been to put a blank line before the @param.  not sure that\u0027s in the style guide, or there\u0027s a way to enforce it, but it\u0027s what the codebase has been doing.",
+      "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b9d6dda_81a5d930",
+        "filename": "libdot/js/lib_credential_cache.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T06:37:04Z",
+      "side": 1,
+      "message": "i think you wanted to leave this as it was",
+      "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "273b1545_45b64660",
+        "filename": "libdot/js/lib_event.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T06:37:04Z",
+      "side": 1,
+      "message": "we want the ... in there don\u0027t we ?  we\u0027re passing the remaining arguments down",
+      "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a603ccc3_894f78da",
+        "filename": "libdot/js/lib_f.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T06:37:04Z",
+      "side": 1,
+      "message": "should add proper blurbs to these too",
+      "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "315a6c8a_bbd22dda",
+        "filename": "libdot/js/lib_f.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T06:37:04Z",
+      "side": 1,
+      "message": "this is incorrect.  you can see below we do return null if the open call failed.",
+      "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5bd2547_7624102c",
+        "filename": "libdot/js/lib_fs.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T06:37:04Z",
+      "side": 1,
+      "message": "we pass args to the function",
+      "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d23bd04_a1b7d26f",
+        "filename": "libdot/js/lib_message_manager.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T06:37:04Z",
+      "side": 1,
+      "message": "probably want Element instead of Node",
+      "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57125759_58c3002c",
+        "filename": "libdot/js/lib_polyfill.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T06:37:04Z",
+      "side": 1,
+      "message": "the polyfill code i don\u0027t mind omitting documentation for",
+      "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
