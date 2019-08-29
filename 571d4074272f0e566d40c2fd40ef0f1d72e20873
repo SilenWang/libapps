@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5ffad750_ca44d435",
+        "filename": "HACK.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T06:51:15Z",
+      "side": 1,
+      "message": "hmm, if we\u0027re going to make this part of the CI, then we\u0027re going to have to vendor it in right ?  should we get that into place before we land these linter cleanups so we don\u0027t immediately start regressing ?\n\ni don\u0027t think there\u0027s a npm package for it, so we\u0027ll have to add our own wrapper.  a libdot/bin/closure that takes care of downloading \u0026 caching a pinned version (so we have consistent behavior).  then we can update load_tests with a linting phase ?  we\u0027d default to off and only flip it on as your cleanup CLs land in each subdir.",
+      "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e02b4fe2_d278e15b",
         "filename": "libdot/js/lib_colors.js",
         "patchSetId": 8
