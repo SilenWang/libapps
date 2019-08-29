@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6186bd85_490564a3",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T06:46:12Z",
+      "side": 1,
+      "message": "line is too long, and this change throws away useful documentation\n\nif closure doesn\u0027t offer a way of documenting this properly inline, i don\u0027t think you have a choice other than declaring a custom type with the broken out fields and then referring to that type here",
+      "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4720496_8ced33e0",
+        "filename": "hterm/js/hterm_contextmenu.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T06:46:12Z",
+      "side": 1,
+      "message": "line is too long",
+      "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f8d30ed_07f94a1a",
+        "filename": "hterm/js/hterm_frame.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T06:46:12Z",
+      "side": 1,
+      "message": "line is too long",
+      "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef3bb853_d78a240e",
+        "filename": "hterm/js/hterm_keyboard.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T06:46:12Z",
+      "side": 1,
+      "message": "line is too long",
+      "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1965224e_f7750e04",
+        "filename": "hterm/js/hterm_keyboard.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T06:46:12Z",
+      "side": 1,
+      "message": "shouldn\u0027t these be marked private ?  or does the _ suffix automatically imply that for closure ?",
+      "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bbfbc12_126dab43",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T06:46:12Z",
+      "side": 1,
+      "message": "this is kind of unreadable.  this isn\u0027t the enforced style is it ?\n\ncan we break this apart and use normal JS-object style to span multiple lines ?",
+      "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c24fe1e_d0591f7b",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T06:46:12Z",
+      "side": 1,
+      "message": "why do you need this ?  can\u0027t you move this to the comment above ?  we do that for other @typedef\u0027s.",
+      "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "192d551a_b19a36ab",
+        "filename": "hterm/js/hterm_parser.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-29T06:46:12Z",
+      "side": 1,
+      "message": "no trailing whitespace",
+      "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
