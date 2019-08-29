@@ -157,6 +157,24 @@
       "revId": "8a6b8a82c9e70aeb644d80cc3c3319a87d30ff28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f5f817e_d426e497",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T06:13:41Z",
+      "side": 1,
+      "message": "I\u0027ll likely use chrome://terminal/strings.js but I haven\u0027t implemented that yet.",
+      "parentUuid": "a680bb8c_3751fc66",
+      "revId": "8a6b8a82c9e70aeb644d80cc3c3319a87d30ff28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

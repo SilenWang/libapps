@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0896c08c_75986437",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T06:13:41Z",
+      "side": 1,
+      "message": "The bug states that the chrome.tabs autoDiscardable is not a long term solution.  I expect that we will need other ways to have system web apps remain outside the page lifecycle.  I will follow up with the apps team.",
+      "parentUuid": "1a503e0b_91e40c18",
+      "revId": "634cc8a431d8de90ca81387bb85cd99373a09249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "098b97df_5a30e48d",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "634cc8a431d8de90ca81387bb85cd99373a09249",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2777ec0_d7aad41f",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-29T06:13:41Z",
+      "side": 1,
+      "message": "chrome://settings/strings.js (and other webui) sites use this JS file to get translated strings.",
+      "parentUuid": "098b97df_5a30e48d",
+      "revId": "634cc8a431d8de90ca81387bb85cd99373a09249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
