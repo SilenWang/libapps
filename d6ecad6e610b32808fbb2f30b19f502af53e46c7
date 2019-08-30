@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fba3f86_8d730152",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-30T18:01:01Z",
+      "side": 1,
+      "message": "two blank lines",
+      "revId": "d6ecad6e610b32808fbb2f30b19f502af53e46c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82d25232_230179eb",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-30T18:01:01Z",
+      "side": 1,
+      "message": "two blank lines",
+      "revId": "d6ecad6e610b32808fbb2f30b19f502af53e46c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58a64825_06e3f4bb",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-30T18:01:01Z",
+      "side": 1,
+      "message": "please fill out the jsdoc fields",
+      "revId": "d6ecad6e610b32808fbb2f30b19f502af53e46c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "300c33e9_493cb6d2",
+        "filename": "terminal/js/terminal_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-30T18:01:01Z",
+      "side": 1,
+      "message": "\"canceled\"",
+      "range": {
+        "startLine": 14,
+        "startChar": 27,
+        "endLine": 14,
+        "endChar": 36
+      },
+      "revId": "d6ecad6e610b32808fbb2f30b19f502af53e46c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
