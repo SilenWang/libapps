@@ -16,6 +16,24 @@
       "revId": "13f7eefa825da0709be37fd2e77b0530abc2b3d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b0a7eb8_97436abd",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-08-30T23:29:17Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "835c9ab2_de71de29",
+      "revId": "13f7eefa825da0709be37fd2e77b0530abc2b3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
