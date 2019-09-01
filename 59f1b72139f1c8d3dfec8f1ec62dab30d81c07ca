@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "025a42d1_c2f92104",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-01T08:01:27Z",
+      "side": 1,
+      "message": "we prob should make this adjustment to our other UIs too",
+      "revId": "59f1b72139f1c8d3dfec8f1ec62dab30d81c07ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fa316db_139a52cd",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-01T08:01:27Z",
+      "side": 1,
+      "message": "missing description of \"code\"",
+      "revId": "59f1b72139f1c8d3dfec8f1ec62dab30d81c07ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a11f22e1_6280f5c8",
+        "filename": "terminal/js/terminal_test_fakes.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-01T08:01:27Z",
+      "side": 1,
+      "message": "this seems like a bad pattern to me.  your fake is safe to be used exactly once across all tests.\n\nwe\u0027ve been a bit inconsistent with our exact mocks/fakes implementations (although we have been consistently calling them \"mocks\" in hterm/nassh), but seems like hterm_mock_notification.js would be a better pattern to follow.  then we start/stop the mock before/after each test (like we do in hterm_tests.js) so there is no state bleed.",
+      "revId": "59f1b72139f1c8d3dfec8f1ec62dab30d81c07ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb87ea8d_0b77bd37",
+        "filename": "terminal/js/terminal_test_fakes.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-01T08:01:27Z",
+      "side": 1,
+      "message": "i\u0027m not sure we should be using arrow funcs in general in global namespace as it\u0027ll be lexically defined to the global state (window).  i grok that you aren\u0027t instantiating the funcs or binding them to another state so it\u0027s a moot point in practice, but still seems like a bad habit to form.  easiest to say \"all global funcs should be function() and never arrow funcs\".",
+      "revId": "59f1b72139f1c8d3dfec8f1ec62dab30d81c07ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe6ad069_1e605e9a",
+        "filename": "terminal/js/terminal_test_fakes.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-01T08:01:27Z",
+      "side": 1,
+      "message": "two space indents",
+      "revId": "59f1b72139f1c8d3dfec8f1ec62dab30d81c07ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
