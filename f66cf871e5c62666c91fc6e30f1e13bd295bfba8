@@ -22,6 +22,30 @@
       "revId": "f66cf871e5c62666c91fc6e30f1e13bd295bfba8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77770774_c442b042",
+        "filename": "libdot/bin/closure-compiler",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-01T22:33:11Z",
+      "side": 1,
+      "message": "erp of course",
+      "parentUuid": "227f81be_71388788",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "f66cf871e5c62666c91fc6e30f1e13bd295bfba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
