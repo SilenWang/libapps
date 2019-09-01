@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "048e6256_1cf1a1f5",
+        "filename": "terminal/js/terminal_test_fakes.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-01T23:21:48Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "e1b82721_d9931446",
+      "revId": "59f1b72139f1c8d3dfec8f1ec62dab30d81c07ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe6ad069_1e605e9a",
         "filename": "terminal/js/terminal_test_fakes.js",
         "patchSetId": 3
