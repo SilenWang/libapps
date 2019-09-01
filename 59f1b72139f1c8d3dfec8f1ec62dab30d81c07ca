@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "496d5eec_5acc59ee",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-01T23:20:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "025a42d1_c2f92104",
+      "revId": "59f1b72139f1c8d3dfec8f1ec62dab30d81c07ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fa316db_139a52cd",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "143f79a2_089c240c",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-01T23:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fa316db_139a52cd",
+      "revId": "59f1b72139f1c8d3dfec8f1ec62dab30d81c07ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a11f22e1_6280f5c8",
         "filename": "terminal/js/terminal_test_fakes.js",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2019-09-01T08:01:27Z",
       "side": 1,
       "message": "this seems like a bad pattern to me.  your fake is safe to be used exactly once across all tests.\n\nwe\u0027ve been a bit inconsistent with our exact mocks/fakes implementations (although we have been consistently calling them \"mocks\" in hterm/nassh), but seems like hterm_mock_notification.js would be a better pattern to follow.  then we start/stop the mock before/after each test (like we do in hterm_tests.js) so there is no state bleed.",
+      "revId": "59f1b72139f1c8d3dfec8f1ec62dab30d81c07ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84567937_e876135c",
+        "filename": "terminal/js/terminal_test_fakes.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-01T23:20:52Z",
+      "side": 1,
+      "message": "This fake only executes once since it is for the code that loads on DOMContentLoaded.  The code exists more for the purpose of just allowing the code under test to be able to run (i.e prevent error chrome.tabs undefined).\n\nI\u0027m happy to rename to terminal_test_mocks.js if you want.\n\nI guess this could have some sort of start/stop, but it would be too late to start it from within mocha. I do like the start/stop pattern, and I plan to use it for other fakes/mocks, but I don\u0027t think it makes as much sense here.",
+      "parentUuid": "a11f22e1_6280f5c8",
       "revId": "59f1b72139f1c8d3dfec8f1ec62dab30d81c07ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "e1b82721_d9931446",
+        "filename": "terminal/js/terminal_test_fakes.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-01T23:20:52Z",
+      "side": 1,
+      "message": "Done.  I don\u0027t mind either way here, so happy to go with function for globals.",
+      "parentUuid": "eb87ea8d_0b77bd37",
+      "revId": "59f1b72139f1c8d3dfec8f1ec62dab30d81c07ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe6ad069_1e605e9a",
         "filename": "terminal/js/terminal_test_fakes.js",
         "patchSetId": 3
@@ -84,6 +156,24 @@
       "revId": "59f1b72139f1c8d3dfec8f1ec62dab30d81c07ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc2b8006_a51d224f",
+        "filename": "terminal/js/terminal_test_fakes.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-01T23:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe6ad069_1e605e9a",
+      "revId": "59f1b72139f1c8d3dfec8f1ec62dab30d81c07ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
