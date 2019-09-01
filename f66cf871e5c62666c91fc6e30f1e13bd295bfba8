@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "227f81be_71388788",
+        "filename": "libdot/bin/closure-compiler",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-01T21:49:14Z",
+      "side": 1,
+      "message": "src \u003d \u0027closure-compiler-v%s.jar\u0027 % VERSION",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "f66cf871e5c62666c91fc6e30f1e13bd295bfba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
