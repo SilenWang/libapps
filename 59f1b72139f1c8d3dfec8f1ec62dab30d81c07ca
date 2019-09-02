@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "a2da9951_7a3cdfe1",
+        "filename": "terminal/js/terminal_test_fakes.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-02T08:39:29Z",
+      "side": 1,
+      "message": "hmm i guess the underlying problem here is that we\u0027re mixing runtimes.  we don\u0027t see problems with nassh/crosh because we don\u0027t attempt to unittest the \"main\" func, we only unittest the libs that main func calls.\n\nhow about we structure the code the same way here: create a terminal_main.js that only contains the DOMContentLoaded event handler.  don\u0027t include that in the test framework and you won\u0027t need these fakes at all.  you\u0027ll still be able to instantiate the terminal object just fine though in the tests.",
+      "parentUuid": "84567937_e876135c",
+      "revId": "59f1b72139f1c8d3dfec8f1ec62dab30d81c07ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb87ea8d_0b77bd37",
         "filename": "terminal/js/terminal_test_fakes.js",
         "patchSetId": 3
