@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "f156c0ea_e3edd677",
+        "filename": "terminal/js/terminal_test_fakes.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-03T04:37:04Z",
+      "side": 1,
+      "message": "Done.\n\nI\u0027ve also s/fake/mock to stay consistent with the rest of the code.\n\nI\u0027ve changed the test to now verify that chrome.terminalPrivate.openTerminalProcess(\u0027vmshell\u0027, []) is called during Terminal.init.",
+      "parentUuid": "a2da9951_7a3cdfe1",
+      "revId": "59f1b72139f1c8d3dfec8f1ec62dab30d81c07ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb87ea8d_0b77bd37",
         "filename": "terminal/js/terminal_test_fakes.js",
         "patchSetId": 3
