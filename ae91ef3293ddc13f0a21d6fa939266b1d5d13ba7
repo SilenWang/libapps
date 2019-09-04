@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7701131d_dcfe4678",
+        "filename": "terminal/bin/lint",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-04T22:00:58Z",
+      "side": 1,
+      "message": "default ordering is ok",
+      "parentUuid": "b28d31d0_2d4201e9",
+      "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb825ca0_181d46c2",
         "filename": "terminal/js/terminal_main.js",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2019-09-04T07:59:47Z",
       "side": 1,
       "message": "we could drop the {} for the body if you wanted",
+      "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c199e349_4ed49d83",
+        "filename": "terminal/js/terminal_main.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-04T22:00:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cb825ca0_181d46c2",
       "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "74a907a0_52021ac4",
+        "filename": "terminal/js/terminal_test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-04T22:00:58Z",
+      "side": 1,
+      "message": "The other places where we do this (nassh_main.js, crosh.js) don\u0027t get tested.",
+      "parentUuid": "21427f2e_5db238d6",
+      "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c27962dc_ea479886",
         "filename": "terminal/js/terminal_test_mocks.js",
         "patchSetId": 7
@@ -67,6 +121,24 @@
       "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f321c6a_b8909229",
+        "filename": "terminal/js/terminal_test_mocks.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-04T22:00:58Z",
+      "side": 1,
+      "message": "Deleted this.  I\u0027m sure it used to be required, but something has changed and tests run fine without it now.  Otherwise fix like you suggested sgtm.",
+      "parentUuid": "c27962dc_ea479886",
+      "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "30cd03d6_ea399984",
+        "filename": "terminal/js/terminal_test_mocks.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-04T22:00:58Z",
+      "side": 1,
+      "message": "There isn\u0027t yet any test code which is sending events to onProcessOutput, but I expect those tests to come.  At that point, I expect to add\n\nMockEvent.prototype.dispatchEvent(...args) \u003d function {\n  setTimeout(() \u003d\u003e {\n    for (const l of this.listeners_) {\n      l(...args);\n    }\n  }, 0);\n};\n\nIt is similar to lib.Event, but different enough that I am inclined to keep it.",
+      "parentUuid": "9b549d69_790c8592",
+      "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ea0b025_1e004d2c",
         "filename": "terminal/js/terminal_test_mocks.js",
         "patchSetId": 7
@@ -101,6 +191,24 @@
       "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eea4b2b5_08748c77",
+        "filename": "terminal/js/terminal_test_mocks.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-04T22:00:58Z",
+      "side": 1,
+      "message": "I need test code to be notified when a function such as chrome.terminalPrivate.openTerminalProcess is called.\n\nIf that wasn\u0027t the case, then I would have created a new instance each time we call start, and discard it when done.\n\nBut with a new instance for each test, code would need to save the short-lived instance and would probably look like:\n\ndescribe(\u0027...\u0027, () \u003d\u003e {\n  let terminalPrivate;\n  beforeEach(() \u003d\u003e {\n    terminalPrivate \u003d MockTerminalPrivate.start();\n  });\n  afterEach(() \u003d\u003e {\n    MockTerminalPrivate.stop();\n  });\n  it(\u0027...\u0027, () \u003d\u003e {\n    called \u003d false;\n    terminalPrivate.addListener(\u0027openTerminalProcess\u0027, () \u003d\u003e {\n      called \u003d true; });\n  });\n});\n\nI think it is simpler for tests, to have MockTerminalPrivate.addListener as a static.  And then it makes more sense within MockTerminalPrivate to keep a singleton instance.",
+      "parentUuid": "8ea0b025_1e004d2c",
+      "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
