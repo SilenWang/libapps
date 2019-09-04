@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e61b6160_4be0cef6",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:33:06Z",
+      "side": 0,
+      "message": "this is nullable so should be {?string}",
+      "revId": "85e240a4fa2212702756083f489f27f7ef079212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b06b821_240380f0",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:33:06Z",
+      "side": 0,
+      "message": "this can be moved into the return spec",
+      "revId": "85e240a4fa2212702756083f489f27f7ef079212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

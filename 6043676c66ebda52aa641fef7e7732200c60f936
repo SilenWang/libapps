@@ -1,0 +1,231 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b31cce85_c6782b7d",
+        "filename": "HACK.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:33:06Z",
+      "side": 1,
+      "message": "this is out of date -- users can \u0026 should use libdot/bin/closure-compiler now",
+      "revId": "6043676c66ebda52aa641fef7e7732200c60f936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cf58737_e8581a0d",
+        "filename": "libdot/bin/lint",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:33:06Z",
+      "side": 1,
+      "message": "should add a comment explaining that we filter out generated files like libdot.js",
+      "revId": "6043676c66ebda52aa641fef7e7732200c60f936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "541a5a54_0f324a52",
+        "filename": "libdot/bin/lint",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:33:06Z",
+      "side": 1,
+      "message": "we can make this a repo upload hook easy enough, but a git hook would be much more difficult ...",
+      "revId": "6043676c66ebda52aa641fef7e7732200c60f936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3837a852_eab39b44",
+        "filename": "libdot/js/lib_array.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:33:06Z",
+      "side": 1,
+      "message": "change this to @return while you\u0027re here",
+      "revId": "6043676c66ebda52aa641fef7e7732200c60f936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3df09c5_b59e6985",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:33:06Z",
+      "side": 1,
+      "message": "\"color\"",
+      "range": {
+        "startLine": 93,
+        "startChar": 24,
+        "endLine": 93,
+        "endChar": 31
+      },
+      "revId": "6043676c66ebda52aa641fef7e7732200c60f936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4728ef0_d24248e5",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:33:06Z",
+      "side": 1,
+      "message": "blank line after this before the types",
+      "revId": "6043676c66ebda52aa641fef7e7732200c60f936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a5b4aa9_c7c41dc9",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:33:06Z",
+      "side": 1,
+      "message": "\"The X11 hex color value to convert.\"",
+      "revId": "6043676c66ebda52aa641fef7e7732200c60f936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "674d3940_35a1b739",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:33:06Z",
+      "side": 1,
+      "message": "* @return {?string} The CSS color value or null if the value could not be\n *     converted.",
+      "revId": "6043676c66ebda52aa641fef7e7732200c60f936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "227c40f1_49cbacbf",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:33:06Z",
+      "side": 1,
+      "message": "this is nullable if it fails to convert, so add ? to it",
+      "revId": "6043676c66ebda52aa641fef7e7732200c60f936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aca12cf_774e6c22",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:33:06Z",
+      "side": 1,
+      "message": "nullable",
+      "revId": "6043676c66ebda52aa641fef7e7732200c60f936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "498c037a_72acae4b",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:33:06Z",
+      "side": 1,
+      "message": "\"The CSS color spec to normalize.\"",
+      "revId": "6043676c66ebda52aa641fef7e7732200c60f936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eb1325b_1efface6",
+        "filename": "libdot/js/lib_credential_cache.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:33:06Z",
+      "side": 1,
+      "message": "change this to @return while you\u0027re here",
+      "revId": "6043676c66ebda52aa641fef7e7732200c60f936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a833a19_1102336f",
+        "filename": "libdot/js/lib_credential_cache.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:33:06Z",
+      "side": 1,
+      "message": "change this to @return while you\u0027re here",
+      "revId": "6043676c66ebda52aa641fef7e7732200c60f936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "fa3a04c1_4ff61f34",
+        "filename": "libdot/js/lib_event.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:33:06Z",
+      "side": 1,
+      "message": "a google search suggests \"...*\" is the right way to express an arbitrary number of arguments of arbitrary types",
+      "parentUuid": "1c9b895c_e62a6ce0",
+      "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a603ccc3_894f78da",
         "filename": "libdot/js/lib_f.js",
         "patchSetId": 8
@@ -244,6 +262,24 @@
       "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1879b49_49e4c6aa",
+        "filename": "libdot/js/lib_fs.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:33:06Z",
+      "side": 1,
+      "message": "arguments is an array-like object.  we\u0027re using .call here, not .apply, so we\u0027re actually passing that array-like object down.  so the string is:\n\n * @param {function(Array\u003c*\u003e)\u003d} opt_callback A function to invoke after logging.\n\nit probably should be called with .apply, but the lib.fs.log/lib.fs.err API is a bit wonky, so i don\u0027t think the arg passing is that common.  ideally we should convert them all to Promises at some point.",
+      "parentUuid": "eab7d795_dcb1b9b2",
+      "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
