@@ -283,6 +283,24 @@
     },
     {
       "key": {
+        "uuid": "a9941a7c_616045b4",
+        "filename": "libdot/js/lib_fs.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-04T22:37:20Z",
+      "side": 1,
+      "message": "I think function(...*) and function(Array\u003c*\u003e) are the same, but the spread is more idiomatic.",
+      "parentUuid": "c1879b49_49e4c6aa",
+      "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d23bd04_a1b7d26f",
         "filename": "libdot/js/lib_message_manager.js",
         "patchSetId": 8

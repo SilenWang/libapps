@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cd39ead7_530371c2",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-04T22:37:20Z",
+      "side": 0,
+      "message": "It looks to me that the function assumes that |v| is non-null.  It immediately calls v.match",
+      "parentUuid": "e61b6160_4be0cef6",
+      "revId": "85e240a4fa2212702756083f489f27f7ef079212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b06b821_240380f0",
         "filename": "libdot/js/lib_colors.js",
         "patchSetId": 11
@@ -33,6 +51,24 @@
       "revId": "85e240a4fa2212702756083f489f27f7ef079212",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b37f49f6_54cff456",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-04T22:37:20Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "7b06b821_240380f0",
+      "revId": "85e240a4fa2212702756083f489f27f7ef079212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
