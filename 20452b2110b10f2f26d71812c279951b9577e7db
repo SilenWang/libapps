@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8358f759_f6ff4567",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:39:25Z",
+      "side": 1,
+      "message": "should omit this blank line in your CLs as the tags are supposed to be altogether",
+      "revId": "20452b2110b10f2f26d71812c279951b9577e7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7967695_30ed5305",
+        "filename": "libdot/externs/lib.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:39:25Z",
+      "side": 1,
+      "message": "bad style",
+      "revId": "20452b2110b10f2f26d71812c279951b9577e7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e04490e_75477df5",
+        "filename": "terminal/bin/lint",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:39:25Z",
+      "side": 1,
+      "message": "spaces around the %",
+      "revId": "20452b2110b10f2f26d71812c279951b9577e7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "925ce502_27bec476",
+        "filename": "terminal/js/terminal_test_mocks.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:39:25Z",
+      "side": 1,
+      "message": "these should really be squashed into CL:1776282 since you added this stuff there",
+      "revId": "20452b2110b10f2f26d71812c279951b9577e7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
