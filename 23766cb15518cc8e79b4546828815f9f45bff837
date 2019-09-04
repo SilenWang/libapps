@@ -1,0 +1,180 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "882b3a08_a8224a0c",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T08:37:36Z",
+      "side": 1,
+      "message": "prob want to sync the updates made to terminal.js here (and below)",
+      "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9b7ff01_4a127a62",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T08:37:36Z",
+      "side": 1,
+      "message": "\"The localized \u0026 formatted message.\"",
+      "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "215db7d3_23d19473",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T08:37:36Z",
+      "side": 1,
+      "message": "\"plain JS\"",
+      "range": {
+        "startLine": 91,
+        "startChar": 33,
+        "endLine": 91,
+        "endChar": 40
+      },
+      "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ce7678b_8d0d9cb0",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T08:37:36Z",
+      "side": 1,
+      "message": "\"True if the bug was was detected and the caller should halt all processing.\"",
+      "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b90f6936_a156b809",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T08:37:36Z",
+      "side": 1,
+      "message": "you should update to @return everywhere",
+      "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93811054_2f126a9c",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T08:37:36Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be string,string ?  this is a mapping still from strings to strings.",
+      "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d60773f_34df3c8c",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T08:37:36Z",
+      "side": 1,
+      "message": "not a new issue, but i don\u0027t think this is the correct style.  should be:\n\n * @param {boolean\u003d} expectResponse If true, ....",
+      "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "996c71ca_0c5b7715",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T08:37:36Z",
+      "side": 1,
+      "message": "duplicate of above",
+      "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1baa27eb_915e29cc",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T08:37:36Z",
+      "side": 1,
+      "message": "i think the [] should be dropped in the ...* spec ?",
+      "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e538885d_89807301",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T08:37:36Z",
+      "side": 1,
+      "message": "shouldn\u0027t string stay in since it\u0027s mapping things ?",
+      "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -104,6 +104,24 @@
       "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5eb96f38_94f9bc65",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T08:37:36Z",
+      "side": 0,
+      "message": "the closure message is kind of crap -- \"goog\" has nothing to do with it.  the ES6 spec says \"Module code is always strict mode code.\"",
+      "parentUuid": "1b1d9c38_10284bb3",
+      "revId": "241745d7c397a27ada621d948d814a4938cac1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
