@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "89f5c88f_a0232cbd",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-04T23:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "882b3a08_a8224a0c",
+      "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9b7ff01_4a127a62",
         "filename": "nassh/js/nassh.js",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22712015_e55af413",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-04T23:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9b7ff01_4a127a62",
+      "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "e822dfad_318b23a1",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-04T23:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "215db7d3_23d19473",
+      "range": {
+        "startLine": 91,
+        "startChar": 33,
+        "endLine": 91,
+        "endChar": 40
+      },
+      "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ce7678b_8d0d9cb0",
         "filename": "nassh/js/nassh.js",
         "patchSetId": 5
@@ -73,6 +133,24 @@
       "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "316ef16a_c39c1414",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-04T23:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ce7678b_8d0d9cb0",
+      "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "a117f0fd_035b95e6",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-04T23:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b90f6936_a156b809",
+      "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93811054_2f126a9c",
         "filename": "nassh/js/nassh_agent.js",
         "patchSetId": 5
@@ -107,6 +203,24 @@
       "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73c92559_b513b84c",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-04T23:05:01Z",
+      "side": 1,
+      "message": "Objects always only have string keys.  It is allowable to specify key and value, but if you have only one type, it is the value and key is assumed to be string.  You can even specify key to  be non-string which is enforced by the compiler but completely untrue at runtime.\n\nI couldn\u0027t find a reference to this in the compiler docs, but this shows it.\n\nhttps://cs.chromium.org/search/?\nq\u003dObject%3C.*%3E+f:js\u0026sq\u003dpackage:chromium\u0026type\u003dcs",
+      "parentUuid": "93811054_2f126a9c",
+      "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "df04b78e_03c50850",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-04T23:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d60773f_34df3c8c",
+      "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "996c71ca_0c5b7715",
         "filename": "nassh/js/nassh_agent_message_types.js",
         "patchSetId": 5
@@ -141,6 +273,24 @@
       "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "086d0502_1b809cce",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-04T23:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "996c71ca_0c5b7715",
+      "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -161,6 +311,24 @@
     },
     {
       "key": {
+        "uuid": "724d4ee5_1bd55abf",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-04T23:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1baa27eb_915e29cc",
+      "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e538885d_89807301",
         "filename": "nassh/js/nassh_agent_message_types.js",
         "patchSetId": 5
@@ -175,6 +343,24 @@
       "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b55ae07b_82e64cf7",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-04T23:05:01Z",
+      "side": 1,
+      "message": "same as above.  I strongly prefer to omit string for the key since I think you never have anything but string, and then it is easier to see the important thing.",
+      "parentUuid": "e538885d_89807301",
+      "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
