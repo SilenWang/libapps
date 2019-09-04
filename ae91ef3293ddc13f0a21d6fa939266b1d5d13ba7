@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "bc83093a_e86cfe99",
+        "filename": "terminal/bin/lint",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T22:31:32Z",
+      "side": 1,
+      "message": "to clarify, there is no such thing as \"default ordering\".  the default glob ordering depends entirely on the filesystem and other fun internal details.  the only thing users of glob.glob() may assume is that all the files are in there in some order.\n\nmy assumption (perhaps incorrectly) is that terminal.js needs to come first.  it might be that in your local fs, that is the one that comes first because of $internal-detail, but it\u0027s certainly not guaranteed unless you enforce (i.e. you use sorted).",
+      "parentUuid": "7701131d_dcfe4678",
+      "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb825ca0_181d46c2",
         "filename": "terminal/js/terminal_main.js",
         "patchSetId": 7
@@ -104,6 +122,24 @@
       "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78a287f0_8a416efa",
+        "filename": "terminal/js/terminal_test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T22:31:32Z",
+      "side": 1,
+      "message": "sure, but that doesn\u0027t explain why you need it :).  is this mocha leak detection ?  something else ?\n\nmaybe we should pull the window.term_ hack out into the _main.js then ?  have Terminal.init return the terminal object instead of a boolean (since the return value is never checked anywhere, nor do we return anything other than true).\n\n lib.init(() \u003d\u003e {\n   // Useful for console debugging.\n   window.term_ \u003d Terminal.init();\n });",
+      "parentUuid": "74a907a0_52021ac4",
+      "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -177,6 +213,24 @@
     },
     {
       "key": {
+        "uuid": "9e6f41fd_23bfaa47",
+        "filename": "terminal/js/terminal_test_mocks.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T22:31:32Z",
+      "side": 1,
+      "message": "i feel like we\u0027ve been creating ad-hoc Event implementations and have yet to settle down.  there are some in nassh/ too.  but i won\u0027t make you clean that up first :P.",
+      "parentUuid": "30cd03d6_ea399984",
+      "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ea0b025_1e004d2c",
         "filename": "terminal/js/terminal_test_mocks.js",
         "patchSetId": 7
@@ -209,6 +263,24 @@
       "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "800a3f2b_18bc3eea",
+        "filename": "terminal/js/terminal_test_mocks.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T22:31:32Z",
+      "side": 1,
+      "message": "i think beforeEach/afterEach is the correct pattern.  from there though, you have two options (i\u0027m fine with either):\n\n(1) if the funcs take the context/API to operate on, then you can easily get context yourself.  so rewrite your example to not use arrow funcs, but use functions, and then you get a |this| object to attach to.\n\n beforeEach(function() {\n   this.terminalPrivate \u003d MockTerminalPrivate.start();\n });\n afterEach(function() {\n   this.terminalPrivate.stop();\n });\n\nthis would require rewriting the Terminal API to accept the object to operate on:\n\n-Terminal.init \u003d function() {\n+Terminal.init \u003d function(terminalPrivate) {\n...\n-  chrome.terminalPrivate.onProcessOutput.addListener(\n+  this.terminalPrivate.onProcessOutput.addListener(\n...\n-  lib.init(Terminal.init);\n+  lib.init(() \u003d\u003e Terminal.init(chrome.terminalPrivate));\n\n\n(2) stick with global start/stop methods, but internalize the patching.  this is how hterm_mock_notification.js is implemented with hterm_tests.js being a consumer.\n\n MockTerminalPrivate.origTerminalPrivate \u003d chrome.terminalPrivate;\n MockTerminalPrivate.start \u003d function() {\n   chrome.terminalPrivate \u003d new MockTerminalPrivate();\n };\n MockTerminalPrivate.stop \u003d function() {\n   chrome.terminalPrivate \u003d MockTerminalPrivate.origTerminalPrivate;\n };\n...\n beforeEach(function() {\n   MockTerminalPrivate.start();\n });\n afterEach(function() {\n   MockTerminalPrivate.stop();\n });\n\nnow you have no singletons nor global state, and everything is properly cleaned up \u0026 tore down around every unittest.",
+      "parentUuid": "eea4b2b5_08748c77",
+      "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
