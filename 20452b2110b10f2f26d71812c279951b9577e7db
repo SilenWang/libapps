@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3f85381a_19153ba5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-04T22:14:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8358f759_f6ff4567",
+      "revId": "20452b2110b10f2f26d71812c279951b9577e7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7967695_30ed5305",
         "filename": "libdot/externs/lib.js",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "20452b2110b10f2f26d71812c279951b9577e7db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9685c941_7addc68a",
+        "filename": "libdot/externs/lib.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-04T22:14:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7967695_30ed5305",
+      "revId": "20452b2110b10f2f26d71812c279951b9577e7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3a1fee9b_a42dab86",
+        "filename": "terminal/bin/lint",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-04T22:14:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e04490e_75477df5",
+      "revId": "20452b2110b10f2f26d71812c279951b9577e7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "925ce502_27bec476",
         "filename": "terminal/js/terminal_test_mocks.js",
         "patchSetId": 6
@@ -67,6 +121,24 @@
       "revId": "20452b2110b10f2f26d71812c279951b9577e7db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53a4d4ef_d76e9030",
+        "filename": "terminal/js/terminal_test_mocks.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-04T22:14:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "925ce502_27bec476",
+      "revId": "20452b2110b10f2f26d71812c279951b9577e7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
