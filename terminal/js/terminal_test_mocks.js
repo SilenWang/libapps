@@ -43,12 +43,13 @@ function MockTerminalPrivate() {}
 /**
  * Mock singleton instance.
  * @private {!MockTerminalPrivate}
+ * @const
  */
 MockTerminalPrivate.instance_ = new MockTerminalPrivate();
 
 /**
  * Listeners to be notified when a chrome.terminalPrivate function is called.
- * @private {!Object<function(...*)>}
+ * @private {!Object<!Array<function(...*)>>}
  */
 MockTerminalPrivate.listeners_ = {};
 
@@ -68,7 +69,7 @@ MockTerminalPrivate.addListener = function(fnName, callback) {
  * Notify all listeners that a chrome.terminalPrivate function has been called.
  *
  * @param {string} fnName Name of the function called.
- * @param {...*} args arguments function was called with.
+ * @param {!Object=} args arguments function was called with.
  * @private
  */
 MockTerminalPrivate.notifyListeners_ = function(fnName, args) {
