@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ce4b70c_07d0181c",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T08:07:03Z",
+      "side": 1,
+      "message": "all these blocks need blank lines above them",
+      "revId": "a7348e7aad423da5a9cdf775e8e57d56552b084e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
