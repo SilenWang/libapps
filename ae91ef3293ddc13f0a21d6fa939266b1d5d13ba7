@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b28d31d0_2d4201e9",
+        "filename": "terminal/bin/lint",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:59:47Z",
+      "side": 1,
+      "message": "do we not have to worry about ordering here ?  we did in all the others.",
+      "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb825ca0_181d46c2",
+        "filename": "terminal/js/terminal_main.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:59:47Z",
+      "side": 1,
+      "message": "we could drop the {} for the body if you wanted",
+      "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21427f2e_5db238d6",
+        "filename": "terminal/js/terminal_test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:59:47Z",
+      "side": 1,
+      "message": "what\u0027s up with this ?  we haven\u0027t done this in the other runners.",
+      "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c27962dc_ea479886",
+        "filename": "terminal/js/terminal_test_mocks.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:59:47Z",
+      "side": 1,
+      "message": "i guess you need to mock this because of how hterm is written.  i\u0027d be fine with improving its check like:\n\n    if (tab \u0026\u0026 window.chrome \u0026\u0026 chrome.windows) {\n\nwe\u0027ve been doing that extended style in other places in the codebase (basically not assuming existence of |chrome| implies all Chrome APIs)",
+      "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b549d69_790c8592",
+        "filename": "terminal/js/terminal_test_mocks.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:59:47Z",
+      "side": 1,
+      "message": "this doesn\u0027t actually do anything afaict.  you queue the listeners, but there\u0027s never callbacks.  the MockTerminalPrivate API seems to do all of the logic itself in terms of registration \u0026 notification.\n\nis this just re-inventing lib.Event() ?",
+      "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ea0b025_1e004d2c",
+        "filename": "terminal/js/terminal_test_mocks.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-04T07:59:47Z",
+      "side": 1,
+      "message": "why do you need a singleton ?  seems like it\u0027d be easier/safer to not -- just make MockTerminalPrivate a proper object that doesn\u0027t rely on any global state.\n\nyou still have to call start \u0026 stop on the mock which could just instantiate the object on the fly rather than attempting to reset all of the global state in the singleton.",
+      "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
