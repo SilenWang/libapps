@@ -86,6 +86,24 @@
       "revId": "85e240a4fa2212702756083f489f27f7ef079212",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c91c532_726f6185",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-05T11:22:34Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "cd1b16b3_c7b83c8e",
+      "revId": "85e240a4fa2212702756083f489f27f7ef079212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
