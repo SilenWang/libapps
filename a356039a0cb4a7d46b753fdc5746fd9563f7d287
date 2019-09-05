@@ -1,0 +1,429 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5305be65_61b43a21",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "this should be {string}",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c49acb4_694c1660",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "should be {?string|Array\u003c?string\u003e}",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07f0da06_37cfcd58",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "should be {?string|Array\u003c?string\u003e}",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c08f3264_613aa456",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "{?string}",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9485b473_84d28586",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "@param {!Array\u003cstring|number\u003e} ary The RGB or RGBA elements to convert.",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea9b7ca8_c1a70a8e",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "\"The normalized CSS color spec.\"",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f7f0a40_1ec00fdc",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "\"The normalized CSS color spec.\"",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09c1d2a9_48cb0e6c",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "\"The alpha channel.\"",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e37e7a03_864d290e",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "\"The normalized CSS color spec with updated alpha channel.\"",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7971dff0_6883b3a8",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "\"The normalized CSS base color spec.\"",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87baea09_b8c1bea1",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "\"The normalized CSS color to tint with.\"",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2693838a_10fe57a9",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "\"The percentage of the tinting.\"",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85ac5ddf_33103247",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "\"The new tinted CSS color spec.\"",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70498f48_40446dc2",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "\"The RGB/RGBA CSS color spec.\"",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c75ef97_9aadabfa",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "\"The RGB/RBA values split out.\"",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01cdbf5f_45055cb2",
+        "filename": "libdot/js/lib_f.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "can you add docstrings to the missing ones here ?",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "742102cf_a68c8e61",
+        "filename": "libdot/js/lib_f.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "\"The clamped value.\"",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23409804_97d4b010",
+        "filename": "libdot/js/lib_f.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "\"The stack frames.\"",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "858decf9_a3a1f61c",
+        "filename": "libdot/js/lib_message_manager.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "\"The message to add to the database.\"",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fac86f17_19912056",
+        "filename": "libdot/js/lib_message_manager.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "\"The URL to load the messages from.\"",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59cf57b6_1b5b1aae",
+        "filename": "libdot/js/lib_message_manager.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "\"Callback when loading is successful.\"",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03a79a3b_f46f2d59",
+        "filename": "libdot/js/lib_message_manager.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "\"Callback when any error is hit.\"",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a36674b2_2e5ac4d5",
+        "filename": "libdot/js/lib_message_manager.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "\"The formatted translation.\"",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10c96e7e_2ffdb860",
+        "filename": "libdot/js/lib_message_manager.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "\"The DOM whose nodes will be translated.\"",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8ebe20e_96d2a8aa",
+        "filename": "libdot/js/lib_message_manager.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "\"The element to translate.\"",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

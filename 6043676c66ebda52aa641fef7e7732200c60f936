@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "768472ea_400a8786",
+        "filename": "libdot/bin/lint",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "sorry, i was focusing on line 23.  line 22 is fine.",
+      "parentUuid": "3d1d8947_c3832ee0",
+      "revId": "6043676c66ebda52aa641fef7e7732200c60f936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "541a5a54_0f324a52",
         "filename": "libdot/bin/lint",
         "patchSetId": 11
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "Done, but overall my philosophy is that ideally each CL should do a single thing.  This CL is about doing the bare minimum to get the code passing for eslint and closure-compiler with only lint checking.  Future CLs will be required to get closure-compiler working with more checks.",
       "parentUuid": "3837a852_eab39b44",
+      "revId": "6043676c66ebda52aa641fef7e7732200c60f936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0b1454d_02b5bf46",
+        "filename": "libdot/js/lib_array.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "i think PS1 already went past what i considered \"bare min\".  you\u0027re going for \"fix all the jsdocs\" and @returns-\u003e@return is under that umbrella.\n\nif things were broken up more (e.g. a CL for just stripping ! nullability from primitive types), i\u0027d understand.\n\nthis scope is why i\u0027m not pushing for opt_ clean ups too.",
+      "parentUuid": "e62b1521_06454acc",
       "revId": "6043676c66ebda52aa641fef7e7732200c60f936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

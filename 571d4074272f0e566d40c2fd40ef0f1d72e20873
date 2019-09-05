@@ -301,6 +301,24 @@
     },
     {
       "key": {
+        "uuid": "24f76149_9d140dd1",
+        "filename": "libdot/js/lib_fs.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-05T07:52:29Z",
+      "side": 1,
+      "message": "i don\u0027t think they are the same.  function(...*) says it takes an arbitrary number of arguments of arbitrary type.  function(Array\u003c*\u003e) says it takes one argument, an array, and the elements of that array are of any type.\n\nit\u0027s the difference between foo(1,2,3) and foo([1,2,3]).",
+      "parentUuid": "a9941a7c_616045b4",
+      "revId": "571d4074272f0e566d40c2fd40ef0f1d72e20873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d23bd04_a1b7d26f",
         "filename": "libdot/js/lib_message_manager.js",
         "patchSetId": 8
