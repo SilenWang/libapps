@@ -31,7 +31,7 @@ lib.initCallbacks_ = [];
  *     debugging.
  * @param {function(function())} callback The initialization function to
  *     register.
- * @return {function} The callback parameter.
+ * @return {function(function())} The callback parameter.
  */
 lib.registerInit = function(name, callback) {
   lib.initCallbacks_.push([name, callback]);
@@ -70,4 +70,18 @@ lib.init = function(onInit, opt_logFunction) {
     throw new Error('Missing or invalid argument: onInit');
 
   setTimeout(initNext, 0);
+};
+
+/**
+ * Verify |condition| is truthy and return |condition| if so, else throw Error.
+ * @template T
+ * @param {T} condition A condition to check for truthiness.
+ * @return {T} A non-null |condition|.
+ * @closurePrimitive {asserts.truthy}
+ */
+lib.assert = function(condition) {
+  if (!condition) {
+    throw new Error('Assertion failed');
+  }
+  return condition;
 };

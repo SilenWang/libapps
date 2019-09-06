@@ -8,6 +8,7 @@
  * In-memory storage class with an async interface that is interchangeable with
  * other lib.Storage.* implementations.
  *
+ * @implements {lib.Storage}
  * @constructor
  */
 lib.Storage.Memory = function() {
