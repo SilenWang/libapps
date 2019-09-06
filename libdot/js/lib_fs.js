@@ -26,7 +26,7 @@ lib.fs = {};
  * @param {string} msg The message prefix to use in the log.
  * @param {function(?Array<*>)=} opt_callback A function to invoke after
  *     logging.
- * @return {function}
+ * @return {function()}
  */
 lib.fs.log = function(msg, opt_callback) {
   return function() {
@@ -45,7 +45,7 @@ lib.fs.log = function(msg, opt_callback) {
  *
  * @param {string} msg The message prefix to use in the log.
  * @param {function()=} opt_callback A function to invoke after logging.
- * @return {function}
+ * @return {function()}
  */
 lib.fs.err = function(msg, opt_callback) {
   return function() {
@@ -161,7 +161,7 @@ lib.fs.removeFile = function(root, path, opt_onSuccess, opt_onError) {
  * @param {!DirectoryEntry} root The directory to consider as the root of the
  *     path.
  * @param {string} path The path of the target file, relative to root.
- * @return {!Promise(!Array<!FileSystemEntry>)} All the entries in the
+ * @return {!Promise<!Array<!FileSystemEntry>>} All the entries in the
  *     directory.
  */
 lib.fs.readDirectory = function(root, path) {

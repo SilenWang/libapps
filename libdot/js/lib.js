@@ -31,7 +31,7 @@ lib.initCallbacks_ = [];
  *     debugging.
  * @param {function(function())} callback The initialization function to
  *     register.
- * @return {function} The callback parameter.
+ * @return {function()} The callback parameter.
  */
 lib.registerInit = function(name, callback) {
   lib.initCallbacks_.push([name, callback]);

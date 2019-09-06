@@ -9,6 +9,7 @@
  * with other lib.Storage.* implementations.
  *
  * @param {!StorageArea} storage
+ * @implements {lib.Storage}
  * @constructor
  */
 lib.Storage.Chrome = function(storage) {
@@ -81,7 +82,7 @@ lib.Storage.Chrome.prototype.getItem = function(key, callback) {
  * Fetch the values of multiple storage items.
  *
  * @param {!Array<string>} keys The keys to look up.
- * @param {function(!Object) callback The function to invoke when the values
+ * @param {function(!Object)} callback The function to invoke when the values
  *     have been retrieved.
  */
 

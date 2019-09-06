@@ -12,7 +12,7 @@
 global['assert'] = require('chai').assert;
 
 // Stub out the window object as much as we need.
-const jsdom = require('jsdom');
+global['jsdom'] = require('jsdom');
 global['window'] = new jsdom.JSDOM().window;
 
 // Node doesn't support this (yet?).
@@ -28,7 +28,7 @@ require('../third_party/fast-text-encoding/text.js');
 // https://github.com/jsdom/jsdom/issues/1612
 assert.isUndefined(window.crypto);
 const cryptoStorage = {};
-window.crypto = {
+window.crypto = /** @type {!webCrypto.Crypto} */({
   // Not exactly random, but good enough for testing.
   getRandomValues: (buf) => buf.fill(0xa5),
   subtle: {
@@ -53,7 +53,7 @@ window.crypto = {
       return Promise.resolve(enc);
     },
   },
-};
+});
 
 // Stuff various APIs into the global scope that are attached to window.
 // We have code that uses these APIs directly w/out the "window." scope.

@@ -31,6 +31,7 @@ it('local-delete-default', (done) => {
   });
 
   // Fake current value is 'blue'.
+  /** @suppress {missingProperties} */
   preferenceManager.prefRecords_.color.currentValue = 'blue';
 
   // Simpulate deleting the key on another browser.

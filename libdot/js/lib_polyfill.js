@@ -77,8 +77,9 @@ if (!Object.values || !Object.entries) {
 
   if (!Object.entries) {
     /**
-     * @param {!Object} O
-     * @return {!Array}
+     * @param {!Object<T>} O
+     * @return {!Array<!Array<string|T>>}
+     * @template T
      */
     Object.entries = function entries(O) {
       return reduce(Reflect.ownKeys(O), (e, k) => concat(e,
@@ -92,7 +93,7 @@ if (!Object.values || !Object.entries) {
 if (typeof Promise.prototype.finally !== 'function') {
   /**
    * @param {!Object} O
-   * @param {function()} defaultConstructor
+   * @param {!Function} defaultConstructor
    * @return {function()}
    */
   const speciesConstructor = function(O, defaultConstructor) {
