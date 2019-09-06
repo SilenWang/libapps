@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aac1cf69_85702eed",
+        "filename": "libdot/externs/chrome.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:25:27Z",
+      "side": 1,
+      "message": "const ?",
+      "revId": "38d7ef52087e4ea73e2345771f2107f7ae9ad4f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
