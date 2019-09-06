@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76a767fc_79e35361",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 0,
+      "message": "we don\u0027t actually reference |var_args| directly.  this is a poor man\u0027s ... definition.  we should rewrite it to use ...args and avoid |arguments| below.\n\ni know you don\u0027t want to rewrite code, so you could just change |var_args| to |...args| and leave the arguments-\u003eargs conversion for later.",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

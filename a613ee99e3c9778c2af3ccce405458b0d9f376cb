@@ -1,0 +1,849 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58cc0833_31905691",
+        "filename": "hterm/bin/lint",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "update like you did in libdot",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ee8f26f_6ccb6ec8",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "\"The DOM client whose size to lookup.\"",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0c04d0a_6d92060d",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "this returns a DOMRect, not a number",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d34e94ae_cef0b44b",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "\"The width of the DOM client.\"",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1c6f0a4_46609490",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "\"The height of the DOM client.\"",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecb07b5b_0283e940",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be !Promise\u003cvoid\u003e to show nothing is passed backed ?  it\u0027s what we\u0027ve done elsewhere so far.",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14025f86_d3402a78",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "\"Whether anything was announced.\"",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3f7c406_d8d02189",
+        "filename": "hterm/js/hterm_frame.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "blank lines above jsdocs\n\npretty sure this is MessageEvent instead\n\n\"The message to process.\"",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8394d7bf_74fbda1b",
+        "filename": "hterm/js/hterm_frame.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "\"The message name.\"",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69269100_fadecb90",
+        "filename": "hterm/js/hterm_frame.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "!Array\u003c*\u003e\n\n\"The message arguments.\"",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48497754_7af7fe6b",
+        "filename": "hterm/js/hterm_keyboard.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "\"The event to process.\"",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb95a3d8_df7ac1a9",
+        "filename": "hterm/js/hterm_keyboard.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "\"The event to process.\"",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0c1c570_d7af3d92",
+        "filename": "hterm/js/hterm_keyboard.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "\"The event to process.\"",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6820cfdc_7e547f56",
+        "filename": "hterm/js/hterm_keyboard.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "fill this out please (and below)",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efe84514_503b97de",
+        "filename": "hterm/js/hterm_keyboard.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "\"The event to process.\"",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "318237fb_69b206ce",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be \u003cstring, !hterm.Keyboard.KeyBinding\u003e ?",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acaeab21_0efac9e9",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "guess not a new issue, but would be nice to add a @typedef for this.  hterm.Keyboard.prototype.onKeyDown_ is the only caller, so you can see the spec there easily.\n\nyou can also pull it out from hterm.Parser.prototype.parseKeySequence as it\u0027s the same type as that return value, and it\u0027s the same type as the hterm.Keyboard.KeyPattern API takes.",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc54e74d_16dbe70f",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "\"The keyboard binding for this key.\"",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "277294d9_13c0dbf7",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "split these apart so it\u0027s one property per line",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a26b331_29e440e0",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "hterm.Keyboard.KeyBinding was entirely contained in the comment block.  can\u0027t you do the same here ?",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3ca404c_dd74b5b5",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "this is incorrect isn\u0027t it ?  it\u0027s a mapping from a number to a KeyDef.  also missing \u003e terminator.",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3fbc450_186c93c6",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "\"The KeyboardEvent.keyCode to match against.\"",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42530eda_ae1bcf75",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "\"The actions this key triggers.\"",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3253720f_86e00f8a",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "typo: \"Keyboard\"\n\nshouldn\u0027t closure have caught this ?  seems kind of bad if typos get silently ignored ...",
+      "range": {
+        "startLine": 100,
+        "startChar": 25,
+        "endLine": 100,
+        "endChar": 33
+      },
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6958e05_ec7bb568",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "please fill this out (and below)",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec70b405_62b6bfb3",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "pretty sure this is KeyboardEvent",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64729980_a7598f83",
+        "filename": "hterm/js/hterm_mock_row_provider.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "this API should be documented.  i don\u0027t find the methods to be immediately obvious ...",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b25af148_b6f2da04",
+        "filename": "hterm/js/hterm_parser_identifiers.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "blank line above jsdocs (and below)",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcba861c_07107b48",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "\"The string to insert.\"",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c0460f6_77bb3ca3",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "\"The cached lib.wc.strWidth value for |str|.  Will be calculated on demand if need be.  Passing in a cached value helps speed up processing as this is a hot codepath.\"\n\nmaybe don\u0027t need all of that content ... but you get the idea",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d9178eb_fac62fae",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "\"The source string for overwriting existing content.\"",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdcc77fa_b36068c0",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "\"The cached lib.wc.strWidth value for |str|.  Will be calculated on demand if need be.  Passing in a cached value helps speed up processing as this is a hot codepath.\"\n\nmaybe don\u0027t need all of that content ... but you get the idea",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30a4f92a_615f1812",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "delete this line",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd7a14ca_278c41dc",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "should define the \u003ccontents\u003e",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b53d808_e92f5f58",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "\"The screen this cursor is tied to.\"",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a871a40_cb33b12a",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 3400,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "\"Show overlay with current terminal size.\"\n\nthis is poorly named func eh ?",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec17d590_499e0f6e",
+        "filename": "hterm/js/hterm_terminal_io.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "\"The new foreground IO instance.\"",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08bc3fcc_c369f32d",
+        "filename": "hterm/js/hterm_terminal_io.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "should be easy to document this func properly",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "217fc278_d47c8699",
+        "filename": "hterm/js/hterm_text_attributes.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "add intro text\n\n\"Set default foreground \u0026 background colors.\"",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54a8960c_4264cd33",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "prob should be ?string\u003d",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "030274a5_145c105d",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "prob should be ?string\u003d\n\nyou can get the description from other jsdocs in this class",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60f4bccf_a118a57c",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "prob should be ?string\u003d",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7660f2c5_a3bc92a1",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "prob should be ?string\u003d",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4c24bc1_cad43f0f",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "\"True\"\n\nor you can rephrase to \"Whether the buffer is empty, or the position is past the end.\"",
+      "range": {
+        "startLine": 351,
+        "startChar": 21,
+        "endLine": 351,
+        "endChar": 25
+      },
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce340b43_b4112231",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "\"The buffer to interpret.\"",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50f36d23_e8a68272",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "prob should come up with a desc for this so you can copy \u0026 paste it all below",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bd14bd1_6818cac4",
+        "filename": "hterm/js/hterm_vt_canned_tests.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "\"The terminal to run canned tests against.\"",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5e71df9_13fdad2b",
+        "filename": "hterm/js/hterm_vt_character_map.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "this is incorrect -- null is allowed here.  in fact we call it that way below with hterm.VT.CharacterMaps.DefaultMaps[\u0027B\u0027].",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f323634b_2942724c",
+        "filename": "hterm/js/hterm_vt_tests.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-06T22:07:48Z",
+      "side": 1,
+      "message": "return doesn\u0027t make sense in tests\n\njust comment it out if the linter doesn\u0027t like it\n\n // Sequence to test: [0g",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
