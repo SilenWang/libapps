@@ -66,7 +66,7 @@ lib.i18n.getMessage = function(msgname, substitutions = [], fallback = '') {
  * always replaced/removed regardless of the specified substitutions.
  *
  * @param {string} msg String containing the message and argument references.
- * @param {!Array<string>=} args Array containing the argument values.
+ * @param {?Array<string>=} args Array containing the argument values.
  * @return {string} The message with replacements expanded.
  */
 lib.i18n.replaceReferences = function(msg, args = []) {
