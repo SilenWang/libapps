@@ -29,7 +29,7 @@ it('getMessage', () => {
   assert.equal('', lib.i18n.getMessage('ID'));
 
   // Check fallback message.
-  assert.equal('yes', lib.i18n.getMessage('ID', null, 'yes'));
+  assert.equal('yes', lib.i18n.getMessage('ID', undefined, 'yes'));
 });
 
 /**
