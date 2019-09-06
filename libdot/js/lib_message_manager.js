@@ -17,6 +17,7 @@
  * @param {!Array<string>} languages List of languages to load, in the order
  *     they should be loaded.  Newer messages replace older ones.  'en' is
  *     automatically added as the first language if it is not already present.
+ * @constructor
  */
 lib.MessageManager = function(languages) {
   this.languages_ = languages.map((el) => el.replace(/-/g, '_'));
@@ -28,12 +29,22 @@ lib.MessageManager = function(languages) {
 };
 
 /**
+ * @typedef {!Object<string, {
+ *     message: string,
+ *     description: (string|undefined),
+ *     placeholders: ({content: string, example: string}|undefined),
+ * }>}
+ */
+lib.MessageManager.Messages;
+
+/**
  * Add message definitions to the message manager.
  *
  * This takes an object of the same format of a Chrome messages.json file.  See
  * <https://developer.chrome.com/extensions/i18n-messages>.
  *
- * @param {!Object} defs The message to add to the database.
+ * @param {!lib.MessageManager.Messages} defs The message to add to the
+ *     database.
  */
 lib.MessageManager.prototype.addMessages = function(defs) {
   for (var key in defs) {
@@ -46,7 +57,7 @@ lib.MessageManager.prototype.addMessages = function(defs) {
       this.messages[key] = def.message.replace(
           /\$([a-z][^\s\$]+)\$/ig,
           function(m, name) {
-            return defs[key].placeholders[name.toLowerCase()].content;
+            return def.placeholders[name.toLowerCase()].content;
           });
     }
   }
@@ -96,14 +107,16 @@ lib.MessageManager.prototype.findAndLoadMessages = function(
  *
  * @param {string} url The URL to load the messages from.
  * @param {function()} onSuccess Callback when loading is successful.
- * @param {function()=} opt_onError Callback when any error is hit.
+ * @param {function(!XMLHttpRequest)=} opt_onError Callback when any error is
+ *     hit.
  */
 lib.MessageManager.prototype.loadMessages = function(
     url, onSuccess, opt_onError) {
   var xhr = new XMLHttpRequest();
 
   xhr.onload = () => {
-    this.addMessages(JSON.parse(xhr.responseText));
+    this.addMessages(/** @type {!lib.MessageManager.Messages} */ (
+        JSON.parse(xhr.responseText)));
     onSuccess();
   };
   if (opt_onError)

@@ -7,5 +7,7 @@
 /**
  * Namespace for implementations of persistent, possibly cloud-backed
  * storage.
+ *
+ * @interface
  */
-lib.Storage = new Object();
+lib.Storage = function() {};
