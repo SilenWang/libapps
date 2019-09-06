@@ -73,7 +73,7 @@ lib.colors.re_ = {
  * Each 'ddd' component is a one byte value specified in decimal.
  *
  * @param {string} value The CSS color value to convert.
- * @return {string} The X11 color value or null if the value could not be
+ * @return {?string} The X11 color value or null if the value could not be
  *     converted.
  */
 lib.colors.rgbToX11 = function(value) {
@@ -249,9 +249,9 @@ lib.colors.rgbToHex = function(arg) {
     var ary = lib.colors.crackRGB(rgb);
     if (!ary)
       return null;
-    return '#' + lib.f.zpad(((parseInt(ary[0]) << 16) |
-                             (parseInt(ary[1]) <<  8) |
-                             (parseInt(ary[2]) <<  0)).toString(16), 6);
+    return '#' + lib.f.zpad(((parseInt(ary[0], 10) << 16) |
+                             (parseInt(ary[1], 10) <<  8) |
+                             (parseInt(ary[2], 10) <<  0)).toString(16), 6);
   }
 
   if (arg instanceof Array) {
@@ -269,7 +269,8 @@ lib.colors.rgbToHex = function(arg) {
  * Take any valid css color definition and turn it into an rgb or rgba value.
  *
  * @param {string} def The CSS color spec to normalize.
- * @return {?string} Returns null if the value could not be normalized.
+ * @return {?string|!Array<?string>} The converted value or values.  Returns
+ *     null if the value could not be normalized.
  */
 lib.colors.normalizeCSS = function(def) {
   if (def.startsWith('#'))
@@ -284,7 +285,7 @@ lib.colors.normalizeCSS = function(def) {
 /**
  * Convert a 3 or 4 element array into an rgba(...) string.
  *
- * @param {!Array<string|number>} ary The RGB or RGBA elements to convert.
+ * @param {?Array<string|number>} ary The RGB or RGBA elements to convert.
  * @return {string} The normalized CSS color spec.
  */
 lib.colors.arrayToRGBA = function(ary) {
@@ -319,7 +320,7 @@ lib.colors.mix = function(base, tint, percent) {
 
   for (var i = 0; i < 4; ++i) {
     var diff = ary2[i] - ary1[i];
-    ary1[i] = Math.round(parseInt(ary1[i]) + diff * percent);
+    ary1[i] = String(Math.round(parseInt(ary1[i], 10) + diff * percent));
   }
 
   return lib.colors.arrayToRGBA(ary1);
@@ -364,7 +365,7 @@ lib.colors.crackRGB = function(color) {
  * rgb.txt file.
  *
  * @param {string} name The color name to convert.
- * @return {string} The corresponding CSS rgb(...) value.
+ * @return {?string} The corresponding CSS rgb(...) value.
  */
 lib.colors.nameToRGB = function(name) {
   if (name in lib.colors.colorNames)
