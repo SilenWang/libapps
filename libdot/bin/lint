@@ -28,7 +28,7 @@ def _get_default_paths():
     return sorted(
         os.path.relpath(x, os.getcwd())
         for x in glob.glob(os.path.join(libdot.DIR, 'js', '*.js'))
-        if x != 'js/libdot.js')
+        if x != os.path.join(libdot.DIR, 'js/libdot.js'))
 
 
 def main(argv, paths=(), eslint_args=(), closure_args=DEFAULT_CLOSURE_ARGS):
@@ -53,11 +53,11 @@ def main(argv, paths=(), eslint_args=(), closure_args=DEFAULT_CLOSURE_ARGS):
 
     # We know our tools are first in $PATH now.
     libdot.run(['eslint'] + list(eslint_args) + argv)
-    # TODO(crbug.com/998928): Update checks beyond just 'lintChecks'.
-    # E.g. --jscomp_error=*.
+    externs = glob.glob(os.path.join(libdot.DIR, 'externs', '*'))
     libdot.run([
         os.path.join(libdot.BIN_DIR, 'closure-compiler'),
         '--checks-only', '--language_in=ECMASCRIPT_2018'] +
+               ['--externs=%s' % x for x in externs] +
                list(closure_args) + argv)
 
     return 0

@@ -15,7 +15,8 @@ lib.codec = {};
  *
  * The input array type may be an Array or a typed Array (e.g. Uint8Array).
  *
- * @param {!Array<number>} array The code units to generate for the string.
+ * @param {(!Array<number>|!Uint8Array)} array The code units to generate for
+ *     the string.
  * @return {string} A UTF-16 encoded string.
  */
 lib.codec.codeUnitArrayToString = function(array) {
