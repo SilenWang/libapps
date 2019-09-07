@@ -437,6 +437,10 @@
 		"description": "Label text shown for the hterm 'foreground-color' preference.",
 		"message": "Text color"
 	},
+	"HTERM_NAME_PREF_ENABLE_RESIZE_STATUS": {
+		"description": "Label text shown for the hterm 'enable-resize-status' preference.",
+		"message": "Show terminal dimensions when resized"
+	},
 	"HTERM_NAME_PREF_HIDE_MOUSE_WHILE_TYPING": {
 		"description": "Label text shown for the hterm 'hide-mouse-while-typing' preference.",
 		"message": "Hide mouse cursor while typing"
