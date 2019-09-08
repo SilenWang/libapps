@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4730f33_52eb8c0c",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-08T23:37:41Z",
+      "side": 1,
+      "message": "s/terminal/scrollport/",
+      "revId": "e5a4674c4b6d7b855e8ae8a819257a8ea292775a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
