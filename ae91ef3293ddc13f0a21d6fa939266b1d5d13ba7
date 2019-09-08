@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "a7203663_46a37b2f",
+        "filename": "terminal/bin/lint",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-08T22:44:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc83093a_e86cfe99",
+      "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb825ca0_181d46c2",
         "filename": "terminal/js/terminal_main.js",
         "patchSetId": 7
@@ -140,6 +158,24 @@
       "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aacb242d_b36470db",
+        "filename": "terminal/js/terminal_test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-08T22:44:14Z",
+      "side": 1,
+      "message": "This is mocha leak detection.  Updated.",
+      "parentUuid": "78a287f0_8a416efa",
+      "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -231,6 +267,24 @@
     },
     {
       "key": {
+        "uuid": "e02da014_6bebcc12",
+        "filename": "terminal/js/terminal_test_mocks.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-08T22:44:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9e6f41fd_23bfaa47",
+      "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ea0b025_1e004d2c",
         "filename": "terminal/js/terminal_test_mocks.js",
         "patchSetId": 7
@@ -281,6 +335,24 @@
       "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1f8da80_b59385fc",
+        "filename": "terminal/js/terminal_test_mocks.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-08T22:44:14Z",
+      "side": 1,
+      "message": "I\u0027ve modified the code now to have zero global state using a mix of 1 and 2.\n\nThe main reason for the singleton was that I wanted to make MockTerminalPrivate.addListener a static function rather than adding anything extra to the defined chrome.terminalPrivate API.\n\nI renamed addListener to addObserver to make it less likely to be confused with any of the other addListener functions, and I created the MockTerminalPrivate.Controller class to hold any state and allow tests to call |addObserver|.  An instance of this is returned from MockTerminalPrivate.start.\n\nCode in tests will look like:\nbeforeEach ... this.controller \u003d MockTerminalPrivate.start();\ntest       ... this.controller.addObserver(...);\nafterEach  ... this.controller.stop()",
+      "parentUuid": "800a3f2b_18bc3eea",
+      "revId": "ae91ef3293ddc13f0a21d6fa939266b1d5d13ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
