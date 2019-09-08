@@ -16,6 +16,24 @@
       "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c05b306_7500b1c2",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-08T07:21:32Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "76a767fc_79e35361",
+      "revId": "a356039a0cb4a7d46b753fdc5746fd9563f7d287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
