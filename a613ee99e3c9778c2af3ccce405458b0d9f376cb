@@ -580,6 +580,24 @@
     },
     {
       "key": {
+        "uuid": "81448f8b_88272892",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-08T10:05:43Z",
+      "side": 1,
+      "message": "I probably explained it better here, maybe you haven\u0027t seen it yet.\nhttps://chromium-review.googlesource.com/c/apps/libapps/+/1773092/5/nassh/js/nassh_agent.js#98\n\nAnnotating the key is optional if the key is a string.  For examples, see https://cs.chromium.org/search/?q\u003df:js+%7B.?Object%3C\u0026sq\u003dpackage:chromium\u0026type\u003dcs",
+      "parentUuid": "65ae89c1_ff46ce31",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acaeab21_0efac9e9",
         "filename": "hterm/js/hterm_keyboard_bindings.js",
         "patchSetId": 8
@@ -735,6 +753,24 @@
       "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "998dea26_46ce0232",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-08T10:05:43Z",
+      "side": 1,
+      "message": "As far as I can tell, typedef cannot be entirely in comment.\nhttps://github.com/google/closure-compiler/wiki/Annotating-JavaScript-for-the-Closure-Compiler#typedef-type\n\nI think it is best to leave all existing instances of this and fix them in followups when we increase the level of closure-compiler checks.",
+      "parentUuid": "32993656_9e7f3baf",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1462,6 +1498,24 @@
       "side": 1,
       "message": "we\u0027ve been allowing null in all of the other parestate APIs, and it\u0027s what we set it to internally.  we seem to largely treat falsy values the same (\u0027\u0027/null/undefined), so it\u0027s prob a bit dicey.\n\nif we aren\u0027t using null explicitly in any of these APIs, i\u0027m fine with not adding it.\n\nwould be nice if we could move the falsy checks out of the code and into the func signature, but i imagine you want to do that separately.\n\n -hterm.VT.ParseState \u003d function(defaultFunction, opt_buf) {\n -  this.buf \u003d opt_buf || null;\n +hterm.VT.ParseState \u003d function(defaultFunction, opt_buf\u003dnull) {\n +  this.buf \u003d opt_buf;",
       "parentUuid": "263f7850_16391d55",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b78d6a8_9c86300a",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-08T10:05:43Z",
+      "side": 1,
+      "message": "We aren\u0027t using null that I can see, but we often leave the param out in which case it is undefined.",
+      "parentUuid": "2d819329_2273d661",
       "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
