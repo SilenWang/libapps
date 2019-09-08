@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6aafedbf_a0618ce0",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-08T06:47:42Z",
+      "side": 1,
+      "message": "add a comment block.  i know others in here don\u0027t have them, but we\u0027re trying to clean that up.  you can prob just copy what you added to hterm_terminal.",
+      "revId": "cd7409dc0ae9b1bc205d175799f1e3e8e6070050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
