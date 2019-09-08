@@ -562,6 +562,24 @@
     },
     {
       "key": {
+        "uuid": "65ae89c1_ff46ce31",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-08T09:03:26Z",
+      "side": 1,
+      "message": "not sure what you mean by optional.  it\u0027s a map, so the key is required.\n\ni\u0027d be fine converting our ad-hoc maps in the codebase like this to Map, but i assume you don\u0027t want to do that here.",
+      "parentUuid": "4d3281bc_a6c4f13f",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acaeab21_0efac9e9",
         "filename": "hterm/js/hterm_keyboard_bindings.js",
         "patchSetId": 8
@@ -699,6 +717,24 @@
       "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32993656_9e7f3baf",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-08T09:03:26Z",
+      "side": 1,
+      "message": "i\u0027m fine with using the right form directly.  i just don\u0027t know what that form is here.  can closure not support @typedef entirely in comment form ?",
+      "parentUuid": "a026c4c8_ba1cd08e",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -1408,6 +1444,24 @@
       "side": 1,
       "message": "I don\u0027t believe there is any code that is setting opt_buf param as null, and I think we should not allow it.  The explicit reset() command allows the buf to be reset.",
       "parentUuid": "54a8960c_4264cd33",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d819329_2273d661",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-08T09:03:26Z",
+      "side": 1,
+      "message": "we\u0027ve been allowing null in all of the other parestate APIs, and it\u0027s what we set it to internally.  we seem to largely treat falsy values the same (\u0027\u0027/null/undefined), so it\u0027s prob a bit dicey.\n\nif we aren\u0027t using null explicitly in any of these APIs, i\u0027m fine with not adding it.\n\nwould be nice if we could move the falsy checks out of the code and into the func signature, but i imagine you want to do that separately.\n\n -hterm.VT.ParseState \u003d function(defaultFunction, opt_buf) {\n -  this.buf \u003d opt_buf || null;\n +hterm.VT.ParseState \u003d function(defaultFunction, opt_buf\u003dnull) {\n +  this.buf \u003d opt_buf;",
+      "parentUuid": "263f7850_16391d55",
       "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
