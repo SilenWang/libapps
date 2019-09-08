@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "418fecaf_2e1f1a74",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-08T04:07:10Z",
+      "side": 1,
+      "message": "lets call it \"status\" instead of \"notice\".  \"notifications\" have a different association:\nhttps://developer.mozilla.org/en-US/docs/Web/API/notification\n\ni know we call it \"enable-clipboard-notice\", but i\u0027d change that now if i could :).",
+      "revId": "3d5c59d2f7f9156f1338fa066173d40a86e5ef25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d74e347_0109889c",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-08T04:07:10Z",
+      "side": 1,
+      "message": "\"Show terminal dimensions when resized\"",
+      "revId": "3d5c59d2f7f9156f1338fa066173d40a86e5ef25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "462e8b24_55aa6cd6",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-08T04:07:10Z",
+      "side": 1,
+      "message": "lets change the default to false",
+      "revId": "3d5c59d2f7f9156f1338fa066173d40a86e5ef25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cb00da1_aa5a3126",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-08T04:07:10Z",
+      "side": 1,
+      "message": "\"Whether to show terminal dimensions when the terminal changes size.\"",
+      "revId": "3d5c59d2f7f9156f1338fa066173d40a86e5ef25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5541b62_8957ac75",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 3388,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-08T04:07:10Z",
+      "side": 1,
+      "message": "add {} for this block\n\ni know we have a bunch of places where we don\u0027t, but we want to migrate",
+      "revId": "3d5c59d2f7f9156f1338fa066173d40a86e5ef25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
