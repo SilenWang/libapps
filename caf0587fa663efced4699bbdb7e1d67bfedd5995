@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "150fe176_fa394b92",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-09T22:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "452d7382_9b3894a3",
+      "range": {
+        "startLine": 130,
+        "startChar": 48,
+        "endLine": 130,
+        "endChar": 51
+      },
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31c37d9d_94bc9e82",
         "filename": "hterm/js/hterm.js",
         "patchSetId": 10
@@ -39,6 +63,24 @@
       "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16ada85a_23b6a89a",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-09T22:59:36Z",
+      "side": 1,
+      "message": "Yes, this syntax is called a \u0027record type\u0027\nhttps://github.com/google/closure-compiler/wiki/Annotating-JavaScript-for-the-Closure-Compiler#typedef-type",
+      "parentUuid": "31c37d9d_94bc9e82",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "ef3f4cba_090cff38",
+        "filename": "hterm/js/hterm_keyboard.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-09T22:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93507bb3_073085dd",
+      "range": {
+        "startLine": 353,
+        "startChar": 12,
+        "endLine": 353,
+        "endChar": 25
+      },
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99e0025b_50f00c95",
         "filename": "hterm/js/hterm_keyboard_bindings.js",
         "patchSetId": 10
@@ -79,6 +145,24 @@
       "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a36f0b98_8e10f897",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-09T22:59:36Z",
+      "side": 1,
+      "message": "I just did a test and it seems dangling commas are ok",
+      "parentUuid": "99e0025b_50f00c95",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "e03443f6_c8571795",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-09T22:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "314eb53e_564dce3a",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c99dcc5e_79ac93d3",
         "filename": "hterm/js/hterm_keyboard_bindings.js",
         "patchSetId": 10
@@ -116,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "967ac29f_09e05b1a",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-09T22:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c99dcc5e_79ac93d3",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92b46b12_65d4b45b",
         "filename": "hterm/js/hterm_keyboard_bindings.js",
         "patchSetId": 10
@@ -130,6 +250,24 @@
       "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b54c7b60_22a84901",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-09T22:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92b46b12_65d4b45b",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -156,6 +294,30 @@
     },
     {
       "key": {
+        "uuid": "d40990e5_a4aede55",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-09T22:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5f09836_61d016be",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 27
+      },
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19e5cdb2_cb79bcef",
         "filename": "hterm/js/hterm_keyboard_keymap.js",
         "patchSetId": 10
@@ -170,6 +332,24 @@
       "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6a4c243_12d03ee1",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-09T22:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19e5cdb2_cb79bcef",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -190,6 +370,24 @@
     },
     {
       "key": {
+        "uuid": "1d67a9ec_f2f5c3c0",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-09T22:59:36Z",
+      "side": 1,
+      "message": "KeyAction is @enum type of symbol.  The lowercase symbol is the correct type for a non-nullable Symbol.\n\nI only just noticed this at https://github.com/google/closure-compiler/blob/master/externs/es6.js#L1426",
+      "parentUuid": "9df45218_e57c6e1d",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23551cb3_403f65ed",
         "filename": "hterm/js/hterm_keyboard_keypattern.js",
         "patchSetId": 10
@@ -204,6 +402,24 @@
       "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b352e0a_2af26b17",
+        "filename": "hterm/js/hterm_keyboard_keypattern.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-09T22:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23551cb3_403f65ed",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -224,6 +440,24 @@
     },
     {
       "key": {
+        "uuid": "3d70ddc4_369dee00",
+        "filename": "hterm/js/hterm_keyboard_keypattern.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-09T22:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1129e8f6_a56d344d",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92cec78c_abf5249b",
         "filename": "hterm/js/hterm_keyboard_keypattern.js",
         "patchSetId": 10
@@ -238,6 +472,24 @@
       "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10778b90_1b45baaa",
+        "filename": "hterm/js/hterm_keyboard_keypattern.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-09T22:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92cec78c_abf5249b",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -258,6 +510,24 @@
     },
     {
       "key": {
+        "uuid": "662a9120_7d004dd1",
+        "filename": "hterm/js/hterm_parser.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-09T22:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8d97c28_eeb0f029",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dec3ef77_0043e4aa",
         "filename": "hterm/js/hterm_parser_identifiers.js",
         "patchSetId": 10
@@ -272,6 +542,24 @@
       "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59e5768b_abfa66eb",
+        "filename": "hterm/js/hterm_parser_identifiers.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-09T22:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dec3ef77_0043e4aa",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
