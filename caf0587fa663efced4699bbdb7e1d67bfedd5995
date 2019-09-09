@@ -1,0 +1,277 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "452d7382_9b3894a3",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-09T07:32:29Z",
+      "side": 1,
+      "message": "if we\u0027re expanding, should change \"dom\" to \"DOM\" so it\u0027s a little more obvious that it isn\u0027t a typo of some sort\n\n(and below)",
+      "range": {
+        "startLine": 130,
+        "startChar": 48,
+        "endLine": 130,
+        "endChar": 51
+      },
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31c37d9d_94bc9e82",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-09T07:32:29Z",
+      "side": 1,
+      "message": "i guess closure doesn\u0027t support @property syntax ?  it only supports the inline {{...}} syntax ?",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93507bb3_073085dd",
+        "filename": "hterm/js/hterm_keyboard.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-09T07:32:29Z",
+      "side": 1,
+      "message": "this is a FocusEvent",
+      "range": {
+        "startLine": 353,
+        "startChar": 12,
+        "endLine": 353,
+        "endChar": 25
+      },
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99e0025b_50f00c95",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-09T07:32:29Z",
+      "side": 1,
+      "message": "are dangling commas allowed ?  we use those in normal JS object/array syntax.",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "314eb53e_564dce3a",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-09T07:32:29Z",
+      "side": 1,
+      "message": "as i noted, if closure requires this be outside the comment block, then you can move it there now.  i would strongly prefer a comment-only form, but if closure has no support for that, it\u0027s a moot point.",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c99dcc5e_79ac93d3",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-09T07:32:29Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92b46b12_65d4b45b",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-09T07:32:29Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5f09836_61d016be",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-09T07:32:29Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 27
+      },
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19e5cdb2_cb79bcef",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-09T07:32:29Z",
+      "side": 1,
+      "message": "capitalize \"Definitions\"",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9df45218_e57c6e1d",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-09T07:32:29Z",
+      "side": 1,
+      "message": "ideally all of these symbols would be named like hterm.Keyboard.KeyAction or something if we have one, otherwise this should be \"Symbol\" instead of \"symbol\" right ?\n\ncomes up below too",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23551cb3_403f65ed",
+        "filename": "hterm/js/hterm_keyboard_keypattern.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-09T07:32:29Z",
+      "side": 1,
+      "message": "Object-\u003ehterm.Keyboard.KeyDown ?",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1129e8f6_a56d344d",
+        "filename": "hterm/js/hterm_keyboard_keypattern.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-09T07:32:29Z",
+      "side": 1,
+      "message": "shouldn\u0027t this Object be hterm.Keyboard.KeyDown now ?",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92cec78c_abf5249b",
+        "filename": "hterm/js/hterm_keyboard_keypattern.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-09T07:32:29Z",
+      "side": 1,
+      "message": "Object-\u003ehterm.Keyboard.KeyDown ?",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8d97c28_eeb0f029",
+        "filename": "hterm/js/hterm_parser.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-09T07:32:29Z",
+      "side": 1,
+      "message": "Object-\u003ehterm.Keyboard.KeyDown ?",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dec3ef77_0043e4aa",
+        "filename": "hterm/js/hterm_parser_identifiers.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-09T07:32:29Z",
+      "side": 1,
+      "message": "blank line above jsdoc block.  comes up below too.",
+      "revId": "caf0587fa663efced4699bbdb7e1d67bfedd5995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

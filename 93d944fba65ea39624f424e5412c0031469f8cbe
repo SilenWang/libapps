@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "554cc126_98b275be",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-09T07:32:29Z",
+      "side": 0,
+      "message": "i think this is supposed to be indented 4 spaces ?",
+      "revId": "93d944fba65ea39624f424e5412c0031469f8cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f416f75_d4cf8d2b",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-09T07:32:29Z",
+      "side": 0,
+      "message": "i think this is supposed to be indented 4 spaces ?",
+      "revId": "93d944fba65ea39624f424e5412c0031469f8cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
