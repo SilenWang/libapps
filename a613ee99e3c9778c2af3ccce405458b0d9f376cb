@@ -774,6 +774,24 @@
     },
     {
       "key": {
+        "uuid": "d43be51c_9363a601",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-09T03:21:39Z",
+      "side": 1,
+      "message": "jsdoc says it can: https://jsdoc.app/tags-typedef.html\n\nbut maybe closure compiler doesn\u0027t support that yet :/\n\nmy point is that if we\u0027re going to go through the effort of adding custom typedefs, then we should probably be using the right form from the start.  if it\u0027s wrong to begin with \u0026 we\u0027re going to have to change it in the future to make things work, then what\u0027s the value in adding it at all now ?",
+      "parentUuid": "998dea26_46ce0232",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3ca404c_dd74b5b5",
         "filename": "hterm/js/hterm_keyboard_keymap.js",
         "patchSetId": 8
