@@ -224,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "7fdab4cf_b83df7e8",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-09T01:58:00Z",
+      "side": 1,
+      "message": "i don\u0027t think that\u0027s the whole story\n\nat the language level, yes, all keys get normalized to a string before being assigned.  so `{1:\u0027\u0027, \u00271\u0027:\u0027\u0027}` will only attach one property.\n\nhowever, there is no requirement or assumption that the key is of type |string| when omitted.\n\nthat means you\u0027re allowed to declare more specific types that closure will enforce.  it could be even more specific than |number| or |string|, it could be an enum or a symbol.\n\nso when you omit the string key, you\u0027re unnecessarily loosening the enforcement by closure.  compare the behavior:\n\n /** @type {!Object\u003cnumber\u003e} */\n var foo \u003d {};\n foo[\u0027a\u0027] \u003d \u0027val\u0027;\n foo[\u0027b\u0027] \u003d 1;\n foo[1] \u003d \u0027one\u0027;\n foo[1] \u003d 1;\n\nnow add a key type of |number|, and then change it to |string|.\n\ni\u0027ll also point out that you\u0027ve been inconsistent with applying this rule -- there are places (like in this file) where you left the key spec as |string|.\n\nso please keep explicit key types in all object maps like this.",
+      "parentUuid": "73c92559_b513b84c",
+      "revId": "23766cb15518cc8e79b4546828815f9f45bff837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d60773f_34df3c8c",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 5
