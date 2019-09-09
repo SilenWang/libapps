@@ -598,6 +598,24 @@
     },
     {
       "key": {
+        "uuid": "ef6fc9b0_62e919e7",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-09T03:24:05Z",
+      "side": 1,
+      "message": "Using \u003cstring, !hterm.Keyboard.KeyBinding\u003e",
+      "parentUuid": "81448f8b_88272892",
+      "revId": "a613ee99e3c9778c2af3ccce405458b0d9f376cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acaeab21_0efac9e9",
         "filename": "hterm/js/hterm_keyboard_bindings.js",
         "patchSetId": 8
