@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35b985ae_0973637e",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-09-10T05:08:12Z",
+      "side": 1,
+      "message": "optional: let",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 5
+      },
+      "revId": "6f98feda648543192f802445e8d7db17ee256ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e612732_63f6e9b2",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-09-10T05:08:12Z",
+      "side": 1,
+      "message": "optional: fat arrow function as on line above",
+      "range": {
+        "startLine": 57,
+        "startChar": 58,
+        "endLine": 57,
+        "endChar": 66
+      },
+      "revId": "6f98feda648543192f802445e8d7db17ee256ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5120f14c_7f0fd449",
+        "filename": "terminal/js/terminal_menu.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-09-10T05:08:12Z",
+      "side": 1,
+      "message": "I am not a fan of making this a class for a few reasons:\n  * If more than one instance is used then only the first to be installed will behave correctly\n  * You can call install more than once on a given instance.\n  * You need to construct and call install to use it.\n\nI think I\u0027d prefer either:\n\n  terminal.Menu.HANDLERS \u003d {};\n  terminal.Menu.onHashChange_ \u003d function(event) {\n    const handler \u003d terminal.Menu.HANDLERS[window.location.hash];\n    if (handler) {\n      handler();\n    }\n    // Reset hash back to empty so that repeated menu selection of the same item\n    // will trigger.\n    window.location.hash \u003d \u0027\u0027;\n  };\n  window.addEventListener(\u0027hashchange\u0027, terminal.Menu.onHashChange_);\n\nAnd then should you need to remove it later, you can add functionality to do it, or if it is in a test then just use the private function, a la:\n\n  window.removeEventListener(\u0027hashchange\u0027, terminal.Menu.onHashChange_);",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 13
+      },
+      "revId": "6f98feda648543192f802445e8d7db17ee256ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e2a4b79_85fbd91f",
+        "filename": "terminal/js/terminal_menu_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-09-10T05:08:12Z",
+      "side": 1,
+      "message": "Thinking about this more, you could remove the resolver variable and do:\n\n    return new Promise(resolve \u003d\u003e {\n      const listener \u003d () \u003d\u003e {\n        window.removeEventListener(\u0027hashchange\u0027, listener);\n        resolve();\n      };\n      window.addEventListener(\u0027hashchange\u0027, listener);\n      window.location.hash \u003d hash;\n    });",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 7
+      },
+      "revId": "6f98feda648543192f802445e8d7db17ee256ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
