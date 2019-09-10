@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6413835c_5c105ef0",
+        "filename": "terminal/js/terminal_menu.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-09-10T12:02:59Z",
+      "side": 1,
+      "message": "If you compare this to patch set one: https://chromium-review.googlesource.com/c/apps/libapps/+/1794367/1..2/terminal/js/terminal_menu.js you will notice that it used to be on a class and I asked Joel to change it for a few reasons.\n\nA way to get around my issues, would be to make terminal.Menu.HANDLERS an instance variable, and then pass the Menu instance to the sites that are currently adding to the static Menu.HANDLERS variable. However doing this would increase the amount of code required.\n\nMike would you mind comparing ps1 and ps2 and commenting if you have any suggestions as to how to encapsulate this logic cleanly?",
+      "parentUuid": "9a7ab34f_274a97c9",
+      "revId": "8a4d620e2781004a4f182c387aa6a95d43144280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ebd5263_863673b3",
         "filename": "terminal/js/terminal_menu_tests.js",
         "patchSetId": 2
