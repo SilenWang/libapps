@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "57d3db8d_b6bba949",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-10T05:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35b985ae_0973637e",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 5
+      },
+      "revId": "6f98feda648543192f802445e8d7db17ee256ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e612732_63f6e9b2",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "6f98feda648543192f802445e8d7db17ee256ee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab361b69_5c124028",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-10T05:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e612732_63f6e9b2",
+      "range": {
+        "startLine": 57,
+        "startChar": 58,
+        "endLine": 57,
+        "endChar": 66
+      },
+      "revId": "6f98feda648543192f802445e8d7db17ee256ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8f58f10f_d01421d3",
+        "filename": "terminal/js/terminal_menu.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-10T05:42:06Z",
+      "side": 1,
+      "message": "I\u0027m happy to use static functions here.\n\nI\u0027ve made terminal.Menu.onHashChange a public function, and put the call to register it in terminal_main.js.",
+      "parentUuid": "5120f14c_7f0fd449",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 13
+      },
+      "revId": "6f98feda648543192f802445e8d7db17ee256ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e2a4b79_85fbd91f",
         "filename": "terminal/js/terminal_menu_tests.js",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "6f98feda648543192f802445e8d7db17ee256ee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "091350b1_77f4b16d",
+        "filename": "terminal/js/terminal_menu_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-10T05:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e2a4b79_85fbd91f",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 7
+      },
+      "revId": "6f98feda648543192f802445e8d7db17ee256ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
