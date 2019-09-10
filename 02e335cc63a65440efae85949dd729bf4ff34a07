@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f004bf81_db540348",
+        "filename": "terminal/js/terminal_main.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-10T10:37:13Z",
+      "side": 1,
+      "message": "i don\u0027t think this works.  lib.init() doesn\u0027t return anything.  that\u0027s why i wrote my suggestion the way i did:\n\n lib.init(() \u003d\u003e {\n   // Useful for console debugging.\n   window.term_ \u003d Terminal.init();\n });",
+      "revId": "02e335cc63a65440efae85949dd729bf4ff34a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdbfdbd4_79b271dd",
+        "filename": "terminal/js/terminal_test_mocks.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-10T10:37:13Z",
+      "side": 1,
+      "message": "prototype is global state which means all mocks will have this single shared variable.  you need to instantiate this in the constructor instead.",
+      "revId": "02e335cc63a65440efae85949dd729bf4ff34a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2032742f_31a10535",
+        "filename": "terminal/js/terminal_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-10T10:37:13Z",
+      "side": 1,
+      "message": "i was never happy with my abuse of the style here in unittests, but i also couldn\u0027t find a clean alternative.  the fact that this forces all code in this file to be indented 2 spaces sucks a lot.  but there doesn\u0027t seem to be a way to group unittests otherwise.  i couldn\u0027t find any mocha settings to do this for me.",
+      "revId": "02e335cc63a65440efae85949dd729bf4ff34a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
