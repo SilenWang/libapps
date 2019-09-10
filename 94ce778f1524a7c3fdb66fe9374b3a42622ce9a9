@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d27789e5_e444a974",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-10T23:40:36Z",
+      "side": 1,
+      "message": "I think these are ok to stay as @typedef.   @struct is for when you define a class with a constructor and methods.\nhttps://stackoverflow.com/questions/36770632/when-to-use-typedef-in-closure",
+      "parentUuid": "22b28617_669a8fda",
+      "revId": "94ce778f1524a7c3fdb66fe9374b3a42622ce9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab343e30_5a4903e7",
         "filename": "hterm/js/hterm_keyboard_keymap.js",
         "patchSetId": 11
@@ -33,6 +51,24 @@
       "revId": "94ce778f1524a7c3fdb66fe9374b3a42622ce9a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "200fdfd6_1137df79",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-10T23:40:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab343e30_5a4903e7",
+      "revId": "94ce778f1524a7c3fdb66fe9374b3a42622ce9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "472ad04e_413a9043",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-10T23:40:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a39a059_144aff71",
+      "revId": "94ce778f1524a7c3fdb66fe9374b3a42622ce9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9af6d117_b9c55fc2",
         "filename": "hterm/js/hterm_parser_identifiers.js",
         "patchSetId": 11
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "bad3f6a0_5e4610db",
+        "filename": "hterm/js/hterm_parser_identifiers.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-10T23:40:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9af6d117_b9c55fc2",
+      "revId": "94ce778f1524a7c3fdb66fe9374b3a42622ce9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95166138_0d9c5430",
         "filename": "hterm/js/hterm_scrollport.js",
         "patchSetId": 11
@@ -81,6 +153,24 @@
       "writtenOn": "2019-09-10T10:20:22Z",
       "side": 1,
       "message": "i guess not a new issue, but we don\u0027t define RowProvider anywhere.  we prob need to define an @interface somewhere.",
+      "revId": "94ce778f1524a7c3fdb66fe9374b3a42622ce9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d3d043f_4a9863ce",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-10T23:40:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "95166138_0d9c5430",
       "revId": "94ce778f1524a7c3fdb66fe9374b3a42622ce9a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "485703b3_59fe92b2",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-10T23:40:36Z",
+      "side": 1,
+      "message": "indeed",
+      "parentUuid": "9cb8f015_5863d0d5",
+      "revId": "94ce778f1524a7c3fdb66fe9374b3a42622ce9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a5a65f6_4b8dcb68",
         "filename": "hterm/js/hterm_scrollport.js",
         "patchSetId": 11
@@ -118,6 +226,24 @@
       "revId": "94ce778f1524a7c3fdb66fe9374b3a42622ce9a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21083f24_f71028c7",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-10T23:40:36Z",
+      "side": 1,
+      "message": "I see that it is created as an Element.  I\u0027ve \u0027this.screen_ \u003d null;\u0027 in constructor.\n\nhttps://chromium.googlesource.com/apps/libapps/+/134cd5666d89de12a9ef6954b826dd5a5d92e93d/hterm/js/hterm_scrollport.js#363",
+      "parentUuid": "8a5a65f6_4b8dcb68",
+      "revId": "94ce778f1524a7c3fdb66fe9374b3a42622ce9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "67c31b56_be00eae9",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-10T23:40:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d54d0fa1_f2ee46da",
+      "revId": "94ce778f1524a7c3fdb66fe9374b3a42622ce9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76417aa3_f7e451ef",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 11
@@ -152,6 +296,24 @@
       "revId": "94ce778f1524a7c3fdb66fe9374b3a42622ce9a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ea608e5_15cde17e",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 1651,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-10T23:40:36Z",
+      "side": 1,
+      "message": "I\u0027m happy to strip the \u0027HTML\u0027.  I don\u0027t think it makes a big difference either way, but I do believe the exact type of \u0027window.document\u0027 is Document.  And the exact type of document.createElement is Element.\n\nA quick look in the chromium repo shows that it is more common to leave off the HTML",
+      "parentUuid": "76417aa3_f7e451ef",
+      "revId": "94ce778f1524a7c3fdb66fe9374b3a42622ce9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "ab77a2c4_d82d893d",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 3103,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-10T23:40:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e93f782_4e051092",
+      "revId": "94ce778f1524a7c3fdb66fe9374b3a42622ce9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bf3afb5_92fbeb7e",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 11
@@ -183,6 +363,24 @@
       "writtenOn": "2019-09-10T10:20:22Z",
       "side": 1,
       "message": "i guess using \u003d syntax only works for functions ?",
+      "revId": "94ce778f1524a7c3fdb66fe9374b3a42622ce9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "064fd8d4_07625f7b",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 3104,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-10T23:40:36Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "1bf3afb5_92fbeb7e",
       "revId": "94ce778f1524a7c3fdb66fe9374b3a42622ce9a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -203,6 +401,24 @@
       "revId": "94ce778f1524a7c3fdb66fe9374b3a42622ce9a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf831f40_da930405",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 3115,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-10T23:40:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96172604_dffa9fcd",
+      "revId": "94ce778f1524a7c3fdb66fe9374b3a42622ce9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
