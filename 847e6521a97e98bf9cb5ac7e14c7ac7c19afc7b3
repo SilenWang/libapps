@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db17ca42_eb66b4ef",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-10T10:55:19Z",
+      "side": 1,
+      "message": "delete this blank line",
+      "revId": "847e6521a97e98bf9cb5ac7e14c7ac7c19afc7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54b5b3d4_0fac4f8d",
+        "filename": "nassh/js/nassh_agent_backend.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-10T10:55:19Z",
+      "side": 1,
+      "message": "delete this line",
+      "revId": "847e6521a97e98bf9cb5ac7e14c7ac7c19afc7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84eac451_a15f1b52",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-10T10:55:19Z",
+      "side": 1,
+      "message": "this (and the return) should be !Object\u003cstring, *\u003e i think",
+      "revId": "847e6521a97e98bf9cb5ac7e14c7ac7c19afc7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac37ca24_acae9787",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-10T10:55:19Z",
+      "side": 1,
+      "message": "delete this line",
+      "revId": "847e6521a97e98bf9cb5ac7e14c7ac7c19afc7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0b19ace_018374bf",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-10T10:55:19Z",
+      "side": 1,
+      "message": "lets strip HTML from all types (per the hterm CL)",
+      "revId": "847e6521a97e98bf9cb5ac7e14c7ac7c19afc7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71e3ece0_20ad293a",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-10T10:55:19Z",
+      "side": 1,
+      "message": "expand this text please",
+      "revId": "847e6521a97e98bf9cb5ac7e14c7ac7c19afc7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
