@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0da73269_5b352186",
+        "filename": "terminal/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-10T08:55:26Z",
+      "side": 1,
+      "message": "can we list most than one ?\n\nimo changes to terminal/ should also be using the hterm component since the overlap is significant (if not complete), and UI\u003eShell\u003eContainers is way bigger than the terminal.",
+      "revId": "16f50a4a9a81625af2d86e4fc098921e76245ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
