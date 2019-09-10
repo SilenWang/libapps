@@ -16,6 +16,24 @@
       "revId": "16f50a4a9a81625af2d86e4fc098921e76245ac2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63c58d8f_eaf0062a",
+        "filename": "terminal/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-10T09:52:39Z",
+      "side": 1,
+      "message": "I\u0027m happy to just use hterm.",
+      "parentUuid": "0da73269_5b352186",
+      "revId": "16f50a4a9a81625af2d86e4fc098921e76245ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
