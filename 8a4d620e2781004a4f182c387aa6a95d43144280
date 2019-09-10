@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a7ab34f_274a97c9",
+        "filename": "terminal/js/terminal_menu.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-10T10:29:59Z",
+      "side": 1,
+      "message": "what are your plans for this ?  as written, this is a global variable operating on global state instead of being a standard class that you have to instantiate.  which makes it hard to test and hard for it to sanely operate on any state.",
+      "revId": "8a4d620e2781004a4f182c387aa6a95d43144280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ebd5263_863673b3",
+        "filename": "terminal/js/terminal_menu_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-10T10:29:59Z",
+      "side": 1,
+      "message": "parens around (resolve)",
+      "revId": "8a4d620e2781004a4f182c387aa6a95d43144280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7ab562d_144e9c9d",
+        "filename": "terminal/js/terminal_menu_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-10T10:29:59Z",
+      "side": 1,
+      "message": "use arrow func here",
+      "revId": "8a4d620e2781004a4f182c387aa6a95d43144280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

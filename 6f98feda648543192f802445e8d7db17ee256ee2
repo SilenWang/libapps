@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "94bf8783_89a779ba",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-10T10:29:59Z",
+      "side": 1,
+      "message": "i would ban `var` if i could in func scope\n\nthis should be const though, not let",
+      "parentUuid": "57d3db8d_b6bba949",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 5
+      },
+      "revId": "6f98feda648543192f802445e8d7db17ee256ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3e612732_63f6e9b2",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 1
