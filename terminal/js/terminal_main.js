@@ -15,5 +15,6 @@ window.addEventListener('DOMContentLoaded', (event) => {
   chrome.tabs.getCurrent(
       (tab) => { chrome.tabs.update(tab.id, {autoDiscardable: false}); });
 
-  window.term_ = lib.init(Terminal.init);
+  window.term_ = lib.init(terminal.init);
+  window.addEventListener('hashchange', terminal.Menu.onHashChange);
 });

@@ -41,6 +41,6 @@ describe('terminal_tests.js', () => {
           assert.deepEqual([], args);
           setTimeout(done, 0);
         });
-    Terminal.init();
+    terminal.init();
   });
 });
