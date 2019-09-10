@@ -16,6 +16,24 @@
       "revId": "38d7ef52087e4ea73e2345771f2107f7ae9ad4f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59ab7df1_1a198b97",
+        "filename": "libdot/externs/chrome.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-10T00:47:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aac1cf69_85702eed",
+      "revId": "38d7ef52087e4ea73e2345771f2107f7ae9ad4f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
