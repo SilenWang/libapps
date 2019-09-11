@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6eb1dfbf_406e7449",
+        "filename": "terminal/js/terminal_test_mocks.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-11T11:25:03Z",
+      "side": 1,
+      "message": "shouldn\u0027t this have |string| as key ?",
+      "revId": "9a5f8dc890b28f52e69595d2eda77ede7cd89a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e670b2d4_64977807",
+        "filename": "terminal/js/terminal_test_mocks.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-11T11:25:03Z",
+      "side": 1,
+      "message": "period at the end",
+      "revId": "9a5f8dc890b28f52e69595d2eda77ede7cd89a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
