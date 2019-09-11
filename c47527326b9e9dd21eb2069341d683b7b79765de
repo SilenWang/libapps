@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "18bfef7a_92e59d96",
+        "filename": "terminal/html/terminal_settings.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-11T10:34:35Z",
+      "side": 1,
+      "message": "Done.\nI\u0027ll investigate about html and css linters.",
+      "parentUuid": "98644d44_6fce5b81",
+      "revId": "c47527326b9e9dd21eb2069341d683b7b79765de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29fcc4c7_aa45564c",
         "filename": "terminal/html/terminal_settings.html",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "c47527326b9e9dd21eb2069341d683b7b79765de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db070d40_9307b69f",
+        "filename": "terminal/html/terminal_settings.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-11T10:34:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29fcc4c7_aa45564c",
+      "revId": "c47527326b9e9dd21eb2069341d683b7b79765de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
