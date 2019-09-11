@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0324a0d3_f0653f59",
+        "filename": "terminal/js/terminal_main.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-11T00:24:21Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "f004bf81_db540348",
+      "revId": "02e335cc63a65440efae85949dd729bf4ff34a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdbfdbd4_79b271dd",
         "filename": "terminal/js/terminal_test_mocks.js",
         "patchSetId": 12
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "f550a117_0002de13",
+        "filename": "terminal/js/terminal_test_mocks.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-11T00:24:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdbfdbd4_79b271dd",
+      "revId": "02e335cc63a65440efae85949dd729bf4ff34a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2032742f_31a10535",
         "filename": "terminal/js/terminal_tests.js",
         "patchSetId": 12
@@ -50,6 +86,24 @@
       "revId": "02e335cc63a65440efae85949dd729bf4ff34a07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7b9b9a2_807e9b89",
+        "filename": "terminal/js/terminal_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-11T00:24:21Z",
+      "side": 1,
+      "message": "I don\u0027t mind either style.  I\u0027ll put this to match the other tests for now.  If we change, we can change them all at once.\n\nOverall, I prefer to just let code go how clang-format does it, and then I never have to think about it.",
+      "parentUuid": "2032742f_31a10535",
+      "revId": "02e335cc63a65440efae85949dd729bf4ff34a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
