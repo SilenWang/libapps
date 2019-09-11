@@ -16,6 +16,40 @@
       "revId": "0c72a2ba8eaf6e225e5741228c15cce7eb3b5c42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f297ce1_7940608c",
+        "filename": "hterm/js/hterm_vt_tests.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-11T09:26:55Z",
+      "side": 1,
+      "message": "this regressed again -- you want to comment this out, not use a return, and not leave it as-is since closure doesn\u0027t like it",
+      "revId": "0c72a2ba8eaf6e225e5741228c15cce7eb3b5c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5faaa023_717fcffd",
+        "filename": "hterm/js/hterm_vt_tests.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-11T09:26:55Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "0c72a2ba8eaf6e225e5741228c15cce7eb3b5c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
