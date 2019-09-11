@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c59fbc59_ba74eec6",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-11T01:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db17ca42_eb66b4ef",
+      "revId": "847e6521a97e98bf9cb5ac7e14c7ac7c19afc7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54b5b3d4_0fac4f8d",
         "filename": "nassh/js/nassh_agent_backend.js",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "847e6521a97e98bf9cb5ac7e14c7ac7c19afc7b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7858ff20_394ec218",
+        "filename": "nassh/js/nassh_agent_backend.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-11T01:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54b5b3d4_0fac4f8d",
+      "revId": "847e6521a97e98bf9cb5ac7e14c7ac7c19afc7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ba8097da_4647cf10",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-11T01:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84eac451_a15f1b52",
+      "revId": "847e6521a97e98bf9cb5ac7e14c7ac7c19afc7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac37ca24_acae9787",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 8
@@ -67,6 +121,24 @@
       "revId": "847e6521a97e98bf9cb5ac7e14c7ac7c19afc7b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6516177_cfeaee0d",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-11T01:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac37ca24_acae9787",
+      "revId": "847e6521a97e98bf9cb5ac7e14c7ac7c19afc7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "6aaf592e_4a74b9e7",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-11T01:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0b19ace_018374bf",
+      "revId": "847e6521a97e98bf9cb5ac7e14c7ac7c19afc7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71e3ece0_20ad293a",
         "filename": "nassh/js/nassh_connect_dialog.js",
         "patchSetId": 8
@@ -101,6 +191,24 @@
       "revId": "847e6521a97e98bf9cb5ac7e14c7ac7c19afc7b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d52884c_0e4eb1d1",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-11T01:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71e3ece0_20ad293a",
+      "revId": "847e6521a97e98bf9cb5ac7e14c7ac7c19afc7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
