@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76fbf6df_fefdc9a2",
+        "filename": "hterm/js/hterm_parser_identifiers.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-11T09:17:47Z",
+      "side": 1,
+      "message": "these all lost the line above the jsdoc again ?",
+      "revId": "0c72a2ba8eaf6e225e5741228c15cce7eb3b5c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
