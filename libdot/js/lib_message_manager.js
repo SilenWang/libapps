@@ -24,7 +24,11 @@ lib.MessageManager = function(languages) {
   if (this.languages_.indexOf('en') == -1)
     this.languages_.unshift('en');
 
-  this.messages = {};
+  /**
+   * @private {!Object<string, string>}
+   * @const
+   */
+  this.messages_ = {};
 };
 
 /**
@@ -40,10 +44,10 @@ lib.MessageManager.prototype.addMessages = function(defs) {
     var def = defs[key];
 
     if (!def.placeholders) {
-      this.messages[key] = def.message;
+      this.messages_[key] = def.message;
     } else {
       // Replace "$NAME$" placeholders with "$1", etc.
-      this.messages[key] = def.message.replace(
+      this.messages_[key] = def.message.replace(
           /\$([a-z][^\s\$]+)\$/ig,
           function(m, name) {
             return defs[key].placeholders[name.toLowerCase()].content;
@@ -96,18 +100,22 @@ lib.MessageManager.prototype.findAndLoadMessages = function(
  *
  * @param {string} url The URL to load the messages from.
  * @param {function()} onSuccess Callback when loading is successful.
- * @param {function()=} opt_onError Callback when any error is hit.
+ * @param {function()} onError Callback when any error is hit.
  */
 lib.MessageManager.prototype.loadMessages = function(
-    url, onSuccess, opt_onError) {
+    url, onSuccess, onError) {
   var xhr = new XMLHttpRequest();
 
   xhr.onload = () => {
-    this.addMessages(JSON.parse(xhr.responseText));
-    onSuccess();
+    try {
+      this.addMessages(JSON.parse(xhr.responseText));
+      onSuccess();
+    } catch (e) {
+      // Error parsing JSON.
+      onError();
+    }
   };
-  if (opt_onError)
-    xhr.onerror = () => opt_onError(xhr);
+  xhr.onerror = () => onError(xhr);
 
   xhr.open('GET', url);
   xhr.send();
@@ -136,12 +144,12 @@ lib.MessageManager.prototype.get = function(msgname, opt_args, opt_default) {
     return message;
 
   // Look it up in the registered cache next.
-  message = this.messages[msgname];
+  message = this.messages_[msgname];
   if (!message) {
     console.warn('Unknown message: ' + msgname);
     message = opt_default === undefined ? msgname : opt_default;
     // Register the message with the default to avoid multiple warnings.
-    this.messages[msgname] = message;
+    this.messages_[msgname] = message;
   }
 
   return this.replaceReferences(message, opt_args);

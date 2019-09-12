@@ -54,6 +54,9 @@ hterm.notifyCopyMessage = '\u2702';
  */
 hterm.desktopNotificationTitle = '\u266A %(title) \u266A';
 
+/** @type {?lib.MessageManager} */
+hterm.messageManager = null;
+
 /**
  * The hterm init function, registered with lib.registerInit().
  *
@@ -297,7 +300,7 @@ hterm.pasteFromClipboard = function(document) {
  * @return {string} The localized message.
  */
 hterm.msg = function(name, args = [], string) {
-  return hterm.messageManager.get('HTERM_' + name, args, string);
+  return lib.assert(hterm.messageManager).get('HTERM_' + name, args, string);
 };
 
 /**
