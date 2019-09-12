@@ -28,6 +28,15 @@ window.onload = function() {
   }
 
   nassh.disableTabDiscarding();
+  lib.registerInit('messages', (onInit) => {
+    lib.i18n.getAcceptLanguages(async (languages) => {
+      // Replace and load hterm.messageManager.
+      hterm.messageManager = new lib.MessageManager(languages, true);
+      const url = window.location.origin + '/_locales/$1/messages.json';
+      await hterm.messageManager.findAndLoadMessages(url);
+      onInit();
+    });
+  });
   lib.init(Crosh.init);
 };
 
@@ -39,6 +48,7 @@ window.onload = function() {
  * process on Chrome OS machine.
  *
  * @param {!Object} argv The argument object passed in from the Terminal.
+ * @constructor
  */
 function Crosh(argv) {
   this.commandName = argv.commandName;
@@ -99,24 +109,24 @@ Crosh.init = function() {
   };
 
   terminal.contextMenu.setItems([
-    [nassh.msg('TERMINAL_CLEAR_MENU_LABEL'),
+    [hterm.messageManager.get('TERMINAL_CLEAR_MENU_LABEL'),
      function() { terminal.wipeContents(); }],
-    [nassh.msg('TERMINAL_RESET_MENU_LABEL'),
+    [hterm.messageManager.get('TERMINAL_RESET_MENU_LABEL'),
      function() { terminal.reset(); }],
-    [nassh.msg('NEW_WINDOW_MENU_LABEL'),
+    [hterm.messageManager.get('NEW_WINDOW_MENU_LABEL'),
      function() {
        // Preserve the full URI in case it has args like for vmshell.
        Crosh.openNewWindow_(document.location.href);
      }],
-    [nassh.msg('FAQ_MENU_LABEL'),
+    [hterm.messageManager.get('FAQ_MENU_LABEL'),
      function() { lib.f.openWindow('https://goo.gl/muppJj', '_blank'); }],
-    [nassh.msg('OPTIONS_BUTTON_LABEL'),
+    [hterm.messageManager.get('OPTIONS_BUTTON_LABEL'),
      function() { nassh.openOptionsPage(); }],
   ]);
 
   // Useful for console debugging.
   window.term_ = terminal;
-  console.log(nassh.msg(
+  console.log(hterm.messageManager.get(
       'CONSOLE_CROSH_OPTIONS_NOTICE',
       ['Ctrl-Shift-P', lib.f.getURL('/html/nassh_preferences_editor.html')]));
 
@@ -184,13 +194,14 @@ Crosh.prototype.run = function() {
     params.set('openas', 'window');
     const url = new URL(document.location);
     url.search = params.toString();
-    this.io.println(nassh.msg('OPEN_AS_WINDOW_TIP',
-                              [`\x1b]8;;${url.href}\x07[crosh]\x1b]8;;\x07`]));
+    this.io.println(hterm.messageManager.get(
+        'OPEN_AS_WINDOW_TIP', [`\x1b]8;;${url.href}\x07[crosh]\x1b]8;;\x07`]));
     this.io.println('');
   }
 
   if (!chrome.terminalPrivate) {
-    this.io.println(nassh.msg('COMMAND_NOT_SUPPORTED', [this.commandName]));
+    this.io.println(
+        hterm.messageManager.get('COMMAND_NOT_SUPPORTED', [this.commandName]));
     this.exit(1);
     return;
   }
@@ -204,8 +215,8 @@ Crosh.prototype.run = function() {
 
   const pidInit = (id) => {
     if (id === undefined) {
-      this.io.println(nassh.msg('COMMAND_STARTUP_FAILED',
-                                [this.commandName, lib.f.lastError('')]));
+      this.io.println(hterm.messageManager.get(
+          'COMMAND_STARTUP_FAILED', [this.commandName, lib.f.lastError('')]));
       this.exit(1);
       return;
     }
@@ -292,8 +303,9 @@ Crosh.prototype.exit = function(code) {
     return;
   }
 
-  this.io.println(nassh.msg('COMMAND_COMPLETE', [this.commandName, code]));
-  this.io.println(nassh.msg('RECONNECT_MESSAGE'));
+  this.io.println(
+      hterm.messageManager.get('COMMAND_COMPLETE', [this.commandName, code]));
+  this.io.println(hterm.messageManager.get('RECONNECT_MESSAGE'));
   this.io.onVTKeystroke = (string) => {
     var ch = string.toLowerCase();
     if (ch == 'r' || ch == ' ' || ch == '\x0d' /* enter */ ||
