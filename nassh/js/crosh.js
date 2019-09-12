@@ -28,6 +28,16 @@ window.onload = function() {
   }
 
   nassh.disableTabDiscarding();
+  lib.registerInit('messages', (onInit) => {
+    lib.i18n.getAcceptLanguages(async (languages) => {
+      // Load messages, also set messages into hterm.
+      Crosh.messageManager = new lib.MessageManager(languages);
+      const url = window.location.origin + '/_locales/$1/messages.json';
+      await Crosh.messageManager.findAndLoadMessages(url);
+      hterm.messageManager = Crosh.messageManager;
+      onInit();
+    });
+  });
   lib.init(Crosh.init);
 };
 
@@ -99,28 +109,49 @@ Crosh.init = function() {
   };
 
   terminal.contextMenu.setItems([
-    [nassh.msg('TERMINAL_CLEAR_MENU_LABEL'),
+    [Crosh.msg('TERMINAL_CLEAR_MENU_LABEL'),
      function() { terminal.wipeContents(); }],
-    [nassh.msg('TERMINAL_RESET_MENU_LABEL'),
+    [Crosh.msg('TERMINAL_RESET_MENU_LABEL'),
      function() { terminal.reset(); }],
-    [nassh.msg('NEW_WINDOW_MENU_LABEL'),
+    [Crosh.msg('NEW_WINDOW_MENU_LABEL'),
      function() {
        // Preserve the full URI in case it has args like for vmshell.
        Crosh.openNewWindow_(document.location.href);
      }],
-    [nassh.msg('FAQ_MENU_LABEL'),
+    [Crosh.msg('FAQ_MENU_LABEL'),
      function() { lib.f.openWindow('https://goo.gl/muppJj', '_blank'); }],
-    [nassh.msg('OPTIONS_BUTTON_LABEL'),
+    [Crosh.msg('OPTIONS_BUTTON_LABEL'),
      function() { nassh.openOptionsPage(); }],
   ]);
 
   // Useful for console debugging.
   window.term_ = terminal;
-  console.log(nassh.msg(
+  console.log(Crosh.msg(
       'CONSOLE_CROSH_OPTIONS_NOTICE',
       ['Ctrl-Shift-P', lib.f.getURL('/html/nassh_preferences_editor.html')]));
 
   return true;
+};
+
+/** @type {?lib.MessageManager} */
+Crosh.messageManager = null;
+
+/**
+ * Return a formatted message in the current locale.
+ *
+ * @param {string} name The name of the message to return.
+ * @param {!Array=} args The message arguments, if required.
+ * @return {string} The localized & formatted message.
+ */
+Crosh.msg = function(name, args) {
+  const rv = Crosh.messageManager.get(name, args, name);
+
+  // Since our translation process only preserves \n (and discards \r), we have
+  // to manually insert them here ourselves.  Any place we display translations
+  // should be able to handle \r correctly, and keeps us from having to remember
+  // to do it whenever we need to.  If a situation comes up where we don't want
+  // the \r, we can reevaluate this decision then.
+  return rv.replace(/\n/g, '\n\r');
 };
 
 /**
@@ -184,13 +215,13 @@ Crosh.prototype.run = function() {
     params.set('openas', 'window');
     const url = new URL(document.location);
     url.search = params.toString();
-    this.io.println(nassh.msg('OPEN_AS_WINDOW_TIP',
-                              [`\x1b]8;;${url.href}\x07[crosh]\x1b]8;;\x07`]));
+    this.io.println(Crosh.msg(
+        'OPEN_AS_WINDOW_TIP', [`\x1b]8;;${url.href}\x07[crosh]\x1b]8;;\x07`]));
     this.io.println('');
   }
 
   if (!chrome.terminalPrivate) {
-    this.io.println(nassh.msg('COMMAND_NOT_SUPPORTED', [this.commandName]));
+    this.io.println(Crosh.msg('COMMAND_NOT_SUPPORTED', [this.commandName]));
     this.exit(1);
     return;
   }
@@ -204,8 +235,8 @@ Crosh.prototype.run = function() {
 
   const pidInit = (id) => {
     if (id === undefined) {
-      this.io.println(nassh.msg('COMMAND_STARTUP_FAILED',
-                                [this.commandName, lib.f.lastError('')]));
+      this.io.println(Crosh.msg(
+          'COMMAND_STARTUP_FAILED', [this.commandName, lib.f.lastError('')]));
       this.exit(1);
       return;
     }
@@ -292,8 +323,8 @@ Crosh.prototype.exit = function(code) {
     return;
   }
 
-  this.io.println(nassh.msg('COMMAND_COMPLETE', [this.commandName, code]));
-  this.io.println(nassh.msg('RECONNECT_MESSAGE'));
+  this.io.println(Crosh.msg('COMMAND_COMPLETE', [this.commandName, code]));
+  this.io.println(Crosh.msg('RECONNECT_MESSAGE'));
   this.io.onVTKeystroke = (string) => {
     var ch = string.toLowerCase();
     if (ch == 'r' || ch == ' ' || ch == '\x0d' /* enter */ ||
