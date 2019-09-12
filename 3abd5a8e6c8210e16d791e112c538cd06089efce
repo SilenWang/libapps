@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7708ea3c_58d97c74",
+        "filename": "libdot/js/lib_message_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-12T15:55:15Z",
+      "side": 1,
+      "message": "pass |e| back up ?",
+      "revId": "3abd5a8e6c8210e16d791e112c538cd06089efce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0008f18_d4405b99",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-12T15:55:15Z",
+      "side": 1,
+      "message": "lets make this a property of Crosh itself and avoid global state\n\nnassh gets a pass because it was retrofitted on an expansive legacy codebase, but we don\u0027t have that problem here",
+      "revId": "3abd5a8e6c8210e16d791e112c538cd06089efce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ec89182_b33910af",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-12T15:55:15Z",
+      "side": 1,
+      "message": "don\u0027t use opt_ in new code",
+      "revId": "3abd5a8e6c8210e16d791e112c538cd06089efce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
