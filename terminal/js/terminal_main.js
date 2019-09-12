@@ -4,6 +4,11 @@
 
 'use strict';
 
+/** Open settings page in a new window. */
+terminal.Menu.HANDLERS['#options'] = function() {
+  window.open('/html/terminal_settings.html');
+};
+
 /**
  * CSP means that we can't kick off the initialization from the html file,
  * so we do it like this instead.

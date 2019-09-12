@@ -7,3 +7,18 @@
 html {
   font-family: serif;
 }
+
+body {
+  display: flex;
+  flex-wrap: nowrap;
+  margin: 0px;
+  color: rgb(95, 99, 104);
+  font-family: 'Roboto';
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 34px;
+}
+
+#terminal_settings_active_category {
+  flex-grow: 1;
+}
