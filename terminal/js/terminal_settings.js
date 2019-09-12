@@ -8,3 +8,13 @@
 terminal.Menu.HANDLERS['#options'] = function() {
   window.open('/html/terminal_settings.html');
 };
+
+document.addEventListener('DOMContentLoaded', () => {
+  lib.init(() => {
+    // Useful for debugging
+    window.category_selector = new TerminalSettingsCategorySelector(
+        window.TerminalSettingsCategories,
+        document.getElementById('terminal_settings_category_selector'),
+        document.getElementById('terminal_settings_active_category'));
+  });
+});
