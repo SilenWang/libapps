@@ -37,6 +37,41 @@
     },
     {
       "key": {
+        "uuid": "f1690f4f_f7b4ba8b",
+        "filename": "terminal/js/terminal_menu.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-13T06:15:32Z",
+      "side": 1,
+      "message": "there is no way this implementation can work without having global variables for everything.  the only context terminal.Menu.onHashChange has to operate on is |window|.  which means any of the handlers you define have to go through |window|.  which means all of the handlers are going to drag everything else into global state.\n\nit\u0027s also not testable.  the unittests are going to have to try and fully reset all the global state, but that can get tricky if not impossible when it comes to events.\n\nit doesn\u0027t mean the handlers have to be attached to the prototype -- only the registered handler \u0026 dispatcher need to.  we use that style elsewhere in a few places already.\n\nif you\u0027re worried about multiple install/uninstall calls, you could protect against it, but arguably that\u0027s incorrect use of the API, so i\u0027m not sure it needs to be considered.\n\n terminal.Menu \u003d function(window) {\n   this.window \u003d window;\n   this.installed_ \u003d false;\n };\n terminal.Menu.prototype.install \u003d function() {\n   if (!this.installed_) {\n     this.window.addEventListener(\u0027hashchange\u0027, this.onHashChange_);\n     this.installed_ \u003d true;\n   }\n };\n terminal.Menu.prototype.uninstall \u003d function() {\n   if (this.installed_) {\n     this.window.addEventListener(\u0027hashchange\u0027, this.onHashChange_);\n     this.installed_ \u003d true;\n   }\n };\n\n terminal.Menu.HANDLERS \u003d {};\n terminal.Menu.prototype.onHashChange_ \u003d function(event) {\n   const handler \u003d terminal.Menu.HANDLERS[window.location.hash];\n   if (handler) {\n     handler.apply(this);\n   }\n   // Reset hash back to empty so that repeated menu selection of the same item\n   // will trigger.\n   this.window.location.hash \u003d \u0027\u0027;\n };\n\nyou\u0027re right that one can\u0027t create multiple terminal.Menu on the same |window| due to its location.hash getting mutated, and in practice, i don\u0027t see multiple menus being constructed.  but i don\u0027t see that as an argument for moving everything to global state, and making it impossible to test.",
+      "parentUuid": "6413835c_5c105ef0",
+      "revId": "8a4d620e2781004a4f182c387aa6a95d43144280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06cf7988_00637e1d",
+        "filename": "terminal/js/terminal_menu.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-13T06:15:32Z",
+      "side": 1,
+      "message": "this prob should do some sanity checking since this is user controllable\n\n const cmd \u003d window.location.hash;\n if (terminal.Menu.HANDLERS.hasOwnProperty(cmd)) {\n   const handler \u003d terminal.Menu.HANDLERS[cmd];\n   handler.apply(this, event);\n }\n\notherwise, if hash was set to something weird like \"toString\", this would misbehave.\n\nthen again, we shouldn\u0027t be doing adhoc mappings anymore via Object.  use a Map() and you don\u0027t have to worry about weird edge cases.\n\n terminal.Menu.HANDLERS \u003d new Map();\n...\n const handler \u003d terminal.Menu.HANDLERS.get(window.location.hash);\n if (handler) {\n   handler.apply(this);\n }",
+      "revId": "8a4d620e2781004a4f182c387aa6a95d43144280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ebd5263_863673b3",
         "filename": "terminal/js/terminal_menu_tests.js",
         "patchSetId": 2
