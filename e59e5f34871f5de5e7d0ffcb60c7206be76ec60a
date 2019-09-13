@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bea9ba79_ba843996",
+        "filename": "terminal/css/terminal_settings.css",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-13T22:02:38Z",
+      "side": 1,
+      "message": "sort css",
+      "revId": "e59e5f34871f5de5e7d0ffcb60c7206be76ec60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc029992_b48b2777",
+        "filename": "terminal/html/terminal_settings.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-13T22:02:38Z",
+      "side": 1,
+      "message": "Maybe this should have copyright",
+      "revId": "e59e5f34871f5de5e7d0ffcb60c7206be76ec60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
