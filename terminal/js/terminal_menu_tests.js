@@ -24,12 +24,13 @@ describe('terminal_menu_tests.js', () => {
   };
 
   it('invokes-callback-when-hash-changes', async function() {
+    const menu = new terminal.Menu(window);
     let callCount = 0;
     terminal.Menu.HANDLERS['#test'] = function() { callCount++; };
     await changeHash('');
 
     // Callback is triggered, even for the same hash repeatedly.
-    window.addEventListener('hashchange', terminal.Menu.onHashChange);
+    menu.install();
     await changeHash('test');
     assert.equal(callCount, 1);
     await changeHash('test');
@@ -38,7 +39,7 @@ describe('terminal_menu_tests.js', () => {
     assert.equal(callCount, 2);
 
     // Not triggered after uninstall.
-    window.removeEventListener('hashchange', terminal.Menu.onHashChange);
+    menu.uninstall();
     await changeHash('test');
     assert.equal(callCount, 2);
   });
