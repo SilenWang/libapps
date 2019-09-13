@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cb56c677_217663e8",
+        "filename": "libdot/js/lib_message_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-13T03:53:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7708ea3c_58d97c74",
+      "revId": "3abd5a8e6c8210e16d791e112c538cd06089efce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0008f18_d4405b99",
         "filename": "nassh/js/crosh.js",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "42e960f8_3e3bdadd",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-13T03:53:44Z",
+      "side": 1,
+      "message": "That wouldn\u0027t work.  We never instantiate Crosh.  It uses the commandClass thingy to create the instance, and we never get a handle on the instance.",
+      "parentUuid": "f0008f18_d4405b99",
+      "revId": "3abd5a8e6c8210e16d791e112c538cd06089efce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ec89182_b33910af",
         "filename": "nassh/js/crosh.js",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "3abd5a8e6c8210e16d791e112c538cd06089efce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08fd193c_d7b2c873",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-13T03:53:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ec89182_b33910af",
+      "revId": "3abd5a8e6c8210e16d791e112c538cd06089efce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
