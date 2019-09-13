@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "d8b42ef3_97c27503",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-13T06:59:56Z",
+      "side": 1,
+      "message": "i\u0027ve disliked the hterm global state, but i don\u0027t really have a plan to improve that any time soon\n\nyou can keep the Crosh.msg shortcut to the copy\u0026paste of the verbose hterm.messageManager.get form",
+      "parentUuid": "bc900100_889ef32b",
+      "revId": "3abd5a8e6c8210e16d791e112c538cd06089efce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ec89182_b33910af",
         "filename": "nassh/js/crosh.js",
         "patchSetId": 2
