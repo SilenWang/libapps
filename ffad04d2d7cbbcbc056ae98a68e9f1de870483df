@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e40e03c_7c7d5d93",
+        "filename": "libdot/js/lib_message_manager.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-13T05:22:40Z",
+      "side": 1,
+      "message": "add braces",
+      "revId": "ffad04d2d7cbbcbc056ae98a68e9f1de870483df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

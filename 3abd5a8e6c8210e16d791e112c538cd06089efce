@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "403fc3c7_fe09342d",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-13T05:22:40Z",
+      "side": 1,
+      "message": "Crosh is def instaniated.  that\u0027s the point of runCommandClass -- it creates the Crosh() object and then calls its .run() method.\n\nwindow.onload -\u003e\nlib.init -\u003e\nCrosh.init -\u003e\nterminal \u003d new hterm.Terminal -\u003e\nterminal.onTerminalReady -\u003e\nrunCrosh -\u003e\nterminal.runCommandClass(Crosh) -\u003e\nthis.command \u003d new commandClass()\n\nso now Crosh() on line 50 above (which should be marked @constructor) is instantiated.\n\nrunCommandClass then calls this.command.run() which is Crosh.prototype.run.\n\nso you can instantiate Crosh.messageManager in the constructor.\n\ni guess your point is that .run() is a bit late relative to runCommandClass.  we have access to terminal.command.messageManager as soon as that finishes, so terminal.contextMenu.setItems \u0026 console.log would have to be delayed which would be unfortunate.\n\nit wouldn\u0027t be easy to insert it though because this is a sync code path but the loading needs to be async.  you can pass that down to the init func though:\n\n let messageManager;\n lib.registerInit(\u0027messages\u0027, (onInit) \u003d\u003e {\n   ...set messageManager...\n });\n lib.init(() \u003d\u003e Crosh.init(messageManager));\n\ni think we should be moving in the direction of making crosh testable, kind of like what you\u0027ve been doing with terminal.  atm we have no coverage.",
+      "parentUuid": "42e960f8_3e3bdadd",
+      "revId": "3abd5a8e6c8210e16d791e112c538cd06089efce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ec89182_b33910af",
         "filename": "nassh/js/crosh.js",
         "patchSetId": 2
