@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "bc900100_889ef32b",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-13T06:27:52Z",
+      "side": 1,
+      "message": "Changed to use hterm.messageManager everywhere.  What do you think of that?\n\nI already have to make sure that hterm.messageManager gets loaded.  So I either do the XHR twice, or crosh shares the messageManager instance.  I really don\u0027t want to call XHR twice and slow everything.  So since crosh and hterm will use the same instance, crosh might as well just call the hterm.messageManager.",
+      "parentUuid": "403fc3c7_fe09342d",
+      "revId": "3abd5a8e6c8210e16d791e112c538cd06089efce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ec89182_b33910af",
         "filename": "nassh/js/crosh.js",
         "patchSetId": 2
