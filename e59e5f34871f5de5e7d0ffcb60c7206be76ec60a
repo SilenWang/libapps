@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "3f67e099_8f7d27cf",
+        "filename": "terminal/css/terminal_settings.css",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-14T08:20:26Z",
+      "side": 1,
+      "message": "can we stick to human readable terms like \"small\" or \"smaller\" ?  or at the very least, not use pixel units for fonts ?  \"em\" would be a better unit.\n\ni really loath to get sucked into designs which require a specific DPI/resolution for the UI to \"look good\".  using pixel sizes for fonts is the start of that road.",
+      "revId": "e59e5f34871f5de5e7d0ffcb60c7206be76ec60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2586f837_1f68afd2",
+        "filename": "terminal/css/terminal_settings.css",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-14T08:20:26Z",
+      "side": 1,
+      "message": "can we stick to human readable terms like \"bolder\" ?",
+      "revId": "e59e5f34871f5de5e7d0ffcb60c7206be76ec60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bea9ba79_ba843996",
         "filename": "terminal/css/terminal_settings.css",
         "patchSetId": 4
@@ -30,6 +64,313 @@
       "writtenOn": "2019-09-13T22:02:38Z",
       "side": 1,
       "message": "Maybe this should have copyright",
+      "revId": "e59e5f34871f5de5e7d0ffcb60c7206be76ec60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d7e4cca_7f8c32d6",
+        "filename": "terminal/html/terminal_settings.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-14T08:20:26Z",
+      "side": 1,
+      "message": "while i\u0027m not against it, we haven\u0027t done this anywhere else.  we probably should be consistent.\n\ndoes Chrome have a policy about it ?",
+      "parentUuid": "fc029992_b48b2777",
+      "revId": "e59e5f34871f5de5e7d0ffcb60c7206be76ec60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53ccac00_ea7b9d74",
+        "filename": "terminal/html/terminal_settings.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-14T08:20:26Z",
+      "side": 1,
+      "message": "TODO(stick to 80 cols) ;)",
+      "revId": "e59e5f34871f5de5e7d0ffcb60c7206be76ec60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a29782b9_8b674f25",
+        "filename": "terminal/html/terminal_settings.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-14T08:20:26Z",
+      "side": 1,
+      "message": "these should all be relative ../ paths",
+      "revId": "e59e5f34871f5de5e7d0ffcb60c7206be76ec60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15be300c_9fd44da6",
+        "filename": "terminal/js/categories/appearance.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-14T08:20:26Z",
+      "side": 1,
+      "message": "please add @fileoverview blocks to all new files",
+      "revId": "e59e5f34871f5de5e7d0ffcb60c7206be76ec60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bcac145_b73d7400",
+        "filename": "terminal/js/categories/appearance.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-14T08:20:26Z",
+      "side": 1,
+      "message": "don\u0027t use the |window| object.  everything should be named spaced under our |terminal| object.",
+      "revId": "e59e5f34871f5de5e7d0ffcb60c7206be76ec60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0a97964_4bec1414",
+        "filename": "terminal/js/categories/appearance.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-14T08:20:26Z",
+      "side": 1,
+      "message": "imo we should avoid iife everywhere.  we haven\u0027t been using it before, nor do i think it\u0027s necessary.  dynamic code should be kicked off by the respective main instead.\n\nit would be one thing if this func only created an object, but it\u0027s mutating global state.",
+      "revId": "e59e5f34871f5de5e7d0ffcb60c7206be76ec60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "760c5abd_0c6e9a4d",
+        "filename": "terminal/js/categories/appearance.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-14T08:20:26Z",
+      "side": 1,
+      "message": "this belongs at the top of the file or not at all (if it\u0027s a module)",
+      "revId": "e59e5f34871f5de5e7d0ffcb60c7206be76ec60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c378dad_1cf90f77",
+        "filename": "terminal/js/categories/appearance.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-14T08:20:26Z",
+      "side": 1,
+      "message": "don\u0027t use CAPS vars for local vars.  those should be reserved for global constants, or at the very least, actual local constants like strings or numbers.",
+      "revId": "e59e5f34871f5de5e7d0ffcb60c7206be76ec60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f93c6633_dc68e658",
+        "filename": "terminal/js/categories/appearance.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-14T08:20:26Z",
+      "side": 1,
+      "message": "all these static styles belong in .css files.  there\u0027s nothing to be gained having them be dynamically generated, and we certainly can\u0027t optimize/crush them with release tooling like this.",
+      "revId": "e59e5f34871f5de5e7d0ffcb60c7206be76ec60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4fb3ad5_4ebe2532",
+        "filename": "terminal/js/categories/appearance.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-14T08:20:26Z",
+      "side": 1,
+      "message": "\u003cinput type\u003d\"color\"\u003e already generated a color picker automatically ... it\u0027s what we use in the existing settings page",
+      "revId": "e59e5f34871f5de5e7d0ffcb60c7206be76ec60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6356cfd5_b591e3aa",
+        "filename": "terminal/js/categories/appearance.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-14T08:20:26Z",
+      "side": 1,
+      "message": "stick to 80 cols",
+      "revId": "e59e5f34871f5de5e7d0ffcb60c7206be76ec60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7eae0b83_ea406df6",
+        "filename": "terminal/js/categories/appearance.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-14T08:20:26Z",
+      "side": 1,
+      "message": "listeners should be using function() so they can bind to the right scope",
+      "revId": "e59e5f34871f5de5e7d0ffcb60c7206be76ec60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc6a5956_08bd7097",
+        "filename": "terminal/js/collapsible_windows.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-14T08:20:26Z",
+      "side": 1,
+      "message": "bad indentation",
+      "revId": "e59e5f34871f5de5e7d0ffcb60c7206be76ec60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1eec692_707bb4f4",
+        "filename": "terminal/js/terminal_main.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-14T08:20:26Z",
+      "side": 1,
+      "message": "the point of the _main func is to be the minimal amount of code that is loaded in the actual page.  i.e. it\u0027s code that cannot be tested because it\u0027s going to autoinit when loaded.\n\nthis func should be moved to a diff file.",
+      "revId": "e59e5f34871f5de5e7d0ffcb60c7206be76ec60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05a2f934_5deb6e6d",
+        "filename": "terminal/js/terminal_settings.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-14T08:20:26Z",
+      "side": 1,
+      "message": "should we stick with the xxx_main.js convention and put this minimal code there ?",
+      "revId": "e59e5f34871f5de5e7d0ffcb60c7206be76ec60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a9e6179_f06f619e",
+        "filename": "terminal/js/terminal_settings.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-14T08:20:26Z",
+      "side": 1,
+      "message": "periods at the end of sentences",
+      "revId": "e59e5f34871f5de5e7d0ffcb60c7206be76ec60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a817fd8_eeeaa257",
+        "filename": "terminal/js/terminal_settings.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-14T08:20:26Z",
+      "side": 1,
+      "message": "this should have a _ suffix",
+      "revId": "e59e5f34871f5de5e7d0ffcb60c7206be76ec60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13f59f5c_1e35137f",
+        "filename": "terminal/js/terminal_settings_preference_manager.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-14T08:20:26Z",
+      "side": 1,
+      "message": "pretty much never want to use double quotes",
       "revId": "e59e5f34871f5de5e7d0ffcb60c7206be76ec60a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
