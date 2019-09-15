@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c00b05e_a3c91312",
+        "filename": "terminal/js/terminal_menu.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-15T10:10:56Z",
+      "side": 0,
+      "message": "you\u0027ll want to change to handler.call(this) so the handlers have access to the active context",
+      "revId": "33217c1080f427eb9bf7dd0c4799bd9c1706d101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31cb4117_73f67b04",
+        "filename": "terminal/js/terminal_menu_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-15T10:10:56Z",
+      "side": 0,
+      "message": "you should be able to create a mock window with a location member you control so you don\u0027t have to touch the global |window| object.  i don\u0027t think mocha\u0027s test runner utilizes location.hash, but it does support location.search, so you wouldn\u0027t be able to muck with it (not that you intend to of course).",
+      "revId": "33217c1080f427eb9bf7dd0c4799bd9c1706d101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f162989_c459370d",
+        "filename": "terminal/js/terminal_settings.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-15T10:10:56Z",
+      "side": 0,
+      "message": "does it make sense to pass the \u0027#\u0027 in the name ?  shouldn\u0027t that get omitted ?",
+      "revId": "33217c1080f427eb9bf7dd0c4799bd9c1706d101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

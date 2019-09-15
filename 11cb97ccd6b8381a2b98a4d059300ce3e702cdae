@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "038680d8_293e7af9",
+        "filename": "terminal/js/terminal_main.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-15T10:10:56Z",
+      "side": 1,
+      "message": "do you expect the callbacks to access the terminal ?  if so, you\u0027ll want to pass it in too.\n\n const term \u003d terminal.init();\n const menu \u003d new terminal.Menu(window, term).install();\n\n // Useful for console debugging.\n window.term_ \u003d term;\n window.menu_ \u003d menu;",
+      "revId": "11cb97ccd6b8381a2b98a4d059300ce3e702cdae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a228bb9b_c5d40590",
+        "filename": "terminal/js/terminal_settings.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-15T10:10:56Z",
+      "side": 1,
+      "message": "keep function() so you can access this.window so you can test the logic",
+      "revId": "11cb97ccd6b8381a2b98a4d059300ce3e702cdae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
