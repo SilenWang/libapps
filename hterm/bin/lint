@@ -8,8 +8,6 @@
 
 from __future__ import print_function
 
-import glob
-import os
 import sys
 
 import hterm
@@ -18,11 +16,7 @@ import libdot
 
 def _get_default_paths():
     """Get list of paths to lint by default."""
-    # All files in js/*.js.
-    # Use relpath for nicer default output.
-    # Sort to ensure hterm.js comes before hterm_other.js, etc.
-    return sorted(os.path.relpath(x, os.getcwd())
-                  for x in glob.glob(os.path.join(hterm.DIR, 'js', '*.js')))
+    return libdot.jsfiles(exclude_tests=True) + hterm.jsfiles()
 
 
 def main(argv):

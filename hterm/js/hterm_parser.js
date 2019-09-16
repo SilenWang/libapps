@@ -205,8 +205,6 @@ hterm.Parser.prototype.parseIdentifier = function() {
 
 /** @return {number} */
 hterm.Parser.prototype.parseInteger = function() {
-  var base = 10;
-
   if (this.ch == '0' && this.pos < this.source.length - 1 &&
       this.source.substr(this.pos + 1, 1) == 'x') {
     return parseInt(this.parsePattern(/0x[0-9a-f]+/gi));

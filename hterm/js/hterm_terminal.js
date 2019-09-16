@@ -3221,7 +3221,7 @@ hterm.Terminal.prototype.displayImage = function(options, onLoad, onError) {
       img.src = URL.createObjectURL(blob);
     } else {
       const blob = new Blob([options.blob], {type: options.type});
-      img.src = URL.createObjectURL(options.blob);
+      img.src = URL.createObjectURL(blob);
     }
     img.title = img.alt = options.name;
 
