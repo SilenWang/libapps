@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "445f5bfb_1c6bba97",
+        "filename": "terminal/js/terminal_main.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-16T03:14:51Z",
+      "side": 1,
+      "message": "Right now there is only the settings page callback which calls window.open.  It is likely that others in the future will want the terminal, and I can update  the code then.  Likewise for the window.menu_ var - I will add it later if it becomes useful.",
+      "parentUuid": "038680d8_293e7af9",
+      "revId": "11cb97ccd6b8381a2b98a4d059300ce3e702cdae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a228bb9b_c5d40590",
         "filename": "terminal/js/terminal_settings.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "11cb97ccd6b8381a2b98a4d059300ce3e702cdae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30d60cca_81e0d6a5",
+        "filename": "terminal/js/terminal_settings.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-16T03:14:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a228bb9b_c5d40590",
+      "revId": "11cb97ccd6b8381a2b98a4d059300ce3e702cdae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

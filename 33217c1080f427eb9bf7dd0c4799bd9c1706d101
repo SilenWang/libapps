@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a3f4e32a_a4d79e13",
+        "filename": "terminal/js/terminal_menu.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-16T03:14:51Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "1c00b05e_a3c91312",
+      "revId": "33217c1080f427eb9bf7dd0c4799bd9c1706d101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31cb4117_73f67b04",
         "filename": "terminal/js/terminal_menu_tests.js",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "dae9e0c5_1ca963f7",
+        "filename": "terminal/js/terminal_menu_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-16T03:14:51Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "31cb4117_73f67b04",
+      "revId": "33217c1080f427eb9bf7dd0c4799bd9c1706d101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f162989_c459370d",
         "filename": "terminal/js/terminal_settings.js",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "33217c1080f427eb9bf7dd0c4799bd9c1706d101",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6105fbdf_f9707b44",
+        "filename": "terminal/js/terminal_settings.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-16T03:14:51Z",
+      "side": 0,
+      "message": "This could go either way.  The code is simpler if I keep it, and I don\u0027t mind that it makes it obvious that we are dealing with the location.hash.",
+      "parentUuid": "7f162989_c459370d",
+      "revId": "33217c1080f427eb9bf7dd0c4799bd9c1706d101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
