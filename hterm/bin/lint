@@ -18,10 +18,7 @@ import libdot
 
 def _get_default_paths():
     """Get list of paths to lint by default."""
-    os.chdir(hterm.DIR)
-    # All files in js/*.js.
-    # Sort to ensure hterm.js comes before hterm_other.js, etc.
-    return sorted(glob.glob(os.path.join('js', '*.js')))
+    return libdot.jsfiles(exclude_tests=True) + hterm.jsfiles()
 
 
 def main(argv):

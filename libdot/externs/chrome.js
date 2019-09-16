@@ -88,3 +88,13 @@ chrome.tabs.getCurrent = function(callback) {};
  * @param {{autoDiscardable: boolean}} opts
  */
 chrome.tabs.update = function(id, opts) {};
+
+/** @const */
+chrome.windows = {};
+
+/**
+ * @param {number} windowId
+ * @param {?Object} options
+ * @param {function(!Window)} callback
+ */
+chrome.windows.get = function(windowId, options, callback) {};

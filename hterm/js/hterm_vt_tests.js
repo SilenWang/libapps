@@ -311,7 +311,7 @@ it('embedded-escape-sequence', function() {
     // We know we're going to cause chokes, so silence the warnings.
     this.terminal.vt.warnUnimplemented = false;
 
-    ['\a', '\x1b\\'].forEach((seq) => {
+    ['a', '\x1b\\'].forEach((seq) => {
       // We get all the data at once with a terminated sequence.
       this.terminal.reset();
       this.terminal.interpret('\x1b]0;asdf\x1b x ' + seq);
@@ -2461,7 +2461,6 @@ it('docs-invalid', function() {
     assert.isFalse(this.terminal.vt.codingSystemLocked_);
 
     // Try switching to a random set of invalid escapes.
-    var ch;
     ['a', '9', 'X', '(', '}'].forEach((ch) => {
       // First in ECMA-35 encoding.
       this.terminal.interpret('\x1b%@');

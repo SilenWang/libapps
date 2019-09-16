@@ -423,6 +423,7 @@ hterm.VT.prototype.onTerminalMouse_ = function(e) {
       break;
   }
 
+  let b;
   switch (e.type) {
     case 'wheel':
       // Mouse wheel is treated as button 1 or 2 plus an additional 64.
@@ -441,7 +442,7 @@ hterm.VT.prototype.onTerminalMouse_ = function(e) {
 
     case 'mousedown':
       // Buttons are encoded as button number.
-      var b = Math.min(e.button, 2);
+      b = Math.min(e.button, 2);
       // X10 based modes (including UTF8) add 32 for legacy encoding reasons.
       if (this.mouseCoordinates != this.MOUSE_COORDINATES_SGR)
         b += 32;
@@ -538,9 +539,9 @@ hterm.VT.prototype.interpret = function(buf) {
   this.parseState_.resetBuf(buf);
 
   while (!this.parseState_.isComplete()) {
-    var func = this.parseState_.func;
-    var pos = this.parseState_.pos;
-    var buf = this.parseState_.buf;
+    let func = this.parseState_.func;
+    let pos = this.parseState_.pos;
+    let buf = this.parseState_.buf;
 
     this.parseState_.func.call(this, this.parseState_);
 
@@ -1820,7 +1821,6 @@ hterm.VT.OSC['10'] = function(parseState) {
   if (!args)
     return;
 
-  var colorArg;
   var colorX11 = lib.colors.x11ToCSS(args.shift());
   if (colorX11)
     this.terminal.setForegroundColor(colorX11);
@@ -1843,7 +1843,6 @@ hterm.VT.OSC['11'] = function(parseState) {
   if (!args)
     return;
 
-  var colorArg;
   var colorX11 = lib.colors.x11ToCSS(args.shift());
   if (colorX11)
     this.terminal.setBackgroundColor(colorX11);
@@ -1866,7 +1865,6 @@ hterm.VT.OSC['12'] = function(parseState) {
   if (!args)
     return;
 
-  var colorArg;
   var colorX11 = lib.colors.x11ToCSS(args.shift());
   if (colorX11)
     this.terminal.setCursorColor(colorX11);
@@ -2600,7 +2598,7 @@ hterm.VT.prototype.parseSgrExtendedColors = function(parseState, i, attrs) {
       const c = parseState.parseInt(ary[1]);
       const m = parseState.parseInt(ary[2]);
       const y = parseState.parseInt(ary[3]);
-      return {skipCount: 0};
+      return {cmy: [c, m, y], skipCount: 0};
     }
 
     case 4: {  // CMYK color.
@@ -2623,7 +2621,7 @@ hterm.VT.prototype.parseSgrExtendedColors = function(parseState, i, attrs) {
       const m = parseState.parseInt(ary[2]);
       const y = parseState.parseInt(ary[3]);
       const k = parseState.parseInt(ary[4]);
-      return {skipCount: 0};
+      return {cmyk: [c, m, y, k], skipCount: 0};
     }
 
     case 5: {  // Color palette index.

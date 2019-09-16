@@ -18,15 +18,6 @@ import libdot
 DEFAULT_CLOSURE_ARGS = [
     '--jscomp_error=*', '--jscomp_off=strictMissingRequire']
 
-def _get_default_paths():
-    """Get list of paths to lint by default."""
-    os.chdir(libdot.DIR)
-    # All files in js/*.js excluding generated files.
-    # Sort to ensure lib.js comes before lib_array.js, etc.
-    return sorted(
-        x for x in glob.glob(os.path.join('js', '*.js'))
-        if x != 'js/libdot.js')
-
 
 def main(argv, paths=(), eslint_args=(), closure_args=DEFAULT_CLOSURE_ARGS):
     """The common main func for all linters.
@@ -62,4 +53,4 @@ def main(argv, paths=(), eslint_args=(), closure_args=DEFAULT_CLOSURE_ARGS):
 
 
 if __name__ == '__main__':
-    sys.exit(main(sys.argv[1:], paths=_get_default_paths()))
+    sys.exit(main(sys.argv[1:], paths=libdot.jsfiles()))
