@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed45d71d_545a6a60",
+        "filename": "terminal/js/terminal_settings.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-16T17:42:43Z",
+      "side": 1,
+      "message": "i guess this is fine as long as it\u0027s a single line, but i would have just kept it as the style you had before.\n\n terminal.Menu.HANDLERS.get(\u0027#options\u0027, function() {\n   this.window.open(\u0027/html/terminal_settings.html\u0027);\n });\n\nmostly because this is the style going to be used by other callbacks",
+      "revId": "1d8f0b6cf17b496760dd72cd161f6089013dd5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
