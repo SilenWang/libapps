@@ -153,21 +153,10 @@ hterm.Frame.prototype.show = function() {
     return defaultValue;
   }
 
-  var self = this;
-
   if (this.container_ && this.container_.parentNode) {
     console.error('Frame already visible');
     return;
   }
-
-  var headerHeight = '16px';
-
-  var divSize = hterm.getClientSize(this.div_);
-
-  var width = opt('width', 640);
-  var height = opt('height', 480);
-  var left = (divSize.width - width) / 2;
-  var top = (divSize.height - height) / 2;
 
   var document = this.terminal_.document_;
 

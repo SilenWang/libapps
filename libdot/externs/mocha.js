@@ -8,17 +8,30 @@
  * @externs
  */
 
+/** @constructor */
+function Mocha() {}
+
+/** @constructor */
+Mocha.Runner = function() {};
+
+/** @param {Error} err */
+Mocha.Runner.prototype.uncaught = function(err) {};
+
 const mocha = {};
 
-mocha.checkLeaks = function() {};
-
-mocha.run = function() {};
+mocha.checkLeaks = mocha.run = function() {};
 
 /** @param {string|{globals:!Array<string>}} opts */
 mocha.setup = function(opts) {};
 
 /** @param {function(function())} fn */
+const after = function(fn) {};
+
+/** @param {function(function())} fn */
 const afterEach = function(fn) {};
+
+/** @param {function(function())} fn */
+const before = function(fn) {};
 
 /** @param {function(function())} fn */
 const beforeEach = function(fn) {};

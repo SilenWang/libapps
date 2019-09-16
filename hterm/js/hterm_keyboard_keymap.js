@@ -123,6 +123,10 @@ hterm.Keyboard.KeyMap.prototype.reset = function() {
   this.keyDefs = {};
 
   var self = this;
+  var CANCEL = hterm.Keyboard.KeyActions.CANCEL;
+  var DEFAULT = hterm.Keyboard.KeyActions.DEFAULT;
+  var PASS = hterm.Keyboard.KeyActions.PASS;
+  var STRIP = hterm.Keyboard.KeyActions.STRIP;
 
   // This function is used by the "macro" functions below.  It makes it
   // possible to use the call() macro as an argument to any other macro.
@@ -199,8 +203,8 @@ hterm.Keyboard.KeyMap.prototype.reset = function() {
         // Block Back, Forward, and Reload keys to avoid navigating away from
         // the current page.
         return (e.keyCode == 166 || e.keyCode == 167 || e.keyCode == 168) ?
-            hterm.Keyboard.KeyActions.CANCEL :
-            hterm.Keyboard.KeyActions.PASS;
+                   CANCEL :
+                   PASS;
       }
       return resolve(fn, e, k);
     };
@@ -214,9 +218,9 @@ hterm.Keyboard.KeyMap.prototype.reset = function() {
       // as it isn't standardized.  At some point we should switch to "key".
       // https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/keyCode
       // http://unixpapa.com/js/key.html
-      var keycapMute = 181;   // Mute
-      var keycapVolDn = 182;  // Volume Down
-      var keycapVolUp = 183;  // Volume Up
+      // var keycapMute = 181;   // Mute
+      // var keycapVolDn = 182;  // Volume Down
+      // var keycapVolUp = 183;  // Volume Up
       var keycapSC = 59;      // ;:
       var keycapEP = 61;      // =+
       var keycapMU = 173;     // -_
@@ -227,9 +231,9 @@ hterm.Keyboard.KeyMap.prototype.reset = function() {
       );
     } else {
       // All other browsers use these mappings.
-      var keycapMute = 173;   // Mute
-      var keycapVolDn = 174;  // Volume Down
-      var keycapVolUp = 175;  // Volume Up
+      // var keycapMute = 173;   // Mute
+      // var keycapVolDn = 174;  // Volume Down
+      // var keycapVolUp = 175;  // Volume Up
       var keycapSC = 186;     // ;:
       var keycapEP = 187;     // =+
       var keycapMU = 189;     // -_
@@ -239,11 +243,6 @@ hterm.Keyboard.KeyMap.prototype.reset = function() {
   var ESC = '\x1b';
   var CSI = '\x1b[';
   var SS3 = '\x1bO';
-
-  var CANCEL = hterm.Keyboard.KeyActions.CANCEL;
-  var DEFAULT = hterm.Keyboard.KeyActions.DEFAULT;
-  var PASS = hterm.Keyboard.KeyActions.PASS;
-  var STRIP = hterm.Keyboard.KeyActions.STRIP;
 
   this.addKeyDefs(
     // These fields are: [keycode, keycap, normal, control, alt, meta]

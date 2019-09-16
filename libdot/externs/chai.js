@@ -21,6 +21,7 @@ chai.assert = {};
 chai.assert.deepEqual =
 chai.assert.deepStrictEqual =
 chai.assert.equal =
+chai.assert.include =
 chai.assert.isAbove =
 chai.assert.notEqual =
 chai.assert.strictEqual =
