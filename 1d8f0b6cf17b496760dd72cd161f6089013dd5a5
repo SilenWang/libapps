@@ -16,6 +16,24 @@
       "revId": "1d8f0b6cf17b496760dd72cd161f6089013dd5a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85cfa3ec_41ff9737",
+        "filename": "terminal/js/terminal_settings.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-16T20:00:41Z",
+      "side": 1,
+      "message": "I agree that the other format is better, but this is what clang-format gave me, and unless something is really bad, I stick with it.",
+      "parentUuid": "ed45d71d_545a6a60",
+      "revId": "1d8f0b6cf17b496760dd72cd161f6089013dd5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
