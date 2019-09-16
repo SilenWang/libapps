@@ -40,10 +40,13 @@ def src_configure(metadata):
     tc = metadata['toolchain']
     env = os.environ.copy()
     env.update({
-        'SYSTEM': 'nacl',
+        'SYSTEM': tc.chost,
         'RELEASE': '0',
-        'MACHINE': 'le32newlib',
     })
+    if tc.chost == 'nacl':
+        env.update({'MACHINE': 'le32newlib'})
+    else:
+        env.update({'MACHINE': tc.chost.split('-')[0]})
 
     cmd = [
         './config',
