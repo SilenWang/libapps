@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcaf1005_76301b44",
+        "filename": ".pylintrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-17T01:59:45Z",
+      "side": 1,
+      "message": "i opted to disable this as i don\u0027t think it\u0027s useful personally\n\n    if width \u003d\u003d -1:\n        return \u0027x\u0027\n    elif width \u003d\u003d 0:\n        return \u0027X\u0027\n    else:\n        return ch\n\nthis triggers:\nUnnecessary \"elif\" after \"return\" (no-else-return)\n\npylint wants us to write:\n\n    if width \u003d\u003d -1:\n        return \u0027x\u0027\n    if width \u003d\u003d 0:\n        return \u0027X\u0027\n    return ch\n\npersonally i find this harder to read.",
+      "revId": "d81cc7b8abb06273919212b23615a9d9a5cd0d0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35417c34_256af96f",
+        "filename": "hterm/test_data/utf-8.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-17T01:59:45Z",
+      "side": 1,
+      "message": "these triggered:\nAccess to a protected member _pad of a client class (protected-access)",
+      "revId": "d81cc7b8abb06273919212b23615a9d9a5cd0d0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
