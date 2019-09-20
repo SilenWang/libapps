@@ -14,8 +14,9 @@
  * row of a large piece of output to the screen as it wouldn't be performant.
  * But we want the screen reader to read it all out in order.
  *
- * @param {!DivElement} div The div element where the live region should be
+ * @param {!Element} div The div element where the live region should be
  *     added.
+ * @constructor
  */
 hterm.AccessibilityReader = function(div) {
   this.document_ = div.ownerDocument;
@@ -360,9 +361,10 @@ hterm.AccessibilityReader.prototype.announceAction_ =
     // Check that the current row string is shorter than the previous. Also
     // check that the start of the strings (up to the cursor) match.
     if (lib.wc.strWidth(cursorRowString) <=
-        lib.wc.strWidth(this.lastCursorRowString_) &&
-        lib.wc.substr(this.lastCursorRowString_, 0, cursorDeleted) ==
-        lib.wc.substr(cursorRowString, 0, cursorDeleted)) {
+        lib.wc.strWidth(lib.notNull(this.lastCursorRowString_)) &&
+        lib.wc.substr(
+            lib.notNull(this.lastCursorRowString_), 0, cursorDeleted) ==
+            lib.wc.substr(cursorRowString, 0, cursorDeleted)) {
       // Find the length of the current row string ignoring space characters.
       // These may be inserted at the end of the string when deleting characters
       // so they should be ignored.
@@ -375,18 +377,22 @@ hterm.AccessibilityReader.prototype.announceAction_ =
       }
 
       const numCharsDeleted =
-          lib.wc.strWidth(this.lastCursorRowString_) - lengthOfCurrentRow;
+          lib.wc.strWidth(lib.notNull(this.lastCursorRowString_)) -
+          lengthOfCurrentRow;
 
       // Check that the end of the strings match.
       const lengthOfEndOfString = lengthOfCurrentRow - cursorDeleted;
       const endOfLastRowString = lib.wc.substr(
-          this.lastCursorRowString_, cursorDeleted + numCharsDeleted,
+          lib.notNull(this.lastCursorRowString_),
+          cursorDeleted + numCharsDeleted,
           lengthOfEndOfString);
       const endOfCurrentRowString =
           lib.wc.substr(cursorRowString, cursorDeleted, lengthOfEndOfString);
       if (endOfLastRowString == endOfCurrentRowString) {
         const deleted = lib.wc.substr(
-            this.lastCursorRowString_, cursorDeleted, numCharsDeleted);
+            lib.notNull(this.lastCursorRowString_),
+            cursorDeleted,
+            numCharsDeleted);
         if (deleted != '') {
           this.assertiveAnnounce(deleted);
           return true;
