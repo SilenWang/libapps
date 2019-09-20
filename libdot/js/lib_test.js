@@ -24,6 +24,14 @@ window.onerror = function() {
 
 /** Run the test framework once everything is finished. */
 window.onload = function() {
+  // Replace lib.assert with version that will throw errors.
+  lib.assert = function(condition) {
+    if (!condition) {
+      throw new Error('Condition failed');
+    }
+    return condition;
+  };
+
   lib.init(() => {
     mocha.run();
 

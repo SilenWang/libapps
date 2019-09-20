@@ -26,6 +26,14 @@ window.onerror = function() {
 window.onload = function() {
   hterm.defaultStorage = new lib.Storage.Memory();
 
+  // Replace lib.assert with version that will throw errors.
+  lib.assert = function(condition) {
+    if (!condition) {
+      throw new Error('Condition failed');
+    }
+    return condition;
+  };
+
   lib.init(() => {
     mocha.run();
 
