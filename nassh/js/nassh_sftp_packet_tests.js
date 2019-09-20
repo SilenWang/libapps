@@ -23,7 +23,7 @@ it('sftpPacket', () => {
   assert.deepStrictEqual(new Uint8Array([]), new Uint8Array(ret));
   assert.isTrue(packet.eod());
 
-  packet = new nassh.sftp.Packet(lib.codec.stringToCodeUnitArray('abc'));
+  packet = new nassh.sftp.Packet(lib.codec.stringToCodeUnitUint8Array('abc'));
   assert.equal(0, packet.offset_);
   assert.equal(3, packet.getLength());
   assert.equal('abc', packet.toString());
@@ -174,7 +174,7 @@ it('sftpPacketSetData', () => {
   assert.deepStrictEqual(new Uint8Array([0x00]), packet.toByteArray());
 
   // Then another normal string.
-  packet.setData(lib.codec.stringToCodeUnitArray('abcd'));
+  packet.setData(lib.codec.stringToCodeUnitUint8Array('abcd'));
   assert.equal(5, packet.getLength());
   assert.deepStrictEqual(new Uint8Array([0x00, 97, 98, 99, 100]),
                          packet.toByteArray());

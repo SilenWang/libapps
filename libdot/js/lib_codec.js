@@ -15,7 +15,8 @@ lib.codec = {};
  *
  * The input array type may be an Array or a typed Array (e.g. Uint8Array).
  *
- * @param {!Array<number>} array The code units to generate for the string.
+ * @param {(!Uint16Array|!Uint8Array)} array The code units to generate for
+ *     the string.
  * @return {string} A UTF-16 encoded string.
  */
 lib.codec.codeUnitArrayToString = function(array) {
@@ -33,15 +34,32 @@ lib.codec.codeUnitArrayToString = function(array) {
 };
 
 /**
- * Create an array of code units from a UTF-16 encoded string.
+ * Create an array of code units from a UTF-16 encoded string.  Use
+ * stringToCodeUnitUint8Array if you know that the encoding is all single
+ * byte.
  *
  * @param {string} str The string to extract code units from.
- * @param {function(number)=} type The type of the return value.
- * @return {!Array<number>} The array of code units.
+ * @return {!Uint16Array} The array of code units.
  */
-lib.codec.stringToCodeUnitArray = function(str, type=Array) {
+lib.codec.stringToCodeUnitArray = function(str) {
   // Indexing string directly is faster than Array.map.
-  const ret = new type(str.length);
+  const ret = new Uint16Array(str.length);
+  for (let i = 0; i < str.length; ++i) {
+    ret[i] = str.charCodeAt(i);
+  }
+  return ret;
+};
+
+/**
+ * Create a Uint8Array of code units from a string.  Note, the string must
+ * use single byte encoding or you should use stringToCodeUnitArray.
+ *
+ * @param {string} str The string to extract code units from.
+ * @return {!Uint8Array} The array of code units.
+ */
+lib.codec.stringToCodeUnitUint8Array = function(str) {
+  // Indexing string directly is faster than Array.map.
+  const ret = new Uint8Array(str.length);
   for (let i = 0; i < str.length; ++i) {
     ret[i] = str.charCodeAt(i);
   }
