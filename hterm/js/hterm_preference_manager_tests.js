@@ -13,7 +13,7 @@ describe('hterm_preference_manager_tests.js', () => {
 /**
  * Make sure hterm translations are kept in sync with nassh.
  */
-it('pref-messages-sync', () => {
+it('pref-messages-sync', /** @suppress {visibility} */ () => {
   const toMsgId = (id) => id.replace(/-/g, '_').toUpperCase();
   const fromMsgId = (id) => id.replace(/_/g, '-').toLowerCase();
   const helpIdToMsgId = (id) => `PREF_${toMsgId(id)}`;
@@ -23,7 +23,8 @@ it('pref-messages-sync', () => {
   const titleIdToMsgId = (id) => `TITLE_PREF_${toMsgId(id)}`;
 
   // Load the translations database from nassh.
-  const messages = lib.resource.getData('hterm/test/messages');
+  const messages = /** @type {!lib.MessageManager.Messages}  */
+      (lib.resource.getData('hterm/test/messages'));
   hterm.messageManager.addMessages(messages);
 
   // Walk the loaded message ids and check for stale entries.
