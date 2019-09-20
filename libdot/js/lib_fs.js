@@ -24,16 +24,14 @@ lib.fs = {};
  *   invoking a callback passed in to your method.
  *
  * @param {string} msg The message prefix to use in the log.
- * @param {function(?Array<*>)=} opt_callback A function to invoke after
- *     logging.
- * @return {function}
+ * @param {*=} opt_callback A function to invoke after logging.
+ * @return {function(...*)}
  */
 lib.fs.log = function(msg, opt_callback) {
-  return function() {
-    var ary = Array.apply(null, arguments);
-    console.log(msg + ': ' + ary.join(', '));
+  return function(...args) {
+    console.log(msg + ': ' + args.join(', '));
     if (opt_callback)
-      opt_callback.call(null, arguments);
+      opt_callback.apply(null, args);
   };
 };
 
@@ -44,15 +42,14 @@ lib.fs.log = function(msg, opt_callback) {
  * be styled as an error.  See fs.log() for some use cases.
  *
  * @param {string} msg The message prefix to use in the log.
- * @param {function()=} opt_callback A function to invoke after logging.
- * @return {function}
+ * @param {*=} opt_callback A function to invoke after logging.
+ * @return {function(...*)}
  */
 lib.fs.err = function(msg, opt_callback) {
-  return function() {
-    var ary = Array.apply(null, arguments);
-    console.error(msg + ': ' + ary.join(', '), lib.f.getStack());
+  return function(...args) {
+    console.error(msg + ': ' + args.join(', '), lib.f.getStack());
     if (opt_callback)
-      opt_callback.call(null, arguments);
+      opt_callback.apply(null, args);
   };
 };
 
@@ -161,7 +158,7 @@ lib.fs.removeFile = function(root, path, opt_onSuccess, opt_onError) {
  * @param {!DirectoryEntry} root The directory to consider as the root of the
  *     path.
  * @param {string} path The path of the target file, relative to root.
- * @return {!Promise(!Array<!FileSystemEntry>)} All the entries in the
+ * @return {!Promise<!Array<!FileSystemEntry>>} All the entries in the
  *     directory.
  */
 lib.fs.readDirectory = function(root, path) {
@@ -244,6 +241,8 @@ lib.fs.getOrCreateDirectory = function(root, path, onSuccess, opt_onError) {
  * A Promise API around the FileReader API.
  *
  * The FileReader API is old, so wrap its callbacks with a Promise.
+ *
+ * @constructor
  */
 lib.fs.FileReader = function() {
 };
