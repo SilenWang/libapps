@@ -8,6 +8,7 @@
 
 from __future__ import print_function
 
+import glob
 import importlib.machinery
 import logging
 import logging.handlers
@@ -27,6 +28,18 @@ assert (sys.version_info.major, sys.version_info.minor) >= (3, 5), (
 BIN_DIR = os.path.dirname(os.path.realpath(__file__))
 DIR = os.path.dirname(BIN_DIR)
 LIBAPPS_DIR = os.path.dirname(DIR)
+
+
+def jsfiles(exclude_tests=False):
+    """List of paths to lint."""
+    # All files in js/*.js excluding generated files.
+    # Sort to ensure lib.js comes before lib_array.js, etc.
+    exclude = glob.glob(os.path.join(DIR, 'js/libdot.*'))
+    if exclude_tests:
+        exclude += glob.glob(os.path.join(DIR, 'js/*test*.js'))
+    return sorted(os.path.relpath(x, os.getcwd())
+                  for x in glob.glob(os.path.join(DIR, 'js/*.js'))
+                  if x not in exclude)
 
 
 def setup_logging(debug=False):
