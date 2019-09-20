@@ -24,6 +24,14 @@ window.onerror = function() {
 
 /** Run the test framework once everything is finished. */
 window.onload = function() {
+  // Replace lib.notNull with version that will throw errors.
+  lib.notNull = function(value) {
+    if (!value) {
+      throw new Error('Unexpected null value found');
+    }
+    return value;
+  };
+
   lib.init(() => {
     mocha.run();
 

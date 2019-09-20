@@ -26,6 +26,14 @@ window.onerror = function() {
 window.onload = function() {
   hterm.defaultStorage = new lib.Storage.Memory();
 
+  // Replace lib.notNull with version that will throw errors.
+  lib.notNull = function(value) {
+    if (value === null) {
+      throw new Error('Unexpected null value found');
+    }
+    return value;
+  };
+
   lib.init(() => {
     mocha.run();
 
