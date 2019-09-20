@@ -14,15 +14,13 @@ describe('lib_codec_tests.js', () => {
  * Test code unit array conversions to strings.
  */
 it('codeUnitArrayToString', () => {
-  // Check default Array handling.
-  assert.equal('asdf', lib.codec.codeUnitArrayToString([97, 115, 100, 102]));
-
   // Check typed array handling.
   const u8 = new Uint8Array([97, 115, 100, 102]);
   assert.equal('asdf', lib.codec.codeUnitArrayToString(u8));
 
   // Check UTF-16 pairs.
-  assert.equal('\u{1fadc}', lib.codec.codeUnitArrayToString([55358, 57052]));
+  const u16 = new Uint16Array([55358, 57052]);
+  assert.equal('\u{1fadc}', lib.codec.codeUnitArrayToString(u16));
 });
 
 /**
@@ -31,19 +29,23 @@ it('codeUnitArrayToString', () => {
 it('stringToCodeUnitArray', () => {
   let ret;
 
-  // Check default Array handling.
+  // Check default Uint16Array handling with single byte values.
   ret = lib.codec.stringToCodeUnitArray('asdf');
-  assert.deepStrictEqual([97, 115, 100, 102], ret);
-  assert.isTrue(Array.isArray(ret));
-
-  // Check typed array handling.
-  ret = lib.codec.stringToCodeUnitArray('asdf', Uint8Array);
-  assert.deepStrictEqual(new Uint8Array([97, 115, 100, 102]), ret);
-  assert.isTrue(ArrayBuffer.isView(ret));
-
+  assert.deepStrictEqual(new Uint16Array([97, 115, 100, 102]), ret);
   // Check UTF-16 pairs.
   assert.deepStrictEqual(
-      [55358, 57052], lib.codec.stringToCodeUnitArray('\u{1fadc}'));
+      new Uint16Array([55358, 57052]),
+      lib.codec.stringToCodeUnitArray('\u{1fadc}'));
+
+  // Check Uint8Array handling.
+  ret = lib.codec.stringToCodeUnitUint8Array('asdf');
+  assert.deepStrictEqual(new Uint8Array([97, 115, 100, 102]), ret);
+  assert.isTrue(ArrayBuffer.isView(ret));
+  // UTF-16 pairs will be invalid - this is expected.
+  assert.deepStrictEqual(
+      new Uint8Array([62, 220]),
+      lib.codec.stringToCodeUnitUint8Array('\u{1fadc}'));
+
 });
 
 });
