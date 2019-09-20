@@ -10,6 +10,8 @@
 
 /**
  * Manage the context menu usually shown when right clicking.
+ *
+ * @constructor
  */
 hterm.ContextMenu = function() {
   // The document that contains this context menu.
@@ -87,7 +89,7 @@ hterm.ContextMenu.prototype.regenerate_ = function() {
  *
  * This resets all existing menu entries.
  *
- * @param {!Array<!Array<string, function(!Event)>>} items The menu entries.
+ * @param {!Array<!Array<*>>} items The menu entries.
  */
 hterm.ContextMenu.prototype.setItems = function(items) {
   this.menu_ = items;
@@ -121,7 +123,7 @@ hterm.ContextMenu.prototype.show = function(e, terminal) {
 
   this.element_.style.top = `${e.clientY}px`;
   this.element_.style.left = `${e.clientX}px`;
-  const docSize = hterm.getClientSize(this.document_.body);
+  const docSize = hterm.getClientSize(lib.notNull(this.document_.body));
 
   this.element_.style.display = 'block';
 

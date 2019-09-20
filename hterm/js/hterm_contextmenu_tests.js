@@ -17,7 +17,7 @@ it('contextmenu-stub', () => {
   const menu = new hterm.ContextMenu();
 
   // Show/hide this stub menu.  It should be fine.
-  menu.show();
+  menu.show(/** @type {!Event} */ ({clientX: 0, clientY: 0}));
   menu.hide();
 });
 
@@ -33,7 +33,7 @@ it('contextmenu-simple', () => {
   menu.setItems([['Foo', () => {}]]);
 
   // Show/hide this menu.
-  menu.show({clientX: 0, clientY: 0});
+  menu.show(/** @type {!Event} */ ({clientX: 0, clientY: 0}));
   menu.hide();
 });
 
@@ -52,7 +52,7 @@ it('contextmenu-separator', () => {
   assert.equal('separator', menu.element_.firstElementChild.className);
 
   // Show/hide this menu.
-  menu.show({clientX: 0, clientY: 0});
+  menu.show(/** @type {!Event} */ ({clientX: 0, clientY: 0}));
   menu.hide();
 });
 
