@@ -4,7 +4,12 @@
 
 'use strict';
 
-const lib = {};
+/**
+ * 'lib' is also defined in lib_wc.js externs.
+ *
+ * @suppress {duplicate}
+ */
+var lib = {};
 
 // Export for node environments.
 if (typeof exports !== 'undefined') {
