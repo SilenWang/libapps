@@ -39,8 +39,7 @@ it('getMessage', () => {
  */
 it('replaceReferences', () => {
   // Empty substitutions.
-  assert.equal('foba', lib.i18n.replaceReferences('fo$1ba', null));
-  assert.equal('foba', lib.i18n.replaceReferences('fo$1ba', undefined));
+  assert.equal('foba', lib.i18n.replaceReferences('fo$1ba'));
   assert.equal('foba', lib.i18n.replaceReferences('fo$1ba', []));
 
   // Too few substitutions.
