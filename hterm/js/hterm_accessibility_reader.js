@@ -14,8 +14,9 @@
  * row of a large piece of output to the screen as it wouldn't be performant.
  * But we want the screen reader to read it all out in order.
  *
- * @param {!DivElement} div The div element where the live region should be
+ * @param {!Element} div The div element where the live region should be
  *     added.
+ * @constructor
  */
 hterm.AccessibilityReader = function(div) {
   this.document_ = div.ownerDocument;
@@ -323,8 +324,11 @@ hterm.AccessibilityReader.prototype.announceAction_ =
     return false;
   }
 
+  // Local non-null this.lastCursorRowString_ for js compiler.
+  const lastCursorRowString = lib.notNull(this.lastCursorRowString_);
+
   // The case when the row of text hasn't changed at all.
-  if (this.lastCursorRowString_ == cursorRowString) {
+  if (lastCursorRowString == cursorRowString) {
     // Moving the cursor along the line. We check that no significant changes
     // have been queued. If they have, it may not just be a cursor movement and
     // it may be better to read those out.
@@ -334,14 +338,14 @@ hterm.AccessibilityReader.prototype.announceAction_ =
       const start = Math.min(this.lastCursorColumn_, cursorColumn);
       const len = Math.abs(cursorColumn - this.lastCursorColumn_);
       this.assertiveAnnounce(
-          lib.wc.substr(this.lastCursorRowString_, start, len));
+          lib.wc.substr(lastCursorRowString, start, len));
       return true;
     }
     return false;
   }
 
   // The case when the row of text has changed.
-  if (this.lastCursorRowString_ != cursorRowString) {
+  if (lastCursorRowString != cursorRowString) {
     // Spacebar. We manually announce this character since the screen reader may
     // not announce the whitespace in a live region.
     if (this.lastCursorColumn_ + 1 == cursorColumn) {
@@ -360,8 +364,8 @@ hterm.AccessibilityReader.prototype.announceAction_ =
     // Check that the current row string is shorter than the previous. Also
     // check that the start of the strings (up to the cursor) match.
     if (lib.wc.strWidth(cursorRowString) <=
-        lib.wc.strWidth(this.lastCursorRowString_) &&
-        lib.wc.substr(this.lastCursorRowString_, 0, cursorDeleted) ==
+        lib.wc.strWidth(lastCursorRowString) &&
+        lib.wc.substr(lastCursorRowString, 0, cursorDeleted) ==
         lib.wc.substr(cursorRowString, 0, cursorDeleted)) {
       // Find the length of the current row string ignoring space characters.
       // These may be inserted at the end of the string when deleting characters
@@ -375,18 +379,18 @@ hterm.AccessibilityReader.prototype.announceAction_ =
       }
 
       const numCharsDeleted =
-          lib.wc.strWidth(this.lastCursorRowString_) - lengthOfCurrentRow;
+          lib.wc.strWidth(lastCursorRowString) - lengthOfCurrentRow;
 
       // Check that the end of the strings match.
       const lengthOfEndOfString = lengthOfCurrentRow - cursorDeleted;
       const endOfLastRowString = lib.wc.substr(
-          this.lastCursorRowString_, cursorDeleted + numCharsDeleted,
+          lastCursorRowString,  cursorDeleted + numCharsDeleted,
           lengthOfEndOfString);
       const endOfCurrentRowString =
           lib.wc.substr(cursorRowString, cursorDeleted, lengthOfEndOfString);
       if (endOfLastRowString == endOfCurrentRowString) {
         const deleted = lib.wc.substr(
-            this.lastCursorRowString_, cursorDeleted, numCharsDeleted);
+            lastCursorRowString, cursorDeleted, numCharsDeleted);
         if (deleted != '') {
           this.assertiveAnnounce(deleted);
           return true;
