@@ -226,13 +226,17 @@ def run_closure(opts, extra_args=()):
 
     comments_path = kokoro_comments_path(opts.gerrit_comments_file, 'closure')
 
+    externs = []
+    for extern in glob.glob(os.path.join(libdot.DIR, 'externs', '*.js')):
+        externs += ['--externs', os.path.relpath(extern, os.getcwd())]
+
     # TODO(crbug.com/998928): Update checks beyond just 'lintChecks'.
     # E.g. --jscomp_error=*.
     cmd = [
         os.path.join(libdot.BIN_DIR, 'closure-compiler'),
         '--checks-only',
         '--language_in=ECMASCRIPT_2018',
-    ] + list(extra_args)
+    ] + externs + list(extra_args)
     result = libdot.run(cmd + opts.paths, check=False)
     if result.returncode:
         ret = False
