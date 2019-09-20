@@ -8,6 +8,7 @@
  * window.localStorage based class with an async interface that is
  * interchangeable with other lib.Storage.* implementations.
  *
+ * @implements {lib.Storage}
  * @constructor
  */
 lib.Storage.Local = function() {
@@ -79,7 +80,7 @@ lib.Storage.Local.prototype.clear = function(opt_callback) {
  * Return the current value of a storage item.
  *
  * @param {string} key The key to look up.
- * @param {function(*) callback The function to invoke when the value has
+ * @param {function(*)} callback The function to invoke when the value has
  *     been retrieved.
  */
 lib.Storage.Local.prototype.getItem = function(key, callback) {
@@ -99,12 +100,19 @@ lib.Storage.Local.prototype.getItem = function(key, callback) {
 /**
  * Fetch the values of multiple storage items.
  *
- * @param {!Array<string>} keys The keys to look up.
- * @param {function(!Object) callback The function to invoke when the values
+ * @param {?Array<string>} keys The keys to look up.  Pass null for all keys.
+ * @param {function(!Object)} callback The function to invoke when the values
  *     have been retrieved.
+ * @override
  */
 lib.Storage.Local.prototype.getItems = function(keys, callback) {
   var rv = {};
+  if (!keys) {
+    keys = [];
+    for (let i = 0; i < this.storage_.length; i++) {
+      keys.push(this.storage_.key(i));
+    }
+  }
 
   for (var i = keys.length - 1; i >= 0; i--) {
     var key = keys[i];
