@@ -6,13 +6,14 @@
 
 /**
  * @fileoverview Polyfills for ES2016+ features we want to use.
+ * @suppress {duplicate}  This file redefines many functions.
  */
 
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/padStart
 if (!String.prototype.padStart) {
   /**
    * @param {number} targetLength
-   * @param {string} padString
+   * @param {string=} padString
    * @return {string}
    */
   String.prototype.padStart = function(targetLength, padString) {
@@ -36,7 +37,7 @@ if (!String.prototype.padStart) {
 if (!String.prototype.padEnd) {
   /**
    * @param {number} targetLength
-   * @param {string} padString
+   * @param {string=} padString
    * @return {string}
    */
   String.prototype.padEnd = function(targetLength, padString) {
@@ -78,7 +79,7 @@ if (!Object.values || !Object.entries) {
   if (!Object.entries) {
     /**
      * @param {!Object} O
-     * @return {!Array}
+     * @return {!Array<!Array<string>>}
      */
     Object.entries = function entries(O) {
       return reduce(Reflect.ownKeys(O), (e, k) => concat(e,
@@ -92,8 +93,8 @@ if (!Object.values || !Object.entries) {
 if (typeof Promise.prototype.finally !== 'function') {
   /**
    * @param {!Object} O
-   * @param {function()} defaultConstructor
-   * @return {function()}
+   * @param {!Function} defaultConstructor
+   * @return {!Function}
    */
   const speciesConstructor = function(O, defaultConstructor) {
     if (!O || (typeof O !== 'object' && typeof O !== 'function')) {
