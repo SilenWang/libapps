@@ -9,6 +9,7 @@
  * other lib.Storage.* implementations.
  *
  * @constructor
+ * @implements {lib.Storage}
  */
 lib.Storage.Memory = function() {
   this.observers_ = [];
@@ -84,12 +85,16 @@ lib.Storage.Memory.prototype.getItem = function(key, callback) {
 /**
  * Fetch the values of multiple storage items.
  *
- * @param {!Array<string>} keys The keys to look up.
+ * @param {?Array<string>} keys The keys to look up.  Pass null for all keys.
  * @param {function(!Object)} callback The function to invoke when the values
  *     have been retrieved.
+ * @override
  */
 lib.Storage.Memory.prototype.getItems = function(keys, callback) {
   var rv = {};
+  if (!keys) {
+    keys = Object.keys(this.storage_);
+  }
 
   for (var i = keys.length - 1; i >= 0; i--) {
     var key = keys[i];

@@ -7,5 +7,16 @@
 /**
  * Namespace for implementations of persistent, possibly cloud-backed
  * storage.
+ *
+ * @interface
  */
-lib.Storage = {};
+lib.Storage = function() {};
+
+/**
+ * Fetch the values of multiple storage items.
+ *
+ * @param {?Array<string>} keys The keys to look up.  Pass null for all keys.
+ * @param {function(!Object)} callback The function to invoke when the values
+ *     have been retrieved.
+ */
+lib.Storage.prototype.getItems = function(keys, callback) {};

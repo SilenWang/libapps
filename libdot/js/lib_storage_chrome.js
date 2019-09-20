@@ -9,6 +9,7 @@
  * with other lib.Storage.* implementations.
  *
  * @param {!StorageArea} storage
+ * @implements {lib.Storage}
  * @constructor
  */
 lib.Storage.Chrome = function(storage) {
@@ -21,7 +22,7 @@ lib.Storage.Chrome = function(storage) {
 /**
  * Called by the storage implementation when the storage is modified.
  *
- * @param {!Array} changes
+ * @param {!Array<*>} changes
  * @param {string} areaname
  */
 lib.Storage.Chrome.prototype.onChanged_ = function(changes, areaname) {
@@ -80,11 +81,11 @@ lib.Storage.Chrome.prototype.getItem = function(key, callback) {
 /**
  * Fetch the values of multiple storage items.
  *
- * @param {!Array<string>} keys The keys to look up.
- * @param {function(!Object) callback The function to invoke when the values
+ * @param {?Array<string>} keys The keys to look up.  Pass null for all keys.
+ * @param {function(!Object)} callback The function to invoke when the values
  *     have been retrieved.
+ * @override
  */
-
 lib.Storage.Chrome.prototype.getItems = function(keys, callback) {
   this.storage_.get(keys, callback);
 };
