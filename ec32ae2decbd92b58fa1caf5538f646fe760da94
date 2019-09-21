@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c96c2130_a2972c29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-21T07:02:17Z",
+      "side": 1,
+      "message": "Updated explanation to be (hopefully) better.  The use of this pattern is common in chromium JS code.",
+      "parentUuid": "b1501082_6a635ea7",
+      "revId": "ec32ae2decbd92b58fa1caf5538f646fe760da94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a558addc_8e793176",
         "filename": "libdot/js/lib.js",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "8f713b4a_ae20c1b9",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-21T07:02:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a558addc_8e793176",
+      "revId": "ec32ae2decbd92b58fa1caf5538f646fe760da94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6cf721cc_05d71b24",
         "filename": "libdot/js/lib.js",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2019-09-21T04:53:18Z",
       "side": 1,
       "message": "lets follow the API naming of chai since we use it everywhere else.  lib.isNotNull.",
+      "revId": "ec32ae2decbd92b58fa1caf5538f646fe760da94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "395e214f_1aeb4e8a",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-21T07:02:17Z",
+      "side": 1,
+      "message": "I can change this if you really want, given that this function returns the parameter passed in.  I would expect isNotNull to always return a boolean.",
+      "parentUuid": "6cf721cc_05d71b24",
       "revId": "ec32ae2decbd92b58fa1caf5538f646fe760da94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
