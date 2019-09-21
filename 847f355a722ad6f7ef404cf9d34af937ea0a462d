@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "de42224b_a8f5c234",
+        "filename": "hterm/bin/hterm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-21T07:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7886309_336e92bc",
+      "revId": "847f355a722ad6f7ef404cf9d34af937ea0a462d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2c7a5b8_e3800471",
         "filename": "hterm/bin/lint",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "8a497a5c_9bbed1aa",
+        "filename": "hterm/bin/lint",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-21T07:46:06Z",
+      "side": 1,
+      "message": "This is intentional to lint both together when running hterm since the JS compiler requires either fully annotated externs, or the actual code.  Since we have the actual code available, I think it is preferable to use it.\n\nMy intention is for nassh to include libdot and hterm.  And for terminal to also include libdot and hterm.\n\nduplicated/wasted work: The extra cpu cycles are not much\n\nduplicated warnings: We can soon safely assume that the codebase will have no warnings before submitting a CL, so any new warnings will only be due to code in the CL.",
+      "parentUuid": "a2c7a5b8_e3800471",
+      "revId": "847f355a722ad6f7ef404cf9d34af937ea0a462d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "174b310f_a6d9ce57",
         "filename": "libdot/bin/libdot.py",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "847f355a722ad6f7ef404cf9d34af937ea0a462d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76065a99_d749bdf3",
+        "filename": "libdot/bin/libdot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-21T07:46:06Z",
+      "side": 1,
+      "message": "I usually set up CLs as a stack, but right now I have 44 different CLs with various relationships and it isn\u0027t possible to have the exact dependency graph for each that I want, so I\u0027ve made them all independent.  I will be sure to rebase before submitting this.\n\ncrrev.com/c/1809282 is the final state I am working to.",
+      "parentUuid": "174b310f_a6d9ce57",
+      "revId": "847f355a722ad6f7ef404cf9d34af937ea0a462d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
