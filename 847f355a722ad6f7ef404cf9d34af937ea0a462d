@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "35d92e94_a6b344ac",
+        "filename": "hterm/bin/lint",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-21T21:05:03Z",
+      "side": 1,
+      "message": "I thought about this a bit more, and I think I understand your point better now about duplicate warnings.  I\u0027ll rework this so that eslint and closure-compiler can take different sets of files.",
+      "parentUuid": "8a497a5c_9bbed1aa",
+      "revId": "847f355a722ad6f7ef404cf9d34af937ea0a462d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "174b310f_a6d9ce57",
         "filename": "libdot/bin/libdot.py",
         "patchSetId": 2
