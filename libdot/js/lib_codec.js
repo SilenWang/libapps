@@ -49,3 +49,19 @@ lib.codec.stringToCodeUnitArray = function(
   }
   return ret;
 };
+
+/**
+ * Create a Uint8Array of code units from a string.  Note, the string must
+ * use single byte encoding or you should use stringToCodeUnitArray.
+ *
+ * @param {string} str The string to extract code units from.
+ * @return {!Uint8Array} The array of code units.
+ */
+lib.codec.stringToCodeUnitUint8Array = function(str) {
+  // Indexing string directly is faster than Array.map.
+  const ret = new Uint8Array(str.length);
+  for (let i = 0; i < str.length; ++i) {
+    ret[i] = str.charCodeAt(i);
+  }
+  return ret;
+};
