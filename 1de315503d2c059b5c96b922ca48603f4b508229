@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bc9e510_271e873b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-21T04:45:00Z",
+      "side": 1,
+      "message": "did you want to list a Bug: here ?  you do with the others.",
+      "revId": "1de315503d2c059b5c96b922ca48603f4b508229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38322737_b5fa8177",
+        "filename": "libdot/bin/libdot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-21T04:45:00Z",
+      "side": 1,
+      "message": "if this is only for linting, shouldn\u0027t it stay in the lint module ?",
+      "revId": "1de315503d2c059b5c96b922ca48603f4b508229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b2ae82d_baf75f2a",
+        "filename": "libdot/bin/libdot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-21T04:45:00Z",
+      "side": 1,
+      "message": "this isn\u0027t equiv to what was in the linter before.  it was excluding libdot.* so it\u0027ll ignore libdot.min.js too.",
+      "revId": "1de315503d2c059b5c96b922ca48603f4b508229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
