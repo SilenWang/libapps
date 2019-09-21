@@ -104,6 +104,24 @@
       "revId": "ec32ae2decbd92b58fa1caf5538f646fe760da94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c80259d6_43ddec33",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-21T17:34:50Z",
+      "side": 1,
+      "message": "i thought you were going to use it as an assert statement, not as a wrapper.  if it\u0027s just a wrapper, that\u0027s fine.  e.g. foo \u003d lib.notNull(foo).",
+      "parentUuid": "395e214f_1aeb4e8a",
+      "revId": "ec32ae2decbd92b58fa1caf5538f646fe760da94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
