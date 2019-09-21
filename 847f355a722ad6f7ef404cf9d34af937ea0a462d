@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7886309_336e92bc",
+        "filename": "hterm/bin/hterm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-21T04:45:05Z",
+      "side": 1,
+      "message": "two blank lines",
+      "revId": "847f355a722ad6f7ef404cf9d34af937ea0a462d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2c7a5b8_e3800471",
+        "filename": "hterm/bin/lint",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-21T04:45:05Z",
+      "side": 1,
+      "message": "this is making hterm\u0027s linter lint both libdot\u0027s files \u0026 hterm\u0027s files.  that\u0027s going to be duplicated/wasted work.  when kokoro uploads comments, it\u0027s going to generate duplicate warnings when there are errors in libdot.",
+      "revId": "847f355a722ad6f7ef404cf9d34af937ea0a462d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "174b310f_a6d9ce57",
+        "filename": "libdot/bin/libdot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-21T04:45:05Z",
+      "side": 1,
+      "message": "this is duplicating CL:1816036 ... seems like you meant to upload them as a stack ...",
+      "revId": "847f355a722ad6f7ef404cf9d34af937ea0a462d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
