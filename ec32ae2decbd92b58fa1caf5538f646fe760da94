@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1501082_6a635ea7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-21T04:53:18Z",
+      "side": 1,
+      "message": "this should explain why we want this in the first place.  by itself, it doesn\u0027t seem useful, and it\u0027s not obvious why we\u0027d want it.",
+      "revId": "ec32ae2decbd92b58fa1caf5538f646fe760da94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a558addc_8e793176",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-21T04:53:18Z",
+      "side": 1,
+      "message": "seems like we could implement this without forcing all callers to monkey patch it themselves.\n\n if (window.chai) {\n   lib.assert \u003d chai.assert;\n } else {\n   lib.assert \u003d function(condition) {};\n }",
+      "revId": "ec32ae2decbd92b58fa1caf5538f646fe760da94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cf721cc_05d71b24",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-21T04:53:18Z",
+      "side": 1,
+      "message": "lets follow the API naming of chai since we use it everywhere else.  lib.isNotNull.",
+      "revId": "ec32ae2decbd92b58fa1caf5538f646fe760da94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
