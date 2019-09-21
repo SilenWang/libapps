@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c184e878_530044f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-21T07:38:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bc9e510_271e873b",
+      "revId": "1de315503d2c059b5c96b922ca48603f4b508229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38322737_b5fa8177",
         "filename": "libdot/bin/libdot.py",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "bc9946f8_f2fdf506",
+        "filename": "libdot/bin/libdot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-21T07:38:23Z",
+      "side": 1,
+      "message": "I want it accessible for hterm.",
+      "parentUuid": "38322737_b5fa8177",
+      "revId": "1de315503d2c059b5c96b922ca48603f4b508229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b2ae82d_baf75f2a",
         "filename": "libdot/bin/libdot.py",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "1de315503d2c059b5c96b922ca48603f4b508229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bce0284f_f055c2ba",
+        "filename": "libdot/bin/libdot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-21T07:38:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b2ae82d_baf75f2a",
+      "revId": "1de315503d2c059b5c96b922ca48603f4b508229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
