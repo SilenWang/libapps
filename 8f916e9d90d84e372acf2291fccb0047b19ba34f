@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7216cc84_5b45178f",
+        "filename": "libdot/js/lib_codec.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-22T09:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05b45f4a_9b5ecb3e",
+      "revId": "8f916e9d90d84e372acf2291fccb0047b19ba34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "762721f4_7867cd88",
         "filename": "libdot/js/lib_codec_tests.js",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "8f916e9d90d84e372acf2291fccb0047b19ba34f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0f8d759_7f5ec811",
+        "filename": "libdot/js/lib_codec_tests.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-22T09:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "762721f4_7867cd88",
+      "revId": "8f916e9d90d84e372acf2291fccb0047b19ba34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
