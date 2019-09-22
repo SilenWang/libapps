@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05b45f4a_9b5ecb3e",
+        "filename": "libdot/js/lib_codec.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-22T04:44:11Z",
+      "side": 1,
+      "message": "are the parens necessary here ?  we haven\u0027t done it in other places.",
+      "revId": "8f916e9d90d84e372acf2291fccb0047b19ba34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "762721f4_7867cd88",
+        "filename": "libdot/js/lib_codec_tests.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-22T04:44:11Z",
+      "side": 1,
+      "message": "const",
+      "revId": "8f916e9d90d84e372acf2291fccb0047b19ba34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
