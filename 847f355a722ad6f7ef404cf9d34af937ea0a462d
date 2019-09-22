@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "cab68c73_19e02224",
+        "filename": "hterm/bin/lint",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-22T01:12:28Z",
+      "side": 1,
+      "message": "Updated now to have an extra \u0027closure_deps\u0027 field.  This takes extra files that do not run in eslint, but do run in closure compiler.",
+      "parentUuid": "35d92e94_a6b344ac",
+      "revId": "847f355a722ad6f7ef404cf9d34af937ea0a462d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "174b310f_a6d9ce57",
         "filename": "libdot/bin/libdot.py",
         "patchSetId": 2
