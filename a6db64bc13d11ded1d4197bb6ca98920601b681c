@@ -34,6 +34,24 @@
       "revId": "a6db64bc13d11ded1d4197bb6ca98920601b681c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1be211c7_d9a00a25",
+        "filename": "libdot/js/lib_storage.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T19:21:43Z",
+      "side": 1,
+      "message": "i just looked at the existing implementations in libdot/js/lib_storage_*.js\n\nas for callers, look at libdot/js/lib_preference_manager.js.  it takes these storage objects \u0026 assigns to this.storage \u0026 then calls a bunch of these methods on that state.",
+      "parentUuid": "124fc41e_4abb8b9c",
+      "revId": "a6db64bc13d11ded1d4197bb6ca98920601b681c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
