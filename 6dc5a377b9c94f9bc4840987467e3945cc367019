@@ -16,6 +16,24 @@
       "revId": "6dc5a377b9c94f9bc4840987467e3945cc367019",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "283ed324_f523372f",
+        "filename": "libdot/js/lib_polyfill.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T23:45:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8af9b258_96459fda",
+      "revId": "6dc5a377b9c94f9bc4840987467e3945cc367019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
