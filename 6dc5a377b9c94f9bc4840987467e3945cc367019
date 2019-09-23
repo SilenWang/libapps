@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8af9b258_96459fda",
+        "filename": "libdot/js/lib_polyfill.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T21:52:16Z",
+      "side": 1,
+      "message": "can we start a lib.polyfill \u003d {} namespace for these ?",
+      "revId": "6dc5a377b9c94f9bc4840987467e3945cc367019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
