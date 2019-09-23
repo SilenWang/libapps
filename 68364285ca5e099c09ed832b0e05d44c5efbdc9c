@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d490370_5ffb72f9",
+        "filename": "libdot/js/lib_resource.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T06:25:30Z",
+      "side": 1,
+      "message": "the description here is a bit redundant now that we have a type.  could just change it to \"The matching resource if it exists.\" or something.",
+      "revId": "68364285ca5e099c09ed832b0e05d44c5efbdc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
