@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "88d90a41_4e8140d3",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T23:20:52Z",
+      "side": 1,
+      "message": "Good point.  I prefer to got back to the previous patchset then.",
+      "parentUuid": "a6d5f9ab_23f5dcb3",
+      "revId": "442da78f67de315a5dc6fe2516626939a7e94b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06857d43_0a440b37",
         "filename": "libdot/js/lib.js",
         "patchSetId": 2
