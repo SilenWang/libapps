@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5919e8d_14bce12d",
+        "filename": "libdot/js/lib_credential_cache.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T19:17:29Z",
+      "side": 1,
+      "message": "is the issue here that closure doesn\u0027t have annotations for the web platform ?  if we\u0027re going to responsible for typing the return values of all web calls like this, it\u0027s going to get buggy.\n\nif closure doesn\u0027t support this already, would externs fix it ?\n\nor is it a matter of async messing things up ?",
+      "revId": "bcda6779844550c449ae6c75eb9e4196deb66042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
