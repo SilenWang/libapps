@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2ab12bce_de6521a7",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T11:20:08Z",
+      "side": 1,
+      "message": "I can declare a local variable.",
+      "parentUuid": "dd9d5332_00a46daf",
+      "revId": "442da78f67de315a5dc6fe2516626939a7e94b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06857d43_0a440b37",
         "filename": "libdot/js/lib.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "442da78f67de315a5dc6fe2516626939a7e94b2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eab3d076_8455dfe4",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T11:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06857d43_0a440b37",
+      "revId": "442da78f67de315a5dc6fe2516626939a7e94b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
