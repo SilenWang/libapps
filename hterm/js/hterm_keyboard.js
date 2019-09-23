@@ -176,7 +176,7 @@ hterm.Keyboard = function(terminal) {
  * Special handling for keyCodes in a keyboard layout.
  *
  * @enum {symbol}
- * @const
+ * @constant
  */
 hterm.Keyboard.KeyActions = {
   /**

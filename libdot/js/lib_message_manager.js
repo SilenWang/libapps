@@ -32,7 +32,7 @@ lib.MessageManager = function(languages, useCrlf = false) {
 
   /**
    * @private {!Object<string, string>}
-   * @const
+   * @constant
    */
   this.messages_ = {};
 };

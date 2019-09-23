@@ -33,7 +33,7 @@ nassh.agent.Backend = function(userIO) {
  * relay options and must not match the regexp /^[a-z]{32}$/.
  *
  * @readonly
- * @const {string}
+ * @constant {string}
  */
 nassh.agent.Backend.prototype.BACKEND_ID = 'stub';
 
@@ -41,7 +41,7 @@ nassh.agent.Backend.prototype.BACKEND_ID = 'stub';
  *  Generic response for request types that are not implemented.
  *
  * @readonly
- * @const {!Error}
+ * @constant {!Error}
  */
 nassh.agent.Backend.ERR_NOT_IMPLEMENTED = new Error('not implemented');
 

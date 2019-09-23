@@ -16,7 +16,7 @@ nassh.External.COMMANDS = {};
 
 /**
  * Root dir for all files to be written under.
- * @const
+ * @constant
  */
 nassh.External.ROOT_DIR = '/external';
 
