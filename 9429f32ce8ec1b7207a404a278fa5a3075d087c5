@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f7ddf31_0fb045a8",
+        "filename": "libdot/js/lib_i18n_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T06:26:53Z",
+      "side": 1,
+      "message": "you changed the jsdoc to all null, so why change the test ?",
+      "revId": "9429f32ce8ec1b7207a404a278fa5a3075d087c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
