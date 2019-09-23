@@ -16,6 +16,24 @@
       "revId": "c4a29fa815424daf38feb89be10ad96f4600fbd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf8d682c_a3d85a11",
+        "filename": "libdot/js/test_node.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T11:01:55Z",
+      "side": 1,
+      "message": "It is tricky to defind jsdom in the externs and also in code.\n\nBoth have to be \u0027var\u0027 rather than \u0027const\u0027, and a \u0027@suppress {duplicate}\u0027 is required for the second occurrence.  Changed to use var.",
+      "parentUuid": "feae6a88_068a16ee",
+      "revId": "c4a29fa815424daf38feb89be10ad96f4600fbd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
