@@ -16,6 +16,24 @@
       "revId": "a6db64bc13d11ded1d4197bb6ca98920601b681c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "124fc41e_4abb8b9c",
+        "filename": "libdot/js/lib_storage.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T06:27:10Z",
+      "side": 1,
+      "message": "Where are these called from?  The closure compiler is not detecting these calls.",
+      "parentUuid": "469bfb9f_335d2f97",
+      "revId": "a6db64bc13d11ded1d4197bb6ca98920601b681c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
