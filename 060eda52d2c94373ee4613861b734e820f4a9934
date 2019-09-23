@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c8031b27_0f2168c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T11:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbb76122_3cb4b44f",
+      "revId": "060eda52d2c94373ee4613861b734e820f4a9934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82293600_29ef614a",
         "filename": "hterm/js/hterm_preference_manager.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "060eda52d2c94373ee4613861b734e820f4a9934",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a81f0a88_df28af67",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T11:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82293600_29ef614a",
+      "revId": "060eda52d2c94373ee4613861b734e820f4a9934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c692e77c_fad68469",
+        "filename": "hterm/js/hterm_preference_manager_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T11:11:35Z",
+      "side": 1,
+      "message": "This function accesses a private field hterm.messageManager.messages_.  Updated suppress comment block to call this out.",
+      "parentUuid": "c8a39dd8_74e8d5a2",
+      "revId": "060eda52d2c94373ee4613861b734e820f4a9934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55020450_c5af87c3",
         "filename": "hterm/js/hterm_preference_manager_tests.js",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "060eda52d2c94373ee4613861b734e820f4a9934",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd6bebd4_2ba4eccf",
+        "filename": "hterm/js/hterm_preference_manager_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T11:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55020450_c5af87c3",
+      "revId": "060eda52d2c94373ee4613861b734e820f4a9934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
