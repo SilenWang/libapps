@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbb76122_3cb4b44f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T06:35:45Z",
+      "side": 1,
+      "message": "the commit message doesn\u0027t really explain why you need to make the hterm.PreferenceManager.Categories change",
+      "revId": "060eda52d2c94373ee4613861b734e820f4a9934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82293600_29ef614a",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T06:35:45Z",
+      "side": 1,
+      "message": "this should be kept on the previous line like it was",
+      "revId": "060eda52d2c94373ee4613861b734e820f4a9934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8a39dd8_74e8d5a2",
+        "filename": "hterm/js/hterm_preference_manager_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T06:35:45Z",
+      "side": 1,
+      "message": "what is this about ?",
+      "revId": "060eda52d2c94373ee4613861b734e820f4a9934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55020450_c5af87c3",
+        "filename": "hterm/js/hterm_preference_manager_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T06:35:45Z",
+      "side": 1,
+      "message": "only one space before the */",
+      "revId": "060eda52d2c94373ee4613861b734e820f4a9934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
