@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "469bfb9f_335d2f97",
+        "filename": "libdot/js/lib_storage.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T06:08:17Z",
+      "side": 1,
+      "message": "what about the other APIs that we use from the storage ?  why only enumerate this one ?\n\naddObserver\nclear\ngetItem\nremoveItem\nremoveItems\nremoveObserver\nsetItem\nsetItems",
+      "revId": "a6db64bc13d11ded1d4197bb6ca98920601b681c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
