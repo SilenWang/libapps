@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c1ea1cea_2e5f12d7",
+        "filename": "hterm/js/hterm_pubsub.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T11:40:53Z",
+      "side": 1,
+      "message": "The callbacks can be any type of function that take any number and any type of params.  This is the only way that I know how to declare that we accept any function.",
+      "parentUuid": "28844915_5d6b6b33",
+      "revId": "677effe559d1c0ba14f07e15e1ddf91cc2d6e04c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcdd047a_06c4c9cf",
         "filename": "hterm/js/hterm_pubsub_tests.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "677effe559d1c0ba14f07e15e1ddf91cc2d6e04c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bf9712c_4e56eb14",
+        "filename": "hterm/js/hterm_pubsub_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T11:40:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcdd047a_06c4c9cf",
+      "revId": "677effe559d1c0ba14f07e15e1ddf91cc2d6e04c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
