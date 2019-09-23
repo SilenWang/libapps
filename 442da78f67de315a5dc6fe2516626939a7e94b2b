@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd9d5332_00a46daf",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T06:38:59Z",
+      "side": 1,
+      "message": "you repeat this lastCursorRowString_ idiom many times over.  can\u0027t you do an assert/test above so you don\u0027t have to keep doing this here ?",
+      "revId": "442da78f67de315a5dc6fe2516626939a7e94b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06857d43_0a440b37",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T06:38:59Z",
+      "side": 1,
+      "message": "clean this up",
+      "revId": "442da78f67de315a5dc6fe2516626939a7e94b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
