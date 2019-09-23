@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cff8750_b595ea4e",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T06:21:56Z",
+      "side": 1,
+      "message": "guessing you don\u0027t want this here",
+      "revId": "a5071d5dc65f5ad14fa7aac5ea575ff80642700b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
