@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0105dfe9_8432123b",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1514,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T22:20:38Z",
+      "side": 1,
+      "message": "onMouse is used later where it must be:\n function(this:hterm.ScrollPort, WheelEvent)",
+      "parentUuid": "4bb096ba_fae0db42",
+      "revId": "ec25848b31778eb7b154a3f5888b657035203f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84b1cfed_8a4e820c",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "ec25848b31778eb7b154a3f5888b657035203f66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a90d7ca9_7bacf758",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T22:20:38Z",
+      "side": 1,
+      "message": "woops",
+      "parentUuid": "84b1cfed_8a4e820c",
+      "revId": "ec25848b31778eb7b154a3f5888b657035203f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "84ad735b_e97bc090",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "277541bc_8025695d",
+      "revId": "ec25848b31778eb7b154a3f5888b657035203f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62226219_53d29088",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "ec25848b31778eb7b154a3f5888b657035203f66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5a9abd7_5fbab28d",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 3553,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62226219_53d29088",
+      "revId": "ec25848b31778eb7b154a3f5888b657035203f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "efc104a4_b2d08d4d",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f46ae21_c403bbe0",
+      "revId": "ec25848b31778eb7b154a3f5888b657035203f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f0738f3_8048b02f",
         "filename": "libdot/js/lib_preference_manager.js",
         "patchSetId": 1
@@ -101,6 +191,24 @@
       "revId": "ec25848b31778eb7b154a3f5888b657035203f66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce51e0f2_1eeee9d2",
+        "filename": "libdot/js/lib_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f0738f3_8048b02f",
+      "revId": "ec25848b31778eb7b154a3f5888b657035203f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
