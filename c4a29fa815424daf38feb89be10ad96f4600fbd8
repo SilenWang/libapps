@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "feae6a88_068a16ee",
+        "filename": "libdot/js/test_node.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T06:30:55Z",
+      "side": 1,
+      "message": "why ?  it\u0027s preferable to not export jsdom to the target runtime.",
+      "revId": "c4a29fa815424daf38feb89be10ad96f4600fbd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
