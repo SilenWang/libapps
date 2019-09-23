@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "29545b59_308e9201",
+        "filename": "hterm/js/hterm_preference_manager_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T18:49:23Z",
+      "side": 1,
+      "message": "does it need to be at func scope like this ?  can\u0027t we put it right above the actual usage below ?\n\ni\u0027m fine with the suppression, but generally prefer keeping it close to the usage when possible.  adding the scope to the suppression itself is good, but still would be better to also put it down below the single usage.",
+      "parentUuid": "c692e77c_fad68469",
+      "revId": "060eda52d2c94373ee4613861b734e820f4a9934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "55020450_c5af87c3",
         "filename": "hterm/js/hterm_preference_manager_tests.js",
         "patchSetId": 2
