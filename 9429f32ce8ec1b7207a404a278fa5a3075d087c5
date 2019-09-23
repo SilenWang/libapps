@@ -16,6 +16,24 @@
       "revId": "9429f32ce8ec1b7207a404a278fa5a3075d087c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73501a8a_6e8e3a3f",
+        "filename": "libdot/js/lib_i18n_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T07:07:27Z",
+      "side": 1,
+      "message": "I made the replaceReferences function allow nulls since the code was explicitly checking for it.  I\u0027ve updated to also allow null in getMessage and now the tests can go back to how it was.",
+      "parentUuid": "3f7ddf31_0fb045a8",
+      "revId": "9429f32ce8ec1b7207a404a278fa5a3075d087c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
