@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bb096ba_fae0db42",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1514,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T18:57:48Z",
+      "side": 1,
+      "message": "would it be better to put this cast into the onMouse assignment above ?",
+      "revId": "ec25848b31778eb7b154a3f5888b657035203f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84b1cfed_8a4e820c",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T18:57:48Z",
+      "side": 1,
+      "message": "err you broke the event name",
+      "revId": "ec25848b31778eb7b154a3f5888b657035203f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "277541bc_8025695d",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T18:57:48Z",
+      "side": 1,
+      "message": "broke it here too",
+      "revId": "ec25848b31778eb7b154a3f5888b657035203f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62226219_53d29088",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 3553,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T18:57:48Z",
+      "side": 1,
+      "message": "line is too long",
+      "revId": "ec25848b31778eb7b154a3f5888b657035203f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f46ae21_c403bbe0",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T18:57:48Z",
+      "side": 1,
+      "message": "clean this up",
+      "revId": "ec25848b31778eb7b154a3f5888b657035203f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f0738f3_8048b02f",
+        "filename": "libdot/js/lib_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T18:57:48Z",
+      "side": 1,
+      "message": "clean this up",
+      "revId": "ec25848b31778eb7b154a3f5888b657035203f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
