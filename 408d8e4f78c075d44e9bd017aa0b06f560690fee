@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e50d92a1_729cd5a5",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T19:55:17Z",
+      "side": 1,
+      "message": "ah you discovered my var hack :)",
+      "revId": "408d8e4f78c075d44e9bd017aa0b06f560690fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6f74240_81618954",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T19:55:17Z",
+      "side": 1,
+      "message": "use const for all of these",
+      "revId": "408d8e4f78c075d44e9bd017aa0b06f560690fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17ea7232_d4294160",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T19:55:17Z",
+      "side": 1,
+      "message": "would putting this on the jsdoc above not work ?",
+      "revId": "408d8e4f78c075d44e9bd017aa0b06f560690fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3252c962_f866f277",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T19:55:17Z",
+      "side": 1,
+      "message": "needs updating",
+      "revId": "408d8e4f78c075d44e9bd017aa0b06f560690fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5a6fc18_3e7c2a7e",
+        "filename": "hterm/js/hterm_vt_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T19:55:17Z",
+      "side": 1,
+      "message": "we need BEL, so \\x07 here.  that\u0027s what \\a is going for.",
+      "revId": "408d8e4f78c075d44e9bd017aa0b06f560690fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "822765ce_17080031",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T19:55:17Z",
+      "side": 1,
+      "message": "clean this up",
+      "revId": "408d8e4f78c075d44e9bd017aa0b06f560690fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "882bb833_4b33173d",
+        "filename": "libdot/js/lib_codec.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T19:55:17Z",
+      "side": 1,
+      "message": "clean this up",
+      "revId": "408d8e4f78c075d44e9bd017aa0b06f560690fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
