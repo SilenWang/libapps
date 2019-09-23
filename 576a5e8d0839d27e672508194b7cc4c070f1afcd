@@ -16,6 +16,24 @@
       "revId": "576a5e8d0839d27e672508194b7cc4c070f1afcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f54d5b34_fd1a207c",
+        "filename": "libdot/js/lib_fs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T08:09:29Z",
+      "side": 1,
+      "message": "I couldn\u0027t find a way to express things right.  Callers were using types such as:\nfunction()\nfunction(string)\nfunction(!DOMError)\n...\n\nBut I\u0027ve worked it out now, that this is actually a templated function and the result is the same as the function you put in.  I\u0027m much happier.",
+      "parentUuid": "554e7e3f_3483c162",
+      "revId": "576a5e8d0839d27e672508194b7cc4c070f1afcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
