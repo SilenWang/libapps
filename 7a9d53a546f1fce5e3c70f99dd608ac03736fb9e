@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "68c26189_0526e172",
+        "filename": "hterm/js/hterm_contextmenu.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T11:27:28Z",
+      "side": 1,
+      "message": "The previous syntax is invalid.  It is not possible for an array to have more than 1 type:\n\n Array\u003cOnlyOneTypeHere\u003e\n\nThe alternative is define a record type:\n\n/** @type {{label:string, handler:!Event}} */\nhterm.ContextMenu.Item\n\n\nThen you can define\n @param {!Array\u003c!hterm.ContextMenu.Item\u003e} items The menu entries.\n\nI didn\u0027t feel like the code around this was complex enough to justify a change here.",
+      "parentUuid": "29d3909d_02e429ee",
+      "revId": "7a9d53a546f1fce5e3c70f99dd608ac03736fb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df8426ad_bb482234",
         "filename": "libdot/js/lib.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "7a9d53a546f1fce5e3c70f99dd608ac03736fb9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f976fea9_7a77c166",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T11:27:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df8426ad_bb482234",
+      "revId": "7a9d53a546f1fce5e3c70f99dd608ac03736fb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
