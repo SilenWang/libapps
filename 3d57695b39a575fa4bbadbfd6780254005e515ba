@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "44ca7c73_9d9a7cd7",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T11:43:35Z",
+      "side": 1,
+      "message": "The input param \u0027node\u0027 is defined as non-null {!Node}.\n\nthe \u0027.parentNode\u0027 property is nullable {?Node}.\n\nYou wouldn\u0027t be allowed to write:\n node \u003d null;\n\nYou are not allowed to write:\n node \u003d node.parentNode;",
+      "parentUuid": "c18ce3ad_8ea24e72",
+      "revId": "3d57695b39a575fa4bbadbfd6780254005e515ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "981eb88f_c339bdb8",
         "filename": "libdot/js/lib.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "3d57695b39a575fa4bbadbfd6780254005e515ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be342abe_3fd913b8",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T11:43:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "981eb88f_c339bdb8",
+      "revId": "3d57695b39a575fa4bbadbfd6780254005e515ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
