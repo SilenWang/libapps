@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c18ce3ad_8ea24e72",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T06:56:34Z",
+      "side": 1,
+      "message": "i can\u0027t see how these loop changes are any different to the compiler.  why doesn\u0027t it like them ?",
+      "revId": "3d57695b39a575fa4bbadbfd6780254005e515ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "981eb88f_c339bdb8",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T06:56:34Z",
+      "side": 1,
+      "message": "clean this up",
+      "revId": "3d57695b39a575fa4bbadbfd6780254005e515ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
