@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6226d8d_491d4ccc",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T19:36:04Z",
+      "side": 1,
+      "message": "we should prob make this change in general \u0026 by itself \u0026 add a @namespace tag to it\n\nthe const-\u003evar aspect can be a bit confusing.  on one hand, it\u0027s good because it actually hides the API from code outside of this context.  so if other code got a handle to our window, window.lib wouldn\u0027t be visible.",
+      "revId": "68b18397cb3c5bc344a07637be07cf70ecdc46b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
