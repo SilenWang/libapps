@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "3a0cd8a4_f4acf3d5",
+        "filename": "hterm/js/hterm_pubsub.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T23:54:51Z",
+      "side": 1,
+      "message": "As far as I know it is the only way to get what we want.\n\nThe 2 things you suggest will match f1 and f2.  It will not match f3 or f4.\n\n\u0027function(*)\u0027 means: match a function that allows param to be any type.  It doesn\u0027t mean: match any function that takes a single param and don\u0027t worry about what type the param is.\n\n/** @param {*} p */\nfunction f1(p) {}\n\n/** @param {...*} args */\nfunction f2(...args) {}\n\n/** @param {string} s */\nfunction f3(s) {}\n\nfunction f4() {}",
+      "parentUuid": "e25b7788_a2c2960d",
+      "revId": "677effe559d1c0ba14f07e15e1ddf91cc2d6e04c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcdd047a_06c4c9cf",
         "filename": "hterm/js/hterm_pubsub_tests.js",
         "patchSetId": 1
