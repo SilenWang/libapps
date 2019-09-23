@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "641cb22f_4af14f3c",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T06:18:37Z",
+      "side": 0,
+      "message": "we only have one user of the Array variant below (lib.colors.stockColorPalette), so why don\u0027t we drop it here and change the caller to use map ?\n\nlib.colors.stockColorPalette \u003d [\n  ...\n].map(lib.colors.hexToRGB);\n\nalternatively, we expand the rgb constants inline so we don\u0027t have to execute this convert logic everytime to load the library.",
+      "revId": "91e9526d984b7f324077489df64c1bdb8b4ebc94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0dd5ea6_334e892a",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T06:18:37Z",
+      "side": 0,
+      "message": "how about we drop the Array variant.  i can\u0027t see any users of it.",
+      "revId": "91e9526d984b7f324077489df64c1bdb8b4ebc94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
