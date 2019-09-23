@@ -82,6 +82,24 @@ module.exports = {
     'template-curly-spacing': ['error', 'never'],
     'unicode-bom': ['error', 'never'],
     'use-isnan': 'error',
+    'valid-jsdoc': [
+      'error', {
+        'prefer': {
+          'arg': 'param',
+          'argument': 'param',
+          'params': 'param',
+          'returns': 'return',
+        },
+        'preferType': {
+          'object': 'Object',
+          'String': 'string',
+        },
+        // TODO: Turn this on if ever clean up existing code.
+        'requireParamDescription': false,
+        'requireReturn': false,
+        'requireReturnDescription': false,
+      },
+    ],
     'valid-typeof': 'error',
     'yoda': 'error',
   },
