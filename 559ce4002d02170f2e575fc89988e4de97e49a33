@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6a7a64e9_aadbe2f8",
+        "filename": "libdot/js/lib_polyfill.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T06:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93420d10_f4133c90",
+      "revId": "559ce4002d02170f2e575fc89988e4de97e49a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a577aa4_3379566a",
         "filename": "libdot/js/lib_polyfill.js",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2019-09-23T06:23:55Z",
       "side": 1,
       "message": "this too",
+      "revId": "559ce4002d02170f2e575fc89988e4de97e49a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cec8b5e7_3716e864",
+        "filename": "libdot/js/lib_polyfill.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T06:51:56Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be valid syntax.\n\nMaybe it should be:\n\nconst shim \u003d {\n  finally: function(onFinally) {\n...\n\nOr maybe it should be deleted.",
+      "parentUuid": "0a577aa4_3379566a",
       "revId": "559ce4002d02170f2e575fc89988e4de97e49a33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
