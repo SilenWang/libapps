@@ -22,6 +22,30 @@
       "revId": "26f727fb8a4d1da1c030380a74588d37c725487d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dea698f3_9be24f45",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T23:36:45Z",
+      "side": 1,
+      "message": "Changed this.cursorOffset_ to be always non-null.",
+      "parentUuid": "72244afc_ceb4508a",
+      "range": {
+        "startLine": 656,
+        "startChar": 0,
+        "endLine": 659,
+        "endChar": 3
+      },
+      "revId": "26f727fb8a4d1da1c030380a74588d37c725487d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
