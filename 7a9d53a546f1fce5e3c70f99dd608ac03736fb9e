@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29d3909d_02e429ee",
+        "filename": "hterm/js/hterm_contextmenu.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T06:39:58Z",
+      "side": 1,
+      "message": "why ?  the old annotation was what we wanted.",
+      "revId": "7a9d53a546f1fce5e3c70f99dd608ac03736fb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df8426ad_bb482234",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T06:39:58Z",
+      "side": 1,
+      "message": "clean this up",
+      "revId": "7a9d53a546f1fce5e3c70f99dd608ac03736fb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
