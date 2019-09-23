@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72244afc_ceb4508a",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T19:10:57Z",
+      "side": 1,
+      "message": "if this.cursorOffset_ is null, then the code below isn\u0027t actually going to work right ?  so shouldn\u0027t this be:\n\n var offset \u003d this.cursorOffset_;\n if (offset \u003d\u003d\u003d null) {\n   return 0;\n }\n\nthe other option would be to not support it being null in the first place.  we could delete invalidateCursorPosition and change its initialization to 0 and mark it as non-null all the time.\n\nthe \"is it valid\" is better tracked by this.cursorNode_ anyways.",
+      "range": {
+        "startLine": 656,
+        "startChar": 0,
+        "endLine": 659,
+        "endChar": 3
+      },
+      "revId": "26f727fb8a4d1da1c030380a74588d37c725487d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
