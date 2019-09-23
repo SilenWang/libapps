@@ -56,7 +56,7 @@ MockEvent.prototype.dispatch = function(...args) {
 function MockTerminalPrivate() {
   /**
    * @private {!Object<string, !Array<function(...*)>>}
-   * @const
+   * @constant
    */
   this.observers_ = {};
   this.onProcessOutput = new MockEvent();
@@ -71,7 +71,7 @@ function MockTerminalPrivate() {
 MockTerminalPrivate.Controller = function() {
   /**
    * @private {*}
-   * @const
+   * @constant
    */
   this.origTerminalPrivate_ = chrome.terminalPrivate;
   chrome.terminalPrivate = this.instance_ = new MockTerminalPrivate();

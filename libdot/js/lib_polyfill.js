@@ -9,7 +9,7 @@
  * @suppress {duplicate} This file redefines many functions.
  */
 
-/** @const */
+/** @constant */
 lib.polyfill = {};
 
 /**

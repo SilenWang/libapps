@@ -17,7 +17,7 @@ terminal.Menu = function(window) {
 
 /**
  * @type {!Map<string, function()>}
- * @const
+ * @constant
  */
 terminal.Menu.HANDLERS = new Map();
 

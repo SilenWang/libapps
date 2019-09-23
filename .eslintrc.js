@@ -15,6 +15,10 @@ module.exports = {
     'sourceType': 'module',
   },
 
+  'plugins': [
+    'jsdoc',
+  ],
+
   // See https://eslint.org/docs/rules/ for details.
   // These rules were picked based on the existing codebase.  If you find one
   // to be too onerous and not required by the styleguide, feel free to discuss.
@@ -84,5 +88,22 @@ module.exports = {
     'use-isnan': 'error',
     'valid-typeof': 'error',
     'yoda': 'error',
+
+    'jsdoc/check-tag-names': 2,
+  },
+
+  'settings': {
+    'jsdoc': {
+      'tagNamePreference': {
+        'augments': 'extends',
+        'class': 'constructor',
+        'file': 'fileoverview',
+        'returns': 'return',
+
+        // Stub out closure-specific tags so they get ignored.
+        'closurePrimitive': '',
+        'suppress': '',
+      },
+    },
   },
 };

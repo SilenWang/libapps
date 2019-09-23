@@ -57,7 +57,7 @@ nassh.agent.backends.GSC.constructor = nassh.agent.backends.GSC;
  * The unique ID of the backend.
  *
  * @readonly
- * @const {string}
+ * @constant {string}
  */
 nassh.agent.backends.GSC.prototype.BACKEND_ID = 'gsc';
 
@@ -68,7 +68,7 @@ nassh.agent.registerBackend(nassh.agent.backends.GSC);
  * The title of the app (used for logging purposes by the GSC library).
  *
  * @readonly
- * @const {string}
+ * @constant {string}
  */
 nassh.agent.backends.GSC.CLIENT_TITLE = chrome.runtime.getManifest().name;
 
@@ -76,7 +76,7 @@ nassh.agent.backends.GSC.CLIENT_TITLE = chrome.runtime.getManifest().name;
  * The ID of the official Google Smart Card Connector app.
  *
  * @readonly
- * @const {string}
+ * @constant {string}
  */
 nassh.agent.backends.GSC.SERVER_APP_ID =
     GoogleSmartCard.PcscLiteCommon.Constants.SERVER_OFFICIAL_APP_ID;
@@ -969,7 +969,7 @@ nassh.agent.backends.GSC.SmartCardManager.CardApplets = {
  * should come last.
  *
  * @readonly
- * @const {!Array<string>}
+ * @constant {!Array<string>}
  */
 nassh.agent.backends.GSC.SmartCardManager.READER_SHORT_NAMES = [
   'Yubikey NEO-N',
@@ -1281,7 +1281,7 @@ nassh.agent.backends.GSC.SmartCardManager.prototype.selectApplet =
        * @see https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-73-4.pdf
        *
        * @readonly
-       * @const {!nassh.agent.backends.GSC.CommandAPDU}
+       * @constant {!nassh.agent.backends.GSC.CommandAPDU}
        */
       const SELECT_APPLET_PIV_APDU = new nassh.agent.backends.GSC.CommandAPDU(
           0x00,

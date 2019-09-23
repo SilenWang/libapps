@@ -34,7 +34,7 @@ nassh.agent.messages.Numbers = {
  * @see https://tools.ietf.org/id/draft-miller-ssh-agent-00.html#rfc.section.4.1
  *
  * @readonly
- * @const {!nassh.agent.Message}
+ * @constant {!nassh.agent.Message}
  */
 nassh.agent.messages.SUCCESS =
     new nassh.agent.Message(nassh.agent.messages.Numbers.AGENT_SUCCESS);
