@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e25b7788_a2c2960d",
+        "filename": "hterm/js/hterm_pubsub.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T19:12:55Z",
+      "side": 1,
+      "message": "why does it need to be \"Function\" and not \"function\" ?\n\nwouldn\u0027t \"function(*)\" or \"function(...*)\" express this ?",
+      "parentUuid": "c1ea1cea_2e5f12d7",
+      "revId": "677effe559d1c0ba14f07e15e1ddf91cc2d6e04c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dcdd047a_06c4c9cf",
         "filename": "hterm/js/hterm_pubsub_tests.js",
         "patchSetId": 1
