@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "a6d5f9ab_23f5dcb3",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T18:59:30Z",
+      "side": 1,
+      "message": "i was shying away from using a local variable as i think this will get updated by some of the funcs we call, but if the code paths are structured such that we only execute \"one thing\" before exiting, that\u0027s probably fine.  i just didn\u0027t bother going through that audit, so i guess you\u0027ll have to make sure you do :).",
+      "parentUuid": "2ab12bce_de6521a7",
+      "revId": "442da78f67de315a5dc6fe2516626939a7e94b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06857d43_0a440b37",
         "filename": "libdot/js/lib.js",
         "patchSetId": 2
