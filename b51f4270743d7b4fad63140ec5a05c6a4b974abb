@@ -16,6 +16,24 @@
       "revId": "b51f4270743d7b4fad63140ec5a05c6a4b974abb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54dcd98c_393d464c",
+        "filename": "libdot/js/lib_codec.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T11:46:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb96ca47_a95d0f1a",
+      "revId": "b51f4270743d7b4fad63140ec5a05c6a4b974abb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
