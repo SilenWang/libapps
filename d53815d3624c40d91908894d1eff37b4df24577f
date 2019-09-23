@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ce7e8fa_5e610a22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T06:45:17Z",
+      "side": 1,
+      "message": "this should explain why the callback can\u0027t just call event.preventDefault() ... why does it need to explicitly return false ?",
+      "revId": "d53815d3624c40d91908894d1eff37b4df24577f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
