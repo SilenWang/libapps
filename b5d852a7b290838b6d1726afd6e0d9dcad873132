@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1361a7d_20a4f874",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T07:05:02Z",
+      "side": 1,
+      "message": "the commit message doesn\u0027t explain *why* you\u0027re making these changes.  typeof/number isn\u0027t equivalent to isInteger, although the differences shouldn\u0027t matter to these codepaths.",
+      "revId": "b5d852a7b290838b6d1726afd6e0d9dcad873132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37f6a38f_2901e064",
+        "filename": "hterm/js/hterm_text_attributes.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T07:05:02Z",
+      "side": 1,
+      "message": "no parens",
+      "revId": "b5d852a7b290838b6d1726afd6e0d9dcad873132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
