@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "42fc961a_86ab22d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T11:57:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1361a7d_20a4f874",
+      "revId": "b5d852a7b290838b6d1726afd6e0d9dcad873132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37f6a38f_2901e064",
         "filename": "hterm/js/hterm_text_attributes.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "b5d852a7b290838b6d1726afd6e0d9dcad873132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce61e8d1_2c1f08d6",
+        "filename": "hterm/js/hterm_text_attributes.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-23T11:57:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37f6a38f_2901e064",
+      "revId": "b5d852a7b290838b6d1726afd6e0d9dcad873132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
