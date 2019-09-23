@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5004846_7b2a152e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-23T18:39:24Z",
+      "side": 1,
+      "message": "so the underlying issue is that the closure compiler sucks right ?\n\nNumber.isInteger is stricter than typeof.  the former doesn\u0027t accept \"1\" (strings) or floating point (1.123123).  the latter accepts floating point.  which means it\u0027s actually making the code worse ... our existing usage should make sure we don\u0027t store floating points into these vars, but the current logic also catches it if something goes wrong.\n\nwhen you find problems like this, can you file a bug on the closure github and link to them in the commit message ?",
+      "revId": "fd004c63177a163068c1380b8fb950dd033a57d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
