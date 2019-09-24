@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ab76f02_dfd2e3f1",
+        "filename": "libdot/js/lib_event.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-24T21:58:49Z",
+      "side": 1,
+      "message": "This would be better as:\n\n ep.observers.push(lib.notNull(callback));",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "f1da243f7becfb38be0bf4f71db779994c87eaac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
