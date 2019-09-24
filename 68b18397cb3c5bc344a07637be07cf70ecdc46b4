@@ -16,6 +16,24 @@
       "revId": "68b18397cb3c5bc344a07637be07cf70ecdc46b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "609ee76c_0616b83e",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-24T01:16:17Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with @namespace.  I don\u0027t see info for it at https://github.com/google/closure-compiler/wiki/Annotating-JavaScript-for-the-Closure-Compiler\n\nWould the change be:\n\n/**\n * @suppress {duplicate} Also defined in lib_wc.js externs.\n * @namespace\n */\nvar lib \u003d {};",
+      "parentUuid": "d6226d8d_491d4ccc",
+      "revId": "68b18397cb3c5bc344a07637be07cf70ecdc46b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
