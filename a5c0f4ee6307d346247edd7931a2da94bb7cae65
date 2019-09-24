@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "592831ee_f206950f",
+        "filename": "libdot/js/lib_fs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-24T21:32:18Z",
+      "side": 1,
+      "message": "mdn says it\u0027s FileSystemFileEntry:\nhttps://developer.mozilla.org/en-US/docs/Web/API/FileSystemFileEntry\n\nbut i don\u0027t care much here",
+      "parentUuid": "a6bb908e_081f092f",
+      "range": {
+        "startLine": 158,
+        "startChar": 21,
+        "endLine": 158,
+        "endChar": 41
+      },
+      "revId": "a5c0f4ee6307d346247edd7931a2da94bb7cae65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f36e8379_e8303783",
         "filename": "libdot/js/lib_fs.js",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "14c24864_90a175ab",
+        "filename": "libdot/js/lib_fs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-24T21:32:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f36e8379_e8303783",
+      "range": {
+        "startLine": 166,
+        "startChar": 23,
+        "endLine": 166,
+        "endChar": 31
+      },
+      "revId": "a5c0f4ee6307d346247edd7931a2da94bb7cae65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef0a5c7b_7fda54dd",
         "filename": "libdot/js/lib_fs.js",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "a5c0f4ee6307d346247edd7931a2da94bb7cae65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f762a14_1306392b",
+        "filename": "libdot/js/lib_fs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-24T21:32:18Z",
+      "side": 1,
+      "message": "https://developer.mozilla.org/en-US/docs/Web/API/FileSystemDirectoryEntry",
+      "parentUuid": "ef0a5c7b_7fda54dd",
+      "range": {
+        "startLine": 192,
+        "startChar": 22,
+        "endLine": 192,
+        "endChar": 46
+      },
+      "revId": "a5c0f4ee6307d346247edd7931a2da94bb7cae65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
