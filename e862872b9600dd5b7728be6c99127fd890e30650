@@ -16,6 +16,24 @@
       "revId": "e862872b9600dd5b7728be6c99127fd890e30650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25b09314_773bf03f",
+        "filename": "libdot/js/lib_storage.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-24T03:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0e77d86_7163f3f2",
+      "revId": "e862872b9600dd5b7728be6c99127fd890e30650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
