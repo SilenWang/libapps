@@ -52,6 +52,24 @@
       "revId": "fd004c63177a163068c1380b8fb950dd033a57d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3b8fa0c_6d217e44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-24T19:30:02Z",
+      "side": 1,
+      "message": "Whether it is right or wrong, this is what the closure-compiler team have put in their externs.\n\nhttps://github.com/google/closure-compiler/blob/f175c3fc6b148376aa329c0f61d4d7175b187d9f/externs/es6.js#L1542\n\nI would guess that the runtime (v8 or whatever) is smart enough to throw away code that isn\u0027t needed, and I would also guess that this check will never be a source of performance concern.\n\nDo you want to go with this, or any other suggestions?",
+      "parentUuid": "486193b5_fea74eb0",
+      "revId": "fd004c63177a163068c1380b8fb950dd033a57d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
