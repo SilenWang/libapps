@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "69896627_7083dd17",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-24T20:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f80c447_10337063",
+      "revId": "080eca6c90758538f4d4e320a8f3f7cd96f72fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4120484_a2380b79",
         "filename": "hterm/js/hterm_scrollport.js",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "1c7e0670_5657823e",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-24T20:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4120484_a2380b79",
+      "revId": "080eca6c90758538f4d4e320a8f3f7cd96f72fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7d75bab_8167fa45",
         "filename": "libdot/js/lib.js",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "080eca6c90758538f4d4e320a8f3f7cd96f72fab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "638fcf00_e5791f92",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-24T20:53:17Z",
+      "side": 1,
+      "message": "I\u0027m not so sure either.  For now, I\u0027ll shift this to be local to the code I was touching.  If I get in the mood, I can then put this function back and change all usages.",
+      "parentUuid": "c7d75bab_8167fa45",
+      "revId": "080eca6c90758538f4d4e320a8f3f7cd96f72fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
