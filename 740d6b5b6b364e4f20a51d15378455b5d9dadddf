@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b79b9c5_d97f44c3",
+        "filename": "libdot/bin/lint",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-24T09:56:22Z",
+      "side": 1,
+      "message": "i know this block duplicates a lot with the eslint code path, but it\u0027s also annoyingly slightly different:\n\n* command line option is different\n* closure writes to stderr instead of stdout\n* the converter func is named differently\n\ni\u0027m going to hold off on merging until we get another consumer in here (like pylint or cpplint) so i can see a better pattern arise.",
+      "revId": "740d6b5b6b364e4f20a51d15378455b5d9dadddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
