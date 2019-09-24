@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "379ea05b_fb37069b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-24T20:46:18Z",
+      "side": 1,
+      "message": "this commit message is lacking any context.  why do we need/care about polymer ?  there\u0027s no usage in nassh, nor do i see any coming any time soon.",
+      "revId": "4b2ac7ccc0c59402575bca3deeb76a712e01411e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "880447f7_9628f76f",
+        "filename": "package.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-24T20:46:18Z",
+      "side": 1,
+      "message": "nit: use ^3.3",
+      "revId": "4b2ac7ccc0c59402575bca3deeb76a712e01411e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
