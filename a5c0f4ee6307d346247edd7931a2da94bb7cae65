@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "770b998b_ed87dd15",
+        "filename": "libdot/js/lib_fs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-24T21:36:47Z",
+      "side": 1,
+      "message": "that\u0027s what I saw too.  But this is what closure-compiler thinks:\nhttps://github.com/google/closure-compiler/blob/b61db9d1dbce79e8dd5f18f089d45f8f86471a55/externs/browser/nonstandard_fileapi.js#L117",
+      "parentUuid": "592831ee_f206950f",
+      "range": {
+        "startLine": 158,
+        "startChar": 21,
+        "endLine": 158,
+        "endChar": 41
+      },
+      "revId": "a5c0f4ee6307d346247edd7931a2da94bb7cae65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f36e8379_e8303783",
         "filename": "libdot/js/lib_fs.js",
         "patchSetId": 1
