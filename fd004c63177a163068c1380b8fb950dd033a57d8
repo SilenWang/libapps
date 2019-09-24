@@ -70,6 +70,24 @@
       "revId": "fd004c63177a163068c1380b8fb950dd033a57d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "244e972d_fba77445",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-24T20:38:55Z",
+      "side": 1,
+      "message": "i expect this is a bug/oversight in their externs.  so file a bug in their GH repo, maybe send them a PR if you\u0027re feeling adventurous, and then leave a TODO in the code referencing the GH issue.",
+      "parentUuid": "d3b8fa0c_6d217e44",
+      "revId": "fd004c63177a163068c1380b8fb950dd033a57d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
