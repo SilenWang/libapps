@@ -109,6 +109,24 @@
     },
     {
       "key": {
+        "uuid": "f2c09d67_6e8d7543",
+        "filename": "hterm/js/hterm_pubsub.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-24T04:58:56Z",
+      "side": 1,
+      "message": "looks like a bug in closure-compiler\nhttps://github.com/google/closure-compiler/issues/508\n\nideally we\u0027d use EventListener or function(!Event), but closure can\u0027t handle object inheritance.",
+      "parentUuid": "3591e894_670d9b26",
+      "revId": "677effe559d1c0ba14f07e15e1ddf91cc2d6e04c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcdd047a_06c4c9cf",
         "filename": "hterm/js/hterm_pubsub_tests.js",
         "patchSetId": 1
