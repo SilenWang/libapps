@@ -70,6 +70,30 @@
       "revId": "f1da243f7becfb38be0bf4f71db779994c87eaac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6047f6af_233cc7a2",
+        "filename": "libdot/js/lib_event.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-24T22:19:17Z",
+      "side": 1,
+      "message": "i\u0027m ok with lib.assert() idiom",
+      "parentUuid": "50a56a6b_4ed9ad8c",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "f1da243f7becfb38be0bf4f71db779994c87eaac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
