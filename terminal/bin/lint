@@ -18,7 +18,8 @@ import libdot
 
 # Path to generated deps file that terminal uses for libdot/hterm/etc...
 NASSH_DIR = os.path.join(libdot.LIBAPPS_DIR, 'nassh')
-DEPS_FILE = os.path.join(NASSH_DIR, 'js', 'nassh_deps.concat.js')
+NASSH_DEPS_CONCAT = os.path.join(NASSH_DIR, 'js', 'nassh_deps.concat.js')
+NASSH_DEPS_ROLLUP = os.path.join(NASSH_DIR, 'js', 'nassh_deps.rollup.js')
 
 
 def _get_default_paths():
@@ -28,20 +29,21 @@ def _get_default_paths():
     # Sort to ensure consistent order.
     return sorted(
         os.path.relpath(x, os.getcwd())
-        for x in glob.glob(os.path.join(terminal.DIR, 'js', '*.js'))
-        if 'nassh_deps' not in os.path.basename(x))
+        for x in glob.glob(os.path.join(terminal.DIR, 'js', 'terminal*.js')))
 
 
 def mkdeps(_opts):
     """Build the deps we might use when linting."""
-    if not os.path.exists(DEPS_FILE):
+    if not os.path.exists(NASSH_DEPS_CONCAT):
         libdot.run([os.path.join(NASSH_DIR, 'bin', 'mkdeps')])
 
 
 def main(argv):
     """The main func!"""
     closure_args = list(libdot.lint.DEFAULT_CLOSURE_ARGS) + [
-        os.path.relpath(DEPS_FILE)]
+        '--jscomp_off=moduleLoad',
+        '--externs=terminal/externs/polymer.js',
+        os.path.relpath(NASSH_DEPS_CONCAT)]
     return libdot.lint.main(argv, paths=_get_default_paths(), mkdeps=mkdeps,
                             closure_args=closure_args)
 
