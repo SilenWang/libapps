@@ -16,6 +16,24 @@
       "revId": "740d6b5b6b364e4f20a51d15378455b5d9dadddf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75c5b826_e5270b2b",
+        "filename": "libdot/bin/lint",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-24T22:36:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1b79b9c5_d97f44c3",
+      "revId": "740d6b5b6b364e4f20a51d15378455b5d9dadddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
