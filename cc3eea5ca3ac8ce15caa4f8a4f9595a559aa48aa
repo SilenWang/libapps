@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e516b73_3bc81394",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-24T19:22:15Z",
+      "side": 1,
+      "message": "try to scope commit messages.  this is just about libdot, so:\n\n libdot: update node hash references\n\n The pinned hashes moved from libdot.py to node, so update the docs\n and script references.",
+      "revId": "cc3eea5ca3ac8ce15caa4f8a4f9595a559aa48aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
