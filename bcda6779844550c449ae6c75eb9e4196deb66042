@@ -16,6 +16,24 @@
       "revId": "bcda6779844550c449ae6c75eb9e4196deb66042",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e684afb8_165534da",
+        "filename": "libdot/js/lib_credential_cache.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-24T00:11:29Z",
+      "side": 1,
+      "message": "You can always patch these CLs and run the compiler to see what it complains about.  You would need to adjust the lint scripts to turn on all checks.\n\nIn this case, closure does already have the right types for this function.\nhttps://github.com/google/closure-compiler/blob/a7e62c66078c75574bfa4909ed986f9b3f105909/externs/browser/w3c_webcrypto.js#L415\n\nThe function returns either CryptoKey, or CryptoKeyPair.  We need to cast to the single CryptoKey.\n\n82: ERROR - [JSC_TYPE_MISMATCH] assignment to property cryptoKey_ of lib.CredentialCache\nfound   : (webCrypto.CryptoKey|webCrypto.CryptoKeyPair)\nrequired: (null|webCrypto.CryptoKey)\n  this.cryptoKey_ \u003d  (",
+      "parentUuid": "c5919e8d_14bce12d",
+      "revId": "bcda6779844550c449ae6c75eb9e4196deb66042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
