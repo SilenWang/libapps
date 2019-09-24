@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "276e0b62_87e3aeca",
+        "filename": "libdot/js/lib_fs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-24T08:13:14Z",
+      "side": 1,
+      "message": "Should this be:\n!Promise\u003cFileSystemFileEntry\u003e",
+      "range": {
+        "startLine": 158,
+        "startChar": 12,
+        "endLine": 158,
+        "endChar": 26
+      },
+      "revId": "23cf917d424eda50c96f36a5c382e9e30473f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
