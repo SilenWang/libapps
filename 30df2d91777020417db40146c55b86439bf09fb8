@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d93997f8_89ae0c0b",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-24T05:23:37Z",
+      "side": 1,
+      "message": "var-\u003econst",
+      "revId": "30df2d91777020417db40146c55b86439bf09fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbdfd593_c68390e6",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-24T05:23:37Z",
+      "side": 1,
+      "message": "merge these two lines",
+      "revId": "30df2d91777020417db40146c55b86439bf09fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2d9f2b0_a3dac9bb",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-24T05:23:37Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be above `const add` and not below it ?",
+      "revId": "30df2d91777020417db40146c55b86439bf09fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d55cf2c_8db0a7b1",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-24T05:23:37Z",
+      "side": 1,
+      "message": "delete this",
+      "revId": "30df2d91777020417db40146c55b86439bf09fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c57ebb09_37c94aad",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-24T05:23:37Z",
+      "side": 1,
+      "message": "line is too long",
+      "revId": "30df2d91777020417db40146c55b86439bf09fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "711963b8_854ea172",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-24T05:23:37Z",
+      "side": 1,
+      "message": "which these double strings to single quotes while you\u0027re here",
+      "revId": "30df2d91777020417db40146c55b86439bf09fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d462be4_a7641d80",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-24T05:23:37Z",
+      "side": 1,
+      "message": "trim a space from these so these lines aren\u0027t too long",
+      "revId": "30df2d91777020417db40146c55b86439bf09fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
