@@ -22,6 +22,30 @@
       "revId": "734a217c8d79662424a859e13f00b826c539c51b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b298377_120d7ef0",
+        "filename": "libdot/js/lib_fs.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-24T10:00:30Z",
+      "side": 1,
+      "message": "i saw this when i started refactoring, and then forgot about it halfway through.  crrev.com/c/1821318 should hopefully fix this.",
+      "parentUuid": "13701809_9ae1c1a7",
+      "range": {
+        "startLine": 189,
+        "startChar": 4,
+        "endLine": 189,
+        "endChar": 21
+      },
+      "revId": "734a217c8d79662424a859e13f00b826c539c51b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
