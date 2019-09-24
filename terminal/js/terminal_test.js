@@ -15,22 +15,22 @@ mocha.checkLeaks();
 // Add a global shortcut to the assert API.
 const assert = chai.assert;
 
-// Catch any random errors before the test runner runs.
-let earlyError = null;
-/** Catch any errors. */
-window.onerror = function() {
-  earlyError = Array.from(arguments);
-};
+(() => {
+  // Catch any random errors before the test runner runs.
+  let earlyError = null;
+  /** Catch any errors. */
+  window.onerror = function() { earlyError = Array.from(arguments); };
 
-/** Run the test framework once everything is finished. */
-window.onload = function() {
-  hterm.defaultStorage = new lib.Storage.Memory();
+  /** Run the test framework once everything is finished. */
+  window.onload = function() {
+    hterm.defaultStorage = new lib.Storage.Memory();
 
-  lib.init(() => {
-    mocha.run();
+    lib.init(() => {
+      mocha.run();
 
-    if (earlyError !== null) {
-      assert.fail(`uncaught exception detected:\n${earlyError.join('\n')}\n`);
-    }
-  });
-};
+      if (earlyError !== null) {
+        assert.fail(`uncaught exception detected:\n${earlyError.join('\n')}\n`);
+      }
+    });
+  };
+})();
