@@ -16,6 +16,24 @@
       "revId": "fd004c63177a163068c1380b8fb950dd033a57d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20255441_5c063135",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-24T19:10:33Z",
+      "side": 1,
+      "message": "The underlying problem is me :-)\n\nI didn\u0027t really pay attention to the compiler errors and what the code was doing.\n\nThe compiler had 2 original complaints:\n1/ Input to Number.isInteger must be number, but our input was type {symbol|string|number}\n2/ Output from function must be {symbol|string}, but our code still allowed number to escape.\n\nMy change of `Number.isInteger(n)` \u003d\u003e `typeof n \u003d\u003d \u0027number\u0027` fixed both of those, but as you point out it changes the semantics a little.\n\nI\u0027ve now updated to check type before calling Number.isInteger (fixes compiler error1), and then do a toString call at the end (fixes compiler error2).",
+      "parentUuid": "d5004846_7b2a152e",
+      "revId": "fd004c63177a163068c1380b8fb950dd033a57d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
