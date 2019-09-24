@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "3591e894_670d9b26",
+        "filename": "hterm/js/hterm_pubsub.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-24T04:35:31Z",
+      "side": 1,
+      "message": "function(...) is good.\n\nfunction(!Object) doesn\u0027t work:\n\ncompiling...\n/usr/local/google/home/joelhockey/Downloads/libapps/hterm/js/hterm_terminal.js:52: ERROR - [JSC_TYPE_MISMATCH] actual parameter 2 of hterm.PubSub.prototype.subscribe does not match formal parameter\nfound   : function(ClipboardEvent): undefined\nrequired: function(Object): ?\n  this.scrollPort_.subscribe(\u0027paste\u0027, this.onPaste_.bind(this));",
+      "parentUuid": "c213505d_017b42dc",
+      "revId": "677effe559d1c0ba14f07e15e1ddf91cc2d6e04c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcdd047a_06c4c9cf",
         "filename": "hterm/js/hterm_pubsub_tests.js",
         "patchSetId": 1
