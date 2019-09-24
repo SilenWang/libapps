@@ -34,6 +34,24 @@
       "revId": "8d05a9d3237bb11ae366747b6cf668e862d14fc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09475672_449102e7",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-24T20:09:16Z",
+      "side": 1,
+      "message": "you can see the misbehavior by loading the extension and looking at the connection window.  the fonts will be too large (relative to the user\u0027s preferences).\n\nprob should be a test :D.",
+      "parentUuid": "d6d38e09_4a42d7c5",
+      "revId": "8d05a9d3237bb11ae366747b6cf668e862d14fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
