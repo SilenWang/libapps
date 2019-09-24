@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "93da0b40_c1f51027",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-09-24T21:26:42Z",
+      "side": 1,
+      "message": "Ideally I don\u0027t want to add this dependency to nassh, but instead limit it just to terminal, which will be using Polymer for the settings page, such that we can reuse Google\u0027s material design components.\n\nHowever terminal doesn\u0027t currently have any infrastructure for managing dependencies, and I am not sure of the correct approach to adding it.\n\nI have added more information to the commit message.\n\nIf the work required to do dependency management in terminal correctly is large, then I would like to submit something that gets the dependency in such that we can keep working on the settings page, while concurrently rejigging terminal\u0027s dependency management.",
+      "parentUuid": "379ea05b_fb37069b",
+      "revId": "4b2ac7ccc0c59402575bca3deeb76a712e01411e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "880447f7_9628f76f",
         "filename": "package.json",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "4b2ac7ccc0c59402575bca3deeb76a712e01411e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c29827ee_2a2e584d",
+        "filename": "package.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-09-24T21:26:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "880447f7_9628f76f",
+      "revId": "4b2ac7ccc0c59402575bca3deeb76a712e01411e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
