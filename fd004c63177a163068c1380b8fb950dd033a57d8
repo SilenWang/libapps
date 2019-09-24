@@ -88,6 +88,24 @@
       "revId": "fd004c63177a163068c1380b8fb950dd033a57d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad44fa9b_268ade6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-24T22:12:07Z",
+      "side": 1,
+      "message": "https://github.com/google/closure-compiler/pull/3472",
+      "parentUuid": "244e972d_fba77445",
+      "revId": "fd004c63177a163068c1380b8fb950dd033a57d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
