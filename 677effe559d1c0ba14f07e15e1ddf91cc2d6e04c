@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "c213505d_017b42dc",
+        "filename": "hterm/js/hterm_pubsub.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-24T04:04:40Z",
+      "side": 1,
+      "message": "what about \"function(...)\" ?  that seems to work.\n\nall that said, i think we\u0027re getting into the weeds.  the callback is always called with a single object.  why do we need this to be variable ?  it seems like the existing jsdoc is already exactly what we want.\n\n * @param {string} subject The subject to publish about.\n * @param {!Object} e An arbitrary object associated with this notification.\n * @param {function(!Object)\u003d} opt_lastCallback An optional function to call\n *     after all subscribers have been notified.\n hterm.PubSub.prototype.publish \u003d function(subject, e, opt_lastCallback) {\n...\n    list[i](e);",
+      "parentUuid": "3a0cd8a4_f4acf3d5",
+      "revId": "677effe559d1c0ba14f07e15e1ddf91cc2d6e04c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dcdd047a_06c4c9cf",
         "filename": "hterm/js/hterm_pubsub_tests.js",
         "patchSetId": 1
