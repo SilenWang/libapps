@@ -106,3 +106,14 @@ lib.notNull = function(value) {
   lib.assert(value !== null);
   return value;
 };
+
+/**
+ * Casts function to {!EventListener}.  This is a convenience function solely to
+ * satsify the closure compiler.
+ *
+ * @param {function(...)} f
+ * @return {!EventListener}
+ */
+lib.el = function(f) {
+  return /** @type {!EventListener} */ (f);
+};
