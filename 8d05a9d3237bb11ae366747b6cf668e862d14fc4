@@ -52,6 +52,24 @@
       "revId": "8d05a9d3237bb11ae366747b6cf668e862d14fc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35bc6fb4_558a0964",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-24T20:31:01Z",
+      "side": 1,
+      "message": "Should be fixed in CL:1823185",
+      "parentUuid": "09475672_449102e7",
+      "revId": "8d05a9d3237bb11ae366747b6cf668e862d14fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
