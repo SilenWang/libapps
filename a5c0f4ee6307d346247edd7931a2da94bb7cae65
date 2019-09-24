@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6bb908e_081f092f",
+        "filename": "libdot/js/lib_fs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-24T21:24:06Z",
+      "side": 1,
+      "message": "FileEntry\n\nI was wrong before with my earlier suggestion, but I\u0027ve run this code through closure-compiler with full checks, and it wants FileEntry here.",
+      "range": {
+        "startLine": 158,
+        "startChar": 21,
+        "endLine": 158,
+        "endChar": 41
+      },
+      "revId": "a5c0f4ee6307d346247edd7931a2da94bb7cae65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f36e8379_e8303783",
+        "filename": "libdot/js/lib_fs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-24T21:24:06Z",
+      "side": 1,
+      "message": "lib.notNull(basename)",
+      "range": {
+        "startLine": 166,
+        "startChar": 23,
+        "endLine": 166,
+        "endChar": 31
+      },
+      "revId": "a5c0f4ee6307d346247edd7931a2da94bb7cae65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef0a5c7b_7fda54dd",
+        "filename": "libdot/js/lib_fs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-24T21:24:06Z",
+      "side": 1,
+      "message": "DirectoryEntry",
+      "range": {
+        "startLine": 192,
+        "startChar": 22,
+        "endLine": 192,
+        "endChar": 46
+      },
+      "revId": "a5c0f4ee6307d346247edd7931a2da94bb7cae65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
