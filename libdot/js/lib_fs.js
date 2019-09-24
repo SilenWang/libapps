@@ -161,6 +161,12 @@ lib.fs.getOrCreateFile = function(root, path) {
   var dirname = null;
   var basename = null;
 
+  function onDirFound(dirEntry) {
+    return new Promise((resolve, reject) => {
+      dirEntry.getFile(basename, {create: true}, resolve, reject);
+    });
+  }
+
   var i = path.lastIndexOf('/');
   if (i > -1) {
     dirname = path.substr(0, i);
@@ -170,14 +176,10 @@ lib.fs.getOrCreateFile = function(root, path) {
   }
 
   if (!dirname) {
-    onDirFound(root);
-    return;
+    return onDirFound(root);
   }
 
-  return lib.fs.getOrCreateDirectory(root, dirname)
-    .then((dirEntry) => new Promise((resolve, reject) => {
-      dirEntry.getFile(basename, {create: true}, resolve, reject);
-    }));
+  return lib.fs.getOrCreateDirectory(root, dirname).then(onDirFound);
 };
 
 /**
