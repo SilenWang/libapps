@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "ee85af72_1afa4f1f",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-24T02:59:46Z",
+      "side": 1,
+      "message": "With a little update to lib.assert, this works.\n\nI could either call:\n\nlib.notNull(this.this.lastCursorRowString_);\n\nor\n\nlib.assert(this.lastCursorRowString_ !\u003d\u003d null);\n\nEither is OK, but I like assert better.",
+      "parentUuid": "57fff274_9f37f269",
+      "revId": "442da78f67de315a5dc6fe2516626939a7e94b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06857d43_0a440b37",
         "filename": "libdot/js/lib.js",
         "patchSetId": 2
