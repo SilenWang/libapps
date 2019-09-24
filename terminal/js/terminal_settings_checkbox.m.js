@@ -4,12 +4,11 @@
 
 /**
  * @fileoverview Exports a Polymer element terminal-settings-checkbox.
- * This element automatically handles data binding between the managed
- * preferences and the preferences being displayed in the ui.
  */
 import {polymer} from './nassh_deps.rollup.js';
+import {TerminalSettingsElement} from './terminal_settings_element.m.js';
 
-export class TerminalSettingsCheckboxElement extends polymer.PolymerElement {
+export class TerminalSettingsCheckboxElement extends TerminalSettingsElement {
   static get is() { return 'terminal-settings-checkbox'; }
 
   static get properties() {
@@ -32,45 +31,5 @@ export class TerminalSettingsCheckboxElement extends polymer.PolymerElement {
         <label for="checkbox">[[description]]</label>
         <input id="checkbox" type="checkbox" checked="{{uiValue_::change}}" />
     `;
-  }
-
-  constructor() {
-    super();
-
-    this.preferenceValue_ = null;
-    this.boundPreferenceChanged_ = this.preferenceChanged_.bind(this);
-  }
-
-  connectedCallback() {
-    super.connectedCallback();
-
-    this.preferenceChanged_(
-        window.preferenceManager.get(this.preference));
-    window.preferenceManager.addObserver(
-        this.preference,
-        this.boundPreferenceChanged_);
-  }
-
-  disconnectedCallback() {
-    super.disconnectedCallback();
-
-    window.preferenceManager.removeObserver(
-        this.preference,
-        this.boundPreferenceChanged_);
-  }
-
-  uiChanged_() {
-    if (this.uiValue_ !== this.preferenceValue_) {
-      window.preferenceManager.set(
-          this.preference,
-          this.uiValue_);
-    }
-  }
-
-  preferenceChanged_(value) {
-    this.preferenceValue_ = value;
-    if (this.preferenceValue_ !== this.uiValue_) {
-      this.uiValue_ = this.preferenceValue_;
-    }
   }
 };

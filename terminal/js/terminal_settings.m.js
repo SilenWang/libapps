@@ -6,6 +6,7 @@
  * @fileoverview Initializes global state used in terminal settings.
  */
 import {TerminalSettingsCheckboxElement} from './terminal_settings_checkbox.m.js';
+import {TerminalSettingsDropdownElement} from './terminal_settings_dropdown.m.js';
 
 window.addEventListener('DOMContentLoaded', (event) => {
   lib.init(() => {
@@ -15,6 +16,9 @@ window.addEventListener('DOMContentLoaded', (event) => {
       customElements.define(
           TerminalSettingsCheckboxElement.is,
           TerminalSettingsCheckboxElement);
+      customElements.define(
+          TerminalSettingsDropdownElement.is,
+          TerminalSettingsDropdownElement);
     });
   });
 });

@@ -51,5 +51,6 @@ export {punycode};
  * own dependencies, but instead includes nassh's.
  */
 import {PolymerElement, html} from '@polymer/polymer/polymer-element.js';
+import {} from '@polymer/polymer/lib/elements/dom-repeat.js';
 const polymer = {PolymerElement, html}
 export {polymer};
