@@ -34,6 +34,24 @@
       "revId": "fd004c63177a163068c1380b8fb950dd033a57d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "486193b5_fea74eb0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-24T19:20:19Z",
+      "side": 1,
+      "message": "\u003e 1/ Input to Number.isInteger must be number, but our input was type {symbol|string|number}\n\nis that correct ?  the spec suggests it works fine with any type:\nhttps://www.ecma-international.org/ecma-262/6.0/#sec-isinteger\n\nand it says that internally it does the typeof test:\n\n\u003e If Type(argument) is not Number, return false.\n\nwhich means we\u0027re now testing the typeof twice to satisfy the closure compiler.",
+      "parentUuid": "20255441_5c063135",
+      "revId": "fd004c63177a163068c1380b8fb950dd033a57d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
