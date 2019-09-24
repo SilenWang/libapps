@@ -22,6 +22,30 @@
       "revId": "71381d0d4088086d6f7012b137a559b0ce96f209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2013059e_614d4bf4",
+        "filename": "libdot/js/lib_fs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-24T08:28:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5302a9f4_06a0e09a",
+      "range": {
+        "startLine": 174,
+        "startChar": 12,
+        "endLine": 174,
+        "endChar": 26
+      },
+      "revId": "71381d0d4088086d6f7012b137a559b0ce96f209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
