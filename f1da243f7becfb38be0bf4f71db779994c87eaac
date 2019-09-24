@@ -22,6 +22,30 @@
       "revId": "f1da243f7becfb38be0bf4f71db779994c87eaac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c75453c_43affc3a",
+        "filename": "libdot/js/lib_event.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-24T22:00:45Z",
+      "side": 1,
+      "message": "weeeeeeeell almost\n\nif i call .addListener(), callback is going to be |undefined|, and `undefined !\u003d\u003d null` will pass.",
+      "parentUuid": "7ab76f02_dfd2e3f1",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "f1da243f7becfb38be0bf4f71db779994c87eaac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
