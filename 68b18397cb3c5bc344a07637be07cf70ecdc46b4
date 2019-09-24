@@ -52,6 +52,24 @@
       "revId": "68b18397cb3c5bc344a07637be07cf70ecdc46b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3368079c_71950969",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-24T03:14:55Z",
+      "side": 1,
+      "message": "It looks like jsdoc is independent of the closure compiler.  I don\u0027t believe that the closure compiler recognizes @namespace.\n\nI can\u0027t find any suppression which allows \u0027const lib\u0027",
+      "parentUuid": "f05cb719_88a27cdc",
+      "revId": "68b18397cb3c5bc344a07637be07cf70ecdc46b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
