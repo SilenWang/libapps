@@ -10,17 +10,25 @@
 </head>
 <body>
   <h1>Settings</h1>
-  <terminal-settings-checkbox
-    description="Cursor Blink"
-    preference="cursor-blink">
-  </terminal-settings-checkbox>
-  <terminal-settings-checkbox
-    description="Copy On Select"
-    preference="copy-on-select">
-  </terminal-settings-checkbox>
-  <terminal-settings-dropdown
-    description="Cursor Shape"
-    preference="cursor-shape">
-  </terminal-settings-dropdown>
+  <terminal-settings-collapsible-sections>
+    <terminal-settings-collapsible-section>
+      <h2 slot="title">Cursor</h2>
+      <terminal-settings-checkbox
+        description="Cursor Blink"
+        preference="cursor-blink">
+      </terminal-settings-checkbox>
+      <terminal-settings-dropdown
+        description="Cursor Shape"
+        preference="cursor-shape">
+      </terminal-settings-dropdown>
+    </terminal-settings-collapsible-section>
+    <terminal-settings-collapsible-section>
+      <h2 slot="title">Copy & Paste</h2>
+      <terminal-settings-checkbox
+        description="Copy On Select"
+        preference="copy-on-select">
+      </terminal-settings-checkbox>
+    </terminal-settings-collapsible-section>
+  </terminal-settings-collapsible-sections>
 </body>
 </html>
