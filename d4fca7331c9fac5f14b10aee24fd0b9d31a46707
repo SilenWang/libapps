@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25cac28f_29f2705f",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 3732,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-25T05:07:24Z",
+      "side": 1,
+      "message": "this breaks Ctrl-V pasting.  i think this needs reverting \u0026 rethinking.\n\nwe call onPaste_ from a couple of places where we set text ourselves.  just grep for \"text:\" to see the hits.",
+      "revId": "d4fca7331c9fac5f14b10aee24fd0b9d31a46707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
