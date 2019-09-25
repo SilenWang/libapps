@@ -145,6 +145,24 @@
     },
     {
       "key": {
+        "uuid": "98249191_6af403b5",
+        "filename": "hterm/js/hterm_pubsub.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-25T06:19:13Z",
+      "side": 1,
+      "message": "hmm let me research this a bit more.  looks like eslint has killed its builtin jsdoc support and shifted everything to a new plugin.  should have better luck with that, so i\u0027ll worry about this if it comes up again.",
+      "parentUuid": "d5d1ddb5_dc53015a",
+      "revId": "677effe559d1c0ba14f07e15e1ddf91cc2d6e04c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcdd047a_06c4c9cf",
         "filename": "hterm/js/hterm_pubsub_tests.js",
         "patchSetId": 1
