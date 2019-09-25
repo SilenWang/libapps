@@ -11,6 +11,10 @@ import {
   TerminalSettingsCollapsibleSectionElement,
   TerminalSettingsCollapsibleSectionsElement
 } from './terminal_settings_collapsible_sections.m.js';
+import {
+  TerminalSettingsCategoryElement,
+  TerminalSettingsCategorySelectorElement
+} from './terminal_settings_category_selector.m.js';
 
 window.addEventListener('DOMContentLoaded', (event) => {
   lib.init(() => {
@@ -21,7 +25,9 @@ window.addEventListener('DOMContentLoaded', (event) => {
           TerminalSettingsCheckboxElement,
           TerminalSettingsDropdownElement,
           TerminalSettingsCollapsibleSectionElement,
-          TerminalSettingsCollapsibleSectionsElement];
+          TerminalSettingsCollapsibleSectionsElement,
+          TerminalSettingsCategoryElement,
+          TerminalSettingsCategorySelectorElement];
 
       for (const element of elements) {
         customElements.define(element.is, element);

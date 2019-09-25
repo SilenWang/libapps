@@ -69,7 +69,10 @@ export class TerminalSettingsCollapsibleSectionsElement extends polymer.PolymerE
 
   connectedCallback() {
     super.connectedCallback();
-    this.firstElementChild.setAttribute('expanded', '');
+    const firstSection = this.firstElementChild;
+    if (firstSection) {
+      firstSection.setAttribute('expanded', '');
+    }
   }
 
   clicked_(event) {

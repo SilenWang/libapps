@@ -8,6 +8,26 @@ html {
   font-family: serif;
 }
 
-terminal-settings-checkbox {
+body {
+  display: flex;
+  flex-wrap: nowrap;
+  margin: 0px;
+  padding: 0px;
+}
+
+terminal-settings-category[active] > h2 {
+  background-color: rgb(210, 227, 252);
+}
+
+terminal-settings-collapsible-sections {
+  display: none;
+  flex-grow: 1;
+}
+
+terminal-settings-collapsible-sections[active-category] {
+  display: block;
+}
+
+terminal-settings-checkbox, terminal-settings-dropdown {
   display: block;
 }

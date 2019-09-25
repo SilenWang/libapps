@@ -9,10 +9,30 @@
   <link rel='stylesheet' href='/css/terminal_settings.css'/>
 </head>
 <body>
-  <h1>Settings</h1>
-  <terminal-settings-collapsible-sections>
+  <terminal-settings-category-selector>
+    <terminal-settings-category for="appearance">
+      <h2 slot="title">Appearance</h2>
+    </terminal-settings-category>
+    <terminal-settings-category for="copypaste">
+      <h2 slot="title">Copy & Paste</h2>
+    </terminal-settings-category>
+    <terminal-settings-category for="encoding">
+      <h2 slot="title">Encoding</h2>
+    </terminal-settings-category>
+  </terminal-settings-category-selector>
+
+  <terminal-settings-collapsible-sections id="appearance">
     <terminal-settings-collapsible-section>
-      <h2 slot="title">Cursor</h2>
+      <h2 slot="title">Background Color</h2>
+    </terminal-settings-collapsible-section>
+
+    <terminal-settings-collapsible-section>
+      <h2 slot="title">Text Styling</h2>
+    </terminal-settings-collapsible-section>
+
+    <terminal-settings-collapsible-section>
+      <h2 slot="title">Cursor Styling</h2>
+
       <terminal-settings-checkbox
         description="Cursor Blink"
         preference="cursor-blink">
@@ -22,13 +42,23 @@
         preference="cursor-shape">
       </terminal-settings-dropdown>
     </terminal-settings-collapsible-section>
-    <terminal-settings-collapsible-section>
-      <h2 slot="title">Copy & Paste</h2>
+  </terminal-settings-collapsible-sections>
+
+  <terminal-settings-collapsible-sections id="copypaste">
       <terminal-settings-checkbox
         description="Copy On Select"
         preference="copy-on-select">
       </terminal-settings-checkbox>
-    </terminal-settings-collapsible-section>
+      <terminal-settings-checkbox
+        description="Show Notification When Copying"
+        preference="enable-clipboard-notice">
+      <terminal-settings-checkbox
+        description="Mouse Right Click Pastes"
+        preference="mouse-right-click-paste">
+      </terminal-settings-checkbox>
+  </terminal-settings-collapsible-sections>
+
+  <terminal-settings-collapsible-sections id="encoding">
   </terminal-settings-collapsible-sections>
 </body>
 </html>
