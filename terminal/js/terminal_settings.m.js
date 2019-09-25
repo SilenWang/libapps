@@ -7,18 +7,25 @@
  */
 import {TerminalSettingsCheckboxElement} from './terminal_settings_checkbox.m.js';
 import {TerminalSettingsDropdownElement} from './terminal_settings_dropdown.m.js';
+import {
+  TerminalSettingsCategoryOptionElement,
+  TerminalSettingsCategorySelectorElement
+} from './terminal_settings_category_selector.m.js';
 
 window.addEventListener('DOMContentLoaded', (event) => {
   lib.init(() => {
     window.preferenceManager = new hterm.PreferenceManager('default');
 
     window.preferenceManager.readStorage(() => {
-      customElements.define(
-          TerminalSettingsCheckboxElement.is,
-          TerminalSettingsCheckboxElement);
-      customElements.define(
-          TerminalSettingsDropdownElement.is,
-          TerminalSettingsDropdownElement);
+      const elements = [
+          TerminalSettingsCheckboxElement,
+          TerminalSettingsDropdownElement,
+          TerminalSettingsCategoryOptionElement,
+          TerminalSettingsCategorySelectorElement];
+
+      for (const element of elements) {
+        customElements.define(element.is, element);
+      }
     });
   });
 });
