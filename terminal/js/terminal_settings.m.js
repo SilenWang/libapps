@@ -7,6 +7,7 @@
  */
 import {TerminalSettingsCheckboxElement} from './terminal_settings_checkbox.m.js';
 import {TerminalSettingsDropdownElement} from './terminal_settings_dropdown.m.js';
+import {TerminalSettingsColorpickerElement} from './terminal_settings_colorpicker.m.js';
 import {
   TerminalSettingsCategoryOptionElement,
   TerminalSettingsCategorySelectorElement
@@ -20,6 +21,7 @@ window.addEventListener('DOMContentLoaded', (event) => {
       const elements = [
           TerminalSettingsCheckboxElement,
           TerminalSettingsDropdownElement,
+          TerminalSettingsColorpickerElement,
           TerminalSettingsCategoryOptionElement,
           TerminalSettingsCategorySelectorElement];
 
