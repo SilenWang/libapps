@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f260006b_b089813a",
+        "filename": "libdot/js/lib_event.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-25T07:16:22Z",
+      "side": 1,
+      "message": "lib.assert(!!callback);\n\n/usr/local/google/home/joelhockey/Downloads/libapps/libdot/js/lib_event.js:31: ERROR - [JSC_TYPE_MISMATCH] actual parameter 1 of lib.assert does not match formal parameter\nfound   : function(...*): ?\nrequired: boolean\n    lib.assert(callback);",
+      "revId": "ffaa45be77b5ed034cb596e28491f3f702404c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
