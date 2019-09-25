@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d272a43_2c9f2f04",
+        "filename": "hterm/js/hterm_keyboard.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-25T07:14:50Z",
+      "side": 1,
+      "message": "I always thought that only @const is valid, not @constant.\nhttps://github.com/google/closure-compiler/wiki/Annotating-JavaScript-for-the-Closure-Compiler#const-const-type\n\nBut I see either works for the closure compiler\nhttps://github.com/google/closure-compiler/blob/maven-20190819/src/com/google/javascript/jscomp/parsing/Annotation.java#L94",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 12
+      },
+      "revId": "255c82f4dd11a315da366c69756c129e122fc78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
