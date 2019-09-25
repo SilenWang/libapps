@@ -19,6 +19,24 @@
     <terminal-settings-category for="encoding">
       <h2 slot="title">Encoding</h2>
     </terminal-settings-category>
+    <terminal-settings-category for="keyboard">
+      <h2 slot="title">Keyboard</h2>
+    </terminal-settings-category>
+    <terminal-settings-category for="scrolling">
+      <h2 slot="title">Scrolling</h2>
+    </terminal-settings-category>
+    <terminal-settings-category for="sounds">
+      <h2 slot="title">Sounds</h2>
+    </terminal-settings-category>
+    <terminal-settings-category for="extensions">
+      <h2 slot="title">Extensions</h2>
+    </terminal-settings-category>
+    <terminal-settings-category for="miscellaneous">
+      <h2 slot="title">Miscellaneous</h2>
+    </terminal-settings-category>
+    <terminal-settings-category for="themes">
+      <h2 slot="title">Themes</h2>
+    </terminal-settings-category>
   </terminal-settings-category-selector>
 
   <terminal-settings-collapsible-sections id="appearance">
@@ -33,32 +51,54 @@
     <terminal-settings-collapsible-section>
       <h2 slot="title">Cursor Styling</h2>
 
-      <terminal-settings-checkbox
-        description="Cursor Blink"
-        preference="cursor-blink">
-      </terminal-settings-checkbox>
-      <terminal-settings-dropdown
-        description="Cursor Shape"
-        preference="cursor-shape">
-      </terminal-settings-dropdown>
+      <div class="section-body">
+        <terminal-settings-checkbox
+          description="Cursor Blink"
+          preference="cursor-blink">
+        </terminal-settings-checkbox>
+        <terminal-settings-dropdown
+          description="Cursor Shape"
+          preference="cursor-shape">
+        </terminal-settings-dropdown>
+      </div>
     </terminal-settings-collapsible-section>
   </terminal-settings-collapsible-sections>
 
   <terminal-settings-collapsible-sections id="copypaste">
-      <terminal-settings-checkbox
-        description="Copy On Select"
-        preference="copy-on-select">
-      </terminal-settings-checkbox>
-      <terminal-settings-checkbox
-        description="Show Notification When Copying"
-        preference="enable-clipboard-notice">
-      <terminal-settings-checkbox
-        description="Mouse Right Click Pastes"
-        preference="mouse-right-click-paste">
-      </terminal-settings-checkbox>
+      <div class="section-body">
+        <terminal-settings-checkbox
+          description="Copy On Select"
+          preference="copy-on-select">
+        </terminal-settings-checkbox>
+        <terminal-settings-checkbox
+          description="Show Notification When Copying"
+          preference="enable-clipboard-notice">
+        <terminal-settings-checkbox
+          description="Mouse Right Click Pastes"
+          preference="mouse-right-click-paste">
+        </terminal-settings-checkbox>
+      </div>
   </terminal-settings-collapsible-sections>
 
   <terminal-settings-collapsible-sections id="encoding">
+  </terminal-settings-collapsible-sections>
+
+  <terminal-settings-collapsible-sections id="keyboard">
+  </terminal-settings-collapsible-sections>
+
+  <terminal-settings-collapsible-sections id="scrolling">
+  </terminal-settings-collapsible-sections>
+
+  <terminal-settings-collapsible-sections id="sounds">
+  </terminal-settings-collapsible-sections>
+
+  <terminal-settings-collapsible-sections id="extensions">
+  </terminal-settings-collapsible-sections>
+
+  <terminal-settings-collapsible-sections id="miscellaneous">
+  </terminal-settings-collapsible-sections>
+
+  <terminal-settings-collapsible-sections id="themes">
   </terminal-settings-collapsible-sections>
 </body>
 </html>

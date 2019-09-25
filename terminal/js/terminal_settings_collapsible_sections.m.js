@@ -24,7 +24,7 @@ export class TerminalSettingsCollapsibleSectionElement extends polymer.PolymerEl
           position: absolute;
           right: 0;
           top: 50%;
-          transform: translateY(-50%);
+          transform: scaleY(.75) translateY(-50%);
         }
 
         #content {

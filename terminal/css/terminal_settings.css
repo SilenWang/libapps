@@ -5,7 +5,10 @@
  */
 
 html {
-  font-family: serif;
+  color: rgb(95, 99, 104);
+  font-family: 'Roboto';
+  font-size: small;
+  line-height: 2.65em;
 }
 
 body {
@@ -15,19 +18,32 @@ body {
   padding: 0px;
 }
 
+terminal-settings-category > h2 {
+  cursor: pointer;
+  padding: 0 40px 0 20px;
+  user-select: none;
+}
+
 terminal-settings-category[active] > h2 {
   background-color: rgb(210, 227, 252);
+  border-radius: 0 20px 20px 0;
+  color: rgb(26, 115, 232);
 }
 
 terminal-settings-collapsible-sections {
   display: none;
   flex-grow: 1;
+  margin: 0 40px;
 }
 
 terminal-settings-collapsible-sections[active-category] {
   display: block;
 }
 
-terminal-settings-checkbox, terminal-settings-dropdown {
+.section-body {
+  padding: 0 50px;
+}
+
+.section-body > * {
   display: block;
 }

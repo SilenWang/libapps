@@ -12,12 +12,7 @@ export class TerminalSettingsCategoryElement extends polymer.PolymerElement {
 
   static get template() {
     return polymer.html`
-        <style>
-          #title {
-            cursor: pointer;
-          }
-        </style>
-        <div id="title">
+        <div>
           <slot name="title"></slot>
         </div>
     `;
