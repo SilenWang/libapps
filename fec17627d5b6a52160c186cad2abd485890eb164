@@ -22,6 +22,52 @@
       "revId": "fec17627d5b6a52160c186cad2abd485890eb164",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcbb9024_6ebfb948",
+        "filename": "terminal/html/terminal_settings.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-26T07:11:04Z",
+      "side": 1,
+      "message": "Use double indentation for wrapping:\n\n  \u003cterminal-settings-checkbox\n      description\u003d\"Cursor Blink\"\n      preference\u003d\"cursor-blink\"\u003e\n  \u003c/terminal-settings-checkbox\u003e",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "fec17627d5b6a52160c186cad2abd485890eb164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2f0f455_68d58ae0",
+        "filename": "terminal/html/terminal_settings.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-26T07:11:04Z",
+      "side": 1,
+      "message": "Add a TODO for i18n, or add strings as part of this CL.",
+      "range": {
+        "startLine": 18,
+        "startChar": 17,
+        "endLine": 18,
+        "endChar": 31
+      },
+      "revId": "fec17627d5b6a52160c186cad2abd485890eb164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
