@@ -16,6 +16,24 @@
       "revId": "d4fca7331c9fac5f14b10aee24fd0b9d31a46707",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "464935a1_40152796",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 3732,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-26T02:18:32Z",
+      "side": 1,
+      "message": "Fixed in CL:1826060",
+      "parentUuid": "25cac28f_29f2705f",
+      "revId": "d4fca7331c9fac5f14b10aee24fd0b9d31a46707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
