@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "385a17ae_b8e66739",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-26T03:32:25Z",
+      "side": 1,
+      "message": "1/ We could put a return statement in the functions\n2/ We could move this into externs (along with lib_storage lib.Storage)",
+      "parentUuid": "7084e67a_34d29fdc",
+      "revId": "8d05a9d3237bb11ae366747b6cf668e862d14fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a15268db_d7214b93",
         "filename": "hterm/js/hterm_scrollport.js",
         "patchSetId": 2
