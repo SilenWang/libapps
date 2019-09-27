@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "88ab56e7_f5e98b58",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-27T06:32:04Z",
+      "side": 1,
+      "message": "lets add a stub return value for now\n\nit\u0027s less of an issue as the eslint jsdoc plugin allows turning on rules independently, but i think we\u0027ll want to eventually flip on this one\nhttps://github.com/gajus/eslint-plugin-jsdoc#eslint-plugin-jsdoc-rules-require-returns-check",
+      "parentUuid": "385a17ae_b8e66739",
+      "revId": "8d05a9d3237bb11ae366747b6cf668e862d14fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a15268db_d7214b93",
         "filename": "hterm/js/hterm_scrollport.js",
         "patchSetId": 2
