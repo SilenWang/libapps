@@ -22,6 +22,30 @@
       "revId": "255c82f4dd11a315da366c69756c129e122fc78b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d644d19_24c644e9",
+        "filename": "hterm/js/hterm_keyboard.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-27T19:25:42Z",
+      "side": 1,
+      "message": "we should settle on using only one of the tags (they\u0027re aliases to each other).\n\ni don\u0027t have a strong opinion on which one (i went for \"we tend to avoid unnecessary abbreviations\", and eliding 3 bytes didn\u0027t seem \"necessary\"), so if all the tools we care about support both, but you prefer one over the other, i\u0027m fine with switching.",
+      "parentUuid": "0d272a43_2c9f2f04",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 12
+      },
+      "revId": "255c82f4dd11a315da366c69756c129e122fc78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
