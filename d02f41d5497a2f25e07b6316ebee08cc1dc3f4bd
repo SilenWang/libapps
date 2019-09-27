@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75e1ed03_078763d2",
+        "filename": "terminal/js/terminal_settings_category_selector.m.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-27T06:38:23Z",
+      "side": 1,
+      "message": "Maybe this should wrap, and below",
+      "revId": "d02f41d5497a2f25e07b6316ebee08cc1dc3f4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
