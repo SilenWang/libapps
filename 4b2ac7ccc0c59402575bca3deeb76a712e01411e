@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "5700f1c7_29fe1eb3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-28T20:21:15Z",
+      "side": 1,
+      "message": "we\u0027ve talked about redoing nassh\u0027s UI with modern web components like polymer (which i\u0027m fine with), but people haven\u0027t broken ground on that at all",
+      "parentUuid": "c427db1c_e876950e",
+      "revId": "4b2ac7ccc0c59402575bca3deeb76a712e01411e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "880447f7_9628f76f",
         "filename": "package.json",
         "patchSetId": 2
