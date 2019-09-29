@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ee52739_da6c5dec",
+        "filename": "libdot/js/lib_resource.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-29T23:17:36Z",
+      "side": 0,
+      "message": "I\u0027m curious why you replaced the other occurrence of this with \u0027lib.assert(defaultValue !\u003d\u003d undefined)\u0027, but not this one.\n\nI don\u0027t mind any way for either.",
+      "range": {
+        "startLine": 72,
+        "startChar": 43,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "e78f0309a27e29a9193a6e3b88f6a9e94d6d58a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
