@@ -46,6 +46,30 @@
       "revId": "255c82f4dd11a315da366c69756c129e122fc78b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4200f63f_0e737251",
+        "filename": "hterm/js/hterm_keyboard.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-29T23:29:11Z",
+      "side": 1,
+      "message": "I prefer @const only because it\u0027s what I\u0027m more familiar with.  I guess it also matches \u0027const\u0027 keyword in JS.  But I don\u0027t mind either way.",
+      "parentUuid": "9d644d19_24c644e9",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 12
+      },
+      "revId": "255c82f4dd11a315da366c69756c129e122fc78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
