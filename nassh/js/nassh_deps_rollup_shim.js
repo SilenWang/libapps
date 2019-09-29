@@ -12,6 +12,7 @@
  *
  * Note: After making changes to this file it is necessary to run
  * ../bin/mkdeps.sh in order for nassh to pick them up.
+ *
  */
 
 /**
