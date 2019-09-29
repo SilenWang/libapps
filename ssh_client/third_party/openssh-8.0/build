@@ -138,7 +138,8 @@ def src_install(metadata):
     tc = metadata['toolchain']
     for lib in ('libopenssh.a', 'libssh.a',
                 'openbsd-compat/libopenbsd-compat.a'):
-        ssh_client.copy(lib, os.path.join(tc.libdir, os.path.basename(lib)))
+        target = '%s-%s.a' % (os.path.basename(lib)[:-2], metadata['PV'][:3])
+        ssh_client.copy(lib, os.path.join(tc.libdir, target))
 
     plugin_docs = os.path.join(ssh_client.OUTPUT, 'plugin', 'docs')
     os.makedirs(plugin_docs, exist_ok=True)
