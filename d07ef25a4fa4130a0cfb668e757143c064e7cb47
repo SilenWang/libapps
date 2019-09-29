@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffa8a0e7_eef1b2d4",
+        "filename": "libdot/js/lib_event.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-29T07:00:54Z",
+      "side": 1,
+      "message": "My preference would be to delete this line and rely that closure compiler is already enforcing that callback in non-null.",
+      "revId": "d07ef25a4fa4130a0cfb668e757143c064e7cb47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
