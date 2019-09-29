@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4fed3cc_7c56ced5",
+        "filename": "libdot/bin/libdot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-29T22:14:51Z",
+      "side": 1,
+      "message": "these u changes aren\u0027t related, but i\u0027m in here already\n\nthese are hold overs from when the code was in chromite and runs under py2 \u0026 py3 and needed the u prefix to get unicode strings.  that\u0027s the default in py3 and what we require.",
+      "revId": "83f1b99c6478a6d0b194dd7cbc2d68351946670c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
