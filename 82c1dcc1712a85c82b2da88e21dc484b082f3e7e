@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a396f94f_29dfa72b",
+        "filename": "libdot/bin/lint",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-29T20:56:16Z",
+      "side": 1,
+      "message": "The set of files to lint.",
+      "range": {
+        "startLine": 303,
+        "startChar": 25,
+        "endLine": 303,
+        "endChar": 78
+      },
+      "revId": "82c1dcc1712a85c82b2da88e21dc484b082f3e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
