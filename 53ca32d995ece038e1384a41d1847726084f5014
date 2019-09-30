@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d95690ad_14ef1703",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-30T21:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63703989_9d91be64",
+      "revId": "53ca32d995ece038e1384a41d1847726084f5014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2bd5c36_179ad6da",
         "filename": "nassh/js/nassh.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "53ca32d995ece038e1384a41d1847726084f5014",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd50e10c_1abd4fc8",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-30T21:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2bd5c36_179ad6da",
+      "revId": "53ca32d995ece038e1384a41d1847726084f5014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "991b049c_092916e1",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-30T21:09:49Z",
+      "side": 1,
+      "message": "I\u0027ll add a TODO.",
+      "parentUuid": "c6841e5f_91784a8e",
+      "revId": "53ca32d995ece038e1384a41d1847726084f5014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d255557a_d3fb7d35",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 2
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "aef28d3a_b0492db7",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-30T21:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d255557a_d3fb7d35",
+      "revId": "53ca32d995ece038e1384a41d1847726084f5014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eb0a9cd_87e32be5",
         "filename": "nassh/js/nassh_google_relay_html.js",
         "patchSetId": 2
@@ -84,6 +156,24 @@
       "revId": "53ca32d995ece038e1384a41d1847726084f5014",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "069bfe92_0aa60426",
+        "filename": "nassh/js/nassh_google_relay_html.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-09-30T21:09:49Z",
+      "side": 1,
+      "message": "This will happen when we enforce checkTypes",
+      "parentUuid": "8eb0a9cd_87e32be5",
+      "revId": "53ca32d995ece038e1384a41d1847726084f5014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
