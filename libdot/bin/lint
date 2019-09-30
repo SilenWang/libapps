@@ -321,9 +321,10 @@ def main(argv, paths=(), mkdeps=None, eslint_args=(),
 
     if mkdeps:
         mkdeps(opts)
-    return 0 if all((
-        run_eslint(opts, eslint_args), run_closure(opts, closure_args),
-    )) else 1
+    run_eslint(opts, eslint_args)
+    #return 0 if all((
+    #    run_eslint(opts, eslint_args), run_closure(opts, closure_args),
+    #)) else 1
 
 
 if __name__ == '__main__':
