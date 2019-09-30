@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3a658e8_f84b5ee5",
+        "filename": ".eslintrc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-30T22:40:21Z",
+      "side": 1,
+      "message": "no space after the [",
+      "revId": "d6d207a4bb4ffbc7f398f064ef726adaa4411d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbcdb250_44cd2633",
+        "filename": "hterm/js/hterm_screen_tests.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-30T22:40:21Z",
+      "side": 1,
+      "message": "pretty sure the parens are unnecessary",
+      "revId": "d6d207a4bb4ffbc7f398f064ef726adaa4411d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba35a91f_43f5a427",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1539,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-30T22:40:21Z",
+      "side": 1,
+      "message": "you\u0027re making a template string ...",
+      "revId": "d6d207a4bb4ffbc7f398f064ef726adaa4411d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23756490_0853a36a",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-30T22:40:21Z",
+      "side": 1,
+      "message": "... but this migration failed and is being created as literal text",
+      "revId": "d6d207a4bb4ffbc7f398f064ef726adaa4411d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf4c1e3d_c8929fce",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1573,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-30T22:40:21Z",
+      "side": 1,
+      "message": "also broken",
+      "revId": "d6d207a4bb4ffbc7f398f064ef726adaa4411d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bbd572c_375c9f4e",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-30T22:40:21Z",
+      "side": 1,
+      "message": "also broken",
+      "revId": "d6d207a4bb4ffbc7f398f064ef726adaa4411d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc24974e_72c5b749",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1594,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-30T22:40:21Z",
+      "side": 1,
+      "message": "also broken",
+      "revId": "d6d207a4bb4ffbc7f398f064ef726adaa4411d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0deeb6c0_e9375483",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1595,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-30T22:40:21Z",
+      "side": 1,
+      "message": "also broken",
+      "revId": "d6d207a4bb4ffbc7f398f064ef726adaa4411d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc5a901b_0ad355fa",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-30T22:40:21Z",
+      "side": 1,
+      "message": "this is all broken too",
+      "revId": "d6d207a4bb4ffbc7f398f064ef726adaa4411d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d89bc959_c02ebbe5",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-30T22:40:21Z",
+      "side": 1,
+      "message": "use template strings here since you\u0027re rewriting it.  that might get you back under 80 cols in the process.",
+      "revId": "d6d207a4bb4ffbc7f398f064ef726adaa4411d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1acd9484_95123f68",
+        "filename": "libdot/bin/lint",
+        "patchSetId": 3
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-30T22:40:21Z",
+      "side": 1,
+      "message": "#oops",
+      "revId": "d6d207a4bb4ffbc7f398f064ef726adaa4411d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65cf1ae3_75d79024",
+        "filename": "libdot/third_party/intl-segmenter/intl-segmenter.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-30T22:40:21Z",
+      "side": 1,
+      "message": "is this de-indenting correct ?  you\u0027re in a function block here.",
+      "revId": "d6d207a4bb4ffbc7f398f064ef726adaa4411d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7213db1_1e75aa49",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-30T22:40:21Z",
+      "side": 1,
+      "message": "imo if arrow funcs can\u0027t live on one line they should use braces\n\n .then((response) \u003d\u003e {\n   return this.isExpectedResponse_(\n       response, nassh.sftp.packets.AttrsPacket, \u0027STAT\u0027));\n })\n .then((response) \u003d\u003e response.attrs);",
+      "revId": "d6d207a4bb4ffbc7f398f064ef726adaa4411d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
