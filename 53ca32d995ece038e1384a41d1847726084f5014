@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63703989_9d91be64",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-30T01:48:32Z",
+      "side": 1,
+      "message": "add braces while you\u0027re here",
+      "revId": "53ca32d995ece038e1384a41d1847726084f5014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2bd5c36_179ad6da",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-30T01:48:32Z",
+      "side": 1,
+      "message": "line too long",
+      "revId": "53ca32d995ece038e1384a41d1847726084f5014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6841e5f_91784a8e",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-30T01:48:32Z",
+      "side": 1,
+      "message": "make a typedef for this?",
+      "revId": "53ca32d995ece038e1384a41d1847726084f5014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d255557a_d3fb7d35",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-30T01:48:32Z",
+      "side": 1,
+      "message": "line too long",
+      "revId": "53ca32d995ece038e1384a41d1847726084f5014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eb0a9cd_87e32be5",
+        "filename": "nassh/js/nassh_google_relay_html.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-09-30T01:48:32Z",
+      "side": 1,
+      "message": "should add 10 here for the second arg",
+      "revId": "53ca32d995ece038e1384a41d1847726084f5014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
