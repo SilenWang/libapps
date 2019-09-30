@@ -38,6 +38,9 @@ def src_configure(metadata):
 
     EXTRA_CFLAGS = [
         '-I%s' % (os.path.join(tc.incdir, 'glibc-compat'),),
+        '-DHAVE_STRUCT_SOCKADDR_STORAGE',
+        '-DHAVE_STRUCT_IN6_ADDR',
+        '-DHAVE_STRUCT_SOCKADDR_IN6',
     ]
 
     cmd = [
