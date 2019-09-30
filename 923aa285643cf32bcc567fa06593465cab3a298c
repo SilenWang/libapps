@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7e21327_a47c32e5",
+        "filename": "ssh_client/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-09-30T21:18:18Z",
+      "side": 1,
+      "message": "Unless \"ver\" is a conventional shorthand, do you mind using \"version\" throughout?",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "923aa285643cf32bcc567fa06593465cab3a298c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba6c3f49_db5b9ec0",
+        "filename": "ssh_client/third_party/openssh-7.9/build",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-09-30T21:18:18Z",
+      "side": 1,
+      "message": "[:-2] and [:3] are somewhat cryptic. Maybe you can improve readability without having to add much boilerplate? Maybe just append an example target value to illustrate?",
+      "range": {
+        "startLine": 141,
+        "startChar": 29,
+        "endLine": 141,
+        "endChar": 77
+      },
+      "revId": "923aa285643cf32bcc567fa06593465cab3a298c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
