@@ -779,7 +779,8 @@ lib.PreferenceManager.prototype.exportAsJson = function() {
  * @param {!Object} json The JSON settings to import.
  * @param {function()=} opt_onComplete
  */
-lib.PreferenceManager.prototype.importFromJson = function(json, opt_onComplete) {
+lib.PreferenceManager.prototype.importFromJson = function(
+    json, opt_onComplete) {
   this.isImportingJson_ = true;
 
   let pendingWrites = 0;
