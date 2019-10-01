@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b5f3097_666dd792",
+        "filename": "kokoro/container",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1268412
+      },
+      "writtenOn": "2019-10-01T22:16:27Z",
+      "side": 1,
+      "message": "I\u0027m not sure we should be exposing placer paths.\nFrom these open source docs [1], cleanr would sanitize placer paths:\nhttp://google3/devtools/ospo/website/cleanr/cleanr.py?l\u003d806-814  \n\nIs there a way we could have this in google3?\n\n[1] http://go/opensource/website#docs",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 53
+      },
+      "revId": "eb52ca2e59f8bf6b1f658b684654e4ed4aad4612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
