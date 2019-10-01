@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75917c70_dd2f3a79",
+        "filename": ".eslintrc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-01T22:18:14Z",
+      "side": 1,
+      "message": "optional: jsdoc* should be here to keep ordered",
+      "revId": "6dbcce9ec6de6e204af0eddaac3c550f2e2ecdd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
