@@ -22,6 +22,30 @@
       "revId": "eb52ca2e59f8bf6b1f658b684654e4ed4aad4612",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45329d3f_f81cb63b",
+        "filename": "kokoro/container",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-02T04:26:41Z",
+      "side": 1,
+      "message": "i figured this part would be debatable ;)\n\ni can drop the upload() call here.  all the rest should be in the public repo imo as it\u0027s useful for reproducing things with public-only code.",
+      "parentUuid": "4b5f3097_666dd792",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 53
+      },
+      "revId": "eb52ca2e59f8bf6b1f658b684654e4ed4aad4612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
