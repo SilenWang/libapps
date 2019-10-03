@@ -16,6 +16,24 @@
       "revId": "d02f41d5497a2f25e07b6316ebee08cc1dc3f4bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b2139c3_46abd320",
+        "filename": "terminal/js/terminal_settings_category_selector.m.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-03T05:34:41Z",
+      "side": 1,
+      "message": "Is the standard not 80 chars?",
+      "parentUuid": "75e1ed03_078763d2",
+      "revId": "d02f41d5497a2f25e07b6316ebee08cc1dc3f4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
