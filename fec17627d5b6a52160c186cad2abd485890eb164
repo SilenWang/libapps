@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "02513ae9_25d52ae8",
+        "filename": "terminal/html/terminal_settings.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-03T05:32:31Z",
+      "side": 1,
+      "message": "I was mistaken, chromium has .m.js extensions, but for other reasons not because it is standard.",
+      "parentUuid": "6169a5dc_da4a06e6",
+      "range": {
+        "startLine": 7,
+        "startChar": 35,
+        "endLine": 7,
+        "endChar": 57
+      },
+      "revId": "fec17627d5b6a52160c186cad2abd485890eb164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcbb9024_6ebfb948",
         "filename": "terminal/html/terminal_settings.html",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "fec17627d5b6a52160c186cad2abd485890eb164",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "377b9170_6ede6ae1",
+        "filename": "terminal/html/terminal_settings.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-03T05:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcbb9024_6ebfb948",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "fec17627d5b6a52160c186cad2abd485890eb164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -92,6 +140,30 @@
       "revId": "fec17627d5b6a52160c186cad2abd485890eb164",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4109aed_afda16af",
+        "filename": "terminal/html/terminal_settings.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-03T05:32:31Z",
+      "side": 1,
+      "message": "I\u0027ve added a TODO.\n\nI will update the translations in a commit soon, but the text fragments are changing quickly as UX is iterating, so I wanted to avoid doing unnecessary work in this change.\n\nGiven the previous stub was hard coded english, and that this page is hidden behind a flag, I am happy that this isn\u0027t a regression.",
+      "parentUuid": "1eeeed2b_1d7985f8",
+      "range": {
+        "startLine": 18,
+        "startChar": 17,
+        "endLine": 18,
+        "endChar": 31
+      },
+      "revId": "fec17627d5b6a52160c186cad2abd485890eb164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
