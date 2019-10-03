@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b53504b0_6d49fb05",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-03T23:25:49Z",
+      "side": 0,
+      "message": "two blank lines",
+      "revId": "5b0129bab0e1b2e02262559eff355b89413fbaac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

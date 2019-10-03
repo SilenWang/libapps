@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39aec48d_7e58a72b",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-03T23:25:49Z",
+      "side": 1,
+      "message": "if you need deps in terminal/ for terminal/html/ usage, you\u0027ll need to write your own mkdeps script.  after all, this invocation isn\u0027t going to be part of the release.",
+      "revId": "cc3b86777b507df13cca972795162b66057c66d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0469448d_33d6225f",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-03T23:25:49Z",
+      "side": 1,
+      "message": "use a tuple instead of a list if you don\u0027t need it to be mutable",
+      "revId": "cc3b86777b507df13cca972795162b66057c66d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e1be5f8_25696bec",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-03T23:25:49Z",
+      "side": 1,
+      "message": "don\u0027t use semi-colons.  didn\u0027t pylint reject this ?",
+      "revId": "cc3b86777b507df13cca972795162b66057c66d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "916e4aee_338def34",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-03T23:25:49Z",
+      "side": 1,
+      "message": "just write mkdepsonce \u003d None.  no need for callback/lambda at all.",
+      "revId": "cc3b86777b507df13cca972795162b66057c66d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4ecda87_10de6c43",
+        "filename": "terminal/js/terminal_settings_checkbox_tests.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-03T23:25:49Z",
+      "side": 1,
+      "message": "you shouldn\u0027t need this.  the common code should be providing this for you.",
+      "revId": "cc3b86777b507df13cca972795162b66057c66d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6188989e_1772257f",
+        "filename": "terminal/js/terminal_settings_test.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-03T23:25:49Z",
+      "side": 1,
+      "message": "you should be using the form of the existing xxx_test.js files",
+      "revId": "cc3b86777b507df13cca972795162b66057c66d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
