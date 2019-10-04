@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "201570b4_230666e7",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-04T05:30:39Z",
+      "side": 1,
+      "message": "Copy pattern in https://chromium.googlesource.com/apps/libapps/+/e5bbf0657a0360bb521d42602261dd8d773e3c41/hterm/bin/lint#32\n\nMake this function check if it needs to do work rather than what you have in main.  Also, add terminal/.gitignore similar to nassh/.gitignore, and don\u0027t bother cleaning up the rollup file. \n\ndef mkdeps(_opts):\n  nassh_rollup \u003d os.path.join(NASSH_DIR, \u0027js\u0027, \u0027nassh_deps.rollup.js\u0027)\n  terminal_rollup \u003d os.path.join(terminal.DIR, \u0027js\u0027, \u0027nassh_deps.rollup.js\u0027)\n  if !os.path.exists(terminal_rollup):\n    libdot.run([os.path.join(NASSH_DIR, \u0027bin\u0027, \u0027mkdeps\u0027)])\n    copyfile(nassh_rollup, terminal_rollup)",
+      "revId": "cc3b86777b507df13cca972795162b66057c66d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0469448d_33d6225f",
         "filename": "terminal/bin/load_tests",
         "patchSetId": 11
@@ -64,6 +81,23 @@
       "writtenOn": "2019-10-03T23:25:49Z",
       "side": 1,
       "message": "just write mkdepsonce \u003d None.  no need for callback/lambda at all.",
+      "revId": "cc3b86777b507df13cca972795162b66057c66d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f190af3_ba19cd40",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-04T05:30:39Z",
+      "side": 1,
+      "message": "Make sure this returns error if either test fails.\nhttps://chromium.googlesource.com/apps/libapps/+/d9f56b846edf9e42fd358f198dbbcb7266f876c8/kokoro/build#230\n\nMaybe:\n\ndef main(argv):\n  \"\"\"The main func!\"\"\"\n  ret \u003d nil\n  for page in [TERMINAL_TEST_PAGE, TERMINAL_SETTINGS_PAGE]:\n    result \u003d libdot.load_tests.test_runner_main(argv, page, serve\u003dTrue, mkdeps\u003dmkdeps)\n    if ret \u003d\u003d nil || ret.returncode \u003d\u003d 0:\n      ret \u003d result\n  return ret",
       "revId": "cc3b86777b507df13cca972795162b66057c66d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
