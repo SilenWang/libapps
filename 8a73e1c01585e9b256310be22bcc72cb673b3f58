@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a1c43b8_5caf6108",
+        "filename": "ssh_client/third_party/openssl/nacl.patch",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-09T23:49:05Z",
+      "side": 1,
+      "message": "this check is to use the arc4random API on WASI as it supports that, and we don\u0027t have to emulate /dev/urandom ourselves",
+      "revId": "8a73e1c01585e9b256310be22bcc72cb673b3f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

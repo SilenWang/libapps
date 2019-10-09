@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8844bf6c_0a79bd01",
+        "filename": "ssh_client/third_party/openssl/nacl.patch",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-09T23:49:05Z",
+      "side": 0,
+      "message": "i dropped this hunk because we don\u0027t build any openssl apps, so there\u0027s no need to patch any of them",
+      "revId": "d416f20b9a84f250a32f0759a6ae9ad9442d59c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
