@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b110cd0_06973e62",
+        "filename": "ssh_client/third_party/ldns/build",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2019-10-09T22:44:02Z",
+      "side": 1,
+      "message": "Maybe insert what you wrote in change description here?",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 36
+      },
+      "revId": "1271c5a7e50ea427a8c098c49c51b4fdd37ad44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
