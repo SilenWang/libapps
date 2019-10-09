@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d81eb2d7_b5bb8157",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-09T07:26:29Z",
+      "side": 1,
+      "message": "The release process already includes this file, this copied file is to replicate the release structure while running tests.",
+      "parentUuid": "39aec48d_7e58a72b",
+      "revId": "cc3b86777b507df13cca972795162b66057c66d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "201570b4_230666e7",
         "filename": "terminal/bin/load_tests",
         "patchSetId": 11
@@ -33,6 +51,24 @@
       "revId": "cc3b86777b507df13cca972795162b66057c66d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c35666c5_f23ce248",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-09T07:26:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "201570b4_230666e7",
+      "revId": "cc3b86777b507df13cca972795162b66057c66d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8a185051_c8dadb51",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-09T07:26:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0469448d_33d6225f",
+      "revId": "cc3b86777b507df13cca972795162b66057c66d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e1be5f8_25696bec",
         "filename": "terminal/bin/load_tests",
         "patchSetId": 11
@@ -67,6 +121,24 @@
       "revId": "cc3b86777b507df13cca972795162b66057c66d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1463781_baa5ceb5",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-09T07:26:29Z",
+      "side": 1,
+      "message": "Done, sorry I didn\u0027t run pylint on my more recent changes. I have done so on the new patch set.",
+      "parentUuid": "2e1be5f8_25696bec",
+      "revId": "cc3b86777b507df13cca972795162b66057c66d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "d3788797_91019cf1",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-09T07:26:29Z",
+      "side": 1,
+      "message": "I\u0027ve removed this code.",
+      "parentUuid": "916e4aee_338def34",
+      "revId": "cc3b86777b507df13cca972795162b66057c66d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f190af3_ba19cd40",
         "filename": "terminal/bin/load_tests",
         "patchSetId": 11
@@ -101,6 +191,24 @@
       "revId": "cc3b86777b507df13cca972795162b66057c66d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "157bd888_2212b2b9",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-09T07:26:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f190af3_ba19cd40",
+      "revId": "cc3b86777b507df13cca972795162b66057c66d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "749df8b3_2335c270",
+        "filename": "terminal/js/terminal_settings_checkbox_tests.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-09T07:26:29Z",
+      "side": 1,
+      "message": "Unfortunately moving this to the common code breaks linting.\n\nThis is because we lint terminal_settings_test.js and terminal_test.js at the same time, so it complains about assert already being defined.\n\nOne solution would be to seperate the settings and non settings linting, another is to move these declarations to the tests themselves. Both options seem reasonable to me, although the first is more complicated.",
+      "parentUuid": "d4ecda87_10de6c43",
+      "revId": "cc3b86777b507df13cca972795162b66057c66d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6188989e_1772257f",
         "filename": "terminal/js/terminal_settings_test.js",
         "patchSetId": 11
@@ -132,6 +258,24 @@
       "writtenOn": "2019-10-03T23:25:49Z",
       "side": 1,
       "message": "you should be using the form of the existing xxx_test.js files",
+      "revId": "cc3b86777b507df13cca972795162b66057c66d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a85f03a_edfc0e55",
+        "filename": "terminal/js/terminal_settings_test.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-09T07:26:29Z",
+      "side": 1,
+      "message": "I am not quite sure what you mean with this comment.\n\nI did notice on reflection that we weren\u0027t handling earlyError in this file, so have added it back, and moved it inside an IIFE, again to satisfy the linter (and because it really shouldn\u0027t be global).",
+      "parentUuid": "6188989e_1772257f",
       "revId": "cc3b86777b507df13cca972795162b66057c66d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
