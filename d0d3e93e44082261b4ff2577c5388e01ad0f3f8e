@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47bfd46e_bf0257e8",
+        "filename": ".gitignore",
+        "patchSetId": 16
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-10T02:51:19Z",
+      "side": 1,
+      "message": "comments are full sentences, so period at the end",
+      "revId": "d0d3e93e44082261b4ff2577c5388e01ad0f3f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89a5debf_bfbbf3a2",
+        "filename": ".gitignore",
+        "patchSetId": 16
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-10T02:51:19Z",
+      "side": 1,
+      "message": "this belongs under terminal/",
+      "revId": "d0d3e93e44082261b4ff2577c5388e01ad0f3f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50857c54_d9545064",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 16
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-10T02:51:19Z",
+      "side": 1,
+      "message": "two blank lines",
+      "revId": "d0d3e93e44082261b4ff2577c5388e01ad0f3f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceed74e8_fcdc1b2d",
+        "filename": "terminal/js/polymer.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-10T02:51:19Z",
+      "side": 1,
+      "message": "this is non-test code importing this file which means doing it bin/load_tests isn\u0027t sufficient because rolling the release won\u0027t include it.  so you have code that passes tests, but isn\u0027t usable at runtime.",
+      "revId": "d0d3e93e44082261b4ff2577c5388e01ad0f3f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

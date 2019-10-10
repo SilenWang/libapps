@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "330d1e3f_2f337970",
+        "filename": "terminal/js/terminal_test.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-10T02:51:19Z",
+      "side": 0,
+      "message": "why ?  the default storage isn\u0027t usable for tests as it\u0027s going to be a persistent/session storage instead.  we specifically want tests to use memory.",
+      "revId": "4d07f1d2962cd4940b9b1f40f6f85c43a7152166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
