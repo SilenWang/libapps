@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "de14851b_ba4d3e4d",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 14
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-10T02:21:07Z",
+      "side": 1,
+      "message": "I just found this style guide which indicates that in this case we import the whole package.\n\nhttp://google.github.io/styleguide/pyguide.html#22-imports\n\nBut my thinking that made me change this was that I first wondered how to make all the imports sorted, and it was hard to decide when using different forms of import.  So I thought it would be better to  have them all consistent, and I also like seeing \u0027shutil.copyfile\u0027 rather than just \u0027copyfile\u0027 so that I know where it is coming from.",
+      "parentUuid": "ea9329b6_ff997cf3",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 13
+      },
+      "revId": "469ede3051d8f99f78f6d1fed0603cde5fe85e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b841071_0eeac611",
         "filename": "terminal/bin/load_tests",
         "patchSetId": 14
@@ -45,6 +69,30 @@
       "revId": "469ede3051d8f99f78f6d1fed0603cde5fe85e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84389cae_292bb423",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-10T02:21:07Z",
+      "side": 1,
+      "message": "I don\u0027t recall making a considered decision here - probably just subconscious.  As I look at it now, I could go either way for most of these.  If you have a strong feeling to change something - feel free to suggest.\n\nI feel like \u0027NASSH_DIR\u0027 should definitely be a const.\nAnd then the others that refer to NASSH_DIR can also be in close proximity so they can be const.\n\n\u0027terminal_rollup\u0027 feels more localized just to where it is used.",
+      "parentUuid": "5b841071_0eeac611",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "469ede3051d8f99f78f6d1fed0603cde5fe85e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1d32e484_b915396f",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-10T02:21:07Z",
+      "side": 1,
+      "message": "I often change my mind ;-)\n\nAfter I made changes to libdot and then had to delete and force the deps to copy over a few times, I thought that the copy is very cheap so we should always do it for convenience.",
+      "parentUuid": "7b79e921_4779a436",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 15
+      },
+      "revId": "469ede3051d8f99f78f6d1fed0603cde5fe85e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ca9d851_1e5bb260",
         "filename": "terminal/js/terminal_settings_checkbox.js",
         "patchSetId": 14
@@ -91,6 +163,30 @@
       "revId": "469ede3051d8f99f78f6d1fed0603cde5fe85e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f9dc70a_006e50cc",
+        "filename": "terminal/js/terminal_settings_checkbox.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-10T02:21:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1ca9d851_1e5bb260",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "revId": "469ede3051d8f99f78f6d1fed0603cde5fe85e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
