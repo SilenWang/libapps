@@ -192,3 +192,21 @@ terminal.Command.prototype.exit = function(code) {
     return;
   }
 };
+
+/**
+ * Wait for a condition.
+ *
+ * @param {function():boolean} testFn Returns true when wait is over.
+ * @return {!Promise<void>} Promise which resolve once testFn returns true.
+ */
+terminal.waitUntil = async function(testFn) {
+  return new Promise((resolve) => {
+    const check = () => {
+      if (testFn()) {
+        return resolve();
+      }
+      setTimeout(check, 20);
+    };
+    check();
+  });
+};

@@ -53,11 +53,11 @@ describe('terminal_settings_checkbox_tests.js', () => {
     assert.isFalse(el.shadowRoot.getElementById('checkbox').checked);
 
     el.shadowRoot.getElementById('checkbox').click();
-    await lib.waitUntil(() => el.isConsistent());
+    await terminal.waitUntil(() => el.isConsistent());
     assert.isTrue(window.preferenceManager.get(preference));
 
     el.shadowRoot.getElementById('checkbox').click();
-    await lib.waitUntil(() => el.isConsistent());
+    await terminal.waitUntil(() => el.isConsistent());
     assert.isFalse(window.preferenceManager.get(preference));
   });
 });
