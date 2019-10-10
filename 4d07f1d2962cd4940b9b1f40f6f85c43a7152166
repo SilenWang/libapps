@@ -33,6 +33,24 @@
       "revId": "4d07f1d2962cd4940b9b1f40f6f85c43a7152166",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bda5fee_4404ed1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-10T03:57:12Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure which way you would feel about the waitUntil function.  I\u0027ll follow up with a CL to move it into terminal code only.",
+      "parentUuid": "0332a0ed_39c892ed",
+      "revId": "4d07f1d2962cd4940b9b1f40f6f85c43a7152166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
