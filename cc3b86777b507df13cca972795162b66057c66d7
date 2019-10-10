@@ -247,6 +247,24 @@
     },
     {
       "key": {
+        "uuid": "b72a25f4_f12801be",
+        "filename": "terminal/js/terminal_settings_checkbox_tests.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-10T02:36:58Z",
+      "side": 1,
+      "message": "This is no longer relevant as the code has been removed.",
+      "parentUuid": "749df8b3_2335c270",
+      "revId": "cc3b86777b507df13cca972795162b66057c66d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6188989e_1772257f",
         "filename": "terminal/js/terminal_settings_test.js",
         "patchSetId": 11
@@ -279,6 +297,24 @@
       "revId": "cc3b86777b507df13cca972795162b66057c66d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cafb2568_f0c211a9",
+        "filename": "terminal/js/terminal_settings_test.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-10T02:36:58Z",
+      "side": 1,
+      "message": "This is no longer as this file has been removed.",
+      "parentUuid": "5a85f03a_edfc0e55",
+      "revId": "cc3b86777b507df13cca972795162b66057c66d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
