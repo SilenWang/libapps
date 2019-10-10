@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea9329b6_ff997cf3",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 14
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-10T00:59:50Z",
+      "side": 1,
+      "message": "Joel: For my education, is it more correct to import the entire dependency even though we are only using a single function from it? (copy)",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 13
+      },
+      "revId": "469ede3051d8f99f78f6d1fed0603cde5fe85e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b841071_0eeac611",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-10T00:59:50Z",
+      "side": 1,
+      "message": "Joel: Why are the nash file paths extracted as constants, but this file path isn\u0027t? All of them are only used once.",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "469ede3051d8f99f78f6d1fed0603cde5fe85e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b79e921_4779a436",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-10T00:59:50Z",
+      "side": 1,
+      "message": "Joel: When we spoke yesterday I suggested we always copy the file because it is cheap, but you preferred to only copy it if the condition on line:28 is true.\nWhat made you change your mind here?",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 15
+      },
+      "revId": "469ede3051d8f99f78f6d1fed0603cde5fe85e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ca9d851_1e5bb260",
+        "filename": "terminal/js/terminal_settings_checkbox.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-10T00:59:50Z",
+      "side": 1,
+      "message": "Joel: FYI I partially extracted this into the test, because it felt very specialized.",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "revId": "469ede3051d8f99f78f6d1fed0603cde5fe85e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
