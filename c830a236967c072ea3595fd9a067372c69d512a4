@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a1c1030a_0d5e1c33",
+        "filename": "terminal/js/terminal_settings_dropdown_tests.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-10T08:51:23Z",
+      "side": 1,
+      "message": "I\u0027ve changed this in: https://chromium-review.googlesource.com/c/apps/libapps/+/1851808/",
+      "parentUuid": "7ffcc7c6_fbcf18d2",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 44
+      },
+      "revId": "c830a236967c072ea3595fd9a067372c69d512a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fa32b61_26779f98",
         "filename": "terminal/js/terminal_settings_element.js",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-10T07:24:10Z",
       "side": 1,
       "message": "We really need checks.  I didn\u0027t realize your previous CL turned them off.\n\nSee something I have tried at https://chromium-review.googlesource.com/c/apps/libapps/+/1851807",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "c830a236967c072ea3595fd9a067372c69d512a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7047be30_f9c069da",
+        "filename": "terminal/js/terminal_settings_element.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-10T08:51:23Z",
+      "side": 1,
+      "message": "If you don\u0027t mind, can we submit these changes without checks?\nI ask this because this file has already changed a bit in later commits, including the removal of polymer.\n\nI am actively working on adding checks, and will have it done ASAP.",
+      "parentUuid": "6fa32b61_26779f98",
       "range": {
         "startLine": 10,
         "startChar": 3,
