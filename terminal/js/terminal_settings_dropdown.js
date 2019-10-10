@@ -21,7 +21,7 @@ export class TerminalSettingsDropdownElement extends TerminalSettingsElement {
       },
       uiValue_: {
         type: String,
-        observer: 'uiChanged_',
+        observer: 'onUiChanged_',
       },
     };
   }
@@ -39,6 +39,7 @@ export class TerminalSettingsDropdownElement extends TerminalSettingsElement {
     `;
   }
 
+  /** @override */
   connectedCallback() {
     super.connectedCallback();
 
@@ -46,6 +47,12 @@ export class TerminalSettingsDropdownElement extends TerminalSettingsElement {
         window.PreferenceManager.defaultPreferences[this.preference].type);
   }
 
+  /**
+   * @param {string|boolean|number} value
+   * @return {boolean}
+   * @private
+   * @suppress {unusedPrivateMembers}
+   */
   selected_(value) {
     return this.uiValue_ === value;
   }

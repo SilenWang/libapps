@@ -21,7 +21,7 @@ export class TerminalSettingsCheckboxElement extends TerminalSettingsElement {
       },
       uiValue_: {
         type: Boolean,
-        observer: 'uiChanged_',
+        observer: 'onUiChanged_',
       },
     };
   }

@@ -7,7 +7,6 @@
  * This element automatically handles data binding between the managed
  * preferences and the preferences being displayed in the ui.
  *
- * @suppress {checkTypes}
  */
 import {PolymerElement} from './polymer.js';
 
@@ -15,10 +14,16 @@ export class TerminalSettingsElement extends PolymerElement {
   constructor() {
     super();
 
-    this.preferenceValue_ = null;
+    /** @type {string} */
+    this.preference;
+    /** @protected {string|boolean|number|null|undefined} */
+    this.preferenceValue_;
+    /** @protected {string|boolean|number|undefined} */
+    this.uiValue_;
     this.boundPreferenceChanged_ = this.preferenceChanged_.bind(this);
   }
 
+  /** @override */
   connectedCallback() {
     super.connectedCallback();
 
@@ -29,6 +34,7 @@ export class TerminalSettingsElement extends PolymerElement {
         this.boundPreferenceChanged_);
   }
 
+  /** @override */
   disconnectedCallback() {
     super.disconnectedCallback();
 
@@ -37,14 +43,20 @@ export class TerminalSettingsElement extends PolymerElement {
         this.boundPreferenceChanged_);
   }
 
+  /** @return {boolean} */
   isConsistent() {
     return this.preferenceValue_ === this.uiValue_;
   }
 
-  uiChanged_() {
+  /** @protected */
+  onUiChanged_() {
     window.preferenceManager.set(this.preference, this.uiValue_);
   }
 
+  /**
+   * @param {string|boolean|number} value
+   * @private
+   */
   preferenceChanged_(value) {
     this.preferenceValue_ = this.uiValue_ = value;
   }

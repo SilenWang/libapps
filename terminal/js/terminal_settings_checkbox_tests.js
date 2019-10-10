@@ -25,7 +25,8 @@ describe('terminal_settings_checkbox_tests.js', () => {
       new lib.PreferenceManager(new lib.Storage.Memory());
     window.preferenceManager.definePreference(preference, false);
 
-    el = document.createElement('terminal-settings-checkbox');
+    el = /** @type {!TerminalSettingsCheckboxElement} */
+        (document.createElement('terminal-settings-checkbox'));
     el.setAttribute('description', 'test element');
     el.setAttribute('preference', preference);
     document.body.appendChild(el);

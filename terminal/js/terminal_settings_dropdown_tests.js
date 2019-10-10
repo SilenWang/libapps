@@ -32,7 +32,8 @@ describe('terminal_settings_dropdown_tests.js', () => {
       new lib.PreferenceManager(new lib.Storage.Memory());
     window.preferenceManager.definePreference(preference, options[0]);
 
-    el = document.createElement('terminal-settings-dropdown');
+    el = /** @type {!TerminalSettingsDropdownElement} */ (
+        document.createElement('terminal-settings-dropdown'));
     el.setAttribute('description', 'test element');
     el.setAttribute('preference', preference);
     document.body.appendChild(el);
