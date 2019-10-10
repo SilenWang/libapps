@@ -16,6 +16,24 @@
       "revId": "d0d3e93e44082261b4ff2577c5388e01ad0f3f8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a368151d_0bc85534",
+        "filename": "terminal/js/terminal_settings_checkbox_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-10T08:24:07Z",
+      "side": 0,
+      "message": "I wasn\u0027t aware that the test framework invokes each method with a consistent \"this\".\n\nHaving tried it, I prefer your idea and have implemented it in this change: https://chromium-review.googlesource.com/c/apps/libapps/+/1851808/\n\nThanks for the feedback.",
+      "parentUuid": "84b8027d_069218eb",
+      "revId": "d0d3e93e44082261b4ff2577c5388e01ad0f3f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
