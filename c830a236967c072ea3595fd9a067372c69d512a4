@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ffcc7c6_fbcf18d2",
+        "filename": "terminal/js/terminal_settings_dropdown_tests.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-10T07:24:10Z",
+      "side": 1,
+      "message": "In BDD (behaviour-driven-design) mode for mocha, my understanding is that the function \u0027it\u0027 is menant to help you start a sentence describing how your thing works, so in this case, you would have:\n\nIt updates dropdown when setting changes\n\nit(\u0027updates-dropdown-when-setting-changes\u0027, ...\n\nFeel free to change if you want, I don\u0027t mind either way.",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 44
+      },
+      "revId": "c830a236967c072ea3595fd9a067372c69d512a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6fa32b61_26779f98",
+        "filename": "terminal/js/terminal_settings_element.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-10T07:24:10Z",
+      "side": 1,
+      "message": "We really need checks.  I didn\u0027t realize your previous CL turned them off.\n\nSee something I have tried at https://chromium-review.googlesource.com/c/apps/libapps/+/1851807",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "c830a236967c072ea3595fd9a067372c69d512a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
