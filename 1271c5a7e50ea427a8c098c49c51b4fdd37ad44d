@@ -22,6 +22,30 @@
       "revId": "1271c5a7e50ea427a8c098c49c51b4fdd37ad44d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cd62e15_194251e2",
+        "filename": "ssh_client/third_party/ldns/build",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-10T04:52:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7b110cd0_06973e62",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 36
+      },
+      "revId": "1271c5a7e50ea427a8c098c49c51b4fdd37ad44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
