@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa91bbb7_0cff956f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-10T02:54:25Z",
+      "side": 1,
+      "message": "the commit messages should be a sentence fragment.  this is just a collection of nouns.  i guess you wanted something like \"new removeObserver API\".",
+      "revId": "4d07f1d2962cd4940b9b1f40f6f85c43a7152166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0332a0ed_39c892ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-10T02:54:25Z",
+      "side": 1,
+      "message": "why ?  there\u0027s no need for it for removeObserver, and it kind of seems like a bad API: it\u0027s a glorified CPU burn.  CL:1823181 doesn\u0027t mention anything relevant that i can see.\n\nimo this func should be removed.",
+      "revId": "4d07f1d2962cd4940b9b1f40f6f85c43a7152166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
