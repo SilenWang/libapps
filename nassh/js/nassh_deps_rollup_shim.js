@@ -50,8 +50,19 @@ export {punycode};
  * accomplish this though, as the terminal app currently does not manage its
  * own dependencies, but instead includes nassh's.
  */
-import {PolymerElement, html} from '@polymer/polymer/polymer-element.js';
+import {PolymerElement, html as PolymerHtml} from '@polymer/polymer/polymer-element.js';
 import {} from '@polymer/polymer/lib/elements/dom-repeat.js';
 import {flush} from '@polymer/polymer/lib/utils/flush.js';
-const polymer = {PolymerElement, html, flush}
+const polymer = {PolymerElement, html: PolymerHtml, flush}
 export {polymer};
+
+/**
+ * lit-element is used for the terminal's settings page.
+ * TODO(juwa@google.com): I know this isn't the correct place for this import,
+ * and that it should be in the terminal directory. I am not sure how best to
+ * accomplish this though, as the terminal app currently does not manage its
+ * own dependencies, but instead includes nassh's.
+ */
+import {LitElement, html as LitHtml, css} from 'lit-element/lit-element';
+const litelement = {LitElement, html: LitHtml, css}
+export {litelement};

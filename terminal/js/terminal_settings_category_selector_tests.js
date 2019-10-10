@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 /**
- * @fileoverview Terminal Settings Category Selector Polymer Element unit tests.
+ * @fileoverview Terminal Settings Category Selector Element unit tests.
  */
 
 import {TerminalSettingsCategorySelectorElement} from
@@ -61,10 +61,11 @@ describe('terminal_settings_category_selector_tests.js', () => {
   });
 
   afterEach(function() {
-    for (const el of [this.selectorEl, this.categoriesEl]) {
-      if (el.parentElement) {
-        el.parentElement.removeChild(el);
-      }
+    if (this.selectorEl.parentElement) {
+      this.selectorEl.parentElement.removeChild(this.selectorEl);
+    }
+    if (this.categoriesEl.parentElement) {
+      this.categoriesEl.parentElement.removeChild(this.categoriesEl);
     }
   });
 
