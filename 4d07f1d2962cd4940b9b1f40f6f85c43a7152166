@@ -16,6 +16,24 @@
       "revId": "4d07f1d2962cd4940b9b1f40f6f85c43a7152166",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9b66835_1efced5e",
+        "filename": "terminal/js/terminal_test.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-10T04:22:48Z",
+      "side": 0,
+      "message": "I assumed that none of the terminal tests were causing hterm prefs to get used.  I\u0027ll put this back because sooner or later we will end up using this.",
+      "parentUuid": "330d1e3f_2f337970",
+      "revId": "4d07f1d2962cd4940b9b1f40f6f85c43a7152166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
