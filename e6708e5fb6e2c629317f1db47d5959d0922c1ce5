@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a3b97cc_abe8ba18",
+        "filename": "terminal/js/terminal_settings_category_selector_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-11T06:29:45Z",
+      "side": 0,
+      "message": "Thank you for cleaning this up.",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "e6708e5fb6e2c629317f1db47d5959d0922c1ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b50baf1d_cadfed33",
+        "filename": "terminal/js/terminal_settings_checkbox_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-11T06:29:45Z",
+      "side": 0,
+      "message": "And thanks for fixing this too!",
+      "range": {
+        "startLine": 35,
+        "startChar": 20,
+        "endLine": 35,
+        "endChar": 34
+      },
+      "revId": "e6708e5fb6e2c629317f1db47d5959d0922c1ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
