@@ -4,6 +4,8 @@
 
 /**
  * @fileoverview Exports an element: terminal-settings-checkbox.
+ *
+ * @suppress {moduleLoad}
  */
 import {html} from './lit_element.js';
 import {TerminalSettingsElement} from './terminal_settings_element.js';
@@ -11,6 +13,7 @@ import {TerminalSettingsElement} from './terminal_settings_element.js';
 export class TerminalSettingsCheckboxElement extends TerminalSettingsElement {
   static get is() { return 'terminal-settings-checkbox'; }
 
+  /** @override */
   static get properties() {
     return {
       description: {
@@ -25,19 +28,27 @@ export class TerminalSettingsCheckboxElement extends TerminalSettingsElement {
     };
   }
 
+  constructor() {
+    super();
+    /** @type {string} */
+    this.description;
+  }
+
+  /** @override */
   render() {
     return html`
         <label for="checkbox">${this.description}</label>
         ${this.uiValue_
           ? html`<input id="checkbox" type="checkbox"
-              @change="${this.uiChanged_}" checked />`
+              @change="${this.onUiChanged_}" checked />`
           : html`<input id="checkbox" type="checkbox"
-              @change="${this.uiChanged_}" />`
+              @change="${this.onUiChanged_}" />`
         }
     `;
   }
 
-  uiChanged_(event) {
+  /** @param {!Event} event */
+  onUiChanged_(event) {
     super.uiChanged_(event.target.checked);
   }
 }
