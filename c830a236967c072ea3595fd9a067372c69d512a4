@@ -93,6 +93,30 @@
       "revId": "c830a236967c072ea3595fd9a067372c69d512a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "683db11a_18553101",
+        "filename": "terminal/js/terminal_settings_element.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-11T01:19:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7047be30_f9c069da",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "c830a236967c072ea3595fd9a067372c69d512a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
