@@ -28,8 +28,7 @@ def _get_default_paths():
     # Sort to ensure consistent order.
     return sorted(
         os.path.relpath(x, os.getcwd())
-        for x in glob.glob(os.path.join(terminal.DIR, 'js', '*.js'))
-        if 'nassh_deps' not in os.path.basename(x))
+        for x in glob.glob(os.path.join(terminal.DIR, 'js', 'terminal*.js')))
 
 
 def mkdeps(_opts):
@@ -41,6 +40,7 @@ def mkdeps(_opts):
 def main(argv):
     """The main func!"""
     closure_args = list(libdot.lint.DEFAULT_CLOSURE_ARGS) + [
+        '--externs=terminal/externs/lit_element.js',
         os.path.relpath(DEPS_FILE)]
     return libdot.lint.main(argv, paths=_get_default_paths(), mkdeps=mkdeps,
                             closure_args=closure_args)
