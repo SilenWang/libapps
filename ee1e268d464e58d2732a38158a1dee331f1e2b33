@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68ab3383_b371ccce",
+        "filename": "terminal/js/terminal_settings_checkbox.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-11T01:32:33Z",
+      "side": 1,
+      "message": "Does this work:\n\n html`\u003cinput id\u003d\"checkbox\" type\u003d\"checkbox\" @change\u003d\"${this.uiChanged_}\" ${this.uiValue_ ? \u0027checked\u0027 : \u0027\u0027}/\u003e`",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 46
+      },
+      "revId": "ee1e268d464e58d2732a38158a1dee331f1e2b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57e72e50_abfc6a45",
+        "filename": "terminal/js/terminal_settings_checkbox_tests.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-11T01:32:33Z",
+      "side": 1,
+      "message": "The ...",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 10
+      },
+      "revId": "ee1e268d464e58d2732a38158a1dee331f1e2b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e09f7320_7808a5ab",
+        "filename": "terminal/js/terminal_settings_dropdown.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-11T01:32:33Z",
+      "side": 1,
+      "message": "option \u003d\u003e html`\u003coption ...${ ternery-here }\u003e`",
+      "range": {
+        "startLine": 37,
+        "startChar": 10,
+        "endLine": 39,
+        "endChar": 64
+      },
+      "revId": "ee1e268d464e58d2732a38158a1dee331f1e2b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
