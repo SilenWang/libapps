@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfe745c5_ff3af93a",
+        "filename": "terminal/html/terminal_settings.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-11T04:43:23Z",
+      "side": 1,
+      "message": "href\u003d\u0027../css/terminal_settings.css\u0027\n\nThis makes it easier for me.  From libapps dir, I run `python -m SimpleHTTPServer`, then I load \u0027localhost:8000/terminal/html/terminal_settings.html\u0027.  Or really, I just load \u0027localhost:8000\u0027 and click on the folders until I get on a page or a test.",
+      "range": {
+        "startLine": 9,
+        "startChar": 25,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "8526c2db59d9b8c2438bc819bee0970ca4f541df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

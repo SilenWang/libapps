@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "117b733a_b41993a0",
+        "filename": "terminal/js/terminal_settings_checkbox.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-11T04:43:23Z",
+      "side": 0,
+      "message": "Could the label wrap the associated text so that clicking on the text also toggles checkbox?",
+      "revId": "e6708e5fb6e2c629317f1db47d5959d0922c1ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
