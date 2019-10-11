@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0010f044_5e3fe404",
+        "filename": "terminal/js/terminal_settings_category_selector_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-11T06:41:01Z",
+      "side": 0,
+      "message": "I hope you saw that what is needed is to updated the externs/chai.js file",
+      "parentUuid": "9a3b97cc_abe8ba18",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "e6708e5fb6e2c629317f1db47d5959d0922c1ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b50baf1d_cadfed33",
         "filename": "terminal/js/terminal_settings_checkbox_tests.js",
         "patchSetId": 2

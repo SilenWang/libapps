@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f648c3d5_0ceec2fe",
+        "filename": "terminal/externs/lit_element.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-11T06:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f87fd832_f8b20c7c",
+      "range": {
+        "startLine": 6,
+        "startChar": 41,
+        "endLine": 6,
+        "endChar": 48
+      },
+      "revId": "e37e20f8d3801c5e882e4d29c046df458b82a2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30ad1e56_50929e35",
         "filename": "terminal/js/terminal_settings_checkbox.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "e37e20f8d3801c5e882e4d29c046df458b82a2b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca36a1fd_2ba78471",
+        "filename": "terminal/js/terminal_settings_checkbox.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-11T06:41:01Z",
+      "side": 1,
+      "message": "I thought I ran the tests, but I mustn\u0027t have.",
+      "parentUuid": "30ad1e56_50929e35",
+      "range": {
+        "startLine": 41,
+        "startChar": 60,
+        "endLine": 41,
+        "endChar": 70
+      },
+      "revId": "e37e20f8d3801c5e882e4d29c046df458b82a2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6a478548_09c977da",
+        "filename": "terminal/js/terminal_settings_checkbox.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-11T06:41:01Z",
+      "side": 1,
+      "message": "I\u0027m not sure exactly what to do here.  The superclass function takes {string|boolean|number}, but this function takes {!Event}.  So I don\u0027t think they can have the same name.",
+      "parentUuid": "cd3a0fdc_4ba39788",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 14
+      },
+      "revId": "e37e20f8d3801c5e882e4d29c046df458b82a2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46fe5a08_2729ed86",
         "filename": "terminal/js/terminal_settings_colorpicker.js",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "e37e20f8d3801c5e882e4d29c046df458b82a2b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d3c30c0_4f03006a",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-11T06:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46fe5a08_2729ed86",
+      "range": {
+        "startLine": 32,
+        "startChar": 66,
+        "endLine": 32,
+        "endChar": 76
+      },
+      "revId": "e37e20f8d3801c5e882e4d29c046df458b82a2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "7f918a6b_a7e54136",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-11T06:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "403bd7c7_b2d76fb8",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 14
+      },
+      "revId": "e37e20f8d3801c5e882e4d29c046df458b82a2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72951558_8f359b8c",
         "filename": "terminal/js/terminal_settings_dropdown.js",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "e37e20f8d3801c5e882e4d29c046df458b82a2b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f4d06e1_9df8f4ed",
+        "filename": "terminal/js/terminal_settings_dropdown.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-11T06:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72951558_8f359b8c",
+      "range": {
+        "startLine": 46,
+        "startChar": 66,
+        "endLine": 46,
+        "endChar": 76
+      },
+      "revId": "e37e20f8d3801c5e882e4d29c046df458b82a2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "6d2e5362_45a8ccd8",
+        "filename": "terminal/js/terminal_settings_dropdown.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-11T06:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3199bbdc_4edd1a69",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 14
+      },
+      "revId": "e37e20f8d3801c5e882e4d29c046df458b82a2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33b9c12a_c6ef6f57",
         "filename": "terminal/js/terminal_settings_dropdown_tests.js",
         "patchSetId": 2
@@ -183,6 +351,30 @@
       "revId": "e37e20f8d3801c5e882e4d29c046df458b82a2b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a610696_0c2f3f38",
+        "filename": "terminal/js/terminal_settings_dropdown_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-11T06:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33b9c12a_c6ef6f57",
+      "range": {
+        "startLine": 63,
+        "startChar": 17,
+        "endLine": 63,
+        "endChar": 60
+      },
+      "revId": "e37e20f8d3801c5e882e4d29c046df458b82a2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
