@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "8be63658_9ecb493c",
+        "filename": "terminal/js/terminal_settings_checkbox.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-11T06:43:40Z",
+      "side": 1,
+      "message": "Interesting. I will take a look at it next week. Happy to leave it for now, is still much better than before!",
+      "parentUuid": "6a478548_09c977da",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 14
+      },
+      "revId": "e37e20f8d3801c5e882e4d29c046df458b82a2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46fe5a08_2729ed86",
         "filename": "terminal/js/terminal_settings_colorpicker.js",
         "patchSetId": 2

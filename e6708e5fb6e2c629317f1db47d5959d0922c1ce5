@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0092354f_1228e69d",
+        "filename": "terminal/js/terminal_settings_category_selector_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-11T06:43:40Z",
+      "side": 0,
+      "message": "I did! thanks, I didn\u0027t realise we were rolling our on externs for chai, and just assumed that this was erroring because of the suppressions that I had added.",
+      "parentUuid": "0010f044_5e3fe404",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "e6708e5fb6e2c629317f1db47d5959d0922c1ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b50baf1d_cadfed33",
         "filename": "terminal/js/terminal_settings_checkbox_tests.js",
         "patchSetId": 2
