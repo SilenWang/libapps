@@ -134,6 +134,9 @@ def src_compile(metadata):
     ]
 
     tc = metadata['toolchain']
+    if tc.chost.startswith('wasm'):
+        targets += ['scp', 'sftp', 'ssh', 'ssh-keygen']
+
     ssh_client.emake(*targets)
     ssh_client.run([tc.ar, 'rcs', 'libopenssh.a'] + objects)
 
@@ -154,6 +157,19 @@ def src_install(metadata):
     os.makedirs(plugin_docs, exist_ok=True)
     for path in glob.glob('*.[0-9].html'):
         ssh_client.copy(path, os.path.join(plugin_docs, path))
+
+    # Install the WASM programs.  We run them through the legalize process so
+    # we split the i64 in the WASI syscall layers to two i32's.  This is a bit
+    # of a hack, but it should be good enough for now.  We won't be able to run
+    # the resulting files through wasmtime, but we still have the sources.
+    # https://github.com/WebAssembly/proposals/issues/7
+    # https://github.com/WebAssembly/WASI/issues/54
+    if tc.chost.startswith('wasm'):
+        plugin_wasm = os.path.join(ssh_client.OUTPUT, 'plugin', 'wasm')
+        os.makedirs(plugin_wasm, exist_ok=True)
+        for prog in ('scp', 'sftp', 'ssh', 'ssh-keygen'):
+            ssh_client.run(['wasm-opt', '--legalize-js-interface', prog, '-o',
+                            os.path.join(plugin_wasm, '%s.wasm' % (prog,))])
 
 
 ssh_client.build_package(sys.modules[__name__], 'pnacl')
