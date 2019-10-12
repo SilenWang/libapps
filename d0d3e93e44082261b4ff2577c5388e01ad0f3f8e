@@ -34,6 +34,24 @@
       "revId": "d0d3e93e44082261b4ff2577c5388e01ad0f3f8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01244ee2_f0f6fc67",
+        "filename": "terminal/js/terminal_settings_checkbox_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-12T06:13:12Z",
+      "side": 0,
+      "message": "if you use function(), you get |this| to play with.  if you use arrow functions, then you won\u0027t get |this|.  that\u0027s why the unittests in the tree are a mix.",
+      "parentUuid": "a368151d_0bc85534",
+      "revId": "d0d3e93e44082261b4ff2577c5388e01ad0f3f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
