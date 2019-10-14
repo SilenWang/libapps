@@ -70,10 +70,11 @@ function MockTerminalPrivate() {
  */
 MockTerminalPrivate.Controller = function() {
   /**
-   * @private {*}
+   * @private
    * @const
    */
   this.origTerminalPrivate_ = chrome.terminalPrivate;
+  /** @suppress {checkTypes} */
   chrome.terminalPrivate = this.instance_ = new MockTerminalPrivate();
 };
 
@@ -93,6 +94,7 @@ MockTerminalPrivate.Controller.prototype.addObserver = function(
  * Stop the mock.
  */
 MockTerminalPrivate.Controller.prototype.stop = function() {
+  /** @suppress {duplicate} */
   chrome.terminalPrivate = this.origTerminalPrivate_;
 };
 
