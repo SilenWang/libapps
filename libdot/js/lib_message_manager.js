@@ -158,7 +158,7 @@ lib.MessageManager.prototype.get = function(msgname, args, fallback) {
  *
  * The real work happens in processI18nAttribute.
  *
- * @param {!Document} dom The DOM whose nodes will be translated.
+ * @param {!Element} dom The element whose nodes will be translated.
  */
 lib.MessageManager.prototype.processI18nAttributes = function(dom) {
   var nodes = dom.querySelectorAll('[i18n]');
