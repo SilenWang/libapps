@@ -16,6 +16,24 @@
       "revId": "aebde288d0cde6003d3f595cd623c93191841bab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1102892a_80b5fb74",
+        "filename": "nassh/js/nassh_extension_popup.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T04:48:12Z",
+      "side": 1,
+      "message": "In this case, there would be no need to cast if the function was \"function(!Event)\".  For Element.onclick, i is \"function(?Event)\".\n\nBut openLink_ is \"function(!MouseEvent)\".\n\nI think the only options are to cast or suppress.\n\nhttps://github.com/google/closure-compiler/blob/445fdf3f31d848d955d71d10f4794b45c0f4d1a6/externs/browser/w3c_event.js#L35\n\nhttps://github.com/google/closure-compiler/blob/445fdf3f31d848d955d71d10f4794b45c0f4d1a6/externs/browser/w3c_dom1.js#L710",
+      "parentUuid": "ead68752_8f4961f7",
+      "revId": "aebde288d0cde6003d3f595cd623c93191841bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
