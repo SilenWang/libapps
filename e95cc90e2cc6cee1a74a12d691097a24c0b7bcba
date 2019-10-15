@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "09848aa6_ebd93483",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T23:41:02Z",
+      "side": 1,
+      "message": "your updated commit message makes me think the code doesn\u0027t work already\n\n\u003e https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/resolve\n\u003e Promise.resolve(value);\n\ntesting locally suggests that it\u0027s not working:\n\n\u003e (new Promise((resolve) \u003d\u003e resolve(1,2,3))).then((...args) \u003d\u003e console.log(args))\n\u003e [1]",
+      "parentUuid": "1ca5468f_2f3abd58",
+      "revId": "e95cc90e2cc6cee1a74a12d691097a24c0b7bcba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50bec49e_c4d9a8b3",
         "filename": "nassh/js/nassh.js",
         "patchSetId": 1

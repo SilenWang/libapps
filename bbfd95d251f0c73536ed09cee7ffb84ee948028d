@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f847039_7bf50f89",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T23:41:02Z",
+      "side": 1,
+      "message": "it doesn\u0027t work today it seems :).  you can update the commit message to say it\u0027s a bugfix.\n\ngrepping the tree suggests there are no users of this either, and never have been.  lets just delete it and avoid having return a structured object at all.",
+      "revId": "bbfd95d251f0c73536ed09cee7ffb84ee948028d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
