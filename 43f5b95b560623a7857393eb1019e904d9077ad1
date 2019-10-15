@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d10f8ac8_7ea54498",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:49:36Z",
+      "side": 1,
+      "message": "creating a single type to smoosh the Name \u0026 Attrs packets together isn\u0027t an improvement imo.  can we define something like nassh.sftp.FileAttrs and then nassh.sftp.File that extends FileAttrs ?",
+      "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7beea13_0d635c00",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:49:36Z",
+      "side": 1,
+      "message": "should this be in crrev.com/c/1860256 instead ?",
+      "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9f5eb2f_4494ed92",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:49:36Z",
+      "side": 1,
+      "message": "i get that this isn\u0027t a nassh.sftp.Packet, but it still is a general state that we want to express somehow\n\ndo we need to create a dummy type in nassh_sftp_packet.js or nassh_sftp_packet_types.js and have the various packets in nassh_sftp_packet_types.js extend/implement them ?",
+      "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1f3bd2c_733c9fa5",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:49:36Z",
+      "side": 1,
+      "message": "can we add a type for this ?  having it be clear when it\u0027s an opaque handle vs a random string is useful.",
+      "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b31eb9fc_67c971d2",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:49:36Z",
+      "side": 1,
+      "message": "we already defaulted offset to 0, and we only increment it, so when would this check apply ?",
+      "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5ed5989_cf059741",
+        "filename": "nassh/js/nassh_sftp_fsp_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:49:36Z",
+      "side": 1,
+      "message": "please document each suppression",
+      "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ff1decf_1775ac47",
+        "filename": "nassh/js/nassh_sftp_fsp_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:49:36Z",
+      "side": 1,
+      "message": "the reason i wrote it this way was to avoid having to duplicate boiler plate.  can we use (...args) in all these cases instead ?",
+      "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb84f122_f5a8089c",
+        "filename": "nassh/js/nassh_sftp_packet.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:49:36Z",
+      "side": 1,
+      "message": "guessing you didn\u0027t mean to make this change",
+      "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
