@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb1e8c0a_83c18f41",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T03:42:31Z",
+      "side": 1,
+      "message": "please use complete sentences in commit messages.  so periods at the ends of sentences.",
+      "revId": "1c183365c431cb2d917a4bf833ceaf41b7904540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1534e762_76d0c12f",
+        "filename": "libdot/js/lib.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T03:42:31Z",
+      "side": 1,
+      "message": "non-undefined ?",
+      "revId": "1c183365c431cb2d917a4bf833ceaf41b7904540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5807b9b4_e44b73f4",
+        "filename": "libdot/js/lib_fs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T03:42:31Z",
+      "side": 1,
+      "message": "man closure uses real crap names",
+      "revId": "1c183365c431cb2d917a4bf833ceaf41b7904540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f125ae65_4783a67b",
+        "filename": "libdot/js/lib_message_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T03:42:31Z",
+      "side": 1,
+      "message": "we should change \"dom\" to \"node\" then if we want to support all HTML elements",
+      "revId": "1c183365c431cb2d917a4bf833ceaf41b7904540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
