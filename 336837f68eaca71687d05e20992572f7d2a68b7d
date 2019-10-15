@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c083a5af_15bbfe0f",
+        "filename": "nassh/js/nassh_preferences_editor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:27:34Z",
+      "side": 1,
+      "message": "what\u0027s with these behavior changes ?  the commit message should document these.",
+      "revId": "336837f68eaca71687d05e20992572f7d2a68b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
