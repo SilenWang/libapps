@@ -200,9 +200,9 @@ nassh.CommandInstance.prototype.run = function() {
       .catch(ferr('FileSystem init failed'));
   });
 
-  var onFileSystemFound = (fileSystem, sshDirectoryEntry) => {
-    this.fileSystem_ = fileSystem;
-    this.sshDirectoryEntry_ = sshDirectoryEntry;
+  var onFileSystemFound = (fileSystem) => {
+    this.fileSystem_ = fileSystem.fileSystem;
+    this.sshDirectoryEntry_ = fileSystem.sshDir;
 
     var argstr = this.argv_.args.join(' ');
 

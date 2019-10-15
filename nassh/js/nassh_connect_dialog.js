@@ -926,13 +926,11 @@ nassh.ConnectDialog.prototype.syncProfiles_ = function(callback) {
  *
  * Kick off the "Identity" dropdown now that we have access to the filesystem.
  *
- * @param {!FileSystem} fileSystem
- * @param {!DirectoryEntry} sshDirectoryEntry
+ * @param {!nassh.FileSystem} fileSystem
  */
-nassh.ConnectDialog.prototype.onFileSystemFound_ = function(
-    fileSystem, sshDirectoryEntry) {
-  this.fileSystem_ = fileSystem;
-  this.sshDirectoryEntry_ = sshDirectoryEntry;
+nassh.ConnectDialog.prototype.onFileSystemFound_ = function(fileSystem) {
+  this.fileSystem_ = fileSystem.fileSystem;
+  this.sshDirectoryEntry_ = fileSystem.sshDir;
   this.syncIdentityDropdown_();
 
   // Tell the parent we're ready to roll.

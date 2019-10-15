@@ -248,10 +248,10 @@ lib.registerInit('external api', (onInit) => {
   // Get handle on FileSystem, cleanup files, and register listener.
   nassh.getFileSystem().then((fileSystem) => {
     /** @private */
-    nassh.External.fileSystem_ = fileSystem;
+    nassh.External.fileSystem_ = fileSystem.fileSystem;
     return new Promise((deleteDone) => {
       // Remove existing contents of '/external/' before registering listener.
-      fileSystem.root.getDirectory(
+      fileSystem.fileSystem.root.getDirectory(
           nassh.External.ROOT_DIR,
           {},
           (f) => { f.removeRecursively(deleteDone, deleteDone); },
