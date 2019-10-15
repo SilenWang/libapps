@@ -10,6 +10,8 @@
 
 /**
  * A mock SFTP client.
+ *
+ * @constructor
  */
 const MockSftpClient = function() {
   this.protocolClientVersion = 3;
@@ -31,7 +33,7 @@ const MockSftpClient = function() {
 /**
  * Mock helper for stubbing out calls.
  *
- * @param {function()} method
+ * @param {string} method
  * @param {!Array} args
  * @return {!Promise}
  */
@@ -118,7 +120,7 @@ it('fsp-invalid-fsid', function() {
 /**
  * Verify the checkInstanceExists utility function.
  */
-it('fsp-instance-check', function() {
+it('fsp-instance-check', /** @suppress {checkTypes} */ function() {
   let called;
   let ret;
 
@@ -151,26 +153,27 @@ it('fsp-instance-check', function() {
  */
 it('fsp-sanitize-metadata', function() {
   // Reduced mock for nassh.sftp.packets.getFileAttrs like fileStatus returns.
-  const fileStat = {
+  const fileStat = /** @type {!nassh.sftp.File} */ ({
     size: 1024,
     isDirectory: false,
     last_modified: 100,
-  };
-  const dirStat = {
+  });
+  const dirStat = /** @type {!nassh.sftp.File} */ ({
     size: 0,
     isDirectory: true,
     last_modified: 200,
-  };
+  });
   // Mock for directory entry like readDirectory returns.
-  const fileEntry = Object.assign({filename: 'foo.txt'}, fileStat);
-  const dirEntry = Object.assign({filename: 'dir'}, dirStat);
+  const fileEntry = /** @type {!nassh.sftp.File} */ (
+      Object.assign({filename: 'foo.txt'}, fileStat));
+  const dirEntry = /** @type {!nassh.sftp.File} */ (
+      Object.assign({filename: 'dir'}, dirStat));
 
   let ret;
 
   // Nothing is requested so nothing is returned or even checked.
-  ret = nassh.sftp.fsp.sanitizeMetadata(undefined, {});
-  assert.deepStrictEqual([], Object.keys(ret));
-  ret = nassh.sftp.fsp.sanitizeMetadata({}, {});
+  ret = nassh.sftp.fsp.sanitizeMetadata(
+      /** @type {!nassh.sftp.File} */ ({}), {});
   assert.deepStrictEqual([], Object.keys(ret));
 
   // Check each field by itself.
@@ -225,7 +228,7 @@ it('fsp-onGetMetadata-missing', function(done) {
 
   nassh.sftp.fsp.onGetMetadataRequested(
       options,
-      assert.fail,
+      (metadata) => assert.fail(),
       (error) => {
         assert.equal('NOT_FOUND', error);
         done();
@@ -268,7 +271,7 @@ it('fsp-onReadDirectory-missing', function(done) {
 
   nassh.sftp.fsp.onReadDirectoryRequested(
       options,
-      assert.fail,
+      (entries, hasMore) => assert.fail(),
       (error) => {
         assert.equal('FAILED', error);
         done();
@@ -815,7 +818,7 @@ it('fsp-onReadFile-missing', function(done) {
 
   nassh.sftp.fsp.onReadFileRequested(
       options,
-      assert.fail,
+      (chunk, hasMore) => assert.fail(),
       (error) => {
         assert.equal('INVALID_OPERATION', error);
         done();
