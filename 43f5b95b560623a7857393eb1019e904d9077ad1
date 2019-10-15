@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9ceb0631_d7389c1f",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T17:12:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d10f8ac8_7ea54498",
+      "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7beea13_0d635c00",
         "filename": "nassh/js/nassh_sftp_client.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15c5ef2a_238a3508",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T17:12:51Z",
+      "side": 1,
+      "message": "crrev.com/c/1846691 is where I\u0027m doing all the work to get the compiler passing.  The breakup of files for review is a bit arbitrary.  I would prefer to keep this file here for now.",
+      "parentUuid": "a7beea13_0d635c00",
+      "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f9e8d3b9_3e192364",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T17:12:51Z",
+      "side": 1,
+      "message": "\u0027Function\u0027 (or class) is correct.  I have updated the var name to \u0027expectedPacketType\u0027 which hopefully helps to understand that we are passing a type here, not an instance.\n\nWe could create an enum of the set of allowed types (nassh.sftp.packets.ResponsePackets is almost what we want), but in param1, we are specifying that responsePacket is an instance of nassh.sftp.Packet, so I  think this is already well specified.",
+      "parentUuid": "a9f5eb2f_4494ed92",
+      "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1f3bd2c_733c9fa5",
         "filename": "nassh/js/nassh_sftp_client.js",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ad22679_cd1061fb",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T17:12:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1f3bd2c_733c9fa5",
+      "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "6212e6b3_568ae575",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T17:12:51Z",
+      "side": 1,
+      "message": "It turns out the compiler has trouble figuring this out when a defalt param is used in an inner function.  Updated to use lib.notUndefined to satisfy the compiler.",
+      "parentUuid": "b31eb9fc_67c971d2",
+      "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5ed5989_cf059741",
         "filename": "nassh/js/nassh_sftp_fsp_tests.js",
         "patchSetId": 2
@@ -101,6 +191,24 @@
       "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d2862be_fea30562",
+        "filename": "nassh/js/nassh_sftp_fsp_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T17:12:51Z",
+      "side": 1,
+      "message": "The suppress here is needed to allow us to pass undefined to checkInstanceExists.  I\u0027ve deleted that specific test because I\u0027m personally happy to rely on the compiler to enforce that check.",
+      "parentUuid": "d5ed5989_cf059741",
+      "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "ce5ba012_680e9d0a",
+        "filename": "nassh/js/nassh_sftp_fsp_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T17:12:51Z",
+      "side": 1,
+      "message": "It has to be like this.\n\nonGetMetadataRequested defines onSuccess as |function(!Metadata)|.",
+      "parentUuid": "2ff1decf_1775ac47",
+      "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb84f122_f5a8089c",
         "filename": "nassh/js/nassh_sftp_packet.js",
         "patchSetId": 2
@@ -135,6 +261,24 @@
       "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82f138da_14df1664",
+        "filename": "nassh/js/nassh_sftp_packet.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T17:12:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb84f122_f5a8089c",
+      "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
