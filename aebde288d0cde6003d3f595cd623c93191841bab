@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ead68752_8f4961f7",
+        "filename": "nassh/js/nassh_extension_popup.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T03:37:06Z",
+      "side": 1,
+      "message": "i guess there\u0027s no way to annotate openLink_ to avoid these casts",
+      "revId": "aebde288d0cde6003d3f595cd623c93191841bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
