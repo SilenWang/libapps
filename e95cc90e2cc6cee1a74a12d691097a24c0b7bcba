@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50bec49e_c4d9a8b3",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:22:07Z",
+      "side": 1,
+      "message": "i\u0027m not keen on this naming.  the overuse of \"FileSystem\" is hard to keep track of what each means simply by looking at variable names, especially when it changes meaning in a single line.\n\nhow about something more on the nose like \"OnFileSystemResult\", and the argument to the func is just \"result\".",
+      "revId": "e95cc90e2cc6cee1a74a12d691097a24c0b7bcba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f37dedc_4eb5b5b5",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:22:07Z",
+      "side": 1,
+      "message": "make const while you\u0027re here i guess",
+      "revId": "e95cc90e2cc6cee1a74a12d691097a24c0b7bcba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
