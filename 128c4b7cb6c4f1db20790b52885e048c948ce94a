@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f5b5c20_f2bac6f2",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1685,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T07:50:31Z",
+      "side": 0,
+      "message": "the plugin has never implemented this API.  looks like we defined the JS side of things, but never used it.  you can delete this entire func, and delete the entry from doc/hack.md.\n\nif you want, you can double check it doesn\u0027t break anything by just connecting to a server.",
+      "revId": "128c4b7cb6c4f1db20790b52885e048c948ce94a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
