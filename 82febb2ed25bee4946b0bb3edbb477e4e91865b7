@@ -34,6 +34,24 @@
       "revId": "82febb2ed25bee4946b0bb3edbb477e4e91865b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b40ec1c_ca8930d0",
+        "filename": "nassh/js/nassh_google_relay.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T07:52:34Z",
+      "side": 1,
+      "message": "fair, but i\u0027ll point out that you\u0027re running unnecessary code in the XHR case even if it might confuse developers simply to satisfy the linter.  so fixing the line wrapping at the same time doesn\u0027t seem as bad ;).",
+      "parentUuid": "48410a9c_3b60dffa",
+      "revId": "82febb2ed25bee4946b0bb3edbb477e4e91865b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
