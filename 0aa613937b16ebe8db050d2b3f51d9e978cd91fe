@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "af2e4dbb_63b4966a",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T19:14:30Z",
+      "side": 1,
+      "message": "It looks like [undefined, undefined, ...].  Maybe Array\u003cundefined\u003e is better.",
+      "parentUuid": "0a302c94_0bc2a045",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d8bfe24_2057ecce",
         "filename": "nassh/js/nassh_agent_backend.js",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "fbff53da_a4d0662b",
+        "filename": "nassh/js/nassh_agent_backend.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T19:14:30Z",
+      "side": 1,
+      "message": "The subclass nassh.agent.backends.GSC is overwriting the field.",
+      "parentUuid": "2d8bfe24_2057ecce",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f42f2fe4_9b5d23f1",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cf10b12_5855a395",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T19:14:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f42f2fe4_9b5d23f1",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
