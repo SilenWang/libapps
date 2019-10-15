@@ -16,6 +16,24 @@
       "revId": "128c4b7cb6c4f1db20790b52885e048c948ce94a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14e759e0_46ff196e",
+        "filename": "nassh/js/nassh_preferences_editor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T06:05:19Z",
+      "side": 0,
+      "message": "I\u0027ve put it to show the raw pref value.  The other option would be to go for empty strig.  Or let me know if you want something else?",
+      "parentUuid": "e9127a21_79a26ea4",
+      "revId": "128c4b7cb6c4f1db20790b52885e048c948ce94a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

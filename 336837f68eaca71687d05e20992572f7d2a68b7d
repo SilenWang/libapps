@@ -16,6 +16,24 @@
       "revId": "336837f68eaca71687d05e20992572f7d2a68b7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e387d979_8f177631",
+        "filename": "nassh/js/nassh_preferences_editor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T06:05:19Z",
+      "side": 1,
+      "message": "Sorry, I\u0027ve tried to always call out changes.  There were more than 1000 closure compiler errors and everything becomes a bit of a blur after a while.\n\nThe reason I made these changes was mostly to avoid having to do a cast when assigning this to Element.onclick.",
+      "parentUuid": "c083a5af_15bbfe0f",
+      "revId": "336837f68eaca71687d05e20992572f7d2a68b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
