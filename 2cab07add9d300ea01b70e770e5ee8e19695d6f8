@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3f37bef0_004a2c4c",
+        "filename": "nassh/js/nassh_stream.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T17:30:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e22fd46f_f20ac632",
+      "revId": "2cab07add9d300ea01b70e770e5ee8e19695d6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "337e7988_e08ed91a",
         "filename": "nassh/js/nassh_stream.js",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "161446d3_a20f6e63",
+        "filename": "nassh/js/nassh_stream.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T17:30:38Z",
+      "side": 1,
+      "message": "Done, and in this case, Random has no purpose for this.path.",
+      "parentUuid": "337e7988_e08ed91a",
+      "revId": "2cab07add9d300ea01b70e770e5ee8e19695d6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37a32186_2c6fd3be",
         "filename": "nassh/js/nassh_stream_tty.js",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "2cab07add9d300ea01b70e770e5ee8e19695d6f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f3df905_edc1ff83",
+        "filename": "nassh/js/nassh_stream_tty.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T17:30:38Z",
+      "side": 1,
+      "message": "No it isn\u0027t.\n\nIt returns a function.  It is not a constructor function.  It should probably be named with lower case \u0027lib.event\u0027.\n\nI can see why it is written the way it is, so that you get a function which dispatches the event.  I would probably change lib.Event to be a constructor function, and then create a function such as lib.Event.prototype.dispatch to dispatch the event.",
+      "parentUuid": "37a32186_2c6fd3be",
+      "revId": "2cab07add9d300ea01b70e770e5ee8e19695d6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
