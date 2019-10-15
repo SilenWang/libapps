@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e22fd46f_f20ac632",
+        "filename": "nassh/js/nassh_stream.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:35:26Z",
+      "side": 1,
+      "message": "seems like |settings| would be more generic and properly express the requirements ?  would need to reshuffle existing callers too to be consistent with their names.\n\nwould help to update the jsdoc to mention that it\u0027s a stream-specific meaning",
+      "revId": "2cab07add9d300ea01b70e770e5ee8e19695d6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "337e7988_e08ed91a",
+        "filename": "nassh/js/nassh_stream.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:35:26Z",
+      "side": 1,
+      "message": "this reuse of names is no good.  but if you change them all to |settings| or something, should work out.",
+      "revId": "2cab07add9d300ea01b70e770e5ee8e19695d6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37a32186_2c6fd3be",
+        "filename": "nassh/js/nassh_stream_tty.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:35:26Z",
+      "side": 1,
+      "message": "why ?  lib.Event is a constructor for a new object.",
+      "revId": "2cab07add9d300ea01b70e770e5ee8e19695d6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
