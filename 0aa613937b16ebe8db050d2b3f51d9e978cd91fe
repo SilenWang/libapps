@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a302c94_0bc2a045",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:16:51Z",
+      "side": 1,
+      "message": "what does Array\u003cvoid\u003e even mean ?",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d8bfe24_2057ecce",
+        "filename": "nassh/js/nassh_agent_backend.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:16:51Z",
+      "side": 1,
+      "message": "these should be const/readonly.  what is preventing that ?",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f42f2fe4_9b5d23f1",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:16:51Z",
+      "side": 1,
+      "message": "this style is incorrect.  either all args are hanging, or they\u0027re aligned to the (.",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1aca04d_148b41e7",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:16:51Z",
+      "side": 1,
+      "message": "same feedback as the other CL where you tried to change this in hterm",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cd07392_90a1a23d",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:16:51Z",
+      "side": 1,
+      "message": "shouldn\u0027t be anything on the /** line",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f250790_82856b94",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:16:51Z",
+      "side": 1,
+      "message": "it\u0027s not \"a pair\" anymore",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e79491ca_d3bcf70d",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:16:51Z",
+      "side": 1,
+      "message": "const\n\nthen again, can\u0027t you use object destructuring here ?\n\n {dataObject: child, index: pos} \u003d nassh.agent.backends.GSC.DataObject.fromBytesInRange...",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77abca87_fc7a5ad4",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:16:51Z",
+      "side": 1,
+      "message": "i\u0027m glad closure needed to be told that 0 is a number",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f00655af_34e3bd76",
+        "filename": "nassh/js/nassh_agent_message.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:16:51Z",
+      "side": 1,
+      "message": "looks like a real bug fix.  i guess we never had messages that didn\u0027t completely use their buffer ?  or this was just randomly failing on us :x.",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03fb5fd5_5a1c0f2d",
+        "filename": "nassh/js/nassh_agent_message_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:16:51Z",
+      "side": 1,
+      "message": "seems like it\u0027d be less work to just pick a real constant\n\n(and below)",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63db7869_1e35ec8f",
+        "filename": "nassh/js/nassh_agent_message_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:16:51Z",
+      "side": 1,
+      "message": "please add a comment explaining the suppression",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1060dcc2_d61dbc45",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:16:51Z",
+      "side": 1,
+      "message": "this isn\u0027t in the spec that i can see:\nhttps://tools.ietf.org/html/draft-miller-ssh-agent-03#section-5.1\n\nthe single use below is more about constructing a dummy message to extract fields than it is about constructing a valid message.  lets add a typecast below instead with a comment explaining its usage.",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adfc13be_0760164a",
+        "filename": "nassh/js/nassh_agent_message_types_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-15T04:16:51Z",
+      "side": 1,
+      "message": "please document each suppression",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
