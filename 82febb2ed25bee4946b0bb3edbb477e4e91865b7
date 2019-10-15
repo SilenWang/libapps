@@ -16,6 +16,24 @@
       "revId": "82febb2ed25bee4946b0bb3edbb477e4e91865b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48410a9c_3b60dffa",
+        "filename": "nassh/js/nassh_google_relay.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T05:33:36Z",
+      "side": 1,
+      "message": "I agree that the code could be aligned better, but I also try to make change minimal.",
+      "parentUuid": "2e10472e_d75fdab0",
+      "revId": "82febb2ed25bee4946b0bb3edbb477e4e91865b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
