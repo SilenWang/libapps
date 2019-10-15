@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "294ac059_a929fc74",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T19:16:39Z",
+      "side": 1,
+      "message": "In this case, I think the typeof check is the right thing since this is the type used for PCSC errors that can be passed to pcsc_stringify_error.\n\nThe PCSC API.ERROR_CODE is defined as {number}\nhttps://github.com/GoogleChromeLabs/chromeos_smart_card_connector/blob/ec07dcbdfc223fd39d7e55828e08ea2922651069/third_party/pcsc-lite/naclport/js_client/src/api.js#L2161",
+      "parentUuid": "e1aca04d_148b41e7",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6cd07392_90a1a23d",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -138,6 +156,24 @@
       "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49b3a5d6_18da9026",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T19:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cd07392_90a1a23d",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -158,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "ba1ee84b_bc59e253",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T19:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f250790_82856b94",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e79491ca_d3bcf70d",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -175,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "94ed41a1_2aa6be64",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T19:16:39Z",
+      "side": 1,
+      "message": "I tried it, but gave up when it failed.  The trick is to put parentheses around the whole expression since we aren\u0027t preceding the assignment with \u0027var\u0027 or \u0027let\u0027.  Otherwise lhs is interpreted as a block of code.",
+      "parentUuid": "e79491ca_d3bcf70d",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77abca87_fc7a5ad4",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -189,6 +261,24 @@
       "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7df5805_07c53d5f",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T19:16:39Z",
+      "side": 1,
+      "message": "With the destructuring it now knows",
+      "parentUuid": "77abca87_fc7a5ad4",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -226,6 +316,24 @@
     },
     {
       "key": {
+        "uuid": "2278f371_9c73ea9f",
+        "filename": "nassh/js/nassh_agent_message_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T19:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03fb5fd5_5a1c0f2d",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63db7869_1e35ec8f",
         "filename": "nassh/js/nassh_agent_message_tests.js",
         "patchSetId": 1
@@ -240,6 +348,24 @@
       "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eb3004c_03b72a79",
+        "filename": "nassh/js/nassh_agent_message_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T19:16:39Z",
+      "side": 1,
+      "message": "I removed the \u0027Check unsafe integer\u0027 since the compiler now checks for that.",
+      "parentUuid": "63db7869_1e35ec8f",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -260,6 +386,24 @@
     },
     {
       "key": {
+        "uuid": "32ea7e1e_f439d4f6",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T19:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1060dcc2_d61dbc45",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adfc13be_0760164a",
         "filename": "nassh/js/nassh_agent_message_types_tests.js",
         "patchSetId": 1
@@ -274,6 +418,24 @@
       "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d71c4b9_e82b9681",
+        "filename": "nassh/js/nassh_agent_message_types_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T19:16:39Z",
+      "side": 1,
+      "message": "Removed test which is now caught by compiler.",
+      "parentUuid": "adfc13be_0760164a",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
