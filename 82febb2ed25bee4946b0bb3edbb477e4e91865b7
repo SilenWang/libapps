@@ -52,6 +52,24 @@
       "revId": "82febb2ed25bee4946b0bb3edbb477e4e91865b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4badc69_1d3e47d9",
+        "filename": "nassh/js/nassh_google_relay.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-15T14:48:57Z",
+      "side": 1,
+      "message": "The reason for this particular change is that var \u0027this.useXHR\u0027 is not defined anywhere.  I don\u0027t know exactly what the XHR case is, but I assumed it was something that might have once worked but is no longer suported.  If it is meant to still be a thing, then maybe this code needs to stay, but somewhere else needs to define and set values to useXHR",
+      "parentUuid": "7b40ec1c_ca8930d0",
+      "revId": "82febb2ed25bee4946b0bb3edbb477e4e91865b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
