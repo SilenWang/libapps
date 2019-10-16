@@ -34,6 +34,24 @@
       "revId": "128c4b7cb6c4f1db20790b52885e048c948ce94a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81e92b77_11050142",
+        "filename": "nassh/js/nassh_preferences_editor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-16T02:38:15Z",
+      "side": 0,
+      "message": "i guess this is showing the limits of closure-compiler and our current code base\n\ncinput is always going to be an InputElement of type\u003dcolor.  setting .value to an invalid value means the color picker is going to warn \u0026 reset to black.  which is the behavior we have today.\n\nhow about we instead change this code to do:\n\n this.reset(cinput);\n this.reset(ainput);",
+      "parentUuid": "14e759e0_46ff196e",
+      "revId": "128c4b7cb6c4f1db20790b52885e048c948ce94a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
