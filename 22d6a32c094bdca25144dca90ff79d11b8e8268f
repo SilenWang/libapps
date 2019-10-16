@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cdb8ba70_7b0f640e",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-16T05:50:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2979b5b9_bfdf30d4",
+      "revId": "22d6a32c094bdca25144dca90ff79d11b8e8268f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "196e5c5b_5f248a27",
         "filename": "nassh/js/nassh_connect_dialog.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "22d6a32c094bdca25144dca90ff79d11b8e8268f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03eed08f_a8ff8117",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-16T05:50:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "196e5c5b_5f248a27",
+      "revId": "22d6a32c094bdca25144dca90ff79d11b8e8268f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
