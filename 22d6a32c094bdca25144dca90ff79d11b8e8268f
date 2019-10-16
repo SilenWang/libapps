@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2979b5b9_bfdf30d4",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-16T04:46:27Z",
+      "side": 1,
+      "message": "incorrect arg wrapping",
+      "revId": "22d6a32c094bdca25144dca90ff79d11b8e8268f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "196e5c5b_5f248a27",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-16T04:46:27Z",
+      "side": 1,
+      "message": "might as well var-\u003elet here",
+      "revId": "22d6a32c094bdca25144dca90ff79d11b8e8268f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
