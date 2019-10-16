@@ -16,6 +16,24 @@
       "revId": "128c4b7cb6c4f1db20790b52885e048c948ce94a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2e30894_b10a4b2e",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1685,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-16T04:25:20Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "0f5b5c20_f2bac6f2",
+      "revId": "128c4b7cb6c4f1db20790b52885e048c948ce94a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

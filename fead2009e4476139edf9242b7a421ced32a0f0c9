@@ -16,6 +16,24 @@
       "revId": "fead2009e4476139edf9242b7a421ced32a0f0c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af26e0c0_f0533a31",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-16T04:25:20Z",
+      "side": 1,
+      "message": "nassh.PreferenceManager was showing the wrong types, fixed now.",
+      "parentUuid": "19ca38fb_729f15fc",
+      "revId": "fead2009e4476139edf9242b7a421ced32a0f0c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
