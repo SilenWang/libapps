@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97085446_115dc754",
+        "filename": "libdot/externs/browser.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-16T03:07:11Z",
+      "side": 1,
+      "message": "you\u0027re killing me :p\n\ncan we download https://github.com/google/closure-compiler/blob/master/contrib/externs/chrome_extensions.js instead and use that ?",
+      "revId": "81b6513957af5b8ec7dab9db95ca0b601ed23056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dfc4a59_3c57ab01",
+        "filename": "libdot/externs/browser.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-16T03:07:11Z",
+      "side": 1,
+      "message": "/** should be by itself",
+      "revId": "81b6513957af5b8ec7dab9db95ca0b601ed23056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ff422d4_a95139a9",
+        "filename": "libdot/externs/browser.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-16T03:07:11Z",
+      "side": 1,
+      "message": "sep lines",
+      "revId": "81b6513957af5b8ec7dab9db95ca0b601ed23056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52da169b_06c4b857",
+        "filename": "libdot/externs/browser.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-16T03:07:11Z",
+      "side": 1,
+      "message": "same style issues here",
+      "revId": "81b6513957af5b8ec7dab9db95ca0b601ed23056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bf20d96_f4b670e1",
+        "filename": "nassh/externs/punycode.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-16T03:07:11Z",
+      "side": 1,
+      "message": "i assume this gobbledygook syntax is because of our rollup usage ?  can we not point the closure compiler at the rolledup file ?  or would that lack the annotations that we need ?",
+      "revId": "81b6513957af5b8ec7dab9db95ca0b601ed23056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
