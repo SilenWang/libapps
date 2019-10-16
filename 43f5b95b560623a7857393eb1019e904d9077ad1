@@ -107,6 +107,47 @@
     },
     {
       "key": {
+        "uuid": "f6afd43e_a7c7c4f1",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-16T01:37:57Z",
+      "side": 1,
+      "message": "i understand the underlying mechanism is a function.  but writing Function means i can pass in nonsense like isNaN and it won\u0027t notice.  |class| would be slightly better.\n\ncan we invert nassh.sftp.packets.ResponsePackets somehow ?  maybe set a var to Object.values() ?",
+      "parentUuid": "f9e8d3b9_3e192364",
+      "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d33527df_82a8890e",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-16T01:37:57Z",
+      "side": 1,
+      "message": "guessing you didn\u0027t mean to make one word here.  but we can drop \"function\".",
+      "range": {
+        "startLine": 515,
+        "startChar": 49,
+        "endLine": 515,
+        "endChar": 65
+      },
+      "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1f3bd2c_733c9fa5",
         "filename": "nassh/js/nassh_sftp_client.js",
         "patchSetId": 2
@@ -139,6 +180,29 @@
       "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adc44b48_21cc061c",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-16T01:37:57Z",
+      "side": 1,
+      "message": "only one space",
+      "range": {
+        "startLine": 698,
+        "startChar": 26,
+        "endLine": 698,
+        "endChar": 28
+      },
+      "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
