@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "d2cda9c8_5381806e",
+        "filename": "nassh/js/nassh_agent_backend.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-16T00:20:22Z",
+      "side": 1,
+      "message": "@override doesn\u0027t work ?",
+      "parentUuid": "fbff53da_a4d0662b",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f42f2fe4_9b5d23f1",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "In this case, I think the typeof check is the right thing since this is the type used for PCSC errors that can be passed to pcsc_stringify_error.\n\nThe PCSC API.ERROR_CODE is defined as {number}\nhttps://github.com/GoogleChromeLabs/chromeos_smart_card_connector/blob/ec07dcbdfc223fd39d7e55828e08ea2922651069/third_party/pcsc-lite/naclport/js_client/src/api.js#L2161",
       "parentUuid": "e1aca04d_148b41e7",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "544d2b3c_ad51a54d",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-16T00:20:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "294ac059_a929fc74",
       "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -433,6 +469,24 @@
       "side": 1,
       "message": "Removed test which is now caught by compiler.",
       "parentUuid": "adfc13be_0760164a",
+      "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e79759eb_93118c63",
+        "filename": "nassh/js/nassh_agent_message_types_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-16T00:20:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9d71c4b9_e82b9681",
       "revId": "0aa613937b16ebe8db050d2b3f51d9e978cd91fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
