@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "aaae0a8b_620b7946",
+        "filename": "libdot/externs/browser.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-16T04:34:33Z",
+      "side": 1,
+      "message": "I would rather not since I expect having a large input like that would slow down compilation even more, and I don\u0027t think we will be adding much more than what is already here.",
+      "parentUuid": "97085446_115dc754",
+      "revId": "81b6513957af5b8ec7dab9db95ca0b601ed23056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1dfc4a59_3c57ab01",
         "filename": "libdot/externs/browser.js",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "81b6513957af5b8ec7dab9db95ca0b601ed23056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31994b03_27af7964",
+        "filename": "libdot/externs/browser.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-16T04:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dfc4a59_3c57ab01",
+      "revId": "81b6513957af5b8ec7dab9db95ca0b601ed23056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9673a003_e0712a92",
+        "filename": "libdot/externs/browser.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-16T04:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ff422d4_a95139a9",
+      "revId": "81b6513957af5b8ec7dab9db95ca0b601ed23056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52da169b_06c4b857",
         "filename": "libdot/externs/browser.js",
         "patchSetId": 4
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "38716fa4_917d6452",
+        "filename": "libdot/externs/browser.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-16T04:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52da169b_06c4b857",
+      "revId": "81b6513957af5b8ec7dab9db95ca0b601ed23056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bf20d96_f4b670e1",
         "filename": "nassh/externs/punycode.js",
         "patchSetId": 4
@@ -84,6 +156,24 @@
       "revId": "81b6513957af5b8ec7dab9db95ca0b601ed23056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ad720f4_f6cfb99b",
+        "filename": "nassh/externs/punycode.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-16T04:34:33Z",
+      "side": 1,
+      "message": "Yes, this is because of how we import modules from the rolledup file.  I assume that this is the standard way that the compiler renames everything in a module so that nothing clashes.\n\nI\u0027ve tried very hard to get closure to read the rolledup file, but with no success.\n\nEven if I could get it to parse, as you mention, it doesn\u0027t have annotations, so we would still need something like this.",
+      "parentUuid": "8bf20d96_f4b670e1",
+      "revId": "81b6513957af5b8ec7dab9db95ca0b601ed23056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
