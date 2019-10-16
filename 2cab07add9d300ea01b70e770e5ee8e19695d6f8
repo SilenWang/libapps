@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "2e27d1f9_c222c7b6",
+        "filename": "nassh/js/nassh_stream.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-16T00:47:35Z",
+      "side": 1,
+      "message": "it serves a purpose :).  in debug/logs, it helps to show what fd is bound to what path.  so we\u0027d see fd # is /dev/random.\n\nthat said, we should burn nassh.Stream.Random down.  looks like i never got around to cleaning this up after i disabled it in 2017: https://crrev.com/c/472606\n\nsent you https://chromium-review.googlesource.com/c/apps/libapps/+/1864071",
+      "parentUuid": "161446d3_a20f6e63",
+      "revId": "2cab07add9d300ea01b70e770e5ee8e19695d6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "37a32186_2c6fd3be",
         "filename": "nassh/js/nassh_stream_tty.js",
         "patchSetId": 2
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "No it isn\u0027t.\n\nIt returns a function.  It is not a constructor function.  It should probably be named with lower case \u0027lib.event\u0027.\n\nI can see why it is written the way it is, so that you get a function which dispatches the event.  I would probably change lib.Event to be a constructor function, and then create a function such as lib.Event.prototype.dispatch to dispatch the event.",
       "parentUuid": "37a32186_2c6fd3be",
+      "revId": "2cab07add9d300ea01b70e770e5ee8e19695d6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6bb6651_359e0f5f",
+        "filename": "nassh/js/nassh_stream_tty.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-16T00:47:35Z",
+      "side": 1,
+      "message": "oh duh you\u0027re right\n\nit should be a class at this point",
+      "parentUuid": "0f3df905_edc1ff83",
       "revId": "2cab07add9d300ea01b70e770e5ee8e19695d6f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
