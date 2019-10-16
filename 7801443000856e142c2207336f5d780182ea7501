@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e7967668_c6343fe5",
+        "filename": "libdot/externs/browser.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-16T05:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "935bb7e0_6ce46659",
+      "revId": "7801443000856e142c2207336f5d780182ea7501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2efa03be_aee6d4aa",
         "filename": "nassh/externs/google-smart-card-client-library.js",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "7801443000856e142c2207336f5d780182ea7501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcb61488_7311289c",
+        "filename": "nassh/externs/google-smart-card-client-library.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-16T05:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2efa03be_aee6d4aa",
+      "revId": "7801443000856e142c2207336f5d780182ea7501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
