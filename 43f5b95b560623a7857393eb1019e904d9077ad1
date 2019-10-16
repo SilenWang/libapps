@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "e9d4503f_48174459",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-16T03:33:20Z",
+      "side": 1,
+      "message": "Updated annotation to specify that it must be a constructor function which extends nassh.sftp.Packet.",
+      "parentUuid": "f6afd43e_a7c7c4f1",
+      "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d33527df_82a8890e",
         "filename": "nassh/js/nassh_sftp_client.js",
         "patchSetId": 2
@@ -145,6 +163,30 @@
       "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf0eb36c_80567eb3",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-16T03:33:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d33527df_82a8890e",
+      "range": {
+        "startLine": 515,
+        "startChar": 49,
+        "endLine": 515,
+        "endChar": 65
+      },
+      "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +245,30 @@
       "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eddb7b3_c8b3c328",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-16T03:33:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adc44b48_21cc061c",
+      "range": {
+        "startLine": 698,
+        "startChar": 26,
+        "endLine": 698,
+        "endChar": 28
+      },
+      "revId": "43f5b95b560623a7857393eb1019e904d9077ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
