@@ -8,6 +8,7 @@
 
 from __future__ import print_function
 
+import datetime
 import os
 import sys
 
@@ -22,3 +23,12 @@ sys.path.insert(0, os.path.join(LIBAPPS_DIR, 'nassh', 'bin'))
 
 # pylint: disable=unused-import
 import libdot  # pylint: disable=wrong-import-position
+
+
+def last_modified(name):
+    seconds = os.path.getmtime(name) if os.path.exists(name) else .0
+    return datetime.datetime.fromtimestamp(seconds)
+
+
+def cached_deps_expiry():
+    return datetime.datetime.now() - datetime.timedelta(hours=4)
