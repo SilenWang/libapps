@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0eab97b_b3071cb4",
+        "filename": "terminal/js/terminal_settings_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-17T11:36:43Z",
+      "side": 1,
+      "message": "It would be equivalent to write:\n\n  return lib.notNull(preferenceManager).get(name);",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "f4cf854b5ff942f4cf9c50697107677e553df6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fae8e4ab_c11f9234",
+        "filename": "terminal/js/terminal_settings_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-17T11:36:43Z",
+      "side": 1,
+      "message": "I don\u0027t like duplicating the API of PreferenceManager which already exists.\n\nI would prefer to expose just the lib.PreferenceManager object, and the hterm.PreferenceManager.defaultPreferences.\n\nAnd we should annotate hterm.PreferenceManager.defaultPreferences with some better typing info.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 2
+      },
+      "revId": "f4cf854b5ff942f4cf9c50697107677e553df6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
