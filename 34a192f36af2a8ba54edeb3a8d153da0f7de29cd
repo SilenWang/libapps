@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1da9a1c9_702e00f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2019-10-17T05:17:10Z",
+      "side": 1,
+      "message": "Can you provide a link to the problem upstream for a bit of context?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 31
+      },
+      "revId": "34a192f36af2a8ba54edeb3a8d153da0f7de29cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a524051_b54fc694",
+        "filename": "ssh_client/third_party/wasi-sdk/wasi-sdk-7.0-ififo.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2019-10-17T05:17:10Z",
+      "side": 1,
+      "message": "is it worth generating a TODO() here to remind us to clean this up once the IFIFO/IFSOCK collision is sorted?",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 57
+      },
+      "revId": "34a192f36af2a8ba54edeb3a8d153da0f7de29cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
