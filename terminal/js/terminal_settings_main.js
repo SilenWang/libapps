@@ -5,6 +5,10 @@
 /**
  * @fileoverview Initializes global state used in terminal settings.
  */
+import {
+  setPreferenceManager,
+  setPreferenceOptionsProvider
+} from './terminal_settings_preference_manager.js';
 import {TerminalSettingsCheckboxElement} from './terminal_settings_checkbox.js';
 import {TerminalSettingsDropdownElement} from './terminal_settings_dropdown.js';
 import {TerminalSettingsColorpickerElement} from
@@ -16,10 +20,13 @@ import {
 
 window.addEventListener('DOMContentLoaded', (event) => {
   lib.init(() => {
-    window.PreferenceManager = hterm.PreferenceManager;
-    window.preferenceManager = new window.PreferenceManager('default');
+    const preferenceManager = new hterm.PreferenceManager('default');
 
-    window.preferenceManager.readStorage(() => {
+    preferenceManager.readStorage(() => {
+      setPreferenceManager(preferenceManager);
+      setPreferenceOptionsProvider(
+          key => hterm.PreferenceManager.defaultPreferences[key].type);
+
       const elements = [
           TerminalSettingsCheckboxElement,
           TerminalSettingsDropdownElement,

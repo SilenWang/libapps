@@ -10,6 +10,12 @@
  * @suppress {moduleLoad}
  */
 import {LitElement} from './lit_element.js';
+import {
+  getPreferenceValue,
+  setPreferenceValue,
+  addPreferenceObserver,
+  removePreferenceObserver
+} from './terminal_settings_preference_manager.js';
 
 export class TerminalSettingsElement extends LitElement {
   constructor() {
@@ -28,20 +34,15 @@ export class TerminalSettingsElement extends LitElement {
   connectedCallback() {
     super.connectedCallback();
 
-    this.preferenceChanged_(
-        window.preferenceManager.get(this.preference));
-    window.preferenceManager.addObserver(
-        this.preference,
-        this.boundPreferenceChanged_);
+    this.preferenceChanged_(getPreferenceValue(this.preference));
+    addPreferenceObserver(this.preference, this.boundPreferenceChanged_);
   }
 
   /** @override */
   disconnectedCallback() {
     super.disconnectedCallback();
 
-    window.preferenceManager.removeObserver(
-        this.preference,
-        this.boundPreferenceChanged_);
+    removePreferenceObserver(this.preference, this.boundPreferenceChanged_);
   }
 
   /**
@@ -50,7 +51,7 @@ export class TerminalSettingsElement extends LitElement {
    */
   uiChanged_(value) {
     this.uiValue_ = value;
-    window.preferenceManager.set(this.preference, this.uiValue_);
+    setPreferenceValue(this.preference, this.uiValue_);
   }
 
   /**

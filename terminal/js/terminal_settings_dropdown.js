@@ -9,6 +9,7 @@
  */
 import {html} from './lit_element.js';
 import {TerminalSettingsElement} from './terminal_settings_element.js';
+import {getPreferenceOptions} from './terminal_settings_preference_manager.js';
 
 export class TerminalSettingsDropdownElement extends TerminalSettingsElement {
   static get is() { return 'terminal-settings-dropdown'; }
@@ -54,8 +55,8 @@ export class TerminalSettingsDropdownElement extends TerminalSettingsElement {
   connectedCallback() {
     super.connectedCallback();
 
-    this.options_ =
-        window.PreferenceManager.defaultPreferences[this.preference].type;
+    this.options_ = getPreferenceOptions(this.preference);
+
   }
 
   /** @param {!Event} event */

@@ -7,12 +7,18 @@
  */
 
 import {TerminalSettingsDropdownElement} from './terminal_settings_dropdown.js';
+import {
+  setPreferenceManager,
+  setPreferenceOptionsProvider
+} from './terminal_settings_preference_manager.js';
 
 describe('terminal_settings_dropdown_tests.js', () => {
   const preference = 'terminal_settings_dropdown_tests_preference';
   const options = ['opt1', 'opt2', 'opt3'];
 
   before(function() {
+    setPreferenceOptionsProvider(key => key === preference ? options : null);
+
     if (customElements.get(TerminalSettingsDropdownElement.is) === undefined) {
       customElements.define(
           TerminalSettingsDropdownElement.is,
@@ -21,14 +27,10 @@ describe('terminal_settings_dropdown_tests.js', () => {
   });
 
   beforeEach(function() {
-    window.PreferenceManager = {
-      defaultPreferences: {
-        [preference]: {type: options},
-      }
-    };
-    window.preferenceManager =
+    this.preferenceManager =
       new lib.PreferenceManager(new lib.Storage.Memory());
-    window.preferenceManager.definePreference(preference, options[0]);
+    this.preferenceManager.definePreference(preference, options[0]);
+    setPreferenceManager(this.preferenceManager);
 
     this.el = /** @type {!TerminalSettingsDropdownElement} */ (
         document.createElement('terminal-settings-dropdown'));
@@ -41,39 +43,36 @@ describe('terminal_settings_dropdown_tests.js', () => {
 
   afterEach(function() {
     document.body.removeChild(this.el);
-
-    delete window.preferenceManager;
-    delete window.PreferenceManager;
   });
 
   it('updates-ui-when-preference-changes', async function() {
-    assert.equal(window.preferenceManager.get(preference), options[0]);
+    assert.equal(this.preferenceManager.get(preference), options[0]);
     assert.equal(this.el.shadowRoot.getElementById('select').value, options[0]);
 
-    await window.preferenceManager.set(preference, options[1]);
+    await this.preferenceManager.set(preference, options[1]);
     assert.equal(this.el.shadowRoot.getElementById('select').value, options[1]);
 
-    await window.preferenceManager.set(preference, options[2]);
+    await this.preferenceManager.set(preference, options[2]);
     assert.equal(this.el.shadowRoot.getElementById('select').value, options[2]);
   });
 
   it('updates-preference-when-ui-changes', async function() {
     const selectEl = this.el.shadowRoot.getElementById('select');
-    assert.equal(window.preferenceManager.get(preference), options[0]);
+    assert.equal(this.preferenceManager.get(preference), options[0]);
     assert.equal(selectEl.value, options[0]);
 
     let prefChanged = test.listenForPrefChange(
-        window.preferenceManager, preference);
+        this.preferenceManager, preference);
     selectEl.selectedIndex = 1;
     selectEl.dispatchEvent(new Event('change'));
     await prefChanged;
-    assert.equal(window.preferenceManager.get(preference), options[1]);
+    assert.equal(this.preferenceManager.get(preference), options[1]);
 
     prefChanged = test.listenForPrefChange(
-        window.preferenceManager, preference);
+        this.preferenceManager, preference);
     selectEl.selectedIndex = 2;
     selectEl.dispatchEvent(new Event('change'));
     await prefChanged;
-    assert.equal(window.preferenceManager.get(preference), options[2]);
+    assert.equal(this.preferenceManager.get(preference), options[2]);
   });
 });
