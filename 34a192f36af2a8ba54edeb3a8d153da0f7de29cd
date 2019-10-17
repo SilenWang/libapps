@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a32c0682_4540740b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-17T05:44:14Z",
+      "side": 1,
+      "message": "i put the link the patch header so that it survives on disk \u0026 across history/renames/etc...\nhttps://github.com/CraneStation/wasi-libc/pull/107",
+      "parentUuid": "1da9a1c9_702e00f7",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 31
+      },
+      "revId": "34a192f36af2a8ba54edeb3a8d153da0f7de29cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a524051_b54fc694",
         "filename": "ssh_client/third_party/wasi-sdk/wasi-sdk-7.0-ififo.patch",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "34a192f36af2a8ba54edeb3a8d153da0f7de29cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aa45c71_07b392a6",
+        "filename": "ssh_client/third_party/wasi-sdk/wasi-sdk-7.0-ififo.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-17T05:44:14Z",
+      "side": 1,
+      "message": "once i get things merged upstream, a version bump will make this patch no longer apply, so it\u0027ll be a self-resolving process :).  this is the normal flow for things like this.",
+      "parentUuid": "1a524051_b54fc694",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 57
+      },
+      "revId": "34a192f36af2a8ba54edeb3a8d153da0f7de29cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
