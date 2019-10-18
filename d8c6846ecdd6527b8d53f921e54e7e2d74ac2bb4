@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "09795197_260be3d7",
+        "filename": "terminal/js/terminal_settings_checkbox.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-18T05:43:48Z",
+      "side": 1,
+      "message": "Add to the terminal/externs/lit_element.js file",
+      "range": {
+        "startLine": 10,
+        "startChar": 8,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "d8c6846ecdd6527b8d53f921e54e7e2d74ac2bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d8bd1041_c283dc11",
         "filename": "terminal/js/terminal_settings_checkbox.js",
         "patchSetId": 1
