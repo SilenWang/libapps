@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "703eb506_607cf9e4",
+        "filename": "terminal/css/terminal_settings.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-18T05:26:52Z",
+      "side": 1,
+      "message": "That is what it used to be, but I changed it because it\u0027s more self documenting this way, and because in my experience referencing elements by type tends to not be very maintainable.\n\nHappy to change it back if you have strong feelings.",
+      "parentUuid": "320119cd_86e3e522",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 18
+      },
+      "revId": "31315f974ada80786b37eefdbaa2fd511cec8192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88457a80_ad15e492",
         "filename": "terminal/html/terminal_settings.html",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "31315f974ada80786b37eefdbaa2fd511cec8192",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c998ba8_7a5444b2",
+        "filename": "terminal/html/terminal_settings.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-18T05:26:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "88457a80_ad15e492",
+      "range": {
+        "startLine": 9,
+        "startChar": 31,
+        "endLine": 9,
+        "endChar": 35
+      },
+      "revId": "31315f974ada80786b37eefdbaa2fd511cec8192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
