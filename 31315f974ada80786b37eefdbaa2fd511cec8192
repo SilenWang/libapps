@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "320119cd_86e3e522",
+        "filename": "terminal/css/terminal_settings.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-18T05:16:26Z",
+      "side": 1,
+      "message": "could also be \u0027.section-body li\u0027 and then you wouldn\u0027t have to put this on every li",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 18
+      },
+      "revId": "31315f974ada80786b37eefdbaa2fd511cec8192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88457a80_ad15e492",
+        "filename": "terminal/html/terminal_settings.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-18T05:16:26Z",
+      "side": 1,
+      "message": "../css",
+      "range": {
+        "startLine": 9,
+        "startChar": 31,
+        "endLine": 9,
+        "endChar": 35
+      },
+      "revId": "31315f974ada80786b37eefdbaa2fd511cec8192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
