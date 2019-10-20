@@ -69,6 +69,30 @@
       "revId": "f4cf854b5ff942f4cf9c50697107677e553df6c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a57f70f9_b1f6143f",
+        "filename": "terminal/js/terminal_settings_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-20T23:56:16Z",
+      "side": 1,
+      "message": "We don\u0027t need a module, but I was trying to eliminate the fact that hterm.[pP]referenceManager can be accessed from any context.\n\nHowever I agree with you that is feels messy, and I am not sold on it yet, so will table it and come back if/when I need to.\nI suspect I will need to add functionality to the pref manager if we support key re-mappings, at which point extracting it into its own class may be the natural way to go.",
+      "parentUuid": "d47a6072_b287afca",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 2
+      },
+      "revId": "f4cf854b5ff942f4cf9c50697107677e553df6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
