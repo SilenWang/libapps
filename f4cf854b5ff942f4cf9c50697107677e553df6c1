@@ -45,6 +45,30 @@
       "revId": "f4cf854b5ff942f4cf9c50697107677e553df6c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d47a6072_b287afca",
+        "filename": "terminal/js/terminal_settings_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-20T23:31:16Z",
+      "side": 1,
+      "message": "Do you even need a module?  hterm.PreferenceManager and hterm.PreferenceManager.defaultPreferences can be accessed ok from any context.",
+      "parentUuid": "fae8e4ab_c11f9234",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 2
+      },
+      "revId": "f4cf854b5ff942f4cf9c50697107677e553df6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
