@@ -48,22 +48,22 @@ describe('terminal_settings_dropdown_tests.js', () => {
 
   it('updates-ui-when-preference-changes', async function() {
     assert.equal(window.preferenceManager.get(preference), options[0]);
-    assert.equal(this.el.shadowRoot.getElementById('select').value, options[0]);
+    assert.equal(this.el.uiValue_, options[0]);
 
     await window.preferenceManager.set(preference, options[1]);
-    assert.equal(this.el.shadowRoot.getElementById('select').value, options[1]);
+    assert.equal(this.el.uiValue_, options[1]);
 
     await window.preferenceManager.set(preference, options[2]);
-    assert.equal(this.el.shadowRoot.getElementById('select').value, options[2]);
+    assert.equal(this.el.uiValue_, options[2]);
   });
 
   it('updates-preference-when-ui-changes', async function() {
-    const selectEl = this.el.shadowRoot.getElementById('select');
     assert.equal(window.preferenceManager.get(preference), options[0]);
-    assert.equal(selectEl.value, options[0]);
+    assert.equal(this.el.uiValue_, options[0]);
 
     let prefChanged = test.listenForPrefChange(
         window.preferenceManager, preference);
+    // TODO click element
     selectEl.selectedIndex = 1;
     selectEl.dispatchEvent(new Event('change'));
     await prefChanged;

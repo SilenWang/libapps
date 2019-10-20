@@ -101,10 +101,6 @@ export class TerminalSettingsDropdownElement extends TerminalSettingsElement {
     /** @private {!Array<string>} */
     this.options_;
 
-    if (!this.hasAttribute('tabindex')) {
-      this.setAttribute('tabindex', 0);
-    }
-
     this.addEventListener('blur', (event) => this.onBlur_(event));
     this.addEventListener('click', (event) => this.onClick_(event));
     this.addEventListener('keydown', (event) => this.onKeyDown_(event));
@@ -136,6 +132,10 @@ export class TerminalSettingsDropdownElement extends TerminalSettingsElement {
 
     this.options_ =
         window.PreferenceManager.defaultPreferences[this.preference].type;
+
+    if (!this.hasAttribute('tabindex')) {
+      this.tabIndex = 0;
+    }
 
     document.addEventListener('click', this.boundOnDocumentClick_);
   }
