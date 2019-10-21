@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "499dc80f_b6826071",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1649,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-21T06:00:40Z",
+      "side": 0,
+      "message": "I don\u0027t see why this is being set here, as it is in the same function as the line I changed above, but I didn\u0027t change it because I don\u0027t know this code.\n\nFeel free to modify as you wish.",
+      "range": {
+        "startLine": 1649,
+        "startChar": 0,
+        "endLine": 1649,
+        "endChar": 43
+      },
+      "revId": "ce323c4a68473eeebbcdce841c87d2f58b724458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
