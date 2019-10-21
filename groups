@@ -1,3 +1,6 @@
 # UUID                                  	Group Name
 #
 6ed90e88159e0491e2e4cd1910098c1223e67750	apps-libapps-admins
+ca5c4b24ed78e49129332d1c7dc8bfc47deab2a9	apps-committers
+mdb:kokoro                              	mdb/kokoro
+mdb:kokoro-dedicated                    	mdb/kokoro-dedicated
