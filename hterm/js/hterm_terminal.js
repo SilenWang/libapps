@@ -51,7 +51,10 @@ hterm.Terminal = function(profileId) {
   this.scrollPort_.subscribe('scroll', this.onScroll_.bind(this));
   this.scrollPort_.subscribe('paste', this.onPaste_.bind(this));
   this.scrollPort_.subscribe('focus', this.onScrollportFocus_.bind(this));
-  this.scrollPort_.onCopy = this.onCopy_.bind(this);
+  this.scrollPort_.onCopy = (event) => {
+    this.onCopy_(event);
+    return false;
+  };
 
   // The div that contains this terminal.
   this.div_ = null;
@@ -1523,7 +1526,10 @@ hterm.Terminal.prototype.setupScrollPort_ = function() {
       'mouseup', /** @type {!EventListener} */ (onMouse));
   screenNode.addEventListener(
       'mousemove', /** @type {!EventListener} */ (onMouse));
-  this.scrollPort_.onScrollWheel = onMouse;
+  this.scrollPort_.onScrollWheel = (event) => {
+    this.onMouse_(event);
+    return false;
+  };
 
   screenNode.addEventListener(
       'keydown',
@@ -1646,7 +1652,10 @@ border-color: var(--hterm-cursor-color);
        'height: 10px;');
   this.document_.body.appendChild(this.scrollBlockerNode_);
 
-  this.scrollPort_.onScrollWheel = onMouse;
+  this.scrollPort_.onScrollWheel = (event) => {
+    this.onMouse_(event);
+    return false;
+  };
   ['mousedown', 'mouseup', 'mousemove', 'click', 'dblclick',
    ].forEach(function(event) {
        this.scrollBlockerNode_.addEventListener(event, onMouse);
