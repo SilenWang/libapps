@@ -1604,7 +1604,7 @@ hterm.ScrollPort.prototype.onScroll_ = function(e) {
  * prevent the event's default action.
  *
  * @param {!WheelEvent} e
- * @return {?bool} Return false to prevent the scrollport from handling the
+ * @return {?boolean} Return false to prevent the scrollport from handling the
  *     event.
  */
 hterm.ScrollPort.prototype.onScrollWheel = function(e) {};
@@ -1696,7 +1696,7 @@ hterm.ScrollPort.prototype.scrollWheelDelta = function(e) {
  * prevent the event's default action.
  *
  * @param {!TouchEvent} e
- * @return {?bool} Return false to prevent the scrollport from handling the
+ * @return {?boolean} Return false to prevent the scrollport from handling the
  *     event.
  */
 hterm.ScrollPort.prototype.onTouch = function(e) {};
@@ -1802,7 +1802,7 @@ hterm.ScrollPort.prototype.onResize_ = function(e) {
  * prevent the event's default action.
  *
  * @param {!ClipboardEvent} e
- * @return {?bool} Return false to prevent the scrollport from handling the
+ * @return {?boolean} Return false to prevent the scrollport from handling the
  *     event.
  */
 hterm.ScrollPort.prototype.onCopy = function(e) { };
