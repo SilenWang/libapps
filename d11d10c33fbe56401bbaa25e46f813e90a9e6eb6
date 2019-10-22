@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebdae3f1_59465388",
+        "filename": "hterm/html/hterm.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-22T05:17:04Z",
+      "side": 1,
+      "message": "add a comment explaining what this is doing and why. no one remembers all the escape sequences from memory.",
+      "revId": "d11d10c33fbe56401bbaa25e46f813e90a9e6eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
