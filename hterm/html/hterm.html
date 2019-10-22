@@ -103,6 +103,9 @@ function setupHterm() {
           io.println('');
           printPrompt();
           break;
+        case '\x7f':
+          io.print('\x08\x1b[K');
+          break;
         default:
           io.print(string);
           break;
