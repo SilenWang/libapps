@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fc50fab_1091335c",
+        "filename": "terminal/js/terminal_settings_checkbox.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-22T07:11:21Z",
+      "side": 1,
+      "message": "Could you check if lit has a bug for this, and if not, file one.\n\nCould this be?\n\n  return html`\n      \u003cinput id\u003d\"checkbox\" type\u003d\"checkbox\" @change\u003d\"${this.onUiChanged_}\"\n          ${this.value? \u0027checked\u0027 : \u0027\u0027} /\u003e\n\nor\n\n  const checked \u003d this.value? \u0027checked\u0027 : \u0027\u0027;\n  return html`\n      \u003cinput id\u003d\"checkbox\" type\u003d\"checkbox\" @change\u003d\"${this.onUiChanged_}\"\n          ${checked} /\u003e",
+      "revId": "62fdb342bc305eb701b736151edd2c09676c6cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
