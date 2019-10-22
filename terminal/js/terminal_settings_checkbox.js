@@ -79,10 +79,19 @@ export class TerminalSettingsCheckboxElement extends TerminalSettingsElement {
 
   /** @override */
   render() {
-    return html`
-        <input id="checkbox" type="checkbox" @change="${this.onUiChanged_}"
-            ?checked="${this.value}" />
-    `;
+    // lit element supports conditional attibutes using the syntax:
+    //        ?checked="${this.value}"
+    // This is currently buggy and doesn't always cause the element to rerender.
+    if (this.value) {
+      return html`
+          <input id="checkbox" type="checkbox" @change="${this.onUiChanged_}"
+              checked />
+      `;
+    } else {
+      return html`
+          <input id="checkbox" type="checkbox" @change="${this.onUiChanged_}" />
+      `;
+    }
   }
 
   /** @param {!Event} event */
