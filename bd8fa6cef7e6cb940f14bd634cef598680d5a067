@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59afe90c_07dec001",
+        "filename": "terminal/js/terminal_settings_element.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-22T06:42:19Z",
+      "side": 0,
+      "message": "FYI : At some point this stopped being used and I didn\u0027t notice.\nRemoving it now.",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "bd8fa6cef7e6cb940f14bd634cef598680d5a067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
