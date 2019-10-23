@@ -16,6 +16,24 @@
       "revId": "62fdb342bc305eb701b736151edd2c09676c6cec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f9b5f0d_ca1e49ca",
+        "filename": "terminal/js/terminal_settings_checkbox.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-23T05:25:02Z",
+      "side": 1,
+      "message": "I found a matching bug: https://github.com/Polymer/lit-element/issues/601\n\nWhich shows that I was using lit incorrectly :)\nThanks!",
+      "parentUuid": "7fc50fab_1091335c",
+      "revId": "62fdb342bc305eb701b736151edd2c09676c6cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
