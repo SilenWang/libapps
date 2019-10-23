@@ -1181,8 +1181,8 @@ You'll have to adjust your keyboard/muscle memory accordingly.
 
 ### Can I synchronize my emacs/vim selection with the system clipboard?
 
-  Yes, as long as you're not using tmux.  For Emacs, see [osc52.el], and for
-  vim, see [osc52.vim].
+  Yes, but tmux support only works in Vim currently.  For Emacs, see [osc52.el],
+  and for Vim, see [osc52.vim].
 
 
 ### How do I talk to hterm from inside screen/tmux?
