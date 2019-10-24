@@ -16,6 +16,24 @@
       "revId": "6977d5f469f69c74dc9104e10de18ab4eef1c9e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5804d47d_4e3b410b",
+        "filename": "nassh/doc/FAQ.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1315263
+      },
+      "writtenOn": "2019-10-24T21:11:40Z",
+      "side": 1,
+      "message": "I was worried that it might turn the osc52.el hyperlink into the nonsensical URL \"newer Emacs versions have built-in OSC-52 support\". \n\nThat might not actually happen though -- https://markdownlivepreview.com/ didn\u0027t need escaping if the words in the parenthesis are separated by spaces -- I wasn\u0027t sure what Gitiles would do (I wish there was a way to preview).\n\nVim\u0027s highlights the parenthetical text differently always, even with spaces, unless I use the escaping. \n\nI thought the escaping was the safest way to ensure the correct interpretation (especially if this repo gets mirrored on other sites like GitHub, etc.) -- I didn\u0027t think it added too much visual noise.\n\nStuff like this [0]:\n\n\"In the absence of a spec, early implementers consulted the original Markdown.pl code to resolve these ambiguities. But Markdown.pl was quite buggy [...]\"\n\nmakes me want to stay conservative with Markdown :)\n\n[0] https://commonmark.org/",
+      "parentUuid": "9b5e8129_c1fb4e62",
+      "revId": "6977d5f469f69c74dc9104e10de18ab4eef1c9e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
