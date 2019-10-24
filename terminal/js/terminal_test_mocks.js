@@ -60,6 +60,9 @@ function MockTerminalPrivate() {
    */
   this.observers_ = {};
   this.onProcessOutput = new MockEvent();
+
+  /** @type {string} */
+  this.openTerminalProcessId = '';
 }
 
 /**
@@ -75,7 +78,7 @@ MockTerminalPrivate.Controller = function() {
    */
   this.origTerminalPrivate_ = chrome.terminalPrivate;
   /** @suppress {checkTypes} The mock is not an exact match. */
-  chrome.terminalPrivate = this.instance_ = new MockTerminalPrivate();
+  chrome.terminalPrivate = this.instance = new MockTerminalPrivate();
 };
 
 /**
@@ -86,8 +89,8 @@ MockTerminalPrivate.Controller = function() {
  */
 MockTerminalPrivate.Controller.prototype.addObserver = function(
     fnName, callback) {
-  this.instance_.observers_[fnName] = this.instance_.observers_[fnName] || [];
-  this.instance_.observers_[fnName].push(callback);
+  this.instance.observers_[fnName] = this.instance.observers_[fnName] || [];
+  this.instance.observers_[fnName].push(callback);
 };
 
 /**
@@ -132,7 +135,7 @@ MockTerminalPrivate.prototype.notifyObservers_ = function(fnName, args) {
 MockTerminalPrivate.prototype.openTerminalProcess = function(
     processName, args, callback) {
   this.notifyObservers_('openTerminalProcess', arguments);
-  setTimeout(callback.bind(null, 'test-id'), 0);
+  setTimeout(callback.bind(null, this.openTerminalProcessId), 0);
 };
 
 /**
