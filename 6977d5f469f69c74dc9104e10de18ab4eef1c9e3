@@ -34,6 +34,24 @@
       "revId": "6977d5f469f69c74dc9104e10de18ab4eef1c9e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4fac7df5_8f8aaef1",
+        "filename": "nassh/doc/FAQ.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-24T21:18:10Z",
+      "side": 1,
+      "message": "gitiles is all we care about, with minor concessions for GH, and for users reading the plain text.  no other markdown parser is relevant, especially when we utilize gitiles extensions.\n\ni checked gitiles and it handles no \\ fine.",
+      "parentUuid": "5804d47d_4e3b410b",
+      "revId": "6977d5f469f69c74dc9104e10de18ab4eef1c9e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
