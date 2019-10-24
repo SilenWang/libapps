@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1324478_7872b6e2",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-24T23:59:02Z",
+      "side": 1,
+      "message": "nit: I would like for you to include the reasoning that is in the commit message, in this comment, so that the logic can be easily understood.",
+      "range": {
+        "startLine": 94,
+        "startChar": 58,
+        "endLine": 94,
+        "endChar": 59
+      },
+      "revId": "753ba01694d8782d6a36efc046f4115d63f8014a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc8f417a_b80eeb42",
+        "filename": "terminal/js/terminal_tests.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-24T23:59:02Z",
+      "side": 1,
+      "message": "How do you feel about using native async instead of the callbacks, e.g something like:\n\n it(\u0027does-not-exit-on-first-output\u0027, async function() {\n  const pid \u003d \u0027pid1234\u0027;\n  let exitCalled \u003d false;\n  let term \u003d null;\n\n  this.mockTerminalPrivate.openTerminalProcessId \u003d pid;\n\n  await new Promise((resolve, reject) \u003d\u003e {\n   this.mockTerminalPrivateController.addObserver(\n    \u0027openTerminalProcess\u0027,\n    (processName, args) \u003d\u003e {\n     // Stub out exit to know when it is called.\n     term.command.exit \u003d () \u003d\u003e { exitCalled \u003d true; };\n     setTimeout(resolve, 0);\n    }\n   );\n   term \u003d terminal.init();\n  });\n\n  await new Promise((resolve, reject) \u003d\u003e {\n   const listener \u003d () \u003d\u003e {\n    this.mockTerminalPrivate.onProcessOutput.removeListener(listener);\n    resolve();\n   };\n   this.mockTerminalPrivate.onProcessOutput.addListener(listener);\n   this.mockTerminalPrivate.onProcessOutput.dispatch(pid, \u0027exit\u0027, \u0027text\u0027);\n  });\n\n  assert.isFalse(exitCalled);\n\n  await new Promise((resolve, reject) \u003d\u003e {\n   const listener \u003d () \u003d\u003e {\n    this.mockTerminalPrivate.onProcessOutput.removeListener(listener);\n    resolve();\n   };\n   this.mockTerminalPrivate.onProcessOutput.addListener(listener);\n   this.mockTerminalPrivate.onProcessOutput.dispatch(pid, \u0027exit\u0027, \u0027text\u0027);\n  });\n\n  assert.isTrue(exitCalled);\n });",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 3
+      },
+      "revId": "753ba01694d8782d6a36efc046f4115d63f8014a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
