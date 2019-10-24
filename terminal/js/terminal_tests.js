@@ -22,6 +22,7 @@ beforeEach(function() {
   div.style.width = '100%';
   document.body.appendChild(div);
   this.mockTerminalPrivateController = MockTerminalPrivate.start();
+  this.mockTerminalPrivate = this.mockTerminalPrivateController.instance;
 });
 
 /**
@@ -44,6 +45,38 @@ it('opens-process-in-init', function(done) {
         setTimeout(done, 0);
       });
   terminal.init();
+});
+
+it('does-not-exit-on-first-output', function(done) {
+  let exitCalled = false;
+  const pid = 'pid1234';
+  this.mockTerminalPrivate.openTerminalProcessId = pid;
+
+  this.mockTerminalPrivateController.addObserver(
+      'openTerminalProcess', (processName, args) => {
+        // Stub out exit to know when it is called.
+        term.command.exit = () => { exitCalled = true; };
+        // Send output1 after openTerminalProcess completes.
+        setTimeout(sendOutput1, 0)
+      });
+  const sendOutput1 = () => {
+    this.mockTerminalPrivate.onProcessOutput.addListener(onOutput1);
+    this.mockTerminalPrivate.onProcessOutput.dispatch(pid, 'exit', 'text');
+  };
+  const onOutput1 = () => {
+    assert.isFalse(exitCalled);
+    this.mockTerminalPrivate.onProcessOutput.removeListener(onOutput1);
+    this.mockTerminalPrivate.onProcessOutput.addListener(onOutput2);
+    // Send output 2.
+    this.mockTerminalPrivate.onProcessOutput.dispatch(pid, 'exit', 'text');
+  };
+  const onOutput2 = () => {
+    this.mockTerminalPrivate.onProcessOutput.removeListener(onOutput2);
+    assert.isTrue(exitCalled);
+    done();
+  };
+
+  const term = terminal.init();
 });
 
 });
