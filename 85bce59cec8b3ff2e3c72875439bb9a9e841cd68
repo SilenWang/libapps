@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45ad6692_6c3a91b8",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-24T04:09:11Z",
+      "side": 1,
+      "message": "use `` in scenarios like this",
+      "revId": "85bce59cec8b3ff2e3c72875439bb9a9e841cd68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
