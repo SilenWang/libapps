@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b5e8129_c1fb4e62",
+        "filename": "nassh/doc/FAQ.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-24T20:52:08Z",
+      "side": 1,
+      "message": "you don\u0027t need to escape the ()",
+      "revId": "6977d5f469f69c74dc9104e10de18ab4eef1c9e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
