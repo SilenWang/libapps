@@ -52,6 +52,24 @@
       "revId": "6977d5f469f69c74dc9104e10de18ab4eef1c9e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e00d2ef0_e1b2bac4",
+        "filename": "nassh/doc/FAQ.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1315263
+      },
+      "writtenOn": "2019-10-24T21:29:06Z",
+      "side": 1,
+      "message": "Done -- just curious, how do you check in Gitiles without merging a commit?",
+      "parentUuid": "4fac7df5_8f8aaef1",
+      "revId": "6977d5f469f69c74dc9104e10de18ab4eef1c9e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
