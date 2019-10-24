@@ -88,6 +88,24 @@
       "revId": "6977d5f469f69c74dc9104e10de18ab4eef1c9e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2e748d2_d30074ae",
+        "filename": "nassh/doc/FAQ.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-24T22:06:25Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/chromiumos/docs/+/HEAD/#previewing-changes covers the diff ways",
+      "parentUuid": "3df7e31b_f6c1fd71",
+      "revId": "6977d5f469f69c74dc9104e10de18ab4eef1c9e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
