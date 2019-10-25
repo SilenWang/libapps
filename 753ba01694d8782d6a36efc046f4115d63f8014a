@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6578c20e_089c318d",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-25T01:55:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1324478_7872b6e2",
+      "range": {
+        "startLine": 94,
+        "startChar": 58,
+        "endLine": 94,
+        "endChar": 59
+      },
+      "revId": "753ba01694d8782d6a36efc046f4115d63f8014a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc8f417a_b80eeb42",
         "filename": "terminal/js/terminal_tests.js",
         "patchSetId": 4
@@ -69,6 +93,30 @@
       "revId": "753ba01694d8782d6a36efc046f4115d63f8014a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b965ed9_14f503ce",
+        "filename": "terminal/js/terminal_tests.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-25T01:55:17Z",
+      "side": 1,
+      "message": "I updated the MockTerminalPrivateController to return a Promise for when a specified function is called.\n\nAnd MockEvent.dispatch already returns a promise.  I should have known this since I wrote it ;-)\n\nSo now the test looks really neat.",
+      "parentUuid": "8cd2c6bd_b70fc2c8",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 3
+      },
+      "revId": "753ba01694d8782d6a36efc046f4115d63f8014a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
