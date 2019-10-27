@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7026de8_85ded258",
+        "filename": "terminal/js/terminal_menu.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-27T23:30:50Z",
+      "side": 1,
+      "message": "I think a fat arrow lambda is clearer here:\n\n event \u003d\u003e this.onHashChange_(false, event);",
+      "range": {
+        "startLine": 29,
+        "startChar": 36,
+        "endLine": 29,
+        "endChar": 75
+      },
+      "revId": "5e368d4ac27deb8b75b8d0aba2ec360e4057f1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f934a28d_e4da9c49",
+        "filename": "terminal/js/terminal_menu.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-27T23:30:50Z",
+      "side": 1,
+      "message": "How does this pass linting if even is not being passed in?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 27
+      },
+      "revId": "5e368d4ac27deb8b75b8d0aba2ec360e4057f1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
