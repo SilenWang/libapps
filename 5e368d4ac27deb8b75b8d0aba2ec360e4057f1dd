@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c6bfee27_8360ff86",
+        "filename": "terminal/js/terminal_menu.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-27T23:46:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c7026de8_85ded258",
+      "range": {
+        "startLine": 29,
+        "startChar": 36,
+        "endLine": 29,
+        "endChar": 75
+      },
+      "revId": "5e368d4ac27deb8b75b8d0aba2ec360e4057f1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f934a28d_e4da9c49",
         "filename": "terminal/js/terminal_menu.js",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "5e368d4ac27deb8b75b8d0aba2ec360e4057f1dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "693b9c26_5d6756a7",
+        "filename": "terminal/js/terminal_menu.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-27T23:46:40Z",
+      "side": 1,
+      "message": "Did you see I changed terminal.Menu.prototype.onHashChange_ to make event optional.  The function always ignores it whether it is provided or not.",
+      "parentUuid": "f934a28d_e4da9c49",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 27
+      },
+      "revId": "5e368d4ac27deb8b75b8d0aba2ec360e4057f1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
