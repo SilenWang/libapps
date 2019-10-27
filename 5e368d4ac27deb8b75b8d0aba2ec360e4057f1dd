@@ -93,6 +93,30 @@
       "revId": "5e368d4ac27deb8b75b8d0aba2ec360e4057f1dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd166914_8ac5b3b9",
+        "filename": "terminal/js/terminal_menu.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-27T23:56:40Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t realise that `\u003d` meant optional, I only knew of `!type` and `?nullabletype`.",
+      "parentUuid": "693b9c26_5d6756a7",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 27
+      },
+      "revId": "5e368d4ac27deb8b75b8d0aba2ec360e4057f1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
