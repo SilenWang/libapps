@@ -22,6 +22,30 @@
       "revId": "24b2c1200938808dabfa7c34ef3a653d3eea5a57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f4f418e_28179f11",
+        "filename": "terminal/js/transparency_slider.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-29T06:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c67e87c4_379e83bc",
+      "range": {
+        "startLine": 1,
+        "startChar": 63,
+        "endLine": 1,
+        "endChar": 65
+      },
+      "revId": "24b2c1200938808dabfa7c34ef3a653d3eea5a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
