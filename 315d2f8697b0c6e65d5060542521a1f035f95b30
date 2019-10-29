@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0515b088_78162d98",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-29T16:31:13Z",
+      "side": 0,
+      "message": "this can be specified as #RGBA too",
+      "revId": "315d2f8697b0c6e65d5060542521a1f035f95b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef5e046a_bc8dc37f",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-29T16:31:13Z",
+      "side": 0,
+      "message": "this is no longer aligned",
+      "revId": "315d2f8697b0c6e65d5060542521a1f035f95b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
