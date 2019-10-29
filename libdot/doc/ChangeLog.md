@@ -1,3 +1,6 @@
+# 3.1.0, 2019-10-29, Handle transparent hex colors
+* colors: support transparent values in rgbToHex and hexToRGB
+
 # 3.0.0, 2019-08-06, Few API improvements, and lots of test suite improvements.
 
 * punycode: Drop our local copy & get from npm.
