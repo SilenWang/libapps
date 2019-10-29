@@ -1,3 +1,6 @@
+# 3.2.0, 2019-10-29, Handle transparent hex colors
+* colors: support hsla? values in normalizeCSS
+
 # 3.1.0, 2019-10-29, Handle transparent hex colors
 * colors: support transparent values in rgbToHex and hexToRGB
 
