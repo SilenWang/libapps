@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "160a7abf_5ec3dbdd",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-29T16:39:20Z",
+      "side": 1,
+      "message": "don\u0027t need to escape the \u0027 inside of ``",
+      "revId": "6feddb6bd7c13cee3011e38957cb7a591a3c87b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7330ec46_c4dd58d0",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-29T16:39:20Z",
+      "side": 1,
+      "message": "hmm, i implemented hlsToRgb here:\nhttps://crrev.com/c/1112813/4/jsixel/js/jsixel.js#351\n\nalso, there\u0027s:\nhttps://www.w3.org/TR/css-color-4/#hsl-to-rgb",
+      "revId": "6feddb6bd7c13cee3011e38957cb7a591a3c87b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9be7d09_1b52d763",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-29T16:39:20Z",
+      "side": 1,
+      "message": "add braces",
+      "revId": "6feddb6bd7c13cee3011e38957cb7a591a3c87b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a02080d6_e57535e4",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-29T16:39:20Z",
+      "side": 1,
+      "message": "parens around the (x) for the arrow func",
+      "revId": "6feddb6bd7c13cee3011e38957cb7a591a3c87b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
