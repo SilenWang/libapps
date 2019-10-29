@@ -44,7 +44,7 @@ lib.colors.re_ = {
        '/s*(/d{1,3})/s*/)/s*$'
        ).replace(/\//g, '\\'), 'i'),
 
-  // CSS rgb color, rgb(rrr,ggg,bbb,aaa).
+  // CSS rgb color, rgba(rrr,ggg,bbb,aaa).
   rgba: new RegExp(
       ('^/s*rgba/s*' +
        '/(/s*(/d{1,3})/s*,/s*(/d{1,3})/s*,/s*(/d{1,3})/s*' +
@@ -55,6 +55,26 @@ lib.colors.re_ = {
   rgbx: new RegExp(
       ('^/s*rgba?/s*' +
        '/(/s*(/d{1,3})/s*,/s*(/d{1,3})/s*,/s*(/d{1,3})/s*' +
+       '(?:,/s*(/d+(?:/./d+)?)/s*)?/)/s*$'
+       ).replace(/\//g, '\\'), 'i'),
+
+  // CSS hsl color, hsl(hhh,sss%,lll%).
+  hsl: new RegExp(
+      ('^/s*hsl/s*' +
+       '/(/s*(/d{1,3})/s*,/s*(/d{1,3})/s*%/s*,/s*(/d{1,3})/s*%/s*/)/s*$'
+       ).replace(/\//g, '\\'), 'i'),
+
+  // CSS hsl color, hsla(hhh,sss%,lll%,aaa).
+  hsla: new RegExp(
+      ('^/s*hsla/s*' +
+       '/(/s*(/d{1,3})/s*,/s*(/d{1,3})/s*%/s*,/s*(/d{1,3})/s*%/s*' +
+       '(?:,/s*(/d+(?:/./d+)?)/s*)/)/s*$'
+       ).replace(/\//g, '\\'), 'i'),
+
+  // Either HSL or HSLA.
+  hslx: new RegExp(
+      ('^/s*hsla?/s*' +
+       '/(/s*(/d{1,3})/s*,/s*(/d{1,3})/s*%/s*,/s*(/d{1,3})/s*%/s*' +
        '(?:,/s*(/d+(?:/./d+)?)/s*)?/)/s*$'
        ).replace(/\//g, '\\'), 'i'),
 
@@ -247,17 +267,145 @@ lib.colors.rgbToHex = function(rgb) {
 };
 
 /**
+ * Split an hsl/hsla color into an array of its components.
+ *
+ * On success, a 4 element array will be returned.  For hsl values, the alpha
+ * will be set to 1.
+ *
+ * @param {string} color The HSL/HSLA CSS color spec.
+ * @return {?Array<string>} The HSL/HSLA values split out.
+ */
+lib.colors.crackHSL = function(color) {
+  if (color.startsWith('hsla')) {
+    const ary = color.match(lib.colors.re_.hsla);
+    if (ary) {
+      ary.shift();
+      return Array.from(ary);
+    }
+  } else {
+    const ary = color.match(lib.colors.re_.hsl);
+    if (ary) {
+      ary.shift();
+      ary.push('1');
+      return Array.from(ary);
+    }
+  }
+
+  console.error(`Couldn't crack: ${color}`);
+  return null;
+};
+
+/**
+ * Converts one or more CSS hsl(...) or hsla(...) forms into their rgb(...) or
+ * rgba(...) color values respectively.
+ *
+ * Arrays are converted in place. If a value cannot be converted, it is
+ * replaced with null.
+ *
+ * @param {string} hsl A single hsl(...) or hsla(...) value to convert.
+ * @return {?string} The converted value.
+ */
+lib.colors.hslToRGB = function (hsl) {
+  const ary = lib.colors.crackHSL(hsl);
+  if (!ary) {
+    return null;
+  }
+
+  const h = +ary[0];
+  const s = ary[1] / 100;
+  const l = ary[2] / 100;
+
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+  const m = l - c / 2;
+
+  const [r, g, b] = (() => {
+    switch (Math.floor(h / 60)) {
+      case 0: return [c, x, 0];
+      case 1: return [x, c, 0];
+      case 2: return [0, c, x];
+      case 3: return [0, x, c];
+      case 4: return [x, 0, c];
+      case 5: return [c, 0, x];
+    }
+  })().map((x) => Math.round((x + m) * 255));
+
+  return ary[3] === undefined || ary[3] === '1'
+      ? `rgb(${r}, ${g}, ${b})`
+      : `rgba(${r}, ${g}, ${b}, ${ary[3]})`;
+};
+
+/**
+ * Converts one or more CSS rgb(...) or rgba(...) forms into their hsl(...) or
+ * hsla(...) color values respectively.
+ *
+ * Arrays are converted in place. If a value cannot be converted, it is
+ * replaced with null.
+ *
+ * @param {string} rgb A single rgb(...) or rgba(...) value to convert.
+ * @return {?string} The converted value.
+ */
+lib.colors.rgbToHsl = function (rgb) {
+  const ary = lib.colors.crackRGB(rgb);
+  if (!ary) {
+    return null;
+  }
+
+  const r = ary[0] / 255;
+  const g = ary[1] / 255;
+  const b = ary[2] / 255;
+
+  const min = Math.min(r, g, b);
+  const max = Math.max(r, g, b);
+  const spread = max - min;
+
+  const unroundedL = (max + min) / 2;
+  const l = Math.round(100 * unroundedL);
+
+  if (spread == 0) {
+    return ary[3] === undefined || ary[3] === '1'
+        ? `hsl(0, 0%, ${l}%)`
+        : `hsla(0, 0%, ${l}%, ${a})`;
+  }
+
+
+  let h = (() => {
+    switch (max) {
+      case r: return ((g - b) / spread) % 6;
+      case g: return (b - r) / spread + 2;
+      case b: return (r - g) / spread + 4;
+    }
+  })();
+  h = Math.round(h * 60);
+  if (h < 0) {
+    h += 360;
+  }
+
+  const s = Math.round(100 * spread / (1 - Math.abs(2 * unroundedL - 1)));
+
+  return ary[3] === undefined || ary[3] === '1'
+      ? `hsl(${h}, ${s}%, ${l}%)`
+      : `hsla(${h}, ${s}%, ${l}%, ${ary[3]})`;
+};
+
+/**
  * Take any valid css color definition and turn it into an rgb or rgba value.
  *
  * @param {string} def The CSS color spec to normalize.
  * @return {?string} The converted value.
  */
 lib.colors.normalizeCSS = function(def) {
-  if (def.startsWith('#'))
+  if (def.startsWith('#')) {
     return lib.colors.hexToRGB(def);
+  }
 
-  if (lib.colors.re_.rgbx.test(def))
+  if (lib.colors.re_.rgbx.test(def)) {
     return def;
+  }
+
+  if (lib.colors.re_.hslx.test(def)) {
+    return lib.colors.hslToRGB(def);
+  }
 
   return lib.colors.nameToRGB(def);
 };
