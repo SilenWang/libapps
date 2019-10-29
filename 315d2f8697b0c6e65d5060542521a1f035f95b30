@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7acdb6f6_c9b6a2c5",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-29T23:23:58Z",
+      "side": 0,
+      "message": "Thanks, I wasn\u0027t aware. Done.",
+      "parentUuid": "0515b088_78162d98",
+      "revId": "315d2f8697b0c6e65d5060542521a1f035f95b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef5e046a_bc8dc37f",
         "filename": "libdot/js/lib_colors.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "315d2f8697b0c6e65d5060542521a1f035f95b30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "789a7a8a_3a67840f",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-29T23:23:58Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "ef5e046a_bc8dc37f",
+      "revId": "315d2f8697b0c6e65d5060542521a1f035f95b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
