@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5bee379_954c35e0",
+        "filename": "terminal/js/saturation_lightness_picker.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-10-29T05:32:02Z",
+      "side": 1,
+      "message": "\\n",
+      "range": {
+        "startLine": 1,
+        "startChar": 63,
+        "endLine": 1,
+        "endChar": 65
+      },
+      "revId": "e8fc6ccda78c2e4974401019dee58c4e0225de62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
