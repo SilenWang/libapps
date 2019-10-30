@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0cd1640_8288cb7c",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-30T21:49:00Z",
+      "side": 1,
+      "message": "no space before the (",
+      "revId": "da2fc5bfd4e2ff4570e9c484f41a83c493628ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "062cac90_cca87368",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-30T21:49:00Z",
+      "side": 1,
+      "message": "since i know i\u0027m going to want an hlsToRgb helper, can you move the bulk of this code to an array func ?  maybe call it lib.colors.hslxArrayToRgbxArray or something, and then this func basically turns into:\n\n const ary \u003d \u003ccrackHSL\u003e;\n const aryRgb \u003d lib.colors.hslxArrayToRgbxArray(ary);\n return \u003ccss spec logic\u003e;\n\nthis will allow me to use lib.colors.hslxArrayToRgbxArray directly (other than having to swap the s \u0026 l positions).",
+      "revId": "da2fc5bfd4e2ff4570e9c484f41a83c493628ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d61c4080_79cf6a51",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-30T21:49:00Z",
+      "side": 1,
+      "message": "add braces to all these if statements",
+      "revId": "da2fc5bfd4e2ff4570e9c484f41a83c493628ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2af2adfc_baacec3a",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-30T21:49:00Z",
+      "side": 1,
+      "message": "prefer `0.5`",
+      "revId": "da2fc5bfd4e2ff4570e9c484f41a83c493628ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3bfc53d_59f4a23f",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-30T21:49:00Z",
+      "side": 1,
+      "message": "indent on this should be two spaces, not 4",
+      "revId": "da2fc5bfd4e2ff4570e9c484f41a83c493628ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83ea6a9d_ad67371a",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-30T21:49:00Z",
+      "side": 1,
+      "message": "can you move the ] to the next line ?  i think that helps break it up and distinguish the elements from the operating logic.",
+      "revId": "da2fc5bfd4e2ff4570e9c484f41a83c493628ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c539431_2d031265",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-30T21:49:00Z",
+      "side": 1,
+      "message": "no space before the (",
+      "revId": "da2fc5bfd4e2ff4570e9c484f41a83c493628ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
