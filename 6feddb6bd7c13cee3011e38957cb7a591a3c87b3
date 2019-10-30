@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "83192497_5957aa47",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-30T07:16:41Z",
+      "side": 1,
+      "message": "This algorithm came from reading the wiki page and other code samples online and adapting them.\n\nI\u0027ve changed it to use the w3.org algorithm instead.",
+      "parentUuid": "b650052e_d7a03e41",
+      "revId": "6feddb6bd7c13cee3011e38957cb7a591a3c87b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9be7d09_1b52d763",
         "filename": "libdot/js/lib_colors.js",
         "patchSetId": 1
