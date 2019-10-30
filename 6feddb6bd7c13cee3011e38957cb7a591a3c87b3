@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "b650052e_d7a03e41",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-10-30T06:08:17Z",
+      "side": 1,
+      "message": "afaik, HLS \u0026 HSL are the same thing, just different ordering.  CSS settled on HSL ordering while SIXEL used HLS.  i\u0027m not familiar enough with the history to know why there is a discrepancy, but that doesn\u0027t super matter here.\n\nmy point is more about the algorithms to convert HSL to RGBA values.  the func i referenced implemented xterm\u0027s algorithm.\nhttps://github.com/ThomasDickey/xterm-snapshots/blob/xterm-349/graphics.c#L1087-L1169\n\ni also referenced the CSS spec for converting between them which has JS code already:\nhttps://www.w3.org/TR/css-color-4/#hsl-to-rgb\n\nso where did this algorithm come from ?  can we just use the CSS code ?",
+      "parentUuid": "3b144837_6870b198",
+      "revId": "6feddb6bd7c13cee3011e38957cb7a591a3c87b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e9be7d09_1b52d763",
         "filename": "libdot/js/lib_colors.js",
         "patchSetId": 1
