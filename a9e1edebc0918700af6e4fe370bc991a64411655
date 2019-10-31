@@ -22,6 +22,30 @@
       "revId": "a9e1edebc0918700af6e4fe370bc991a64411655",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7064bd0_a2605534",
+        "filename": "terminal/js/terminal_settings_saturation_lightness_picker.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-10-31T06:21:08Z",
+      "side": 1,
+      "message": "Oops, sorry, these are meant to be public. Good catch.",
+      "parentUuid": "540a0c25_9c80f677",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 19
+      },
+      "revId": "a9e1edebc0918700af6e4fe370bc991a64411655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
