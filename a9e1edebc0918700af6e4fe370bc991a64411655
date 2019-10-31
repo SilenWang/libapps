@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "540a0c25_9c80f677",
+        "filename": "terminal/js/terminal_settings_saturation_lightness_picker.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2019-10-31T06:19:27Z",
+      "side": 1,
+      "message": "Do we adhere to Google JS style guide? I think it requires ending private field with `_`. I think this is also what we do in Chrome webui code.\n\n\u003e end all @private fields\u0027 names with an underscore",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 19
+      },
+      "revId": "a9e1edebc0918700af6e4fe370bc991a64411655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
