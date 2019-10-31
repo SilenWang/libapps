@@ -4,11 +4,9 @@
 
 'use strict';
 
-/**
- * CSP means that we can't kick off the initialization from the html file,
- * so we do it like this instead.
- */
-window.addEventListener('DOMContentLoaded', (event) => {
+const libReady = new Promise(
+    (resolve) => window.addEventListener('DOMContentLoaded', resolve)
+  ).then(() => {
   // TODO(crbug.com/999028): Make sure system web apps are not discarded as
   // part of the lifecycle API.  This fix used by crosh and nassh is not
   // guaranteed to be a long term solution.
@@ -26,8 +24,21 @@ window.addEventListener('DOMContentLoaded', (event) => {
     });
   });
 
-  lib.init(() => {
-    window.term_ = terminal.init();
+  return new Promise((resolve) => lib.init(() => {
     new terminal.Menu(window).install();
-  });
+    resolve();
+  }));
 });
+
+Promise.all([import('./terminal_display_manager.js'), libReady])
+    .then(([module]) => {
+      const el = module.TerminalDisplayManagerElement;
+      document.querySelector(el.is).addEventListener(
+        'display-ready', (event) => {
+          const element = document.createElement('div');
+          element.setAttribute('slot', event.detail.slot);
+          event.target.appendChild(element);
+          terminal.init(element);
+        });
+      customElements.define(el.is, el);
+    });
