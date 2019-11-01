@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6f9cd09c_708880e7",
+        "filename": "terminal/js/terminal_display_manager.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-01T02:14:54Z",
+      "side": 1,
+      "message": "Thats fair, I was just overthinking it, thanks :)",
+      "parentUuid": "64c0e62d_9300971b",
+      "revId": "9684573e005d64e444fd44031063b1fe833a9fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a59e6e45_78b3a0c8",
         "filename": "terminal/js/terminal_main.js",
         "patchSetId": 4
@@ -57,6 +75,24 @@
       "revId": "9684573e005d64e444fd44031063b1fe833a9fbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6809707_d231e20b",
+        "filename": "terminal/js/terminal_main.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-01T02:14:54Z",
+      "side": 1,
+      "message": "Good catch, that was a bug, as this callback will be called whenever a new split is created.",
+      "parentUuid": "5b3719aa_0b7d7934",
+      "revId": "9684573e005d64e444fd44031063b1fe833a9fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
