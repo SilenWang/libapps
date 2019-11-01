@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ccc15d0_5a3df5bd",
+        "filename": "terminal/js/terminal_display_manager.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-01T02:56:53Z",
+      "side": 1,
+      "message": "Prefix all our events with \u0027terminal-\u0027 which matches the approach of prefixing all filenames, etc",
+      "range": {
+        "startLine": 36,
+        "startChar": 25,
+        "endLine": 36,
+        "endChar": 38
+      },
+      "revId": "8af6eb181d540a022e7fe3c6b15d6a41b6711011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
