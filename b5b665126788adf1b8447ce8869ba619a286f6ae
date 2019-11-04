@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6a76efc9_257f68ff",
+        "filename": "terminal/html/terminal_settings.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-04T03:03:36Z",
+      "side": 1,
+      "message": "Thats fair, ack.",
+      "parentUuid": "482326ef_06b0f70c",
+      "range": {
+        "startLine": 97,
+        "startChar": 71,
+        "endLine": 97,
+        "endChar": 89
+      },
+      "revId": "b5b665126788adf1b8447ce8869ba619a286f6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f2b01451_e6dc8442",
         "filename": "terminal/js/terminal_settings_dropdown.js",
         "patchSetId": 3
@@ -152,6 +176,24 @@
       "revId": "b5b665126788adf1b8447ce8869ba619a286f6ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6aed7db_5488a794",
+        "filename": "terminal/js/terminal_settings_dropdown.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-04T03:03:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "af9136f8_789c583d",
+      "revId": "b5b665126788adf1b8447ce8869ba619a286f6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
