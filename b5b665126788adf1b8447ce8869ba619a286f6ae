@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "aa662de6_37248e3d",
+        "filename": "terminal/js/terminal_settings_dropdown.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-04T01:58:40Z",
+      "side": 1,
+      "message": "Also, I like this solution, it is simple, nicely done!",
+      "parentUuid": "f2b01451_e6dc8442",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 31
+      },
+      "revId": "b5b665126788adf1b8447ce8869ba619a286f6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d86ccdb7_78a834b1",
         "filename": "terminal/js/terminal_settings_dropdown.js",
         "patchSetId": 3
