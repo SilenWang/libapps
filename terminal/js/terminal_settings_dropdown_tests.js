@@ -306,4 +306,20 @@ describe('terminal_settings_dropdown_tests.js', () => {
     // ArrowDown when last element is selected has no effect.
     assert.equal(this.el.value, options[2]);
   });
+
+  it('with-attribute-options', async function() {
+    const el2 = document.createElement('terminal-settings-dropdown');
+    el2.setAttribute('preference', preference);
+    el2.setAttribute('options', '["override1", "override2"]');
+    document.body.appendChild(el2);
+    await el2.updateComplete;
+
+    // Options attribute should take precedence.
+    assert.deepEqual(
+        Array.from(el2.shadowRoot.querySelectorAll('li'))
+            .map(element => element.getAttribute('value')),
+        ['override1', 'override2']);
+
+    document.body.removeChild(el2);
+  });
 });
