@@ -95,14 +95,18 @@ export class TerminalSettingsDropdownElement extends TerminalSettingsElement {
     super();
 
     this.expanded = false;
+    /** @public {!Array} */
+    this.options;
   }
 
   /** @override */
   render() {
     let options = this.options;
     if (this.options === undefined) {
-      options = window.PreferenceManager.defaultPreferences[this.preference].type;
+      options =
+          window.PreferenceManager.defaultPreferences[this.preference].type;
     }
+    console.log(`this.options=${this.options}. options=${options}`);
 
     const renderOption = (option, index) => html`
         <li class="option" roll="option" tab-index="-1" value="${option}"
