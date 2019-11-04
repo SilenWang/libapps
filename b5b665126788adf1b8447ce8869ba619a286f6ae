@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "638f7144_a47a0536",
+        "filename": "terminal/html/terminal_settings.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-04T01:57:36Z",
+      "side": 1,
+      "message": "I think in the mock that these all had the px suffix.",
+      "range": {
+        "startLine": 97,
+        "startChar": 71,
+        "endLine": 97,
+        "endChar": 89
+      },
+      "revId": "b5b665126788adf1b8447ce8869ba619a286f6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2b01451_e6dc8442",
+        "filename": "terminal/js/terminal_settings_dropdown.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-04T01:57:36Z",
+      "side": 1,
+      "message": "In Js the convention is to write conditional assignments like so:\n\n  const options \u003d this.options || window.PreferenceManager.defaultPreferences[this.preference].type;",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 31
+      },
+      "revId": "b5b665126788adf1b8447ce8869ba619a286f6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d86ccdb7_78a834b1",
+        "filename": "terminal/js/terminal_settings_dropdown.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-04T01:57:36Z",
+      "side": 1,
+      "message": "Up to you, but I would probably move the options conditional assignment back to connectedCallback.\n\nThe reason being, that if somebody changes the options attribute while the element is in the dom, then the logic to show which option is selected will break.\n\nThroughout all the elements I\u0027ve assumed that their attributes won\u0027t change dynamically to reduce the amount of code/complexity required.",
+      "revId": "b5b665126788adf1b8447ce8869ba619a286f6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
