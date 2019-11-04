@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "500d67da_458343a7",
+        "filename": "terminal/js/terminal_settings_dropdown_tests.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-04T04:52:50Z",
+      "side": 1,
+      "message": "The idea with test naming using mocha/chai is that each test should read as if it were a written sentence. e.g:\n\n  it(\u0027uses-explicit-options-attribute-if-present\u0027, async function() {",
+      "range": {
+        "startLine": 310,
+        "startChar": 2,
+        "endLine": 310,
+        "endChar": 29
+      },
+      "revId": "841bfea19624e9e3ce24a72d888fd946c3a76792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4376b6ae_f51c1ca7",
+        "filename": "terminal/js/terminal_settings_dropdown_tests.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-04T04:52:50Z",
+      "side": 1,
+      "message": "Any reason not to just use this.el? :\n\n  this.el.setAttribute(\u0027options\u0027, \u0027[\"override1\", \"override2\"]\u0027);\n  await this.el.updateComplete;",
+      "range": {
+        "startLine": 311,
+        "startChar": 3,
+        "endLine": 316,
+        "endChar": 0
+      },
+      "revId": "841bfea19624e9e3ce24a72d888fd946c3a76792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

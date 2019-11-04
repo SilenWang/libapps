@@ -46,6 +46,30 @@
       "revId": "1172418ab49ff6a793deb328308946aeb9003e49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10c51c83_ec5a4dd9",
+        "filename": "terminal/html/terminal_settings.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-04T04:52:50Z",
+      "side": 1,
+      "message": "Hahaha 😞",
+      "parentUuid": "4e04b1dc_ec63e6e4",
+      "range": {
+        "startLine": 98,
+        "startChar": 21,
+        "endLine": 98,
+        "endChar": 126
+      },
+      "revId": "1172418ab49ff6a793deb328308946aeb9003e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
