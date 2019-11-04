@@ -22,6 +22,30 @@
       "revId": "1172418ab49ff6a793deb328308946aeb9003e49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e04b1dc_ec63e6e4",
+        "filename": "terminal/html/terminal_settings.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2019-11-04T04:43:20Z",
+      "side": 1,
+      "message": "Unfortunately, that does not work because by default litelement considers it json, and json only allows double quotes. I think it might work if we use single quote outside and double quote inside, but that violate Google style guide for html attributes.",
+      "parentUuid": "643889b6_e8a9372c",
+      "range": {
+        "startLine": 98,
+        "startChar": 21,
+        "endLine": 98,
+        "endChar": 126
+      },
+      "revId": "1172418ab49ff6a793deb328308946aeb9003e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
