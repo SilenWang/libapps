@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "482326ef_06b0f70c",
+        "filename": "terminal/html/terminal_settings.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2019-11-04T02:55:57Z",
+      "side": 1,
+      "message": "The mock is a bit weird because the suffix is in the dropdown but not in the selected value. I want to postpone changing this until confirming with the UX designer.\n\nThe new patch quotes the values to make them strings; otherwise, the dropdown is not able to highlight the current selected value because types do not match.\n\nAlso, we might want to convert terminal_settings to a litelement so that we can generate the attribute value from an array instead of writing a lot of \"\u0026quote;\".",
+      "parentUuid": "638f7144_a47a0536",
+      "range": {
+        "startLine": 97,
+        "startChar": 71,
+        "endLine": 97,
+        "endChar": 89
+      },
+      "revId": "b5b665126788adf1b8447ce8869ba619a286f6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f2b01451_e6dc8442",
         "filename": "terminal/js/terminal_settings_dropdown.js",
         "patchSetId": 3
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "5d7fa4f4_f11d413f",
+        "filename": "terminal/js/terminal_settings_dropdown.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2019-11-04T02:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa662de6_37248e3d",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 31
+      },
+      "revId": "b5b665126788adf1b8447ce8869ba619a286f6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d86ccdb7_78a834b1",
         "filename": "terminal/js/terminal_settings_dropdown.js",
         "patchSetId": 3
@@ -83,6 +131,24 @@
       "writtenOn": "2019-11-04T01:57:36Z",
       "side": 1,
       "message": "Up to you, but I would probably move the options conditional assignment back to connectedCallback.\n\nThe reason being, that if somebody changes the options attribute while the element is in the dom, then the logic to show which option is selected will break.\n\nThroughout all the elements I\u0027ve assumed that their attributes won\u0027t change dynamically to reduce the amount of code/complexity required.",
+      "revId": "b5b665126788adf1b8447ce8869ba619a286f6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af9136f8_789c583d",
+        "filename": "terminal/js/terminal_settings_dropdown.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2019-11-04T02:55:57Z",
+      "side": 1,
+      "message": "If we did have dynamic attribute, then the two different ways seemed to have different disadvantages:\n\n* the current CL way: the current selected value might not be in the dropdown list\n* assigning property here: the dropdown list did not reflect the new attributes. And if user refreshed the page, we would get the same issue that \"current selected value might not be in the dropdown list\".\n\nI am not sure the second way is better, so I would prefer to not change this until it is necessary.",
+      "parentUuid": "d86ccdb7_78a834b1",
       "revId": "b5b665126788adf1b8447ce8869ba619a286f6ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
