@@ -7,6 +7,73 @@
  */
 
 import * as WASI from './wasi.js';
+import {SyscallLock} from './syscall_lock.js'
+
+export class WasshWasiWorker {
+  async run(prog_path, syscall_lock){
+    this.runtime = new WasshWasiRuntime({
+      argv: [prog_path],
+      environ: {
+        'HOME': '/',
+        'USER': 'wassh',
+        'TERM': 'xterm',
+      },
+      io: {
+        write: this.write,
+        debug: (str) => console.log(str),
+      },
+      syscall:{
+        lock_sab: syscall_lock, // this shared memory will be used by the
+                                // WasiUnstable instance to construced the
+                                // shared SyscallLock instance.
+      }
+    });
+
+    //TODO(ajws@): investigate if we can back the memory supplied to the WASM
+    //runtime with a SharedArrayBuffer
+    const imports = {
+      'wasi_unstable': {},
+      'wassh_experimental': {},
+    };
+
+    // TODO(vapier): Not clear why we need to explicitly rebind.
+    Object.keys(imports).forEach((api) => {
+      Object.getOwnPropertyNames(this.runtime[api].__proto__).forEach((key) => {
+        if (key.endsWith('_') || key == 'constructor') {
+          return;
+        }
+        imports[api][key] = this.runtime[api][key].bind(this.runtime[api]);
+      });
+    });
+
+    this.runtime.io.write(`> Loading ${prog_path}\n`);
+    let instance;
+    try {
+      const result =
+          await WebAssembly.instantiateStreaming(fetch(prog_path), imports);
+      this.instance = result.instance;
+      this.runtime.setInstance(this.instance);
+    } catch (e) {
+      this.runtime.io.write(`> Loading failure: ${e}\n`);
+      return;
+    }
+    try {
+      this.runtime.io.write(`> Running ${prog_path}\n`);
+      this.instance.exports._start();
+      // If we get here, the program returned 0 from main.
+      // If it returned non-zero, or called exit() with any value (0 or
+      // nonzero), then proc_exit will be used instead.
+      this.runtime.io.write('\n> exited normally');
+    } catch (e) {
+      this.runtime.io.write(`\n> Runtime failure: ${e}\n${e.stack}`);
+    }
+  }
+
+  // post back to the main therad to update the UI
+  write(str){
+    self.postMessage({type:"console_event", message:str});
+  }
+}
 
 /**
  */
@@ -28,6 +95,16 @@ class FdMap extends Map {
   }
 }
 
+// Implements a SharedArrayBuffer,offset combination. On reflection this is
+// rather heavyweight, and we could simply attach a '.offset' property to the
+// SharedArrayBuffers that are passed to the main therad.
+class TrackedMemoryRegion{
+  constructor(shared_array, offset){
+    this.shared_array = shared_array;
+    this.offset = offset;
+  }
+}
+
 /**
  * The runtime glue between the JS & WASM worlds.
  */
@@ -40,6 +117,11 @@ export class WasshWasiRuntime {
     this.wasi_unstable = new WasiUnstable(this);
     this.wassh_experimental = new WasshExperimental(this);
     this.fds = new FdMap();
+
+    // this Lock operates on the shared memory allocated in the main
+    // SyscallHandler
+    this.lock_sab = options.syscall.lock_sab;
+    this.syscall_lock = new SyscallLock(this.lock_sab);
   }
 
   setInstance(instance) {
@@ -49,6 +131,15 @@ export class WasshWasiRuntime {
   /**
    * Get a u8 view into the WASM memory.
    */
+
+  getSharedMem(base, end){
+    let shared = new SharedArrayBuffer(end - base);
+    let uint8 = new Uint8Array(shared);
+    let original = this.getMem(base, end);
+    uint8.set(original);
+    return new TrackedMemoryRegion(uint8, base);
+  }
+
   getMem(base, end) {
     return new Uint8Array(this.instance.exports.memory.buffer).subarray(
         base, end);
@@ -67,10 +158,14 @@ export class WasshWasiRuntime {
 /**
  * WASI syscalls.
  */
-class WasiUnstable {
+export class WasiUnstable {
   constructor(runtime) {
     this.runtime = runtime;
     this.argv = runtime.argv;
+  }
+
+  getSharedMem_(...args){
+    return this.runtime.getSharedMem(...args);
   }
 
   getMem_(...args) {
@@ -127,13 +222,13 @@ class WasiUnstable {
     dvBuf.setUint32(0, this.argv.reduce((acc, str) => acc + str.length + 1, 0), true);
     return WASI.errno.ESUCCESS;
   }
-  args_get(argv, argv_buf) {
+   args_get(argv, argv_buf) {
     this.runtime.io.debug(`args_get(${argv}, ${argv_buf})`);
     const dvArgv = this.getView_(argv, 4 * this.argv.length);
     let ptr = argv_buf;
     const te = new TextEncoder();
     for (let i = 0; i < this.argv.length; ++i) {
-      const buf = this.getMem_(ptr)
+      const buf = this.getMem_(ptr);
       dvArgv.setUint32(i * 4, ptr, true);
       const bytes = te.encode(this.argv[i]);
       buf.set(bytes);
@@ -152,11 +247,79 @@ class WasiUnstable {
     throw Error(`Signaled ${sig}`);
   }
 
+  pass_to_worker_(method_name, params){
+    // Aquire the shared lock, the SyscallWorker will unlock this when it has
+    // finished servicing our request.
+
+    if(!this.runtime.syscall_lock.lock()){
+      throw new Error("Overlapped syscall");
+    }
+
+    this.runtime.io.debug("lock obtained");
+
+    // The incoming array can contian Trackedmemoryregion types, these must be
+    // replaced with their sharedarraybuffer instances so the syscall handlers
+    // can operate only on memory regions without knowledge of this type.
+    // TODO(ajws@): just add a .offset property to the passed region instead.
+    let cleaned_array = params.map(p => {
+      if(p.constructor === TrackedMemoryRegion){
+        return p.shared_array;
+      }
+      else{
+        return p;
+      }
+    });
+
+    // Invoke the syscall handler
+    postMessage({
+      "type": "syscall",
+      "name" : method_name,
+      "params" : cleaned_array,
+    });
+
+    this.runtime.io.debug("syscall handler message posted");
+    // Wait for the SyscallWorker to unlock us, indicating it has completed operation.
+    this.runtime.syscall_lock.wait();
+    this.runtime.io.debug("syscall handler complete, unlocked");
+
+    // Get retcode.
+    let retcode = this.runtime.syscall_lock.get_retcode();
+    if(retcode === WASI.errno.ENOSYSCALL){
+      throw new Error("Unhandled syscall");
+    }
+
+    // Writeback the updated memory.
+    params.forEach((param) => {
+      if(param.constructor !== TrackedMemoryRegion){
+        return;
+      }
+
+      let to_update = this.getMem_(param.offset,
+                                   param.offset + param.shared_array.byteLength);
+      to_update.set(param.shared_array);
+
+    }, this);
+
+    this.runtime.io.debug("syscall worker has completed");
+
+    // We're done, pass the return code of the syscall back to the WASM runtime.
+    return retcode;
+  }
+
+
+  // Landing point for arc4random's seeding call.
   random_get(buf, buf_len) {
-    this.runtime.io.debug(`random_get(${buf}, ${buf_len})`);
-    const bytes = this.getMem_(buf, buf + buf_len);
-    crypto.getRandomValues(bytes);
-    return WASI.errno.ESUCCESS;
+    this.runtime.io.debug(`entered random_get(${buf}, ${buf_len})`);
+
+    //TODO(ajws@): work out if we can dynamically get the calling function's
+    //name inside pass_to_worker_(), preventing the caller from having to type
+    //the name of their own function.
+
+    // We construct a shared view of the WASM runtime's memory. The
+    // SyscallHandler will operate on this shared memory and we will be
+    // responsible for writing any updates back to the WASM runtime.
+    return this.pass_to_worker_("random_get",
+                                [this.getSharedMem_(buf, buf + buf_len)]);
   }
 
   sched_yield() {
@@ -182,6 +345,7 @@ class WasiUnstable {
       return WASI.errno.EINVAL;
     }
   }
+
   clock_time_get(clockid, precision, precisionHi, time) {
     this.runtime.io.debug(`clock_time_get(${clockid}, ${precision}, ${time})`);
     const dv = this.getView_(time, 8);
@@ -223,6 +387,7 @@ class WasiUnstable {
 
     return WASI.errno.ESUCCESS;
   }
+
   fd_prestat_dir_name(fd, pathptr, path_len) {
     this.runtime.io.debug(`fd_prestat_dir_name(${fd}, ${pathptr}, ${path_len})`);
 
@@ -242,6 +407,7 @@ class WasiUnstable {
 
     return WASI.errno.ESUCCESS;
   }
+
   fd_fdstat_get(fd, buf) {
     this.runtime.io.debug(`fd_fdstat_get(${fd}, ${buf})`);
 
@@ -302,7 +468,7 @@ class WasiUnstable {
     dvWritten.setUint32(0, ret, true);
     return WASI.errno.ESUCCESS;
   }
-  fd_filestat_get(...args) {
+  fd_filestat_get(...ars) {
     this.runtime.io.debug(`fd_filestat_get(${args})`);
     return WASI.errno.ENOSYS;
   }
@@ -387,6 +553,7 @@ class WasiUnstable {
   }
 }
 
+
 /**
  * WASSH syscall extensions.
  */
@@ -410,3 +577,17 @@ class WasshExperimental {
     return WASI.errno.ENOSYS;
   }
 }
+
+let w = new WasshWasiWorker();
+
+addEventListener('message', function(e){
+  let type = e.data.type;
+
+  // Receive the program path and the shared buffer for the lock from the main thread.
+  if(type === 'run'){
+    let prog_path = e.data.prog_path;
+    let syscall_retcode_sab = e.data.retcode_sab;
+    let syscall_lock_sab = e.data.lock_sab;
+    w.run(prog_path, syscall_lock_sab);
+  }
+}, false);

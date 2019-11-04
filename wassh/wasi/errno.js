@@ -83,3 +83,8 @@ export const ETIMEDOUT = 73;
 export const ETXTBSY = 74;
 export const EXDEV = 75;
 export const ENOTCAPABLE = 76;
+
+// WASSH-specific return code, used to indicate the syscall handler has not bee
+// implemented yet.
+
+export const ENOSYSCALL = -1;
