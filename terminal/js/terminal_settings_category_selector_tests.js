@@ -29,21 +29,6 @@ describe('terminal_settings_category_selector_tests.js', () => {
     assert.equal(elements[0], element);
   };
 
-  before(function() {
-    if (customElements.get(TerminalSettingsCategoryOptionElement.is) ===
-        undefined) {
-      customElements.define(
-          TerminalSettingsCategoryOptionElement.is,
-          TerminalSettingsCategoryOptionElement);
-    }
-    if (customElements.get(TerminalSettingsCategorySelectorElement.is) ===
-        undefined) {
-      customElements.define(
-          TerminalSettingsCategorySelectorElement.is,
-          TerminalSettingsCategorySelectorElement);
-    }
-  });
-
   beforeEach(function() {
     categoryChanges = [];
     this.selectorEl = /** @type {!TerminalSettingsCategorySelectorElement} */ (
