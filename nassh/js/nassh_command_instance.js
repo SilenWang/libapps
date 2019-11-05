@@ -26,6 +26,7 @@ import {punycode} from './nassh_deps.rollup.js';
 nassh.CommandInstance = function(argv) {
   // Command arguments.
   this.argv_ = argv;
+  this.argsJoined_ = argv.args.join(' ');
 
   // Command environment.
   this.environment_ = argv.environment || {};
@@ -138,59 +139,62 @@ nassh.CommandInstance.prototype.run = function() {
     this.io.print('\x1b]0;' + this.manifest_.name + ' ' +
                     this.manifest_.version + '\x07');
 
-    this.io.println(
-        nassh.msg('WELCOME_VERSION',
-                  ['\x1b[1m' + this.manifest_.name + '\x1b[m',
-                   '\x1b[1m' + this.manifest_.version + '\x1b[m']));
+    // Welcome unless --no-welcome.
+    if (this.argsJoined_.indexOf('--no-welcome') === -1) {
+      this.io.println(
+          nassh.msg('WELCOME_VERSION',
+                    ['\x1b[1m' + this.manifest_.name + '\x1b[m',
+                    '\x1b[1m' + this.manifest_.version + '\x1b[m']));
 
-    this.io.println(
-        nassh.msg('WELCOME_FAQ', ['\x1b[1mhttps://goo.gl/muppJj\x1b[m']));
+      this.io.println(
+          nassh.msg('WELCOME_FAQ', ['\x1b[1mhttps://goo.gl/muppJj\x1b[m']));
 
-    if (hterm.windowType != 'popup' && hterm.os != 'mac') {
+      if (hterm.windowType != 'popup' && hterm.os != 'mac') {
+        this.io.println('');
+        this.io.println(nassh.msg('OPEN_AS_WINDOW_TIP',
+                                  ['\x1b[1mhttps://goo.gl/muppJj\x1b[m']));
+        this.io.println('');
+      }
+
+      // Show some release highlights the first couple of runs with a new version.
+      // We'll reset the counter when the release notes change.
+      this.io.println(nassh.msg('WELCOME_CHANGELOG',
+                                ['\x1b[1mhttps://goo.gl/YnmXOs\x1b[m']));
+      let notes = lib.resource.getData('nassh/release/highlights');
+      if (this.prefs_.getNumber('welcome/notes-version') != notes.length) {
+        // They upgraded, so reset the counters.
+        this.prefs_.set('welcome/show-count', 0);
+        this.prefs_.set('welcome/notes-version', notes.length);
+      }
+      // Figure out how many times we've shown this.
+      var notesShowCount = this.prefs_.getNumber('welcome/show-count');
+      if (notesShowCount < 10) {
+        // For new runs, show the highlights directly.
+        this.io.print(nassh.msg('WELCOME_RELEASE_HIGHLIGHTS',
+                                [lib.resource.getData('nassh/release/lastver')]));
+        this.io.println(notes.replace(/%/g, '\r\n \u00A4'));
+        this.prefs_.set('welcome/show-count', notesShowCount + 1);
+      }
+
+      // Display a random tip every time they launch to advertise features.
+      let num = lib.f.randomInt(1, 14);
       this.io.println('');
-      this.io.println(nassh.msg('OPEN_AS_WINDOW_TIP',
-                                ['\x1b[1mhttps://goo.gl/muppJj\x1b[m']));
+      this.io.println(nassh.msg('WELCOME_TIP_OF_DAY',
+                                [num, nassh.msg(`TIP_${num}`)]));
       this.io.println('');
-    }
 
-    // Show some release highlights the first couple of runs with a new version.
-    // We'll reset the counter when the release notes change.
-    this.io.println(nassh.msg('WELCOME_CHANGELOG',
-                              ['\x1b[1mhttps://goo.gl/YnmXOs\x1b[m']));
-    let notes = lib.resource.getData('nassh/release/highlights');
-    if (this.prefs_.getNumber('welcome/notes-version') != notes.length) {
-      // They upgraded, so reset the counters.
-      this.prefs_.set('welcome/show-count', 0);
-      this.prefs_.set('welcome/notes-version', notes.length);
-    }
-    // Figure out how many times we've shown this.
-    var notesShowCount = this.prefs_.getNumber('welcome/show-count');
-    if (notesShowCount < 10) {
-      // For new runs, show the highlights directly.
-      this.io.print(nassh.msg('WELCOME_RELEASE_HIGHLIGHTS',
-                              [lib.resource.getData('nassh/release/lastver')]));
-      this.io.println(notes.replace(/%/g, '\r\n \u00A4'));
-      this.prefs_.set('welcome/show-count', notesShowCount + 1);
-    }
+      if (this.manifest_.name.match(/\((dev|tot)\)/)) {
+        // If we're a development version, show hterm details.
+        const htermDate = lib.resource.getData('hterm/concat/date');
+        const htermVer = lib.resource.getData('hterm/changelog/version');
+        const htermRev = lib.resource.getData('hterm/git/HEAD');
+        const htermAgeMinutes =
+            Math.round((new Date() - new Date(htermDate)) / 1000 / 60);
 
-    // Display a random tip every time they launch to advertise features.
-    let num = lib.f.randomInt(1, 14);
-    this.io.println('');
-    this.io.println(nassh.msg('WELCOME_TIP_OF_DAY',
-                              [num, nassh.msg(`TIP_${num}`)]));
-    this.io.println('');
-
-    if (this.manifest_.name.match(/\((dev|tot)\)/)) {
-      // If we're a development version, show hterm details.
-      const htermDate = lib.resource.getData('hterm/concat/date');
-      const htermVer = lib.resource.getData('hterm/changelog/version');
-      const htermRev = lib.resource.getData('hterm/git/HEAD');
-      const htermAgeMinutes =
-          Math.round((new Date() - new Date(htermDate)) / 1000 / 60);
-
-      this.io.println(`[dev] hterm v${htermVer} (git ${htermRev})`);
-      this.io.println(`[dev] built on ${htermDate} ` +
-                      `(${htermAgeMinutes} minutes ago)`);
+        this.io.println(`[dev] hterm v${htermVer} (git ${htermRev})`);
+        this.io.println(`[dev] built on ${htermDate} ` +
+                        `(${htermAgeMinutes} minutes ago)`);
+      }
     }
 
     nassh.getFileSystem()
@@ -201,7 +205,7 @@ nassh.CommandInstance.prototype.run = function() {
   const onFileSystemFound = (fileSystem) => {
     this.fileSystem_ = fileSystem;
 
-    var argstr = this.argv_.args.join(' ');
+    var argstr = this.argsJoined_;
 
     // This item is set before we redirect away to login to a relay server.
     // If it's set now, it's the first time we're reloading after the redirect.
@@ -863,7 +867,7 @@ nassh.CommandInstance.prototype.connectTo = function(params) {
 
   // Merge nassh options from the ssh:// URI that we believe are safe.
   const safeNasshOptions = new Set([
-    '--config', '--proxy-mode', '--proxy-host', '--proxy-port', '--ssh-agent',
+    '--config', '--proxy-mode', '--proxy-host', '--proxy-port', '--ssh-agent', '--no-welcome',
   ]);
   Object.keys(userOptions).forEach((option) => {
     if (safeNasshOptions.has(option)) {
