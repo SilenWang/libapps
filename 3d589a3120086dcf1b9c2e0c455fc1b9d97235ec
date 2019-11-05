@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5091bb30_b4a4232c",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1379331
+      },
+      "writtenOn": "2019-11-05T05:11:44Z",
+      "side": 1,
+      "message": "this is much less of a diff if ignoring whitespace",
+      "revId": "3d589a3120086dcf1b9c2e0c455fc1b9d97235ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
