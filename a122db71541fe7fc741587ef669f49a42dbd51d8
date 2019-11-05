@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c5c1d7f_f918918a",
+        "filename": "terminal/js/terminal_settings_main.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-05T07:32:47Z",
+      "side": 1,
+      "message": "sort this list and also above for the \u0027import ...\u0027 statements",
+      "range": {
+        "startLine": 40,
+        "startChar": 10,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "a122db71541fe7fc741587ef669f49a42dbd51d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
