@@ -219,3 +219,5 @@ export class TerminalSettingsColorpickerElement extends
     }
   }
 }
+
+customElements.define('terminal-settings-colorpicker', TerminalSettingsColorpickerElement);

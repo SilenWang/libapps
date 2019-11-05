@@ -11,8 +11,6 @@ import {css, html} from './lit_element.js';
 import {TerminalSettingsElement} from './terminal_settings_element.js';
 
 export class TerminalSettingsCheckboxElement extends TerminalSettingsElement {
-  static get is() { return 'terminal-settings-checkbox'; }
-
   /** @override */
   static get properties() {
     return {
@@ -90,3 +88,5 @@ export class TerminalSettingsCheckboxElement extends TerminalSettingsElement {
     super.uiChanged_(event.target.checked);
   }
 }
+
+customElements.define('terminal-settings-checkbox', TerminalSettingsCheckboxElement);

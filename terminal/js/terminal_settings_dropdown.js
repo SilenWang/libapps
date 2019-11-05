@@ -11,8 +11,6 @@ import {css, html} from './lit_element.js';
 import {TerminalSettingsElement} from './terminal_settings_element.js';
 
 export class TerminalSettingsDropdownElement extends TerminalSettingsElement {
-  static get is() { return 'terminal-settings-dropdown'; }
-
   /** @override */
   static get properties() {
     return {
@@ -226,3 +224,5 @@ export class TerminalSettingsDropdownElement extends TerminalSettingsElement {
     super.uiChanged_(event.target.getAttribute('value'));
   }
 }
+
+customElements.define('terminal-settings-dropdown', TerminalSettingsDropdownElement);
