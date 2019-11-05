@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11d5fba1_f65a8ed8",
+        "filename": "terminal/js/terminal_display_manager.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-05T02:56:05Z",
+      "side": 1,
+      "message": "add jsdoc to these fns",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 20
+      },
+      "revId": "4dadc1b9f731e651612e418ec103864c106bf4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
