@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6eb1a2a2_35ee5780",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-06T03:22:41Z",
+      "side": 1,
+      "message": "registerInit requires a function with a callback, otherwise I would have used a Promise",
+      "parentUuid": "ac542ee4_512602d1",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 54
+      },
+      "revId": "9443cbc6651c5ab1136b6d162929000462c74664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a529a127_22cb24e7",
         "filename": "terminal/js/terminal_main.js",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-06T01:57:29Z",
       "side": 1,
       "message": "Why did you add this back in?\nIt will always only point to the most recent split\u0027s terminal that has been created.",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 21
+      },
+      "revId": "9443cbc6651c5ab1136b6d162929000462c74664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbc387ea_6800df99",
+        "filename": "terminal/js/terminal_main.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-06T03:22:41Z",
+      "side": 1,
+      "message": "It is helpful for debugging.",
+      "parentUuid": "a529a127_22cb24e7",
       "range": {
         "startLine": 35,
         "startChar": 6,
@@ -68,6 +116,30 @@
       "revId": "9443cbc6651c5ab1136b6d162929000462c74664",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d549a232_3634f0cf",
+        "filename": "terminal/js/terminal_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-06T03:22:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd73c31c_2e00d3bc",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 33
+      },
+      "revId": "9443cbc6651c5ab1136b6d162929000462c74664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
