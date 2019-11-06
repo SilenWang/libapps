@@ -33,9 +33,6 @@ afterEach(function() {
   this.mockTerminalPrivateController.stop();
 });
 
-/**
- *  init.
- */
 it('opens-process-in-init', async function() {
   terminal.init(this.div);
   const [processName, args] =
@@ -57,6 +54,34 @@ it('does-not-exit-on-first-output', async function() {
   assert.isFalse(exitCalled);
   await this.mockTerminalPrivate.onProcessOutput.dispatch(pid, 'exit', 'text');
   assert.isTrue(exitCalled);
+});
+
+it('migrates-settings-on-first-run-only', async function() {
+  const getItems = async () => {
+    return new Promise((resolve) => {
+      hterm.defaultStorage.getItems(null, resolve);
+    });
+  };
+
+  let getCroshSettingsCalled = false;
+  this.mockTerminalPrivateController.addObserver('getCroshSettings', () => {
+    getCroshSettingsCalled = true;
+  });
+
+  // First time calls getCroshSettings and copies settings.
+  this.mockTerminalPrivate.croshSettings = {'test': 1};
+  await new Promise((resolve) => terminal.migrateSettings(resolve));
+  assert.isTrue(getCroshSettingsCalled);
+  let settings = await getItems();
+  assert.deepEqual(settings, {'test': 1, 'crosh.settings.migrated': true});
+
+  // Once migrated, doesn't call getCroshSettings, or update settings.
+  getCroshSettingsCalled = false;
+  this.mockTerminalPrivate.croshSettings = {'test': 2};
+  await new Promise((resolve) => terminal.migrateSettings(resolve));
+  assert.isFalse(getCroshSettingsCalled);
+  settings = await getItems();
+  assert.deepEqual(settings, {'test': 1, 'crosh.settings.migrated': true});
 });
 
 });
