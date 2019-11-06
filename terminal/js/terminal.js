@@ -212,3 +212,25 @@ terminal.Command.prototype.exit = function(code) {
     return;
   }
 };
+
+/**
+ * Migrates settings from crosh.
+ * TODO(crbug.com/1019021): Remove after M83.
+ *
+ * @param {function()} callback Invoked when complete.
+ */
+terminal.migrateSettings = function(callback) {
+  if (!chrome.terminalPrivate.getCroshSettings) {
+    return callback();
+  }
+
+  hterm.defaultStorage.getItem('crosh.settings.migrated', (migrated) => {
+    if (migrated) {
+      return callback();
+    }
+    chrome.terminalPrivate.getCroshSettings(settings => {
+      settings['crosh.settings.migrated'] = true;
+      hterm.defaultStorage.setItems(settings, callback);
+    });
+  });
+};
