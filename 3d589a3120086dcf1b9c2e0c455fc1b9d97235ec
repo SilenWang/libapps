@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "881bcbea_2b1ffde4",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-06T06:31:45Z",
+      "side": 1,
+      "message": "I\u0027m not really keen on the argsJoined var.\nBetter to use Array.includes rather than String.indexOf",
+      "revId": "3d589a3120086dcf1b9c2e0c455fc1b9d97235ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f031b5d_a1580513",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-06T06:31:45Z",
+      "side": 1,
+      "message": "What if you factor a function for showWelcome?\n\n  this.prefs_.readStorage(() \u003d\u003e {\n    this.manifest_ \u003d chrome.runtime.getManifest();\n\n    // Set default window title.\n    this.io.print(\u0027\\x1b]0;\u0027 + this.manifest_.name + \u0027 \u0027 +\n                    this.manifest_.version + \u0027\\x07\u0027);\n\n    // Welcome unless --no-welcome.\n    if (!this.argv.args.includes(\u0027--no-welcome\u0027)) {\n      showWelcome();\n    }\n\n    nassh.getFileSystem()\n      .then(onFileSystemFound)\n      .catch(ferr(\u0027FileSystem init failed\u0027));\n  });\n\n  const showWelcome \u003d () \u003d\u003e {\n    this.io.println(\n        nassh.msg(\u0027WELCOME_VERSION\u0027,\n\n    ...\n\n      this.io.println(`[dev] built on ${htermDate} ` +\n                      `(${htermAgeMinutes} minutes ago)`);\n    }\n  };",
+      "range": {
+        "startLine": 143,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 58
+      },
+      "revId": "3d589a3120086dcf1b9c2e0c455fc1b9d97235ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5091bb30_b4a4232c",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 1
@@ -16,6 +56,47 @@
       "revId": "3d589a3120086dcf1b9c2e0c455fc1b9d97235ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30c8d972_2b64b1d0",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-06T06:31:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5091bb30_b4a4232c",
+      "revId": "3d589a3120086dcf1b9c2e0c455fc1b9d97235ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c0ad994_44494d43",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-06T06:31:45Z",
+      "side": 1,
+      "message": "line length exceeds 80",
+      "range": {
+        "startLine": 870,
+        "startChar": 0,
+        "endLine": 870,
+        "endChar": 94
+      },
+      "revId": "3d589a3120086dcf1b9c2e0c455fc1b9d97235ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
