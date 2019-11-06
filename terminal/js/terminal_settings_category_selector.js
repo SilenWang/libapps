@@ -12,8 +12,6 @@ import {LitElement, html} from './lit_element.js';
 const PASSED_THROUGH_OPTION = Symbol("PASSED_THROUGH_OPTION");
 
 export class TerminalSettingsCategoryOptionElement extends LitElement {
-  static get is() { return 'terminal-settings-category-option'; }
-
   /** @override */
   render() {
     return html`
@@ -48,9 +46,9 @@ export class TerminalSettingsCategoryOptionElement extends LitElement {
   }
 }
 
-export class TerminalSettingsCategorySelectorElement extends LitElement {
-  static get is() { return 'terminal-settings-category-selector'; }
+customElements.define('terminal-settings-category-option', TerminalSettingsCategoryOptionElement);
 
+export class TerminalSettingsCategorySelectorElement extends LitElement {
   /** @override */
   render() {
     return html`
@@ -100,12 +98,15 @@ export class TerminalSettingsCategorySelectorElement extends LitElement {
   activate_(element) {
     this.querySelectorAll('[active]').forEach(active => {
       active.removeAttribute('active');
-      const id = active.getAttribute('for');
-      document.getElementById(id).removeAttribute('active-category');
     });
 
     element.setAttribute('active', '');
-    const id = element.getAttribute('for');
-    document.getElementById(id).setAttribute('active-category', '');
+    this.dispatchEvent(new CustomEvent('category-change', {
+      detail: {
+        category: element.getAttribute('for'),
+      },
+    }));
   }
 }
+
+customElements.define('terminal-settings-category-selector', TerminalSettingsCategorySelectorElement);

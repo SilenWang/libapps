@@ -10,8 +10,6 @@
 import {css, html, LitElement} from './lit_element.js';
 
 export class TerminalSettingsThemeElement extends LitElement {
-  static get is() { return 'terminal-settings-theme'; }
-
   /** @override */
   static get properties() {
     return {
@@ -126,3 +124,5 @@ export class TerminalSettingsThemeElement extends LitElement {
 
   }
 }
+
+customElements.define('terminal-settings-theme', TerminalSettingsThemeElement);
