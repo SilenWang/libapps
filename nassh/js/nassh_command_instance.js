@@ -26,7 +26,11 @@ import {punycode} from './nassh_deps.rollup.js';
 nassh.CommandInstance = function(argv) {
   // Command arguments.
   this.argv_ = argv;
-  this.argsJoined_ = argv.args.join(' ');
+
+  // Whether to show welcome messages.
+  this.welcome_ =
+    !(nassh.CommandInstance.parseDestination(this.argv_.args.join(' '))
+      .nasshUserOptions || "").split(/\s+/).includes("--no-welcome");
 
   // Command environment.
   this.environment_ = argv.environment || {};
@@ -139,8 +143,7 @@ nassh.CommandInstance.prototype.run = function() {
     this.io.print('\x1b]0;' + this.manifest_.name + ' ' +
                     this.manifest_.version + '\x07');
 
-    // Welcome unless --no-welcome.
-    if (this.argsJoined_.indexOf('--no-welcome') === -1) {
+    const showWelcome = () => {
       this.io.println(
           nassh.msg('WELCOME_VERSION',
                     ['\x1b[1m' + this.manifest_.name + '\x1b[m',
@@ -197,6 +200,11 @@ nassh.CommandInstance.prototype.run = function() {
       }
     }
 
+    // Welcome unless --no-welcome.
+    if (this.welcome_) {
+      showWelcome();
+    }
+
     nassh.getFileSystem()
       .then(onFileSystemFound)
       .catch(ferr('FileSystem init failed'));
@@ -205,7 +213,7 @@ nassh.CommandInstance.prototype.run = function() {
   const onFileSystemFound = (fileSystem) => {
     this.fileSystem_ = fileSystem;
 
-    var argstr = this.argsJoined_;
+    var argstr = this.argv_.args.join(' ');
 
     // This item is set before we redirect away to login to a relay server.
     // If it's set now, it's the first time we're reloading after the redirect.
@@ -867,7 +875,8 @@ nassh.CommandInstance.prototype.connectTo = function(params) {
 
   // Merge nassh options from the ssh:// URI that we believe are safe.
   const safeNasshOptions = new Set([
-    '--config', '--proxy-mode', '--proxy-host', '--proxy-port', '--ssh-agent', '--no-welcome',
+    '--config', '--proxy-mode', '--proxy-host', '--proxy-port', '--ssh-agent',
+    '--welcome',
   ]);
   Object.keys(userOptions).forEach((option) => {
     if (safeNasshOptions.has(option)) {
@@ -1054,6 +1063,11 @@ nassh.CommandInstance.prototype.connectToFinalize_ = function(params, options) {
     if (!nassh.v2) {
       this.terminalWindow.addEventListener(
           'beforeunload', this.onBeforeUnload_);
+    }
+
+    if (!this.welcome_) {
+      // Clear terminal display area.
+      this.io.print('\x1b[2J\x1b[0;0H');
     }
 
     this.io.println(nassh.msg('CONNECTING',
