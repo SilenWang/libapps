@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac542ee4_512602d1",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-06T01:57:29Z",
+      "side": 1,
+      "message": "I think it would make this cleaner in your tests, and more \"standard\" to return a promise instead of taking a callback.",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 54
+      },
+      "revId": "9443cbc6651c5ab1136b6d162929000462c74664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a529a127_22cb24e7",
+        "filename": "terminal/js/terminal_main.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-06T01:57:29Z",
+      "side": 1,
+      "message": "Why did you add this back in?\nIt will always only point to the most recent split\u0027s terminal that has been created.",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 21
+      },
+      "revId": "9443cbc6651c5ab1136b6d162929000462c74664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd73c31c_2e00d3bc",
+        "filename": "terminal/js/terminal_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-06T01:57:29Z",
+      "side": 1,
+      "message": "If you change getCroshSettingsCalled to:\n\n let getCroshSettingsCallCount \u003d 0;\n this.mockTerminalPrivateController.addObserver(\u0027getCroshSettings\u0027, () \u003d\u003e ++getCroshSettingsCallCount);\n\nThen you won\u0027t need to reset it on line 79, and can just assert that it still equals 1 on line 82.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 33
+      },
+      "revId": "9443cbc6651c5ab1136b6d162929000462c74664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
