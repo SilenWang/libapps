@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61b72f49_5fa4ecb8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-11-07T05:32:47Z",
+      "side": 1,
+      "message": "this should be \"terminal:\", not \"Terminal:\"",
+      "revId": "72d8d81138f961a3d5f24121f565545bb98f3420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
