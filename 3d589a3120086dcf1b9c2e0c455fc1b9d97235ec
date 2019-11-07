@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "4654d658_a4665cf1",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-07T21:57:23Z",
+      "side": 1,
+      "message": "This suggestion was to minimise diffs, and avoid wrapping lines.  The key part is to have the \u0027showWelcome\u0027 function defined outside \u0027readStorage\u0027.\n\nEither go with this suggestion, or don\u0027t bother defining showWelcome, and just move the relevant code inside the if-statement and fix a few places where lines exceed 80.\n\nRun \u0027nassh/bin/lint\u0027 to check",
+      "parentUuid": "6f031b5d_a1580513",
+      "range": {
+        "startLine": 143,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 58
+      },
+      "revId": "3d589a3120086dcf1b9c2e0c455fc1b9d97235ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5091bb30_b4a4232c",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 1
