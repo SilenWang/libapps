@@ -10,6 +10,7 @@
 import {css, html} from './lit_element.js';
 import {TerminalSettingsElement} from './terminal_settings_element.js';
 
+
 export class TerminalSettingsDropdownElement extends TerminalSettingsElement {
   static get is() { return 'terminal-settings-dropdown'; }
 
@@ -25,9 +26,9 @@ export class TerminalSettingsDropdownElement extends TerminalSettingsElement {
       options: {
         type: Array,
       },
-      value: {
-        type: String,
-        reflect: true,
+      value: {},
+      toText: {
+        attribute: false,
       },
     };
   }
@@ -95,28 +96,27 @@ export class TerminalSettingsDropdownElement extends TerminalSettingsElement {
     super();
 
     this.expanded = false;
-    /** @public {!Array<string>} */
-    this.options;
+    /** @type {?Array} */
+    this.options = null;
+    /** @type {function(*): string} */
+    this.toText = value => String(value);
   }
 
   /** @override */
   render() {
-    const options = this.options ||
-        window.PreferenceManager.defaultPreferences[this.preference].type;
-
     const renderOption = (option, index) => html`
-        <li class="option" roll="option" tab-index="-1" value="${option}"
-            option-index="${index}" aria-selected="${this.value === option}"
+        <li class="option" role="option" tab-index="-1"
+            data-index="${index}" aria-selected="${this.value === option}"
             @click="${this.onUiChanged_}" >
-          ${option}
-        </ul>
+          ${this.toText(option)}
+        </li>
     `;
 
     return html`
-        <div id="container" @role="button" aria-expanded="${this.expanded}" >
-          ${this.value}
-          <ul id="options">
-            ${options.map(renderOption)}
+        <div id="container" role="button" aria-expanded="${this.expanded}" >
+          ${this.toText(this.value)}
+          <ul id="options" role="listbox">
+            ${this.getOptions_().map(renderOption)}
           </ul>
         </div>
     `;
@@ -146,9 +146,11 @@ export class TerminalSettingsDropdownElement extends TerminalSettingsElement {
 
   selectNth_(index) {
     const element = this.shadowRoot
-        .querySelector(`.option[option-index="${index}"]`);
+        .querySelector(`.option[data-index="${index}"]`);
     if (element) {
-      super.uiChanged_(element.getAttribute('value'));
+      super.uiChanged_(this.getValueFromLiElement_(
+          /** @type {!HTMLLIElement} */ (element)
+      ));
       return true;
     } else {
       return false;
@@ -166,14 +168,14 @@ export class TerminalSettingsDropdownElement extends TerminalSettingsElement {
 
   selectPrevious_() {
     return this.selectNth_(+this.shadowRoot
-        .querySelector(`.option[value="${this.value}"]`)
-        .getAttribute('option-index') - 1);
+        .querySelector(`.option[aria-selected="true"]`)
+        .getAttribute('data-index') - 1);
   }
 
   selectNext_() {
     return this.selectNth_(+this.shadowRoot
-        .querySelector(`.option[value="${this.value}"]`)
-        .getAttribute('option-index') + 1);
+        .querySelector(`.option[aria-selected="true"]`)
+        .getAttribute('data-index') + 1);
   }
 
   /** @param {!Event} event */
@@ -221,9 +223,35 @@ export class TerminalSettingsDropdownElement extends TerminalSettingsElement {
     }
   }
 
+  /**
+   * @private
+   * @return {!Array}
+   */
+  getOptions_() {
+    if (Array.isArray(this.options)) {
+      return this.options;
+    } else {
+      const preferenceType =
+          window.PreferenceManager.defaultPreferences[this.preference].type;
+      lib.assert(Array.isArray(preferenceType));
+      return preferenceType;
+    }
+  }
+
+  /**
+   * @private
+   * @param {!HTMLLIElement} liElement
+   * @return {*}
+   */
+  getValueFromLiElement_(liElement) {
+    return this.getOptions_()[+liElement.getAttribute('data-index')];
+  }
+
   /** @param {!Event} event */
   onUiChanged_(event) {
-    super.uiChanged_(event.target.getAttribute('value'));
+    super.uiChanged_(this.getValueFromLiElement_(
+        /** @type {!HTMLLIElement} */ (event.target)
+    ));
   }
 }
 
