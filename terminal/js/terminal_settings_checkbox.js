@@ -10,6 +10,13 @@
 import {css, html} from './lit_element.js';
 import {TerminalSettingsElement} from './terminal_settings_element.js';
 
+const DEFAULT_PREFERENCE_VALUES = [true, false];
+
+const DEFAULT_CONVERTER = {
+  toChecked: value => !!value,
+  fromChecked: checked => checked,
+};
+
 export class TerminalSettingsCheckboxElement extends TerminalSettingsElement {
   static get is() { return 'terminal-settings-checkbox'; }
 
@@ -19,11 +26,23 @@ export class TerminalSettingsCheckboxElement extends TerminalSettingsElement {
       preference: {
         type: String,
       },
-      value: {
-        type: Boolean,
-        reflect: true,
+      value: {},
+      // Preference value, which can be different from property "checked" if
+      // converter is set.
+      //value : {},
+      // FIXME: annotation/comment
+      converter: {
+        type: Object,
+        attribute: false,
       },
     };
+  }
+
+  constructor() {
+    super();
+
+    // FIXME: annotation
+    this.converter = DEFAULT_CONVERTER;
   }
 
   static get styles() {
@@ -79,15 +98,16 @@ export class TerminalSettingsCheckboxElement extends TerminalSettingsElement {
 
   /** @override */
   render() {
+    // FIXME: do we need to set the checked property?
     return html`
         <input id="checkbox" type="checkbox" @change="${this.onUiChanged_}"
-            .checked="${this.value}" />
+            .checked="${this.converter.toChecked(this.value)}" />
     `;
   }
 
   /** @param {!Event} event */
   onUiChanged_(event) {
-    super.uiChanged_(event.target.checked);
+    super.uiChanged_(this.converter.fromChecked(event.target.checked));
   }
 }
 
