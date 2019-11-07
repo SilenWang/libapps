@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c2c5d0cf_f9b9b631",
+        "filename": "terminal/js/terminal_display_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-07T00:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e16bad06_9a6ab786",
+      "range": {
+        "startLine": 207,
+        "startChar": 2,
+        "endLine": 207,
+        "endChar": 4
+      },
+      "revId": "7fa4f3ceba59d360e90f1a2e18cfab99642f1725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd4989b9_86617b7d",
         "filename": "terminal/js/terminal_display_manager.js",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "96b78a26_b7126d9d",
+        "filename": "terminal/js/terminal_display_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-07T00:13:20Z",
+      "side": 1,
+      "message": "Done, Im surprised the linter didn\u0027t complain about this type being unknown.",
+      "parentUuid": "fd4989b9_86617b7d",
+      "range": {
+        "startLine": 208,
+        "startChar": 14,
+        "endLine": 208,
+        "endChar": 20
+      },
+      "revId": "7fa4f3ceba59d360e90f1a2e18cfab99642f1725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6220389_9157b65d",
         "filename": "terminal/js/terminal_display_manager.js",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "7fa4f3ceba59d360e90f1a2e18cfab99642f1725",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95b06931_67091bce",
+        "filename": "terminal/js/terminal_display_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-07T00:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6220389_9157b65d",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 237,
+        "endChar": 4
+      },
+      "revId": "7fa4f3ceba59d360e90f1a2e18cfab99642f1725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
