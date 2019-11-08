@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e3e5499a_0bf2bb96",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-08T03:59:27Z",
+      "side": 1,
+      "message": "A general rule of thumb is: if you have to have a list, or use the word \"and\" in a commit message, then you should split it up into smaller commits.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "ce573f864cd8ae4d747c846199ad2c795d100f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f088596_5bf868ad",
         "filename": "terminal/js/terminal_settings_app.js",
         "patchSetId": 5
