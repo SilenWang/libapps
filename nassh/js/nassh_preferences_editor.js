@@ -9,6 +9,19 @@
  * so we do it like this instead.
  */
 window.addEventListener('DOMContentLoaded', (event) => {
+  // Modifications if crosh is running as chrome://terminal.
+  if (location.href.startsWith('chrome://terminal/')) {
+    nassh.defaultStorage = new lib.Storage.Local();
+    lib.registerInit('messages', nassh.loadMessages);
+    chrome.runtime.getManifest = () => {
+      return {
+        'name': 'Terminal',
+        'version': 'system',
+        'icons': {'192': '/images/dev/crostini-192.png'},
+      };
+    };
+  }
+
   function setupPreferences() {
     var manifest = chrome.runtime.getManifest();
 
