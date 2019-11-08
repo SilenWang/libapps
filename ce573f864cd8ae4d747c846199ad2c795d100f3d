@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dc866d2_c0d61acc",
+        "filename": "terminal/js/terminal_settings_checkbox.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2019-11-08T03:00:30Z",
+      "side": 1,
+      "message": "Disallow some properties from setting from attribute because the type is unclear. Users are better off to set the property directly to maintain the type.",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "ce573f864cd8ae4d747c846199ad2c795d100f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
