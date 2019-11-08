@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01f1809b_44644fdc",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-11-08T07:08:10Z",
+      "side": 1,
+      "message": "this is crosh",
+      "revId": "e54344076d290749a75138c50448fbdbece1362e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8be95e93_3edab53d",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-11-08T07:08:10Z",
+      "side": 1,
+      "message": "parens around (settings)",
+      "revId": "e54344076d290749a75138c50448fbdbece1362e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98980f67_878369a2",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-11-08T07:08:10Z",
+      "side": 1,
+      "message": "this would be less confusing:\n\n * Loads messages for when chrome.i18n is not available.\n *\n * This should only be used in contexts outside of extensions/apps.",
+      "revId": "e54344076d290749a75138c50448fbdbece1362e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95894f06_bdc78c51",
+        "filename": "nassh/js/nassh_preferences_editor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-11-08T07:08:10Z",
+      "side": 1,
+      "message": "this stub needs an explanation",
+      "revId": "e54344076d290749a75138c50448fbdbece1362e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
