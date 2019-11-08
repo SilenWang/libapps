@@ -38,6 +38,15 @@ describe('terminal_settings_dropdown_tests.js', () => {
     delete window.PreferenceManager;
   });
 
+  it('infer-options-from-preference', async function() {
+    assert.deepEqual(this.el.getOptions_(), ['opt1', 'opt2', 'opt3'])
+  });
+
+  it('uses-explicit-options-if-present', async function() {
+    this.el.options = ["override1", "override2"];
+    assert.deepEqual(this.el.getOptions_(), ['override1', 'override2']);
+  });
+
   it('updates-ui-when-preference-changes', async function() {
     assert.equal(window.preferenceManager.get(preference), options[0]);
     assert.equal(this.el.value, options[0]);
@@ -55,13 +64,13 @@ describe('terminal_settings_dropdown_tests.js', () => {
 
     let prefChanged = test.listenForPrefChange(
         window.preferenceManager, preference);
-    this.el.shadowRoot.querySelector('.option[option-index="1"]').click();
+    this.el.shadowRoot.querySelector('.option[data-index="1"]').click();
     await prefChanged;
     assert.equal(window.preferenceManager.get(preference), options[1]);
 
     prefChanged = test.listenForPrefChange(
         window.preferenceManager, preference);
-    this.el.shadowRoot.querySelector('.option[option-index="2"]').click();
+    this.el.shadowRoot.querySelector('.option[data-index="2"]').click();
     await prefChanged;
     assert.equal(window.preferenceManager.get(preference), options[2]);
   });
@@ -93,7 +102,7 @@ describe('terminal_settings_dropdown_tests.js', () => {
     assert.equal(this.el.shadowRoot.querySelector('#container')
         .getAttribute('aria-expanded'), 'true');
 
-    this.el.shadowRoot.querySelector('.option[option-index="1"]').click();
+    this.el.shadowRoot.querySelector('.option[data-index="1"]').click();
     await this.el.updateComplete;
 
     assert.equal(this.el.shadowRoot.querySelector('#container')
@@ -297,16 +306,5 @@ describe('terminal_settings_dropdown_tests.js', () => {
 
     // ArrowDown when last element is selected has no effect.
     assert.equal(this.el.value, options[2]);
-  });
-
-  it('uses-explicit-options-attribute-if-present', async function() {
-    this.el.setAttribute('options', '["override1", "override2"]');
-    await this.el.updateComplete;
-
-    // Options attribute should take precedence.
-    assert.deepEqual(
-        Array.from(this.el.shadowRoot.querySelectorAll('li'))
-            .map(element => element.getAttribute('value')),
-        ['override1', 'override2']);
   });
 });
