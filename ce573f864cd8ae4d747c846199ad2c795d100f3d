@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "1f088596_5bf868ad",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-08T03:58:15Z",
+      "side": 1,
+      "message": "Chrome OS",
+      "range": {
+        "startLine": 56,
+        "startChar": 3,
+        "endLine": 56,
+        "endChar": 11
+      },
+      "revId": "ce573f864cd8ae4d747c846199ad2c795d100f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72d930df_2b1edf82",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-08T03:58:15Z",
+      "side": 1,
+      "message": "Chrome OS",
+      "range": {
+        "startLine": 341,
+        "startChar": 20,
+        "endLine": 341,
+        "endChar": 28
+      },
+      "revId": "ce573f864cd8ae4d747c846199ad2c795d100f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46b9babf_ede76f59",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-08T03:58:15Z",
+      "side": 1,
+      "message": ".. removing this option if we cannot make it work.",
+      "range": {
+        "startLine": 341,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 35
+      },
+      "revId": "ce573f864cd8ae4d747c846199ad2c795d100f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8dc866d2_c0d61acc",
         "filename": "terminal/js/terminal_settings_checkbox.js",
         "patchSetId": 5
@@ -22,6 +91,52 @@
       "revId": "ce573f864cd8ae4d747c846199ad2c795d100f3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a920e371_4d7d4f54",
+        "filename": "terminal/js/terminal_settings_dropdown.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-08T03:58:15Z",
+      "side": 1,
+      "message": "I\u0027m not really sure here, but I think \u0027value.toString()\u0027 is better.  Or `${value}`",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 23
+      },
+      "revId": "ce573f864cd8ae4d747c846199ad2c795d100f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "504d8923_4390f7d9",
+        "filename": "terminal/js/terminal_settings_dropdown.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-08T03:58:15Z",
+      "side": 1,
+      "message": "Add docs for the type that the array holds.  E.g. !Array\u003cstring\u003e",
+      "range": {
+        "startLine": 238,
+        "startChar": 15,
+        "endLine": 238,
+        "endChar": 20
+      },
+      "revId": "ce573f864cd8ae4d747c846199ad2c795d100f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
