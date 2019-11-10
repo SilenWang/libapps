@@ -140,6 +140,30 @@
     },
     {
       "key": {
+        "uuid": "6e710f54_683bd327",
+        "filename": "terminal/js/terminal_settings_dropdown.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2019-11-10T23:51:56Z",
+      "side": 1,
+      "message": "I will switch to `${value}`.\nI cannot use .toString() because it does not work for value like null and undefined.",
+      "parentUuid": "a920e371_4d7d4f54",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 23
+      },
+      "revId": "ce573f864cd8ae4d747c846199ad2c795d100f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "504d8923_4390f7d9",
         "filename": "terminal/js/terminal_settings_dropdown.js",
         "patchSetId": 5
@@ -151,6 +175,30 @@
       "writtenOn": "2019-11-08T03:58:15Z",
       "side": 1,
       "message": "Add docs for the type that the array holds.  E.g. !Array\u003cstring\u003e",
+      "range": {
+        "startLine": 238,
+        "startChar": 15,
+        "endLine": 238,
+        "endChar": 20
+      },
+      "revId": "ce573f864cd8ae4d747c846199ad2c795d100f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb7cf5e7_35e45699",
+        "filename": "terminal/js/terminal_settings_dropdown.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2019-11-10T23:51:56Z",
+      "side": 1,
+      "message": "The item type can be anything. I suppose I can use `Array\u003c*\u003e`, but not sure whether this is better.",
+      "parentUuid": "504d8923_4390f7d9",
       "range": {
         "startLine": 238,
         "startChar": 15,
