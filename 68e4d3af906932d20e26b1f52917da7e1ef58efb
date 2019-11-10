@@ -16,6 +16,24 @@
       "revId": "68e4d3af906932d20e26b1f52917da7e1ef58efb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b7a2799_a6e13e16",
+        "filename": "nassh/bin/mkdist",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-10T23:15:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1210fd12_dcc77505",
+      "revId": "68e4d3af906932d20e26b1f52917da7e1ef58efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
