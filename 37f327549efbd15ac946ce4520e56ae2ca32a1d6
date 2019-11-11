@@ -45,6 +45,30 @@
       "revId": "37f327549efbd15ac946ce4520e56ae2ca32a1d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "537deeb0_d0cd411b",
+        "filename": "terminal/js/terminal_settings_dropdown_tests.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2019-11-11T02:29:48Z",
+      "side": 1,
+      "message": "I am not sure what you mean. The code is indeed comparing the preference value with element in |options|. toText()\u0027s result is only used for user facing text and NOT for comparing with preference value.",
+      "parentUuid": "a10995a7_a6ef4bdb",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 55
+      },
+      "revId": "37f327549efbd15ac946ce4520e56ae2ca32a1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
