@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3577e6d7_f873de6d",
+        "filename": "terminal/js/terminal_settings_dropdown.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2019-11-11T01:30:20Z",
+      "side": 1,
+      "message": "The types of these properties are not (necessarily) strings. I think it is clearer to enforce setting them via properties instead of attributes.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 8
+      },
+      "revId": "37f327549efbd15ac946ce4520e56ae2ca32a1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
