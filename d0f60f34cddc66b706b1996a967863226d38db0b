@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2d1dcdc_2d555d09",
+        "filename": "terminal/js/terminal_settings_dropdown.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2019-11-11T00:43:15Z",
+      "side": 1,
+      "message": "Use standard custom data attribute.",
+      "range": {
+        "startLine": 109,
+        "startChar": 12,
+        "endLine": 109,
+        "endChar": 22
+      },
+      "revId": "d0f60f34cddc66b706b1996a967863226d38db0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01a5c642_a2b48e3f",
+        "filename": "terminal/js/terminal_settings_dropdown.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2019-11-11T00:43:15Z",
+      "side": 1,
+      "message": "Role \"option\" must be contained in element with role \"listbox\". See https://www.w3.org/TR/wai-aria-1.1/#option",
+      "range": {
+        "startLine": 118,
+        "startChar": 26,
+        "endLine": 118,
+        "endChar": 41
+      },
+      "revId": "d0f60f34cddc66b706b1996a967863226d38db0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
