@@ -22,6 +22,30 @@
       "revId": "1ca3028ac8c215068637d1d959ad2caf9ac5793c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52d959b2_0207e652",
+        "filename": "terminal/js/terminal_settings_checkbox_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2019-11-11T05:32:58Z",
+      "side": 1,
+      "message": "Line 69 is to make this test emulate the common use case where the preference value is boolean.\n\nI can see your point about fragility. I would consider the current way of testing a reasonable tradeoff between fragility and simplity. If you prefer, I don\u0027t mind doing another set of tests for the cases where the default converter is used (by either copying the two test functions or doing parameterized tests). I don\u0027t think this would increase test converage though if you look at the code path.",
+      "parentUuid": "ae381c04_096900ca",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 57
+      },
+      "revId": "1ca3028ac8c215068637d1d959ad2caf9ac5793c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
