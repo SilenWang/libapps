@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4a1d5b2c_81f4b4bf",
+        "filename": "terminal/js/terminal_settings_checkbox_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2019-11-11T04:26:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d1402d2_71755ffd",
+      "range": {
+        "startLine": 20,
+        "startChar": 32,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "91c1bc6f07a23ad67c26e4bebb6fea87af3f7d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae70b27d_929f1fd8",
         "filename": "terminal/js/terminal_settings_checkbox_tests.js",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-11T03:57:31Z",
       "side": 1,
       "message": "I think it makes sense to have atleast one test without a converter.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 5
+      },
+      "revId": "91c1bc6f07a23ad67c26e4bebb6fea87af3f7d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bee29649_8bd82238",
+        "filename": "terminal/js/terminal_settings_checkbox_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2019-11-11T04:26:49Z",
+      "side": 1,
+      "message": "The checkbox actually always uses a converter, either a custom one or default one. I have added a test to confirm a trivial converter is used by default.",
+      "parentUuid": "ae70b27d_929f1fd8",
       "range": {
         "startLine": 40,
         "startChar": 2,
