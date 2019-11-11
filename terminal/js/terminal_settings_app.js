@@ -18,6 +18,7 @@ import './terminal_settings_hue_slider.js';
 import './terminal_settings_saturation_lightness_picker.js';
 import './terminal_settings_theme.js';
 import './terminal_settings_transparency_slider.js';
+import './terminal_settings_tristate.js';
 
 const THEME_FONT_FAMILY = "'DejaVu Sans Mono', 'Noto Sans Mono', " +
                           "'Everson Mono', FreeMono, Menlo, Terminal, " +
@@ -327,8 +328,12 @@ export class TerminalSettingsApp extends LitElement {
               </li>
               <li class="setting-container">
                 <h4>Hide mouse cursor while typing</h4>
-                <!-- TODO(juwa@google.com): Add element -->
-                <select></select>
+                <!-- TODO(lxj@google.com) This does not seems to be working on
+                    Chrome OS. We should consider removing this option if we
+                    cannot make it work. -->
+                <terminal-settings-tristate
+                    preference="hide-mouse-while-typing">
+                </terminal-settings-tristate>
               </li>
               <li class="setting-container">
                 <h4>AltGr key mode</h4>
