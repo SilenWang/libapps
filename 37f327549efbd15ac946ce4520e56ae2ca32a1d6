@@ -22,6 +22,29 @@
       "revId": "37f327549efbd15ac946ce4520e56ae2ca32a1d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a10995a7_a6ef4bdb",
+        "filename": "terminal/js/terminal_settings_dropdown_tests.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-11T02:04:34Z",
+      "side": 1,
+      "message": "This is good, but consider adding another test that the value selected equals the element in |options| not toText(the element in |options|)",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 55
+      },
+      "revId": "37f327549efbd15ac946ce4520e56ae2ca32a1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
