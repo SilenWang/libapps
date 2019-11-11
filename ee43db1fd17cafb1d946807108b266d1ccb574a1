@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09e89839_cf03ff47",
+        "filename": "nassh/bin/mkdist",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-11-11T08:20:08Z",
+      "side": 1,
+      "message": "don\u0027t make this conditional on opts.crosh_only.  just always have it always use this behavior.",
+      "revId": "ee43db1fd17cafb1d946807108b266d1ccb574a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
