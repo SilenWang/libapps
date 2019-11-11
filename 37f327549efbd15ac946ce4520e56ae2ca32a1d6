@@ -69,6 +69,30 @@
       "revId": "37f327549efbd15ac946ce4520e56ae2ca32a1d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74e0314c_4ec872d7",
+        "filename": "terminal/js/terminal_settings_dropdown_tests.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-11T02:42:08Z",
+      "side": 1,
+      "message": "Haha I am not sure what you mean now!\n\nThis test only tests the ui, there is nothing like:\n\n this.el.toText \u003d (value) \u003d\u003e `I\u0027m the uis view of ${value}!`;\n let prefChanged \u003d test.listenForPrefChange(window.preferenceManager, preference);\n this.el.shadowRoot.querySelector(\u0027.option[data-index\u003d\"1\"]\u0027).click();\n await prefChanged;\n // Assert that the model is updated with the \"value\", not with the ui\u0027s view on the value.\n assert.equal(window.preferenceManager.get(preference), options[1]);",
+      "parentUuid": "537deeb0_d0cd411b",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 55
+      },
+      "revId": "37f327549efbd15ac946ce4520e56ae2ca32a1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
