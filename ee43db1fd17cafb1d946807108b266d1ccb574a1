@@ -34,6 +34,24 @@
       "revId": "ee43db1fd17cafb1d946807108b266d1ccb574a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1752ee23_bc56180d",
+        "filename": "nassh/bin/mkdist",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-11T23:02:02Z",
+      "side": 1,
+      "message": "I\u0027m not really sure what you are requesting.\n\nMy understanding is that you want nassh to have minify, and crosh to have gzip.  I was using the same flag (--skip-minify) to allow skipping these steps.  I could also create a separate --skip-gzip flag.",
+      "parentUuid": "8e305889_19e385a9",
+      "revId": "ee43db1fd17cafb1d946807108b266d1ccb574a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
