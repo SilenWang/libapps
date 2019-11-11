@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae381c04_096900ca",
+        "filename": "terminal/js/terminal_settings_checkbox_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-11T04:45:20Z",
+      "side": 1,
+      "message": "You should aim to test functionality not implementation to reduce test fragility and increase coverage. I understand you\u0027ve tested it this way because it means you don\u0027t need to set a different converter for different tests, but directly calling the converter feels fragile. \n\nIf you choose to change this it would make me happy, if you choose not to then, I think  you\u0027ll find line 69 is superfluous.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 57
+      },
+      "revId": "1ca3028ac8c215068637d1d959ad2caf9ac5793c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
