@@ -69,6 +69,25 @@ terminal.init = function(element) {
     term.command.keyboard_ = term.keyboard;
   };
   term.onTerminalReady = function() {
+    const iframe = lib.notNull(term.div_.querySelector('iframe'));
+    for (const [name, constructor, additionalFields] of [
+      ['keydown', KeyboardEvent, (e) => {code: e.code}],
+      ['keyup', KeyboardEvent, (e) => {code: e.code}],
+      ['mousemove', MouseEvent, (e) => {}],
+      ['dragover', DragEvent, (e) => {}],
+      ['drop', DragEvent, (e) => {}]
+    ]) {
+      iframe.contentDocument.addEventListener(
+          name, (event) => iframe.dispatchEvent(new constructor(event.type, {
+            bubbles: true,
+            altKey: event.altKey,
+            ctrlKey: event.ctrlKey,
+            metaKey: event.metaKey,
+            shiftKey: event.shiftKey,
+            ...additionalFields(event)
+          })));
+      }
+
     if (window.chrome && chrome.accessibilityFeatures &&
         chrome.accessibilityFeatures.spokenFeedback) {
       chrome.accessibilityFeatures.spokenFeedback.onChange.addListener(
