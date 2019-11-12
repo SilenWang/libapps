@@ -52,6 +52,24 @@
       "revId": "ee43db1fd17cafb1d946807108b266d1ccb574a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cdad062_78cacd35",
+        "filename": "nassh/bin/mkdist",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-11-12T02:49:36Z",
+      "side": 1,
+      "message": "keep (old) line 276 as-is, delete (new) lines 312-315, and change (old) line 283 to always do:\n\n # Never minify, maybe gzip.\n mkcrosh(False, opts.minify)\n\nwhile we\u0027ll want to minify nassh eventually, i don\u0027t think that means we need to ever minify crosh",
+      "parentUuid": "1752ee23_bc56180d",
+      "revId": "ee43db1fd17cafb1d946807108b266d1ccb574a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
