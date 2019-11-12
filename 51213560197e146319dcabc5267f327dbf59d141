@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f073df60_e1697d31",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-11-12T05:33:30Z",
+      "side": 1,
+      "message": "what about \u0027keypress\u0027 ?",
+      "revId": "51213560197e146319dcabc5267f327dbf59d141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1a1ce62_02e788f6",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-11-12T05:33:30Z",
+      "side": 1,
+      "message": "this packing of data \u0026 control flow is hard to read.  should pull out the const arrays to a dedicated const so the `for` fits on a single line.",
+      "revId": "51213560197e146319dcabc5267f327dbf59d141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3691e36f_66ce38f9",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-11-12T05:33:30Z",
+      "side": 1,
+      "message": "keydown/keyup should be passing through key/location/isComposing/repeat",
+      "revId": "51213560197e146319dcabc5267f327dbf59d141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57751331_92f7e2c7",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-11-12T05:33:30Z",
+      "side": 1,
+      "message": "missing trailing comma",
+      "revId": "51213560197e146319dcabc5267f327dbf59d141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
