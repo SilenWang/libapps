@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6cfda2fe_12950694",
+        "filename": "libdot/js/lib_storage_terminal_private.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-18T02:37:25Z",
+      "side": 1,
+      "message": "I\u0027m not personally too fussed here, but the singular was intentional.\n\nIn the context of chromium, we have a single pref which is a DictionaryValue.  This contains settings (plural).  So if I was going to rename this, I would call it |this.settings_|.",
+      "parentUuid": "869bd456_3f63b570",
+      "range": {
+        "startLine": 21,
+        "startChar": 7,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "69f45178b0bdfcd6e5a69f77510151d158db4e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5dbd04fc_0968f04a",
         "filename": "libdot/js/lib_storage_terminal_private.js",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "69f45178b0bdfcd6e5a69f77510151d158db4e8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a51a4660_e90df525",
+        "filename": "libdot/js/lib_storage_terminal_private.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-18T02:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dbd04fc_0968f04a",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 54
+      },
+      "revId": "69f45178b0bdfcd6e5a69f77510151d158db4e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "dcf07d71_eb1db6d1",
+        "filename": "libdot/js/lib_storage_terminal_private.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-18T02:37:25Z",
+      "side": 1,
+      "message": "as above",
+      "parentUuid": "7bd6f99b_01786eb7",
+      "range": {
+        "startLine": 74,
+        "startChar": 38,
+        "endLine": 74,
+        "endChar": 46
+      },
+      "revId": "69f45178b0bdfcd6e5a69f77510151d158db4e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "683d518c_61db05a3",
         "filename": "libdot/js/lib_storage_terminal_private.js",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "69f45178b0bdfcd6e5a69f77510151d158db4e8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c94aafd_8b860eec",
+        "filename": "libdot/js/lib_storage_terminal_private.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-18T02:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "683d518c_61db05a3",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 14
+      },
+      "revId": "69f45178b0bdfcd6e5a69f77510151d158db4e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "ffa0ab3a_09bb837c",
+        "filename": "libdot/js/lib_storage_terminal_private.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-18T02:37:25Z",
+      "side": 1,
+      "message": "I expect this is just a matter of what particular style someone is used to.  So all else being equal enough, I\u0027m going for brevity.",
+      "parentUuid": "df930b99_c79a6d08",
+      "range": {
+        "startLine": 129,
+        "startChar": 13,
+        "endLine": 129,
+        "endChar": 54
+      },
+      "revId": "69f45178b0bdfcd6e5a69f77510151d158db4e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "622bec41_86a3088e",
         "filename": "libdot/js/lib_storage_terminal_private.js",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "69f45178b0bdfcd6e5a69f77510151d158db4e8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "663fb822_b389ec39",
+        "filename": "libdot/js/lib_storage_terminal_private.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-18T02:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "622bec41_86a3088e",
+      "range": {
+        "startLine": 152,
+        "startChar": 13,
+        "endLine": 152,
+        "endChar": 36
+      },
+      "revId": "69f45178b0bdfcd6e5a69f77510151d158db4e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "93db1b5c_cdd31242",
+        "filename": "libdot/js/lib_storage_terminal_private.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-18T02:37:25Z",
+      "side": 1,
+      "message": "Thanks, I had |this.setItems({key: value})| at one point, but of course it didn\u0027t work the way I wanted.",
+      "parentUuid": "8480348b_53893f18",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 31
+      },
+      "revId": "69f45178b0bdfcd6e5a69f77510151d158db4e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2157a830_377188fa",
         "filename": "libdot/js/lib_storage_terminal_private.js",
         "patchSetId": 4
@@ -183,6 +351,30 @@
       "revId": "69f45178b0bdfcd6e5a69f77510151d158db4e8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32592f23_ac87f671",
+        "filename": "libdot/js/lib_storage_terminal_private.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-18T02:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2157a830_377188fa",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 54
+      },
+      "revId": "69f45178b0bdfcd6e5a69f77510151d158db4e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
