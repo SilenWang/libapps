@@ -30,8 +30,8 @@ window.addEventListener('DOMContentLoaded', (event) => {
   nassh.disableTabDiscarding();
   lib.registerInit('messages', (onInit) => {
     lib.i18n.getAcceptLanguages(async (languages) => {
-      // Replace and load hterm.messageManager.
-      hterm.messageManager = new lib.MessageManager(languages, true);
+      // Load hterm.messageManager from /_locales/<lang>/messages.json.
+      hterm.messageManager.useCrlf = true;
       const url =  lib.f.getURL('/_locales/$1/messages.json');
       await hterm.messageManager.findAndLoadMessages(url);
       onInit();
