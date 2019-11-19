@@ -22,6 +22,30 @@
       "revId": "5ec29446fe68fbb427f7a2bf882d33651b595b83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58d95b38_7b8c8088",
+        "filename": "terminal/js/terminal_settings_main.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-19T03:55:34Z",
+      "side": 1,
+      "message": "This codebase isn\u0027t generally using asserts and I don\u0027t really want to add one for this.\n\nAlso, lib.assert is a noop outside of tests, and this file along with terminal_main.js don\u0027t run in tests.",
+      "parentUuid": "ad946505_2c6389f7",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 71
+      },
+      "revId": "5ec29446fe68fbb427f7a2bf882d33651b595b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
