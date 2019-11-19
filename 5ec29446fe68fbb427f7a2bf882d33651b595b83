@@ -46,6 +46,30 @@
       "revId": "5ec29446fe68fbb427f7a2bf882d33651b595b83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2dbf4493_139a8e2b",
+        "filename": "terminal/js/terminal_settings_main.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2019-11-19T04:29:43Z",
+      "side": 1,
+      "message": "I see. I guess it is low risk that we will run into issue here, but we do not need to be careful to not do thing like shuffle the order of \u003cscript\u003e in terminal_settings.html.",
+      "parentUuid": "58d95b38_7b8c8088",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 71
+      },
+      "revId": "5ec29446fe68fbb427f7a2bf882d33651b595b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
