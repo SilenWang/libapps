@@ -34,6 +34,24 @@
       "revId": "af722f9821bdc742c8dab6b791376d89cf567654",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ca090a5_ee18ef69",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-19T03:18:40Z",
+      "side": 1,
+      "message": "I\u0027ve reverted this line to leave nassh to always use chrome.storage.sync.",
+      "parentUuid": "c27ed7f9_83f3c035",
+      "revId": "af722f9821bdc742c8dab6b791376d89cf567654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
