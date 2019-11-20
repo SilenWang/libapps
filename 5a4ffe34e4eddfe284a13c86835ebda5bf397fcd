@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8eb8bb0d_e56f6b01",
+        "filename": "terminal/js/terminal_settings_image_selector.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-20T06:46:43Z",
+      "side": 1,
+      "message": "In an if statement the conditional just needs to be truthy, not a boolean, so doing the following is totally fine (and functionally the same):\n\n if (this.value) {",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "5a4ffe34e4eddfe284a13c86835ebda5bf397fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c0985ce_4b053384",
+        "filename": "terminal/js/terminal_settings_image_selector.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-20T06:46:43Z",
+      "side": 1,
+      "message": "Any reason you separated these into two functions instead of inlining them in render() ?",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "5a4ffe34e4eddfe284a13c86835ebda5bf397fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12d97089_063ef49e",
+        "filename": "terminal/js/terminal_settings_image_selector.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-20T06:46:43Z",
+      "side": 1,
+      "message": "Can you change this such that it is self documenting as to what 5 and -2 are doing?\n\n(Maybe replace it with a regex, which are more self documenting.)",
+      "range": {
+        "startLine": 58,
+        "startChar": 50,
+        "endLine": 58,
+        "endChar": 55
+      },
+      "revId": "5a4ffe34e4eddfe284a13c86835ebda5bf397fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5524756_5dcbfb31",
+        "filename": "terminal/js/terminal_settings_image_selector.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-20T06:46:43Z",
+      "side": 1,
+      "message": "lib.assert(event.target.files.length \u003d\u003d\u003d 1) ?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 39
+      },
+      "revId": "5a4ffe34e4eddfe284a13c86835ebda5bf397fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c65e1dd_34fbdd0d",
+        "filename": "terminal/js/terminal_settings_image_selector.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-20T06:46:43Z",
+      "side": 1,
+      "message": "The preference in .js files is to use single quotes for strings.",
+      "range": {
+        "startLine": 86,
+        "startChar": 12,
+        "endLine": 86,
+        "endChar": 13
+      },
+      "revId": "5a4ffe34e4eddfe284a13c86835ebda5bf397fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe469a8e_462a427e",
+        "filename": "terminal/js/terminal_settings_image_selector.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-20T06:46:43Z",
+      "side": 1,
+      "message": "\u0027",
+      "range": {
+        "startLine": 89,
+        "startChar": 30,
+        "endLine": 89,
+        "endChar": 31
+      },
+      "revId": "5a4ffe34e4eddfe284a13c86835ebda5bf397fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa197032_644df16d",
+        "filename": "terminal/js/terminal_settings_image_selector.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2019-11-20T06:46:43Z",
+      "side": 1,
+      "message": "Should we perform any validation on this value to reduce security holes?\n\nE.g: reject it if it contains ) because that would escape out of the url setting.",
+      "range": {
+        "startLine": 90,
+        "startChar": 32,
+        "endLine": 90,
+        "endChar": 45
+      },
+      "revId": "5a4ffe34e4eddfe284a13c86835ebda5bf397fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
