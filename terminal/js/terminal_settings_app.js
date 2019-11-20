@@ -15,6 +15,7 @@ import './terminal_settings_checkbox.js';
 import './terminal_settings_colorpicker.js';
 import './terminal_settings_dropdown.js';
 import './terminal_settings_hue_slider.js';
+import './terminal_settings_image_selector.js';
 import './terminal_settings_saturation_lightness_picker.js';
 import './terminal_settings_theme.js';
 import './terminal_settings_transparency_slider.js';
@@ -219,8 +220,8 @@ export class TerminalSettingsApp extends LitElement {
               </li>
               <li class="setting-container">
                 <h4>Background image</h4>
-                <!-- TODO(juwa@google.com): Add element -->
-                <input type="checkbox" />
+                <terminal-settings-image-selector preference="background-image">
+                </terminal-settings-image-selector>
               </li>
               <!-- TODO(juwa@google.com): Hide image options if no image
                   selected -->
