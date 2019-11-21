@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c885f3d5_7053b16d",
+        "filename": "terminal/js/terminal_settings_main.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-11-21T23:27:12Z",
+      "side": 1,
+      "message": "Add useCrlf \u003d true for consistency with what we do in terminal_main.js?\n\n  hterm.messageManager.useCrlf \u003d true;",
+      "revId": "be7815b604a82b8b70bf8e2d2aa40656d80de8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
