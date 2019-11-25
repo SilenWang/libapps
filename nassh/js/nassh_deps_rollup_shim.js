@@ -52,5 +52,11 @@ export {punycode};
  */
 import {render} from 'lit-html/lit-html';
 import {LitElement, html, css} from 'lit-element/lit-element';
-const litelement = {LitElement, render, html, css}
+const litelement = {LitElement, render, html, css};
 export {litelement};
+
+import {Terminal} from 'xterm';
+import {SearchAddon} from 'xterm-addon-search';
+import {FitAddon} from 'xterm-addon-fit';
+const xterm = {Terminal, SearchAddon, FitAddon};
+export {xterm};

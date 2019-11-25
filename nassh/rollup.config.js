@@ -9,6 +9,7 @@
 
 import {terser} from 'rollup-plugin-terser';
 import resolve from 'rollup-plugin-node-resolve';
+import commonjs from 'rollup-plugin-commonjs';
 
 export default {
   input: 'js/nassh_deps_rollup_shim.js',
@@ -18,8 +19,11 @@ export default {
   },
   plugins: [
     resolve({
-      mainFields: ['module', 'jsnext:main'],
+      mainFields: ['module', 'jsnext:main', 'main'],
       preferBuiltins: false
+    }),
+    commonjs({
+      namedExports: { 'xterm': [ 'Terminal' ] }
     }),
     terser(),
   ],
