@@ -4,6 +4,7 @@
 
 import {TerminalDisplayManagerElement as Manager} from
     './terminal_display_manager.js';
+import {XtermTerminal} from './terminal_xterm.js';
 
 window.addEventListener('DOMContentLoaded', () => {
   // TODO(crbug.com/999028): Make sure system web apps are not discarded as
@@ -25,10 +26,7 @@ window.addEventListener('DOMContentLoaded', () => {
     onInit();
   });
 
-  lib.registerInit('migrate-settings', terminal.migrateSettings);
-
   lib.init(() => {
-    new terminal.Menu(window).install();
     document.querySelector(Manager.is)
         .addEventListener('terminal-window-ready', (event) => {
       const element = document.createElement('div');
@@ -37,7 +35,8 @@ window.addEventListener('DOMContentLoaded', () => {
       });
       element.setAttribute('slot', event.detail.slot);
       event.target.appendChild(element);
-      window.term_ = terminal.init(element);
+      window.term_ = new XtermTerminal();
+      window.term_.open(element);
     });
     customElements.define(Manager.is, Manager);
   });
