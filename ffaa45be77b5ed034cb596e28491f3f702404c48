@@ -16,6 +16,24 @@
       "revId": "ffaa45be77b5ed034cb596e28491f3f702404c48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c04863af_e511f622",
+        "filename": "libdot/js/lib_event.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-11-26T00:14:31Z",
+      "side": 1,
+      "message": "fixed in https://crrev.com/c/1816035",
+      "parentUuid": "f260006b_b089813a",
+      "revId": "ffaa45be77b5ed034cb596e28491f3f702404c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
