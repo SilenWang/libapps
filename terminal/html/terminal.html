@@ -4,9 +4,8 @@
     <meta charset='utf-8'/>
 
     <script src='../js/nassh_deps.concat.js'></script>
-    <script src='../js/terminal.js'></script>
-    <script src='../js/terminal_menu.js'></script>
     <script type="module" src='../js/terminal_main.js'></script>
+    <script type="module" src='../js/terminal_search_bar.js'></script>
 
     <style>
       body {
@@ -17,19 +16,22 @@
         width: 100%;
         overflow: hidden;
         background-color: black;
+        display: flex;
+        flex-direction: column;
       }
 
       terminal-display-manager {
         display: block;
         position: relative;
-        width: 100%;
-        height: 100%;
+        flex-grow: 1;
       }
     </style>
+    <link rel="stylesheet" href="../css/xterm.css">
     <title>terminal</title>
   </head>
 
   <body>
+    <terminal-search-bar></terminal-search-bar>
     <terminal-display-manager>
     </terminal-display-manager>
   </body>
