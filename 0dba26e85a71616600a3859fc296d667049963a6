@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39e59150_22c0118d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-12-01T23:19:01Z",
+      "side": 1,
+      "message": "look like",
+      "range": {
+        "startLine": 9,
+        "startChar": 31,
+        "endLine": 9,
+        "endChar": 44
+      },
+      "revId": "0dba26e85a71616600a3859fc296d667049963a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3c01239_ca54ec2f",
+        "filename": "terminal/js/terminal_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-12-01T23:19:01Z",
+      "side": 1,
+      "message": "Are we using @public in other places?  I prefer not to have it if it is not explicitly needed.",
+      "range": {
+        "startLine": 130,
+        "startChar": 3,
+        "endLine": 130,
+        "endChar": 12
+      },
+      "revId": "0dba26e85a71616600a3859fc296d667049963a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db5d3e26_30757bf2",
+        "filename": "terminal/js/terminal_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-12-01T23:19:01Z",
+      "side": 1,
+      "message": "Could we pass \u0027{string} type\u0027 here as either \u0027find-next\u0027 or \u0027find-previous\u0027",
+      "range": {
+        "startLine": 145,
+        "startChar": 12,
+        "endLine": 145,
+        "endChar": 30
+      },
+      "revId": "0dba26e85a71616600a3859fc296d667049963a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1f55b20_18f04b75",
+        "filename": "terminal/js/terminal_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-12-01T23:19:01Z",
+      "side": 1,
+      "message": "optional: I don\u0027t think this line is needed since this function is short and we refer to value twice and it is already a fairly short name",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 29
+      },
+      "revId": "0dba26e85a71616600a3859fc296d667049963a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d48960f_fd46a0d8",
+        "filename": "terminal/js/terminal_find_bar_tests.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-12-01T23:19:01Z",
+      "side": 1,
+      "message": "What if we invert the approach here:\n\n  const findEventTestParameterSets \u003d [{\n    expectType: \u0027find-next\u0027,\n    trigger: () \u003d\u003e nextButton.click(),\n  }, {\n    expectType: \u0027find-next\u0027,\n    trigger: () \u003d\u003e fakeEnterOnInput(false),\n  }, {\n    expectType: \u0027find-previous\u0027,\n    trigger: () \u003d\u003e previousButton.click(),\n  }, {\n    expectType: \u0027find-previous\u0027,\n    trigger: () \u003d\u003e fakeEnterOnInput(true),\n  }];\n\n  findEventTestParameterSets.map((params, index) \u003d\u003e it(\n      `emits-event-on-trigger-if-input-not-empty-${index}`,\n      async function() {\n        const eventDetails \u003d [];\n        findBar.addEventListener(\u0027find-bar-event\u0027,\n            e \u003d\u003e eventDetails.push(e.detail));\n        setInputElementValue(\u0027hello world\u0027);\n        params.trigger();\n        assert.deepEqual(eventDetails, [{\n          type: params.expectType,\n          value: \u0027hello world\u0027,\n        }]);\n      }\n  ));\n\n  findEventTestParameterSets.map((params, index) \u003d\u003e it(\n      `does-not-emit-event-on-trigger-if-input-is-empty-${index}`,\n      async function() {\n        findBar.addEventListener(\u0027find-bar-event\u0027,\n            e \u003d\u003e assert.fail(\"should not get event\"));\n        params.trigger();\n      }\n  ));\n\n  /**\n   * @param {function()} trigger\n   * @param {string} expectedType\n   */\n  async function checkEvent(trigger, expectedType) {\n    // Check when input is empty.\n    findBar.addEventListener(\u0027find-bar-event\u0027,\n            e \u003d\u003e assert.fail(\"should not get event\"));\n    trigger();\n\n    // Check when input has value.\n    const eventDetails \u003d [];\n    findBar.addEventListener(\n        \u0027find-bar-event\u0027, e \u003d\u003e eventDetails.push(e.detail));\n    setInputElementValue(\u0027hello world\u0027);\n    trigger();\n    assert.deepEqual(eventDetails, [{\n      type: expectType,\n      value: \u0027hello world\u0027,\n    }]);\n\n  }\n\n  it(\u0027handles-find-next-click\u0027, async () \u003d\u003e {\n    xxx(() \u003d\u003e nextButton.click(), \u0027find-next\u0027);\n  })\n\n  it(\u0027handles-find-next-enter\u0027, async () \u003d\u003e {\n  })\n\n  it(\u0027handles-find-previous-click\u0027, async () \u003d\u003e {\n  })\n\n  it(\u0027handles-find-previous-enter\u0027, async () \u003d\u003e {\n  })",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "0dba26e85a71616600a3859fc296d667049963a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efd42c6a_13814723",
+        "filename": "terminal/js/terminal_find_bar_tests.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2019-12-01T23:19:01Z",
+      "side": 1,
+      "message": "fires-close-event",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 22
+      },
+      "revId": "0dba26e85a71616600a3859fc296d667049963a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
