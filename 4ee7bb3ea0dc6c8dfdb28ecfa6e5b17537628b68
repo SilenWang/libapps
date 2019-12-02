@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f2d6031d_9afbf1a4",
+        "filename": "nassh/doc/uri.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1379331
+      },
+      "writtenOn": "2019-12-02T13:35:11Z",
+      "side": 1,
+      "message": "Can agree on doc/options.md.  Suggesting:\n\n## `--no-welcome`\n\nSkip welcome text.",
+      "parentUuid": "cc7e36ff_a1714dd0",
+      "revId": "4ee7bb3ea0dc6c8dfdb28ecfa6e5b17537628b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a88e0eca_53a92419",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2019-12-02T10:23:29Z",
       "side": 1,
       "message": "this breaks sftp mounting as argv.args is not a required field\n\nthis isn\u0027t how nassh arguments get checked -- we only look at the options object in connectTo after it\u0027s been fully parsed.  this check is way too early in the process and doesn\u0027t properly handle per-connection settings.\n\nwe use single quotes, not double quotes",
+      "revId": "4ee7bb3ea0dc6c8dfdb28ecfa6e5b17537628b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c066013b_4e0314d8",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1379331
+      },
+      "writtenOn": "2019-12-02T13:35:11Z",
+      "side": 1,
+      "message": "The case of no argv.args and quotes should be fixed by\n\nthis.welcome_ \u003d !argv.args || !argv.args.some(arg \u003d\u003e arg.includes(\u0027--no-welcome\u0027));\n\nAlso, we tried looking at the options object where it does get fully parsed, but I remember a problem was it was after the welcome text was displayed in the terminal.",
+      "parentUuid": "a88e0eca_53a92419",
       "revId": "4ee7bb3ea0dc6c8dfdb28ecfa6e5b17537628b68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "0a66da4b_a5fdbd47",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1379331
+      },
+      "writtenOn": "2019-12-02T13:35:11Z",
+      "side": 1,
+      "message": "Tried your new commit.  Thank you.  Definitely you \"own\" this code, you knew what to do.\n\nI\u0027m still noticing welcome text being a distraction from trying to focus on remote machines.",
+      "parentUuid": "7bcffedd_c075adaf",
+      "revId": "4ee7bb3ea0dc6c8dfdb28ecfa6e5b17537628b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "763e7024_e8ab6804",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "4ee7bb3ea0dc6c8dfdb28ecfa6e5b17537628b68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb76442a_42a4663a",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1379331
+      },
+      "writtenOn": "2019-12-02T13:35:11Z",
+      "side": 1,
+      "message": "You fixed it.  Thx.",
+      "parentUuid": "763e7024_e8ab6804",
+      "revId": "4ee7bb3ea0dc6c8dfdb28ecfa6e5b17537628b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
