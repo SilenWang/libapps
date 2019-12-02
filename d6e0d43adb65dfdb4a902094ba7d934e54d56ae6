@@ -22,6 +22,30 @@
       "revId": "d6e0d43adb65dfdb4a902094ba7d934e54d56ae6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18b00f91_81a93f57",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-12-02T20:55:50Z",
+      "side": 0,
+      "message": "sorry, but i don\u0027t follow.  while the welcome screen is shown momentarily, it still gets cleared below.  in my local tests, the few milliseconds that it might be visible before being cleared is not really human perceptible.\n\njust to be clear, are you using the right URI syntax ?  you want something like:\n\n  ssh://root;-nassh-args\u003d--no-welcome@localhost",
+      "parentUuid": "5f73aac3_d8f34dd4",
+      "range": {
+        "startLine": 145,
+        "startChar": 13,
+        "endLine": 145,
+        "endChar": 21
+      },
+      "revId": "d6e0d43adb65dfdb4a902094ba7d934e54d56ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
