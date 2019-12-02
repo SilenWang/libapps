@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "1e46a955_feaa1035",
+        "filename": "terminal/js/terminal_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2019-12-02T00:49:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3c01239_ca54ec2f",
+      "range": {
+        "startLine": 130,
+        "startChar": 3,
+        "endLine": 130,
+        "endChar": 12
+      },
+      "revId": "0dba26e85a71616600a3859fc296d667049963a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db5d3e26_30757bf2",
         "filename": "terminal/js/terminal_find_bar.js",
         "patchSetId": 6
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "760154a9_1e1e0e8b",
+        "filename": "terminal/js/terminal_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2019-12-02T00:49:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db5d3e26_30757bf2",
+      "range": {
+        "startLine": 145,
+        "startChar": 12,
+        "endLine": 145,
+        "endChar": 30
+      },
+      "revId": "0dba26e85a71616600a3859fc296d667049963a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1f55b20_18f04b75",
         "filename": "terminal/js/terminal_find_bar.js",
         "patchSetId": 6
@@ -82,6 +130,30 @@
       "writtenOn": "2019-12-01T23:19:01Z",
       "side": 1,
       "message": "optional: I don\u0027t think this line is needed since this function is short and we refer to value twice and it is already a fairly short name",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 29
+      },
+      "revId": "0dba26e85a71616600a3859fc296d667049963a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0260803c_80eb82c4",
+        "filename": "terminal/js/terminal_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2019-12-02T00:49:52Z",
+      "side": 1,
+      "message": "I prefer to keep it because this avoids invoking the accessor function twice.",
+      "parentUuid": "d1f55b20_18f04b75",
       "range": {
         "startLine": 149,
         "startChar": 4,
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "57dab96f_3bfa3c96",
+        "filename": "terminal/js/terminal_find_bar_tests.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2019-12-02T00:49:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d48960f_fd46a0d8",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "0dba26e85a71616600a3859fc296d667049963a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efd42c6a_13814723",
         "filename": "terminal/js/terminal_find_bar_tests.js",
         "patchSetId": 6
@@ -137,6 +233,30 @@
       "revId": "0dba26e85a71616600a3859fc296d667049963a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcf0ba0c_4102aaea",
+        "filename": "terminal/js/terminal_find_bar_tests.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2019-12-02T00:49:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efd42c6a_13814723",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 22
+      },
+      "revId": "0dba26e85a71616600a3859fc296d667049963a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
