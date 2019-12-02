@@ -46,6 +46,30 @@
       "revId": "d6e0d43adb65dfdb4a902094ba7d934e54d56ae6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d155f162_23b88c63",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1379331
+      },
+      "writtenOn": "2019-12-02T21:36:32Z",
+      "side": 0,
+      "message": "Ah!  Your machines are probably faster than mine.  I run on virtual machines on older hardware.  I\u0027ve heard others wonder how I can stand that, but the slowness consequentially motivates me to make more optimized UI.  When sometimes I get to demo completed software on others\u0027 fast (normal, modern) machines, it usually runs nicely, smoothly, fast, because I had tuned it to be tolerable on my slower machines.\n\nYes, using URI syntax.  It works.\n\nOverall this is much better now than it was let\u0027s say in July.  If it were \"my product\" I\u0027d try to get it perfect.  But here I mostly feel grateful this plugin works!  So I am respecting your preferences / decision on such \"detail\".",
+      "parentUuid": "18b00f91_81a93f57",
+      "range": {
+        "startLine": 145,
+        "startChar": 13,
+        "endLine": 145,
+        "endChar": 21
+      },
+      "revId": "d6e0d43adb65dfdb4a902094ba7d934e54d56ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
