@@ -70,6 +70,30 @@
       "revId": "d6e0d43adb65dfdb4a902094ba7d934e54d56ae6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6525283e_c8ace7ed",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-12-02T22:05:47Z",
+      "side": 0,
+      "message": "i\u0027d expect you\u0027d be more annoyed by the flash of white that Chrome forces on all new pages than by the \u003c10 lines of text that Secure Shell throws up :).\n\ni\u0027m not against improving things, but as i noted on the mailing list, i\u0027m taking a long term view here.  that means keeping all option parsing consolidated in a single place and not doing any ad-hoc CLI parsing like this.welcome_ required.\n\nif we can hoist the option parsing earlier, or maybe implement my global settings idea, or maybe change how the connection dialog comes together, i\u0027m open to it.",
+      "parentUuid": "d155f162_23b88c63",
+      "range": {
+        "startLine": 145,
+        "startChar": 13,
+        "endLine": 145,
+        "endChar": 21
+      },
+      "revId": "d6e0d43adb65dfdb4a902094ba7d934e54d56ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
