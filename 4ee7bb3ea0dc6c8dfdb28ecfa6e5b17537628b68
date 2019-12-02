@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc7e36ff_a1714dd0",
+        "filename": "nassh/doc/uri.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-12-02T10:23:29Z",
+      "side": 1,
+      "message": "the option is missing from doc/options.md \u0026 html/nassh_connect_dialog.html",
+      "revId": "4ee7bb3ea0dc6c8dfdb28ecfa6e5b17537628b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a88e0eca_53a92419",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-12-02T10:23:29Z",
+      "side": 1,
+      "message": "this breaks sftp mounting as argv.args is not a required field\n\nthis isn\u0027t how nassh arguments get checked -- we only look at the options object in connectTo after it\u0027s been fully parsed.  this check is way too early in the process and doesn\u0027t properly handle per-connection settings.\n\nwe use single quotes, not double quotes",
+      "revId": "4ee7bb3ea0dc6c8dfdb28ecfa6e5b17537628b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bcffedd_c075adaf",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-12-02T10:23:29Z",
+      "side": 1,
+      "message": "this isn\u0027t really necessary when you clear the screen below while connecting.  it does lead to a minor screen flash, but i don\u0027t think it\u0027s a big deal.",
+      "revId": "4ee7bb3ea0dc6c8dfdb28ecfa6e5b17537628b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "763e7024_e8ab6804",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-12-02T10:23:29Z",
+      "side": 1,
+      "message": "this happens too late -- it clears the connection info from the relay\n\nwould be better to use this.io.terminal_.clearHome rather than doing ad-hoc terminal escapes.  easier to read even if we\u0027re poking the terminal_ ... seems like we rely on that in nassh already too.",
+      "revId": "4ee7bb3ea0dc6c8dfdb28ecfa6e5b17537628b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
