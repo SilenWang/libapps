@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "327af812_19a7a125",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2019-12-02T00:50:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39e59150_22c0118d",
+      "range": {
+        "startLine": 9,
+        "startChar": 31,
+        "endLine": 9,
+        "endChar": 44
+      },
+      "revId": "0dba26e85a71616600a3859fc296d667049963a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3c01239_ca54ec2f",
         "filename": "terminal/js/terminal_find_bar.js",
         "patchSetId": 6
