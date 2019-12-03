@@ -94,6 +94,30 @@
       "revId": "d6e0d43adb65dfdb4a902094ba7d934e54d56ae6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b0b2db6_ba3dc0d1",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1379331
+      },
+      "writtenOn": "2019-12-03T01:39:10Z",
+      "side": 0,
+      "message": "With WELCOME_RELEASE_HIGHLIGHTS and WELCOME_TIP_OF_DAY that can be more like 30 lines.  Students on newly configured machines, or newly cloned VMs would get that many lines, and it comes back with new releases.  But even 10 are distracting.\n\nGeneric white or dark background without text is empty and doesn\u0027t engage the mind fearfully \"what am I missing in these lines?\"\n\nDo we really want to condition people to ignore initial text in terminals?\n\nVisible welcome text blurs two concepts that otherwise would be valuable to students and caffeinated professionals working long and odd hours:\n\n1) whatever is in the terminal rectangle is remote on that other machine\n\n2) whatever is in the terminal is important, e.g. on an enterprise machine, a different context than your local machine, pay attention to every line, including warnings when logging in\n\nI am motivated to reduce attention fatigue.  For teams and for myself.  Plus, want to have a simple story for students \"what to pay attention to\", so they can put their mind on important stuff.\n\nI get your points too, including ability to have a maintainable body of code.  I can agree.  We\u0027ll see who gets around to it when.  This has been a good discussion.",
+      "parentUuid": "6525283e_c8ace7ed",
+      "range": {
+        "startLine": 145,
+        "startChar": 13,
+        "endLine": 145,
+        "endChar": 21
+      },
+      "revId": "d6e0d43adb65dfdb4a902094ba7d934e54d56ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
