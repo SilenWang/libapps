@@ -148,7 +148,7 @@ def run_eslint(opts, extra_args=()):
         cmd += ['--fix']
 
     # We know our tools are first in $PATH now.
-    result = libdot.run(cmd + opts.paths, check=False)
+    result = libdot.node.run(cmd + opts.paths, check=False)
     if result.returncode:
         ret = False
 
