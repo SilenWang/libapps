@@ -26,7 +26,6 @@
     "accessibilityFeatures.read"
   ],
   "file_system_provider_capabilities": {
-    "source": "network",
     "multiple_mounts": true,
     "configurable": true,
     "source": "network"
