@@ -52,6 +52,18 @@ NPM = os.path.join(NODE_BIN_DIR, 'npm')
 NODE_DIR = os.path.join(NODE_MODULES_DIR, '.node')
 
 
+def run(cmd, **kwargs):
+    """Run the node |cmd|.
+
+    This assumes |cmd| is a node program.  Different OS's might need to invoke
+    node differently, so wrap the calls here.
+    """
+    osname = platform.system()
+    if osname == 'Windows':
+        cmd = [NODE, os.path.join(NODE_BIN_DIR, cmd[0])] + cmd[1:]
+    return libdot.run(cmd, **kwargs)
+
+
 def update():
     """Download & update our copy of node."""
     osname = platform.system()
