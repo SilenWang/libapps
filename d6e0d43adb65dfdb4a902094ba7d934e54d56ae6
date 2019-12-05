@@ -118,6 +118,30 @@
       "revId": "d6e0d43adb65dfdb4a902094ba7d934e54d56ae6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "278c84b8_942b78c6",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-12-05T09:56:41Z",
+      "side": 0,
+      "message": "release highlights has been \u003c10 for the last 2 years.  the random tip is always 1 line.  which means we\u0027re pretty much always under \u003c15 lines of initial spam, so i\u0027m not sure where you\u0027re getting that 30+ lines number.\n\nthe release highlights autohide after \u003c10 displays specifically to address the fatigue issue.  but that doesn\u0027t help you if you\u0027re configuring your system to always run with fresh settings.  i don\u0027t think that\u0027s a common use case, so i\u0027m not sure how much we should go out of our way to support it explicitly (which is why i\u0027ve been framing things more generally).\n\nbut to your point of having things be cleared, it seems like the behavior with 0.21+ \u0026 --no-welcome already satisfies your request.  people who use slow systems might see a flash for a few milliseconds, but otherwise it\u0027s going to be a blank canvas as soon as the connection starts.\n\nwe\u0027re aware that the connection dialog UI is not great.  we want to overhaul it at some point.  if/when we do, we\u0027d most likely move the release notes \u0026 random tip out of the terminal and into that.\n\nif we had nassh-wide settings as i mentioned in the chromium-hterm discussion group, we could put both of these under knobs there.  but for per-connection command line flags, this is as close as you can get with the current code structure.",
+      "parentUuid": "1b0b2db6_ba3dc0d1",
+      "range": {
+        "startLine": 145,
+        "startChar": 13,
+        "endLine": 145,
+        "endChar": 21
+      },
+      "revId": "d6e0d43adb65dfdb4a902094ba7d934e54d56ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
