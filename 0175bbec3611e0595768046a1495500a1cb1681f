@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04b5c4b1_89f4592d",
+        "filename": "nassh/manifest_v1.5.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-12-05T21:38:40Z",
+      "side": 0,
+      "message": "this was duplicated below which is why i deleted it\n\nalthough looking at manifest_v2.json, the one below was removed.  so i\u0027ll adjust to keep in sync.",
+      "revId": "0175bbec3611e0595768046a1495500a1cb1681f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
