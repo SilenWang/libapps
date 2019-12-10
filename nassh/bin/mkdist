@@ -181,6 +181,9 @@ def mkzip(manifest, stamps=()):
     data['version'] = version
 
     basename = name.replace(' ', '')
+    # For now, keep the "Extension" suffix to differentiate between App.
+    if basename == 'SecureShell':
+        basename += 'Extension'
 
     if stamps:
         name += ' (dev)'
