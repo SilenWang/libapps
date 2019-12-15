@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68d34748_560e1bc4",
+        "filename": "nassh/manifest_ext.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2019-12-15T21:58:13Z",
+      "side": 1,
+      "message": "Out of interest, I don\u0027t see this declared here : https://developer.chrome.com/apps/declare_permissions\n\nWhat\u0027s the best way to find out the list of privately supported permissions?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "revId": "ca11a3ab5a215ade21d4da200d4690b51a369ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
