@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6117a676_1ebf2a5f",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-12-19T13:26:01Z",
+      "side": 1,
+      "message": "getView_ returns a DataView to provide easy helper access like get/set uint/int 8/16/32/64.  i.e. it\u0027s meant more for reading/writing ints for simpler APIs/structs.\n\nif you\u0027re just copying bytes, you want to use getMem_ instead to get a raw arraybuffer which you can then just call .set on and let the platform do the memcpy for you.\n\n const to_update \u003d this.getMem_(param.offset, param.shared_array.byteLength);\n to_update.set(param.shared_array);",
+      "revId": "0ace165bb32e784c6d1881c2aeef298bd331158b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
