@@ -22,6 +22,30 @@
       "revId": "72c03312ddcc4ae3e7dce86cbf4f674507fd6e94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87bfe487_f4fe92a2",
+        "filename": "nassh/doc/app-to-ext-migration.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-12-19T12:30:37Z",
+      "side": 1,
+      "message": "this section is for people creating bookmarks / links in docs to open Secure Shell itself to an existing saved profile, so chrome-extension:// (and not CWS) is correct",
+      "parentUuid": "f81e7a9c_24153658",
+      "range": {
+        "startLine": 111,
+        "startChar": 22,
+        "endLine": 111,
+        "endChar": 73
+      },
+      "revId": "72c03312ddcc4ae3e7dce86cbf4f674507fd6e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
