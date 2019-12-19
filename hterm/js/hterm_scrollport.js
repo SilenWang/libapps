@@ -115,6 +115,8 @@ hterm.ScrollPort = function(rowProvider) {
   this.div_ = null;
   this.document_ = null;
   /** @type {?Element} */
+  this.root_ = null;
+  /** @type {?Element} */
   this.screen_ = null;
 
   // Collection of active timeout handles.
@@ -390,6 +392,9 @@ hterm.ScrollPort.prototype.paintIframeContents_ = function() {
   this.userCssText_ = doc.createElement('style');
   doc.head.appendChild(this.userCssText_);
 
+  this.root_ = doc.createElement('div');
+  doc.body.appendChild(this.root_);
+
   // TODO(rginda): Sorry, this 'screen_' isn't the same thing as hterm.Screen
   // from screen.js.  I need to pick a better name for one of them to avoid
   // the collision.
@@ -436,7 +441,6 @@ hterm.ScrollPort.prototype.paintIframeContents_ = function() {
       'width: 100%;' +
       'outline: none !important');
 
-  doc.body.appendChild(this.screen_);
 
   /**
    * @param {function(...)} f
@@ -493,6 +497,10 @@ hterm.ScrollPort.prototype.paintIframeContents_ = function() {
   this.scrollDownButton_.addEventListener(
       'click', this.scrollPageDown.bind(this));
 
+  this.root_.appendChild(this.scrollUpButton_);
+  this.root_.appendChild(this.screen_);
+  this.root_.appendChild(this.scrollDownButton_);
+
   // We only allow the scroll buttons to display after a delay, otherwise the
   // page up button can flash onto the screen during the intial change in focus.
   // This seems to be because it is the first element inside the <x-screen>
@@ -521,8 +529,6 @@ hterm.ScrollPort.prototype.paintIframeContents_ = function() {
     }
   });
 
-  this.screen_.appendChild(this.scrollUpButton_);
-
   // This is the main container for the fixed rows.
   this.rowNodes_ = doc.createElement('div');
   this.rowNodes_.id = 'hterm:row-nodes';
@@ -533,8 +539,6 @@ hterm.ScrollPort.prototype.paintIframeContents_ = function() {
       '-webkit-user-select: text;' +
       '-moz-user-select: text;');
   this.screen_.appendChild(this.rowNodes_);
-
-  this.screen_.appendChild(this.scrollDownButton_);
 
   // Two nodes to hold offscreen text during the copy event.
   this.topSelectBag_ = doc.createElement('x-select-bag');
