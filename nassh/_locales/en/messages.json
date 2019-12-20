@@ -827,7 +827,7 @@
 	},
 	"HTERM_TITLE_PREF_APPEARANCE": {
 		"description": "Header for the hterm Appearance preference category. Shown above all appearance/theme related settings.",
-		"message": "Appearance (fonts, colors, images)"
+		"message": "Appearance"
 	},
 	"HTERM_TITLE_PREF_COPYPASTE": {
 		"description": "Header for the hterm Copy & Paste preference category. Shown above all copying/pasting related settings.",
@@ -1756,10 +1756,6 @@
 	"TERMINAL_PROFILE_LABEL": {
 		"description": "Label for the current terminal emulator profile name. Profiles are used to customize things like color and fonts.",
 		"message": "Current profile"
-	},
-	"TERMINAL_TITLE_PREF_APPEARANCE": {
-		"description": "Header for the terminal Appearance preference category (e.g. background, Text and cursor appearance). Shown in a navigation sidebar.",
-		"message": "Appearance"
 	},
 	"TERMINAL_TITLE_PREF_BACKGROUND": {
 		"description": "Header for the terminal background preference sub-category (e.g. background color/image). Shown above all related settings.",

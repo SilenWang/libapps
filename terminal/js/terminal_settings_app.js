@@ -165,7 +165,7 @@ export class TerminalSettingsApp extends LitElement {
         <terminal-settings-category-selector
             @category-change="${this.onCategoryChange_}">
           <terminal-settings-category-option for="appearance">
-            <h2 slot="title">${msg('TERMINAL_TITLE_PREF_APPEARANCE')}</h2>
+            <h2 slot="title">${msg('HTERM_TITLE_PREF_APPEARANCE')}</h2>
           </terminal-settings-category-option>
           <terminal-settings-category-option for="mousekeyboard">
             <h2 slot="title">${msg('TERMINAL_TITLE_PREF_KEYBOARD_MOUSE')}</h2>
