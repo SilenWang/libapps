@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1538c83_cd7f6bb4",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001135
+      },
+      "writtenOn": "2020-01-09T18:43:20Z",
+      "side": 1,
+      "message": "Regarding your comment in the email thread, I think this should be OK (in the sense that the store will be visible to the worker before it wakes up) because the atomics are all sequentially consistent currently.",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74bb7667_e6e17885",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1001135
+      },
+      "writtenOn": "2020-01-09T18:43:20Z",
+      "side": 1,
+      "message": "If postMessage were truly asynchronous, I think there would be a potential risk of a race condition where the worker gets suspended by the OS after posting but before the call to wait(). Meanwhile the main thread wakes up, finishes the syscall, and calls notify() and unlocks the lock before this worker calls wait(). In the absence of other workers this would be OK because the wait() would just fail with the \"not-equal\" code. But if there\u0027s another worker that then acquires the lock before this wait(), it would deadlock.\n\nThis is one of those cases where I\u0027m not 100% sure what the postMessage behavior is supposed to be (e.g. does the message actually get posted before this thread yields back to the worker\u0027s message loop?)\n\nDoes that analysis seem correct to you?",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
