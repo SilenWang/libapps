@@ -9,7 +9,8 @@
 // the unlock() when execution in the original thread should continue.
 
 export class SyscallLock{
-  static MIN_SIZE_BYTES = 8;
+
+  static MIN_SIZE_BYTES = Int32Array.BYTES_PER_ELEMENT * 2;
   static UNLOCKED = 0;
   static LOCKED = 1;
 
@@ -18,7 +19,8 @@ export class SyscallLock{
   // retcode_index.
   constructor(shared_buffer){
     if(shared_buffer.byteLength < SyscallLock.MIN_SIZE_BYTES){
-      throw new Error("shared buffer too small to instantiate SyscallLock, minimum size is :" + SyscallLock.MIN_SIZE_BYTES);
+      throw new Error("shared buffer too small to instantiate SyscallLock, \
+		      minimum size is :" + SyscallLock.MIN_SIZE_BYTES);
     }
 
     this.sab_arr = new Int32Array(shared_buffer);
@@ -27,8 +29,11 @@ export class SyscallLock{
   }
 
   // Sets the lock_index to LOCKED, the caller must *not* already hold the lock
-  // TODO(ajws@): check if the lock is already held
   lock(){
+    if(SyscallLock.LOCKED === Atomics.load(this.sab_arr, this.lock_index)){
+      throw new Error("Multiple attempts at locking the syscall_lock made");
+    }
+
     return SyscallLock.UNLOCKED === Atomics.compareExchange(this.sab_arr,
                                                             this.lock_index,
                                                             SyscallLock.UNLOCKED,

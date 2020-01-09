@@ -1,8 +1,8 @@
 // This requires the use of --enable-experimental-web-platform-features.
 // Importing web workers as modules in their own right should land in
 // Chrome 80.
-import * as WASI from './wasi.js'
-import {SyscallLock} from './syscall_lock.js'
+import * as WASI from './wasi.js';
+import {SyscallLock} from './syscall_lock.js';
 
 
 // Receive syscall requets from WASI runtimes, assumes the message has been
@@ -11,7 +11,7 @@ import {SyscallLock} from './syscall_lock.js'
 export class SyscallHandler{
   constructor(){
     // this sharedArraybuffer holds both the lock token and the syscall result
-    this.sab = new SharedArrayBuffer(8);
+    this.sab = new SharedArrayBuffer(SyscallLock.MIN_SIZE_BYTES);
     this.syscall_lock = new SyscallLock(this.sab);
   }
 

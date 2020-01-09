@@ -23,6 +23,8 @@
 
 #include "debug.h"
 
+#include <sys/stat.h>
+
 #define STUB_ENOSYS(val, fmt, args...) { \
   _ENTER("STUB " fmt, ##args); \
   errno = ENOSYS; \
@@ -35,6 +37,7 @@
   _EXIT("return " #val); \
   return val; \
 }
+
 
 int bind(int sockfd, const struct sockaddr* addr, socklen_t addrlen) {
   STUB_ENOSYS(-1, "sockfd=%i addr=%p addrlen=%i", sockfd, addr, addrlen);

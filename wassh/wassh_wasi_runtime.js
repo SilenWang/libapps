@@ -7,12 +7,12 @@
  */
 
 import * as WASI from './wasi.js';
-import {SyscallLock} from './syscall_lock.js'
+import {SyscallLock} from './syscall_lock.js';
 
 export class WasshWasiWorker {
-  async run(prog_path, syscall_lock){
+  async run(prog_path, syscall_sab, fs_sab){
     this.runtime = new WasshWasiRuntime({
-      argv: [prog_path],
+      argv: [prog_path, '127.0.0.1'],
       environ: {
         'HOME': '/',
         'USER': 'wassh',
@@ -23,14 +23,15 @@ export class WasshWasiWorker {
         debug: (str) => console.log(str),
       },
       syscall:{
-        lock_sab: syscall_lock, // this shared memory will be used by the
-                                // WasiUnstable instance to construced the
+        lock_sab: syscall_sab, // This shared memory will be used by the
+                                // WasiUnstable instance to construct the
                                 // shared SyscallLock instance.
+	fs_sab: fs_sab,
       }
     });
 
-    //TODO(ajws@): investigate if we can back the memory supplied to the WASM
-    //runtime with a SharedArrayBuffer
+    // TODO(ajws@): Investigate if we can back the memory supplied to the WASM
+    // runtime with a SharedArrayBuffer.
     const imports = {
       'wasi_unstable': {},
       'wassh_experimental': {},
@@ -75,25 +76,6 @@ export class WasshWasiWorker {
   }
 }
 
-/**
- */
-class FdMap extends Map {
-  constructor() {
-    super([
-      [0, '/dev/stdin'],
-      [1, '/dev/stdout'],
-      [2, '/dev/stderr'],
-      // WASI requires the pre-opened paths start at 3.
-      [3, '/'],
-      [4, '/dev/'],
-    ]);
-    this.next_ = 50;
-  }
-
-  next() {
-    return this.next_++;
-  }
-}
 
 // Implements a SharedArrayBuffer,offset combination. On reflection this is
 // rather heavyweight, and we could simply attach a '.offset' property to the
@@ -116,16 +98,91 @@ export class WasshWasiRuntime {
     this.instance = null;
     this.wasi_unstable = new WasiUnstable(this);
     this.wassh_experimental = new WasshExperimental(this);
-    this.fds = new FdMap();
 
-    // this Lock operates on the shared memory allocated in the main
-    // SyscallHandler
-    this.lock_sab = options.syscall.lock_sab;
-    this.syscall_lock = new SyscallLock(this.lock_sab);
+    // This Lock operates on the shared memory allocated in the main
+    // SyscallHandler.
+    let lock_sab = options.syscall.lock_sab;
+    this.syscall_lock = new SyscallLock(lock_sab);
+
+    let fs_sab = options.syscall.fs_sab;
+    this.fs_lock = new SyscallLock(fs_sab);
+
+    this.init_fs();
   }
 
   setInstance(instance) {
     this.instance = instance;
+  }
+
+  init_fs(){
+    this.pass_to_filesystem_handler("init", []);
+  }
+
+  pass_to_syscall_handler(method_name, params){
+    this.pass_to_worker(this.syscall_lock, "syscall", method_name, params);
+  }
+
+  pass_to_filesystem_handler(method_name, params){
+    this.pass_to_worker(this.fs_lock, "filesystem", method_name, params);
+  }
+
+  pass_to_worker(lock, type, method_name, params){
+    // Aquire the shared lock, the SyscallWorker will unlock this when it has
+    // finished servicing our request.
+
+    if(!lock.lock()){
+      throw new Error("Overlapped syscall");
+    }
+
+    this.io.debug("lock obtained");
+
+    // The incoming array can contian Trackedmemoryregion types, these must be
+    // replaced with their sharedarraybuffer instances so the syscall handlers
+    // can operate only on memory regions without knowledge of this type.
+    // TODO(ajws@): just add a .offset property to the passed region instead.
+    let cleaned_array = params.map(p => {
+      if(p.constructor === TrackedMemoryRegion){
+        return p.shared_array;
+      }
+      else{
+        return p;
+      }
+    });
+
+    // Invoke the syscall handler
+    postMessage({
+      "type": type,
+      "name" : method_name,
+      "params" : cleaned_array,
+    });
+
+    this.io.debug("syscall handler message posted");
+    // Wait for the SyscallWorker to unlock us, indicating it has completed operation.
+    lock.wait();
+    this.io.debug("syscall handler complete, unlocked");
+
+    // Get retcode.
+    let retcode = lock.get_retcode();
+    if(retcode === WASI.errno.ENOSYSCALL){
+      throw new Error("Unhandled syscall");
+    }
+
+    // Writeback the updated memory.
+    params.forEach((param) => {
+      if(param.constructor !== TrackedMemoryRegion){
+        return;
+      }
+
+      let to_update = this.getMem(param.offset,
+                                  param.offset + param.shared_array.byteLength);
+      to_update.set(param.shared_array);
+
+    }, this);
+
+    this.io.debug("syscall worker has completed");
+
+    // We're done, pass the return code of the syscall back to the WASM runtime.
+    return retcode;
   }
 
   /**
@@ -166,7 +223,7 @@ export class WasiUnstable {
 
   getSharedMem_(...args){
     return this.runtime.getSharedMem(...args);
-  }
+   }
 
   getMem_(...args) {
     return this.runtime.getMem(...args);
@@ -240,72 +297,15 @@ export class WasiUnstable {
 
   proc_exit(status) {
     this.runtime.io.debug(`proc_exit(${status})`);
-    throw Error(`Exit ${status}`);
+    if(status != 0){
+      throw Error(`Exit ${status}`);
+    }
   }
+
   proc_raise(sig) {
     this.runtime.io.debug(`proc_raise(${sig})`);
     throw Error(`Signaled ${sig}`);
   }
-
-  pass_to_worker_(method_name, params){
-    // Aquire the shared lock, the SyscallWorker will unlock this when it has
-    // finished servicing our request.
-
-    if(!this.runtime.syscall_lock.lock()){
-      throw new Error("Overlapped syscall");
-    }
-
-    this.runtime.io.debug("lock obtained");
-
-    // The incoming array can contian Trackedmemoryregion types, these must be
-    // replaced with their sharedarraybuffer instances so the syscall handlers
-    // can operate only on memory regions without knowledge of this type.
-    // TODO(ajws@): just add a .offset property to the passed region instead.
-    let cleaned_array = params.map(p => {
-      if(p.constructor === TrackedMemoryRegion){
-        return p.shared_array;
-      }
-      else{
-        return p;
-      }
-    });
-
-    // Invoke the syscall handler
-    postMessage({
-      "type": "syscall",
-      "name" : method_name,
-      "params" : cleaned_array,
-    });
-
-    this.runtime.io.debug("syscall handler message posted");
-    // Wait for the SyscallWorker to unlock us, indicating it has completed operation.
-    this.runtime.syscall_lock.wait();
-    this.runtime.io.debug("syscall handler complete, unlocked");
-
-    // Get retcode.
-    let retcode = this.runtime.syscall_lock.get_retcode();
-    if(retcode === WASI.errno.ENOSYSCALL){
-      throw new Error("Unhandled syscall");
-    }
-
-    // Writeback the updated memory.
-    params.forEach((param) => {
-      if(param.constructor !== TrackedMemoryRegion){
-        return;
-      }
-
-      let to_update = this.getMem_(param.offset,
-                                   param.offset + param.shared_array.byteLength);
-      to_update.set(param.shared_array);
-
-    }, this);
-
-    this.runtime.io.debug("syscall worker has completed");
-
-    // We're done, pass the return code of the syscall back to the WASM runtime.
-    return retcode;
-  }
-
 
   // Landing point for arc4random's seeding call.
   random_get(buf, buf_len) {
@@ -316,10 +316,10 @@ export class WasiUnstable {
     //the name of their own function.
 
     // We construct a shared view of the WASM runtime's memory. The
-    // SyscallHandler will operate on this shared memory and we will be
-    // responsible for writing any updates back to the WASM runtime.
-    return this.pass_to_worker_("random_get",
-                                [this.getSharedMem_(buf, buf + buf_len)]);
+    // SyscallHandler will operate on this shared memory and pass_to_worker will
+    // write any updates back to the WASM runtime.
+    return this.runtime.pass_to_syscall_handler("random_get",
+						[this.getSharedMem_(buf, buf + buf_len)]);
   }
 
   sched_yield() {
@@ -368,188 +368,117 @@ export class WasiUnstable {
 
   fd_prestat_get(fd, buf) {
     this.runtime.io.debug(`fd_prestat_get(${fd}, ${buf})`);
-
-    if (!this.runtime.fds.has(fd)) {
-      return WASI.errno.EBADF;
-    }
-
-    // This func only operates on dirs.
-    const path = this.runtime.fds.get(fd);
-    if (!path.endsWith('/')) {
-      return WASI.errno.ENOTDIR;
-    }
-
-    const dv = this.getView_(buf, 8);
-    dv.setUint8(0, 0 /*__WASI_PREOPENTYPE_DIR*/, true);
-
-    // NB: This doesn't handle non-ASCII correctly.
-    dv.setUint32(4, path.length, true);
-
-    return WASI.errno.ESUCCESS;
+    return this.runtime.pass_to_filesystem_handler("fd_prestat_get", [fd, this.getSharedMem_(buf, buf+8)]);
   }
 
   fd_prestat_dir_name(fd, pathptr, path_len) {
     this.runtime.io.debug(`fd_prestat_dir_name(${fd}, ${pathptr}, ${path_len})`);
-
-    if (!this.runtime.fds.has(fd)) {
-      return WASI.errno.EBADF;
-    }
-
-    // This func only operates on dirs.
-    const path = this.runtime.fds.get(fd);
-    if (!path.endsWith('/')) {
-      return WASI.errno.ENOTDIR;
-    }
-
-    const buf = this.getMem_(pathptr, pathptr + path_len);
-    const te = new TextEncoder();
-    te.encodeInto(path, buf);
-
-    return WASI.errno.ESUCCESS;
+    return this.runtime.pass_to_filesystem_handler("fd_prestat_dir_name", [fd, this.getSharedMem_(pathptr, pathptr + path_len)]);
   }
 
   fd_fdstat_get(fd, buf) {
     this.runtime.io.debug(`fd_fdstat_get(${fd}, ${buf})`);
-
-    if (!this.runtime.fds.has(fd)) {
-      return WASI.errno.EBADF;
-    }
-
-    // This func only operates on dirs.
-    const path = this.runtime.fds.get(fd);
-    if (!path.endsWith('/')) {
-      return WASI.errno.ENOTDIR;
-    }
-
-    const dv = this.getView_(buf, 24);
-    /*
-    typedef struct __wasi_fdstat_t {
-      __wasi_filetype_t fs_filetype;         u8
-      u8 pad;
-      __wasi_fdflags_t fs_flags;             u16
-      u32 pad;
-      __wasi_rights_t fs_rights_base;        u64
-      __wasi_rights_t fs_rights_inheriting;  u64
-    } __wasi_fdstat_t;
-    */
-    dv.setUint8(0, WASI.filetype.DIRECTORY, true);
-    dv.setUint16(2, 0, true);
-    dv.setUint64(8, 0xffffffffff, true);
-    dv.setUint64(16, 0xffffffffff, true);
-    return WASI.errno.ESUCCESS;
+    //TODO find an equivalent of sizeof() so we don't have to hardcode 24 as the size of a wasi_fdstat_t
+    return this.runtime.pass_to_filesystem_handler("fd_fdstat_get", [fd, this.getSharedMem_(buf, buf+24)]);
   }
+
   fd_close(...args) {
     this.runtime.io.debug(`fd_close(${args})`);
-    return WASI.errno.ENOSYS;
+    return this.runtime.pass_to_filesystem_handler("fd_close", ...args);
   }
+
   fd_seek(...args) {
     this.runtime.io.debug(`fd_seek(${args})`);
-    return WASI.errno.ENOSYS;
+    return this.runtime.pass_to_filesystem_handler("fd_seek", ...args);
   }
+
   fd_sync(fd) {
     this.runtime.io.debug(`fd_sync(${fd})`);
-    return WASI.errno.ESUCCESS;
+    return this.runtime.pass_to_filesystem_handler("fd_sync", [fd]);
   }
+
   fd_write(fd, iovs, iovs_len, nwritten) {
     this.runtime.io.debug(`fd_write(${fd}, ${iovs}, ${iovs_len})`);
-    //const fn = fd == 1 ? console.error : console.info;
-    let ret = 0;
-    for (let i = 0; i < iovs_len; ++i) {
-      const dv = this.getView_(iovs + (8 * i), 8);
-      const bufptr = dv.getUint32(0, true);
-      const buflen = dv.getUint32(4, true);
-      const buf = this.getMem_(bufptr, bufptr + buflen);
-      const td = new TextDecoder();
-      this.runtime.io.debug(`  {buf=${buf}, len=${buflen}}`);
-      this.runtime.io.write(td.decode(buf));
-      ret += buflen;
-    }
-    const dvWritten = this.getView_(nwritten, 4);
-    dvWritten.setUint32(0, ret, true);
-    return WASI.errno.ESUCCESS;
+    return this.runtime.pass_to_filesystem_handler("fd_write", [fd, iovs, iovs_len, nwritten]);
   }
-  fd_filestat_get(...ars) {
-    this.runtime.io.debug(`fd_filestat_get(${args})`);
-    return WASI.errno.ENOSYS;
+
+  fd_filestat_get(fd, statbuf) {
+    this.runtime.io.debug(`fd_filestat_get(${fd}, ${statbuf})`);
+    return this.runtime.pass_to_filesystem_handler("fd_filestat_get", [statbuf]);
   }
+
   fd_fdstat_set_flags(...args) {
     this.runtime.io.debug(`fd_fdstat_set_flags(${args})`);
-    return WASI.errno.ENOSYS;
+    return this.runtime.pass_to_filesystem_handler("fd_fdstat_set_flags", ...args);
   }
+
   fd_read(fd, iovs, iovs_len, nread) {
     this.runtime.io.debug(`fd_read(${fd}, ${iovs}, ${iovs_len}, ${nread})`);
-    const dv = this.getView_(nread, 4);
-    dv.setUint32(0, 0, true);
-    return WASI.errno.ENOSYS;
+    return this.runtime.pass_to_filesystem_handler("fd_read", [fd, iovs, iovs_len, nread]);
   }
+
   path_open(dirfd, dirflags, pathptr, path_len, o_flags,
                 fs_rights_baseLo, fs_rights_baseHi,
                 fs_rights_inheritingLo, fs_rights_inheritingHi,
                 fs_flags, fdptr) {
     this.runtime.io.debug(`path_open(${dirfd}, ${dirflags}, ${pathptr}, ${path_len}, ` +
-          `${o_flags}, ...${fs_rights_baseLo}, ...${fs_rights_inheritingLo}, ` +
-          `${fs_flags}, ${fdptr})`);
+			  `${o_flags}, ...${fs_rights_baseLo}, ...${fs_rights_inheritingLo}, ` +
+			  `${fs_flags}, ${fdptr})`);
 
-    if (!this.runtime.fds.has(dirfd)) {
-      return WASI.errno.EBADF;
-    }
-
-    const dirpath = this.runtime.fds.get(dirfd);
-    if (!dirpath.endsWith('/')) {
-      return WASI.errno.ENOTDIR;
-    }
-
-    const buf = this.getMem_(pathptr, pathptr + path_len)
-    const td = new TextDecoder();
-    const path = td.decode(buf);
-    this.runtime.io.debug(`  path=${path}`);
-    const fd = this.runtime.fds.next();
-    const dv = this.getView_(fdptr, 4);
-    dv.setUint32(0, fd, true);
-    this.runtime.fds.set(fd, dirpath + path);
-
-    return WASI.errno.ESUCCESS;
+    return this.runtime.pass_to_filesystem_handler("path_open", [dirfd, dirflags, pathptr,
+				      path_len, o_flags, fs_rights_baseLo,
+				      fs_rights_baseHi, fs_rights_inheritingLo,
+				      fs_rights_inheritingHi, fs_flags, fdptr]);
   }
+
   path_create_directory(...args) {
     this.runtime.io.debug(`path_create_directory(${args})`);
-    return WASI.errno.ENOSYS;
+    return this.runtime.pass_to_filesystem_handler("path_create_directory", ...args);
   }
+
   path_link(...args) {
     this.runtime.io.debug(`path_link(${args})`);
-    return WASI.errno.ENOSYS;
+    return this.runtime.pass_to_filesystem_handler("path_link", ...args);
   }
+
   path_unlink_file(...args) {
     this.runtime.io.debug(`path_unlink_file(${args})`);
-    return WASI.errno.ENOSYS;
+    return this.runtime.pass_to_filesystem_handler("path_unlink_file", ...args);
   }
+
   path_rename(...args) {
     this.runtime.io.debug(`path_rename(${args})`);
-    return WASI.errno.ENOSYS;
+    return this.runtime.pass_to_filesystem_handler("path_rename", ...args);
   }
+
   path_filestat_get(...args) {
     this.runtime.io.debug(`path_filestat_get(${args})`);
-    return WASI.errno.ENOSYS;
+    return this.runtime.pass_to_filesystem_handler("path_filestat_get", ...args);
   }
+
   poll_oneoff(...args) {
     this.runtime.io.debug(`poll_oneoff(${args})`);
     return WASI.errno.ENOSYS;
   }
+
   path_remove_directory(...args) {
     this.runtime.io.debug(`path_remove_directory(${args})`);
-    return WASI.errno.ENOSYS;
+    return this.runtime.pass_to_filesystem_handler("path_remove_directory", ...args);
   }
+
   fd_readdir(...args) {
     this.runtime.io.debug(`fd_readdir(${args})`);
-    return WASI.errno.ENOSYS;
+    return this.runtime.pass_to_filesystem_handler("fd_readdir", ...args);
   }
 
   sock_recv(...args) {
     this.runtime.io.debug(`sock_recv(${args})`);
-    return WASI.errno.ENOSYS;
+    return this.runtime.pass_to_filesystem_handler("sock_recv", ...args);
   }
+
   sock_shutdown(...args) {
     this.runtime.io.debug(`sock_shutdown(${args})`);
-    return WASI.errno.ENOSYS;
+    return this.runtime.pass_to_filesystem_handler("sock_shutdown", ...args);
   }
 }
 
@@ -564,12 +493,13 @@ class WasshExperimental {
 
   sock_create(sock, domain, type) {
     this.runtime.io.debug(`sock_create(${sock}, ${domain}, ${type})`);
-    return WASI.errno.ENOSYS;
+    return this.runtime.pass_to_syscall_handler("sock_create", [sock, domain, type]);
   }
 
   sock_connect(sock, domain, addr, port) {
     this.runtime.io.debug(`sock_connect(${sock}, ${domain}, ${addr}, ${port})`);
-    return WASI.errno.ENOSYS;
+    return this.runtime.pass_to_syscall_handler("sock_connect",
+				       [sock, domain, addr, port]);
   }
 
   test_func(...args) {
@@ -586,8 +516,8 @@ addEventListener('message', function(e){
   // Receive the program path and the shared buffer for the lock from the main thread.
   if(type === 'run'){
     let prog_path = e.data.prog_path;
-    let syscall_retcode_sab = e.data.retcode_sab;
     let syscall_lock_sab = e.data.lock_sab;
-    w.run(prog_path, syscall_lock_sab);
+    let filesystem_lock_sab = e.data.fs_sab;
+    w.run(prog_path, syscall_lock_sab, filesystem_lock_sab);
   }
 }, false);

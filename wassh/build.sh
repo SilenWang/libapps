@@ -17,7 +17,8 @@ doit \
   -Wl,--allow-undefined-file="${OUT}/wasi-sdk/share/wasi-sysroot/lib/wassh-libc-sup.imports" \
   -Wl,--allow-undefined-file=<(echo __wassh_test_func) \
   -L"${OUT}/wasi-sdk/share/wasi-sysroot/lib" \
-  -lwassh-libc-sup
+  -lwassh-libc-sup \
+  -v
 
 doit -E -dD -o test.i
 
