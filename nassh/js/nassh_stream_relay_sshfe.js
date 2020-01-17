@@ -189,7 +189,7 @@ nassh.Stream.RelaySshfeWS.prototype.signChallenge_ = function(challenge) {
 
     // Receive SSH_AGENTC_PUBLIC_KEY_RESPONSE.
     const response = nassh.agent.messages.read(
-        new nassh.agent.Message(result.data[0], result.data.slice(1)));
+        new nassh.agent.Message(result.data[0], Uint8Array.from(result.data.slice(1))));
 
     // Construct a SSH_AGENTC_SIGN_REQUEST.
     const request = nassh.agent.messages.write(
