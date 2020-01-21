@@ -14,7 +14,8 @@ window.onload = async function() {
 //  const prog = '../ssh_client/output/plugin/wasm/ssh-keygen.wasm';
 //  const prog = '../ssh_client/output/plugin/wasm/ssh.wasm';
   const runtime = new WasshWasiRuntime({
-    argv: [prog, '--help'],
+//    argv: [prog, '--help'],
+    argv: [prog, '-t', 'ed25519', '-f', './id_ed25519', '-N', ''],
     environ: {
       'HOME': '/',
       'USER': 'wassh',
@@ -26,25 +27,11 @@ window.onload = async function() {
     },
   });
 
-  const imports = {
-    'wasi_unstable': {},
-    'wassh_experimental': {},
-  };
-  // TODO(vapier): Not clear why we need to explicitly rebind.
-  Object.keys(imports).forEach((api) => {
-    Object.getOwnPropertyNames(runtime[api].__proto__).forEach((key) => {
-      if (key.endsWith('_') || key == 'constructor') {
-        return;
-      }
-      imports[api][key] = runtime[api][key].bind(runtime[api]);
-    });
-  });
-
   write(`> Loading ${prog}\n`);
   let instance;
   try {
     const result = await WebAssembly.instantiateStreaming(
-        fetch(prog), imports
+        fetch(prog), runtime.getImports(),
     );
     instance = result.instance;
     runtime.setInstance(instance);
