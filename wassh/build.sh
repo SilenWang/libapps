@@ -8,6 +8,7 @@ doit() {
     -Wall \
     --sysroot="${OUT}/wasi-sdk/share/wasi-sysroot" \
     -I"${OUT}/wasi-sdk/share/wasi-sysroot/include/wassh-libc-sup" \
+    -matomics \
     -O3 test.c "$@"
 }
 
