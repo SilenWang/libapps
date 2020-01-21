@@ -192,7 +192,7 @@ def perform(argv=(), paths=(), fix=False, gerrit_comments_file=None):
 
     argv += [
         '--checks-only',
-        '--language_in=ECMASCRIPT_2018',
+        '--language_in=ECMASCRIPT_2020',
     ] + externs
     result = run(argv + paths, check=False)
     if result.returncode:
