@@ -2,38 +2,83 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import {SyscallHandler} from './syscall_handler.js';
+import {WasshWasiRuntime} from './wassh_wasi_runtime.js';
+import * as Process from './js/process.js';
+import * as SyscallHandler from './js/syscall_handler.js';
+import * as WASI from './js/wasi.js';
+
+export class DirectWasiUnstable extends SyscallHandler.DirectWasiUnstable {
+  constructor(...args) {
+    super(...args);
+    this.term = document.getElementById('terminal');
+    this.td = new TextDecoder();
+  }
+
+  handle_fd_write(fd, buf) {
+    this.term.innerText += this.td.decode(buf, {stream: true});
+    return WASI.errno.ESUCCESS;
+  }
+}
+
+export class RemoteReceiverWasiUnstable extends SyscallHandler.Base {
+  constructor(...args) {
+    super(...args);
+    this.term = document.getElementById('terminal');
+    this.td = new TextDecoder();
+  }
+
+  handle_fd_write(fd, buf) {
+    this.term.innerText += this.td.decode(buf, {stream: true});
+    return WASI.errno.ESUCCESS;
+  }
+
+  handle_random_get(bytes) {
+    // The crypto calls cannot operate on shared memory, so an additional copy
+    // to a non-shared type is required. Other types of syscall will be able to
+    // operate directly on the memory supplied.
+    const temp = bytes.slice(0);
+    self.crypto.getRandomValues(temp);
+    bytes.set(temp);
+//    crypto.getRandomValues(bytes);
+    return WASI.errno.ESUCCESS;
+  }
+}
 
 window.onload = async function() {
   const term = document.getElementById('terminal');
 
-  const handler = new SyscallHandler();
-
-  const consoleEvent = function(e) {
-    const type = e.data.type;
-    // Communication from the worker currently either takes the form of an
-    // update to the terminal (e.g. output of printf) or a request to satisfy a
-    // syscall.
-    if (type === 'console_event') {
-      term.innerText += e.data.message;
-    } else if (type === 'syscall') {
-      // dispatch to syscallhandler
-      handler.inbound(e);
-    } else {
-      console.error(`ERROR: Received unhandled message from worker : ${e}`);
-    }
+  const prog = './test.wasm';
+//  const prog = '../ssh_client/output/plugin/wasm/ssh-keygen.wasm';
+//  const prog = '../ssh_client/output/plugin/wasm/ssh.wasm';
+  const argv = [
+    prog, '--help',
+//    prog, '-t', 'ed25519', '-f', './id_ed25519', '-N', '',
+  ];
+  const environ = {
+    'HOME': '/',
+    'USER': 'wassh',
+    'TERM': 'xterm',
   };
 
-  // Construct our WASM runtime on a separate worker thread. The
-  // '{type:'module'}' syntax requires Chrome 80 or the
-  // --enable-experimental-web-platform-features flag to be set.
-  const w = new Worker('./wassh_wasi_runtime.js', {type: 'module'});
-  w.addEventListener('message', consoleEvent, false);
+  const settings = {
+    executable: prog,
+    argv: argv,
+    environ: environ,
+  };
 
-  // To start the runtime the path to the wasm program is required, as well as
-  // the shared memory of the lock inside the SyscallHandler instance. The
-  // worker will construct their own SyscallLock instance using this shared
-  // memory, enabling the worker to lock()/wait() and the SyscallHandler
-  // instance to unlock() the worker, signalling that it can continue execution.
-  w.postMessage({type: 'run', prog_path: './test.wasm', lock_sab: handler.sab});
+  term.innerText += `> Loading ${prog}\n`;
+  let proc;
+  if (0) {
+    settings.handlers = [
+      new DirectWasiUnstable(),
+    ];
+    const runtime = new WasshWasiRuntime(settings);
+    proc = new Process.Foreground(runtime, settings);
+  } else {
+    settings.handler = new RemoteReceiverWasiUnstable();
+    proc = new Process.Background('./wassh_worker.js', settings);
+  }
+  term.innerText += `> Running ${prog}\n`;
+  const ret = await proc.run();
+  //term.innerText += `\n> finished: ret = ${ret}`;
 };
