@@ -2,38 +2,75 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import {SyscallHandler} from './syscall_handler.js';
+import {WasshWasiRuntime} from './wassh_wasi_runtime.js';
+import * as Process from './js/process.js';
+
+export class RemoteReceiverWasiUnstable {
+  handle_random_get(bytes) {
+    crypto.getRandomValues(bytes);
+    return WASI.errno.ESUCCESS;
+  }
+}
 
 window.onload = async function() {
   const term = document.getElementById('terminal');
 
-  const handler = new SyscallHandler();
-
-  const consoleEvent = function(e) {
-    const type = e.data.type;
-    // Communication from the worker currently either takes the form of an
-    // update to the terminal (e.g. output of printf) or a request to satisfy a
-    // syscall.
-    if (type === 'console_event') {
-      term.innerText += e.data.message;
-    } else if (type === 'syscall') {
-      // dispatch to syscallhandler
-      handler.inbound(e);
-    } else {
-      console.error(`ERROR: Received unhandled message from worker : ${e}`);
-    }
+  const prog = './test.wasm';
+//  const prog = '../ssh_client/output/plugin/wasm/ssh-keygen.wasm';
+//  const prog = '../ssh_client/output/plugin/wasm/ssh.wasm';
+  const argv = [
+    prog, '--help',
+//    prog, '-t', 'ed25519', '-f', './id_ed25519', '-N', '',
+  ];
+  const environ = {
+    'HOME': '/',
+    'USER': 'wassh',
+    'TERM': 'xterm',
   };
 
-  // Construct our WASM runtime on a separate worker thread. The
-  // '{type:'module'}' syntax requires Chrome 80 or the
-  // --enable-experimental-web-platform-features flag to be set.
-  const w = new Worker('./wassh_wasi_runtime.js', {type: 'module'});
-  w.addEventListener('message', consoleEvent, false);
+/*
+  const runtime = new WasshWasiRuntime({
+    argv: argv,
+    environ: environ,
+    io: {
+      write: (str) => term.innerText += str,
+      debug: (str) => console.log(str),
+    },
+  });
+*/
+//{imports: runtime.getImports()});
 
-  // To start the runtime the path to the wasm program is required, as well as
-  // the shared memory of the lock inside the SyscallHandler instance. The
-  // worker will construct their own SyscallLock instance using this shared
-  // memory, enabling the worker to lock()/wait() and the SyscallHandler
-  // instance to unlock() the worker, signalling that it can continue execution.
-  w.postMessage({type: 'run', prog_path: './test.wasm', lock_sab: handler.sab});
+//  const proc = new Process.Foreground( runtime,
+  const proc = new Process.Background(    './wassh_worker.js',
+  {
+    executable: prog,
+    argv: argv,
+    environment: environ,
+    handler: new RemoteReceiverWasiUnstable(),
+  });
+  await proc.run();
+  return;
+
+  write(`> Loading ${prog}\n`);
+  let instance;
+  try {
+    const result = await WebAssembly.instantiateStreaming(
+        fetch(prog), runtime.getImports(),
+    );
+    instance = result.instance;
+    runtime.setInstance(instance);
+  } catch (e) {
+    write(`> Loading failure: ${e}\n`);
+    return;
+  }
+  try {
+    write(`> Running ${prog}\n`);
+    instance.exports._start();
+    // If we get here, the program returned 0 from main.
+    // If it returned non-zero, or called exit() with any value (0 or nonzero),
+    // then proc_exit will be used instead.
+    write('\n> exited normally');
+  } catch (e) {
+    write(`\n> Runtime failure: ${e}\n${e.stack}`);
+  }
 };
