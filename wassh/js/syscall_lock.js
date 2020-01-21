@@ -18,16 +18,24 @@ export class SyscallLock {
   /**
    * Creates an instance of SyscallLock.
    *
+   * @param offset
+   * @param buffer
    * @param {SharedArrayBuffer!} shared_buffer Shared memory for this lock.
    */
-  constructor(shared_buffer) {
+  constructor(buffer, offset = 0) {
     this.UNLOCKED = 0;
     this.LOCKED = 1;
+
+    // NB: We don't verify offset, or buffer length, of offset alignment as
+    // Int32Array does it for us.
+    if (!(buffer instanceof SharedArrayBuffer)) {
+      throw new Error('buffer must be a SharedArrayBuffer');
+    }
 
     // Must have space for 2 Int32 types in this shared memory buffer, the lock
     // will live at |lockIndex| in the shared_buffer, the return code will live
     // at |retcodeIndex|.
-    this.sabArr = new Int32Array(shared_buffer, 0, 2);
+    this.sabArr = new Int32Array(buffer, offset, 2);
     this.lockIndex = 0;
     this.retcodeIndex = 1;
   }
@@ -40,9 +48,8 @@ export class SyscallLock {
    */
   lock() {
     // TODO(ajws@): Check if the lock is already held.
-    return this.UNLOCKED ===
-        Atomics.compareExchange(
-            this.sabArr, this.lockIndex, this.UNLOCKED, this.LOCKED);
+    return Atomics.compareExchange(
+        this.sabArr, this.lockIndex, this.UNLOCKED, this.LOCKED) == this.UNLOCKED;
   }
 
   /**
@@ -78,6 +85,7 @@ export class SyscallLock {
    * @return {number} A syscall result from ./wasi/errno.js.
    */
   getRetcode() {
-    return Atomics.load(this.sabArr, this.retcodeIndex);
+    const ret = Atomics.load(this.sabArr, this.retcodeIndex);
+    return ret;
   }
 }
