@@ -83,3 +83,12 @@ export const ETIMEDOUT = 73;
 export const ETXTBSY = 74;
 export const EXDEV = 75;
 export const ENOTCAPABLE = 76;
+
+export function strerror(errno) {
+  for (const [key, val] of Object.entries(this)) {
+    if (key[0] == 'E' && val == errno) {
+      return key;
+    }
+  }
+  return `E???[${errno}]`;
+}
