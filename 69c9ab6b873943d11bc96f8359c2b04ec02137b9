@@ -22,6 +22,30 @@
       "revId": "69c9ab6b873943d11bc96f8359c2b04ec02137b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f07ae41f_66afb30f",
+        "filename": "ssh_client/third_party/wabt/build",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-23T09:23:58Z",
+      "side": 1,
+      "message": "thanks, i sometimes backslide into legacy style\n\ni posted a CL to fix the error where kokoro wasn\u0027t able to post comments",
+      "parentUuid": "2f53aa43_4f7e973e",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 10
+      },
+      "revId": "69c9ab6b873943d11bc96f8359c2b04ec02137b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
