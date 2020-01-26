@@ -44,6 +44,7 @@ def should_build_plugin():
     (usually ~75% of the entire build).  Lets skip it if we don't think any of
     changes are relevant.
     """
+    return False
     logging.info('Detecting whether to build plugin')
 
     # Release builders always build the plugin.
@@ -110,7 +111,10 @@ def build():
     nassh_dir = os.path.join(kokoro.LIBAPPS_DIR, 'nassh')
     dist_dir = os.path.join(nassh_dir, 'dist')
     shutil.rmtree(dist_dir, ignore_errors=True)
-    libdot.run(['./bin/mkdist'], cwd=nassh_dir)
+    libdot.run(['./bin/mkdist', '--crosh-only'], cwd=nassh_dir)
+    libdot.run(['grep', '-A10', 'word-break-match.*definePref', 'js/nassh_deps.concat.js'], cwd=nassh_dir)
+    #libdot.run('grep -A10 word-break-match.*definePref js/nassh_deps.concat.js | hexdump -C', shell=True, cwd=nassh_dir)
+    libdot.run(['ls', '-Rl'], cwd=nassh_dir)
 
     build_archive()
 
@@ -280,6 +284,7 @@ def setup():
     # Log some system state so we can see current CI/container state.
     libdot.run(['uname', '-a'])
     libdot.run(['cat', '/etc/os-release'], check=False)
+    libdot.run(['env'])
 
     # Initialize the artifacts output.
     logging.info('Setting up artifacts output %s', ARTIFACTS_DIR)
@@ -293,8 +298,8 @@ def setup():
     # unless it exists, and we're seeing that same behavior.
     # http://g/kokoro-users/coBW2tNu46g/W8PozUUpAQAJ
     stub = os.path.join(GERRIT_COMMENTS_DIR, GERRIT_COMMENTS_NAME)
-    with open(stub, 'w') as fp:
-        fp.write('[]')
+    with open(stub, 'wb') as fp:
+        fp.write(b'[]')
 
 
 def get_parser():
@@ -315,7 +320,7 @@ def main(argv):
     setup()
     try:
         build()
-        test()
+        #test()
         logging.info('All builds & tests passed!')
     finally:
         if opts.clean:
