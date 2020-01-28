@@ -22,6 +22,30 @@
       "revId": "ed1c0252dcc4578bbc353cdcbbc64974589ba767",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f955e058_46fb0820",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T23:45:05Z",
+      "side": 1,
+      "message": "thanks, i missed that in the spec",
+      "parentUuid": "1d8ca6f5_7ea60b3a",
+      "range": {
+        "startLine": 190,
+        "startChar": 56,
+        "endLine": 190,
+        "endChar": 58
+      },
+      "revId": "ed1c0252dcc4578bbc353cdcbbc64974589ba767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
