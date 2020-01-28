@@ -2,6 +2,261 @@
   "comments": [
     {
       "key": {
+        "uuid": "f63f727d_a8f7176c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "use \"wassh:\" prefix",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edc64a18_a7e0a3ec",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "file needs a standard license+copyright block\n\nshould have a @fileoverview block too",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc4813da_be240fc9",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "only one blank line",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dde1ab5d_71c680a4",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "should be a JSDoc block instead",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95b9c8b2_b71808f5",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "should have a space before the {\n\nthis comes up a lot in this CL.",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27e4206b_7c217f27",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "\"This\" and period at the end of sentences\n\nthis comes up a lot in this CL.",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3751d15_fc7560e2",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "js style guide says to use syscallLock for names",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aa4bed1_491b0e86",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "should be a JSDoc block instead",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8779af8_d9b7d99d",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "const, and naming style",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "714a904c_ed668e14",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "const, and naming style",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e5414a6_77009281",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "const, and use a longer name like maybe |func|",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6251c7cb_9326e35d",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "single quotes",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a293661_cd41192e",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "const",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c136bc7b_1bb14924",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "lines is too long.  use `` instead.",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e2e38cb_2aae5135",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "line is too long.  you could wrap all the args to make it better readable.",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d1538c83_cd7f6bb4",
         "filename": "wassh/syscall_lock.js",
         "patchSetId": 6
@@ -37,6 +292,227 @@
     },
     {
       "key": {
+        "uuid": "78eb93d1_703af4e8",
+        "filename": "wassh/test.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "i don\u0027t think we need any of these changes in this file ?",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe708400_771b1b9b",
+        "filename": "wassh/test.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "const",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "489d133c_2f3d49f0",
+        "filename": "wassh/test.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "if it\u0027s an error, use `console.error`\n\nuse `` instead of \"\" so you can inline ${e}",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "149e5eb6_37763d98",
+        "filename": "wassh/test.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "const",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad42de56_60f37156",
+        "filename": "wassh/test.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "there should be a space after : with object fields",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f977576a_7cca3e5e",
+        "filename": "wassh/wasi/errno.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "there\u0027s a real ENOSYS above.  can\u0027t we use that directly ?",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdad643a_5272f724",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "avoid inline comments",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a5f02ce_5466797e",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "spaces after // comment markers",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f3339b3_f639563b",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "should be a jsdoc block instead",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cb7e0d3_5688cfd0",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "could have a new jsdoc block",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c21671f0_89e15e2f",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "incorrect indentation change ;)",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bed615b_6a5d33fa",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "use (p)",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8dec706_445258ae",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "should be cuddled to the previous line",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74bb7667_e6e17885",
         "filename": "wassh/wassh_wasi_runtime.js",
         "patchSetId": 6
@@ -66,6 +542,108 @@
       "side": 1,
       "message": "Absolutely agree - if we only every have one worker then this scheme works out because of the immediate \"not-equal\" behaviour. More than one worker would break this scheme.",
       "parentUuid": "74bb7667_e6e17885",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a6911e0_0cb9fd2b",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "|this| isn\u0027t needed when using arrow funcs",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd177ff0_77f23ada",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "one blank line",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78f62a5b_0257de75",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "i\u0027d leave out these unrelated whitespace changes",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8c5b5ac_0d20b4c2",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "typo ?",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38cc37a7_fee22005",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "these should all be const",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a34ab36e_7a9d86c0",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 1,
+      "message": "is false needed here ?  doesn\u0027t seem like the value matters either way to us.",
       "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

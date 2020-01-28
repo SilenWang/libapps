@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebf933d9_48239480",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-28T13:31:23Z",
+      "side": 0,
+      "message": "this comment should be above getMem below",
+      "revId": "e6fcb87344312536edf8934bb9132652dfced708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
