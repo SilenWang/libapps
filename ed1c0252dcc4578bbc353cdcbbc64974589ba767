@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d8ca6f5_7ea60b3a",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1175069
+      },
+      "writtenOn": "2020-01-28T23:38:11Z",
+      "side": 1,
+      "message": "I believe 16. From the doc\n\u003eAn array can be no more than 16kiB in length.",
+      "range": {
+        "startLine": 190,
+        "startChar": 56,
+        "endLine": 190,
+        "endChar": 58
+      },
+      "revId": "ed1c0252dcc4578bbc353cdcbbc64974589ba767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
