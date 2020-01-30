@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "87e51fd0_64a6a314",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f63f727d_a8f7176c",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "edc64a18_a7e0a3ec",
         "filename": "wassh/syscall_handler.js",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31333d83_10e09eef",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edc64a18_a7e0a3ec",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "779e1c09_1d38f604",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc4813da_be240fc9",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dde1ab5d_71c680a4",
         "filename": "wassh/syscall_handler.js",
         "patchSetId": 6
@@ -67,6 +121,24 @@
       "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef9265bc_f13a390e",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dde1ab5d_71c680a4",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "3db089d1_6b33f05f",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95b9c8b2_b71808f5",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27e4206b_7c217f27",
         "filename": "wassh/syscall_handler.js",
         "patchSetId": 6
@@ -101,6 +191,24 @@
       "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c10fcbbe_98df4159",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27e4206b_7c217f27",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "c1f61d4e_8e039950",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3751d15_fc7560e2",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5aa4bed1_491b0e86",
         "filename": "wassh/syscall_handler.js",
         "patchSetId": 6
@@ -135,6 +261,24 @@
       "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "561d80de_9734eb5f",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5aa4bed1_491b0e86",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "6cb451c9_135e14b1",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8779af8_d9b7d99d",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "714a904c_ed668e14",
         "filename": "wassh/syscall_handler.js",
         "patchSetId": 6
@@ -169,6 +331,24 @@
       "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a4991ce_5551055b",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "714a904c_ed668e14",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "95542b0a_0f88b528",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e5414a6_77009281",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6251c7cb_9326e35d",
         "filename": "wassh/syscall_handler.js",
         "patchSetId": 6
@@ -203,6 +401,24 @@
       "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "078bc79b_159fea25",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6251c7cb_9326e35d",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "c7cea25e_d81ecc44",
+        "filename": "wassh/syscall_handler.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a293661_cd41192e",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c136bc7b_1bb14924",
         "filename": "wassh/syscall_lock.js",
         "patchSetId": 6
@@ -240,6 +474,24 @@
     },
     {
       "key": {
+        "uuid": "4e326b25_527e7286",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c136bc7b_1bb14924",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e2e38cb_2aae5135",
         "filename": "wassh/syscall_lock.js",
         "patchSetId": 6
@@ -251,6 +503,24 @@
       "writtenOn": "2020-01-28T13:31:23Z",
       "side": 1,
       "message": "line is too long.  you could wrap all the args to make it better readable.",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8ff2ada_9ea5887b",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "clang-format sorted the line length, not sure what you mean by \"wrap the args\" in this context though",
+      "parentUuid": "5e2e38cb_2aae5135",
       "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -309,6 +579,24 @@
     },
     {
       "key": {
+        "uuid": "a2ecf8fe_e8b8df6e",
+        "filename": "wassh/test.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Most of the changes are indeed unnecessary - I\u0027ve included a small modification to the arc4random output that I found helpful in testing (namely the \u0026 0xff mask).",
+      "parentUuid": "78eb93d1_703af4e8",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe708400_771b1b9b",
         "filename": "wassh/test.js",
         "patchSetId": 6
@@ -323,6 +611,24 @@
       "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c811cc31_ecf7982f",
+        "filename": "wassh/test.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe708400_771b1b9b",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -343,6 +649,24 @@
     },
     {
       "key": {
+        "uuid": "ccd6e3f1_97cb5a90",
+        "filename": "wassh/test.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "489d133c_2f3d49f0",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "149e5eb6_37763d98",
         "filename": "wassh/test.js",
         "patchSetId": 6
@@ -357,6 +681,24 @@
       "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c0ec0fd_2fc72f7f",
+        "filename": "wassh/test.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "149e5eb6_37763d98",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -377,6 +719,24 @@
     },
     {
       "key": {
+        "uuid": "6d012ddf_f02beabb",
+        "filename": "wassh/test.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad42de56_60f37156",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f977576a_7cca3e5e",
         "filename": "wassh/wasi/errno.js",
         "patchSetId": 6
@@ -391,6 +751,24 @@
       "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8bde126_360109f3",
+        "filename": "wassh/wasi/errno.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Absolutely - changed to use ENOSYS.",
+      "parentUuid": "f977576a_7cca3e5e",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -411,6 +789,24 @@
     },
     {
       "key": {
+        "uuid": "bac6be28_926be1c0",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdad643a_5272f724",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a5f02ce_5466797e",
         "filename": "wassh/wassh_wasi_runtime.js",
         "patchSetId": 6
@@ -425,6 +821,24 @@
       "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9042cf8f_1218ebaa",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a5f02ce_5466797e",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -445,6 +859,24 @@
     },
     {
       "key": {
+        "uuid": "cdb06222_0be51983",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f3339b3_f639563b",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cb7e0d3_5688cfd0",
         "filename": "wassh/wassh_wasi_runtime.js",
         "patchSetId": 6
@@ -459,6 +891,24 @@
       "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c57abb9_3180853c",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cb7e0d3_5688cfd0",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -479,6 +929,24 @@
     },
     {
       "key": {
+        "uuid": "038a5df2_b8fb34e9",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "argh! nobody is immune",
+      "parentUuid": "c21671f0_89e15e2f",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bed615b_6a5d33fa",
         "filename": "wassh/wassh_wasi_runtime.js",
         "patchSetId": 6
@@ -496,6 +964,24 @@
     },
     {
       "key": {
+        "uuid": "3fd3a523_0eacc88c",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bed615b_6a5d33fa",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8dec706_445258ae",
         "filename": "wassh/wassh_wasi_runtime.js",
         "patchSetId": 6
@@ -510,6 +996,24 @@
       "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bde3e924_fd1dea01",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8dec706_445258ae",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -565,6 +1069,24 @@
     },
     {
       "key": {
+        "uuid": "3c91dee0_47d6b0f7",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a6911e0_0cb9fd2b",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd177ff0_77f23ada",
         "filename": "wassh/wassh_wasi_runtime.js",
         "patchSetId": 6
@@ -579,6 +1101,24 @@
       "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbc9ae14_7b9baf21",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd177ff0_77f23ada",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -599,6 +1139,24 @@
     },
     {
       "key": {
+        "uuid": "b84d3911_72013993",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78f62a5b_0257de75",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8c5b5ac_0d20b4c2",
         "filename": "wassh/wassh_wasi_runtime.js",
         "patchSetId": 6
@@ -613,6 +1171,24 @@
       "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72bcee6e_15b0b718",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8c5b5ac_0d20b4c2",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -633,6 +1209,24 @@
     },
     {
       "key": {
+        "uuid": "93e8c3f3_3afb266c",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38cc37a7_fee22005",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a34ab36e_7a9d86c0",
         "filename": "wassh/wassh_wasi_runtime.js",
         "patchSetId": 6
@@ -647,6 +1241,24 @@
       "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b1e8ddf_67b8c321",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T00:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a34ab36e_7a9d86c0",
+      "revId": "4ee647335185e3d5c71d542f2cc647b853389b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
