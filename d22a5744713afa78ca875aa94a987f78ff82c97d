@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de1c4960_f117f7c2",
+        "filename": "ssh_client/third_party/openssh-8.0/openssh-8.0p1-write-disconnect.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T03:46:12Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we explicitly check for a return value of SSH_ERR_CONN_CLOSED here? \n\nOtherwise we go fatal() in the case where some, but not all, data has been consumed by the write.",
+      "range": {
+        "startLine": 34,
+        "startChar": 13,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "d22a5744713afa78ca875aa94a987f78ff82c97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
