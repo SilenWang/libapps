@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c72f7959_348e95d7",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-30T04:13:19Z",
+      "side": 1,
+      "message": "i think this should use 4 space indent",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53fd8735_be4bcb7e",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-30T04:13:19Z",
+      "side": 1,
+      "message": "i think all the tools are smart enough to not need @class when it\u0027s named below",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e89a64a3_b95ea61b",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-30T04:13:19Z",
+      "side": 1,
+      "message": "i only found out this week (when i tried to use them in nassh/) that these are very new features:\n* https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Class_fields\n* https://github.com/tc39/proposal-class-fields\n* Chrome 72 / Firefox 69\n* it\u0027s not going to be in ES2020, and prob won\u0027t be in ES2021 (my guess)\n\nconsidering all the other tech that we\u0027re building on top of here in wassh, i\u0027m totally fine with requiring this bleeding edge feature.\n\nthe only reason i bring this up is because our tooling doesn\u0027t support it.  both eslint \u0026 closure-compiler complain about syntax errors.  eslint prob won\u0027t support it until it hits stage4 (i.e. it\u0027s merged) [1], and closure-compiler has been equally \"helpful\" about it [2].\n\nmy point being that i love this functionality, but i hate not having linter support.  i haven\u0027t found a solution that gets both :/.  maybe wassh/ will remain experimental (lacking in linter support) until class fields goes stage4 and the tools are updated ?\n\nwhich means many of the nits i pointed out before could have been caught by the tools.  you could try running `./libdot/bin/lint wassh/*.js` manually to see.\n\n[1] https://github.com/eslint/eslint/issues/4730\n[2] https://github.com/google/closure-compiler/issues/2731",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a038db3_ee772ab6",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-30T04:13:19Z",
+      "side": 1,
+      "message": "should be a blank line before @param block\n\ndrop the - delimiter",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79ce4a43_18d8ae58",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-30T04:13:19Z",
+      "side": 1,
+      "message": "i think all the tools are smart enough to not need @memberof when the func is in the class{} def",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d5ed5ef_2606f66b",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-30T04:13:19Z",
+      "side": 1,
+      "message": "if you wrote new Int32Array(shared_buffer, 0, 8) then you wouldn\u0027t need MIN_SIZE_BYTES or the if/throw above.  Int32Array would take care of that for us.",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13d164a5_45ef50bc",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-30T04:13:19Z",
+      "side": 1,
+      "message": "we only use @return\n\nalso |boolean|",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a84b3719_4a6846b2",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-30T04:13:19Z",
+      "side": 1,
+      "message": "\"Check\" and period at the end",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a9614fd_b83cec43",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-30T04:13:19Z",
+      "side": 1,
+      "message": "style guide says hanging indent is 4 spaces.  not sure what clang-format thinks it\u0027s doing here ...",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2189c2c5_6f7d827d",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-30T04:13:19Z",
+      "side": 1,
+      "message": "you could use this.UNLOCKED to get shorter code ... it\u0027ll help if you want to put all 4 args onto one line",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36e2963c_dcb4b125",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-30T04:13:19Z",
+      "side": 1,
+      "message": "we don\u0027t one-line code pretty much anywhere",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "186639bd_f6760b3a",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-30T04:13:19Z",
+      "side": 1,
+      "message": "camel case for the func name",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
