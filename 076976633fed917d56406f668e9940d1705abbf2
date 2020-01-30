@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dc6d8165_7b573dc8",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T07:12:47Z",
+      "side": 1,
+      "message": "I didn\u0027t think that\u0027s the case for top-level comments like @fileoverview. I\u0027m looking here : https://google.github.io/styleguide/jsguide.html#jsdoc-top-file-level-comments",
+      "parentUuid": "c72f7959_348e95d7",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "53fd8735_be4bcb7e",
         "filename": "wassh/syscall_lock.js",
         "patchSetId": 10
@@ -33,6 +51,24 @@
       "revId": "076976633fed917d56406f668e9940d1705abbf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bc0a969_333b71c0",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T07:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53fd8735_be4bcb7e",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "afa79260_9bd484e9",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T07:12:47Z",
+      "side": 1,
+      "message": "I\u0027ve removed the use of the static members in syscall_lock.js so that the linter can run. However, closure-compiler won\u0027t run because of use of \u0027import x as y\u0027 and \u0027export * as x\u0027 in wasi.js and other files.",
+      "parentUuid": "e89a64a3_b95ea61b",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a038db3_ee772ab6",
         "filename": "wassh/syscall_lock.js",
         "patchSetId": 10
@@ -67,6 +121,24 @@
       "revId": "076976633fed917d56406f668e9940d1705abbf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b45c962d_65287c70",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T07:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a038db3_ee772ab6",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "95679447_a65ac4e2",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T07:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79ce4a43_18d8ae58",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d5ed5ef_2606f66b",
         "filename": "wassh/syscall_lock.js",
         "patchSetId": 10
@@ -101,6 +191,24 @@
       "revId": "076976633fed917d56406f668e9940d1705abbf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f1ad0b6_7d7f5bdf",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T07:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d5ed5ef_2606f66b",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "35b569b5_ff234730",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T07:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13d164a5_45ef50bc",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a84b3719_4a6846b2",
         "filename": "wassh/syscall_lock.js",
         "patchSetId": 10
@@ -135,6 +261,24 @@
       "revId": "076976633fed917d56406f668e9940d1705abbf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e66280a_672d1e0a",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T07:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a84b3719_4a6846b2",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "f8ee76c3_4f38ab8c",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T07:12:47Z",
+      "side": 1,
+      "message": "I think it\u0027s the \u003d\u003d\u003d that throws off clang-format. The line is slightly shorter now because of other changes, and appears to be a bit more sanely formatted.",
+      "parentUuid": "8a9614fd_b83cec43",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2189c2c5_6f7d827d",
         "filename": "wassh/syscall_lock.js",
         "patchSetId": 10
@@ -169,6 +331,24 @@
       "revId": "076976633fed917d56406f668e9940d1705abbf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f88878d4_1fc7951b",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T07:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2189c2c5_6f7d827d",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "9da3816c_bd2882aa",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T07:12:47Z",
+      "side": 1,
+      "message": "So this is clang-format making a mess of things. I notice that this one-line style is explicitly allowed, in libapps/.clang-format I see:\n\nAllowShortFunctionsOnASingleLine: Inline\n\n\nI\u0027ll switch to the conventional google style for future invocations.",
+      "parentUuid": "36e2963c_dcb4b125",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "186639bd_f6760b3a",
         "filename": "wassh/syscall_lock.js",
         "patchSetId": 10
@@ -203,6 +401,24 @@
       "revId": "076976633fed917d56406f668e9940d1705abbf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7889af22_564c2679",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-01-30T07:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "186639bd_f6760b3a",
+      "revId": "076976633fed917d56406f668e9940d1705abbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
