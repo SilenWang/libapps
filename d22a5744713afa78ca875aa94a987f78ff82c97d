@@ -22,6 +22,30 @@
       "revId": "d22a5744713afa78ca875aa94a987f78ff82c97d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "849a41fb_8f76dd5c",
+        "filename": "ssh_client/third_party/openssh-8.0/openssh-8.0p1-write-disconnect.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-30T03:51:33Z",
+      "side": 1,
+      "message": "ssh_packet_write_poll isn\u0027t a direct passthru to write(), so forget about write() semantics/behavior.  check out ssh_packet_write_poll\u0027s implementation in packet.c instead.\n\nin the case of a short write, ssh_packet_write_poll will return 0.  i.e. if write() returns \u003e0 regardless of how many bytes were requested be written.",
+      "parentUuid": "de1c4960_f117f7c2",
+      "range": {
+        "startLine": 34,
+        "startChar": 13,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "d22a5744713afa78ca875aa94a987f78ff82c97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
