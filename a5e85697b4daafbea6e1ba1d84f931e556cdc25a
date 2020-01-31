@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0475d2c0_36e7f961",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-31T18:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22e8040a_a29e9713",
+      "range": {
+        "startLine": 349,
+        "startChar": 37,
+        "endLine": 349,
+        "endChar": 42
+      },
+      "revId": "a5e85697b4daafbea6e1ba1d84f931e556cdc25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a43459bf_ee3e02a7",
         "filename": "nassh/doc/relay-protocol.md",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "a5e85697b4daafbea6e1ba1d84f931e556cdc25a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "131a952a_d165c39f",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-31T18:20:35Z",
+      "side": 1,
+      "message": "i added a bit more color here to indicate servers may reject",
+      "parentUuid": "a43459bf_ee3e02a7",
+      "range": {
+        "startLine": 362,
+        "startChar": 27,
+        "endLine": 362,
+        "endChar": 33
+      },
+      "revId": "a5e85697b4daafbea6e1ba1d84f931e556cdc25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6974a3b4_e3680fcb",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-31T18:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bd1a60a_99ad37ac",
+      "range": {
+        "startLine": 382,
+        "startChar": 5,
+        "endLine": 382,
+        "endChar": 20
+      },
+      "revId": "a5e85697b4daafbea6e1ba1d84f931e556cdc25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b33daf8_8c885595",
         "filename": "nassh/js/nassh_relay_corpv4.js",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "a5e85697b4daafbea6e1ba1d84f931e556cdc25a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbc18efe_c4a9d7dd",
+        "filename": "nassh/js/nassh_relay_corpv4.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-31T18:20:35Z",
+      "side": 1,
+      "message": "that\u0027s to be expected.  this is set by the relay redirect file.  it\u0027s a bit of a hack, but a pre-existing one, so i\u0027m not going to improve it for the v4 proto :).\n\ni\u0027ll add a comment noting its source.",
+      "parentUuid": "9b33daf8_8c885595",
+      "range": {
+        "startLine": 119,
+        "startChar": 31,
+        "endLine": 119,
+        "endChar": 56
+      },
+      "revId": "a5e85697b4daafbea6e1ba1d84f931e556cdc25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "0b3d8eed_f5a94da0",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-31T18:20:35Z",
+      "side": 1,
+      "message": "originally i had this as a class that the ones below would extend, but i found using class fields isn\u0027t yet supported by closure linters, so i had to stop using it :(.  i\u0027ll rename the obj to merge Tag in.",
+      "parentUuid": "ba8f71b0_e7fdd05a",
+      "range": {
+        "startLine": 16,
+        "startChar": 25,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "a5e85697b4daafbea6e1ba1d84f931e556cdc25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53c44f97_4d263d30",
         "filename": "nassh/js/nassh_stream_relay_corpv4.js",
         "patchSetId": 6
@@ -137,6 +257,30 @@
       "revId": "a5e85697b4daafbea6e1ba1d84f931e556cdc25a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcfface2_e791ce34",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-31T18:20:35Z",
+      "side": 1,
+      "message": "it\u0027s packet-specific ... that it shows up more than once is a coincidence.  i\u0027ll add comments though whenever i use a bare number explaining what it means.\n\nthat\u0027s largely why i used classes here -- to try and encapsulate the marshalling \u0026 demarshalling of data in the packet to avoid the magic constants leaking outside.",
+      "parentUuid": "53c44f97_4d263d30",
+      "range": {
+        "startLine": 46,
+        "startChar": 52,
+        "endLine": 46,
+        "endChar": 53
+      },
+      "revId": "a5e85697b4daafbea6e1ba1d84f931e556cdc25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "1b1d203c_b427af08",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-31T18:20:35Z",
+      "side": 1,
+      "message": "it\u0027s 2 + 8 :)",
+      "parentUuid": "65edc565_8f24315e",
+      "range": {
+        "startLine": 99,
+        "startChar": 33,
+        "endLine": 99,
+        "endChar": 35
+      },
+      "revId": "a5e85697b4daafbea6e1ba1d84f931e556cdc25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e1264d8_bc41aae4",
         "filename": "nassh/js/nassh_stream_relay_corpv4.js",
         "patchSetId": 6
@@ -183,6 +351,30 @@
       "revId": "a5e85697b4daafbea6e1ba1d84f931e556cdc25a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b24513a_4facee62",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-01-31T18:20:35Z",
+      "side": 1,
+      "message": "tbh, i hadn\u0027t noticed either.  i was just grouping related things.  sometimes i guess it came out sorted ;).  def don\u0027t want it to be related to the template order though.",
+      "parentUuid": "4e1264d8_bc41aae4",
+      "range": {
+        "startLine": 250,
+        "startChar": 58,
+        "endLine": 256,
+        "endChar": 3
+      },
+      "revId": "a5e85697b4daafbea6e1ba1d84f931e556cdc25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
