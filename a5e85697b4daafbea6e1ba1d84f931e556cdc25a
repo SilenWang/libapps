@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22e8040a_a29e9713",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2020-01-31T17:23:30Z",
+      "side": 1,
+      "message": "Extra word?",
+      "range": {
+        "startLine": 349,
+        "startChar": 37,
+        "endLine": 349,
+        "endChar": 42
+      },
+      "revId": "a5e85697b4daafbea6e1ba1d84f931e556cdc25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a43459bf_ee3e02a7",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2020-01-31T17:23:30Z",
+      "side": 1,
+      "message": "Is this SHOULD? Could you switch this to active tense, to clarify whose responsibility or expectation this limit is?",
+      "range": {
+        "startLine": 362,
+        "startChar": 27,
+        "endLine": 362,
+        "endChar": 33
+      },
+      "revId": "a5e85697b4daafbea6e1ba1d84f931e556cdc25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bd1a60a_99ad37ac",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2020-01-31T17:23:30Z",
+      "side": 1,
+      "message": "Use the exact tag names, e.g. CONNECT_SUCCESS, so that the reference is clear? Esp. for DATA and ACK.",
+      "range": {
+        "startLine": 382,
+        "startChar": 5,
+        "endLine": 382,
+        "endChar": 20
+      },
+      "revId": "a5e85697b4daafbea6e1ba1d84f931e556cdc25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b33daf8_8c885595",
+        "filename": "nassh/js/nassh_relay_corpv4.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2020-01-31T17:23:30Z",
+      "side": 1,
+      "message": "Noticed that this isn\u0027t set in this file, in case that\u0027s a mistake.",
+      "range": {
+        "startLine": 119,
+        "startChar": 31,
+        "endLine": 119,
+        "endChar": 56
+      },
+      "revId": "a5e85697b4daafbea6e1ba1d84f931e556cdc25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba8f71b0_e7fdd05a",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2020-01-31T17:23:30Z",
+      "side": 1,
+      "message": "Maybe PacketTag or Tag, do distinguish from several *Packet classes below?",
+      "range": {
+        "startLine": 16,
+        "startChar": 25,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "a5e85697b4daafbea6e1ba1d84f931e556cdc25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53c44f97_4d263d30",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2020-01-31T17:23:30Z",
+      "side": 1,
+      "message": "The \u00276\u0027 is used in several places, and I\u0027n not able to guess what it means. Perhaps define a const?",
+      "range": {
+        "startLine": 46,
+        "startChar": 52,
+        "endLine": 46,
+        "endChar": 53
+      },
+      "revId": "a5e85697b4daafbea6e1ba1d84f931e556cdc25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65edc565_8f24315e",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2020-01-31T17:23:30Z",
+      "side": 1,
+      "message": "Is this \u00276 + 4\u0027?",
+      "range": {
+        "startLine": 99,
+        "startChar": 33,
+        "endLine": 99,
+        "endChar": 35
+      },
+      "revId": "a5e85697b4daafbea6e1ba1d84f931e556cdc25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e1264d8_bc41aae4",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2020-01-31T17:23:30Z",
+      "side": 1,
+      "message": "Template args in other instances were sorted alphabetically rather than by the order of occurrence in the template. If you don\u0027t mind, please pick one?",
+      "range": {
+        "startLine": 250,
+        "startChar": 58,
+        "endLine": 256,
+        "endChar": 3
+      },
+      "revId": "a5e85697b4daafbea6e1ba1d84f931e556cdc25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
