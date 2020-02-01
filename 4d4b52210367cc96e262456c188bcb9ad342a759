@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "faeef8ba_39431209",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-01T23:11:41Z",
+      "side": 1,
+      "message": "need to update |lock_index| to |lockIndex| everywhere",
+      "range": {
+        "startLine": 28,
+        "startChar": 21,
+        "endLine": 28,
+        "endChar": 31
+      },
+      "revId": "4d4b52210367cc96e262456c188bcb9ad342a759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70bba47b_b16d94c1",
+        "filename": "wassh/test.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-01T23:11:41Z",
+      "side": 1,
+      "message": "i don\u0027t think this needs {0} -- that\u0027s just setting buf[0] to 0 which gets clobbered below anyways",
+      "revId": "4d4b52210367cc96e262456c188bcb9ad342a759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "432e7197_1e3d734c",
+        "filename": "wassh/test.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-01T23:11:41Z",
+      "side": 1,
+      "message": "needs space before ( and {",
+      "revId": "4d4b52210367cc96e262456c188bcb9ad342a759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e7c60b5_63968c12",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-01T23:11:41Z",
+      "side": 1,
+      "message": "\"Post\" and period at the end",
+      "revId": "4d4b52210367cc96e262456c188bcb9ad342a759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d867f32f_1ecaf666",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-01T23:11:41Z",
+      "side": 1,
+      "message": "i think the old style was correct ?  did clang-format do this ?",
+      "revId": "4d4b52210367cc96e262456c188bcb9ad342a759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69bc24fd_36b2f967",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-01T23:11:41Z",
+      "side": 1,
+      "message": "i think you want:\n\n if (p isinstanceof TrackedMemoryRegion) {",
+      "revId": "4d4b52210367cc96e262456c188bcb9ad342a759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1e8c529_691f4455",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-01T23:11:41Z",
+      "side": 1,
+      "message": "this should be \u003d\u003d rather than \u003d\u003d\u003d\n\nwe want to test equality, not identity",
+      "revId": "4d4b52210367cc96e262456c188bcb9ad342a759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
