@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d483c19b_9f5e1fc7",
+        "filename": "wassh/syscall_lock.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-02-03T04:39:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faeef8ba_39431209",
+      "range": {
+        "startLine": 28,
+        "startChar": 21,
+        "endLine": 28,
+        "endChar": 31
+      },
+      "revId": "4d4b52210367cc96e262456c188bcb9ad342a759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70bba47b_b16d94c1",
         "filename": "wassh/test.c",
         "patchSetId": 12
@@ -39,6 +63,24 @@
       "revId": "4d4b52210367cc96e262456c188bcb9ad342a759",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a68d927_16d65b70",
+        "filename": "wassh/test.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-02-03T04:39:36Z",
+      "side": 1,
+      "message": "Agreed it\u0027s not necessary because the buffer is immediately filled. \n\nSmall nit - it\u0027s not just buf[0] that gets set to 0, it\u0027s the whole buffer. See https://en.cppreference.com/w/c/language/array_initialization \"Initialization from brace-enclosed lists\".",
+      "parentUuid": "70bba47b_b16d94c1",
+      "revId": "4d4b52210367cc96e262456c188bcb9ad342a759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "6382563c_92abaa7f",
+        "filename": "wassh/test.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-02-03T04:39:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "432e7197_1e3d734c",
+      "revId": "4d4b52210367cc96e262456c188bcb9ad342a759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e7c60b5_63968c12",
         "filename": "wassh/wassh_wasi_runtime.js",
         "patchSetId": 12
@@ -73,6 +133,24 @@
       "revId": "4d4b52210367cc96e262456c188bcb9ad342a759",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67608703_bafaa23e",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-02-03T04:39:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e7c60b5_63968c12",
+      "revId": "4d4b52210367cc96e262456c188bcb9ad342a759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "11224d3b_d08c88ed",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-02-03T04:39:36Z",
+      "side": 1,
+      "message": "Clang-format did indeed do this. I much prefer the original formatting, restored.",
+      "parentUuid": "d867f32f_1ecaf666",
+      "revId": "4d4b52210367cc96e262456c188bcb9ad342a759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69bc24fd_36b2f967",
         "filename": "wassh/wassh_wasi_runtime.js",
         "patchSetId": 12
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "47be6997_a2209107",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-02-03T04:39:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69bc24fd_36b2f967",
+      "revId": "4d4b52210367cc96e262456c188bcb9ad342a759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1e8c529_691f4455",
         "filename": "wassh/wassh_wasi_runtime.js",
         "patchSetId": 12
@@ -124,6 +238,24 @@
       "revId": "4d4b52210367cc96e262456c188bcb9ad342a759",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24d3b453_f0802e5d",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-02-03T04:39:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1e8c529_691f4455",
+      "revId": "4d4b52210367cc96e262456c188bcb9ad342a759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
