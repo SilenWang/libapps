@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80230a28_e0af52be",
+        "filename": "wassh/wassh_wasi_runtime.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-02-06T23:42:28Z",
+      "side": 1,
+      "message": "While we\u0027re at it - is it worth moving these constants out and giving them names? I can\u0027t really tell at first glance if the scaling for things like WASI.clock.MONOTONIC is correct, too many zeroes for me to parse.",
+      "range": {
+        "startLine": 414,
+        "startChar": 34,
+        "endLine": 414,
+        "endChar": 41
+      },
+      "revId": "2507b9f727206aa4103c287e271df544ec098f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
