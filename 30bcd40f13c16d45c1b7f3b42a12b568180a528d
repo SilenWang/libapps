@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9bd458e_7900a214",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2020-02-11T07:12:23Z",
+      "side": 1,
+      "message": "Can you add a test? Something like (idk if this works, just cutting out some legwork for you :) ):\n\n it(\u0027hides-transparency-when-disableTransparency-is-set\u0027, async function() {\n  assertTrue(this.el.shadowRoot.querySelector(\u0027saturation-lightness-picker\u0027));\n  assertTrue(this.el.shadowRoot.querySelector(\u0027hue-slider\u0027));\n  assertTrue(this.el.shadowRoot.querySelector(\u0027transparency-slider\u0027));\n\n  this.el.setAttribute(\u0027disableTransparency\u0027, true);\n  await el.updateComplete;\n\n  assertTrue(this.el.shadowRoot.querySelector(\u0027saturation-lightness-picker\u0027));\n  assertTrue(this.el.shadowRoot.querySelector(\u0027hue-slider\u0027));\n  assertFalse(this.el.shadowRoot.querySelector(\u0027transparency-slider\u0027));\n });",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 36
+      },
+      "revId": "30bcd40f13c16d45c1b7f3b42a12b568180a528d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
