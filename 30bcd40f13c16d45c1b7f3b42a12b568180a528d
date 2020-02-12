@@ -46,6 +46,30 @@
       "revId": "30bcd40f13c16d45c1b7f3b42a12b568180a528d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b4cd72a_1d83441d",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2020-02-12T04:21:21Z",
+      "side": 1,
+      "message": "You\u0027re welcome!\n\nJust wanted to reduce the friction 😊",
+      "parentUuid": "b67be938_361e4b00",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 36
+      },
+      "revId": "30bcd40f13c16d45c1b7f3b42a12b568180a528d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
