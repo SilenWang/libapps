@@ -22,6 +22,30 @@
       "revId": "bec218a5c7a107931e1d72b08d4d731604ea7c5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff7a1eac_237002d3",
+        "filename": "ssh_client/build.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-17T07:17:37Z",
+      "side": 1,
+      "message": "i prob should scale this back since NaCl makes multiple versions expensive.  i\u0027ll keep it at two active versions for now.",
+      "parentUuid": "c3079f02_bd5f218f",
+      "range": {
+        "startLine": 9,
+        "startChar": 23,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "bec218a5c7a107931e1d72b08d4d731604ea7c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
