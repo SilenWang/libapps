@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aa335d4_66889f80",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-02-17T04:44:45Z",
+      "side": 1,
+      "message": "Are the quotes really needed?",
+      "range": {
+        "startLine": 11,
+        "startChar": 41,
+        "endLine": 11,
+        "endChar": 57
+      },
+      "revId": "255d30c41fd8919f24af7f04f850f98c15961ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
