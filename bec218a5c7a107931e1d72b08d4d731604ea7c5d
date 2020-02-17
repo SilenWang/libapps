@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3079f02_bd5f218f",
+        "filename": "ssh_client/build.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-02-17T07:13:15Z",
+      "side": 1,
+      "message": "What\u0027s the \u0027exit criteria\u0027 for dropping an old version here? Do you normally maintain/ship 3 at a time?",
+      "range": {
+        "startLine": 9,
+        "startChar": 23,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "bec218a5c7a107931e1d72b08d4d731604ea7c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
