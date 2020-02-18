@@ -70,6 +70,30 @@
       "revId": "255d30c41fd8919f24af7f04f850f98c15961ead",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24555ec2_172324c3",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-02-18T06:39:32Z",
+      "side": 1,
+      "message": "Good catch! Quotes removed. There is a way to customize how the fonts dropdown shows the options, so we could strip the quotes, but I think it might not worth the extra complexity.",
+      "parentUuid": "dd89c1a7_561aec54",
+      "range": {
+        "startLine": 11,
+        "startChar": 41,
+        "endLine": 11,
+        "endChar": 57
+      },
+      "revId": "255d30c41fd8919f24af7f04f850f98c15961ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
