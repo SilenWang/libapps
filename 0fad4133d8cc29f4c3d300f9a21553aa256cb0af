@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ae8906e_457706c0",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-19T22:11:01Z",
+      "side": 1,
+      "message": "missing {} on these single if statements",
+      "revId": "0fad4133d8cc29f4c3d300f9a21553aa256cb0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efadc078_b7e88dde",
+        "filename": "hterm/js/hterm_keyboard_keymap_tests.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-19T22:11:01Z",
+      "side": 1,
+      "message": "add dangling ,",
+      "revId": "0fad4133d8cc29f4c3d300f9a21553aa256cb0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2fe96ee_d6615fc6",
+        "filename": "hterm/js/hterm_keyboard_keymap_tests.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-19T22:11:01Z",
+      "side": 1,
+      "message": "hmm i think you can use const here",
+      "revId": "0fad4133d8cc29f4c3d300f9a21553aa256cb0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfddfb7e_b78ef10b",
+        "filename": "hterm/js/hterm_keyboard_keymap_tests.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-19T22:11:01Z",
+      "side": 1,
+      "message": "use `` template strings to concat",
+      "revId": "0fad4133d8cc29f4c3d300f9a21553aa256cb0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efe199f4_42b2fbfe",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-19T22:11:01Z",
+      "side": 1,
+      "message": "this claims we autodetect, but i don\u0027t see any logic for that.  is this referring to the browser itself handling the autodetection by virtue of being a window/tab/fullscreen ?",
+      "revId": "0fad4133d8cc29f4c3d300f9a21553aa256cb0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
