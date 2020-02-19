@@ -530,6 +530,18 @@ hterm.Terminal.prototype.setProfile = function(profileId, opt_callback) {
       terminal.keyboard.passMetaV = v;
     },
 
+    'pass-ctrl-t': function(v) {
+      terminal.keyboard.passCtrlT = v;
+    },
+
+    'pass-ctrl-w': function(v) {
+      terminal.keyboard.passCtrlW = v;
+    },
+
+    'pass-ctrl-tab': function(v) {
+      terminal.keyboard.passCtrlTab = v;
+    },
+
     'receive-encoding': function(v) {
        if (!(/^(utf-8|raw)$/).test(v)) {
          console.warn('Invalid value for "receive-encoding": ' + v);

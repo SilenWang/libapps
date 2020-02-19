@@ -639,6 +639,69 @@ hterm.PreferenceManager.defaultPreferences = {
       `browser platform and window type.`
   ),
 
+  'pass-ctrl-n': hterm.PreferenceManager.definePref_(
+      'Pass Ctrl-N key behavior',
+      hterm.PreferenceManager.Categories.Keyboard,
+      false, 'bool',
+      `Whether Ctrl-N is passed to the browser.\n` +
+      `\n` +
+      `This is handy so that you don't lose Chrome's "new window" keyboard ` +
+      `accelerator, however it may be better to send this key to the host ` +
+      `so it can be used in vim or emacs.\n` +
+      `\n` +
+      `If true, Ctrl-N will be handled by the browser. If false, ` +
+      `Ctrl-N will be sent to the host. If null, autodetect based on ` +
+      `browser platform and window type.`
+  ),
+
+  'pass-ctrl-t': hterm.PreferenceManager.definePref_(
+      'Pass Ctrl-T key behavior',
+      hterm.PreferenceManager.Categories.Keyboard,
+      false, 'bool',
+      `Whether Ctrl-T is passed to the browser.\n` +
+      `\n` +
+      `This is handy when running hterm in a browser tab, so that you don't ` +
+      `lose Chrome's "new tab" keyboard accelerator. When not running ` +
+      `in a tab it's better to send this key to the host so it can be ` +
+      `used in vim or emacs.\n` +
+      `\n` +
+      `If true, Ctrl-T will be handled by the browser. If false, ` +
+      `Ctrl-T will be sent to the host. If null, autodetect based on ` +
+      `browser platform and window type.`
+  ),
+
+  'pass-ctrl-tab': hterm.PreferenceManager.definePref_(
+      'Pass Ctrl-Tab key behavior',
+      hterm.PreferenceManager.Categories.Keyboard,
+      false, 'bool',
+      `Whether Ctrl-Tab and Ctrl-Shift-Tab are passed to the browser.\n` +
+      `\n` +
+      `This is handy when running hterm in a browser tab, so that you don't ` +
+      `lose Chrome's "next/previous tab" keyboard accelerators. When not ` +
+      `running in a tab the Tab key is sent to the host without Ctrl or ` +
+      `Shift.\n` +
+      `\n` +
+      `If true, Ctrl-Tab and Ctrl-Shift-Tab will be handled by the browser. ` +
+      `If false, Tab will be sent to the host without Ctrl or Shift. ` +
+      `If null, autodetect based on browser platform and window type.`
+  ),
+
+  'pass-ctrl-w': hterm.PreferenceManager.definePref_(
+      'Pass Ctrl-W key behavior',
+      hterm.PreferenceManager.Categories.Keyboard,
+      false, 'bool',
+      `Whether Ctrl-W is passed to the browser.\n` +
+      `\n` +
+      `This is handy when running hterm in a browser tab, so that you don't ` +
+      `lose Chrome's "close tab" keyboard accelerator. When not running ` +
+      `in a tab it's better to send this key to the host so it can be ` +
+      `used in vim or emacs.\n` +
+      `\n` +
+      `If true, Ctrl-W will be handled by the browser. If false, ` +
+      `Ctrl-W will be sent to the host. If null, autodetect based on ` +
+      `browser platform and window type.`
+  ),
+
   'pass-meta-number': hterm.PreferenceManager.definePref_(
       'Pass Meta-1..9 key behavior',
       hterm.PreferenceManager.Categories.Keyboard,
