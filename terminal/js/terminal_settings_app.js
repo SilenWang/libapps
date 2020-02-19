@@ -9,7 +9,6 @@
  */
 
 import {css, html, LitElement} from './lit_element.js';
-import './terminal_settings_app.js';
 import './terminal_settings_category_selector.js';
 import './terminal_settings_checkbox.js';
 import './terminal_settings_colorpicker.js';
@@ -250,6 +249,26 @@ export class TerminalSettingsApp extends LitElement {
             <h3>${msg('HTERM_TITLE_PREF_KEYBOARD')}</h3>
 
             <ul class="section-body">
+              <li class="setting-container">
+                <h4>${msg('HTERM_NAME_PREF_PASS_CTRL_N')}</h4>
+                <terminal-settings-checkbox preference="pass-ctrl-n">
+                </terminal-settings-checkbox>
+              </li>
+              <li class="setting-container">
+                <h4>${msg('HTERM_NAME_PREF_PASS_CTRL_T')}</h4>
+                <terminal-settings-checkbox preference="pass-ctrl-t">
+                </terminal-settings-checkbox>
+              </li>
+              <li class="setting-container">
+                <h4>${msg('HTERM_NAME_PREF_PASS_CTRL_W')}</h4>
+                <terminal-settings-checkbox preference="pass-ctrl-w">
+                </terminal-settings-checkbox>
+              </li>
+              <li class="setting-container">
+                <h4>${msg('HTERM_NAME_PREF_PASS_CTRL_TAB')}</h4>
+                <terminal-settings-checkbox preference="pass-ctrl-tab">
+                </terminal-settings-checkbox>
+              </li>
               <li class="setting-container">
                 <h4>${msg('HTERM_NAME_PREF_CTRL_PLUS_MINUS_ZERO_ZOOM')}</h4>
                 <terminal-settings-checkbox
