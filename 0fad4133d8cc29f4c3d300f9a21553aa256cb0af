@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a6b21941_9bfe1e5f",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-02-19T23:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ae8906e_457706c0",
+      "revId": "0fad4133d8cc29f4c3d300f9a21553aa256cb0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efadc078_b7e88dde",
         "filename": "hterm/js/hterm_keyboard_keymap_tests.js",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "0fad4133d8cc29f4c3d300f9a21553aa256cb0af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19453a92_bbfec918",
+        "filename": "hterm/js/hterm_keyboard_keymap_tests.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-02-19T23:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efadc078_b7e88dde",
+      "revId": "0fad4133d8cc29f4c3d300f9a21553aa256cb0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "25aeef36_15e7170b",
+        "filename": "hterm/js/hterm_keyboard_keymap_tests.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-02-19T23:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2fe96ee_d6615fc6",
+      "revId": "0fad4133d8cc29f4c3d300f9a21553aa256cb0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfddfb7e_b78ef10b",
         "filename": "hterm/js/hterm_keyboard_keymap_tests.js",
         "patchSetId": 4
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "6d22b84f_ab14ff32",
+        "filename": "hterm/js/hterm_keyboard_keymap_tests.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-02-19T23:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfddfb7e_b78ef10b",
+      "revId": "0fad4133d8cc29f4c3d300f9a21553aa256cb0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efe199f4_42b2fbfe",
         "filename": "hterm/js/hterm_preference_manager.js",
         "patchSetId": 4
@@ -84,6 +156,24 @@
       "revId": "0fad4133d8cc29f4c3d300f9a21553aa256cb0af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e72edc56_33fb9759",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-02-19T23:04:58Z",
+      "side": 1,
+      "message": "I was copying text from the pass-ctrl-number pref without really thinking about it.  I\u0027ve removed the autodetect text here.",
+      "parentUuid": "efe199f4_42b2fbfe",
+      "revId": "0fad4133d8cc29f4c3d300f9a21553aa256cb0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
