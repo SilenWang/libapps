@@ -43,7 +43,6 @@ window.addEventListener('DOMContentLoaded', () => {
       element.setAttribute('slot', event.detail.slot);
       event.target.appendChild(element);
       window.term_ = terminal.init(element);
-      normalizePrefsInPlace(window.term_.getPrefs());
 
       // Add a listener to 'background-color' pref and set
       // <meta id='meta-theme-color' name='theme-color' content="#...">
@@ -51,6 +50,9 @@ window.addEventListener('DOMContentLoaded', () => {
       window.term_.getPrefs().addObserver('background-color', (color) => {
         document.getElementById('meta-theme-color')
             .setAttribute('content', /** @type {string} */(color));
+
+        // Delay normalizePrefsInPlace until prefs are loaded.
+        normalizePrefsInPlace(window.term_.getPrefs());
       });
     });
     customElements.define(Manager.is, Manager);
