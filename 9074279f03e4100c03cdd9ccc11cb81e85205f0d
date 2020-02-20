@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "724aaf6a_c865c6f0",
+        "filename": "terminal/js/terminal_common_tests.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-02-20T05:07:44Z",
+      "side": 1,
+      "message": "I think this needs a test for when background-color has format \u0027#101010\u0027",
+      "revId": "9074279f03e4100c03cdd9ccc11cb81e85205f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
