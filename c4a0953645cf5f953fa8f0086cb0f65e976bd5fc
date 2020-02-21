@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a0442f4_a7d395b3",
+        "filename": "terminal/js/terminal_main.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-02-21T02:26:53Z",
+      "side": 1,
+      "message": "This call is happening too soon.  Have you tested on chromeos-linux or on a device?  This keeps resetting any custom color back to default.  This call needs to move after terminal.init completes, and the terminal prefs are initialized (readStorage).",
+      "revId": "c4a0953645cf5f953fa8f0086cb0f65e976bd5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
