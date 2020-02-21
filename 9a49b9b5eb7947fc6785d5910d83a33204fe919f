@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3997f96d_f1c0f9a1",
+        "filename": "terminal/js/terminal_tests.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-02-21T06:30:41Z",
+      "side": 1,
+      "message": "The change here is because normlization in terminal.js put extra stuff in |settings|.",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 20
+      },
+      "revId": "9a49b9b5eb7947fc6785d5910d83a33204fe919f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
