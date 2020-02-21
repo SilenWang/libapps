@@ -49,9 +49,11 @@ terminal.msg = function(name, args) {
  * the Terminal command.
  *
  * @param {!Element} element The element that is to be decorated.
+ * @param {function()=} callback An optional callback to invoke when the
+ *     terminal is ready.
  * @return {!hterm.Terminal} The new hterm.Terminal instance.
  */
-terminal.init = function(element) {
+terminal.init = function(element, callback) {
   const params = new URLSearchParams(document.location.search);
   let term = new hterm.Terminal();
 
@@ -69,6 +71,8 @@ terminal.init = function(element) {
     term.command.keyboard_ = term.keyboard;
   };
   term.onTerminalReady = function() {
+    if (callback)
+      callback();
     if (window.chrome && chrome.accessibilityFeatures &&
         chrome.accessibilityFeatures.spokenFeedback) {
       chrome.accessibilityFeatures.spokenFeedback.onChange.addListener(
