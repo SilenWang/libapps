@@ -16,6 +16,24 @@
       "revId": "c4a0953645cf5f953fa8f0086cb0f65e976bd5fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29add7d5_36e64ba2",
+        "filename": "terminal/js/terminal_main.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-02-21T04:03:22Z",
+      "side": 1,
+      "message": "oops, thanks for finding this issue. I think onTerminalReady is the right place to do it. \n\nPotentially, we should let terminal.init() calls normalizePrefsInPlace() directly, but terminal.js is not allowed to import the function unless we make terminal.js a module.",
+      "parentUuid": "8a0442f4_a7d395b3",
+      "revId": "c4a0953645cf5f953fa8f0086cb0f65e976bd5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
