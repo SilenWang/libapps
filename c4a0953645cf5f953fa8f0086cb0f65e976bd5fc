@@ -34,6 +34,24 @@
       "revId": "c4a0953645cf5f953fa8f0086cb0f65e976bd5fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89d53bef_f4bec9aa",
+        "filename": "terminal/js/terminal_main.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-02-21T04:05:35Z",
+      "side": 1,
+      "message": "Yes, I looked at this yesterday and it is tricky.  The best solution I could find is to move this inside the getPrefs().addObserver at line 54.",
+      "parentUuid": "29add7d5_36e64ba2",
+      "revId": "c4a0953645cf5f953fa8f0086cb0f65e976bd5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
