@@ -52,6 +52,24 @@
       "revId": "c4a0953645cf5f953fa8f0086cb0f65e976bd5fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b705e224_83650e83",
+        "filename": "terminal/js/terminal_main.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-02-21T04:09:24Z",
+      "side": 1,
+      "message": "What about the solution in patch 3? I don\u0027t want to put it in the observer code, we want it to be called only at the beginning.",
+      "parentUuid": "89d53bef_f4bec9aa",
+      "revId": "c4a0953645cf5f953fa8f0086cb0f65e976bd5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
