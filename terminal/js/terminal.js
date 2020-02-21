@@ -2,9 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import {normalizePrefsInPlace} from './terminal_common.js';
 
-const terminal = {};
+export const terminal = {};
 
 /**
  * The Terminal command.
@@ -69,6 +69,7 @@ terminal.init = function(element) {
     term.command.keyboard_ = term.keyboard;
   };
   term.onTerminalReady = function() {
+    normalizePrefsInPlace(term.getPrefs());
     if (window.chrome && chrome.accessibilityFeatures &&
         chrome.accessibilityFeatures.spokenFeedback) {
       chrome.accessibilityFeatures.spokenFeedback.onChange.addListener(

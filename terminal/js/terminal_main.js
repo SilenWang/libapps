@@ -6,6 +6,7 @@
  * @fileoverview Initializes global state used in terminal.
  */
 
+import {terminal} from './terminal.js';
 import {TerminalDisplayManagerElement as Manager} from
     './terminal_display_manager.js';
 
@@ -41,7 +42,8 @@ window.addEventListener('DOMContentLoaded', () => {
       });
       element.setAttribute('slot', event.detail.slot);
       event.target.appendChild(element);
-      window.term_ = terminal.init(element);
+      window.term_ = terminal.init(element,
+          () => normalizePrefsInPlace(window.term_.getPrefs()));
 
       // Add a listener to 'background-color' pref and set
       // <meta id='meta-theme-color' name='theme-color' content="#...">
