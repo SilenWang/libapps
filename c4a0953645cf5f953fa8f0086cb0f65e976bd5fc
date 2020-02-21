@@ -70,6 +70,24 @@
       "revId": "c4a0953645cf5f953fa8f0086cb0f65e976bd5fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64fb8f2e_db9350eb",
+        "filename": "terminal/js/terminal_main.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-02-21T04:11:33Z",
+      "side": 1,
+      "message": "What do you think about doing that?  I can\u0027t really make up my mind.  I\u0027m trying to think what is the right code to be running in terminal_main.js, and what is the right code to run in terminal.js.\n\nThe point of terminal_main.js is to put anything that can\u0027t be easily unit-tested, such as chrome.terminalPrivate references.  This code is fine to run in any test env, so I feel like it should be set inside terminal.js, but as you mention we can\u0027t mix modules with terminal.js.  Do we need terminal_common to be a module?  Any other thoughts?",
+      "parentUuid": "89d53bef_f4bec9aa",
+      "revId": "c4a0953645cf5f953fa8f0086cb0f65e976bd5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
