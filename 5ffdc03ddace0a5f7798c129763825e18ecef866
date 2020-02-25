@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "50d5960d_500c5178",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-02-25T07:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11673b9b_cafdb101",
+      "range": {
+        "startLine": 459,
+        "startChar": 18,
+        "endLine": 459,
+        "endChar": 21
+      },
+      "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "618203bc_f2a72c96",
         "filename": "libdot/js/lib_colors.js",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20ba2b8a_c900acbc",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-02-25T07:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "618203bc_f2a72c96",
+      "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "f23cbba9_2841cdb5",
+        "filename": "libdot/js/lib_colors_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-02-25T07:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "469b9faa_9ce8f4ec",
+      "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f45534df_4cb744ca",
         "filename": "libdot/js/lib_colors_tests.js",
         "patchSetId": 1
@@ -73,6 +133,24 @@
       "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9218e299_09b8378e",
+        "filename": "libdot/js/lib_colors_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-02-25T07:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f45534df_4cb744ca",
+      "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "b002cec3_8fa99a39",
+        "filename": "libdot/js/lib_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-02-25T07:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0dfcd69_a7bb454f",
+      "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afa562a7_c5617693",
         "filename": "libdot/js/lib_preference_manager.js",
         "patchSetId": 1
@@ -107,6 +203,24 @@
       "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a3921a7_81aa6607",
+        "filename": "libdot/js/lib_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-02-25T07:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afa562a7_c5617693",
+      "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "a922fdf3_cd93a916",
+        "filename": "libdot/js/lib_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-02-25T07:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca531197_e49d8394",
+      "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a5efacc_baa8db2e",
         "filename": "terminal/js/terminal_common.js",
         "patchSetId": 1
@@ -141,6 +273,24 @@
       "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8444cdf_28defc65",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-02-25T07:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a5efacc_baa8db2e",
+      "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -161,6 +311,24 @@
     },
     {
       "key": {
+        "uuid": "a2d95109_1f34db59",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-02-25T07:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ddd6e54_34c6a708",
+      "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79b26574_89b72654",
         "filename": "terminal/js/terminal_common.js",
         "patchSetId": 1
@@ -178,6 +346,24 @@
     },
     {
       "key": {
+        "uuid": "af0dd51b_99c986e1",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-02-25T07:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79b26574_89b72654",
+      "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30352b0f_61b84bc6",
         "filename": "terminal/js/terminal_common.js",
         "patchSetId": 1
@@ -189,6 +375,24 @@
       "writtenOn": "2020-02-25T06:54:02Z",
       "side": 1,
       "message": "\u003d\u003d\u003d doesn\u0027t make sense.  \u003d\u003d should be sufficient.",
+      "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83d1d0fa_7108adf1",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-02-25T07:38:18Z",
+      "side": 1,
+      "message": "The style guide recommends to use \u003d\u003d\u003d\n\nhttps://google.github.io/styleguide/jsguide.html#features-equality-checks",
+      "parentUuid": "30352b0f_61b84bc6",
       "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
