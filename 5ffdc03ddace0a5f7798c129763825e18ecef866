@@ -1,0 +1,197 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11673b9b_cafdb101",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-25T06:54:02Z",
+      "side": 1,
+      "message": "\"CSS\"",
+      "range": {
+        "startLine": 459,
+        "startChar": 18,
+        "endLine": 459,
+        "endChar": 21
+      },
+      "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "618203bc_f2a72c96",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-25T06:54:02Z",
+      "side": 1,
+      "message": "add braces",
+      "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "469b9faa_9ce8f4ec",
+        "filename": "libdot/js/lib_colors_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-25T06:54:02Z",
+      "side": 1,
+      "message": "const",
+      "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f45534df_4cb744ca",
+        "filename": "libdot/js/lib_colors_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-25T06:54:02Z",
+      "side": 1,
+      "message": "const",
+      "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0dfcd69_a7bb454f",
+        "filename": "libdot/js/lib_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-25T06:54:02Z",
+      "side": 1,
+      "message": "const",
+      "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afa562a7_c5617693",
+        "filename": "libdot/js/lib_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-25T06:54:02Z",
+      "side": 1,
+      "message": "add braces",
+      "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca531197_e49d8394",
+        "filename": "libdot/js/lib_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-25T06:54:02Z",
+      "side": 1,
+      "message": "use `` template strings",
+      "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a5efacc_baa8db2e",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-25T06:54:02Z",
+      "side": 1,
+      "message": "indentation is off.  should be aligned to the [ above, or wrap all the entries.",
+      "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ddd6e54_34c6a708",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-25T06:54:02Z",
+      "side": 1,
+      "message": "should have proper docs on all new comment blocks",
+      "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79b26574_89b72654",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-25T06:54:02Z",
+      "side": 1,
+      "message": "const",
+      "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30352b0f_61b84bc6",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-25T06:54:02Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d doesn\u0027t make sense.  \u003d\u003d should be sufficient.",
+      "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
