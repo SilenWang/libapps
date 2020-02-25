@@ -396,6 +396,24 @@
       "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d655b75e_598a5090",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-02-25T21:43:07Z",
+      "side": 1,
+      "message": "hrm, the problem is that these aren\u0027t actually identity checks, they\u0027re strict equality (type \u0026 value) checks.  but i guess i\u0027m complaining about JS here which you can\u0027t do much about.\n\nfor example, in Python, there\u0027s a difference between strict checking \u0026 identity checking.  it is invalid to try and do identity checks with strings (`foo is \u0027blah\u0027`).",
+      "parentUuid": "83d1d0fa_7108adf1",
+      "revId": "5ffdc03ddace0a5f7798c129763825e18ecef866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
