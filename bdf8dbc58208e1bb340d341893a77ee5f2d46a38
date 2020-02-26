@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab785532_16d0abaf",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2020-02-26T00:00:28Z",
+      "side": 1,
+      "message": "nit: I\u0027d move some of this logic into a new method lib.PreferenceManager.prototype.getOrDefault(name) {...} to reduce duplication here and to increase readability",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "revId": "bdf8dbc58208e1bb340d341893a77ee5f2d46a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4c03351_55274ca3",
+        "filename": "terminal/js/terminal_settings_colorpicker_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2020-02-26T00:00:28Z",
+      "side": 1,
+      "message": "I am curious why you needed to change from using \u0027orange\u0027 to this hard coded value?",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "bdf8dbc58208e1bb340d341893a77ee5f2d46a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
