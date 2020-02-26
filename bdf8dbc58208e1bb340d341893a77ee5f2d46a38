@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "61ab16ac_fec92feb",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-02-26T00:23:54Z",
+      "side": 1,
+      "message": "I think the idea is good, but it is a bit complicated, we will need to let PreferenceManager know how to validate the values  (e.g. in this case the prefs will need to know a color value cannot be normalized is invalid and a default value need to be returned). I think it might be better to keep it simple for now.",
+      "parentUuid": "ab785532_16d0abaf",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "revId": "bdf8dbc58208e1bb340d341893a77ee5f2d46a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4c03351_55274ca3",
         "filename": "terminal/js/terminal_settings_colorpicker_tests.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "bdf8dbc58208e1bb340d341893a77ee5f2d46a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11027f8f_7c3ec502",
+        "filename": "terminal/js/terminal_settings_colorpicker_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-02-26T00:23:54Z",
+      "side": 1,
+      "message": "The reason is that the color picker does not expect a non-hsl color value in the prefs any more. And this is fine for the new code because the function `normalizePrefsInPlace()` will be called on page load to ensure hsl color (so users migrating from old terminal will not have problems), and the color picker will always update the pref with an hsl color.",
+      "parentUuid": "d4c03351_55274ca3",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "bdf8dbc58208e1bb340d341893a77ee5f2d46a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
