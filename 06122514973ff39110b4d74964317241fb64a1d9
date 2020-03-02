@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "42806860_26d31076",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2020-03-02T06:02:50Z",
+      "side": 1,
+      "message": "dialogs center automatically*",
+      "parentUuid": "08a9ff1b_4bd4d57f",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 22
+      },
+      "revId": "06122514973ff39110b4d74964317241fb64a1d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03de7981_a4d43c85",
         "filename": "terminal/js/terminal_settings_colorpicker.js",
         "patchSetId": 2
