@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c51170aa_7d8c169c",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-02T07:37:01Z",
+      "side": 1,
+      "message": "nit: something like \u0027dialog-content\u0027?",
+      "range": {
+        "startLine": 140,
+        "startChar": 19,
+        "endLine": 140,
+        "endChar": 33
+      },
+      "revId": "6a9f71bd4ecf36862b24bad8ca44b4e2c6c3cab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c614b3e5_caa0d823",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-02T07:37:01Z",
+      "side": 1,
+      "message": "nit: I think it should be called \"OnDialogClick_()\", and you can put a comment below to explain that we only close the dialog when the backdrop is clicked.",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 24
+      },
+      "revId": "6a9f71bd4ecf36862b24bad8ca44b4e2c6c3cab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
