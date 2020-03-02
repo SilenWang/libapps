@@ -33,6 +33,12 @@ export class TerminalSettingsColorpickerElement extends
         type: String,
         reflect: true,
       },
+      index: {
+        type: Number,
+      },
+      inputInDialog: {
+        type: Boolean,
+      },
       disableTransparency: {
         type: Boolean,
       },
@@ -59,7 +65,6 @@ export class TerminalSettingsColorpickerElement extends
           display: flex;
           flex-wrap: nowrap;
           justify-content: space-between;
-          min-width: 200px;
           padding: 4px;
         }
 
@@ -118,7 +123,7 @@ export class TerminalSettingsColorpickerElement extends
           padding: 30px;
         }
 
-        hue-slider, transparency-slider {
+        hue-slider, transparency-slider, dialog #hexinput {
           margin-top: 20px;
         }
     `;
@@ -126,15 +131,22 @@ export class TerminalSettingsColorpickerElement extends
 
   /** @override */
   render() {
+    const transparency = this.disableTransparency ? '' : html`
+        <transparency-slider hue="${this.hue_}"
+            @updated="${this.onTransparency_}"
+            transparency="${this.transparency_}">
+        </transparency-slider>`;
+    const input = html`
+        <input id="hexinput" type="text"
+            .value="${hslToHex(/** @type {string} */(this.value))}"
+            @blur="${this.onInputBlur_}"/>`;
     return html`
         <div id="smallview">
           <div id="swatch" @click="${this.onSwatchClick_}">
             <div id="swatchdisplay" style="background-color: ${this.value}">
             </div>
           </div>
-          <input id="hexinput" type="text"
-              .value="${hslToHex(/** @type {string} */(this.value))}"
-              @blur="${this.onInputBlur_}"/>
+          ${this.inputInDialog ? '' : input}
         </div>
         <dialog @click=${this.onDialogClick_}>
           <div id="dialog-content">
@@ -145,13 +157,8 @@ export class TerminalSettingsColorpickerElement extends
             </saturation-lightness-picker>
             <hue-slider hue="${this.hue_}" @updated="${this.onHue_}" >
             </hue-slider>
-            ${this.disableTransparency
-                ? ''
-                : html`<transparency-slider hue="${this.hue_}"
-                           @updated="${this.onTransparency_}"
-                           transparency="${this.transparency_}">
-                       </transparency-slider>`
-            }
+            ${transparency}
+            ${this.inputInDialog ? input : ''}
           </div>
         </dialog>
     `;
@@ -160,6 +167,16 @@ export class TerminalSettingsColorpickerElement extends
   constructor() {
     super();
 
+    /**
+     * Optional index can be used when multiple colorpickers are grouped
+     * together such as for ANSI colors.
+     *
+     * @type {?number}
+     */
+    this.index;
+    /** If true, hex input is shown in dialog rather than next to swatch. */
+    this.inputInDialog = false;
+    /** If true, transparency is not shown. */
     this.disableTransparency = false;
     /** @private {number} */
     this.hue_;
@@ -176,9 +193,7 @@ export class TerminalSettingsColorpickerElement extends
           this.lightness_, this.transparency_]));
   }
 
-  /**
-   * @override
-   */
+  /** @override */
   preferenceChanged_(value) {
     const hsl = lib.notNull(lib.colors.normalizeCSSToHSL(
         /** @type {string} */(value)));
@@ -240,9 +255,13 @@ export class TerminalSettingsColorpickerElement extends
 
   /** @param {!Event} event */
   onInputBlur_(event) {
+    const valueHex = hslToHex(/** @type {string} */(this.value));
+    if (event.target.value == valueHex) {
+      return;
+    }
     const hsl = lib.colors.normalizeCSSToHSL(event.target.value);
     if (!hsl) {
-      event.target.value = hslToHex(/** @type {string} */(this.value));
+      event.target.value = valueHex;
     } else {
       super.uiChanged_(hsl);
     }
