@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08a9ff1b_4bd4d57f",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2020-03-02T06:02:15Z",
+      "side": 1,
+      "message": "This is overridden by the top on line 117.\n\nAlso, why is it needed? dialog\u0027s center automatically.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 22
+      },
+      "revId": "06122514973ff39110b4d74964317241fb64a1d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03de7981_a4d43c85",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2020-03-02T06:02:15Z",
+      "side": 1,
+      "message": "nit: stray space",
+      "range": {
+        "startLine": 140,
+        "startChar": 40,
+        "endLine": 140,
+        "endChar": 41
+      },
+      "revId": "06122514973ff39110b4d74964317241fb64a1d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18dedbcc_db5c30b0",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2020-03-02T06:02:15Z",
+      "side": 1,
+      "message": "Also, is this used?",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 19
+      },
+      "revId": "06122514973ff39110b4d74964317241fb64a1d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f557aa7b_f51733ff",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2020-03-02T06:02:15Z",
+      "side": 1,
+      "message": "This seems weird, shouldn\u0027t it be \u003d false?",
+      "range": {
+        "startLine": 162,
+        "startChar": 16,
+        "endLine": 162,
+        "endChar": 18
+      },
+      "revId": "06122514973ff39110b4d74964317241fb64a1d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3da53c1d_0a42c4f2",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2020-03-02T06:02:15Z",
+      "side": 1,
+      "message": "Why can\u0027t the click handler just be on the \"dialog\" element?",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 65
+      },
+      "revId": "06122514973ff39110b4d74964317241fb64a1d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
