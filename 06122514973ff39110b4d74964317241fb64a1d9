@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d68785a4_8745fa04",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-02T06:30:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42806860_26d31076",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 22
+      },
+      "revId": "06122514973ff39110b4d74964317241fb64a1d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03de7981_a4d43c85",
         "filename": "terminal/js/terminal_settings_colorpicker.js",
         "patchSetId": 2
@@ -69,6 +93,30 @@
       "revId": "06122514973ff39110b4d74964317241fb64a1d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67138320_22636ebe",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-02T06:30:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03de7981_a4d43c85",
+      "range": {
+        "startLine": 140,
+        "startChar": 40,
+        "endLine": 140,
+        "endChar": 41
+      },
+      "revId": "06122514973ff39110b4d74964317241fb64a1d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +166,54 @@
     },
     {
       "key": {
+        "uuid": "ed76f1ef_2dc1cabc",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-02T06:30:00Z",
+      "side": 1,
+      "message": "no, thanks for catching",
+      "parentUuid": "18dedbcc_db5c30b0",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 19
+      },
+      "revId": "06122514973ff39110b4d74964317241fb64a1d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1125f200_450dab33",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-02T06:30:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f557aa7b_f51733ff",
+      "range": {
+        "startLine": 162,
+        "startChar": 16,
+        "endLine": 162,
+        "endChar": 18
+      },
+      "revId": "06122514973ff39110b4d74964317241fb64a1d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3da53c1d_0a42c4f2",
         "filename": "terminal/js/terminal_settings_colorpicker.js",
         "patchSetId": 2
@@ -138,6 +234,30 @@
       "revId": "06122514973ff39110b4d74964317241fb64a1d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f512a682_6f5698fb",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-02T06:30:00Z",
+      "side": 1,
+      "message": "I don\u0027t want to close the dialog if you click on the dialog padding.  But what I had wasn\u0027t working correctly.  Solved it now by putting an inner div with padding.",
+      "parentUuid": "3da53c1d_0a42c4f2",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 65
+      },
+      "revId": "06122514973ff39110b4d74964317241fb64a1d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
