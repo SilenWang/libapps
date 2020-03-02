@@ -33,9 +33,6 @@ export class TerminalSettingsColorpickerElement extends
         type: String,
         reflect: true,
       },
-      expanded: {
-        type: Boolean,
-      },
       disableTransparency: {
         type: Boolean,
       },
@@ -110,13 +107,18 @@ export class TerminalSettingsColorpickerElement extends
           width: 17ch;
         }
 
-        #largeview {
-          display: none;
-          padding: 4px;
+        dialog {
+          border: 0;
+          border-radius: 8px;
+          bottom: 50%;
+          box-shadow: 0 0 16px rgba(0, 0, 0, 0.12),
+                      0 16px 16px rgba(0, 0, 0, 0.24);
+          padding: 30px;
+          top: 50%;
         }
 
-        #largeview[aria-expanded="true"] {
-          display: block;
+        hue-slider, transparency-slider {
+          margin-top: 20px;
         }
     `;
   }
@@ -133,22 +135,23 @@ export class TerminalSettingsColorpickerElement extends
               .value="${hslToHex(/** @type {string} */(this.value))}"
               @blur="${this.onInputBlur_}"/>
         </div>
-        <div id="largeview" aria-expanded="${this.expanded}">
-          <saturation-lightness-picker @updated="${this.onSaturationLightness_}"
-              hue="${this.hue_}" saturation="${this.saturation_}"
-              lightness="${this.lightness_}">
-          </saturation-lightness-picker>
-          Hue
-          <hue-slider hue="${this.hue_}" @updated="${this.onHue_}">
-          </hue-slider>
-          ${this.disableTransparency
-              ? ''
-              : html`Transparency
-                     <transparency-slider hue="${this.hue_}"
-                         @updated="${this.onTransparency_}"
-                         transparency="${this.transparency_}">
-                     </transparency-slider>`
-          }
+        <div id="dialogview" @click=${this.onDialogBackdropClick_}>
+          <dialog>
+            <saturation-lightness-picker 
+                @updated="${this.onSaturationLightness_}"
+                hue="${this.hue_}" saturation="${this.saturation_}"
+                lightness="${this.lightness_}">
+            </saturation-lightness-picker>
+            <hue-slider hue="${this.hue_}" @updated="${this.onHue_}" >
+            </hue-slider>
+            ${this.disableTransparency
+                ? ''
+                : html`<transparency-slider hue="${this.hue_}"
+                           @updated="${this.onTransparency_}"
+                           transparency="${this.transparency_}">
+                       </transparency-slider>`
+            }
+          </dialog>
         </div>
     `;
   }
@@ -156,7 +159,7 @@ export class TerminalSettingsColorpickerElement extends
   constructor() {
     super();
 
-    this.expanded = false;
+    this.open = '';
     this.disableTransparency = false;
     /** @private {number} */
     this.hue_;
@@ -200,7 +203,16 @@ export class TerminalSettingsColorpickerElement extends
 
   /** @param {!Event} event */
   onSwatchClick_(event) {
-    this.expanded = !this.expanded;
+    this.shadowRoot.querySelector('dialog').showModal();
+  }
+
+  /** @param {!Event} event */
+  onDialogBackdropClick_(event) {
+    // We detect backdrop click events by listening on the outer
+    // #dialogview and detecting that target is the inner dialog.
+    if (event.target.tagName === 'DIALOG') {
+      this.shadowRoot.querySelector('dialog').close();
+    }
   }
 
   /** @param {!Event} event */
