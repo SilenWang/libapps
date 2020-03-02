@@ -15,62 +15,40 @@ export class TerminalSettingsElement extends LitElement {
   constructor() {
     super();
 
-    /**
-     * Optional preference value to bind this element to.  This element will be
-     * initialized with the existing pref value, and updated on any changes to
-     * the pref.  Updates to this element signalled by calling |uiUpdated_|
-     * will be written to the pref.
-     *
-     * @type {?string}
-     */
-    this.preference = null;
+    /** @type {string} */
+    this.preference;
     /** @protected {*} */
     this.value;
     this.boundPreferenceChanged_ = this.preferenceChanged_.bind(this);
   }
 
-  /**
-   * Initialize element from preference if set, else initialize with value.
-   *
-   * @override
-   */
+  /** @override */
   connectedCallback() {
     super.connectedCallback();
 
-    if (this.preference) {
-      this.preferenceChanged_(
-          window.preferenceManager.get(this.preference));
-      window.preferenceManager.addObserver(
-          this.preference,
-          this.boundPreferenceChanged_);
-    } else {
-      this.preferenceChanged_(this.value);
-    }
+    this.preferenceChanged_(
+        window.preferenceManager.get(this.preference));
+    window.preferenceManager.addObserver(
+        this.preference,
+        this.boundPreferenceChanged_);
   }
 
   /** @override */
   disconnectedCallback() {
     super.disconnectedCallback();
 
-    if (this.preference) {
-      window.preferenceManager.removeObserver(
-          this.preference,
-          this.boundPreferenceChanged_);
-    }
+    window.preferenceManager.removeObserver(
+        this.preference,
+        this.boundPreferenceChanged_);
   }
 
   /**
-   * Update preferences if preference is set, dispatch 'ui-changed' event.
-   *
    * @param {*} value
    * @protected
    */
   uiChanged_(value) {
     this.value = value;
-    if (this.preference) {
-      window.preferenceManager.set(this.preference, value);
-    }
-    this.dispatchEvent(new CustomEvent('ui-changed'));
+    window.preferenceManager.set(this.preference, value);
   }
 
   /**
