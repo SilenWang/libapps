@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d9d3a1de_82c74ed3",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-03T05:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c51170aa_7d8c169c",
+      "range": {
+        "startLine": 140,
+        "startChar": 19,
+        "endLine": 140,
+        "endChar": 33
+      },
+      "revId": "6a9f71bd4ecf36862b24bad8ca44b4e2c6c3cab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c614b3e5_caa0d823",
         "filename": "terminal/js/terminal_settings_colorpicker.js",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "6a9f71bd4ecf36862b24bad8ca44b4e2c6c3cab0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea4de5f3_423cdf64",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-03T05:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c614b3e5_caa0d823",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 24
+      },
+      "revId": "6a9f71bd4ecf36862b24bad8ca44b4e2c6c3cab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
