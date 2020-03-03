@@ -88,6 +88,30 @@
     },
     {
       "key": {
+        "uuid": "721295c2_aa7b1e45",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2020-03-03T08:14:57Z",
+      "side": 1,
+      "message": "Also if you do this, although it will work, please rename it to data-index (in html, element.dataset.index in js) per https://developer.mozilla.org/en-US/docs/Learn/HTML/Howto/Use_data_attributes",
+      "parentUuid": "61de1774_bb6fd812",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 8
+      },
+      "revId": "d2b7b70d7bc183d62c1952dcfb54e477fbbe1bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "01ea09e9_af519e59",
         "filename": "terminal/js/terminal_settings_colorpicker.js",
         "patchSetId": 3
