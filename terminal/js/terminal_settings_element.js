@@ -15,40 +15,62 @@ export class TerminalSettingsElement extends LitElement {
   constructor() {
     super();
 
-    /** @type {string} */
-    this.preference;
+    /**
+     * Optional preference value to bind this element to.  This element will be
+     * initialized with the existing pref value, and updated on any changes to
+     * the pref.  Updates to this element signalled by calling |uiUpdated_|
+     * will be written to the pref.
+     *
+     * @type {?string}
+     */
+    this.preference = null;
     /** @protected {*} */
     this.value;
     this.boundPreferenceChanged_ = this.preferenceChanged_.bind(this);
   }
 
-  /** @override */
+  /**
+   * Initialize element from preference if set, else initialize with value.
+   *
+   * @override
+   */
   connectedCallback() {
     super.connectedCallback();
 
-    this.preferenceChanged_(
-        window.preferenceManager.get(this.preference));
-    window.preferenceManager.addObserver(
-        this.preference,
-        this.boundPreferenceChanged_);
+    if (this.preference) {
+      this.preferenceChanged_(
+          window.preferenceManager.get(this.preference));
+      window.preferenceManager.addObserver(
+          this.preference,
+          this.boundPreferenceChanged_);
+    } else {
+      this.preferenceChanged_(this.value);
+    }
   }
 
   /** @override */
   disconnectedCallback() {
     super.disconnectedCallback();
 
-    window.preferenceManager.removeObserver(
-        this.preference,
-        this.boundPreferenceChanged_);
+    if (this.preference) {
+      window.preferenceManager.removeObserver(
+          this.preference,
+          this.boundPreferenceChanged_);
+    }
   }
 
   /**
+   * Update preferences if preference is set, dispatch 'ui-changed' event.
+   *
    * @param {*} value
    * @protected
    */
   uiChanged_(value) {
     this.value = value;
-    window.preferenceManager.set(this.preference, value);
+    if (this.preference) {
+      window.preferenceManager.set(this.preference, value);
+    }
+    this.dispatchEvent(new CustomEvent('ui-changed'));
   }
 
   /**
