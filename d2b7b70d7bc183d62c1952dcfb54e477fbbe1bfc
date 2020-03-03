@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4b62a10_b78a8a10",
+        "filename": "terminal/js/terminal_settings_ansi_colors.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2020-03-03T08:05:58Z",
+      "side": 1,
+      "message": "nit:\n\n const rows \u003d [\n  [0, 1, 2, 3, 4, 5, 6, 7],\n  [8, 9, 10, 11, 12, 13, 14, 15]\n ];",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 44
+      },
+      "revId": "d2b7b70d7bc183d62c1952dcfb54e477fbbe1bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21388156_e054c6ae",
+        "filename": "terminal/js/terminal_settings_ansi_colors.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2020-03-03T08:05:58Z",
+      "side": 1,
+      "message": "nit: dashed names are more conventional in html:\n\n input-in-dialog\n\nAnd I believe in the js attributes with dashes are mapped to camel case automatically, such that your js doesn\u0027t need to change.",
+      "range": {
+        "startLine": 51,
+        "startChar": 59,
+        "endLine": 51,
+        "endChar": 72
+      },
+      "revId": "d2b7b70d7bc183d62c1952dcfb54e477fbbe1bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92a4fd66_d71ca9a5",
+        "filename": "terminal/js/terminal_settings_ansi_colors_tests.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2020-03-03T08:05:58Z",
+      "side": 1,
+      "message": "Please add a test which asserts that changing one of the embeded terminal-settings-color-pickers updates |this.el.value|",
+      "revId": "d2b7b70d7bc183d62c1952dcfb54e477fbbe1bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61de1774_bb6fd812",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2020-03-03T08:05:58Z",
+      "side": 1,
+      "message": "You can add whatever properties you want to HTMLElements without needing to define them as properties.\n\nIt is very weird/confusing to define a property that isn\u0027t used within the elements definition, so I\u0027d just delete lines 36-38, and 170-176, and the rest of your code shouldn\u0027t need to change.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 8
+      },
+      "revId": "d2b7b70d7bc183d62c1952dcfb54e477fbbe1bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01ea09e9_af519e59",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2020-03-03T08:05:58Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be negated?",
+      "range": {
+        "startLine": 149,
+        "startChar": 12,
+        "endLine": 149,
+        "endChar": 30
+      },
+      "revId": "d2b7b70d7bc183d62c1952dcfb54e477fbbe1bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d10d1083_45c37555",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2020-03-03T08:05:58Z",
+      "side": 1,
+      "message": "As above, this shouldn\u0027t be required.",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 15
+      },
+      "revId": "d2b7b70d7bc183d62c1952dcfb54e477fbbe1bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe60d9bd_d3fcd819",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2020-03-03T08:05:58Z",
+      "side": 1,
+      "message": "nit: always prefer \u003d\u003d\u003d over \u003d\u003d",
+      "range": {
+        "startLine": 259,
+        "startChar": 27,
+        "endLine": 259,
+        "endChar": 29
+      },
+      "revId": "d2b7b70d7bc183d62c1952dcfb54e477fbbe1bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
