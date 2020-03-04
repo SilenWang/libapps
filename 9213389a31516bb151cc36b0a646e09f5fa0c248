@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68a4be3a_468dde63",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-04T23:42:04Z",
+      "side": 1,
+      "message": "to be clear, the current sup-ssh-relay just uses itself right ?  it\u0027s not directing people to other ones ?",
+      "revId": "9213389a31516bb151cc36b0a646e09f5fa0c248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d268188_39caa909",
+        "filename": "nassh/js/nassh_relay_corpv4.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-04T23:42:04Z",
+      "side": 1,
+      "message": "i\u0027m thinking we should change this.  lets delete relayHost/relayPort passing to the stream and use the relay that we\u0027re already passing in.",
+      "revId": "9213389a31516bb151cc36b0a646e09f5fa0c248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbc96867_cedb231a",
+        "filename": "nassh/js/nassh_relay_corpv4.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-04T23:42:04Z",
+      "side": 1,
+      "message": "we should delete this.relayServer and rename this.relayServerSocket over",
+      "revId": "9213389a31516bb151cc36b0a646e09f5fa0c248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
