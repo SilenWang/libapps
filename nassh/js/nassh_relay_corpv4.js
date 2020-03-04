@@ -23,6 +23,7 @@ nassh.Relay.Corpv4 = function(io, options, relayLocation, relayStorage) {
   this.proxyPort = options['--proxy-port'] || 443;
   this.useSecure = options['--use-ssl'];
   this.resumeConnection = !!options['--resume-connection'];
+  this.relayServerSocket = null;
   this.location = relayLocation;
   this.storage = relayStorage;
 };
@@ -43,7 +44,7 @@ nassh.Relay.Corpv4.prototype.cookieTemplate_ =
  * The pattern for the relay server's base url.
  */
 nassh.Relay.Corpv4.prototype.relayServerTemplate_ =
-    '%(protocol)://%(host):%(port)/';
+    '%(protocol)://%(host):%(port)';
 
 /**
  * Redirect to the relay lookup server to initialize the connection.
@@ -104,12 +105,6 @@ nassh.Relay.Corpv4.prototype.init = function() {
   if (relayHost) {
     const expectedResumePath = this.storage.getItem('googleRelay.resumePath');
     if (expectedResumePath == resumePath) {
-      this.relayServer = lib.f.replaceVars(
-          this.relayServerTemplate_, {
-            host: relayHost,
-            port: relayPort,
-            protocol: this.useSecure ? 'https' : 'http',
-          });
       this.relayServerSocket = lib.f.replaceVars(
           this.relayServerTemplate_, {
             host: relayHost,
@@ -127,7 +122,7 @@ nassh.Relay.Corpv4.prototype.init = function() {
       // wrong.
       console.warn(`Destination mismatch: ${expectedResumePath} != ` +
                    `${resumePath}`);
-      this.relayServer = null;
+      this.relayServerSocket = null;
     }
   }
 
@@ -135,8 +130,8 @@ nassh.Relay.Corpv4.prototype.init = function() {
   this.storage.removeItem('googleRelay.relayPort');
   this.storage.removeItem('googleRelay.resumePath');
 
-  if (this.relayServer) {
-    this.io.println(nassh.msg('FOUND_RELAY', [this.relayServer]));
+  if (this.relayServerSocket) {
+    this.io.println(nassh.msg('FOUND_RELAY', [this.relayServerSocket]));
     return true;
   }
 
@@ -159,9 +154,6 @@ nassh.Relay.Corpv4.prototype.openSocket = function(fd, host, port, streams,
   const settings = {
     io: this.io,
     relay: this.relayServerSocket,
-    relayHost: this.proxyHost,
-    relayPort: this.proxyPort,
-    useSecure: this.useSecure,
     resume: this.resumeConnection,
     host: host,
     port: port,
