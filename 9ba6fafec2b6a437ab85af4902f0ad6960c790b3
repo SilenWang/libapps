@@ -22,6 +22,30 @@
       "revId": "9ba6fafec2b6a437ab85af4902f0ad6960c790b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa48753b_1c48f7bc",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-04T23:27:34Z",
+      "side": 1,
+      "message": "It saves me having to cast at the callsites.",
+      "parentUuid": "d6096bd5_479323bf",
+      "range": {
+        "startLine": 16,
+        "startChar": 11,
+        "endLine": 16,
+        "endChar": 12
+      },
+      "revId": "9ba6fafec2b6a437ab85af4902f0ad6960c790b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
