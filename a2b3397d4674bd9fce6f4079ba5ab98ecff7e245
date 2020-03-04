@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "315b47ba_f7a8594d",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-04T23:36:44Z",
+      "side": 0,
+      "message": "We need to reset background color alpha. You can revert back to something like what we have before my hsl change (also for terminal_common_test.js) https://chromium-review.googlesource.com/c/apps/libapps/+/2071677/3/terminal/js/terminal_common.js\n\nBelow is optional because it is not very important and need some extra effort:\nI think we might not want to use normalizeCSS for hsl value so that to keep the state of the color pallete. Otherwise, if the user selected a black color in the color pallete, and then reopen the settings, the hue will be lost.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 78
+      },
+      "revId": "a2b3397d4674bd9fce6f4079ba5ab98ecff7e245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
