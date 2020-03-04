@@ -12,12 +12,6 @@ export const SUPPORTED_FONT_FAMILIES = ['Noto Sans Mono', 'Cousine'];
 export const SUPPORTED_FONT_SIZES = [6, 8, 10, 12, 14, 16, 18];
 export const DEFAULT_FONT_SIZE = 14;
 
-export const COLOR_PREFS = [
-    'foreground-color',
-    'cursor-color',
-    'background-color',
-];
-
 /**
  * Return a normalized font family.
  *
@@ -70,7 +64,4 @@ export function normalizePrefsInPlace(prefs) {
   if (!SUPPORTED_FONT_SIZES.includes(prefs.get('font-size'))) {
     prefs.set('font-size', DEFAULT_FONT_SIZE);
   }
-
-  COLOR_PREFS.forEach(
-      name => normlizeColorInPlace(prefs, name, name === 'background-color'));
 }
