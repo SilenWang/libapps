@@ -167,7 +167,7 @@ def copyfiles(tmpdir, extra_exclude=()):
                     shutil.copy(path, dst)
 
 
-def mkzip(manifest_name, stamps=()):
+def mkzip(manifest_name, stable, version_mangle=lambda x: x):
     """Build the nassh extension archive."""
     logging.info('Processing %s', manifest_name)
     manifest = os.path.join(nassh.DIR, manifest_name)
@@ -178,12 +178,12 @@ def mkzip(manifest_name, stamps=()):
     name = re.sub(r' \(tot\)', '', data['name'])
 
     version = data['version']
-    version = '.'.join([version] + list(stamps))
+    version = version_mangle(version)
     data['version'] = version
 
     basename = name.replace(' ', '')
 
-    if stamps:
+    if not stable:
         name += ' (dev)'
         basename += '-dev'
     else:
@@ -208,7 +208,7 @@ def mkzip(manifest_name, stamps=()):
     copyfiles(tmpdir)
     minify_translations(tmpdir)
 
-    if not stamps:
+    if stable:
         # Point the icons to the stable version.
         path = os.path.join(tmpdir, 'html', 'nassh.html')
         if os.path.exists(path):
@@ -325,11 +325,22 @@ def main(argv):
     stamps = get_stamp()
     if not opts.crosh_only:
         # Build the dev channel variants.
-        mkzip('manifest_ext.json', stamps)
-        mkzip('manifest_v1.5.json', stamps)
+        def _stamp_dev(version):
+            return '.'.join([version] + list(stamps))
+        mkzip('manifest_ext.json', False, _stamp_dev)
+        mkzip('manifest_v1.5.json', False, _stamp_dev)
         # Build the stable channel variants.
-        mkzip('manifest_ext.json')
-        mkzip('manifest_v1.5.json')
+        mkzip('manifest_ext.json', True)
+        mkzip('manifest_v1.5.json', True)
+        # Build the stable channel rollback variants.
+        def _rollback(version):
+            parts = list(int(x) for x in version.split('.'))
+            parts[-1] += 1
+            parts += [0, 1]
+            return '.'.join(str(x) for x in parts)
+        mkzip('manifest_ext.json', True, _rollback)
+        mkzip('manifest_v1.5.json', True, _rollback)
+
     # Never minify, maybe gzip.
     # TODO(crbug.com/1023866): Gzip off for now until chrome is ready.
     mkcrosh(False, False)
