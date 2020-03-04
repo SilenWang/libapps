@@ -23,6 +23,10 @@ nassh.Relay.Corpv4 = function(io, options, relayLocation, relayStorage) {
   this.proxyPort = options['--proxy-port'] || 443;
   this.useSecure = options['--use-ssl'];
   this.resumeConnection = !!options['--resume-connection'];
+  this.relayProtocol = this.useSecure ? 'wss' : 'ws';
+  this.relayHost = null;
+  this.relayPort = null;
+  this.relayServerString = null;
   this.location = relayLocation;
   this.storage = relayStorage;
 };
@@ -41,6 +45,9 @@ nassh.Relay.Corpv4.prototype.cookieTemplate_ =
 
 /**
  * The pattern for the relay server's base url.
+ *
+ * Note that this is only used for displaying the relay address to the user.
+ * (The protocol/host/port are passed separately to the stream implementation.)
  */
 nassh.Relay.Corpv4.prototype.relayServerTemplate_ =
     '%(protocol)://%(host):%(port)/';
@@ -97,24 +104,18 @@ nassh.Relay.Corpv4.prototype.init = function() {
 
   // This session storage item is created by /html/nassh_google_relay.html
   // if we succeed at finding a relay host.
-  const relayHost = this.storage.getItem('googleRelay.relayHost');
-  const relayPort = this.storage.getItem('googleRelay.relayPort') ||
-      this.proxyPort;
+  this.relayHost = this.storage.getItem('googleRelay.relayHost');
+  this.relayPort =
+      this.storage.getItem('googleRelay.relayPort') || this.proxyPort;
 
-  if (relayHost) {
+  if (this.relayHost) {
     const expectedResumePath = this.storage.getItem('googleRelay.resumePath');
     if (expectedResumePath == resumePath) {
-      this.relayServer = lib.f.replaceVars(
+      this.relayServerString = lib.f.replaceVars(
           this.relayServerTemplate_, {
-            host: relayHost,
-            port: relayPort,
-            protocol: this.useSecure ? 'https' : 'http',
-          });
-      this.relayServerSocket = lib.f.replaceVars(
-          this.relayServerTemplate_, {
-            host: relayHost,
-            port: relayPort,
-            protocol: this.useSecure ? 'wss' : 'ws',
+            host: this.relayHost,
+            port: this.relayPort,
+            protocol: this.relayProtocol,
           });
 
       // If we made it this far, we're probably not stuck in a redirect loop.
@@ -127,7 +128,7 @@ nassh.Relay.Corpv4.prototype.init = function() {
       // wrong.
       console.warn(`Destination mismatch: ${expectedResumePath} != ` +
                    `${resumePath}`);
-      this.relayServer = null;
+      this.relayServerString = null;
     }
   }
 
@@ -135,8 +136,8 @@ nassh.Relay.Corpv4.prototype.init = function() {
   this.storage.removeItem('googleRelay.relayPort');
   this.storage.removeItem('googleRelay.resumePath');
 
-  if (this.relayServer) {
-    this.io.println(nassh.msg('FOUND_RELAY', [this.relayServer]));
+  if (this.relayServerString) {
+    this.io.println(nassh.msg('FOUND_RELAY', [this.relayServerString]));
     return true;
   }
 
@@ -158,10 +159,9 @@ nassh.Relay.Corpv4.prototype.openSocket = function(fd, host, port, streams,
                                                    onOpen) {
   const settings = {
     io: this.io,
-    relay: this.relayServerSocket,
-    relayHost: this.proxyHost,
-    relayPort: this.proxyPort,
-    useSecure: this.useSecure,
+    relayProtocol: this.relayProtocol,
+    relayHost: this.relayHost,
+    relayPort: this.relayPort,
     resume: this.resumeConnection,
     host: host,
     port: port,

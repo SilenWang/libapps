@@ -129,6 +129,7 @@ nassh.Stream.RelayCorpv4WS = function(fd) {
 
   // The relay connection settings.
   this.io_ = null;
+  this.relayProtocol_ = null;
   this.relayHost_ = null;
   this.relayPort_ = null;
 
@@ -180,10 +181,9 @@ nassh.Stream.RelayCorpv4WS.constructor = nassh.Stream.RelayCorpv4WS;
 nassh.Stream.RelayCorpv4WS.prototype.asyncOpen =
     function(settings, onComplete) {
   this.io_ = settings.io;
-  this.relay_ = settings.relay;
+  this.relayProtocol_ = settings.relayProtocol;
   this.relayHost_ = settings.relayHost;
   this.relayPort_ = settings.relayPort;
-  this.useSecure_ = settings.useSecure;
   this.resume_ = settings.resume;
   this.host_ = settings.host;
   this.port_ = settings.port;
@@ -221,7 +221,7 @@ nassh.Stream.RelayCorpv4WS.prototype.connect_ = function() {
   const uri = lib.f.replaceVars(this.connectTemplate_, {
     host: this.host_,
     port: this.port_,
-    protocol: this.useSecure_ ? 'wss' : 'ws',
+    protocol: this.relayProtocol_,
     relayHost: this.relayHost_,
     relayPort: this.relayPort_,
   });
@@ -257,7 +257,7 @@ nassh.Stream.RelayCorpv4WS.prototype.reconnect_ = function() {
 
   const uri = lib.f.replaceVars(this.reconnectTemplate_, {
     ack: this.readCount_,
-    protocol: this.useSecure_ ? 'wss' : 'ws',
+    protocol: this.relayProtocol_,
     relayHost: this.relayHost_,
     relayPort: this.relayPort_,
     sid: this.sid_,
