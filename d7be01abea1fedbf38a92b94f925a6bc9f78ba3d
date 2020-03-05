@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4214b002_28abac24",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-05T04:45:40Z",
+      "side": 1,
+      "message": "Is this needed?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "d7be01abea1fedbf38a92b94f925a6bc9f78ba3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b3f82ce_c2907c2b",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-05T04:45:40Z",
+      "side": 1,
+      "message": "optional nit: I feel like this is not the right function to put it, but I guess it is convenient to do it here. Consider adding a todo comment to move it elsewhere.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 73
+      },
+      "revId": "d7be01abea1fedbf38a92b94f925a6bc9f78ba3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "962f4a0d_a8b7ede5",
+        "filename": "terminal/js/terminal_settings_ansi_colors_tests.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-05T04:45:40Z",
+      "side": 1,
+      "message": "Optional nit: I think it is clearer to just select on the \"data-index\" attribute. Same for the test below.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 79
+      },
+      "revId": "d7be01abea1fedbf38a92b94f925a6bc9f78ba3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fef3e67_ecf8eb44",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-05T04:45:40Z",
+      "side": 1,
+      "message": "I think you need to put `this.requestUpdate(\u0027value\u0027, oldVal);` (and `const oldValue \u003d this.value_` at the beginning) according to https://lit-element.polymer-project.org/guide/properties#accessors-custom\n\nI tested it and it was re-rendered as expected, but I suspect that the reason was that other props (e.g. hue_) got updated and triggered the re-rendering, and there would be edge cases which fail to trigger re-rendering.",
+      "range": {
+        "startLine": 220,
+        "startChar": 2,
+        "endLine": 220,
+        "endChar": 3
+      },
+      "revId": "d7be01abea1fedbf38a92b94f925a6bc9f78ba3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4558520a_3c4ec1f5",
+        "filename": "terminal/js/terminal_settings_colorpicker_tests.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-05T04:45:40Z",
+      "side": 1,
+      "message": "Optional: Consider testing \u003cterminal-colorpicker\u003e by itself.",
+      "range": {
+        "startLine": 9,
+        "startChar": 7,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "d7be01abea1fedbf38a92b94f925a6bc9f78ba3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
