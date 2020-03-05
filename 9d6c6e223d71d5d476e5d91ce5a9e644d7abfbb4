@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "084fdacc_ad9c6230",
+        "filename": "terminal/js/terminal_settings_ansi_colors.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-05T01:46:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bb86dda_9a3343d6",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 3
+      },
+      "revId": "9d6c6e223d71d5d476e5d91ce5a9e644d7abfbb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ccd1db0_d10aa825",
         "filename": "terminal/js/terminal_settings_colorpicker.js",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "9d6c6e223d71d5d476e5d91ce5a9e644d7abfbb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f472e413_105d265c",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-05T01:46:21Z",
+      "side": 1,
+      "message": "I was taking the advice from https://lit-element.polymer-project.org/guide/properties that it is required to set properties in the constructor, but on further reading, I think it is saying that one option is to init from ctor, another option is to use markup.  I will go with just markup.",
+      "parentUuid": "5ccd1db0_d10aa825",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 37
+      },
+      "revId": "9d6c6e223d71d5d476e5d91ce5a9e644d7abfbb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
