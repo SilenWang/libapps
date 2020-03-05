@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bbaee71c_0a3470a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1175069
+      },
+      "writtenOn": "2020-03-05T00:04:29Z",
+      "side": 1,
+      "message": "AFAIK Alexander Lent doesn\u0027t work at Google and thus won\u0027t know how sup-ssh-relay works.\n\nThe current sup-ssh-relay implementation puts the host:port string in the endpoint field of the json. The host is always sup-ssh-relay.corp.google.com currently.\nWe have been discussing making some relay changes that would start making the endpoint value dynamic in order to redirect people to relays that might work better for them.",
+      "parentUuid": "68a4be3a_468dde63",
+      "revId": "9213389a31516bb151cc36b0a646e09f5fa0c248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d268188_39caa909",
         "filename": "nassh/js/nassh_relay_corpv4.js",
         "patchSetId": 1
