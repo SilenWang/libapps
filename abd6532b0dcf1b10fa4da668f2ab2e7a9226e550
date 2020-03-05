@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca071a92_7dd04a4c",
+        "filename": "terminal/html/terminal.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-05T06:04:18Z",
+      "side": 1,
+      "message": "I think you also need to add `box-sizing: border-box;`",
+      "range": {
+        "startLine": 13,
+        "startChar": 21,
+        "endLine": 13,
+        "endChar": 22
+      },
+      "revId": "abd6532b0dcf1b10fa4da668f2ab2e7a9226e550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
