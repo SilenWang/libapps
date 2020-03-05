@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2796fab2_d9cbeb01",
+        "filename": "nassh/js/nassh_relay_corpv4.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-05T17:33:08Z",
+      "side": 0,
+      "message": "should rename relayServerSocket to just relayServer now\n\nthe server-vs-serversocket distinction was a copy\u0026paste from the google relay code which supports either XHR or WebSockets, so we needed two settings.",
+      "revId": "72795c0133b77beb94be531ccaaa0ed906f8692d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
