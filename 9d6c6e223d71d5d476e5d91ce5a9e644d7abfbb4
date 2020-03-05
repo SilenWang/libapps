@@ -93,6 +93,30 @@
       "revId": "9d6c6e223d71d5d476e5d91ce5a9e644d7abfbb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "783f6aa6_d1a02695",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-05T02:44:19Z",
+      "side": 1,
+      "message": "Actually linter complains if you refer to this without it at least being referenced, so I\u0027m putting it back.",
+      "parentUuid": "f472e413_105d265c",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 37
+      },
+      "revId": "9d6c6e223d71d5d476e5d91ce5a9e644d7abfbb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
