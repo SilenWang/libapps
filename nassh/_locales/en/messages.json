@@ -1811,6 +1811,10 @@
 		"description": "Label for the current terminal emulator profile name. Profiles are used to customize things like color and fonts.",
 		"message": "Current profile"
 	},
+	"TERMINAL_TITLE": {
+		"description": "Title for terminal window",
+		"message": "Terminal"
+	},
 	"TERMINAL_TITLE_PREF_APPEARANCE": {
 		"description": "Header for the terminal Appearance preference category (e.g. background, Text and cursor appearance). Shown in a navigation sidebar.",
 		"message": "Appearance"
