@@ -59,16 +59,12 @@ terminal.init = function(element) {
   const params = new URLSearchParams(document.location.search);
   let term = new hterm.Terminal();
 
-  // If we want to execute something other than the default vmshell.
-  const commandName = params.get('command') || 'vmshell';
-  window.document.title = commandName;
-
   term.decorate(element);
   const runTerminal = function() {
     term.setCursorPosition(0, 0);
     term.setCursorVisible(true);
     term.runCommandClass(
-        terminal.Command, commandName, params.getAll('args[]'));
+        terminal.Command, 'vmshell', params.getAll('args[]'));
 
     term.command.keyboard_ = term.keyboard;
   };
@@ -167,8 +163,7 @@ terminal.Command.prototype.run = function() {
         this.io.terminal_.screenSize.height);
   };
 
-  chrome.terminalPrivate.openTerminalProcess(
-      this.commandName, this.argv_.args, pidInit);
+  chrome.terminalPrivate.openVmshellProcess(this.argv_.args, pidInit);
 };
 
 /**
