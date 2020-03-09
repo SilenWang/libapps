@@ -268,12 +268,10 @@ chrome.terminalPrivate.onProcessOutput;
 chrome.terminalPrivate.onSettingsChanged;
 
 /**
- * @param {string} commandName
  * @param {!Array<string>} argv
  * @param {function(string)} callback
  */
-chrome.terminalPrivate.openTerminalProcess = function(
-    commandName, argv, callback) {};
+chrome.terminalPrivate.openVmshellProcess = function(argv, callback) {};
 
 /**
  * @param {string} id

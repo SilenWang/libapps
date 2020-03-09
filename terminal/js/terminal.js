@@ -59,9 +59,8 @@ terminal.init = function(element) {
   const params = new URLSearchParams(document.location.search);
   let term = new hterm.Terminal();
 
-  // If we want to execute something other than the default vmshell.
-  const commandName = params.get('command') || 'vmshell';
-  window.document.title = commandName;
+  const commandName = 'vmshell';
+  window.document.title = terminal.msg('TERMINAL_TITLE');
 
   term.decorate(element);
   const runTerminal = function() {
@@ -167,8 +166,7 @@ terminal.Command.prototype.run = function() {
         this.io.terminal_.screenSize.height);
   };
 
-  chrome.terminalPrivate.openTerminalProcess(
-      this.commandName, this.argv_.args, pidInit);
+  chrome.terminalPrivate.openVmshellProcess(this.argv_.args, pidInit);
 };
 
 /**
