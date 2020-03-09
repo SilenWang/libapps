@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1626c61e_6c63a813",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-09T07:33:57Z",
+      "side": 1,
+      "message": "user changes font",
+      "range": {
+        "startLine": 80,
+        "startChar": 16,
+        "endLine": 80,
+        "endChar": 33
+      },
+      "revId": "2de4cb53e14c58a1248d33273e77868aceb34250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d41eca7_8f61c2bd",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-09T07:33:57Z",
+      "side": 1,
+      "message": "/**\n * The value of an entry is true if it is a web font from fonts.google.com\n * otherwise it is a local font.\n *\n * @param {!Map\u003cstring, boolean\u003e}\n */",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 32
+      },
+      "revId": "2de4cb53e14c58a1248d33273e77868aceb34250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fa0b543_b3ee24fe",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-09T07:33:57Z",
+      "side": 1,
+      "message": "Should this be \u0027loadWebFont\u0027?\n\nI\u0027m not used to functions starting with a capital letter unless they are being used as a class.  I\u0027m not sure if the style guide gives us specific guidance.",
+      "range": {
+        "startLine": 101,
+        "startChar": 16,
+        "endLine": 101,
+        "endChar": 27
+      },
+      "revId": "2de4cb53e14c58a1248d33273e77868aceb34250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bf7f9ad_6423ac42",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-09T07:33:57Z",
+      "side": 1,
+      "message": "The linter probably wont allow this longer than 80 chars.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 105
+      },
+      "revId": "2de4cb53e14c58a1248d33273e77868aceb34250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
