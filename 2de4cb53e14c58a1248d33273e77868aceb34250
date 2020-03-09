@@ -48,6 +48,40 @@
     },
     {
       "key": {
+        "uuid": "13113e69_cb14cc95",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-09T17:02:12Z",
+      "side": 1,
+      "message": "there should a comment here that order matters as it\u0027s used in the UI",
+      "revId": "2de4cb53e14c58a1248d33273e77868aceb34250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b981d7a_8b467e2d",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-09T17:02:12Z",
+      "side": 1,
+      "message": "[ hanging indent is 2 spaces, not 4",
+      "revId": "2de4cb53e14c58a1248d33273e77868aceb34250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1fa0b543_b3ee24fe",
         "filename": "terminal/js/terminal_common.js",
         "patchSetId": 3
@@ -71,6 +105,40 @@
     },
     {
       "key": {
+        "uuid": "ac292cf0_e6b47832",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-09T17:02:12Z",
+      "side": 1,
+      "message": "let-\u003econst",
+      "revId": "2de4cb53e14c58a1248d33273e77868aceb34250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a735e7f5_e7b4e80b",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-09T17:02:12Z",
+      "side": 1,
+      "message": "do not one-line if statements",
+      "revId": "2de4cb53e14c58a1248d33273e77868aceb34250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9bf7f9ad_6423ac42",
         "filename": "terminal/js/terminal_common.js",
         "patchSetId": 3
@@ -87,6 +155,53 @@
         "startChar": 0,
         "endLine": 115,
         "endChar": 105
+      },
+      "revId": "2de4cb53e14c58a1248d33273e77868aceb34250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1155042b_60ecb02b",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-09T17:02:12Z",
+      "side": 1,
+      "message": "even if linter allows it, we don\u0027t ;)",
+      "parentUuid": "9bf7f9ad_6423ac42",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 105
+      },
+      "revId": "2de4cb53e14c58a1248d33273e77868aceb34250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07cfc558_77819c32",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-09T17:02:12Z",
+      "side": 1,
+      "message": "use proper encoding logic rather than this ad-hoc thing.  i.e. use encodeURIComponent().",
+      "range": {
+        "startLine": 115,
+        "startChar": 60,
+        "endLine": 115,
+        "endChar": 78
       },
       "revId": "2de4cb53e14c58a1248d33273e77868aceb34250",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
