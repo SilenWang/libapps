@@ -74,17 +74,15 @@ terminal.init = function(element) {
   };
   term.onTerminalReady = function() {
     normalizePrefsInPlace(term.getPrefs());
-    if (window.chrome && chrome.accessibilityFeatures &&
-        chrome.accessibilityFeatures.spokenFeedback) {
-      chrome.accessibilityFeatures.spokenFeedback.onChange.addListener(
-          (details) => term.setAccessibilityEnabled(details.value));
-      chrome.accessibilityFeatures.spokenFeedback.get({}, (details) => {
-        term.setAccessibilityEnabled(details.value);
-        runTerminal();
-      });
-    } else {
-      runTerminal();
+
+    if (chrome.terminalPrivate && chrome.terminalPrivate.getA11yStatus) {
+      const setAccessibilityEnabled = term.setAccessibilityEnabled.bind(term);
+      chrome.terminalPrivate.onA11yStatusChanged.addListener(
+          setAccessibilityEnabled);
+      chrome.terminalPrivate.getA11yStatus(setAccessibilityEnabled);
     }
+
+    runTerminal();
   };
 
   term.contextMenu.setItems([
