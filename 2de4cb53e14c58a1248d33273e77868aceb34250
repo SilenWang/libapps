@@ -398,6 +398,30 @@
       "revId": "2de4cb53e14c58a1248d33273e77868aceb34250",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c1ee9b9_4169de36",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-10T04:26:01Z",
+      "side": 1,
+      "message": "+ and %20 are equivalent\n\nhttps://en.wikipedia.org/wiki/Percent-encoding#The_application/x-www-form-urlencoded_type\nhttp://stackoverflow.com/q/1634271\n\njust use the standard url encoding logic",
+      "parentUuid": "9dce8c24_ee81d0b1",
+      "range": {
+        "startLine": 115,
+        "startChar": 60,
+        "endLine": 115,
+        "endChar": 78
+      },
+      "revId": "2de4cb53e14c58a1248d33273e77868aceb34250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
