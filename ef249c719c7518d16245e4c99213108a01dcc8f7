@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd4e7d9f_36988212",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-10T00:37:14Z",
+      "side": 1,
+      "message": "we should keep a description on this\n\nalso looks like we\u0027d apply this fix to all the binds in this file",
+      "revId": "ef249c719c7518d16245e4c99213108a01dcc8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
