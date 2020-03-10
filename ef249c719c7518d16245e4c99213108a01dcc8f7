@@ -16,6 +16,24 @@
       "revId": "ef249c719c7518d16245e4c99213108a01dcc8f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f094ee7_c2d802cd",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-10T03:06:03Z",
+      "side": 1,
+      "message": "Done for description.\n\nI don\u0027t really understand the other functions relating to cut and paste and selection to know how they would need to work, and I don\u0027t have a lot of time right now, so I\u0027m going to stick with just these changes for now.",
+      "parentUuid": "cd4e7d9f_36988212",
+      "revId": "ef249c719c7518d16245e4c99213108a01dcc8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
