@@ -267,6 +267,12 @@ chrome.terminalPrivate.onProcessOutput;
 /** @type {ChromeBaseEvent<function(!Object<string, *>)>} */
 chrome.terminalPrivate.onSettingsChanged;
 
+/** @param {function(boolean)} callback */
+chrome.terminalPrivate.getA11yStatus = function(callback) {};
+
+/** @type {ChromeBaseEvent<function(boolean)>} */
+chrome.terminalPrivate.onA11yStatusChanged;
+
 /**
  * @param {string} commandName
  * @param {!Array<string>} argv
