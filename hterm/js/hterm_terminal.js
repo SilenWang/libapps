@@ -3149,10 +3149,17 @@ hterm.Terminal.prototype.hideOverlay = function() {
 /**
  * Paste from the system clipboard to the terminal.
  *
- * @return {boolean}
+ * @return {?boolean} The return value is null unless nagivator.clipboard is not
+ *     available. In which case, a boolean is returned to indicate whether the
+ *     pasting in legacy mode is successful.
  */
 hterm.Terminal.prototype.paste = function() {
-  return hterm.pasteFromClipboard(this.document_);
+  if (navigator.clipboard) {
+    navigator.clipboard.readText().then(data => this.onPasteData_(data));
+    return null;
+  } else {
+    return hterm.legacyPasteFromClipboard(this.document_);
+  }
 };
 
 /**
@@ -3790,7 +3797,16 @@ hterm.Terminal.prototype.onScroll_ = function() {
  * @param {{text: string}} e The text of the paste event to handle.
  */
 hterm.Terminal.prototype.onPaste_ = function(e) {
-  var data = e.text.replace(/\n/mg, '\r');
+  this.onPasteData_(e.text);
+};
+
+/**
+ * Handle pasting data.
+ *
+ * @param {string} data The pasting data.
+ */
+hterm.Terminal.prototype.onPasteData_ = function(data) {
+  data = data.replace(/\n/mg, '\r');
   if (this.options_.bracketedPaste) {
     // We strip out most escape sequences as they can cause issues (like
     // inserting an \x1b[201~ midstream).  We pass through whitespace

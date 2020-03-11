@@ -284,7 +284,7 @@ hterm.copySelectionToClipboard = function(document, str) {
  * @param {!Document} document The document to paste into.
  * @return {boolean} True if the paste succeeded.
  */
-hterm.pasteFromClipboard = function(document) {
+hterm.legacyPasteFromClipboard = function(document) {
   try {
     return document.execCommand('paste');
   } catch (firefoxException) {
