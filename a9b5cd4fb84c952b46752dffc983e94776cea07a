@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "096b6b78_43cd3eb2",
+        "filename": "terminal/js/terminal_tests.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-11T00:50:30Z",
+      "side": 1,
+      "message": "I have to remove the \"this\" because the linter is not happy about my new tests.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "a9b5cd4fb84c952b46752dffc983e94776cea07a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

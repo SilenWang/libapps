@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "128f4abb_251838d2",
+        "filename": "libdot/externs/browser.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-11T00:50:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81263955_d619cfb8",
+      "revId": "8c02d1dd052b983e11cb5b88e0093b08ef14cc05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3131fcf3_ee3b9292",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "8c02d1dd052b983e11cb5b88e0093b08ef14cc05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14bfc9a6_15c1fc01",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-11T00:50:30Z",
+      "side": 1,
+      "message": "Agree that we can remove the checks. I kept them because the tests were not happy. I just learned tha we have a mock for this, so I just updated the mock and add tests.",
+      "parentUuid": "3131fcf3_ee3b9292",
+      "range": {
+        "startLine": 94,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 47
+      },
+      "revId": "8c02d1dd052b983e11cb5b88e0093b08ef14cc05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
