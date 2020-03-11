@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "b157ea7d_8d2404c7",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-11T08:56:22Z",
+      "side": 1,
+      "message": "Ahh, sorry. I meant the extra space after onOkClick_ (which is gone now) and that the ${msg(..)} is not on its own line.",
+      "parentUuid": "508adc18_d81f670b",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 41
+      },
+      "revId": "64df134e0cccd2a260108d53271ba0b7337f8501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc2d14d7_e000dfcd",
         "filename": "terminal/js/terminal_settings_colorpicker.js",
         "patchSetId": 4
@@ -234,6 +258,30 @@
       "revId": "64df134e0cccd2a260108d53271ba0b7337f8501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e3f8887_8c5d2a6c",
+        "filename": "terminal/js/terminal_settings_styles.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-11T08:56:22Z",
+      "side": 1,
+      "message": "Since custom css variables can penetrate through shadow dom, you still don\u0027t necessarily know where the css variables come from (a child element can get it from its parent even if itself has not import it), so I would say putting it in global space is cleaner. I will leave it up to you.",
+      "parentUuid": "1bf0dc16_4dc100ff",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 2
+      },
+      "revId": "64df134e0cccd2a260108d53271ba0b7337f8501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
