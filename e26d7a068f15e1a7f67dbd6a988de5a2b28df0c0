@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f17ea9b3_04580ca4",
+        "filename": "terminal/js/terminal_settings_styles.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-11T01:13:09Z",
+      "side": 1,
+      "message": "I think you should make the styled button a lit element. You can refer to cr-button https://osscs.corp.google.com/chromium/chromium/src/+/master:ui/webui/resources/cr_elements/cr_button/cr_button.js",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 3
+      },
+      "revId": "e26d7a068f15e1a7f67dbd6a988de5a2b28df0c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
