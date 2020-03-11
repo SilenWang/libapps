@@ -22,6 +22,30 @@
       "revId": "e26d7a068f15e1a7f67dbd6a988de5a2b28df0c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05c4d080_b39876bc",
+        "filename": "terminal/js/terminal_settings_styles.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-11T02:29:45Z",
+      "side": 1,
+      "message": "Julian, do you have any thoughts on creating a dedicated component vs using existing button element with custom shared CSS?",
+      "parentUuid": "f17ea9b3_04580ca4",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 3
+      },
+      "revId": "e26d7a068f15e1a7f67dbd6a988de5a2b28df0c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
