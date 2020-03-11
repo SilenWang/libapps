@@ -60,10 +60,12 @@ function MockTerminalPrivate() {
    */
   this.observers_ = {};
   this.onProcessOutput = new MockEvent();
+  this.onA11yStatusChanged = new MockEvent();
 
   /** @type {string} */
   this.openTerminalProcessId = '';
   this.croshSettings = {};
+  this.a11yStatus = false;
 }
 
 /**
@@ -243,6 +245,19 @@ MockTerminalPrivate.prototype.getCroshSettings = function(callback) {
   setTimeout(() => {
     callback(this.croshSettings);
     this.notifyObservers_('getCroshSettings', arguments);
+  }, 0);
+};
+
+/**
+ * Returns the current a11y status.
+ *
+ * @param {function(boolean)} callback Callback that will be called
+ *     with settings.
+ */
+MockTerminalPrivate.prototype.getA11yStatus = function(callback) {
+  setTimeout(() => {
+    callback(this.a11yStatus);
+    this.notifyObservers_('getA11yStatus', arguments);
   }, 0);
 };
 
