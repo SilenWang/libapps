@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3e36161_fec1504b",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-11T12:28:10Z",
+      "side": 1,
+      "message": "keep the old name and centralize the logic here, adjusting the API if necessary.  this is what we did in copySelectionToClipboard above.",
+      "revId": "cd8763e49efde3041da3cd8b46b68b00feceb80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
