@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5dad1032_917111ca",
+        "filename": "terminal/js/terminal_settings_button.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-11T08:04:05Z",
+      "side": 1,
+      "message": "do we need this when it is empty?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 3
+      },
+      "revId": "64df134e0cccd2a260108d53271ba0b7337f8501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ed3a31a_90c9ee7b",
+        "filename": "terminal/js/terminal_settings_button.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-11T08:04:05Z",
+      "side": 1,
+      "message": "optional: I think maybe you can directly use the values instead of creating new variables since each of them is used only once.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 44
+      },
+      "revId": "64df134e0cccd2a260108d53271ba0b7337f8501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecc2708e_2837fae1",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-11T08:04:05Z",
+      "side": 1,
+      "message": "nit: The formating does not look right\n\n\u003cterminal-settings-button class\u003d\"cancel\" @click\u003d${this.onCancelClick_}\u003e                                                                                                                                                                          \n  ${msg(\u0027CANCEL_BUTTON_LABEL\u0027)}                                                                                                                                                                                                                  \n\u003c/terminal-settings-button\u003e                                                                                                                                                                                                                      \n\u003cterminal-settings-button class\u003d\"action\" @click\u003d${this.onOkClick_}\u003e                                                                                                                                                                              \n  ${msg(\u0027OK_BUTTON_LABEL\u0027)}                                                                                                                                                                                                                      \n\u003c/terminal-settings-button\u003e",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 41
+      },
+      "revId": "64df134e0cccd2a260108d53271ba0b7337f8501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc2d14d7_e000dfcd",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-11T08:04:05Z",
+      "side": 1,
+      "message": "When there is no hex input in the dialog, the cancel button is focused by default. Do we want to focus OK instead?",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 56
+      },
+      "revId": "64df134e0cccd2a260108d53271ba0b7337f8501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba73dbf4_c7cc1672",
+        "filename": "terminal/js/terminal_settings_styles.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-11T08:04:05Z",
+      "side": 1,
+      "message": "Custom CSS variables can penetrate through shadow dom, so can we just set this on global level instead of requiring individual elements to import it? I think this is also how chrome webui uses shared_vars_css.html (https://osscs.corp.google.com/chromium/chromium/src/+/master:ui/webui/resources/cr_elements/shared_vars_css.html;l\u003d8?q\u003dshared_vars_css.html\u0026ss\u003dchromium)\n\nFor us we can just put the followings into terminal_settings.html. And we can put it into a css file in the future if need to share with terminal.html.\n\n\u003cstyle\u003e                                                                                                                                                                                                                                          \nhtml {                                                                                                                                                                                                                                           \n    --google-blue-600: rgb(26, 115, 232);                                                                                                                                                                                                        \n    --google-blue-600-rgb: 26, 115, 232;                                                                                                                                                                                                         \n    --google-blue-refresh-500-rgb: 66, 133, 244;                                                                                                                                                                                                 \n    --font: \u0027Roboto\u0027;                                                                                                                                                                                                                            \n}                                                                                                                                                                                                                                                \n\u003c/style\u003e",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 2
+      },
+      "revId": "64df134e0cccd2a260108d53271ba0b7337f8501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
