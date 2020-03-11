@@ -22,6 +22,47 @@
       "revId": "a9b5cd4fb84c952b46752dffc983e94776cea07a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faefc4af_02c9bd20",
+        "filename": "terminal/js/terminal_tests.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-11T01:44:36Z",
+      "side": 1,
+      "message": "if you use \u0027function\u0027 rather than fat arrow for the test, it will be ok.",
+      "parentUuid": "096b6b78_43cd3eb2",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "a9b5cd4fb84c952b46752dffc983e94776cea07a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e4e5dc0_3cafd2d2",
+        "filename": "terminal/js/terminal_tests.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-11T01:44:36Z",
+      "side": 1,
+      "message": "optional: My preference would be to have either 2 separate tests, or handle true and false within a single test.",
+      "revId": "a9b5cd4fb84c952b46752dffc983e94776cea07a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
