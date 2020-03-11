@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3d9085dc_6fa46fa9",
+        "filename": "terminal/js/terminal_settings_button.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-11T08:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dad1032_917111ca",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 3
+      },
+      "revId": "64df134e0cccd2a260108d53271ba0b7337f8501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ed3a31a_90c9ee7b",
         "filename": "terminal/js/terminal_settings_button.js",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "64df134e0cccd2a260108d53271ba0b7337f8501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db2a54ef_c6518485",
+        "filename": "terminal/js/terminal_settings_button.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-11T08:23:19Z",
+      "side": 1,
+      "message": "Fair point, but I\u0027ll keep it like this.  The direction that this is heading is to make it easy to switch between light and dark themes.",
+      "parentUuid": "7ed3a31a_90c9ee7b",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 44
+      },
+      "revId": "64df134e0cccd2a260108d53271ba0b7337f8501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "508adc18_d81f670b",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-11T08:23:19Z",
+      "side": 1,
+      "message": "Is this suggestion to put @click on the top line?  That would make the line longer than 80.\n\nI did notice though that I need to include double quotes on @click.",
+      "parentUuid": "ecc2708e_2837fae1",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 41
+      },
+      "revId": "64df134e0cccd2a260108d53271ba0b7337f8501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc2d14d7_e000dfcd",
         "filename": "terminal/js/terminal_settings_colorpicker.js",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "c9058c8a_4927c70f",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-11T08:23:19Z",
+      "side": 1,
+      "message": "not for now",
+      "parentUuid": "fc2d14d7_e000dfcd",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 56
+      },
+      "revId": "64df134e0cccd2a260108d53271ba0b7337f8501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba73dbf4_c7cc1672",
         "filename": "terminal/js/terminal_settings_styles.js",
         "patchSetId": 4
@@ -114,6 +210,30 @@
       "revId": "64df134e0cccd2a260108d53271ba0b7337f8501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bf0dc16_4dc100ff",
+        "filename": "terminal/js/terminal_settings_styles.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-11T08:23:19Z",
+      "side": 1,
+      "message": "I like how using lit css makes it explicit about what you are depending on.  It is easier to trace the code in terminal_settings_button.js to see exactly what it is picking up.",
+      "parentUuid": "ba73dbf4_c7cc1672",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 2
+      },
+      "revId": "64df134e0cccd2a260108d53271ba0b7337f8501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
