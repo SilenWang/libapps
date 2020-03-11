@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d4182db2_aad8b654",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-11T04:55:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c765973_1c3e627c",
+      "range": {
+        "startLine": 279,
+        "startChar": 8,
+        "endLine": 279,
+        "endChar": 29
+      },
+      "revId": "e26d7a068f15e1a7f67dbd6a988de5a2b28df0c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f17ea9b3_04580ca4",
         "filename": "terminal/js/terminal_settings_styles.js",
         "patchSetId": 2
@@ -93,6 +117,30 @@
       "revId": "e26d7a068f15e1a7f67dbd6a988de5a2b28df0c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a78b957_a3c50303",
+        "filename": "terminal/js/terminal_settings_styles.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-11T04:55:17Z",
+      "side": 1,
+      "message": "Create terminal-settings-button.  Currently it only has styling and I liked the lit shared styling approach, but I expect the element will get some behavior eventually such as ripple clicks.\n\nhttps://lit-element.polymer-project.org/guide/styles#sharing-styles",
+      "parentUuid": "639f0e1b_e425a7fa",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 3
+      },
+      "revId": "e26d7a068f15e1a7f67dbd6a988de5a2b28df0c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
