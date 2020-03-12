@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "015fb68f_dcb9ab68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-12T04:04:24Z",
+      "side": 1,
+      "message": "should make it clear that this is cosmetic only",
+      "revId": "a55abc36b55e376d28491cefeb0a66bc3ae9582c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0625ae98_46e7eb65",
+        "filename": "hterm/doc/ControlSequences.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-12T04:04:24Z",
+      "side": 1,
+      "message": "change this to Ctrl while you\u0027re here",
+      "revId": "a55abc36b55e376d28491cefeb0a66bc3ae9582c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "717e6ae6_a8e224ab",
+        "filename": "hterm/doc/KeyboardBindings.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-12T04:04:24Z",
+      "side": 1,
+      "message": "fix these to Ctrl while you\u0027re here",
+      "revId": "a55abc36b55e376d28491cefeb0a66bc3ae9582c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7db53b4_6d984bbf",
+        "filename": "hterm/doc/KeyboardBindings.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-12T04:04:24Z",
+      "side": 1,
+      "message": "use of + really makes it harder to read :p",
+      "revId": "a55abc36b55e376d28491cefeb0a66bc3ae9582c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60dda6e8_5a5773cc",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-12T04:04:24Z",
+      "side": 1,
+      "message": "you should update all the translations",
+      "revId": "a55abc36b55e376d28491cefeb0a66bc3ae9582c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd9d2cfe_2c58069b",
+        "filename": "nassh/doc/FAQ.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-12T04:04:24Z",
+      "side": 1,
+      "message": "this change is incorrect",
+      "revId": "a55abc36b55e376d28491cefeb0a66bc3ae9582c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
