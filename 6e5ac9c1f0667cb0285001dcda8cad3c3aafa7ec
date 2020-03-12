@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b32a640_1e274366",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-12T03:36:12Z",
+      "side": 1,
+      "message": "nit: should it be \u0027!\u0027?",
+      "range": {
+        "startLine": 192,
+        "startChar": 11,
+        "endLine": 192,
+        "endChar": 12
+      },
+      "revId": "6e5ac9c1f0667cb0285001dcda8cad3c3aafa7ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
