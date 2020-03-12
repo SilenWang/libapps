@@ -159,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "00063b86_ce31e21c",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-12T05:33:53Z",
+      "side": 1,
+      "message": "I\u0027ve created crrev.com/c/2099127 with just translations.",
+      "parentUuid": "833fd4c7_f2ac186d",
+      "revId": "a55abc36b55e376d28491cefeb0a66bc3ae9582c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd9d2cfe_2c58069b",
         "filename": "nassh/doc/FAQ.md",
         "patchSetId": 5
