@@ -177,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "14e7704b_718ec48f",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-12T07:11:47Z",
+      "side": 1,
+      "message": "considering our translations don\u0027t seem to have been updated in a while in TC, being a bit more proactive on our side seems prudent",
+      "parentUuid": "00063b86_ce31e21c",
+      "revId": "a55abc36b55e376d28491cefeb0a66bc3ae9582c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd9d2cfe_2c58069b",
         "filename": "nassh/doc/FAQ.md",
         "patchSetId": 5
