@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9def53f9_52aaaf67",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-12T04:16:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "015fb68f_dcb9ab68",
+      "revId": "a55abc36b55e376d28491cefeb0a66bc3ae9582c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0625ae98_46e7eb65",
         "filename": "hterm/doc/ControlSequences.md",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "375767d2_18182909",
+        "filename": "hterm/doc/ControlSequences.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-12T04:16:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0625ae98_46e7eb65",
+      "revId": "a55abc36b55e376d28491cefeb0a66bc3ae9582c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "717e6ae6_a8e224ab",
         "filename": "hterm/doc/KeyboardBindings.md",
         "patchSetId": 5
@@ -50,6 +86,24 @@
       "revId": "a55abc36b55e376d28491cefeb0a66bc3ae9582c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29517173_c264ba5f",
+        "filename": "hterm/doc/KeyboardBindings.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-12T04:16:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "717e6ae6_a8e224ab",
+      "revId": "a55abc36b55e376d28491cefeb0a66bc3ae9582c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "833fd4c7_f2ac186d",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-12T04:16:11Z",
+      "side": 1,
+      "message": "Are you sure?\n\nI was planning to submit the en language, wait for updates, then get new dumps.  If I edit translations in-place they will possibly be overwritten when I next take a dump.",
+      "parentUuid": "60dda6e8_5a5773cc",
+      "revId": "a55abc36b55e376d28491cefeb0a66bc3ae9582c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd9d2cfe_2c58069b",
         "filename": "nassh/doc/FAQ.md",
         "patchSetId": 5
@@ -101,6 +173,24 @@
       "revId": "a55abc36b55e376d28491cefeb0a66bc3ae9582c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ed566af_e2647db2",
+        "filename": "nassh/doc/FAQ.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-12T04:16:11Z",
+      "side": 1,
+      "message": "thanks for finding that",
+      "parentUuid": "bd9d2cfe_2c58069b",
+      "revId": "a55abc36b55e376d28491cefeb0a66bc3ae9582c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
