@@ -16,7 +16,7 @@
 * ssh_client: Fix hang in openssh with broken connections.
 * ssh_client: Have select return EBADFD with invalid fds.
 * app: Start encouraging people to move to the extension.
-* extension: Have Ctrl-Shift-N open connect dialog.
+* extension: Have Ctrl+Shift+N open connect dialog.
 * sshfe: Fix error after closure compilation change.
 * sshfe: Make connection parsing a little more robust.
 * ssh_client: wabt: Update to 1.0.13 release.
@@ -696,8 +696,8 @@
 * Update to hterm 1.61.  Fixes missing last line, and adds clickable URLs.
 * Include ssh man pages in html form for users to read.
 * Fix --proxy-port passing for Google relays.
-* Add Ctrl-Shift-P shortcut in crosh for opening preferences.
-* Drop blocking of Ctrl-Shift-N shortcut in crosh.
+* Add Ctrl+Shift+P shortcut in crosh for opening preferences.
+* Drop blocking of Ctrl+Shift+N shortcut in crosh.
 
 # 0.8.34.4, 2016-09-15, hterm 1.60.
 
@@ -879,16 +879,16 @@
 # 0.8.24.1, 2014-01-08, Update to libdot 1.5, hterm 1.25.
 
 * Update to libdot 1.5 for BlobBuilder fix.
-* Update to hterm 1.25 for Ctrl-V/Ctrl-Shift-V pref, DECSET 1002 fix.
+* Update to hterm 1.25 for Ctrl+V/Ctrl+Shift+V pref, DECSET 1002 fix.
 * Fix tristate fields in the options page.
 
 # 0.8.23.2, 2013-12-11, Fix cursor height regression.
 
 * Update to hterm 1.24, which has a fix for cursor height troubles.
 
-# 0.8.23.1, 2013-12-10, Crosh Ctrl-N fix.
+# 0.8.23.1, 2013-12-10, Crosh Ctrl+N fix.
 
-* Fix the Ctrl-N handler in crosh.js.
+* Fix the Ctrl+N handler in crosh.js.
 
 # 0.8.22.4, 2013-12-02, Relay fix.
 
@@ -965,7 +965,7 @@
 
 # 0.8.19.1, 2013-06-19, Update to hterm 1.9.
 
-* Include Shift-Tab fixes from hterm 1.9.
+* Include Shift+Tab fixes from hterm 1.9.
 
 # 0.8.19, 2013-06-19, Stable release of 0.8.18.5
 
@@ -1112,7 +1112,7 @@
   BUG=chromium-os:31840, Sub-pixel text positioning breaks cursor position
   calculations
 * Make connection dialog size a function of window size.
-* Explicitly specify the size of new windows open with Ctrl-Shift-N.
+* Explicitly specify the size of new windows open with Ctrl+Shift+N.
   BUG=chromium-os:38272 The second Secure Shell window is always very small
 
 * Add ability to register new init functions via lib.registerInit.  These
@@ -1150,19 +1150,19 @@
 
 * Convert UTF-8 strings to UTF-16 before copying to clipboard for OSC 52.
 
-# 0.8.9.1, 2012-12-12, Add Alt/Meta-0..9 handlers.
+# 0.8.9.1, 2012-12-12, Add Alt/Meta+0..9 handlers.
 
-* Add prefs to send Alt/Meta-1..9 to the host.  Preferences default to
+* Add prefs to send Alt/Meta+1..9 to the host.  Preferences default to
   autodetect based on OS platform and window type.
 
-# 0.8.9.0, 2012-12-12, Add Ctrl-Shift-K and Ctrl-1..9 handlers.
+# 0.8.9.0, 2012-12-12, Add Ctrl+Shift+K and Ctrl+1..9 handlers.
 
 * Add Terminal.prototype.wipe() method to clear primary screen, alternate
   screen, and scrollback buffer.
-* Map Ctrl-Shift-K to term_.wipe().
+* Map Ctrl+Shift+K to term_.wipe().
 * Detect the window type during hterm.init() so we can branch based on the
   open-as-window state.
-* Add prefs to send Ctrl-1..9 to the host.  Preferences default to
+* Add prefs to send Ctrl+1..9 to the host.  Preferences default to
   autodetect based on OS platform and window type.
 * Add "Pro Tip" about open-as-window for non-OS X users who are not opened
   in a dedicated app window.
@@ -1292,9 +1292,9 @@ BUG=chromium-os:34306, hterm shows wrong colors for bold colors 16 through 249
 * Changed hterm_keyboard.js to only add modifier munging to strings that
   came from the "default" action.  Other actions are assumed to already
   be appropriate for the in use modifier.
-* Make Alt-F1...F12 send F11-F22.  This similar to xterm with the "VT220
+* Make Alt+F1...F12 send F11-F22.  This similar to xterm with the "VT220
   Keyboard" option is enabled, except xterm uses Ctrl as the modifier.  We use
-  Alt because Ctrl-F1...F12 are not capturable on Chrome OS devices.
+  Alt because Ctrl+F1...F12 are not capturable on Chrome OS devices.
 
 BUG=chromium-os:30857, Shift+F6 doesn't work
 BUG=chromium-os:32608, Add extended function key (F13-24) support.
@@ -1341,7 +1341,7 @@ Internal bugs:
   selection was busted.  It didn't work if the selection involved styled
   text.
 * Clear location.hash when "(C)hoose another connection" is selected.
-* Allow Ctrl-W to close window at the reconnect prompt.
+* Allow Ctrl+W to close window at the reconnect prompt.
 * Show product name and version in the title by default.
 
 BUG=chromium-os:34003
@@ -1437,9 +1437,9 @@ BUG=30604, font face 'Lucida Console' Bold characters disabled
 * Various termios fixes for input and output transformation. Fixes
   drawing issue with some ncurses applications.
 
-# 0.8.2.2, 2012-08-10, Add Ctrl-Shift-N to open new instance.
+# 0.8.2.2, 2012-08-10, Add Ctrl+Shift+N to open new instance.
 
-* Make Ctrl-Shift-N/Meta-Shift-N keyboard combinations open a new window.
+* Make Ctrl+Shift+N/Meta+Shift+N keyboard combinations open a new window.
 
 # 0.8.2.1, 2012-08-10, VT mouse, copy/paste work, and bug fixes.
 
@@ -1450,7 +1450,7 @@ BUG=30604, font face 'Lucida Console' Bold characters disabled
 * Split hterm.js utility functions into lib.f.
 * Remove unused dialogs.js,css code.
 * Implement character set selection (SCS)
-* Pass Alt-*-Tab to the browser.
+* Pass Alt+*-Tab to the browser.
 * Fix bug which may abort connections with "Unknown error 4294967292".
 * Encode pasted text as UTF-8.
 * Properly encode and decode UTF-8, handling surrogate pairs and
@@ -1460,7 +1460,7 @@ BUG=30604, font face 'Lucida Console' Bold characters disabled
   on typical X11, on everywhere else (including Aura on X11).
 * Add ability to automatically copy the mouse selection to the keyboard.
   Preference 'copy-on-select' defaults to on.
-* Add ability to let Shift-Insert cause a clipboard paste.  Preference
+* Add ability to let Shift+Insert cause a clipboard paste.  Preference
   'shift-insert-paste' defaults to on.
 * Add partial OSC 52 support to allow the host to write to the system clipboard.
 * Fix extra-long line wrapping.
@@ -1714,7 +1714,7 @@ BUG=chromium-os:28050,chromium-os:25122
 * Fix crosh.html/js to work with CSP.
 
 BUG=chromium-os:29179
-TEST=Install on Chrome OS, press Ctrl-Alt-T.
+TEST=Install on Chrome OS, press Ctrl+Alt+T.
 
 # 0.7.7.0, 2012-04-08, rginda@chromium.org
 
@@ -1730,17 +1730,17 @@ BUG=chromium-os:29148
 
 # 0.7.6.5, 2012-04-06, rginda@chromium.org
 
-* Fix Ctrl-\.
+* Fix Ctrl+\.
 * Added keyboard related preferences, 'home-keys-scroll', 'page-keys-scroll',
   'meta-sends-escape', 'backspace-sends-backspace'.
 * Added altSendsEscape option to keyboard (and 'alt-sends-escape' pref).  The
   default for alt-is-meta is now false, while alt-sends-escape is true.  This
   lets Alt and Meta be distinct keys when possible (like on a Mac), while making
   Alt work "almost" like meta by default.
-* Added a little platform detection logic so we don't burn BOTH Alt-1..9 and
-  Meta-1..9 on every platform.
+* Added a little platform detection logic so we don't burn BOTH Alt+1..9 and
+  Meta+1..9 on every platform.
 * Fixed broken backspaceSendsBackspace behavior.
-* Fix Meta-Space to send ESC \x20 rather than ESC [.
+* Fix Meta+Space to send ESC \x20 rather than ESC [.
 * Fix character sizing issues, which solves the missing underscores in some
   fonts, and should solve partial/completely missing terminal row issues.
 * Add background-image pref, defaults to a mostly transparent gradient.
@@ -1789,7 +1789,7 @@ BUG=chromium-os:27950
 * Refactor and clean up of the relay server code.
 * Add backoff logic to relay server code.
 * Promote Terminal.showOverlay to Terminal.IO.showOverlay.
-* PASS on handling Meta-~, since on Mac Meta is Cmd and Cmd-~ is the 'switch
+* PASS on handling Meta+~, since on Mac Meta is Cmd and Cmd-~ is the 'switch
   between windows of this app' sequence.
 
 # 0.7.5.2, 2102-03-07, rginda@chromium.org
@@ -1845,9 +1845,9 @@ BUG=chromium-os:27950
 
 * Manifest files split into -dev and -stable versions.
 * Add an altIsMeta flag, on by default.
-* Treat Meta-C/Meta-Shift-V the same as Ctrl-C/Ctrl-Shift-V to
+* Treat Meta+C/Meta+Shift+V the same as Ctrl+C/Ctrl+Shift+V to
   make mac users happy.
-* Pass (Ctrl|Meta)-Shift-B bookmark bar key to browser.
+* Pass (Ctrl|Meta)-Shift+B bookmark bar key to browser.
 * Pass (Ctrl|Alt|Meta)-1/9 to the browser so as not to block
   tab switching.
 * Skip pro-tip if nassh started with a known location.
