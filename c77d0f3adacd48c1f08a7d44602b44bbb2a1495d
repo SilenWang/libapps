@@ -22,6 +22,30 @@
       "revId": "c77d0f3adacd48c1f08a7d44602b44bbb2a1495d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e365176_63c95b61",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-13T03:12:25Z",
+      "side": 0,
+      "message": "No, it is on be default already and we will leave it if someone has changed.",
+      "parentUuid": "bafaccce_37d3b9e0",
+      "range": {
+        "startLine": 421,
+        "startChar": 10,
+        "endLine": 424,
+        "endChar": 19
+      },
+      "revId": "c77d0f3adacd48c1f08a7d44602b44bbb2a1495d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
