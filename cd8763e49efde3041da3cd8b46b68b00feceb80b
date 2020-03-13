@@ -88,6 +88,24 @@
       "revId": "cd8763e49efde3041da3cd8b46b68b00feceb80b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f56829b6_eb9cb6e1",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-13T08:27:37Z",
+      "side": 1,
+      "message": "I don\u0027t think event handler works with async function",
+      "parentUuid": "16be82a3_b29cae66",
+      "revId": "cd8763e49efde3041da3cd8b46b68b00feceb80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
