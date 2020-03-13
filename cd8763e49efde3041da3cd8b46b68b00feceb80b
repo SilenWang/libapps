@@ -70,6 +70,24 @@
       "revId": "cd8763e49efde3041da3cd8b46b68b00feceb80b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16be82a3_b29cae66",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-13T05:48:07Z",
+      "side": 1,
+      "message": "we need to rework our keyboard handlers to be async and then this would work, but until then, this is OK",
+      "parentUuid": "a968a598_09e7d7b2",
+      "revId": "cd8763e49efde3041da3cd8b46b68b00feceb80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
