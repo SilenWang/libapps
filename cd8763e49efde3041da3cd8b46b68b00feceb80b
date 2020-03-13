@@ -52,6 +52,24 @@
       "revId": "cd8763e49efde3041da3cd8b46b68b00feceb80b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a968a598_09e7d7b2",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-13T03:55:26Z",
+      "side": 1,
+      "message": "The code here is merged into hterm.Terminal.paste(). I don\u0027t make paste() return a promise because hterm.Keyboard.KeyMap.prototype.onCtrlV_() has logic to fallback to native browser behavior when paste() fails immediately.",
+      "parentUuid": "09943f45_9168f4cb",
+      "revId": "cd8763e49efde3041da3cd8b46b68b00feceb80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
