@@ -22,6 +22,30 @@
       "revId": "7cf0956696deb6fd139aef85c1bc34010e7fd48e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29d74268_89005c76",
+        "filename": "terminal/js/terminal_settings_ansi_colors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-13T03:24:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2af440d_e2caddee",
+      "range": {
+        "startLine": 48,
+        "startChar": 70,
+        "endLine": 48,
+        "endChar": 71
+      },
+      "revId": "7cf0956696deb6fd139aef85c1bc34010e7fd48e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
