@@ -22,6 +22,30 @@
       "revId": "fc7687d4545447f1e3c603c15392792573077f9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ce91b86_89fd08d3",
+        "filename": "nassh/bin/generate-changelog",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-17T02:51:21Z",
+      "side": 1,
+      "message": "just retry ... that failure was fixed earlier today",
+      "parentUuid": "138b9f03_3f5f4452",
+      "range": {
+        "startLine": 54,
+        "startChar": 17,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "fc7687d4545447f1e3c603c15392792573077f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
