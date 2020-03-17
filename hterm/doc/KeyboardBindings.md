@@ -181,6 +181,13 @@ In the keybindings below (many of which are not terribly useful):
 }
 ```
 
+## `keybindings-os-defaults` User Preference
+
+Keybindings OS Defaults turns on an OS-dependent set of key bindings. These
+bindings can be overridden by any specified in `keybindings`. The set of
+OS-dependenty key bindings can be seen in [hterm_keyboard_bindings.js] in field
+`hterm.Keyboard.Bindings.OsDefaults`.
+
 ## Default Keymap
 
 The default set of key bindings can be seen in [hterm_keyboard_keymap.js].
