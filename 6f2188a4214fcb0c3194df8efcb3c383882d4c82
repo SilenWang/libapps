@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be2f2414_e557949d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-17T14:08:14Z",
+      "side": 1,
+      "message": "you know commit messages can be up to like 72-80 cols right ? ;)",
+      "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b223264_5115f4eb",
+        "filename": "hterm/doc/KeyboardBindings.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-17T14:08:14Z",
+      "side": 1,
+      "message": "using `` in # messes up gitiles unfortunately\n\nmaybe use the human readable name like below ?",
+      "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18d43a53_46c5c4b6",
+        "filename": "hterm/doc/KeyboardBindings.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-17T14:08:14Z",
+      "side": 1,
+      "message": "\"dependent\" ?",
+      "range": {
+        "startLine": 188,
+        "startChar": 3,
+        "endLine": 188,
+        "endChar": 13
+      },
+      "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edc264d3_79ed7b4f",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-17T14:08:14Z",
+      "side": 1,
+      "message": "add a one-line comment for each explaining what the OS shortcut is that you\u0027re overriding",
+      "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f0f2887_57694a90",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-17T14:08:14Z",
+      "side": 1,
+      "message": "this is cached in hterm.os so you don\u0027t need async code here",
+      "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5d02f49_7077125b",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-17T14:08:14Z",
+      "side": 1,
+      "message": "i kind of think this should default to false.  as we add more shortcuts (and there will be more), we\u0027ll be changing behavior on people.",
+      "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84eaaf99_31ac17ec",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-17T14:08:14Z",
+      "side": 1,
+      "message": "this is a bit unclear as to what this means ... does hterm itself \"use\" those shortcuts ?  how about something like:\n\nWhether common OS keyboard bindings should be respected instead of always capturing for hterm\u0027s own use.",
+      "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13ba4c2b_66f671b2",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-17T14:08:14Z",
+      "side": 1,
+      "message": "add a docstring",
+      "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed4afc4f_96d7947f",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-17T14:08:14Z",
+      "side": 1,
+      "message": "add braces while you\u0027re here",
+      "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7a271ab_09761519",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-17T14:08:14Z",
+      "side": 1,
+      "message": "bonus points for changing this to a lib.assert and into the try{} block below",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 5
+      },
+      "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
