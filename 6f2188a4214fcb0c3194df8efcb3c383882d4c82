@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0455bce4_b231a030",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-17T20:50:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "be2f2414_e557949d",
+      "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b223264_5115f4eb",
         "filename": "hterm/doc/KeyboardBindings.md",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2020-03-17T14:08:14Z",
       "side": 1,
       "message": "using `` in # messes up gitiles unfortunately\n\nmaybe use the human readable name like below ?",
+      "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22aa5445_aecfa620",
+        "filename": "hterm/doc/KeyboardBindings.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-17T20:50:34Z",
+      "side": 1,
+      "message": "I copied from line 128.  Should I change it?",
+      "parentUuid": "9b223264_5115f4eb",
       "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "583fb61b_8deb797c",
+        "filename": "hterm/doc/KeyboardBindings.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-17T20:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18d43a53_46c5c4b6",
+      "range": {
+        "startLine": 188,
+        "startChar": 3,
+        "endLine": 188,
+        "endChar": 13
+      },
+      "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "edc264d3_79ed7b4f",
         "filename": "hterm/js/hterm_keyboard_bindings.js",
         "patchSetId": 2
@@ -73,6 +133,24 @@
       "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9aa5fff_49fb698b",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-17T20:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edc264d3_79ed7b4f",
+      "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "6b80c064_bf7fb3f4",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-17T20:50:34Z",
+      "side": 1,
+      "message": "that would be much better - I didn\u0027t like this code.",
+      "parentUuid": "2f0f2887_57694a90",
+      "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5d02f49_7077125b",
         "filename": "hterm/js/hterm_preference_manager.js",
         "patchSetId": 2
@@ -107,6 +203,24 @@
       "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22682df7_5e97e1b2",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-17T20:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5d02f49_7077125b",
+      "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "faa46c51_1037198d",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-17T20:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84eaaf99_31ac17ec",
+      "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13ba4c2b_66f671b2",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 2
@@ -144,6 +276,24 @@
     },
     {
       "key": {
+        "uuid": "70a381d9_1ddd93b1",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-17T20:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13ba4c2b_66f671b2",
+      "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed4afc4f_96d7947f",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 2
@@ -158,6 +308,24 @@
       "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b5b4baa_1f4e1c77",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-17T20:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed4afc4f_96d7947f",
+      "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -181,6 +349,30 @@
       "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f250088_468a6aeb",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-17T20:50:34Z",
+      "side": 1,
+      "message": "lib.assert only throws exceptions in test code.  I think this is best to stay as-is where it will at least log to console.",
+      "parentUuid": "d7a271ab_09761519",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 5
+      },
+      "revId": "6f2188a4214fcb0c3194df8efcb3c383882d4c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
