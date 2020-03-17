@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eeacd88b_636d4102",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-17T07:27:28Z",
+      "side": 1,
+      "message": "restore?",
+      "range": {
+        "startLine": 1847,
+        "startChar": 136,
+        "endLine": 1847,
+        "endChar": 142
+      },
+      "revId": "14f62226627eb42fa857209737ec0354e7a68fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "905622e0_9e156a76",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 1851,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-17T07:27:28Z",
+      "side": 1,
+      "message": "restore",
+      "range": {
+        "startLine": 1851,
+        "startChar": 134,
+        "endLine": 1851,
+        "endChar": 140
+      },
+      "revId": "14f62226627eb42fa857209737ec0354e7a68fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
