@@ -513,6 +513,13 @@ hterm.PreferenceManager.defaultPreferences = {
       `}`
   ),
 
+  'keybindings-os-defaults': hterm.PreferenceManager.definePref_(
+      'Use default OS Keyboard bindings/shortcuts',
+      hterm.PreferenceManager.Categories.Keyboard,
+      true, 'bool',
+      `Whether some default OS keyboard bindings should be used.`
+  ),
+
   'media-keys-are-fkeys': hterm.PreferenceManager.definePref_(
       'Media keys are Fkeys',
       hterm.PreferenceManager.Categories.Keyboard,
