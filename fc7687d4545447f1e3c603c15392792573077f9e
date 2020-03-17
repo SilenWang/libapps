@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "138b9f03_3f5f4452",
+        "filename": "nassh/bin/generate-changelog",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2020-03-17T02:43:13Z",
+      "side": 1,
+      "message": "This command works outside chroot.\nBut, it fails inside chroot.\n\nI run into this failure on builder:\n\n  https://ci.chromium.org/p/chromeos/builders/cq/kukui-cq/b8885656411537111120\nerror log:\n\n  https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket.appspot.com/8885656411537111120/+/steps/install_packages/0/steps/call_chromite.api.SysrootService_InstallPackages/0/steps/call_response:_crosh-extension/0/logs/build_api_stdout/0\n\u003d\u003d\u003d\u003d\ncrosh-extension-0.25-r718: Mon, 16 Mar 2020 09:41:54 PDT: INFO   : Running: git describe --tags --abbrev\u003d0 --match nassh-* HEAD\ncrosh-extension-0.25-r718:   (cwd \u003d /build/kukui/tmp/portage/chromeos-base/crosh-extension-0.25-r718/work/crosh-extension-0.25/nassh)\ncrosh-extension-0.25-r718: Mon, 16 Mar 2020 09:41:54 PDT: ERROR  : Running git failed!\n\u003d\u003d\u003d\u003d\n\nSeems we need .git folder for this command, but emerge didn\u0027t copy .git to work directory...",
+      "range": {
+        "startLine": 54,
+        "startChar": 17,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "fc7687d4545447f1e3c603c15392792573077f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
