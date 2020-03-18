@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "651dedd8_c1eb9943",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-18T08:54:50Z",
+      "side": 1,
+      "message": "i have no memory of that comment ;)",
+      "parentUuid": "3a7b44e8_f9b85da1",
+      "revId": "e1415b70e57b118117cb5c1f5089012de065ba97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7196bd8c_7d6d073c",
         "filename": "hterm/js/hterm_keyboard_bindings.js",
         "patchSetId": 4
