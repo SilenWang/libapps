@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "519c9a2b_7d947491",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-18T08:30:52Z",
+      "side": 1,
+      "message": "i don\u0027t understand these ones.  is Cmd+Left a standard thing in macOS to mean \"home\" ?  or is this a laptop-only convention ?",
+      "revId": "e1415b70e57b118117cb5c1f5089012de065ba97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7196bd8c_7d6d073c",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-18T08:30:52Z",
+      "side": 1,
+      "message": "did you mean Meta+Left ? :)",
+      "revId": "e1415b70e57b118117cb5c1f5089012de065ba97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
