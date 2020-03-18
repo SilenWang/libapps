@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3a7b44e8_f9b85da1",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-18T08:51:32Z",
+      "side": 1,
+      "message": "I took these from your original comment in the bug.  Fixed the descriptions to be Home/End.",
+      "parentUuid": "519c9a2b_7d947491",
+      "revId": "e1415b70e57b118117cb5c1f5089012de065ba97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7196bd8c_7d6d073c",
         "filename": "hterm/js/hterm_keyboard_bindings.js",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "e1415b70e57b118117cb5c1f5089012de065ba97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1d74efe_69a58549",
+        "filename": "hterm/js/hterm_keyboard_bindings.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-18T08:51:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7196bd8c_7d6d073c",
+      "revId": "e1415b70e57b118117cb5c1f5089012de065ba97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
