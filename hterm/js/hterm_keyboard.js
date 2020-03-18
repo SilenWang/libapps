@@ -387,7 +387,43 @@ hterm.Keyboard.prototype.onKeyDown_ = function(e) {
   if (e.keyCode == 27)
     this.preventChromeAppNonCtrlShiftDefault_(e);
 
-  var keyDef = this.keyMap.keyDefs[e.keyCode];
+  // The type of action we're going to use.
+  var resolvedActionType = null;
+
+  var self = this;
+  // Note that we use the triple-equals ('===') operator to test equality for
+  // these constants, in order to distinguish usage of the constant from usage
+  // of a literal string that happens to contain the same bytes.
+  var CANCEL = hterm.Keyboard.KeyActions.CANCEL;
+  var DEFAULT = hterm.Keyboard.KeyActions.DEFAULT;
+  var PASS = hterm.Keyboard.KeyActions.PASS;
+  var STRIP = hterm.Keyboard.KeyActions.STRIP;
+
+  var keyCode = e.keyCode;
+  var control = e.ctrlKey;
+  var alt = this.altIsMeta ? false : e.altKey;
+  var meta = this.altIsMeta ? (e.altKey || e.metaKey) : e.metaKey;
+
+  // Undo ChromeOS key bindings:
+  // Alt-Up -> PageUp, Alt-Down -> PageDown, Alt-Bksp -> Del.
+  if (this.altKeyPressed && !e.altKey) {
+    switch (keyCode) {
+      case 33: // page-up
+        keyCode = 38; // up
+        alt = true;
+        break;
+      case 34: // page-down
+        keyCode = 40; // down
+        alt = true;
+        break;
+      case 46: // del
+        keyCode = 8; // backspace
+        alt = true;
+        break;
+    }
+  }
+
+  var keyDef = this.keyMap.keyDefs[keyCode];
   if (!keyDef) {
     // If this key hasn't been explicitly registered, fall back to the unknown
     // key mapping (keyCode == 0), and then automatically register it to avoid
@@ -397,10 +433,6 @@ hterm.Keyboard.prototype.onKeyDown_ = function(e) {
     this.keyMap.addKeyDef(e.keyCode, keyDef);
   }
 
-  // The type of action we're going to use.
-  var resolvedActionType = null;
-
-  var self = this;
   /**
    * @param {string} name
    * @return {!hterm.Keyboard.KeyDefAction}
@@ -421,18 +453,6 @@ hterm.Keyboard.prototype.onKeyDown_ = function(e) {
 
     return action;
   }
-
-  // Note that we use the triple-equals ('===') operator to test equality for
-  // these constants, in order to distinguish usage of the constant from usage
-  // of a literal string that happens to contain the same bytes.
-  var CANCEL = hterm.Keyboard.KeyActions.CANCEL;
-  var DEFAULT = hterm.Keyboard.KeyActions.DEFAULT;
-  var PASS = hterm.Keyboard.KeyActions.PASS;
-  var STRIP = hterm.Keyboard.KeyActions.STRIP;
-
-  var control = e.ctrlKey;
-  var alt = this.altIsMeta ? false : e.altKey;
-  var meta = this.altIsMeta ? (e.altKey || e.metaKey) : e.metaKey;
 
   // In the key-map, we surround the keyCap for non-printables in "[...]"
   var isPrintable = !(/^\[\w+\]$/.test(keyDef.keyCap));
@@ -483,7 +503,7 @@ hterm.Keyboard.prototype.onKeyDown_ = function(e) {
 
   /** @type {!hterm.Keyboard.KeyDown} */
   var keyDown = {
-    keyCode: e.keyCode,
+    keyCode: keyCode,
     shift: e.shiftKey, // not `var shift` from above.
     ctrl: control,
     alt: alt,
