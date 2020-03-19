@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e4fa6ade_984196db",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-19T03:38:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21cd076e_1b1106a4",
+      "revId": "91591e9ed0641c3bdfd25ed4592018b6955d9047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29bcef5f_f06c1f72",
         "filename": "hterm/js/hterm_keyboard_keymap.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "91591e9ed0641c3bdfd25ed4592018b6955d9047",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce656f0c_3c37df82",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-19T03:38:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29bcef5f_f06c1f72",
+      "revId": "91591e9ed0641c3bdfd25ed4592018b6955d9047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
