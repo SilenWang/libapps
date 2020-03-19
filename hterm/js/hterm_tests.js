@@ -95,4 +95,18 @@ it.skip('copy-execCommand', (done) => {
   hterm.copySelectionToClipboard(doc, 'copypasta!');
 });
 
+/**
+ * Test hterm.selectClipboardDataType()
+ */
+it('select-clipboard-data-type', () => {
+  assert.equal(hterm.selectClipboardDataType(
+      ['image/jpeg', 'text', 'text/plain']), 'text/plain');
+  assert.equal(hterm.selectClipboardDataType(
+      ['image/jpeg', 'text']), 'text');
+  assert.equal(hterm.selectClipboardDataType(
+      ['image/jpeg', 'text/html', 'text/css']), 'text/html');
+  assert.equal(hterm.selectClipboardDataType(
+      ['image/jpeg', 'image/png']), null);
+});
+
 });
