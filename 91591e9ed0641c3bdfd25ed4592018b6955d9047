@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21cd076e_1b1106a4",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-19T03:14:01Z",
+      "side": 1,
+      "message": "Ctrl \u0026 Shift",
+      "revId": "91591e9ed0641c3bdfd25ed4592018b6955d9047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29bcef5f_f06c1f72",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-19T03:14:01Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "91591e9ed0641c3bdfd25ed4592018b6955d9047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
