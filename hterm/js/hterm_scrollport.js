@@ -452,8 +452,6 @@ hterm.ScrollPort.prototype.paintIframeContents_ = function() {
   this.screen_.addEventListener('paste', el(this.onPaste_.bind(this)));
   this.screen_.addEventListener('drop', el(this.onDragAndDrop_.bind(this)));
 
-  doc.body.addEventListener('keydown', this.onBodyKeyDown_.bind(this));
-
   // Add buttons to make accessible scrolling through terminal history work
   // well. These are positioned off-screen until they are selected, at which
   // point they are moved on-screen.
@@ -588,26 +586,6 @@ hterm.ScrollPort.prototype.paintIframeContents_ = function() {
       'top: 0;' +
       'left: 0;' +
       'visibility: hidden');
-
-
-  // We send focus to this element just before a paste happens, so we can
-  // capture the pasted text and forward it on to someone who cares.
-  this.pasteTarget_ = doc.createElement('textarea');
-  this.pasteTarget_.id = 'hterm:ctrl-v-paste-target';
-  this.pasteTarget_.setAttribute('tabindex', '-1');
-  this.pasteTarget_.setAttribute('aria-hidden', 'true');
-  this.pasteTarget_.style.cssText = (
-    'position: absolute;' +
-    'height: 1px;' +
-    'width: 1px;' +
-    'left: 0px; ' +
-    'bottom: 0px;' +
-    'opacity: 0');
-  this.pasteTarget_.contentEditable = true;
-
-  this.screen_.appendChild(this.pasteTarget_);
-  this.pasteTarget_.addEventListener(
-      'textInput', this.handlePasteTargetTextInput_.bind(this));
 
   this.resize();
 };
@@ -1864,20 +1842,6 @@ hterm.ScrollPort.prototype.onCopy_ = function(e) {
 };
 
 /**
- * Focuses on the paste target on a ctrl-v keydown event, as in
- * FF a content editable element must be focused before the paste event.
- *
- * @param {!KeyboardEvent} e
- */
-hterm.ScrollPort.prototype.onBodyKeyDown_ = function(e) {
-  if (!this.ctrlVPaste)
-    return;
-
-  if ((e.ctrlKey || e.metaKey) && e.keyCode == 86 /* 'V' */)
-    this.pasteTarget_.focus();
-};
-
-/**
  * Handle a paste event on the the ScrollPort's screen element.
  *
  * TODO: Handle ClipboardData.files transfers.  https://crbug.com/433581.
@@ -1885,24 +1849,11 @@ hterm.ScrollPort.prototype.onBodyKeyDown_ = function(e) {
  * @param {!ClipboardEvent} e
  */
 hterm.ScrollPort.prototype.onPaste_ = function(e) {
-  this.pasteTarget_.focus();
-
-  var self = this;
-  setTimeout(function() {
-      self.publish('paste', { text: self.pasteTarget_.value });
-      self.pasteTarget_.value = '';
-      self.focus();
-    }, 0);
-};
-
-/**
- * Handles a textInput event on the paste target. Stops this from
- * propagating as we want this to be handled in the onPaste_ method.
- *
- * @param {!Event} e
- */
-hterm.ScrollPort.prototype.handlePasteTargetTextInput_ = function(e) {
-  e.stopPropagation();
+  const selectedType = hterm.selectClipboardDataType(e.clipboardData.types);
+  if (selectedType) {
+      this.publish('paste', { text: e.clipboardData.getData(selectedType) });
+  }
+  e.preventDefault();
 };
 
 /**

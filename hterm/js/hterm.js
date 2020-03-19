@@ -275,6 +275,28 @@ hterm.copySelectionToClipboard = function(document, str) {
 };
 
 /**
+ * Select and return a proper type from an array of clipboard data types.
+ *
+ * @param {!Array<string>} types An array of clipboard data types.
+ * @return {?string} return a selected type or null if none are appropriate.
+ */
+hterm.selectClipboardDataType = function(types) {
+  for (const preferredType of ['text/plain', 'text']) {
+    if (types.includes(preferredType)) {
+      return preferredType;
+    }
+  }
+
+  for (const type of types) {
+    if (type.startsWith('text/')) {
+      return type;
+    }
+  }
+
+  return null;
+};
+
+/**
  * Return a formatted message in the current locale.
  *
  * @param {string} name The name of the message to return.
