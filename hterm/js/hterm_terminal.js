@@ -170,6 +170,8 @@ hterm.Terminal = function(profileId) {
 
   this.reportFocus = false;
 
+  this.alwaysUseLegacyPasting = false;
+
   this.setProfile(profileId || 'default',
                   function() { this.onTerminalReady(); }.bind(this));
 };
@@ -3176,7 +3178,8 @@ hterm.Terminal.prototype.hideOverlay = function() {
  *     returns a boolean indicating whether it is successful.
  */
 hterm.Terminal.prototype.paste = function() {
-  if (navigator.clipboard && navigator.clipboard.readText) {
+  if (!this.alwaysUseLegacyPasting &&
+      navigator.clipboard && navigator.clipboard.readText) {
     navigator.clipboard.readText().then((data) => this.onPasteData_(data));
     return null;
   } else {
