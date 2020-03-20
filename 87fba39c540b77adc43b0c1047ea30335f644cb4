@@ -22,6 +22,30 @@
       "revId": "87fba39c540b77adc43b0c1047ea30335f644cb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71c56641_67420366",
+        "filename": "ssh_client/src/ssh_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-20T20:18:20Z",
+      "side": 1,
+      "message": "i thought about it (originally i was including the |cnt| value), but i figured this was fine because:\n\n* the error messages are unique across the code base and thus easy to trace back via cs/\n* if we start exceeding the 9PB threshold, i expect the JS code will start failing too because it also has 2^53 checks/limits in it\n* this code isn\u0027t going to be alive much longer",
+      "parentUuid": "6f7bdeeb_7e115bc8",
+      "range": {
+        "startLine": 406,
+        "startChar": 54,
+        "endLine": 406,
+        "endChar": 61
+      },
+      "revId": "87fba39c540b77adc43b0c1047ea30335f644cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
