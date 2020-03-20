@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d4dc35b_dc4786ca",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-20T22:58:16Z",
+      "side": 1,
+      "message": "add the TODO comment here.  once the extension is fixed, we\u0027ll drop this entirely.",
+      "revId": "708954972399f9acf03aa0cd915e489283981f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
