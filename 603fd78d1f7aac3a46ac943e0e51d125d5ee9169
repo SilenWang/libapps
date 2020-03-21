@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0dec64ae_9da04927",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-21T06:00:19Z",
+      "side": 1,
+      "message": "the commit message should explain why it\u0027s safe to delete this handling",
+      "revId": "603fd78d1f7aac3a46ac943e0e51d125d5ee9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1906e1bd_0ac1e39e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-21T06:00:19Z",
+      "side": 1,
+      "message": "have you tested html/hterm.html still works in Chrome \u0026 FF including in legacy mode ?",
+      "revId": "603fd78d1f7aac3a46ac943e0e51d125d5ee9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad5b0fa5_38ca30bf",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-21T06:00:19Z",
+      "side": 1,
+      "message": "\"return a\" -\u003e \"The\"",
+      "revId": "603fd78d1f7aac3a46ac943e0e51d125d5ee9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fd6a8d5_019eaeef",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 1854,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-21T06:00:19Z",
+      "side": 1,
+      "message": "bad indentation",
+      "revId": "603fd78d1f7aac3a46ac943e0e51d125d5ee9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1120210_2359f7ee",
+        "filename": "hterm/js/hterm_terminal_tests.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-21T06:00:19Z",
+      "side": 1,
+      "message": "all funcs should have a /** docstring",
+      "revId": "603fd78d1f7aac3a46ac943e0e51d125d5ee9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8cf4211_aaedd344",
+        "filename": "hterm/js/hterm_tests.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-21T06:00:19Z",
+      "side": 1,
+      "message": "use assert.isNull",
+      "revId": "603fd78d1f7aac3a46ac943e0e51d125d5ee9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
