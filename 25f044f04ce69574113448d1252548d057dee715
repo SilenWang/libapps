@@ -22,6 +22,30 @@
       "revId": "25f044f04ce69574113448d1252548d057dee715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d063b6c4_7c18f9a5",
+        "filename": "nassh/js/nasftp_cli.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-22T20:36:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2cc48356_f7924c67",
+      "range": {
+        "startLine": 321,
+        "startChar": 28,
+        "endLine": 321,
+        "endChar": 51
+      },
+      "revId": "25f044f04ce69574113448d1252548d057dee715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
