@@ -13,14 +13,14 @@ import {stylesButtonContainer} from './terminal_settings_styles.js';
 import './terminal_settings_button.js';
 
 /**
- * Convert CSS color to hex color.
+ * Convert CSS color to hex color.  Always use uppercase for display.
  *
  * @param {string} css
  * @return {string} hex color
  */
 function cssToHex(css) {
-  return lib.notNull(
-      lib.colors.rgbToHex(lib.notNull(lib.colors.normalizeCSS(css))));
+  return lib.notNull(lib.colors.rgbToHex(
+      lib.notNull(lib.colors.normalizeCSS(css)))).toUpperCase();
 }
 
 export class TerminalColorpickerElement extends LitElement {
@@ -108,7 +108,6 @@ export class TerminalColorpickerElement extends LitElement {
           line-height: 32px;
           margin: 8px 0 8px 6px;
           padding: 0 8px;
-          text-transform: uppercase;
           width: 17ch;
         }
 
@@ -206,12 +205,12 @@ export class TerminalColorpickerElement extends LitElement {
    * UI changed and we should update value with rgb provided, or
    * recalculate value from hslt components.
    *
-   * @param {string=} rgb New RGB value from hex input.
+   * @param {string=} value New value from hex input.
    * @private
    */
-  onUiChanged_(rgb) {
-    if (rgb !== undefined) {
-      this.value = rgb;
+  onUiChanged_(value) {
+    if (value !== undefined) {
+      this.value = value;
     } else {
       this.value = lib.colors.arrayToHSLA([this.hue_, this.saturation_,
             this.lightness_, this.transparency_]);
@@ -277,11 +276,15 @@ export class TerminalColorpickerElement extends LitElement {
 
   /** @param {!Event} event */
   onInputBlur_(event) {
-    const rgb = lib.colors.normalizeCSS(event.target.value);
+    const v = event.target.value;
+    const rgb = lib.colors.normalizeCSS(v);
     if (!rgb) {
+      // Reset back to previous value if user input is invalid.
       event.target.value = cssToHex(/** @type {string} */(this.value));
     } else {
-      this.onUiChanged_(rgb);
+      // If input was hex, store as uppercase to help detect when a value is
+      // reset to its default.
+      this.onUiChanged_(v.startsWith('#') ? v.toUpperCase() : rgb);
     }
   }
 
