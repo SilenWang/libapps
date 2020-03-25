@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf632d87_0f319136",
+        "filename": "terminal/js/terminal_settings_theme.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-25T01:08:10Z",
+      "side": 1,
+      "message": "use css var in terminal_settings_styles.js? And maybe also put the `background-color` in the styles.js if it is a well-known color.",
+      "range": {
+        "startLine": 115,
+        "startChar": 15,
+        "endLine": 115,
+        "endChar": 32
+      },
+      "revId": "efa8a0adffcbb397ac2bfd7a2c3085719d852fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b07aefb_351d528b",
+        "filename": "terminal/js/terminal_settings_theme.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-25T01:08:10Z",
+      "side": 1,
+      "message": "Can this (and the padding) be extracted out to the earlier \".preview\" block?",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 37
+      },
+      "revId": "efa8a0adffcbb397ac2bfd7a2c3085719d852fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
