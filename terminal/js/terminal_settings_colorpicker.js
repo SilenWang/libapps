@@ -9,7 +9,8 @@
  */
 import {LitElement, css, html} from './lit_element.js';
 import {TerminalSettingsElement} from './terminal_settings_element.js';
-import {stylesButtonContainer} from './terminal_settings_styles.js';
+import {stylesButtonContainer, stylesDialog}
+    from './terminal_settings_styles.js';
 import './terminal_settings_button.js';
 
 /**
@@ -56,7 +57,7 @@ export class TerminalColorpickerElement extends LitElement {
 
   /** @override */
   static get styles() {
-    return [stylesButtonContainer, css`
+    return [stylesButtonContainer, stylesDialog, css`
         #smallview {
           align-items: center;
           display: flex;
@@ -110,14 +111,6 @@ export class TerminalColorpickerElement extends LitElement {
           padding: 0 8px;
           text-transform: uppercase;
           width: 17ch;
-        }
-
-        dialog {
-          border: 0;
-          border-radius: 8px;
-          box-shadow: 0 0 16px rgba(0, 0, 0, 0.12),
-                      0 16px 16px rgba(0, 0, 0, 0.24);
-          padding: 0;
         }
 
         #dialog-content {
