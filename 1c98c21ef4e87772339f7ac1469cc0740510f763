@@ -22,6 +22,30 @@
       "revId": "1c98c21ef4e87772339f7ac1469cc0740510f763",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ba5673b_4aa65c9c",
+        "filename": "terminal/js/terminal_settings_theme.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1344129
+      },
+      "writtenOn": "2020-03-25T03:27:51Z",
+      "side": 1,
+      "message": "That sounded quite sarcastic, I more meant: I like that you got your name into everyone\u0027s terminal @joelhockey :p",
+      "parentUuid": "51c0040e_518e8529",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 49
+      },
+      "revId": "1c98c21ef4e87772339f7ac1469cc0740510f763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
