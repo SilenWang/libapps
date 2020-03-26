@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "411fc9ff_185f2ac9",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-26T02:42:28Z",
+      "side": 1,
+      "message": "I think you want to store as uppercase hex? This is just storing whatever valid css value a user input.",
+      "range": {
+        "startLine": 277,
+        "startChar": 6,
+        "endLine": 277,
+        "endChar": 44
+      },
+      "revId": "9d98b7d377a404bc0d9d371f61d2bd92bf01cf55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
