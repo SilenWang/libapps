@@ -474,14 +474,16 @@ lib.colors.normalizeCSSToHSL = function(def) {
 };
 
 /**
- * Convert a 3 or 4 element array into an rgba(...) string.
+ * Convert a 3 or 4 element array into an rgb(...) or rgba(...) string.
  *
  * @param {?Array<string|number>} ary The RGB or RGBA elements to convert.
  * @return {string} The normalized CSS color spec.
  */
 lib.colors.arrayToRGBA = function(ary) {
-  var alpha = (ary.length > 3) ? ary[3] : 1;
-  return 'rgba(' + ary[0] + ', ' + ary[1] + ', ' + ary[2] + ', ' + alpha + ')';
+  if (ary.length == 3) {
+    return `rgb(${ary[0]}, ${ary[1]}, ${ary[2]})`;
+  }
+  return `rgba(${ary[0]}, ${ary[1]}, ${ary[2]}, ${ary[3]})`;
 };
 
 /**
@@ -646,11 +648,6 @@ lib.colors.stockColorPalette = [
     '#808080', '#8A8A8A', '#949494', '#9E9E9E', '#A8A8A8', '#B2B2B2',
     '#BCBCBC', '#C6C6C6', '#D0D0D0', '#DADADA', '#E4E4E4', '#EEEEEE'
    ].map(lib.colors.hexToRGB);
-
-/**
- * The current color palette, possibly with user changes.
- */
-lib.colors.colorPalette = lib.colors.stockColorPalette;
 
 /**
  * Named colors according to the stock X11 rgb.txt file.
