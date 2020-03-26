@@ -140,7 +140,7 @@ it('underline-colors', () => {
   node = tattrs.createContainer('asdf');
   assert.equal('underline', node.style.textDecorationLine);
   assert.equal('solid', node.style.textDecorationStyle);
-  assert.equal('rgb(204, 0, 0)', node.style.textDecorationColor);
+  assert.equal('rgb(var(--hterm-color-1))', node.style.textDecorationColor);
 
   // True color.
   tattrs.underlineSource = 'rgb(1, 2, 3)';
@@ -161,7 +161,10 @@ it('inverse-colors', () => {
   // Set an attribute to force a container (rather than a text node),
   // but doesn't affect the color behavior in syncColors.
   tattrs.underline = true;
-  tattrs.setDefaults('rgb(1, 2, 3)', 'rgb(3, 2, 1)');
+  window.document.documentElement.style.setProperty(
+      '--hterm-foreground-color', 'rgb(1, 2, 3)');
+  window.document.documentElement.style.setProperty(
+      '--hterm-background-color', 'rgb(3, 2, 1)');
 
   // Test with default colors.
   tattrs.inverse = false;
@@ -182,14 +185,14 @@ it('inverse-colors', () => {
   tattrs.inverse = false;
   tattrs.syncColors();
   node = tattrs.createContainer('asdf');
-  assert.equal(tattrs.colorPalette[0], node.style.color);
-  assert.equal(tattrs.colorPalette[1], node.style.backgroundColor);
+  assert.equal('rgb(var(--hterm-color-0))', node.style.color);
+  assert.equal('rgb(var(--hterm-color-1))', node.style.backgroundColor);
 
   tattrs.inverse = true;
   tattrs.syncColors();
   node = tattrs.createContainer('asdf');
-  assert.equal(tattrs.colorPalette[1], node.style.color);
-  assert.equal(tattrs.colorPalette[0], node.style.backgroundColor);
+  assert.equal('rgb(var(--hterm-color-1))', node.style.color);
+  assert.equal('rgb(var(--hterm-color-0))', node.style.backgroundColor);
 
   // Test with true colors.
   tattrs.foregroundSource = 'rgb(1, 1, 1)';
@@ -217,7 +220,10 @@ it('invisible', () => {
   // Set an attribute to force a container (rather than a text node),
   // but doesn't affect the color behavior in syncColors.
   tattrs.underline = true;
-  tattrs.setDefaults('rgb(1, 2, 3)', 'rgb(3, 2, 1)');
+  window.document.documentElement.style.setProperty(
+      '--hterm-foreground-color', 'rgb(1, 2, 3)');
+  window.document.documentElement.style.setProperty(
+      '--hterm-background-color', 'rgb(3, 2, 1)');
 
   // Set colors to something other than the default.
   tattrs.foregroundSource = 'rgb(1, 1, 1)';
