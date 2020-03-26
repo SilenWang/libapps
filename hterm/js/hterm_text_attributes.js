@@ -33,11 +33,11 @@ hterm.TextAttributes = function(document) {
 
   // These properties cache the value in the color table, but foregroundSource
   // and backgroundSource contain the canonical values.
-  /** @type {symbol|string} */
+  /** @private {symbol|string} */
   this.foreground = this.DEFAULT_COLOR;
-  /** @type {symbol|string} */
+  /** @private {symbol|string} */
   this.background = this.DEFAULT_COLOR;
-  /** @type {symbol|string} */
+  /** @private {symbol|string} */
   this.underlineColor = this.DEFAULT_COLOR;
 
   this.defaultForeground = 'rgb(255, 255, 255)';
@@ -218,10 +218,12 @@ hterm.TextAttributes.prototype.createContainer = function(
   var classes = [];
 
   if (this.foreground != this.DEFAULT_COLOR)
-    style.color = this.foreground.toString();
+    //style.color = this.foreground.toString();
+    classes.push('c-' + this.foregroundSource);
 
   if (this.background != this.DEFAULT_COLOR)
-    style.backgroundColor = this.background.toString();
+    //style.backgroundColor = this.background.toString();
+    classes.push('bg-' + this.backgroundSource);
 
   if (this.enableBold && this.bold)
     style.fontWeight = 'bold';

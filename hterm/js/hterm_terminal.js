@@ -387,7 +387,7 @@ hterm.Terminal.prototype.setProfile = function(profileId, opt_callback) {
           if (v[i]) {
             var rgb = lib.colors.normalizeCSS(v[i]);
             if (rgb)
-              lib.colors.colorPalette[i] = rgb;
+              terminal.setCssVar('color-' + i, rgb);
           }
         }
       }
@@ -1629,6 +1629,7 @@ menuitem:hover {
   --hterm-mouse-cursor-text: text;
   --hterm-mouse-cursor-pointer: pointer;
   --hterm-mouse-cursor-style: var(--hterm-mouse-cursor-text);
+${lib.colors.colorPalette.map((c, i) => `--hterm-color-${i}: ${c};`).join('\n')}
 }
 .uri-node:hover {
   text-decoration: underline;
@@ -1644,7 +1645,13 @@ menuitem:hover {
   animation-iteration-count: infinite;
   animation-timing-function: ease-in-out;
   animation-direction: alternate;
-}`;
+}
+
+${lib.colors.colorPalette.map((c, i) => `
+  .c-${i} { color: var(--hterm-color-${i}); }
+  .bg-${i} { background: var(--hterm-color-${i}); }
+`).join('\n')}
+`;
   // Insert this stock style as the first node so that any user styles will
   // override w/out having to use !important everywhere.  The rules above mix
   // runtime variables with default ones designed to be overridden by the user,
