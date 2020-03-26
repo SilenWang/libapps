@@ -2868,8 +2868,7 @@ hterm.VT.CSI['m'] = function(parseState) {
     }
   }
 
-  attrs.setDefaults(this.terminal.getForegroundColor(),
-                    this.terminal.getBackgroundColor());
+  attrs.syncColors();
 };
 
 // SGR calls can handle subargs.
