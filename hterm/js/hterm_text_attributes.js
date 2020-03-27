@@ -33,15 +33,17 @@ hterm.TextAttributes = function(document) {
 
   // These properties cache the value in the color table, but foregroundSource
   // and backgroundSource contain the canonical values.
-  /** @private {symbol|string} */
+  /** @type {symbol|string} */
   this.foreground = this.DEFAULT_COLOR;
-  /** @private {symbol|string} */
+  /** @type {symbol|string} */
   this.background = this.DEFAULT_COLOR;
-  /** @private {symbol|string} */
+  /** @type {symbol|string} */
   this.underlineColor = this.DEFAULT_COLOR;
 
-  this.defaultForeground = 'rgb(255, 255, 255)';
-  this.defaultBackground = 'rgb(0, 0, 0)';
+  /** @const */
+  this.defaultForeground = 'rgb(var(--hterm-default-foreground))';
+  /** @const */
+  this.defaultBackground = 'rgb(var(--hterm-default-background))';
 
   // Any attributes added here that do not default to falsey (e.g. undefined or
   // null) require a bit more care.  createContainer has to always attach the
@@ -218,12 +220,10 @@ hterm.TextAttributes.prototype.createContainer = function(
   var classes = [];
 
   if (this.foreground != this.DEFAULT_COLOR)
-    //style.color = this.foreground.toString();
-    classes.push('c-' + this.foregroundSource);
+    style.color = this.foreground.toString();
 
   if (this.background != this.DEFAULT_COLOR)
-    //style.backgroundColor = this.background.toString();
-    classes.push('bg-' + this.backgroundSource);
+    style.backgroundColor = this.background.toString();
 
   if (this.enableBold && this.bold)
     style.fontWeight = 'bold';
@@ -324,21 +324,6 @@ hterm.TextAttributes.prototype.matchesContainer = function(obj) {
 };
 
 /**
- * Set default foreground & background colors.
- *
- * @param {?string} foreground The terminal foreground color for use as
- *     inverse text background.
- * @param {?string} background The terminal background color for use as
- *     inverse text foreground.
- */
-hterm.TextAttributes.prototype.setDefaults = function(foreground, background) {
-  this.defaultForeground = foreground;
-  this.defaultBackground = background;
-
-  this.syncColors();
-};
-
-/**
  * Updates foreground and background properties based on current indices and
  * other state.
  */
@@ -378,7 +363,7 @@ hterm.TextAttributes.prototype.syncColors = function() {
     if (source == this.SRC_DEFAULT) {
       return this.DEFAULT_COLOR;
     } else if (typeof source == 'number' && Number.isInteger(source)) {
-      return this.colorPalette[source];
+      return `rgb(var(--hterm-color-${source}))`;
     } else {
       return source.toString();
     }
@@ -387,9 +372,16 @@ hterm.TextAttributes.prototype.syncColors = function() {
   this.foreground = colorFromSource(this.foregroundSource);
 
   if (this.faint) {
-    const colorToMakeFaint =
-        getDefaultColor(this.foreground, this.defaultForeground);
-    this.foreground = lib.colors.mix(colorToMakeFaint, 'rgb(0, 0, 0)', 0.3333);
+    if (this.foreground == this.DEFAULT_COLOR) {
+      this.foreground = this.defaultForeground;
+    }
+    if (typeof this.foregroundSource == 'number' &&
+        Number.isInteger(this.foregroundSource)) {
+      this.foreground =
+          `rgba(var(--hterm-color-${this.foregroundSource}), 0.67)`;
+    } else {
+      this.foreground = lib.colors.setAlpha(this.foreground.toString(), 0.67);
+    }
   }
 
   this.background = colorFromSource(this.backgroundSource);

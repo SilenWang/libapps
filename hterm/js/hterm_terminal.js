@@ -94,10 +94,10 @@ hterm.Terminal = function(profileId) {
 
   // These prefs are cached so we don't have to read from local storage with
   // each output and keystroke.  They are initialized by the preference manager.
-  /** @type {string} */
-  this.backgroundColor_ = '';
-  /** @type {string} */
-  this.foregroundColor_ = '';
+  /** @type {?string} */
+  this.backgroundColor_ = null;
+  /** @type {?string} */
+  this.foregroundColor_ = null;
   this.scrollOnOutput_ = null;
   this.scrollOnKeystroke_ = null;
   this.scrollWheelArrowKeys_ = null;
@@ -387,7 +387,7 @@ hterm.Terminal.prototype.setProfile = function(profileId, opt_callback) {
           if (v[i]) {
             var rgb = lib.colors.normalizeCSS(v[i]);
             if (rgb)
-              terminal.setCssVar('color-' + i, rgb);
+              terminal.setCssRgbColorVar('color-' + i, rgb);
           }
         }
       }
@@ -704,12 +704,8 @@ hterm.Terminal.prototype.setBackgroundColor = function(color) {
   if (color === undefined)
     color = this.prefs_.getString('background-color');
 
-  this.backgroundColor_ = lib.colors.normalizeCSS(color) || '';
-  this.primaryScreen_.textAttributes.setDefaults(
-      this.foregroundColor_, this.backgroundColor_);
-  this.alternateScreen_.textAttributes.setDefaults(
-      this.foregroundColor_, this.backgroundColor_);
-  this.scrollPort_.setBackgroundColor(color);
+  this.backgroundColor_ = lib.colors.normalizeCSS(color);
+  this.setCssRgbColorVar('background-color', this.backgroundColor_);
 };
 
 /**
@@ -718,10 +714,10 @@ hterm.Terminal.prototype.setBackgroundColor = function(color) {
  * Intended for use by other classes, so we don't have to expose the entire
  * prefs_ object.
  *
- * @return {string}
+ * @return {?string}
  */
 hterm.Terminal.prototype.getBackgroundColor = function() {
-  return lib.notNull(this.backgroundColor_);
+  return this.backgroundColor_;
 };
 
 /**
@@ -737,12 +733,8 @@ hterm.Terminal.prototype.setForegroundColor = function(color) {
   if (color === undefined)
     color = this.prefs_.getString('foreground-color');
 
-  this.foregroundColor_ = lib.colors.normalizeCSS(color) || '';
-  this.primaryScreen_.textAttributes.setDefaults(
-      this.foregroundColor_, this.backgroundColor_);
-  this.alternateScreen_.textAttributes.setDefaults(
-      this.foregroundColor_, this.backgroundColor_);
-  this.scrollPort_.setForegroundColor(color);
+  this.foregroundColor_ = lib.colors.normalizeCSS(color);
+  this.setCssRgbColorVar('foreground-color', this.foregroundColor_);
 };
 
 /**
@@ -751,10 +743,10 @@ hterm.Terminal.prototype.setForegroundColor = function(color) {
  * Intended for use by other classes, so we don't have to expose the entire
  * prefs_ object.
  *
- * @return {string}
+ * @return {?string}
  */
 hterm.Terminal.prototype.getForegroundColor = function() {
-  return lib.notNull(this.foregroundColor_);
+  return this.foregroundColor_;
 };
 
 /**
@@ -830,6 +822,20 @@ hterm.Terminal.prototype.setCssVar = function(name, value,
                                               opt_prefix='--hterm-') {
   this.document_.documentElement.style.setProperty(
       `${opt_prefix}${name}`, value.toString());
+};
+
+/**
+ * Sets --hterm-{name} to the cracked rgb components (no alpha) if the provided
+ * input is valid.
+ *
+ * @param {string} name The variable to set.
+ * @param {?string} rgb The rgb value to assign to the variable.
+ */
+hterm.Terminal.prototype.setCssRgbColorVar = function(name, rgb) {
+  const ary = rgb ? lib.colors.crackRGB(rgb) : null;
+  if (ary) {
+    this.setCssVar(name, ary.slice(0, 3).join(','));
+  }
 };
 
 /**
@@ -1629,7 +1635,12 @@ menuitem:hover {
   --hterm-mouse-cursor-text: text;
   --hterm-mouse-cursor-pointer: pointer;
   --hterm-mouse-cursor-style: var(--hterm-mouse-cursor-text);
-${lib.colors.colorPalette.map((c, i) => `--hterm-color-${i}: ${c};`).join('\n')}
+
+  --hterm-color-background: 0,0,0;
+  --hterm-color-foreground: 255,255,255;
+${lib.colors.colorPalette.map((c, i) => `
+  --hterm-color-${i}: ${lib.colors.crackRGB(c).slice(0, 3).join(',')};
+`).join('')}
 }
 .uri-node:hover {
   text-decoration: underline;
@@ -1645,13 +1656,7 @@ ${lib.colors.colorPalette.map((c, i) => `--hterm-color-${i}: ${c};`).join('\n')}
   animation-iteration-count: infinite;
   animation-timing-function: ease-in-out;
   animation-direction: alternate;
-}
-
-${lib.colors.colorPalette.map((c, i) => `
-  .c-${i} { color: var(--hterm-color-${i}); }
-  .bg-${i} { background: var(--hterm-color-${i}); }
-`).join('\n')}
-`;
+}`;
   // Insert this stock style as the first node so that any user styles will
   // override w/out having to use !important everywhere.  The rules above mix
   // runtime variables with default ones designed to be overridden by the user,
@@ -2670,11 +2675,11 @@ hterm.Terminal.prototype.cursorRight = function(count) {
 hterm.Terminal.prototype.setReverseVideo = function(state) {
   this.options_.reverseVideo = state;
   if (state) {
-    this.scrollPort_.setForegroundColor(this.backgroundColor_);
-    this.scrollPort_.setBackgroundColor(this.foregroundColor_);
+    this.setCssRgbColorVar('foreground-color', this.backgroundColor_);
+    this.setCssRgbColorVar('background-color', this.foregroundColor_);
   } else {
-    this.scrollPort_.setForegroundColor(this.foregroundColor_);
-    this.scrollPort_.setBackgroundColor(this.backgroundColor_);
+    this.setCssRgbColorVar('foreground-color', this.foregroundColor_);
+    this.setCssRgbColorVar('background-color', this.backgroundColor_);
   }
 };
 
@@ -2684,8 +2689,7 @@ hterm.Terminal.prototype.setReverseVideo = function(state) {
  * This will not play the bell audio more than once per second.
  */
 hterm.Terminal.prototype.ringBell = function() {
-  this.cursorNode_.style.backgroundColor =
-      this.scrollPort_.getForegroundColor();
+  this.cursorNode_.style.backgroundColor = 'rgb(var(--hterm-foreground-color))';
 
   var self = this;
   setTimeout(function() {
