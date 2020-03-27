@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e759f04_3016e042",
+        "filename": "terminal/js/terminal_settings_theme.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-27T03:09:11Z",
+      "side": 1,
+      "message": "This always use the default theme styling even if the user has customized it. Is this what we want?\n\nMaybe can have a follow up cl to fix this since this one is already quite complicated.",
+      "range": {
+        "startLine": 332,
+        "startChar": 5,
+        "endLine": 341,
+        "endChar": 40
+      },
+      "revId": "9f072c48a40dd57a54bc0af9f8c37982eee191ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83767149_0a3d866c",
+        "filename": "terminal/js/terminal_settings_theme.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-27T03:09:11Z",
+      "side": 1,
+      "message": "this should never happen right? I think it is better to raise an exception instead of silently ignore.",
+      "range": {
+        "startLine": 399,
+        "startChar": 3,
+        "endLine": 401,
+        "endChar": 5
+      },
+      "revId": "9f072c48a40dd57a54bc0af9f8c37982eee191ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

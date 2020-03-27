@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a58f1b97_8e615163",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-27T03:09:11Z",
+      "side": 1,
+      "message": "I think you should mention in the title that this add theme customization supports",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "451531e06439f78a4289f5c55b74cd5c90082f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c98bb80_6dccabad",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-27T03:09:11Z",
+      "side": 1,
+      "message": "think this is useless now?",
+      "range": {
+        "startLine": 116,
+        "startChar": 5,
+        "endLine": 118,
+        "endChar": 9
+      },
+      "revId": "451531e06439f78a4289f5c55b74cd5c90082f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
