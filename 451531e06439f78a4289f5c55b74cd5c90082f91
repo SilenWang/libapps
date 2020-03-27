@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4b501a83_6aded4aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-27T04:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a58f1b97_8e615163",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "451531e06439f78a4289f5c55b74cd5c90082f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c98bb80_6dccabad",
         "filename": "terminal/js/terminal_settings_colorpicker.js",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "451531e06439f78a4289f5c55b74cd5c90082f91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36d00dac_9b520b53",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-27T04:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c98bb80_6dccabad",
+      "range": {
+        "startLine": 116,
+        "startChar": 5,
+        "endLine": 118,
+        "endChar": 9
+      },
+      "revId": "451531e06439f78a4289f5c55b74cd5c90082f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

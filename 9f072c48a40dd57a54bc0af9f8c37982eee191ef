@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a440ca24_f57ab914",
+        "filename": "terminal/js/terminal_settings_theme.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-27T04:56:39Z",
+      "side": 1,
+      "message": "This is the preview of the theme, so we always want the theme defaults.",
+      "parentUuid": "3e759f04_3016e042",
+      "range": {
+        "startLine": 332,
+        "startChar": 5,
+        "endLine": 341,
+        "endChar": 40
+      },
+      "revId": "9f072c48a40dd57a54bc0af9f8c37982eee191ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83767149_0a3d866c",
         "filename": "terminal/js/terminal_settings_theme.js",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "9f072c48a40dd57a54bc0af9f8c37982eee191ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84022305_d6d4b962",
+        "filename": "terminal/js/terminal_settings_theme.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-27T04:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83767149_0a3d866c",
+      "range": {
+        "startLine": 399,
+        "startChar": 3,
+        "endLine": 401,
+        "endChar": 5
+      },
+      "revId": "9f072c48a40dd57a54bc0af9f8c37982eee191ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
