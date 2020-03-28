@@ -1638,6 +1638,8 @@ menuitem:hover {
 
   --hterm-color-background: 0,0,0;
   --hterm-color-foreground: 255,255,255;
+  --hterm-default-background: 0,0,0;
+  --hterm-default-foreground: 255,255,255;
 ${lib.colors.colorPalette.map((c, i) => `
   --hterm-color-${i}: ${lib.colors.crackRGB(c).slice(0, 3).join(',')};
 `).join('')}
@@ -1656,7 +1658,34 @@ ${lib.colors.colorPalette.map((c, i) => `
   animation-iteration-count: infinite;
   animation-timing-function: ease-in-out;
   animation-direction: alternate;
-}`;
+}
+
+.bg-default {
+  background: rgb(var(--hterm-default-background));
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.fc-default {
+  color: rgb(var(--hterm-default-foreground));
+}
+
+.uc-default {
+  text-decoration-color: rgb(var(--hterm-default-foreground));
+}
+
+${lib.colors.colorPalette.map((c, i) => `
+  .fc-${i} {
+    color: rgb(var(--hterm-color-${i}));
+  }
+
+  .bc-${i} {
+    background: rgb(var(--hterm-color-${i}));
+  }
+`).join('')}
+`;
   // Insert this stock style as the first node so that any user styles will
   // override w/out having to use !important everywhere.  The rules above mix
   // runtime variables with default ones designed to be overridden by the user,

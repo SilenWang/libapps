@@ -33,11 +33,11 @@ hterm.TextAttributes = function(document) {
 
   // These properties cache the value in the color table, but foregroundSource
   // and backgroundSource contain the canonical values.
-  /** @type {symbol|string} */
+  /** @type {symbol|string|number} */
   this.foreground = this.DEFAULT_COLOR;
-  /** @type {symbol|string} */
+  /** @type {symbol|string|number} */
   this.background = this.DEFAULT_COLOR;
-  /** @type {symbol|string} */
+  /** @type {symbol|string|number} */
   this.underlineColor = this.DEFAULT_COLOR;
 
   /** @const */
@@ -219,14 +219,26 @@ hterm.TextAttributes.prototype.createContainer = function(
   var style = span.style;
   var classes = [];
 
-  if (this.foreground != this.DEFAULT_COLOR)
-    style.color = this.foreground.toString();
+  /**
+   * @param {!CSSStyleDeclaration} style
+   * @param {string} property
+   * @param {string} classPrefix
+   * @param {symbol|string|number} color
+   */
+  const setColor = (style, property, classPrefix, color) => {
+    if (typeof color == 'number') {
+      classes.push(`${classPrefix}-${color}`);
+    } else if (typeof color != this.DEFAULT_COLOR) {
+      style[property] = color.toString();
+    }
+  };
 
-  if (this.background != this.DEFAULT_COLOR)
-    style.backgroundColor = this.background.toString();
+  setColor(style, 'color', 'fc', this.foreground);
+  setColor(style, 'backgroundColor', 'bc', this.background);
 
-  if (this.enableBold && this.bold)
-    style.fontWeight = 'bold';
+  if (this.enableBold && this.bold) {
+    classes.push('bold');
+  }
 
   if (this.faint)
     span.faint = true;
@@ -245,8 +257,7 @@ hterm.TextAttributes.prototype.createContainer = function(
     textDecorationLine += ' underline';
     style.textDecorationStyle = this.underline;
   }
-  if (this.underlineColor != this.DEFAULT_COLOR)
-    style.textDecorationColor = this.underlineColor;
+  setColor(style, 'textDecorationColor', 'uc', this.underlineColor);
   if (this.strikethrough) {
     textDecorationLine += ' line-through';
     span.strikethrough = true;
@@ -357,13 +368,13 @@ hterm.TextAttributes.prototype.syncColors = function() {
 
   /**
    * @param {symbol|string|number} source
-   * @return {symbol|string}
+   * @return {symbol|string|number}
    */
   const colorFromSource = (source) => {
     if (source == this.SRC_DEFAULT) {
       return this.DEFAULT_COLOR;
     } else if (typeof source == 'number' && Number.isInteger(source)) {
-      return `rgb(var(--hterm-color-${source}))`;
+      return source;
     } else {
       return source.toString();
     }
