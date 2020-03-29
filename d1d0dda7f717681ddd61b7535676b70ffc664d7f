@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d8acecb_e9847881",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-29T21:29:43Z",
+      "side": 1,
+      "message": "This reminds me that when chrome.i18n is not available, we need to do a better job of\n\n1/ Falling back to english when a single message is missing.\n2/ Using en_gb when locale is en_au - maybe there are more mappings like this which are required.  Or maybe we should support more languages.  We currently only take a subset of the locales that are available.",
+      "range": {
+        "startLine": 15,
+        "startChar": 33,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "d1d0dda7f717681ddd61b7535676b70ffc664d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
