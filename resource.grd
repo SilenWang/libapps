@@ -1,0 +1,1930 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<grit base_dir="." latest_public_release="0" current_release="1"
+      source_lang_id="en" enc_check="möl">
+  <outputs>
+    <output filename="_locales/am/messages.json" lang="am" type="chrome_messages_json"/>
+    <output filename="_locales/ar/messages.json" lang="ar" type="chrome_messages_json"/>
+    <output filename="_locales/bg/messages.json" lang="bg" type="chrome_messages_json"/>
+    <output filename="_locales/bn/messages.json" lang="bn" type="chrome_messages_json"/>
+    <output filename="_locales/ca/messages.json" lang="ca" type="chrome_messages_json"/>
+    <output filename="_locales/cs/messages.json" lang="cs" type="chrome_messages_json"/>
+    <output filename="_locales/da/messages.json" lang="da" type="chrome_messages_json"/>
+    <output filename="_locales/de/messages.json" lang="de" type="chrome_messages_json"/>
+    <output filename="_locales/el/messages.json" lang="el" type="chrome_messages_json"/>
+    <output filename="_locales/en/messages.json" lang="en" type="chrome_messages_json"/>
+    <output filename="_locales/en_GB/messages.json" lang="en-GB" type="chrome_messages_json"/>
+    <output filename="_locales/es/messages.json" lang="es" type="chrome_messages_json"/>
+    <output filename="_locales/es_419/messages.json" lang="es-419" type="chrome_messages_json"/>
+    <output filename="_locales/et/messages.json" lang="et" type="chrome_messages_json"/>
+    <output filename="_locales/fa/messages.json" lang="fa" type="chrome_messages_json"/>
+    <output filename="_locales/fake_bidi/messages.json" lang="fake-bidi" type="chrome_messages_json"/>
+    <output filename="_locales/fi/messages.json" lang="fi" type="chrome_messages_json"/>
+    <output filename="_locales/fil/messages.json" lang="fil" type="chrome_messages_json"/>
+    <output filename="_locales/fr/messages.json" lang="fr" type="chrome_messages_json"/>
+    <output filename="_locales/gu/messages.json" lang="gu" type="chrome_messages_json"/>
+    <output filename="_locales/he/messages.json" lang="he" type="chrome_messages_json"/>
+    <output filename="_locales/hi/messages.json" lang="hi" type="chrome_messages_json"/>
+    <output filename="_locales/hr/messages.json" lang="hr" type="chrome_messages_json"/>
+    <output filename="_locales/hu/messages.json" lang="hu" type="chrome_messages_json"/>
+    <output filename="_locales/id/messages.json" lang="id" type="chrome_messages_json"/>
+    <output filename="_locales/it/messages.json" lang="it" type="chrome_messages_json"/>
+    <output filename="_locales/ja/messages.json" lang="ja" type="chrome_messages_json"/>
+    <output filename="_locales/kn/messages.json" lang="kn" type="chrome_messages_json"/>
+    <output filename="_locales/ko/messages.json" lang="ko" type="chrome_messages_json"/>
+    <output filename="_locales/lt/messages.json" lang="lt" type="chrome_messages_json"/>
+    <output filename="_locales/lv/messages.json" lang="lv" type="chrome_messages_json"/>
+    <output filename="_locales/ml/messages.json" lang="ml" type="chrome_messages_json"/>
+    <output filename="_locales/mr/messages.json" lang="mr" type="chrome_messages_json"/>
+    <output filename="_locales/ms/messages.json" lang="ms" type="chrome_messages_json"/>
+    <output filename="_locales/nl/messages.json" lang="nl" type="chrome_messages_json"/>
+    <output filename="_locales/no/messages.json" lang="no" type="chrome_messages_json"/>
+    <output filename="_locales/pl/messages.json" lang="pl" type="chrome_messages_json"/>
+    <output filename="_locales/pt_BR/messages.json" lang="pt-BR" type="chrome_messages_json"/>
+    <output filename="_locales/pt_PT/messages.json" lang="pt-PT" type="chrome_messages_json"/>
+    <output filename="_locales/ro/messages.json" lang="ro" type="chrome_messages_json"/>
+    <output filename="_locales/ru/messages.json" lang="ru" type="chrome_messages_json"/>
+    <output filename="_locales/sk/messages.json" lang="sk" type="chrome_messages_json"/>
+    <output filename="_locales/sl/messages.json" lang="sl" type="chrome_messages_json"/>
+    <output filename="_locales/sr/messages.json" lang="sr" type="chrome_messages_json"/>
+    <output filename="_locales/sv/messages.json" lang="sv" type="chrome_messages_json"/>
+    <output filename="_locales/sw/messages.json" lang="sw" type="chrome_messages_json"/>
+    <output filename="_locales/ta/messages.json" lang="ta" type="chrome_messages_json"/>
+    <output filename="_locales/te/messages.json" lang="te" type="chrome_messages_json"/>
+    <output filename="_locales/th/messages.json" lang="th" type="chrome_messages_json"/>
+    <output filename="_locales/tr/messages.json" lang="tr" type="chrome_messages_json"/>
+    <output filename="_locales/uk/messages.json" lang="uk" type="chrome_messages_json"/>
+    <output filename="_locales/vi/messages.json" lang="vi" type="chrome_messages_json"/>
+    <output filename="_locales/zh_CN/messages.json" lang="zh-CN" type="chrome_messages_json"/>
+    <output filename="_locales/zh_TW/messages.json" lang="zh-TW" type="chrome_messages_json"/>
+  </outputs>
+
+  <translations>
+    <file lang="am" path="resource/am.xtb"/>
+    <file lang="ar" path="resource/ar.xtb"/>
+    <file lang="bg" path="resource/bg.xtb"/>
+    <file lang="bn" path="resource/bn.xtb"/>
+    <file lang="ca" path="resource/ca.xtb"/>
+    <file lang="cs" path="resource/cs.xtb"/>
+    <file lang="da" path="resource/da.xtb"/>
+    <file lang="de" path="resource/de.xtb"/>
+    <file lang="el" path="resource/el.xtb"/>
+    <file lang="en" path="resource/en.xtb"/>
+    <file lang="en-GB" path="resource/en_GB.xtb"/>
+    <file lang="es" path="resource/es.xtb"/>
+    <file lang="es-419" path="resource/es_419.xtb"/>
+    <file lang="et" path="resource/et.xtb"/>
+    <file lang="fa" path="resource/fa.xtb"/>
+    <file lang="fi" path="resource/fi.xtb"/>
+    <file lang="fil" path="resource/fil.xtb"/>
+    <file lang="fr" path="resource/fr.xtb"/>
+    <file lang="gu" path="resource/gu.xtb"/>
+    <file lang="he" path="resource/he.xtb"/>
+    <file lang="hi" path="resource/hi.xtb"/>
+    <file lang="hr" path="resource/hr.xtb"/>
+    <file lang="hu" path="resource/hu.xtb"/>
+    <file lang="id" path="resource/id.xtb"/>
+    <file lang="it" path="resource/it.xtb"/>
+    <file lang="ja" path="resource/ja.xtb"/>
+    <file lang="kn" path="resource/kn.xtb"/>
+    <file lang="ko" path="resource/ko.xtb"/>
+    <file lang="lt" path="resource/lt.xtb"/>
+    <file lang="lv" path="resource/lv.xtb"/>
+    <file lang="ml" path="resource/ml.xtb"/>
+    <file lang="mr" path="resource/mr.xtb"/>
+    <file lang="ms" path="resource/ms.xtb"/>
+    <file lang="nl" path="resource/nl.xtb"/>
+    <file lang="no" path="resource/no.xtb"/>
+    <file lang="pl" path="resource/pl.xtb"/>
+    <file lang="pt-BR" path="resource/pt_BR.xtb"/>
+    <file lang="pt-PT" path="resource/pt_PT.xtb"/>
+    <file lang="ro" path="resource/ro.xtb"/>
+    <file lang="ru" path="resource/ru.xtb"/>
+    <file lang="sk" path="resource/sk.xtb"/>
+    <file lang="sl" path="resource/sl.xtb"/>
+    <file lang="sr" path="resource/sr.xtb"/>
+    <file lang="sv" path="resource/sv.xtb"/>
+    <file lang="sw" path="resource/sw.xtb"/>
+    <file lang="ta" path="resource/ta.xtb"/>
+    <file lang="te" path="resource/te.xtb"/>
+    <file lang="th" path="resource/th.xtb"/>
+    <file lang="tr" path="resource/tr.xtb"/>
+    <file lang="uk" path="resource/uk.xtb"/>
+    <file lang="vi" path="resource/vi.xtb"/>
+    <file lang="zh-CN" path="resource/zh_CN.xtb"/>
+    <file lang="zh-TW" path="resource/zh_TW.xtb"/>
+  </translations>
+
+  <release seq="1">
+    <messages fallback_to_english="true">
+      <message name="ALREADY_MOUNTED_MESSAGE"
+               desc="Message displayed after an existing file system tries to mount again">
+        File system is already mounted!
+      </message>
+      <message name="BACKUP_PREFS"
+               desc="Label for the link in the options page that lets the user save a backup copy of their preferences (e.g. colors, fonts, etc...).">
+        Save Backup
+      </message>
+      <message name="BAD_DESTINATION"
+               desc="Error displayed when we can't parse the destination for the ssh command.">
+        Unable to parse destination: <ph name="dest">$1<ex>invalid.destination</ex></ph>
+      </message>
+      <message name="BEFORE_UNLOAD"
+               desc="The message shown to a user when they try to close a tab with an open session.">
+        Closing this tab will disconnect this session.
+      </message>
+      <message name="CACHE_PIN_PROMPT"
+               desc="Prompt asking whether the smart card PIN should be saved for the duration of the current SSH session. The '(y/N)' should not be translated and indicates that the PIN is cached if the user replies with either 'y' or 'Y', otherwise it is not cached.">
+        Cache the PIN for this SSH session? (y/N): 
+      </message>
+      <message name="CANCEL_BUTTON_LABEL"
+               desc="The label for the Cancel button in dialogs.">
+        Cancel
+      </message>
+      <message name="CHANGELOG"
+               desc="A link to the list of recent commits (ChangeLog).">
+        ChangeLog
+      </message>
+      <message name="CLEAR_KNOWN_HOSTS_MENU_LABEL"
+               desc="The menu label to clear the list of SSH known host keys.">
+        Clear SSH known_hosts
+      </message>
+      <message name="CMD_SSH_FORGET_HOST_HELP"
+               desc="Long form help text for this command.">
+        This command displays a menu of known hosts and prompts for the host to forget.
+      </message>
+      <message name="CMD_SSH_FORGET_HOST_TITLE"
+               desc="One-sentence description for this command.">
+        Forget a known ssh host.
+      </message>
+      <message name="CMD_SSH_HELP"
+               desc="Long form help text for this command. Do not translate the parameter names in |pipes|.">
+        The |username| and |hostname| parameters are required, |port| is optional. If port is not specified it defaults to 22.
+      </message>
+      <message name="CMD_SSH_TITLE"
+               desc="One-sentence description for this command.">
+        Opens a new SSH session.
+      </message>
+      <message name="COMMAND_COMPLETE"
+               desc="Message displayed when the current command has completed and the program has exited (quit running).">
+        The command <ph name="name">$1<ex>ssh</ex></ph> exited with status code <ph name="code">$2<ex>0</ex></ph>.
+      </message>
+      <message name="COMMAND_NOT_SUPPORTED"
+               desc="When a command is not supported on the current operating system.">
+        <ph name="command">$1<ex>crosh</ex></ph> is not supported on this version of Chrome
+      </message>
+      <message name="COMMAND_STARTUP_FAILED"
+               desc="When running a command (e.g. ssh or crosh) failed to start.">
+        Launching <ph name="command">$1<ex>crosh</ex></ph> failed: <ph name="error">$2<ex>Invalid process name.</ex></ph>
+      </message>
+      <message name="CONNECTING"
+               desc="Status message shown when connecting to a SSH server.">
+        Connecting to <ph name="destination">$1<ex>username@example.com</ex></ph>...
+      </message>
+      <message name="CONNECTION_DIALOG_NAME"
+               desc="Name for the main connection dialog when shown in lists.">
+        Connection Dialog
+      </message>
+      <message name="CONNECT_BUTTON_LABEL"
+               desc="Label for the connect button.">
+        Connect
+      </message>
+      <message name="CONNECT_OR_EXIT_MESSAGE"
+               desc="Message displayed after a connection closes and the user cannot reconnect. Do not translate the (C) or (X) fields as they are keyboard shortcuts. Placing them after the word is OK like: Exit (X).">
+        (C)hoose another connection or E(x)it?
+      </message>
+      <message name="CONSOLE_CROSH_OPTIONS_NOTICE"
+               desc="Shown to users who open up the JavaScript developer console. Direct them to the options page instead. Do not translate 'term_', but the quote style may be changed as makes sense for the language.">
+        Did you know there is a dedicated options page?
+No need to modify 'term_' directly anymore!
+Press <ph name="shortcut">$1<ex>Ctrl+Shift+P</ex></ph> to open it, or click:
+<ph name="url">$2<ex>chrome-extension://okddffdblfhhnmhodogpojmfkjmhinfp/html/nassh_preferences_editor.html</ex></ph>
+      </message>
+      <message name="CONSOLE_NASSH_OPTIONS_NOTICE"
+               desc="Shown to users who open up the JavaScript developer console. Direct them to the options page instead. Do not translate 'term_', but the quote style may be changed as makes sense for the language.">
+        Did you know there is a dedicated options page?
+No need to modify 'term_' directly anymore!
+<ph name="url">$1<ex>chrome-extension://okddffdblfhhnmhodogpojmfkjmhinfp/html/nassh_preferences_editor.html</ex></ph>
+      </message>
+      <message name="DELETE_BUTTON_LABEL"
+               desc="The label for the delete button. Used to delete a specific SSH connection profile. It should be translated as a general term and not as a keyboard key reference.">
+        Delete
+      </message>
+      <message name="DEL_KEYCAP"
+               desc="The keycap for the delete key, displayed on the delete button. It should be localized, but focus on the intent of it being a reference to the keyboard button.">
+        [DEL]
+      </message>
+      <message name="DISCONNECT_MESSAGE"
+               desc="Message displayed after the plugin exits, but before the reconnect message.">
+        NaCl plugin exited with status code <ph name="code">$1<ex>0</ex></ph>.
+      </message>
+      <message name="ENTER_KEYCAP"
+               desc="The keycap for the enter key, displayed on the connect button. It should be localized, but focus on the intent of it being a reference to the keyboard button.">
+        [ENTER]
+      </message>
+      <message name="FAQ_MENU_LABEL"
+               desc="The menu label to open the FAQ (frequently asked questions) documentation.">
+        FAQ
+      </message>
+      <message name="FIELD_ARGSTR_PLACEHOLDER"
+               desc="Placeholder text for the optional ssh arguments field. These are command line flags to the ssh program itself. Translators: the text does not need to be kept lowercase.">
+        extra command line arguments
+      </message>
+      <message name="FIELD_DESCRIPTION_ARIA_LABEL"
+               desc="Text use as the aria-label for the 'description' field. This is a field users fill in to describe the specific ssh connection profile they've created.">
+        description
+      </message>
+      <message name="FIELD_DESCRIPTION_PLACEHOLDER"
+               desc="Placeholder text for the custom connection name. This string can be fully translated, but it should keep the 'username' and 'hostname' together with an @ sign.">
+        username@hostname or free form text
+      </message>
+      <message name="FIELD_HOSTNAME_ARIA_LABEL"
+               desc="Label for the SSH server hostname.">
+        hostname
+      </message>
+      <message name="FIELD_HOSTNAME_PLACEHOLDER"
+               desc="Placeholder for the SSH server hostname.">
+        hostname
+      </message>
+      <message name="FIELD_MOUNT_PATH_PLACEHOLDER"
+               desc="Placeholder text for the mount path field. This is the remote directory used for SFTP mounts.">
+        the default path is the user's home directory
+      </message>
+      <message name="FIELD_NASSH_OPTIONS_ARIA_LABEL"
+               desc="Label for command line options to the SSH relay server. The relay server is like a web proxy for connections. 'SSH' refers to the protocol and probably should not be translated if the language does not have a common replacement.">
+        SSH relay server options
+      </message>
+      <message name="FIELD_NASSH_OPTIONS_PLACEHOLDER"
+               desc="Placeholder for command line options to the SSH relay server. The relay server is like a web proxy for connections. 'SSH' refers to the protocol and probably should not be translated if the language does not have a common replacement.">
+        SSH relay server options
+      </message>
+      <message name="FIELD_PORT_ARIA_LABEL"
+               desc="Label for the network port.">
+        port
+      </message>
+      <message name="FIELD_PORT_PLACEHOLDER"
+               desc="Placeholder for the network port.">
+        port
+      </message>
+      <message name="FIELD_TERMINAL_PROFILE_PLACEHOLDER"
+               desc="Placeholder text for the default terminal emulator profile name.">
+        default
+      </message>
+      <message name="FIELD_USERNAME_ARIA_LABEL"
+               desc="Label for the remote username for accessing the SSH server.">
+        username
+      </message>
+      <message name="FIELD_USERNAME_PLACEHOLDER"
+               desc="Placeholder for the remote username for accessing the SSH server.">
+        username
+      </message>
+      <message name="FOUND_RELAY"
+               desc="Text displayed in the terminal when the user is connecting through a relay server (which is like a web proxy for connections).">
+        Found relay server: <ph name="url">$1<ex>http://proxy.example.com:8023/</ex></ph>
+      </message>
+      <message name="GET_PROFILE_ERROR"
+               desc="Error message shown when trying to load an unknown/invalid connection profile.">
+        ERROR: Could not load profile <ph name="id">$1<ex>3dc8</ex></ph>:
+<ph name="msg">$2<ex>Unknown profile-ids: 3dc8</ex></ph>
+      </message>
+      <message name="HTERM_ANNOUNCE_CURRENT_SCREEN_HEADER"
+               desc="Message spoken to a user through Assistive Technology when they page up/down through the scrollport. The percentage of the document that has been scrolled is read out, followed by the text that is currently visible on screen.">
+        <ph name="percent">$1<ex>15</ex></ph>% scrolled,
+      </message>
+      <message name="HTERM_BUTTON_ALLOW_ALWAYS"
+               desc="Button label for always allowing the requested feature.">
+        Always allow
+      </message>
+      <message name="HTERM_BUTTON_ALLOW_SESSION"
+               desc="Button label for allowing the requested feature for this session only.">
+        Allow this session
+      </message>
+      <message name="HTERM_BUTTON_BLOCK"
+               desc="Button label for blocking the requested feature.">
+        Block
+      </message>
+      <message name="HTERM_BUTTON_PAGE_DOWN"
+               desc="Button label for scrolling down one page in the terminal output history.">
+        Page down
+      </message>
+      <message name="HTERM_BUTTON_PAGE_UP"
+               desc="Button label for scrolling up one page in the terminal output history.">
+        Page up
+      </message>
+      <message name="HTERM_LOADING_RESOURCE_FAILED"
+               desc="Message shown to the user when loading a resource (image, audio file, video, etc...) failed for any reason.">
+        Loading <ph name="resource">$1<ex>some-image.gif</ex></ph> failed
+      </message>
+      <message name="HTERM_LOADING_RESOURCE_START"
+               desc="Message shown to the user when loading a resource (image, audio file, video, etc...).">
+        Loading <ph name="resource">$1<ex>some-image.gif</ex></ph> ...
+      </message>
+      <message name="HTERM_NAME_PREF_ALLOW_IMAGES_INLINE"
+               desc="Label text shown for the hterm 'allow-images-inline' preference.">
+        Allow inline image display
+      </message>
+      <message name="HTERM_NAME_PREF_ALT_BACKSPACE_IS_META_BACKSPACE"
+               desc="Label text shown for the hterm 'alt-backspace-is-meta-backspace' preference.">
+        Alt+Backspace is Meta+Backspace
+      </message>
+      <message name="HTERM_NAME_PREF_ALT_GR_MODE"
+               desc="Label text shown for the hterm 'alt-gr-mode' preference.">
+        AltGr key mode
+      </message>
+      <message name="HTERM_NAME_PREF_ALT_IS_META"
+               desc="Label text shown for the hterm 'alt-is-meta' preference.">
+        Treat Alt key as Meta key
+      </message>
+      <message name="HTERM_NAME_PREF_ALT_SENDS_WHAT"
+               desc="Label text shown for the hterm 'alt-sends-what' preference.">
+        Alt key modifier handling
+      </message>
+      <message name="HTERM_NAME_PREF_AUDIBLE_BELL_SOUND"
+               desc="Label text shown for the hterm 'audible-bell-sound' preference.">
+        Alert bell sound (URI)
+      </message>
+      <message name="HTERM_NAME_PREF_BACKGROUND_COLOR"
+               desc="Label text shown for the hterm 'background-color' preference.">
+        Background color
+      </message>
+      <message name="HTERM_NAME_PREF_BACKGROUND_IMAGE"
+               desc="Label text shown for the hterm 'background-image' preference.">
+        Background image
+      </message>
+      <message name="HTERM_NAME_PREF_BACKGROUND_POSITION"
+               desc="Label text shown for the hterm 'background-position' preference.">
+        Background image position
+      </message>
+      <message name="HTERM_NAME_PREF_BACKGROUND_SIZE"
+               desc="Label text shown for the hterm 'background-size' preference.">
+        Background image size
+      </message>
+      <message name="HTERM_NAME_PREF_BACKSPACE_SENDS_BACKSPACE"
+               desc="Label text shown for the hterm 'backspace-sends-backspace' preference.">
+        Backspace key behavior
+      </message>
+      <message name="HTERM_NAME_PREF_CHARACTER_MAP_OVERRIDES"
+               desc="Label text shown for the hterm 'character-map-overrides' preference.">
+        Character map overrides
+      </message>
+      <message name="HTERM_NAME_PREF_CLEAR_SELECTION_AFTER_COPY"
+               desc="Label text shown for the hterm 'clear-selection-after-copy' preference.">
+        Automatically clear text selection
+      </message>
+      <message name="HTERM_NAME_PREF_CLOSE_ON_EXIT"
+               desc="Label text shown for the hterm 'close-on-exit' preference.">
+        Close window on exit
+      </message>
+      <message name="HTERM_NAME_PREF_COLOR_PALETTE_OVERRIDES"
+               desc="Label text shown for the hterm 'color-palette-overrides' preference.">
+        Initial color palette
+      </message>
+      <message name="HTERM_NAME_PREF_COPY_ON_SELECT"
+               desc="Label text shown for the hterm 'copy-on-select' preference.">
+        Automatically copy selected content
+      </message>
+      <message name="HTERM_NAME_PREF_CTRL_C_COPY"
+               desc="Label text shown for the hterm 'ctrl-c-copy' preference.">
+        Ctrl+C copy behavior
+      </message>
+      <message name="HTERM_NAME_PREF_CTRL_PLUS_MINUS_ZERO_ZOOM"
+               desc="Label text shown for the hterm 'ctrl-plus-minus-zero-zoom' preference.">
+        Ctrl++/-/0 zoom behavior
+      </message>
+      <message name="HTERM_NAME_PREF_CTRL_V_PASTE"
+               desc="Label text shown for the hterm 'ctrl-v-paste' preference.">
+        Ctrl+V paste behavior
+      </message>
+      <message name="HTERM_NAME_PREF_CURSOR_BLINK"
+               desc="Label text shown for the hterm 'cursor-blink' preference.">
+        Cursor blink
+      </message>
+      <message name="HTERM_NAME_PREF_CURSOR_BLINK_CYCLE"
+               desc="Label text shown for the hterm 'cursor-blink-cycle' preference.">
+        Cursor blink rate
+      </message>
+      <message name="HTERM_NAME_PREF_CURSOR_COLOR"
+               desc="Label text shown for the hterm 'cursor-color' preference.">
+        Text cursor color
+      </message>
+      <message name="HTERM_NAME_PREF_CURSOR_SHAPE"
+               desc="Label text shown for the hterm 'cursor-shape' preference.">
+        Text cursor shape
+      </message>
+      <message name="HTERM_NAME_PREF_DESKTOP_NOTIFICATION_BELL"
+               desc="Label text shown for the hterm 'desktop-notification-bell' preference.">
+        Create desktop notifications for alert bells
+      </message>
+      <message name="HTERM_NAME_PREF_EAST_ASIAN_AMBIGUOUS_AS_TWO_COLUMN"
+               desc="Label text shown for the hterm 'east-asian-ambiguous-as-two-column' preference.">
+        East Asian Ambiguous use two columns
+      </message>
+      <message name="HTERM_NAME_PREF_ENABLE_8_BIT_CONTROL"
+               desc="Label text shown for the hterm 'enable-8-bit-control' preference.">
+        Support non-UTF-8 C1 control characters
+      </message>
+      <message name="HTERM_NAME_PREF_ENABLE_BLINK"
+               desc="Label text shown for the hterm 'enable-blink' preference.">
+        Enable blinking text
+      </message>
+      <message name="HTERM_NAME_PREF_ENABLE_BOLD"
+               desc="Label text shown for the hterm 'enable-bold' preference.">
+        Bold text behavior
+      </message>
+      <message name="HTERM_NAME_PREF_ENABLE_BOLD_AS_BRIGHT"
+               desc="Label text shown for the hterm 'enable-bold-as-bright' preference.">
+        Use bright colors with bold text
+      </message>
+      <message name="HTERM_NAME_PREF_ENABLE_CLIPBOARD_NOTICE"
+               desc="Label text shown for the hterm 'enable-clipboard-notice' preference.">
+        Show notification when copying content
+      </message>
+      <message name="HTERM_NAME_PREF_ENABLE_CLIPBOARD_WRITE"
+               desc="Label text shown for the hterm 'enable-clipboard-write' preference.">
+        Allow remote clipboard writes
+      </message>
+      <message name="HTERM_NAME_PREF_ENABLE_CSI_J_3"
+               desc="Label text shown for the hterm 'enable-csi-j-3' preference.">
+        Allow clearing of scrollback buffer (CSI-J-3)
+      </message>
+      <message name="HTERM_NAME_PREF_ENABLE_DEC12"
+               desc="Label text shown for the hterm 'enable-dec12' preference.">
+        Allow changing of text cursor blinking
+      </message>
+      <message name="HTERM_NAME_PREF_ENABLE_RESIZE_STATUS"
+               desc="Label text shown for the hterm 'enable-resize-status' preference.">
+        Show terminal dimensions when resized
+      </message>
+      <message name="HTERM_NAME_PREF_ENVIRONMENT"
+               desc="Label text shown for the hterm 'environment' preference.">
+        Environment variables
+      </message>
+      <message name="HTERM_NAME_PREF_FONT_FAMILY"
+               desc="Label text shown for the hterm 'font-family' preference.">
+        Text font family
+      </message>
+      <message name="HTERM_NAME_PREF_FONT_SIZE"
+               desc="Label text shown for the hterm 'font-size' preference.">
+        Text font size
+      </message>
+      <message name="HTERM_NAME_PREF_FONT_SMOOTHING"
+               desc="Label text shown for the hterm 'font-smoothing' preference.">
+        Text font smoothing
+      </message>
+      <message name="HTERM_NAME_PREF_FOREGROUND_COLOR"
+               desc="Label text shown for the hterm 'foreground-color' preference.">
+        Text color
+      </message>
+      <message name="HTERM_NAME_PREF_HIDE_MOUSE_WHILE_TYPING"
+               desc="Label text shown for the hterm 'hide-mouse-while-typing' preference.">
+        Hide mouse cursor while typing
+      </message>
+      <message name="HTERM_NAME_PREF_HOME_KEYS_SCROLL"
+               desc="Label text shown for the hterm 'home-keys-scroll' preference.">
+        Home/End key scroll behavior
+      </message>
+      <message name="HTERM_NAME_PREF_KEYBINDINGS"
+               desc="Label text shown for the hterm 'keybindings' preference.">
+        Keyboard bindings/shortcuts
+      </message>
+      <message name="HTERM_NAME_PREF_KEYBINDINGS_OS_DEFAULTS"
+               desc="Label text shown for the hterm 'keybindings-os-defaults' preference.">
+        Use default OS Keyboard bindings/shortcuts
+      </message>
+      <message name="HTERM_NAME_PREF_MEDIA_KEYS_ARE_FKEYS"
+               desc="Label text shown for the hterm 'media-keys-are-fkeys' preference.">
+        Media keys are Fkeys
+      </message>
+      <message name="HTERM_NAME_PREF_META_SENDS_ESCAPE"
+               desc="Label text shown for the hterm 'meta-sends-escape' preference.">
+        Meta key modifier handling
+      </message>
+      <message name="HTERM_NAME_PREF_MOUSE_PASTE_BUTTON"
+               desc="Label text shown for the hterm 'mouse-paste-button' preference.">
+        Mouse button paste
+      </message>
+      <message name="HTERM_NAME_PREF_MOUSE_RIGHT_CLICK_PASTE"
+               desc="Label text shown for the hterm 'mouse-right-click-paste' preference.">
+        Mouse right clicks paste content
+      </message>
+      <message name="HTERM_NAME_PREF_PAGE_KEYS_SCROLL"
+               desc="Label text shown for the hterm 'page-keys-scroll' preference.">
+        Page Up/Down key scroll behavior
+      </message>
+      <message name="HTERM_NAME_PREF_PASS_ALT_NUMBER"
+               desc="Label text shown for the hterm 'pass-alt-number' preference.">
+        Alt+1..9 switch tab behavior
+      </message>
+      <message name="HTERM_NAME_PREF_PASS_CTRL_N"
+               desc="Label text shown for the hterm 'pass-ctrl-n' preference.">
+        Ctrl+N new window behavior
+      </message>
+      <message name="HTERM_NAME_PREF_PASS_CTRL_NUMBER"
+               desc="Label text shown for the hterm 'pass-ctrl-number' preference.">
+        Ctrl+1..9 switch tab behavior
+      </message>
+      <message name="HTERM_NAME_PREF_PASS_CTRL_T"
+               desc="Label text shown for the hterm 'pass-ctrl-t' preference.">
+        Ctrl+T new tab behavior
+      </message>
+      <message name="HTERM_NAME_PREF_PASS_CTRL_TAB"
+               desc="Label text shown for the hterm 'pass-ctrl-tab' preference.">
+        Ctrl+Tab switch tab behavior
+      </message>
+      <message name="HTERM_NAME_PREF_PASS_CTRL_W"
+               desc="Label text shown for the hterm 'pass-ctrl-w' preference.">
+        Ctrl+W close tab behavior
+      </message>
+      <message name="HTERM_NAME_PREF_PASS_META_NUMBER"
+               desc="Label text shown for the hterm 'pass-meta-number' preference.">
+        Meta+1..9 switch tab behavior
+      </message>
+      <message name="HTERM_NAME_PREF_PASS_META_V"
+               desc="Label text shown for the hterm 'pass-meta-v' preference.">
+        Meta+V paste behavior
+      </message>
+      <message name="HTERM_NAME_PREF_PASTE_ON_DROP"
+               desc="Label text shown for the hterm 'paste-on-drop' preference.">
+        Allow drag &amp; drop to paste
+      </message>
+      <message name="HTERM_NAME_PREF_RECEIVE_ENCODING"
+               desc="Label text shown for the hterm 'receive-encoding' preference.">
+        Receive encoding
+      </message>
+      <message name="HTERM_NAME_PREF_SCROLLBAR_VISIBLE"
+               desc="Label text shown for the hterm 'scrollbar-visible' preference.">
+        Scrollbar visibility
+      </message>
+      <message name="HTERM_NAME_PREF_SCROLL_ON_KEYSTROKE"
+               desc="Label text shown for the hterm 'scroll-on-keystroke' preference.">
+        Scroll to bottom after keystroke
+      </message>
+      <message name="HTERM_NAME_PREF_SCROLL_ON_OUTPUT"
+               desc="Label text shown for the hterm 'scroll-on-output' preference.">
+        Scroll to bottom after new output
+      </message>
+      <message name="HTERM_NAME_PREF_SCROLL_WHEEL_MAY_SEND_ARROW_KEYS"
+               desc="Label text shown for the hterm 'scroll-wheel-may-send-arrow-keys' preference.">
+        Emulate arrow keys with scroll wheel
+      </message>
+      <message name="HTERM_NAME_PREF_SCROLL_WHEEL_MOVE_MULTIPLIER"
+               desc="Label text shown for the hterm 'scroll-wheel-move-multiplier' preference.">
+        Mouse scroll wheel multiplier
+      </message>
+      <message name="HTERM_NAME_PREF_SHIFT_INSERT_PASTE"
+               desc="Label text shown for the hterm 'shift-insert-paste' preference.">
+        Shift+Insert paste
+      </message>
+      <message name="HTERM_NAME_PREF_TERMINAL_ENCODING"
+               desc="Label text shown for the hterm 'terminal-encoding' preference.">
+        Terminal encoding
+      </message>
+      <message name="HTERM_NAME_PREF_USER_CSS"
+               desc="Label text shown for the hterm 'user-css' preference.">
+        Custom CSS (URI)
+      </message>
+      <message name="HTERM_NAME_PREF_USER_CSS_TEXT"
+               desc="Label text shown for the hterm 'user-css-text' preference.">
+        Custom CSS (inline text)
+      </message>
+      <message name="HTERM_NAME_PREF_USE_DEFAULT_WINDOW_COPY"
+               desc="Label text shown for the hterm 'use-default-window-copy' preference.">
+        Let the browser handle text copying
+      </message>
+      <message name="HTERM_NAME_PREF_WORD_BREAK_MATCH_LEFT"
+               desc="Label text shown for the hterm 'word-break-match-left' preference.">
+        Automatic selection halting (to the left)
+      </message>
+      <message name="HTERM_NAME_PREF_WORD_BREAK_MATCH_MIDDLE"
+               desc="Label text shown for the hterm 'word-break-match-middle' preference.">
+        Word break characters
+      </message>
+      <message name="HTERM_NAME_PREF_WORD_BREAK_MATCH_RIGHT"
+               desc="Label text shown for the hterm 'word-break-match-right' preference.">
+        Automatic selection halting (to the right)
+      </message>
+      <message name="HTERM_POPUP_INLINE_IMAGE"
+               desc="Message shown when asking users how they want to display inline images.">
+        Inline Images
+      </message>
+      <message name="HTERM_POPUP_INLINE_IMAGE_DISABLED"
+               desc="Message shown to the user when trying to display an image but support is disabled.">
+        Inline Images Disabled
+      </message>
+      <message name="HTERM_PREF_ALLOW_IMAGES_INLINE"
+               desc="Help text shown for the hterm 'allow-images-inline' preference.">
+        Whether to allow the remote host to display images in the terminal.
+
+By default, we prompt until a choice is made.
+      </message>
+      <message name="HTERM_PREF_ALT_BACKSPACE_IS_META_BACKSPACE"
+               desc="Help text shown for the hterm 'alt-backspace-is-meta-backspace' preference. 'Alt', 'Backspace', and 'DEL' are the names of the keyboard buttons and may be translated as makes sense.">
+        If set, undoes the Chrome OS Alt+Backspace-&gt;DEL remap, so that Alt+Backspace indeed is Alt+Backspace.
+      </message>
+      <message name="HTERM_PREF_ALT_GR_MODE"
+               desc="Help text shown for the hterm 'alt-gr-mode' preference. 'Alt' and 'AltGR' are the names of the keyboard buttons and may be translated as makes sense. Do not translate 'navigator.language' or anything else in quotes here. The quote style may be changed as makes sense for the language. The 'else' keyword here should be translated with its normal meaning.">
+        Select an AltGr detection heuristic.
+
+'null': Autodetect based on navigator.language:
+      'en-us' =&gt; 'none', else =&gt; 'right-alt'
+'none': Disable any AltGr related munging.
+'ctrl-alt': Assume Ctrl+Alt means AltGr.
+'left-alt': Assume left Alt means AltGr.
+'right-alt': Assume right Alt means AltGr.
+      </message>
+      <message name="HTERM_PREF_ALT_IS_META"
+               desc="Help text shown for the hterm 'alt-is-meta' preference. 'Meta' and 'Alt' are the names of the keyboard buttons and may be translated as makes sense.">
+        Whether the Alt key acts as a Meta key or as a distinct Alt key.
+      </message>
+      <message name="HTERM_PREF_ALT_SENDS_WHAT"
+               desc="Help text shown for the hterm 'alt-sends-what' preference. 'Alt' and 'ESC' are the keyboard buttons and may be translated as makes sense. 'escape', '8-bit', and 'browser-key' are user selectable values and should not be translated. 'xterm' is the name of a program and should not be translated.">
+        Controls how the Alt key is handled.
+
+  escape: Send an ESC prefix.
+  8-bit: Add 128 to the typed character as in xterm.
+  browser-key: Wait for the keypress event and see what the browser
+    says. (This won't work well on platforms where the browser
+    performs a default action for some Alt sequences.)
+      </message>
+      <message name="HTERM_PREF_AUDIBLE_BELL_SOUND"
+               desc="Help text shown for the hterm 'audible-bell-sound' preference.">
+        URL of the terminal bell sound. Empty string for no audible bell.
+      </message>
+      <message name="HTERM_PREF_BACKGROUND_COLOR"
+               desc="Help text shown for the hterm 'background-color' preference.">
+        The background color for text with no other color attributes.
+      </message>
+      <message name="HTERM_PREF_BACKGROUND_IMAGE"
+               desc="Help text shown for the hterm 'background-image' preference. The example code should not be translated.">
+        CSS value of the background image. Empty string for no image.
+
+For example:
+  url(https://goo.gl/anedTK)
+  linear-gradient(top bottom, blue, red)
+      </message>
+      <message name="HTERM_PREF_BACKGROUND_POSITION"
+               desc="Help text shown for the hterm 'background-position' preference. The example code should not be translated.">
+        CSS value of the background image position.
+
+For example:
+  10% 10%
+  center
+      </message>
+      <message name="HTERM_PREF_BACKGROUND_SIZE"
+               desc="Help text shown for the hterm 'background-size' preference.">
+        CSS value of the background image size.
+      </message>
+      <message name="HTERM_PREF_BACKSPACE_SENDS_BACKSPACE"
+               desc="Help text shown for the hterm 'backspace-sends-backspace' preference.">
+        If true, the backspace should send BS ('\x08', aka ^H). Otherwise the backspace key should send '\x7f'.
+      </message>
+      <message name="HTERM_PREF_CHARACTER_MAP_OVERRIDES"
+               desc="Help text shown for the hterm 'character-map-overrides' preference.">
+        This is specified as an object. It is a sparse array, where each property is the character set code and the value is an object that is a sparse array itself. In that sparse array, each property is the received character and the value is the displayed character.
+
+For example:
+  {"0":{"+":"\u2192",",":"\u2190","-":"\u2191",".":"\u2193", "0":"\u2588"}}
+      </message>
+      <message name="HTERM_PREF_CLEAR_SELECTION_AFTER_COPY"
+               desc="Help text shown for the hterm 'clear-selection-after-copy' preference.">
+        Whether to clear the selection after copying.
+      </message>
+      <message name="HTERM_PREF_CLOSE_ON_EXIT"
+               desc="Help text shown for the hterm 'close-on-exit' preference.">
+        Whether to close the window when the command finishes executing.
+      </message>
+      <message name="HTERM_PREF_COLOR_PALETTE_OVERRIDES"
+               desc="Help text shown for the hterm 'color-palette-overrides' preference. Do not translate CSS, 'null', X11, rgb.txt, the #RGB/#RRGGBB/rgb()/rgba() code, or the example code. The quote style around 'null' may be changed as needed.">
+        Override colors in the default palette.
+
+This can be specified as an array or an object. If specified as an object it is assumed to be a sparse array, where each property is a numeric index into the color palette.
+
+Values can be specified as almost any CSS color value. This includes #RGB, #RRGGBB, rgb(...), rgba(...), and any color names that are also part of the standard X11 rgb.txt file.
+
+You can use 'null' to specify that the default value should be not be changed. This is useful for skipping a small number of indices when the value is specified as an array.
+
+For example, these both set color index 1 to blue:
+  {1: "#0000ff"}
+  [null, "#0000ff"]
+      </message>
+      <message name="HTERM_PREF_COPY_ON_SELECT"
+               desc="Help text shown for the hterm 'copy-on-select' preference.">
+        Automatically copy mouse selection to the clipboard.
+      </message>
+      <message name="HTERM_PREF_CTRL_C_COPY"
+               desc="Help text shown for the hterm 'ctrl-c-copy' preference. The true/false words may be translated. Ctrl/Shift/C are the keyboard button combinations and may be translated as makes sense (although it will always be the C key that is pressed). ^C should not be translated.">
+        Ctrl+C copies if true, send ^C to host if false.
+Ctrl+Shift+C sends ^C to host if true, copies if false.
+      </message>
+      <message name="HTERM_PREF_CTRL_PLUS_MINUS_ZERO_ZOOM"
+               desc="Help text shown for the hterm 'ctrl-plus-minus-zero-zoom' preference. The true/false words may be translated. Ctrl/Shift/Plus/Minus/Zero are the keyboard button combinations and may be translated as makes sense. ^_ should not be translated.">
+        If true, Ctrl+Plus/Minus/Zero controls zoom.
+If false, Ctrl+Shift+Plus/Minus/Zero controls zoom, Ctrl+Minus sends ^_, Ctrl+Plus/Zero do nothing.
+      </message>
+      <message name="HTERM_PREF_CTRL_V_PASTE"
+               desc="Help text shown for the hterm 'ctrl-v-paste' preference. The true/false words may be translated. Ctrl/Shift/V are the keyboard button combinations and may be translated as makes sense (although it will always be the V key that is pressed). ^V should not be translated.">
+        Ctrl+V pastes if true, send ^V to host if false.
+Ctrl+Shift+V sends ^V to host if true, pastes if false.
+      </message>
+      <message name="HTERM_PREF_CURSOR_BLINK"
+               desc="Help text shown for the hterm 'cursor-blink' preference.">
+        Whether the text cursor blinks by default. This can be toggled at runtime via terminal escape sequences.
+      </message>
+      <message name="HTERM_PREF_CURSOR_BLINK_CYCLE"
+               desc="Help text shown for the hterm 'cursor-blink-cycle' preference.">
+        The text cursor blink rate in milliseconds.
+
+A two element array, the first of which is how long the text cursor should be on, second is how long it should be off.
+      </message>
+      <message name="HTERM_PREF_CURSOR_COLOR"
+               desc="Help text shown for the hterm 'cursor-color' preference.">
+        The color of the visible text cursor.
+      </message>
+      <message name="HTERM_PREF_CURSOR_SHAPE"
+               desc="Help text shown for the hterm 'cursor-shape' preference.">
+        The shape of the visible text cursor. This can be toggled at runtime via terminal escape sequences.
+      </message>
+      <message name="HTERM_PREF_DESKTOP_NOTIFICATION_BELL"
+               desc="Help text shown for the hterm 'desktop-notification-bell' preference. The true/false words may be translated. The quote style may be changed as needed.">
+        If true, terminal bells in the background will create a Web Notification. https://www.w3.org/TR/notifications/
+
+Displaying notifications requires permission from the user. When this option is set to true, hterm will attempt to ask the user for permission if necessary. Browsers may not show this permission request if it was not triggered by a user action.
+
+Chrome extensions with the "notifications" permission have permission to display notifications.
+      </message>
+      <message name="HTERM_PREF_EAST_ASIAN_AMBIGUOUS_AS_TWO_COLUMN"
+               desc="Help text shown for the hterm 'east-asian-ambiguous-as-two-column' preference. East Asian Ambiguous should not be translated as it refers to a specific Unicode standard: http://unicode.org/reports/tr11/">
+        Whether East Asian Ambiguous characters have two column width.
+      </message>
+      <message name="HTERM_PREF_ENABLE_8_BIT_CONTROL"
+               desc="Help text shown for the hterm 'enable-8-bit-control' preference. Everything here may be translated, but take care with '8-bit control characters' to preserve its specific meaning.">
+        True to enable 8-bit control characters, false to ignore them.
+
+We'll respect the two-byte versions of these control characters regardless of this setting.
+      </message>
+      <message name="HTERM_PREF_ENABLE_BLINK"
+               desc="Help text shown for the hterm 'enable-blink' preference. Everything here may be translated, but take care with 'blink' as it refers to a specific known terminal attribute.">
+        If true, respect the blink attribute. False to ignore it.
+      </message>
+      <message name="HTERM_PREF_ENABLE_BOLD"
+               desc="Help text shown for the hterm 'enable-bold' preference. All words here may be translated, but take care with 'bold', 'bright', and 'normal' as they refer to specific known terminal attributes.">
+        If true, use bold weight font for text with the bold/bright attribute. False to use the normal weight font. Null to autodetect.
+      </message>
+      <message name="HTERM_PREF_ENABLE_BOLD_AS_BRIGHT"
+               desc="Help text shown for the hterm 'enable-bold-as-bright' preference.">
+        If true, use bright colors (8-15 on a 16 color palette) for any text with the bold attribute. False otherwise.
+      </message>
+      <message name="HTERM_PREF_ENABLE_CLIPBOARD_NOTICE"
+               desc="Help text shown for the hterm 'enable-clipboard-notice' preference.">
+        Whether to show a message in the terminal when the host writes to the clipboard.
+      </message>
+      <message name="HTERM_PREF_ENABLE_CLIPBOARD_WRITE"
+               desc="Help text shown for the hterm 'enable-clipboard-write' preference. 'OSC-52' should not be translated.">
+        Allow the remote host to write directly to the local system clipboard.
+Read access is never granted regardless of this setting.
+
+This is used to control access to features like OSC-52.
+      </message>
+      <message name="HTERM_PREF_ENABLE_CSI_J_3"
+               desc="Help text shown for the hterm 'enable-csi-j-3' preference. 'CSI-J' should not be be translated, but 'Erase Display' may be. The scrollback buffer is the screen history.">
+        Whether CSI-J (Erase Display) mode 3 may clear the terminal scrollback buffer.
+
+Enabling this by default is safe.
+      </message>
+      <message name="HTERM_PREF_ENABLE_DEC12"
+               desc="Help text shown for the hterm 'enable-dec12' preference. 'DEC' should not be translated, but 'Private Mode' may be.">
+        Respect the host's attempt to change the text cursor blink status using DEC Private Mode 12.
+      </message>
+      <message name="HTERM_PREF_ENABLE_RESIZE_STATUS"
+               desc="Help text shown for the hterm 'enable-resize-status' preference.">
+        Whether to show terminal dimensions when the terminal changes size.
+      </message>
+      <message name="HTERM_PREF_ENVIRONMENT"
+               desc="Help text shown for the hterm 'environment' preference.">
+        The initial set of environment variables, as an object.
+      </message>
+      <message name="HTERM_PREF_FONT_FAMILY"
+               desc="Help text shown for the hterm 'font-family' preference.">
+        Default font family for the terminal text.
+      </message>
+      <message name="HTERM_PREF_FONT_SIZE"
+               desc="Help text shown for the hterm 'font-size' preference.">
+        The default font size in pixels.
+      </message>
+      <message name="HTERM_PREF_FONT_SMOOTHING"
+               desc="Help text shown for the hterm 'font-smoothing' preference. Do not translate 'font-smoothing'.">
+        CSS font-smoothing property.
+      </message>
+      <message name="HTERM_PREF_FOREGROUND_COLOR"
+               desc="Help text shown for the hterm 'foreground-color' preference.">
+        The foreground color for text with no other color attributes.
+      </message>
+      <message name="HTERM_PREF_HIDE_MOUSE_WHILE_TYPING"
+               desc="Help text shown for the hterm 'hide-mouse-while-typing' preference.">
+        Whether to automatically hide the mouse cursor when typing. By default, autodetect whether the platform/OS handles this.
+
+Note: Some operating systems may override this setting and thus you might not be able to always disable it.
+      </message>
+      <message name="HTERM_PREF_HOME_KEYS_SCROLL"
+               desc="Help text shown for the hterm 'home-keys-scroll' preference. 'Home', 'End', and 'Shift' are the keyboard buttons and may be translated as makes sense.">
+        If true, Home/End controls the terminal scrollbar and Shift+Home/Shift+End are sent to the remote host. If false, then Home/End are sent to the remote host and Shift+Home/Shift+End scrolls.
+      </message>
+      <message name="HTERM_PREF_KEYBINDINGS"
+               desc="Help text shown for the hterm 'keybindings' preference. The example keybindings should not be translated; you can translate the 'Hello World' text, but you must not change the quote style.">
+        A map of key sequence to key actions. Key sequences include zero or more modifier keys followed by a key code. Key codes can be decimal or hexadecimal numbers, or a key identifier. Key actions can be specified as a string to send to the host, or an action identifier. For a full explanation of the format, see https://goo.gl/LWRndr.
+
+Sample keybindings:
+{
+  "Ctrl+Alt+K": "clearTerminal",
+  "Ctrl+Shift+L": "PASS",
+  "Ctrl+H": "'Hello World'"
+}
+      </message>
+      <message name="HTERM_PREF_KEYBINDINGS_OS_DEFAULTS"
+               desc="Help text shown for the hterm 'keybindings-os-defaults' preference.">
+        Whether common OS keyboard bindings should be respected instead of always capturing for hterm's own use.
+      </message>
+      <message name="HTERM_PREF_MEDIA_KEYS_ARE_FKEYS"
+               desc="Help text shown for the hterm 'media-keys-are-fkeys' preference. The true/false words may be translated.">
+        If true, convert media keys to their Fkey equivalent. If false, let the browser handle the keys.
+      </message>
+      <message name="HTERM_PREF_META_SENDS_ESCAPE"
+               desc="Help text shown for the hterm 'meta-sends-escape' preference. 'ESC', 'Meta', 'Escape', and 'k' are the keyboard buttons and may be translated as makes sense.">
+        Send an ESC prefix when pressing a key while holding the Meta key.
+
+For example, when enabled, pressing Meta+K will send ^[k as if you typed Escape then k. When disabled, only k will be sent.
+      </message>
+      <message name="HTERM_PREF_MOUSE_PASTE_BUTTON"
+               desc="Help text shown for the hterm 'mouse-paste-button' preference. Do not translate 'X11'.">
+        Mouse paste button, or null to autodetect.
+
+For autodetect, we'll use the middle mouse button for non-X11 platforms (including Chrome OS). On X11, we'll use the right mouse button (since the native window manager should paste via the middle mouse button).
+
+0 == left (primary) button.
+1 == middle (auxiliary) button.
+2 == right (secondary) button.
+
+This option is independent of the setting for right-click paste.
+
+Note: This will handle left &amp; right handed mice correctly.
+      </message>
+      <message name="HTERM_PREF_MOUSE_RIGHT_CLICK_PASTE"
+               desc="Help text shown for the hterm 'mouse-right-click-paste' preference. The quote style may be changed as needed. Do not translate 'mouse-paste-button'.">
+        Paste on right mouse button clicks.
+
+This option is independent of the "mouse-paste-button" setting.
+
+Note: This will handle left &amp; right handed mice correctly.
+      </message>
+      <message name="HTERM_PREF_PAGE_KEYS_SCROLL"
+               desc="Help text shown for the hterm 'page-keys-scroll' preference. 'Page Up', 'Page Down', and 'Shift' are the keyboard buttons and may be translated as makes sense.">
+        If true, Page Up/Page Down controls the terminal scrollbar and Shift+Page Up/Shift+Page Down are sent to the remote host. If false, then Page Up/Page Down are sent to the remote host and Shift+Page Up/Shift+Page Down scrolls.
+      </message>
+      <message name="HTERM_PREF_PASS_ALT_NUMBER"
+               desc="Help text shown for the hterm 'pass-alt-number' preference. 'Alt' is the name of the keyboard button and may be translated as makes sense.">
+        Whether Alt+1..9 is passed to the browser.
+
+This is handy when running hterm in a browser tab, so that you don't lose Chrome's "switch to tab" keyboard accelerators. When not running in a tab it's better to send these keys to the host so they can be used in vim or emacs.
+
+If true, Alt+1..9 will be handled by the browser. If false, Alt+1..9 will be sent to the host. If null, autodetect based on browser platform and window type.
+      </message>
+      <message name="HTERM_PREF_PASS_CTRL_N"
+               desc="Help text shown for the hterm 'pass-ctrl-n' preference. 'Ctrl' is the name of the keyboard button and may be translated as makes sense.">
+        Whether Ctrl+N is passed to the browser.
+
+If true, Ctrl+N will be handled by the browser as the "new window" keyboard accelerator. If false, Ctrl+N will be sent to the host.
+      </message>
+      <message name="HTERM_PREF_PASS_CTRL_NUMBER"
+               desc="Help text shown for the hterm 'pass-ctrl-number' preference. 'Ctrl' is the name of the keyboard button and may be translated as makes sense.">
+        Whether Ctrl+1..9 is passed to the browser.
+
+This is handy when running hterm in a browser tab, so that you don't lose Chrome's "switch to tab" keyboard accelerators. When not running in a tab it's better to send these keys to the host so they can be used in vim or emacs.
+
+If true, Ctrl+1..9 will be handled by the browser. If false, Ctrl+1..9 will be sent to the host. If null, autodetect based on browser platform and window type.
+      </message>
+      <message name="HTERM_PREF_PASS_CTRL_T"
+               desc="Help text shown for the hterm 'pass-ctrl-t' preference. 'Ctrl' is the name of the keyboard button and may be translated as makes sense.">
+        Whether Ctrl+T is passed to the browser.
+
+If true, Ctrl+T will be handled by the browser as the "new tab" keyboard accelerator. If false, Ctrl+T will be sent to the host.
+      </message>
+      <message name="HTERM_PREF_PASS_CTRL_TAB"
+               desc="Help text shown for the hterm 'pass-ctrl-tab' preference. 'Ctrl' and 'Shift' are the names of the keyboard buttons and may be translated as makes sense.">
+        Whether Ctrl+Tab and Ctrl+Shift+Tab are passed to the browser.
+
+If true, Ctrl+Tab and Ctrl+Shift+Tab will be handled by the browser as the "next/previous tab" keyboard accelerator. If false, the Tab key is sent to the host without Ctrl or Shift.
+      </message>
+      <message name="HTERM_PREF_PASS_CTRL_W"
+               desc="Help text shown for the hterm 'pass-ctrl-w' preference. 'Ctrl' is the name of the keyboard button and may be translated as makes sense.">
+        Whether Ctrl+W is passed to the browser.
+
+If true, Ctrl+W will be handled by the browser as the "close tab" keyboard accelerator. If false, Ctrl+W will be sent to the host.
+      </message>
+      <message name="HTERM_PREF_PASS_META_NUMBER"
+               desc="Help text shown for the hterm 'pass-meta-number' preference. 'Meta' is the name of the keyboard button and may be translated as makes sense.">
+        Whether Meta+1..9 is passed to the browser.
+
+This is handy when running hterm in a browser tab, so that you don't lose Chrome's "switch to tab" keyboard accelerators. When not running in a tab it's better to send these keys to the host so they can be used in vim or emacs.
+
+If true, Meta+1..9 will be handled by the browser. If false, Meta+1..9 will be sent to the host. If null, autodetect based on browser platform and window type.
+      </message>
+      <message name="HTERM_PREF_PASS_META_V"
+               desc="Help text shown for the hterm 'pass-meta-v' preference. 'Meta+V' is the keyboard button combo and may be translated as makes sense.">
+        Whether Meta+V gets passed to host.
+      </message>
+      <message name="HTERM_PREF_PASTE_ON_DROP"
+               desc="Help text shown for the hterm 'paste-on-drop' preference.">
+        If true, Drag and dropped text will paste into terminal.
+If false, dropped text will be ignored.
+      </message>
+      <message name="HTERM_PREF_RECEIVE_ENCODING"
+               desc="Help text shown for the hterm 'receive-encoding' preference. 'utf-8' and 'raw' should not be translated. The quote style may be changed as needed.">
+        Set the expected encoding for data received from the host.
+If the encodings do not match, visual bugs are likely to be observed.
+
+Valid values are 'utf-8' and 'raw'.
+      </message>
+      <message name="HTERM_PREF_SCROLLBAR_VISIBLE"
+               desc="Help text shown for the hterm 'scrollbar-visible' preference.">
+        The vertical scrollbar mode.
+      </message>
+      <message name="HTERM_PREF_SCROLL_ON_KEYSTROKE"
+               desc="Help text shown for the hterm 'scroll-on-keystroke' preference.">
+        Whether to scroll to the bottom on any keystroke.
+      </message>
+      <message name="HTERM_PREF_SCROLL_ON_OUTPUT"
+               desc="Help text shown for the hterm 'scroll-on-output' preference.">
+        Whether to scroll to the bottom on terminal output.
+      </message>
+      <message name="HTERM_PREF_SCROLL_WHEEL_MAY_SEND_ARROW_KEYS"
+               desc="Help text shown for the hterm 'scroll-wheel-may-send-arrow-keys' preference. 'DECCKM', 'vi', 'nano', 'less', 'screen', and 'tmux' should not be translated as they're the name of specific programs. 'man pages' are manual/reference documentation. 'Application Cursor Keys' and 'alternative screen buffer' may be translated, but take care to not deviate too much as they refer to specific terminal features. 'Shift' is the name of the keyboard button and may be translated as makes sense.">
+        When using the alternative screen buffer, and DECCKM (Application Cursor Keys) is active, mouse wheel scroll events will emulate arrow keys.
+
+It can be temporarily disabled by holding the Shift key.
+
+This frequently comes up when using pagers (less) or reading man pages or text editors (vi/nano) or using screen/tmux.
+      </message>
+      <message name="HTERM_PREF_SCROLL_WHEEL_MOVE_MULTIPLIER"
+               desc="Help text shown for the hterm 'scroll-wheel-move-multiplier' preference. 'scroll wheel' and 'pixels' refer to the normal computing terms, so everything here may be translated as makes sense.">
+        The multiplier for scroll wheel events when measured in pixels.
+
+Alters how fast the page scrolls.
+      </message>
+      <message name="HTERM_PREF_SHIFT_INSERT_PASTE"
+               desc="Help text shown for the hterm 'shift-insert-paste' preference. 'Shift' and 'Insert' are the names of keyboard buttons and may be translated as makes sense.">
+        Whether Shift+Insert is used for pasting or is sent to the remote host.
+      </message>
+      <message name="HTERM_PREF_TERMINAL_ENCODING"
+               desc="Help text shown for the hterm 'terminal-encoding' preference. 'DOCS' and 'ISO-2022' should not be translated, and 'UTF-8' may be translated as makes sense.">
+        The default terminal encoding (DOCS).
+
+ISO-2022 enables character map translations (like graphics maps).
+UTF-8 disables support for those.
+
+The locked variant means the encoding cannot be changed at runtime via terminal escape sequences.
+
+You should stick with UTF-8 unless you notice broken rendering with legacy applications.
+      </message>
+      <message name="HTERM_PREF_USER_CSS"
+               desc="Help text shown for the hterm 'user-css' preference.">
+        URL of user stylesheet to include in the terminal document.
+      </message>
+      <message name="HTERM_PREF_USER_CSS_TEXT"
+               desc="Help text shown for the hterm 'user-css-text' preference.">
+        Custom CSS text for styling the terminal.
+      </message>
+      <message name="HTERM_PREF_USE_DEFAULT_WINDOW_COPY"
+               desc="Help text shown for the hterm 'use-default-window-copy' preference.">
+        Whether to use the default browser/OS's copy behavior.
+
+Allow the browser/OS to handle the copy event directly which might improve compatibility with some systems (where copying doesn't work at all), but makes the text selection less robust.
+
+For example, long lines that were automatically line wrapped will be copied with the newlines still in them.
+      </message>
+      <message name="HTERM_PREF_WORD_BREAK_MATCH_LEFT"
+               desc="Help text shown for the hterm 'word-break-match-left' preference. The quote style may be changed as needed.">
+        Regular expression to halt matching to the left (start) of a selection.
+
+Normally this is a character class to reject specific characters.
+We allow "~" and "." by default as paths frequently start with those.
+      </message>
+      <message name="HTERM_PREF_WORD_BREAK_MATCH_MIDDLE"
+               desc="Help text shown for the hterm 'word-break-match-middle' preference.">
+        Regular expression to match all the characters in the middle.
+
+Normally this is a character class to reject specific characters.
+
+Used to expand the selection surrounding the starting point.
+      </message>
+      <message name="HTERM_PREF_WORD_BREAK_MATCH_RIGHT"
+               desc="Help text shown for the hterm 'word-break-match-right' preference.">
+        Regular expression to halt matching to the right (end) of a selection.
+
+Normally this is a character class to reject specific characters.
+      </message>
+      <message name="HTERM_SPACE_CHARACTER"
+               desc="The word describing the space character (' '). That is, the character entered when space bar is pressed. Used for accessibility announcements.">
+        Space
+      </message>
+      <message name="HTERM_TITLE_PREF_APPEARANCE"
+               desc="Header for the hterm Appearance preference category. Shown above all appearance/theme related settings.">
+        Appearance (fonts, colors, images)
+      </message>
+      <message name="HTERM_TITLE_PREF_COPYPASTE"
+               desc="Header for the hterm Copy &amp; Paste preference category. Shown above all copying/pasting related settings.">
+        Copy &amp; Paste
+      </message>
+      <message name="HTERM_TITLE_PREF_ENCODING"
+               desc="Header for the hterm Encoding preference category. Shown above all sending/receiving/input/output encoding (UTF-8/raw) related settings.">
+        Encoding
+      </message>
+      <message name="HTERM_TITLE_PREF_EXTENSIONS"
+               desc="Header for the hterm Extensions preference category. Shown above all settings related to custom terminal protocol extensions.">
+        Extensions
+      </message>
+      <message name="HTERM_TITLE_PREF_KEYBOARD"
+               desc="Header for the hterm Keyboard preference category. Shown above all keyboard related settings.">
+        Keyboard
+      </message>
+      <message name="HTERM_TITLE_PREF_MISCELLANEOUS"
+               desc="Header for the hterm Miscellaneous preference category. Shown above the settings that don't fit into other categories.">
+        Miscellaneous
+      </message>
+      <message name="HTERM_TITLE_PREF_SCROLLING"
+               desc="Header for the hterm Scrolling preference category. Shown above all screen/text scrolling related settings.">
+        Scrolling
+      </message>
+      <message name="HTERM_TITLE_PREF_SOUNDS"
+               desc="Header for the hterm Sounds preference category. Shown above all audio/sound related settings.">
+        Sounds
+      </message>
+      <message name="IDENTITY_LABEL"
+               desc="Label for the identity field. The identity is a SSH private key filename used to authenticate with servers.">
+        Identity
+      </message>
+      <message name="IMPORT_LINK_ARIA_LABEL"
+               desc="The aria-label for the Import link.">
+        file import
+      </message>
+      <message name="IMPORT_LINK_LABEL"
+               desc="Label for the identity import button. It will trigger an 'open file' dialog so users can select a file to import. The identity is a SSH private key file used to authenticate with servers.">
+        Import...
+      </message>
+      <message name="INITIALIZING_RELAY"
+               desc="Text displayed in the terminal when the user is connecting through a relay server (which is like a web proxy for connections). This shows the host used to look up the relay server system.">
+        Looking up relay server using: <ph name="host">$1<ex>proxy.example.com</ex></ph>
+      </message>
+      <message name="JSON_PARSE_ERROR"
+               desc="Error message shown when parsing JSON data failed. The $KEY$ is a preference name, and the quote style may be changed as needed. $ERROR$ is the failure message. Neither are translated currently.">
+        Could not parse JSON in '<ph name="key">$1<ex>cursor-blink</ex></ph>': <ph name="error">$2<ex>SyntaxError: Unexpected end of JSON input</ex></ph>
+      </message>
+      <message name="KNOWN_HOSTS_EMPTY"
+               desc="Message displayed when there are no hosts to delete.">
+        No known hosts, nothing to forget.
+      </message>
+      <message name="KNOWN_HOSTS_PROMPT"
+               desc="Prompt displayed by the ssh-forget-host command">
+        Please select a host to forget [1-<ph name="count">$1<ex>10</ex></ph>]:
+      </message>
+      <message name="KNOWN_HOSTS_TITLE"
+               desc="Header text displayed before the list of known hosts.">
+        Known hosts:
+      </message>
+      <message name="LICENSES"
+               desc="A link to the licenses of open source dependencies.">
+        Licenses
+      </message>
+      <message name="LOADING_LABEL"
+               desc="The text displayed in the identity dropdown list while we load identities (which are SSH private key filenames used to authenticate with servers).">
+        Loading...
+      </message>
+      <message name="MIGRATE_TO_EXT"
+               desc="Notice shown to users to get them to move off the deprecated program versions.">
+        Notice: Please migrate to the new Secure Shell extension (<ph name="exturl">$1<ex>[link]</ex></ph>).
+Chrome Apps are deprecated, so this version will stop receiving updates.
+Please see the migration guide (<ph name="docurl">$2<ex>[doc]</ex></ph>) for more details.
+      </message>
+      <message name="MISSING_PARAM"
+               desc="Error message displayed when a command is missing a parameter.">
+        Missing parameter: <ph name="name">$1<ex>username</ex></ph>
+      </message>
+      <message name="MOUNTED_MESSAGE"
+               desc="Message displayed after a file system is mounted">
+        Mounted!
+      </message>
+      <message name="MOUNT_BUTTON_LABEL"
+               desc="The label for the mount button. Used to access (mount) remote directories over SSH.">
+        SFTP Mount
+      </message>
+      <message name="MOUNT_PATH_LABEL"
+               desc="Label for the mount path field. This is the remote directory used for SFTP mounts.">
+        Mount Path
+      </message>
+      <message name="NASFTP_CMD_CAT"
+               desc="Name of the 'cat' command which displays text files on the screen. This should be translated as one word.">
+        cat
+      </message>
+      <message name="NASFTP_CMD_CAT_HELP"
+               desc="Help text for the 'cat' command.">
+        Dump a file to the terminal
+      </message>
+      <message name="NASFTP_CMD_CHDIR"
+               desc="Name of the 'chdir' command which changes the current working directory. This should be translated as one word.">
+        chdir
+      </message>
+      <message name="NASFTP_CMD_CHDIR_HELP"
+               desc="Help text for the 'chdir' command.">
+        Change working directory
+      </message>
+      <message name="NASFTP_CMD_CHGRP"
+               desc="Name of the 'chgrp' command which changes the group ownership of paths. This should be translated as one word.">
+        chgrp
+      </message>
+      <message name="NASFTP_CMD_CHGRP_HELP"
+               desc="Help text for the 'chgrp' command.">
+        Change group of paths
+      </message>
+      <message name="NASFTP_CMD_CHMOD"
+               desc="Name of the 'chmod' command which changes permissions on paths. This should be translated as one word.">
+        chmod
+      </message>
+      <message name="NASFTP_CMD_CHMOD_HELP"
+               desc="Help text for the 'chmod' command.">
+        Change permissions on paths
+      </message>
+      <message name="NASFTP_CMD_CHOWN"
+               desc="Name of the 'chown' command which changes the user ownership of paths. This should be translated as one word.">
+        chown
+      </message>
+      <message name="NASFTP_CMD_CHOWN_HELP"
+               desc="Help text for the 'chown' command.">
+        Change owner of paths
+      </message>
+      <message name="NASFTP_CMD_CLEAR"
+               desc="Name of the 'clear' command which clears the current terminal. This should be translated as one word.">
+        clear
+      </message>
+      <message name="NASFTP_CMD_CLEAR_HELP"
+               desc="Help text for the 'clear' command.">
+        Clear the current terminal screen.
+      </message>
+      <message name="NASFTP_CMD_CLIP"
+               desc="Name of the 'clip' command which copies text to the user's clipboard (for copying &amp; pasting). This should be translated as one word.">
+        clip
+      </message>
+      <message name="NASFTP_CMD_CLIP_HELP"
+               desc="Help text for the 'clip' command.">
+        Copy a file to the clipboard (default: 10MiB at start)
+      </message>
+      <message name="NASFTP_CMD_CLIP_SUMMARY"
+               desc="Information shown to the user when the 'clip' command finishes.">
+        Copying <ph name="bytes">$1<ex>12345</ex></ph> bytes to the clipboard
+      </message>
+      <message name="NASFTP_CMD_COLOR"
+               desc="Name of the 'color' command which controls use of color in program output. This should be translated as one word.">
+        color
+      </message>
+      <message name="NASFTP_CMD_COLOR_HELP"
+               desc="Help text for the 'color' command.">
+        Toggle color usage
+      </message>
+      <message name="NASFTP_CMD_COPY"
+               desc="Name of the 'copy' command which remotely copies files (from one place on the server to another place on the server). This should be translated as one word.">
+        copy
+      </message>
+      <message name="NASFTP_CMD_COPY_HELP"
+               desc="Help text for the 'copy' command.">
+        Copy source to destination
+      </message>
+      <message name="NASFTP_CMD_DF"
+               desc="Name of the 'df' command which remotes disk statistics (free space/etc...). This should be translated as one word.">
+        df
+      </message>
+      <message name="NASFTP_CMD_DF_HELP"
+               desc="Help text for the 'df' command.">
+        Show disk statistics
+      </message>
+      <message name="NASFTP_CMD_DF_SUMMARY"
+               desc="Output shown to summarize filesystem metadata. Indentation need not be maintained, although fields should be kept aligned if possible. 'fsid' is short for 'filesystem id' and may be translated. 'Total' is the total number of bytes or inodes (disk metadata counters) in the filesystem. 'Avail' is short for 'available'. 'unprivileged users' refers to normal user accounts and may be translated. 'root' refers to the superuser/administrator account and may be translated.">
+          Path: <ph name="path">$1<ex>/tmp</ex></ph>
+  fsid: <ph name="fsid">$2<ex>eb3c844d17bcff26</ex></ph>
+ Total: <ph name="total">$3<ex>1234</ex></ph>
+  Used: <ph name="used">$4<ex>1000</ex></ph> (<ph name="percent">$5<ex>35</ex></ph>%)
+ Avail: <ph name="uavail">$6<ex>532018</ex></ph> (to unprivileged users)
+        <ph name="ravail">$7<ex>38772795</ex></ph> (to root)
+      </message>
+      <message name="NASFTP_CMD_EXIT"
+               desc="Name of the 'exit' command which exits the program. This should be translated as one word.">
+        exit
+      </message>
+      <message name="NASFTP_CMD_EXIT_HELP"
+               desc="Help text for the 'exit' and 'quit' commands.">
+        Disconnect
+      </message>
+      <message name="NASFTP_CMD_GET"
+               desc="Name of the 'get' command which downloads files from the remote server. This should be translated as one word.">
+        get
+      </message>
+      <message name="NASFTP_CMD_GET_DOWNLOAD_FILE"
+               desc="Output for the 'get' command.">
+        Downloading file: <ph name="src">$1<ex>remote_file.txt</ex></ph> as <ph name="dst">$2<ex>local_file.txt</ex></ph>
+      </message>
+      <message name="NASFTP_CMD_GET_HELP"
+               desc="Help text for the 'get' command.">
+        Download files
+      </message>
+      <message name="NASFTP_CMD_HELP"
+               desc="Name of the 'help' command which shows help text for using the sftp program. This should be translated as one word.">
+        help
+      </message>
+      <message name="NASFTP_CMD_HELP_HELP"
+               desc="Help text for the 'help' command.">
+        This help screen
+      </message>
+      <message name="NASFTP_CMD_HELP_LHS"
+               desc="A short summary of the command and its arguments for the help screen. The fields will usually be other translations.">
+        <ph name="cmd">$1<ex>ls</ex></ph> <ph name="arguments">$2<ex>[-1aflrSt] [dir]</ex></ph>
+      </message>
+      <message name="NASFTP_CMD_HELP_LINE"
+               desc="A summary of the command's usage and the description of the command itself. The fields will usually be other translations.">
+        <ph name="cmd">$1<ex>ls</ex></ph>   <ph name="description">$2<ex>List directory details</ex></ph>
+      </message>
+      <message name="NASFTP_CMD_LIST"
+               desc="Name of the 'list' command which lists details about paths on the remote server. This should be translated as one word.">
+        list
+      </message>
+      <message name="NASFTP_CMD_LIST_HELP"
+               desc="Help text for the 'list' command.">
+        List directory details
+      </message>
+      <message name="NASFTP_CMD_LN"
+               desc="Name of the 'ln' command which creates hard and soft links. This should be translated as one word.">
+        ln
+      </message>
+      <message name="NASFTP_CMD_LN_HELP"
+               desc="Help text for the 'ln' command.">
+        Create a link at path pointing to the target
+      </message>
+      <message name="NASFTP_CMD_MKDIR"
+               desc="Name of the 'mkdir' command which creaties directories on the remote server. This should be translated as one word.">
+        mkdir
+      </message>
+      <message name="NASFTP_CMD_MKDIR_HELP"
+               desc="Help text for the 'mkdir' command.">
+        Create directories
+      </message>
+      <message name="NASFTP_CMD_MOVE"
+               desc="Name of the 'move' command which renames files on the remote server. This should be translated as one word.">
+        move
+      </message>
+      <message name="NASFTP_CMD_MOVE_HELP"
+               desc="Help text for the 'move' and 'rename' commands.">
+        Rename a file
+      </message>
+      <message name="NASFTP_CMD_PROMPT"
+               desc="Name of the 'prompt' command which sets the user's interactive prompt string. This should be translated as one word.">
+        prompt
+      </message>
+      <message name="NASFTP_CMD_PROMPT_HELP"
+               desc="Help text for the 'prompt' command.">
+        Set the prompt string
+      </message>
+      <message name="NASFTP_CMD_PUT"
+               desc="Name of the 'put' command which uploads files. This should be translated as one word.">
+        put
+      </message>
+      <message name="NASFTP_CMD_PUT_HELP"
+               desc="Help text for the 'put' command.">
+        Upload files
+      </message>
+      <message name="NASFTP_CMD_PUT_UPLOAD_FILE"
+               desc="Output for the 'put' command.">
+        Uploading file: <ph name="src">$1<ex>local_file.txt</ex></ph> as <ph name="dst">$2<ex>remote_file.txt</ex></ph> (<ph name="size">$3<ex>23 MiB</ex></ph>)
+      </message>
+      <message name="NASFTP_CMD_PWD"
+               desc="Name of the 'pwd' command which displays the current working directory. This should be translated as one word.">
+        pwd
+      </message>
+      <message name="NASFTP_CMD_PWD_HELP"
+               desc="Help text for the 'pwd' command.">
+        Show current working directory
+      </message>
+      <message name="NASFTP_CMD_PWD_OUTPUT"
+               desc="Output for the 'pwd' command.">
+        Remote working directory: <ph name="cwd">$1<ex>/home/vapier</ex></ph>
+      </message>
+      <message name="NASFTP_CMD_QUIT"
+               desc="Name of the 'quit' command which exits the program. This should be translated as one word.">
+        quit
+      </message>
+      <message name="NASFTP_CMD_READLINK"
+               desc="Name of the 'readlink' command which reads symbolic links (i.e. shortcuts). This should be translated as one word.">
+        readlink
+      </message>
+      <message name="NASFTP_CMD_READLINK_HELP"
+               desc="Help text for the 'readlink' command.">
+        Read symlinks
+      </message>
+      <message name="NASFTP_CMD_REALPATH"
+               desc="Name of the 'realpath' command which normalizes filesystem paths &amp; symbolic links. This should be translated as one word.">
+        realpath
+      </message>
+      <message name="NASFTP_CMD_REALPATH_HELP"
+               desc="Help text for the 'realpath' command.">
+        Canonicalize paths
+      </message>
+      <message name="NASFTP_CMD_RENAME"
+               desc="Name of the 'rename' command which renames files on the remote server. This should be translated as one word.">
+        rename
+      </message>
+      <message name="NASFTP_CMD_REPUT"
+               desc="Name of the 'reput' command which resumes file uploads. This should be translated as one word.">
+        reput
+      </message>
+      <message name="NASFTP_CMD_REPUT_HELP"
+               desc="Help text for the 'reput' command.">
+        Resume uploading files
+      </message>
+      <message name="NASFTP_CMD_RM"
+               desc="Name of the 'rm' command which removes files on the remote server. This should be translated as one word.">
+        rm
+      </message>
+      <message name="NASFTP_CMD_RMDIR"
+               desc="Name of the 'rmdir' command which deletes empty directories on the remote server. This should be translated as one word.">
+        rmdir
+      </message>
+      <message name="NASFTP_CMD_RMDIR_HELP"
+               desc="Help text for the 'rmdir' command.">
+        Delete empty directories
+      </message>
+      <message name="NASFTP_CMD_RM_HELP"
+               desc="Help text for the 'rm' command.">
+        Delete files
+      </message>
+      <message name="NASFTP_CMD_SHOW"
+               desc="Name of the 'show' command which is used to display non-text files directly (i.e. display image files inline). This should be translated as one word.">
+        show
+      </message>
+      <message name="NASFTP_CMD_SHOW_HELP"
+               desc="Help text for the 'show' command.">
+        Show files inline
+      </message>
+      <message name="NASFTP_CMD_STAT"
+               desc="Name of the 'stat' command which shows extensive path metadata (e.g. size, ownership, timestamps). This should be translated as one word.">
+        stat
+      </message>
+      <message name="NASFTP_CMD_STAT_EXTENSIONS_HEADER"
+               desc="Header shown before the list of file metadata extensions. The following lines will be KEY=VALUE pairs.">
+        Extensions:
+      </message>
+      <message name="NASFTP_CMD_STAT_EXTENSIONS_LINE"
+               desc="Line shown for each file metadata extension (usually multiple ones). Indentation need not be maintained.">
+          <ph name="field">$1<ex>encrypted</ex></ph>: <ph name="value">$2<ex>yes</ex></ph>
+      </message>
+      <message name="NASFTP_CMD_STAT_HELP"
+               desc="Help text for the 'stat' command.">
+        Show file status
+      </message>
+      <message name="NASFTP_CMD_STAT_SUMMARY"
+               desc="Output shown to summarize file metadata. Indentation need not be maintained, although fields should be kept aligned if possible. 'UID' and 'GID' refer to the 'user' and 'group' ids and may be translated. 'Access' refers to the read/write/execute permissions and may be translated. 'atime' and 'mtime' refer to the 'accessed' and 'modified' times and may be translated.">
+          File: <ph name="file">$1<ex>file.txt</ex></ph>
+  Size: <ph name="size">$2<ex>1234</ex></ph> bytes
+   UID: <ph name="uid">$3<ex>1000</ex></ph>
+   GID: <ph name="gid">$4<ex>1000</ex></ph>
+Access: <ph name="perm">$5<ex>00100644 (-rw-r--r--)</ex></ph>
+ atime: <ph name="atime">$6<ex>1547532018</ex></ph>
+ mtime: <ph name="mtime">$7<ex>1547532018</ex></ph>
+      </message>
+      <message name="NASFTP_CMD_SYMLINK"
+               desc="Name of the 'symlink' command which creates symbolic links on the remote server (i.e. shortcuts). This should be translated as one word.">
+        symlink
+      </message>
+      <message name="NASFTP_CMD_SYMLINK_HELP"
+               desc="Help text for the 'symlink' command.">
+        Create a symlink at path pointing to the target
+      </message>
+      <message name="NASFTP_CMD_TRUNCATE"
+               desc="Name of the 'truncate' command which truncates files to 0 bytes. This should be translated as one word.">
+        truncate
+      </message>
+      <message name="NASFTP_CMD_TRUNCATE_HELP"
+               desc="Help text for the 'truncate' command.">
+        Truncate paths to 0 bytes
+      </message>
+      <message name="NASFTP_CMD_VERSION"
+               desc="Name of the 'version' command which shows program and network protocol version information. This should be translated as one word.">
+        version
+      </message>
+      <message name="NASFTP_CMD_VERSION_EXTENSIONS_HEADER"
+               desc="Header shown before the list of protocol extensions. The following lines will be KEY=VALUE pairs. Indentation need not be maintained.">
+          server extensions:
+      </message>
+      <message name="NASFTP_CMD_VERSION_EXTENSIONS_LINE"
+               desc="Line shown for each protocol extensions (usually multiple ones). Indentation need not be maintained.">
+            <ph name="name">$1<ex>fstatvfs@openssh.com</ex></ph> = <ph name="value">$2<ex>2</ex></ph>
+      </message>
+      <message name="NASFTP_CMD_VERSION_HELP"
+               desc="Help text for the 'version' command.">
+        Show current protocol version
+      </message>
+      <message name="NASFTP_CMD_VERSION_SUMMARY"
+               desc="Main output from the SFTP 'version' command. 'SFTP' refers to the protocol and probably should not be translated if the language does not have a common replacement. Indentation need not be maintained.">
+        SFTP protocol version info:
+  local: <ph name="clientver">$1<ex>3</ex></ph>
+  server: <ph name="serverver">$1<ex>3</ex></ph>
+      </message>
+      <message name="NASFTP_ERROR_END_OF_FILE"
+               desc="Error message shown when the end of a file is reached.">
+        <ph name="cmd">$1<ex>cat</ex></ph>: end of file
+      </message>
+      <message name="NASFTP_ERROR_FILE_NOT_FOUND"
+               desc="Error message shown when a file is not found.">
+        <ph name="cmd">$1<ex>cat</ex></ph>: file not found
+      </message>
+      <message name="NASFTP_ERROR_FILE_READING"
+               desc="Error message shown when reading a file fails.">
+        Reading <ph name="file">$1<ex>file.txt</ex></ph> failed: <ph name="msg">$2<ex>path not found</ex></ph>
+      </message>
+      <message name="NASFTP_ERROR_INTERNAL"
+               desc="An error message shown to the user. The message itself will be generated by the browser or OS.">
+        Unhandled internal error; please file a bug: <ph name="msg">$1<ex>path not found</ex></ph>
+      </message>
+      <message name="NASFTP_ERROR_INVALID_NUMBER"
+               desc="Error message shown when a number was expected, but the user entered something else.">
+        <ph name="cmd">$1<ex>ls</ex></ph>: <ph name="field">$2<ex>offset</ex></ph>: invalid number: <ph name="input">$3<ex>alsdjf</ex></ph>
+      </message>
+      <message name="NASFTP_ERROR_MESSAGE"
+               desc="An error message shown to the user. The message itself will usually be another translation.">
+        ERROR: <ph name="msg">$1<ex>ls: path not found</ex></ph>
+      </message>
+      <message name="NASFTP_ERROR_MISSING_PROTOCOL_EXTENSION"
+               desc="Error message shown when a protocol extension is unavailable during this session.">
+        <ph name="cmd">$1<ex>cp</ex></ph>: '<ph name="ext">$2<ex>copy-file</ex></ph>' extension unavailable
+      </message>
+      <message name="NASFTP_ERROR_NON_REG_FILE"
+               desc="Error message shown when a file is required but a different type is provided (directory, symlink, etc...).">
+        <ph name="cmd">$1<ex>ls</ex></ph>: <ph name="file">$2<ex>dir</ex></ph>: not a regular file
+      </message>
+      <message name="NASFTP_ERROR_NOT_ENOUGH_ARGS"
+               desc="Error message shown when the user entered fewer arguments than the command required.">
+        <ph name="cmd">$1<ex>ls</ex></ph>: not enough arguments
+      </message>
+      <message name="NASFTP_ERROR_PERMISSION_DENIED"
+               desc="Error message shown when access is denied.">
+        <ph name="cmd">$1<ex>cat</ex></ph>: permission denied
+      </message>
+      <message name="NASFTP_ERROR_SERVER_ERROR"
+               desc="An error message shown to the user. The message itself will be generated by the remote server.">
+        <ph name="cmd">$1<ex>ls</ex></ph>: <ph name="msg">$2<ex>path not found</ex></ph>
+      </message>
+      <message name="NASFTP_ERROR_TOO_MANY_ARGS"
+               desc="Error message shown when the user entered more arguments than the command allows.">
+        <ph name="cmd">$1<ex>ls</ex></ph>: too many arguments
+      </message>
+      <message name="NASFTP_ERROR_UNKNOWN_CMD"
+               desc="An error message shown to the user when they tried to run an unknown command.">
+        <ph name="cmd">$1<ex>ls</ex></ph>: unknown command
+      </message>
+      <message name="NASFTP_ERROR_UNKNOWN_OPTION"
+               desc="Error message shown to the user when they tried to use an invalid command option.">
+        <ph name="cmd">$1<ex>ls</ex></ph>: unknown flag <ph name="opt">$2<ex>-x</ex></ph>
+      </message>
+      <message name="NASFTP_FORCE_QUIT"
+               desc="Message shown when the user forces the current session to exit.">
+        Force quit
+      </message>
+      <message name="NASFTP_PROGRESS_SUMMARY"
+               desc="Message shown to the user after a data transfer.">
+        <ph name="total">$1<ex>1245</ex></ph> bytes transferred in <ph name="sec">$2<ex>6</ex></ph> seconds (<ph name="rate">$3<ex>55.1 KiB</ex></ph>/s)
+      </message>
+      <message name="NASFTP_PROMPT"
+               desc="The interactive prompt shown to the user to show the current program status. 'nasftp' is the name of the program and should not be translated. The '&gt;' separates the prompt from the start of the user's input, so there should be some spacing.">
+        nasftp <ph name="cwd">$1<ex>/home/vapier</ex></ph> &gt; 
+      </message>
+      <message name="NASSH_OPTIONS_ERROR"
+               desc="Error message shown when a user specified option is invalid. All strings here should be translated.">
+        Unknown option: <ph name="option">$1<ex>--foobar</ex></ph>
+      </message>
+      <message name="NEW_WINDOW_MENU_LABEL"
+               desc="The menu label to open a new window for a new secure shell session.">
+        New Window
+      </message>
+      <message name="NOTIFY_COPY"
+               desc="Short status message displayed in a terminal overlay when text is automatically copied to the clipboard.">
+        Selection Copied
+      </message>
+      <message name="OK_BUTTON_LABEL"
+               desc="The label for the OK button in dialogs.">
+        OK
+      </message>
+      <message name="OMNIBOX_DEFAULT"
+               desc="Default help text as a tip in the omnibox. Do not translate the &lt;url&gt; and &lt;match&gt; tags. The 'user@hostname[:port]' may be translated, but it should keep the 'username' and 'hostname' together with an @ sign, and the : before the 'port'.">
+        &lt;url&gt;&lt;match&gt;user@hostname[:port]&lt;/match&gt;&lt;/url&gt; Connect to a saved profile or a new ssh system
+      </message>
+      <message name="OPEN_AS_WINDOW_TIP"
+               desc="Message displayed to users who are running Secure Shell in a tab. The [Pro Tip] should be localized (it is slang in the computing world), but can be localized as just 'tip' if easier. The quote style may be changed as needed.">
+        [Pro Tip] Use 'Open as Window' or 'Fullscreen' to prevent Ctrl+W from closing your terminal!
+[Pro Tip] See <ph name="url">$1<ex>https://goo.gl/mHrbej</ex></ph> for more information.
+      </message>
+      <message name="OPTIONS_BUTTON_LABEL"
+               desc="The label for the options button.">
+        Options
+      </message>
+      <message name="PLUGIN_LOADING"
+               desc="Status message displayed while loading the plugin.">
+        Loading NaCl plugin...
+      </message>
+      <message name="PLUGIN_LOADING_COMPLETE"
+               desc="Appended to PLUGIN_LOADING message when loading is complete.">
+         done.
+      </message>
+      <message name="PLUGIN_LOADING_FAILED"
+               desc="Appended to PLUGIN_LOADING message when loading has failed.">
+         failed! :(
+      </message>
+      <message name="PREFERENCES_HEADER"
+               desc="Friendly message shown on the preferences (e.g. colors, fonts, etc...) editing page.">
+        Profile Settings
+      </message>
+      <message name="PREFERENCES_RESET"
+               desc="Message displayed after all preferences (e.g. colors, fonts, etc...) are reset.">
+        All preferences reset!
+      </message>
+      <message name="PREF_BACKUP_FILENAME"
+               desc="Default filename for the preferences backup file. The filename should be translated, but the '.json' suffix should be retained.">
+        Secure Shell Preferences Backup.json
+      </message>
+      <message name="READ_SIZE_LABEL"
+               desc="Label for the read size (in kilobytes) field.">
+        Read Size (KiB)
+      </message>
+      <message name="RECONNECT_MESSAGE"
+               desc="Message displayed after a connection closes. Do not translate the (R), (C), or (X) fields as they are keyboard shortcuts. Placing them after the word is OK like: Exit (X).">
+        (R)econnect, (C)hoose another connection, or E(x)it?
+      </message>
+      <message name="RELAY_RETRY"
+               desc="Displayed in a text overlay when we experience an error talking to the relay server (which is like a web proxy for connections).">
+        Retrying...
+      </message>
+      <message name="REQUEST_PIN_PROMPT"
+               desc="Prompt shown when the user is requested to enter a smart card's PIN (i.e. a password) to unlock a specific stored key.">
+        Enter PIN to unlock key <ph name="fingerprint">$1<ex>1234ABCD</ex></ph> on '<ph name="reader">$2<ex>OpenPGP card reader</ex></ph> (<ph name="applet">$3<ex>OpenPGP</ex></ph>)' (<ph name="num_tries">$4<ex>3</ex></ph> tries remaining):
+      </message>
+      <message name="RESTORE_PREFS"
+               desc="Label for the link in the options page that lets the user restore their preferences (e.g. colors, font, etc...).">
+        Restore Backup
+      </message>
+      <message name="SFTP_CLIENT_BUTTON_LABEL"
+               desc="The label for the SFTP client button. 'SFTP' refers to the protocol and probably should not be translated if the language does not have a common replacement.">
+        SFTP
+      </message>
+      <message name="SHORTCUT_LIST_ARIA_LABEL"
+               desc="Text use as the aria-label for the 'shortcut-list'.">
+        saved connections
+      </message>
+      <message name="SMART_CARD_CONNECTOR_NOT_INSTALLED"
+               desc="Error message shown when 'gsc' SSH agent backend is used but the Smart Card Connector app is not installed.">
+        Please install the Smart Card Connector app: <ph name="url">$1<ex>https://chrome.google.com/webstore/detail/khpfeaanjngmcnplbdlpegiifgpfgdco</ex></ph>
+      </message>
+      <message name="SSH_ARGSTR_LABEL"
+               desc="Label for the optional ssh arguments field. These are command line flags to the ssh program itself.">
+        SSH Arguments
+      </message>
+      <message name="STREAM_OPEN_ERROR"
+               desc="Error message displayed when opening a stream (e.g. a file or a network connection) fails.">
+        Opening stream <ph name="id">$1<ex>relay</ex></ph> failed: <ph name="error">$2<ex>unable to connect</ex></ph>
+      </message>
+      <message name="TERMINAL_CLEAR_MENU_LABEL"
+               desc="The menu label to clear the terminal screen.">
+        Terminal Clear
+      </message>
+      <message name="TERMINAL_NAME_PREF_ANSI_COLORS"
+               desc="Label text shown for the preference to set ANSI colors.  ANSI is an acronym for American National Standards Institute.  Terminals specify a default 16 colors for their display, this configuration allows users to override the default colors.">
+        ANSI colors
+      </message>
+      <message name="TERMINAL_NAME_PREF_ANTI_ALIAS"
+               desc="Label text shown for the preference toggling the anti-alias font smoothing.">
+        Anti-alias
+      </message>
+      <message name="TERMINAL_NAME_PREF_BELL"
+               desc="Label text shown for the preference toggling the terminal bell sound.">
+        Bell
+      </message>
+      <message name="TERMINAL_NAME_PREF_BLINKING"
+               desc="Label text shown for the toggle preference controlling whether the cursor should be blinking.">
+        Blinking
+      </message>
+      <message name="TERMINAL_NAME_PREF_COLOR"
+               desc="Label text shown for preferences where users pick a color (e.g. font/background/cursor color).">
+        Color
+      </message>
+      <message name="TERMINAL_NAME_PREF_FONT"
+               desc="Label text shown for font-related preferences (e.g. Font family/Font size).">
+        Font
+      </message>
+      <message name="TERMINAL_NAME_PREF_IMAGE"
+               desc="Label text shown for preferences where users pick an image (e.g. background image).">
+        Image
+      </message>
+      <message name="TERMINAL_NAME_PREF_SHAPE"
+               desc="Label text shown for the preference where users pick a cursor shape.">
+        Shape
+      </message>
+      <message name="TERMINAL_NAME_PREF_VISIBLE"
+               desc="Label text shown for toggle preferences controlling visibility (e.g. scrollbar visibility).">
+        Visible
+      </message>
+      <message name="TERMINAL_PREF_ALT_GR_MODE"
+               desc="Help text shown for the terminal 'alt-gr-mode' preference. 'Alt' and 'AltGR' are the names of the keyboard buttons and may be translated as makes sense. Do not translate 'navigator.language' or anything else in quotes here except 'Auto' and 'Disable'. The quote style may be changed as makes sense for the language. The 'else' keyword here should be translated with its normal meaning.">
+        Select an AltGr detection heuristic.
+
+'Auto': Autodetect based on navigator.language:
+      'en-us' =&gt; 'Disable', else =&gt; 'right-alt'
+'Disable': Disable any AltGr related munging.
+'ctrl-alt': Assume Ctrl+Alt means AltGr.
+'left-alt': Assume left Alt means AltGr.
+'right-alt': Assume right Alt means AltGr.
+      </message>
+      <message name="TERMINAL_PREF_ANSI_COLORS"
+               desc="Help text shown for the terminal ANSI colors setting.">
+        Set colors for the default palette.
+      </message>
+      <message name="TERMINAL_PREF_BELL"
+               desc="Help text shown for the terminal 'audible-bell-sound' preference.">
+        Audible terminal bell.
+      </message>
+      <message name="TERMINAL_PREVIEW_LABEL"
+               desc="Label for the preview window that allows users to preview their preferences (like color and font choices).">
+        Preview
+      </message>
+      <message name="TERMINAL_PROFILE_LABEL"
+               desc="Label for the current terminal emulator profile name. Profiles are used to customize things like color and fonts.">
+        Current profile
+      </message>
+      <message name="TERMINAL_RESET_MENU_LABEL"
+               desc="The menu label to reset the active terminal settings.">
+        Terminal Reset
+      </message>
+      <message name="TERMINAL_SETTINGS_DROPDOWN_ALT_GR_MODE_AUTO"
+               desc="Label for AltGr key mode 'Auto' option. See TERMINAL_PREF_ALT_GR_MODE.">
+        Auto
+      </message>
+      <message name="TERMINAL_SETTINGS_DROPDOWN_ALT_GR_MODE_DISABLE"
+               desc="Label for AltGr key mode 'Disable' option. See TERMINAL_PREF_ALT_GR_MODE.">
+        Disable
+      </message>
+      <message name="TERMINAL_SETTINGS_DROPDOWN_CURSOR_SHAPE_BEAM"
+               desc="Label for cursor shape drowdown 'Beam' option. See HTERM_PREF_CURSOR_SHAPE. Beam is also known is I-beam or vertical bar.">
+        Beam
+      </message>
+      <message name="TERMINAL_SETTINGS_DROPDOWN_CURSOR_SHAPE_BLOCK"
+               desc="Label for cursor shape drowdown 'Block' option. See HTERM_PREF_CURSOR_SHAPE. Block is a solid rectangle shape.">
+        Block
+      </message>
+      <message name="TERMINAL_SETTINGS_DROPDOWN_CURSOR_SHAPE_UNDERLINE"
+               desc="Label for cursor shape drowdown 'Underline' option. See HTERM_PREF_CURSOR_SHAPE.">
+        Underline
+      </message>
+      <message name="TERMINAL_SETTINGS_RESET_DIALOG_MESSAGE"
+               desc="Message for the settings theme reset dialog. The confirmation dialog is shown when a user clicks to reset a theme and restore the default colors and settings.">
+        Are you sure you want to reset the theme to its defaults?
+      </message>
+      <message name="TERMINAL_SETTINGS_RESET_DIALOG_TITLE"
+               desc="Title for the settings theme reset dialog. The confirmation dialog is shown when a user clicks to reset a theme and restore the default colors and settings.">
+        Reset theme
+      </message>
+      <message name="TERMINAL_SETTINGS_RESET_LABEL"
+               desc="Label for terminal settings reset theme. Clicking reset will restore the default colors and settings for a theme.">
+        Reset
+      </message>
+      <message name="TERMINAL_THEME_DARK_LABEL"
+               desc="Label for dark theme.  The dark theme uses a black background and darker colors.">
+        Dark
+      </message>
+      <message name="TERMINAL_THEME_HAZE_LABEL"
+               desc="Label for haze theme.  This theme is based on a purple color, and the name is a reference to the Jimi Hendrix song 'Purple Haze'.  It is OK to translate this name in any way.  Use a short name, or it is also OK to not translate">
+        Haze
+      </message>
+      <message name="TERMINAL_THEME_HTERM_LABEL"
+               desc="Label for hterm theme.  Do not translate.">
+        hterm
+      </message>
+      <message name="TERMINAL_THEME_LIGHT_LABEL"
+               desc="Label for light theme.  The light theme uses a white background and lighter colors.">
+        Light
+      </message>
+      <message name="TERMINAL_THEME_SOLARIZED_DARK_LABEL"
+               desc="Label for solarized dark theme.  Note to translators: 'Solarized' is a well known theme which should likely not be tranlsated.  See https://ethanschoonover.com/solarized/.">
+        Solarized Dark
+      </message>
+      <message name="TERMINAL_THEME_SOLARIZED_LIGHT_LABEL"
+               desc="Label for solarized light theme.  Note to translators: 'Solarized' is a well known theme which should likely not be tranlsated.  See https://ethanschoonover.com/solarized/.">
+        Solarized Light
+      </message>
+      <message name="TERMINAL_TITLE_ANSI_COLOR_TOOLTIP_0"
+               desc="Tooltip shown over the ANSI color 0 black colorpicker.">
+        Color 0: Black
+      </message>
+      <message name="TERMINAL_TITLE_ANSI_COLOR_TOOLTIP_1"
+               desc="Tooltip shown over the ANSI color 1 red colorpicker.">
+        Color 1: Red
+      </message>
+      <message name="TERMINAL_TITLE_ANSI_COLOR_TOOLTIP_10"
+               desc="Tooltip shown over the ANSI color 10 bright green colorpicker.">
+        Color 10: Bright Green
+      </message>
+      <message name="TERMINAL_TITLE_ANSI_COLOR_TOOLTIP_11"
+               desc="Tooltip shown over the ANSI color 11 bright yellow colorpicker.">
+        Color 11: Bright Yellow
+      </message>
+      <message name="TERMINAL_TITLE_ANSI_COLOR_TOOLTIP_12"
+               desc="Tooltip shown over the ANSI color 12 bright blue colorpicker.">
+        Color 12: Bright Blue
+      </message>
+      <message name="TERMINAL_TITLE_ANSI_COLOR_TOOLTIP_13"
+               desc="Tooltip shown over the ANSI color 13 bright magenta colorpicker.">
+        Color 13: Bright Magenta
+      </message>
+      <message name="TERMINAL_TITLE_ANSI_COLOR_TOOLTIP_14"
+               desc="Tooltip shown over the ANSI color 14 bright cyan colorpicker.">
+        Color 14: Bright Cyan
+      </message>
+      <message name="TERMINAL_TITLE_ANSI_COLOR_TOOLTIP_15"
+               desc="Tooltip shown over the ANSI color 15 bright white colorpicker.">
+        Color 15: Bright White
+      </message>
+      <message name="TERMINAL_TITLE_ANSI_COLOR_TOOLTIP_2"
+               desc="Tooltip shown over the ANSI color 2 green colorpicker.">
+        Color 2: Green
+      </message>
+      <message name="TERMINAL_TITLE_ANSI_COLOR_TOOLTIP_3"
+               desc="Tooltip shown over the ANSI color 3 yellow colorpicker.">
+        Color 3: Yellow
+      </message>
+      <message name="TERMINAL_TITLE_ANSI_COLOR_TOOLTIP_4"
+               desc="Tooltip shown over the ANSI color 4 blue colorpicker.">
+        Color 4: Blue
+      </message>
+      <message name="TERMINAL_TITLE_ANSI_COLOR_TOOLTIP_5"
+               desc="Tooltip shown over the ANSI color 5 magenta colorpicker.">
+        Color 5: Magenta
+      </message>
+      <message name="TERMINAL_TITLE_ANSI_COLOR_TOOLTIP_6"
+               desc="Tooltip shown over the ANSI color 6 cyan colorpicker.">
+        Color 6: Cyan
+      </message>
+      <message name="TERMINAL_TITLE_ANSI_COLOR_TOOLTIP_7"
+               desc="Tooltip shown over the ANSI color 7 white colorpicker.">
+        Color 7: White
+      </message>
+      <message name="TERMINAL_TITLE_ANSI_COLOR_TOOLTIP_8"
+               desc="Tooltip shown over the ANSI color 8 bright black colorpicker.">
+        Color 8: Bright Black
+      </message>
+      <message name="TERMINAL_TITLE_ANSI_COLOR_TOOLTIP_9"
+               desc="Tooltip shown over the ANSI color 9 bright red colorpicker.">
+        Color 9: Bright Red
+      </message>
+      <message name="TERMINAL_TITLE_PREF_APPEARANCE"
+               desc="Header for the terminal Appearance preference category (e.g. background, Text and cursor appearance). Shown in a navigation sidebar.">
+        Appearance
+      </message>
+      <message name="TERMINAL_TITLE_PREF_BACKGROUND"
+               desc="Header for the terminal background preference sub-category (e.g. background color/image). Shown above all related settings.">
+        Background
+      </message>
+      <message name="TERMINAL_TITLE_PREF_BEHAVIOR"
+               desc="Header for the terminal behavior preference category (e.g. bell sound, whether to close window on exit). Shown in a navigation sidebar.">
+        Behavior
+      </message>
+      <message name="TERMINAL_TITLE_PREF_CURSOR"
+               desc="Header for the terminal cursor preference sub-category (e.g. cursor shape/color). Shown above all related settings.">
+        Cursor
+      </message>
+      <message name="TERMINAL_TITLE_PREF_KEYBOARD"
+               desc="Header for the terminal keyboard preference sub-category (e.g. keyboard shortcuts and Alt key behavior). Shown above all related settings.">
+        Keyboard
+      </message>
+      <message name="TERMINAL_TITLE_PREF_KEYBOARD_MOUSE"
+               desc="Header for the terminal keyboard &amp; mouse preference category (e.g. keyboard shortcuts, mouse wheel behavior). Shown in a navigation sidebar.">
+        Keyboard &amp; mouse
+      </message>
+      <message name="TERMINAL_TITLE_PREF_MOUSE"
+               desc="Header for the terminal mouse preference sub-category (e.g. Mouse scroll wheel behavior). Shown above all related settings.">
+        Mouse
+      </message>
+      <message name="TERMINAL_TITLE_PREF_SCROLLBAR"
+               desc="Header for the terminal scrollbar preference sub-category (e.g. scrollbar visibility). Shown above all related settings.">
+        Scrollbar
+      </message>
+      <message name="TERMINAL_TITLE_PREF_TEXT"
+               desc="Header for the terminal text preference sub-category (e.g. font family/size/color). Shown above all related settings.">
+        Text
+      </message>
+      <message name="TERMINAL_TITLE_SETTINGS"
+               desc="Title for terminal settings window">
+        Settings
+      </message>
+      <message name="TERMINAL_TITLE_THEME"
+               desc="Title for terminal theme section.  This section shows a list of color themes for styling the terminal">
+        Theme
+      </message>
+      <message name="TIP_1"
+               desc="Helpful tip shown to user advertising features">
+        You can hold Ctrl (Cmd on macOS) while clicking on links to open them!
+      </message>
+      <message name="TIP_10"
+               desc="Helpful tip shown to user advertising features">
+        When running in a window, Ctrl+Shift+N can open another session.
+      </message>
+      <message name="TIP_11"
+               desc="Helpful tip shown to user advertising features. 'rebind' means changing the behavior of a specific shortcut.">
+        You can rebind keys/shortcuts: https://goo.gl/LWRndr
+      </message>
+      <message name="TIP_12"
+               desc="Helpful tip shown to user advertising features. Do not translate 'Yubikeys' as it's a product name.">
+        Use Yubikeys and other smart cards for ssh authentication: https://goo.gl/Hu2o3v
+      </message>
+      <message name="TIP_13"
+               desc="Helpful tip shown to user advertising features.">
+        Display images inline: https://goo.gl/MnSysj
+      </message>
+      <message name="TIP_14"
+               desc="Helpful tip shown to user advertising features.">
+        Holding Ctrl (Cmd on macOS) while right clicking brings up a context menu.
+      </message>
+      <message name="TIP_2"
+               desc="Helpful tip shown to user advertising features. Do not translate 'hterm-notify' as it's the name of a program.">
+        Display notifications in the browser using hterm-notify: https://goo.gl/ZNxGdF
+      </message>
+      <message name="TIP_3"
+               desc="Helpful tip shown to user advertising features. Do not translate the 'ssh' string, but '&lt;profile name&gt;' can be. It is a user-defined description for their saved connections.">
+        Connect from the omnibox by typing 'ssh &lt;profile name&gt;': https://goo.gl/V7o8ki
+      </message>
+      <message name="TIP_4"
+               desc="Helpful tip shown to user advertising features. 'SFTP Mount' and 'Connect' refer to button labels and should be translated using the same text as the MOUNT_BUTTON_LABEL and CONNECT_BUTTON_LABEL messages.">
+        Chrome OS can mount file systems via SFTP and browse via the Files app. Use 'SFTP Mount' instead of 'Connect'.
+      </message>
+      <message name="TIP_5"
+               desc="Helpful tip shown to user advertising features. Do not translate the 'ssh://' part as it refers to a web link.">
+        Connect using ssh:// links in web pages, or save a bookmark: https://goo.gl/zS8EZD
+      </message>
+      <message name="TIP_6"
+               desc="Helpful tip shown to user advertising features">
+        Color your output/prompt using basic 16 colors &amp; 256 colors &amp; full 24-bit colors: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html
+      </message>
+      <message name="TIP_7"
+               desc="Helpful tip shown to user advertising features. Do not translate 'emacs' or 'vim' (they are the names of text editors), and do not translate 'OSC-52' (it refers to a terminal specification).">
+        Copy to your clipboard from emacs/vim/etc... using OSC-52: https://goo.gl/XSnyLo
+      </message>
+      <message name="TIP_8"
+               desc="Helpful tip shown to user advertising features">
+        Chat with fellow hterm/Secure Shell users via chromium-hterm@chromium.org: https://goo.gl/RYHiK
+      </message>
+      <message name="TIP_9"
+               desc="Helpful tip shown to user advertising features">
+        Found a bug?  Request a new feature?  Let us know: https://goo.gl/vb94JY
+      </message>
+      <message name="UNEXPECTED_ERROR"
+               desc="Generic message displayed when we encounter an unexpected error.">
+        An unexpected error occurred, please check the JavaScript console for more details.
+      </message>
+      <message name="UNKNOWN_SSH_CLIENT_VERSION"
+               desc="Displayed when the version requested by the user is not supported.">
+        Unknown SSH version: <ph name="ver">$1<ex>pnacl-openssh-7.4p1</ex></ph>
+      </message>
+      <message name="UNMOUNT_BUTTON_LABEL"
+               desc="The label for the unmount button. Used to access (mount) remote directories over SSH.">
+        Unmount SFTP
+      </message>
+      <message name="WELCOME_CHANGELOG"
+               desc="A link to the ChangeLog file, displayed at startup. All the text here may be localized as makes sense.">
+        ChangeLog/release notes: <ph name="url">$1<ex>https://goo.gl/YnmXOs</ex></ph>
+      </message>
+      <message name="WELCOME_FAQ"
+               desc="A link to the frequently asked questions, displayed at startup">
+        Answers to Frequently Asked Questions: <ph name="url">$1<ex>https://goo.gl/muppJj</ex></ph> (ctrl+click on links to open)
+      </message>
+      <message name="WELCOME_RELEASE_HIGHLIGHTS"
+               desc="A header for a list of important changes, displayed at startup">
+        Major changes since <ph name="ver">$1<ex>0.8.35.6</ex></ph>:
+      </message>
+      <message name="WELCOME_TIP_OF_DAY"
+               desc="Random useful tip displayed to the user at startup">
+        Random Pro Tip #<ph name="num">$1<ex>22</ex></ph>: <ph name="tip">$2<ex>Did you know you can resize the window?</ex></ph>
+      </message>
+      <message name="WELCOME_VERSION"
+               desc="Message displayed to the user when the application is first launched">
+        Welcome to <ph name="name">$1<ex>Secure Shell</ex></ph> version <ph name="version">$2<ex>1.0</ex></ph>.
+      </message>
+      <message name="WRITE_SIZE_LABEL"
+               desc="Label for the write size (in kilobytes) field.">
+        Write Size (KiB)
+      </message>
+      <message name="ZOOM_WARNING"
+               desc="Shown in the top/right corner if the web browser zoom setting is not set to 100%. It's a tip to navigate the Chrome browser's menu.">
+        Please set Chrome Menu-&gt;Zoom to 100%
+      </message>
+    </messages>
+  </release>
+</grit>

@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+# Copyright 2020 The Chromium OS Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import json
+import os
+import pathlib
+import re
+import sys
+
+import libdot
+
+
+def xml_escape(s):
+    return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+
+def convert_message(msg):
+    """Convert message format.
+
+    An example input object:
+      {
+        "message": "Unable to parse destination: $DEST$",
+        "placeholders": {
+          "dest": {
+            "content": "$1",
+            "example": "invalid.destination"
+          }
+        }
+      }
+
+    We want to inline the "placeholders" data into "message" using <ph> tags.
+      Unable to parse destination:
+      <ph name="dest">$1<ex>invalid.destination</ex></ph>
+    """
+    ret = xml_escape(msg['message'])
+
+    # Walk each of the placeholders.
+    for key, settings in msg.get('placeholders', {}).items():
+        # Require every replacement exist in the message.  If it's not in there,
+        # then it's probably a typo, or a stale entry we want to remove.
+        assert f'${key.lower()}$' in ret.lower(), \
+            f'Missing ${key}$ (case insensitive) in: {ret}'
+
+        # If the replacement is simple, inline it.
+        m = re.match(r'^[$][0-9]+$', settings['content'])
+        if m:
+            replace = f'<ph name="{key}">{settings["content"]}'
+            if 'example' in settings:
+                replace += f'<ex>{xml_escape(settings["example"])}</ex>'
+            replace += '</ph>'
+            ret = re.sub(fr'[$]{key}[$]', replace, ret, flags=re.I)
+
+    return ret
+
+
+def get_parser():
+    """Get a command line parser."""
+    parser = libdot.ArgumentParser(description=__doc__)
+    return parser
+
+
+def main(argv):
+    parser = get_parser()
+    opts = parser.parse_args(argv)
+
+    nassh_dir = os.path.join(libdot.LIBAPPS_DIR, 'nassh')
+    en_messages = os.path.join(nassh_dir, '_locales', 'en', 'messages.json')
+    with open(en_messages, encoding='utf-8') as fp:
+        messages = json.load(fp)
+
+    for msgid, msg in sorted(messages.items()):
+        print(f"""\
+      <message name="{msgid}"
+               desc="{xml_escape(msg['description'])}">
+        {convert_message(msg)}
+      </message>""")
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
