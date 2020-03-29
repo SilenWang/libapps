@@ -9,10 +9,24 @@
  * so we do it like this instead.
  */
 window.addEventListener('DOMContentLoaded', (event) => {
+  lib.init(() => {
+    updateLabels();
+  });
+
   document.body.querySelectorAll('h2.package').forEach((ele) => {
     ele.onclick = toggle;
   });
 });
+
+/**
+ * Translate the dialog.
+ */
+function updateLabels() {
+  lib.i18n.getAcceptLanguages((languages) => {
+    const mm = new lib.MessageManager(languages);
+    mm.processI18nAttributes(document);
+  });
+};
 
 /**
  * Toggle display of the associated license data.
