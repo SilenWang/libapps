@@ -22,6 +22,30 @@
       "revId": "d1d0dda7f717681ddd61b7535676b70ffc664d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b50569e_1f7ce704",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-29T22:00:34Z",
+      "side": 1,
+      "message": "afaik, Secure Shell supports everything we can:\nhttps://developer.chrome.com/webstore/i18n#localeTable\n\nthat\u0027s the table that Chrome itself uses isn\u0027t it ?",
+      "parentUuid": "3d8acecb_e9847881",
+      "range": {
+        "startLine": 15,
+        "startChar": 33,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "d1d0dda7f717681ddd61b7535676b70ffc664d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
