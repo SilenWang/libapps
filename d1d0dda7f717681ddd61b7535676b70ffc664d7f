@@ -94,6 +94,30 @@
       "revId": "d1d0dda7f717681ddd61b7535676b70ffc664d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fac49dd1_27ba94f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-30T23:39:09Z",
+      "side": 1,
+      "message": "I just found the logic inside chrome where it does the mapping of en_AU to en_GB etc and hence doesn\u0027t ship translations for en_AU.\n\nhttps://cs.chromium.org/chromium/src/ui/base/l10n/l10n_util.cc?l\u003d383-385\u0026rcl\u003d4d66384d2bd25c43e24e891064e931430bd05338.\n\nThis logic looks small and simple enough that I think I can duplicate it into libdot.",
+      "parentUuid": "60ce8f94_5b57053f",
+      "range": {
+        "startLine": 15,
+        "startChar": 33,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "d1d0dda7f717681ddd61b7535676b70ffc664d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
