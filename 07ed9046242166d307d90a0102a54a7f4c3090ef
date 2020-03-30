@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1e2518a_50e6a41a",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-30T07:57:32Z",
+      "side": 1,
+      "message": "use `` here",
+      "revId": "07ed9046242166d307d90a0102a54a7f4c3090ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7006e9c6_a591aaf2",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-30T07:57:32Z",
+      "side": 1,
+      "message": "this is setting the indexed color palette, so the name should reflect that.  we seem to just use \"color palette\" elsewhere, so how about setColorPaletteCssVar ?\n\ninstead of |name|, shouldn\u0027t this be |index| since it should always be a number in the [0,255] range ?  and should we check/enforce that range ?",
+      "revId": "07ed9046242166d307d90a0102a54a7f4c3090ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20417240_0ebb6c96",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-30T07:57:32Z",
+      "side": 1,
+      "message": "i don\u0027t want to get overly verbose, but ...\n\nthese are the default background/foreground colors rather than the active background/foreground colors.  should we stick with --hterm-color-default-xxx then ?\n\ni guess \"--hterm-color-0\" is obvious that it\u0027s the palette index so we don\u0027t need to get more verbose there.",
+      "revId": "07ed9046242166d307d90a0102a54a7f4c3090ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5f985ca_6ce29122",
+        "filename": "hterm/js/hterm_text_attributes.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-30T07:57:32Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be else if ?",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 51
+      },
+      "revId": "07ed9046242166d307d90a0102a54a7f4c3090ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
