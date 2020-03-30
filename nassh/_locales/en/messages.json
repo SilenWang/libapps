@@ -1883,6 +1883,10 @@
 		"description": "Label for the current terminal emulator profile name. Profiles are used to customize things like color and fonts.",
 		"message": "Current profile"
 	},
+	"TERMINAL_PROFILE_RESET_LABEL": {
+		"description": "Label for resetting the current terminal profile to the defaults. Profiles are used to customize things like color and fonts.",
+		"message": "Reset"
+	},
 	"TERMINAL_SETTINGS_DROPDOWN_ALT_GR_MODE_AUTO": {
 		"description": "Label for AltGr key mode 'Auto' option. See TERMINAL_PREF_ALT_GR_MODE.",
 		"message": "Auto"
