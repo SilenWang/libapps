@@ -16,6 +16,24 @@
       "revId": "0facb1176a8cde57055d441418c251cbf13f38d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc480986_c5e61f04",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 1889,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-30T06:40:00Z",
+      "side": 1,
+      "message": "should we decide on a common namespace for these ?  something like \"SETTINGS_PROFILE_RESET_LABEL\" maybe ?",
+      "parentUuid": "637528c1_03b4ab3d",
+      "revId": "0facb1176a8cde57055d441418c251cbf13f38d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
