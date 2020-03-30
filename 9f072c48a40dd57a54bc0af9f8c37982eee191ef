@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "365bf941_a1335f25",
+        "filename": "terminal/js/terminal_settings_theme.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-30T02:05:39Z",
+      "side": 1,
+      "message": "I changed this back to your suggestion.  The styles are now inlined and preview reflects any variations.",
+      "parentUuid": "a440ca24_f57ab914",
+      "range": {
+        "startLine": 332,
+        "startChar": 5,
+        "endLine": 341,
+        "endChar": 40
+      },
+      "revId": "9f072c48a40dd57a54bc0af9f8c37982eee191ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83767149_0a3d866c",
         "filename": "terminal/js/terminal_settings_theme.js",
         "patchSetId": 4
