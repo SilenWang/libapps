@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "637528c1_03b4ab3d",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 1889,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-30T04:58:55Z",
+      "side": 1,
+      "message": "I recently add TERMINAL_SETTINGS_RESET_LABEL which is also \"Reset\" if you want to use it.  It is fine to rename it to something common if you want.",
+      "revId": "0facb1176a8cde57055d441418c251cbf13f38d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
