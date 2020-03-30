@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2741c187_22b84147",
+        "filename": "wasi-js-bindings/js/dataview.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-30T04:24:05Z",
+      "side": 1,
+      "message": "this is testing the ABI of WASI itself.  i can add a compile-time test for the WASI SDK, but i\u0027m not *too* worried about it changing underneath me as the WASI project guarantees ABI stability.",
+      "parentUuid": "35950e8e_37ca6a0d",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "c874a9688613a80d7aeca9fa4805cf069b0777f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "37b6a9a0_1c6ffe1b",
         "filename": "wasi-js-bindings/js/dataview.js",
         "patchSetId": 12
@@ -36,6 +60,30 @@
       "writtenOn": "2020-03-30T02:25:30Z",
       "side": 1,
       "message": "you must have got super tired writing littleEndian during this refactor - time for a setUint8LE function?",
+      "range": {
+        "startLine": 54,
+        "startChar": 46,
+        "endLine": 54,
+        "endChar": 58
+      },
+      "revId": "c874a9688613a80d7aeca9fa4805cf069b0777f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c8c5da6_a89f9c6f",
+        "filename": "wasi-js-bindings/js/dataview.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-30T04:24:05Z",
+      "side": 1,
+      "message": "the only reason i don\u0027t is to maintain consistent API with the standard DataView JS API that we\u0027re extending here.  it always takes littleEndian as an argument and doesn\u0027t offer other helpers.  unless we write a completely custom API to replace all the methods (e.g. setUint16LE), i don\u0027t think we want to provide an API that looks like DataView but doesn\u0027t behave like DataView.\n\ni hate the repetition, but i hate surprising users of the API more.  anyone who is used to the standard DataView JS API will find everything here just as natural.",
+      "parentUuid": "37b6a9a0_1c6ffe1b",
       "range": {
         "startLine": 54,
         "startChar": 46,
