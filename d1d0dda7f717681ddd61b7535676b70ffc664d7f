@@ -70,6 +70,30 @@
       "revId": "d1d0dda7f717681ddd61b7535676b70ffc664d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60ce8f94_5b57053f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-30T06:48:14Z",
+      "side": 1,
+      "message": "Chrome itself doesn\u0027t include any translations for en_AU.  should Terminal/Secure Shell be including translations if Chrome isn\u0027t ?  seems like we should be consistent with the underlying platform ?\n\nhere\u0027s how i\u0027m checking to see what languages Chrome actively supports and thus we should too:\n\n $ cd ~/chromium/src\n $ find -name \u0027*.xtb\u0027 | awk -F_ \u0027{print $NF}\u0027 | sort | uniq -c\n\ni only see en and en-GB there for English.  i see some langs that Secure Shell isn\u0027t including today even though the CWS doesn\u0027t list it (e.g. af) that i can look into adding.",
+      "parentUuid": "d4469bb8_6896669b",
+      "range": {
+        "startLine": 15,
+        "startChar": 33,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "d1d0dda7f717681ddd61b7535676b70ffc664d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
