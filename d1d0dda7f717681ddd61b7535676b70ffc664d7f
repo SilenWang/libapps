@@ -46,6 +46,30 @@
       "revId": "d1d0dda7f717681ddd61b7535676b70ffc664d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4469bb8_6896669b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-30T05:13:34Z",
+      "side": 1,
+      "message": "Chrome will use all locales that the extension bundles.\n\nhttps://cs.chromium.org/chromium/src/extensions/common/extension_l10n_util.cc?l\u003d459\u0026rcl\u003d4fbeb848bbef7de1c241c13044988da6e93f4cbc\n\nIt first looks for the preferred locale (the one the user has said in settings to display system text in), then it looks for any parents of that locale (en_GB is parent of en_AU).  Then it adds any other locales that the user has configured as allowed, etc.\n\nThe values we get in navigator.languages are not the same as what chrome.i18n is using, so I think I\u0027ll need to expose an extra private API for this.",
+      "parentUuid": "1b50569e_1f7ce704",
+      "range": {
+        "startLine": 15,
+        "startChar": 33,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "d1d0dda7f717681ddd61b7535676b70ffc664d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
