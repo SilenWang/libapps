@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35950e8e_37ca6a0d",
+        "filename": "wasi-js-bindings/js/dataview.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-03-30T02:25:30Z",
+      "side": 1,
+      "message": "How would we discover if this padding, or indeed the alignment of any of these structs changes? \n\nI don\u0027t think there\u0027s a simpl answer here, but a compile-time check would give me a lot more faith.",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "c874a9688613a80d7aeca9fa4805cf069b0777f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37b6a9a0_1c6ffe1b",
+        "filename": "wasi-js-bindings/js/dataview.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-03-30T02:25:30Z",
+      "side": 1,
+      "message": "you must have got super tired writing littleEndian during this refactor - time for a setUint8LE function?",
+      "range": {
+        "startLine": 54,
+        "startChar": 46,
+        "endLine": 54,
+        "endChar": 58
+      },
+      "revId": "c874a9688613a80d7aeca9fa4805cf069b0777f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
