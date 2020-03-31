@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10df1323_6681b4cf",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-31T17:14:22Z",
+      "side": 1,
+      "message": "can you add a description to this new field ?  it\u0027s not immediately obvious what it\u0027s referring to.\n\nmight help to put \"palette\" in its name ?",
+      "revId": "0e6b24311e034f7b7cc6a6db1950872f56be9af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7cf7ae1_acd0883c",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-31T17:14:22Z",
+      "side": 1,
+      "message": "put a blank line above this while you\u0027re here ?",
+      "revId": "0e6b24311e034f7b7cc6a6db1950872f56be9af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2c4e25b_4c5fc722",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-31T17:14:22Z",
+      "side": 1,
+      "message": "this highlights an important issue: the palette is screen-specific, not terminal-specific.  when we switch screens, we need to switch palettes.\n\ni think you\u0027ll need to move the palette logic out of terminal and into screen (or maybe a new class that screens would instantiate).",
+      "revId": "0e6b24311e034f7b7cc6a6db1950872f56be9af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
