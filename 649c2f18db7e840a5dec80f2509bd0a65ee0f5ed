@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05823eb6_787cb987",
+        "filename": "libdot/js/lib_i18n.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-31T04:18:03Z",
+      "side": 1,
+      "message": "might as well change to an arrow func while you\u0027re here\n\n () \u003d\u003e callback(languages)",
+      "revId": "649c2f18db7e840a5dec80f2509bd0a65ee0f5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "034f8f07_d60e94bb",
+        "filename": "libdot/js/lib_i18n.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-31T04:18:03Z",
+      "side": 1,
+      "message": "please fill out the docstrings in new funcs",
+      "revId": "649c2f18db7e840a5dec80f2509bd0a65ee0f5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfe3702e_bdb404de",
+        "filename": "libdot/js/lib_i18n.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-31T04:18:03Z",
+      "side": 1,
+      "message": "should be named |locale| right ?",
+      "range": {
+        "startLine": 104,
+        "startChar": 36,
+        "endLine": 104,
+        "endChar": 44
+      },
+      "revId": "649c2f18db7e840a5dec80f2509bd0a65ee0f5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b6ae937_cf637cf4",
+        "filename": "libdot/js/lib_i18n.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-31T04:18:03Z",
+      "side": 1,
+      "message": "space before the {",
+      "revId": "649c2f18db7e840a5dec80f2509bd0a65ee0f5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74352214_ab8796dc",
+        "filename": "libdot/js/lib_i18n_tests.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-31T04:18:03Z",
+      "side": 1,
+      "message": "add a /** doc block */",
+      "revId": "649c2f18db7e840a5dec80f2509bd0a65ee0f5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74a6b97a_36862b6d",
+        "filename": "libdot/js/lib_i18n_tests.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-31T04:18:03Z",
+      "side": 1,
+      "message": "you could write this as an array iteration ...\n\n [\n   [\u0027es\u0027, \u0027es-ES\u0027],\n   [\u0027es\u0027, \u0027es\u0027],\n   ....\n ].forEach(([input, exp]) \u003d\u003e assert.equal(exp, lib.i18n.resolveLanguage(input)));",
+      "revId": "649c2f18db7e840a5dec80f2509bd0a65ee0f5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d884b85_9728bdf8",
+        "filename": "libdot/js/lib_i18n_tests.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-31T04:18:03Z",
+      "side": 1,
+      "message": "add a blank line after this",
+      "revId": "649c2f18db7e840a5dec80f2509bd0a65ee0f5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
