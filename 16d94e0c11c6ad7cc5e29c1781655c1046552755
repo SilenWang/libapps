@@ -16,6 +16,24 @@
       "revId": "16d94e0c11c6ad7cc5e29c1781655c1046552755",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7248cb2f_dbf1ba52",
+        "filename": "hterm/js/hterm_text_attributes.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-31T11:14:54Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "df1d2fe3_0216ff2e",
+      "revId": "16d94e0c11c6ad7cc5e29c1781655c1046552755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
