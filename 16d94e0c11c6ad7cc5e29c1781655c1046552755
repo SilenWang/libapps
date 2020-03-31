@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df1d2fe3_0216ff2e",
+        "filename": "hterm/js/hterm_text_attributes.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-03-31T07:59:03Z",
+      "side": 0,
+      "message": "i think you want to delete this func \u0026 replace its callers with updating the CSS var\n\nand once this is gone, it seems like all the users of this.colorPalette are also outdated and need to be replaced ?",
+      "revId": "16d94e0c11c6ad7cc5e29c1781655c1046552755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
