@@ -47,4 +47,26 @@ it('replaceReferences', () => {
   assert.equal('foXbar', lib.i18n.replaceReferences('fo$1ba$2r', ['X']));
 });
 
+it('resolveLanguage', () => {
+  assert.equal('es_419', lib.i18n.resolveLanguage('es-RR'));
+  assert.equal('es', lib.i18n.resolveLanguage('es-ES'));
+  assert.equal('es', lib.i18n.resolveLanguage('es'));
+  assert.equal('pt_PT', lib.i18n.resolveLanguage('pt-RR'));
+  assert.equal('pt_BR', lib.i18n.resolveLanguage('pt-BR'));
+  assert.equal('pt_BR', lib.i18n.resolveLanguage('pt'));
+  assert.equal('zh_TW', lib.i18n.resolveLanguage('zh-TW'));
+  assert.equal('zh_TW', lib.i18n.resolveLanguage('zh-HK'));
+  assert.equal('zh_TW', lib.i18n.resolveLanguage('zh-MO'));
+  assert.equal('zh_CN', lib.i18n.resolveLanguage('zh-RR'));
+  assert.equal('zh_CN', lib.i18n.resolveLanguage('zh'));
+  assert.equal('en_GB', lib.i18n.resolveLanguage('en-AU'));
+  assert.equal('en_GB', lib.i18n.resolveLanguage('en-CA'));
+  assert.equal('en_GB', lib.i18n.resolveLanguage('en-IN'));
+  assert.equal('en_GB', lib.i18n.resolveLanguage('en-NZ'));
+  assert.equal('en_GB', lib.i18n.resolveLanguage('en-ZA'));
+  assert.equal('en', lib.i18n.resolveLanguage('en-US'));
+  assert.equal('en', lib.i18n.resolveLanguage('en-RR'));
+  assert.equal('en', lib.i18n.resolveLanguage('en'));
+  assert.equal('ll_RR', lib.i18n.resolveLanguage('ll-RR'));
+});
 });
