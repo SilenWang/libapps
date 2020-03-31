@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd513a97_ddfe1e16",
+        "filename": "terminal/js/terminal_settings_theme.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-31T23:00:32Z",
+      "side": 1,
+      "message": "The abbreviations are making it harder to read. Consider using better names.",
+      "range": {
+        "startLine": 140,
+        "startChar": 10,
+        "endLine": 140,
+        "endChar": 13
+      },
+      "revId": "c3e89758b10eb146da1e2894415069d8b7edbfcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a355999a_26786710",
+        "filename": "terminal/js/terminal_settings_theme.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-31T23:00:32Z",
+      "side": 1,
+      "message": "I think it is strange that this call writeToPrefs() but setVariations() does not. For consistency sake, I think this should be removed and the caller should call it instead.",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 24
+      },
+      "revId": "c3e89758b10eb146da1e2894415069d8b7edbfcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cec69434_f67d9c51",
+        "filename": "terminal/js/terminal_settings_theme.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-31T23:00:32Z",
+      "side": 1,
+      "message": "I think you don\u0027t need this? You already have this for .preview.",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 27
+      },
+      "revId": "c3e89758b10eb146da1e2894415069d8b7edbfcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9ad2c18_98f7120d",
+        "filename": "terminal/js/terminal_settings_theme.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-03-31T23:00:32Z",
+      "side": 1,
+      "message": "This is for triggering update? You should use requestUpdate (https://lit-element.polymer-project.org/guide/lifecycle#requestupdate) to do it if having all the props that the template needs is too hard.",
+      "range": {
+        "startLine": 400,
+        "startChar": 0,
+        "endLine": 400,
+        "endChar": 20
+      },
+      "revId": "c3e89758b10eb146da1e2894415069d8b7edbfcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
