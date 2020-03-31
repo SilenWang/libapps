@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0ffb3d3a_65490d74",
+        "filename": "terminal/js/terminal_settings_theme.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-31T23:27:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd513a97_ddfe1e16",
+      "range": {
+        "startLine": 140,
+        "startChar": 10,
+        "endLine": 140,
+        "endChar": 13
+      },
+      "revId": "c3e89758b10eb146da1e2894415069d8b7edbfcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a355999a_26786710",
         "filename": "terminal/js/terminal_settings_theme.js",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "c3e89758b10eb146da1e2894415069d8b7edbfcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb958f0d_1fc1e396",
+        "filename": "terminal/js/terminal_settings_theme.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-31T23:27:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a355999a_26786710",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 24
+      },
+      "revId": "c3e89758b10eb146da1e2894415069d8b7edbfcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b85b6b72_d42788bd",
+        "filename": "terminal/js/terminal_settings_theme.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-31T23:27:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cec69434_f67d9c51",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 27
+      },
+      "revId": "c3e89758b10eb146da1e2894415069d8b7edbfcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9ad2c18_98f7120d",
         "filename": "terminal/js/terminal_settings_theme.js",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "c3e89758b10eb146da1e2894415069d8b7edbfcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91da06fc_c906145d",
+        "filename": "terminal/js/terminal_settings_theme.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-31T23:27:29Z",
+      "side": 1,
+      "message": "thanks, I hadn\u0027t noticed that function",
+      "parentUuid": "b9ad2c18_98f7120d",
+      "range": {
+        "startLine": 400,
+        "startChar": 0,
+        "endLine": 400,
+        "endChar": 20
+      },
+      "revId": "c3e89758b10eb146da1e2894415069d8b7edbfcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
