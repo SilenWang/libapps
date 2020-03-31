@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1172f2ed_b819891f",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-31T06:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1e2518a_50e6a41a",
+      "revId": "07ed9046242166d307d90a0102a54a7f4c3090ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7006e9c6_a591aaf2",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "ae61e14d_92f57bac",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-31T06:55:43Z",
+      "side": 1,
+      "message": "This function takes |name| such as \u0027background-color\u0027 or \u0027color-12\u0027 and |rgb| such as \u0027rgb(255, 0, 0)\u0027 and sets:\n\n--hterm-background-color: 255,0,0\n--hterm-color-12: 255,0,0\n\nI will create setColorPaletteCssVar.",
+      "parentUuid": "7006e9c6_a591aaf2",
+      "revId": "07ed9046242166d307d90a0102a54a7f4c3090ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20417240_0ebb6c96",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 5
@@ -50,6 +86,24 @@
       "revId": "07ed9046242166d307d90a0102a54a7f4c3090ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91b5c56d_6799e09f",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-31T06:55:43Z",
+      "side": 1,
+      "message": "Thanks for picking up on this.  These are (meant to be) the active background/foreground colors.\n\nThey start with the default values, but are quickly overwritten when prefs are read.  We probably don\u0027t need to define them here, but I think it is clearer if we do - I just got the name wrong (--hterm-color-background vs --hterm-background-color).\n\nThe values are used in hterm_scrollport for screen, text and scroll buttons.  They are also referenced in hterm_text_attributes.",
+      "parentUuid": "20417240_0ebb6c96",
+      "revId": "07ed9046242166d307d90a0102a54a7f4c3090ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -73,6 +127,30 @@
       "revId": "07ed9046242166d307d90a0102a54a7f4c3090ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "423288cb_ea1e731b",
+        "filename": "hterm/js/hterm_text_attributes.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-03-31T06:55:43Z",
+      "side": 1,
+      "message": "Yes, and the default handling should be setting alpha of --hterm-foreground-color to 0.67.",
+      "parentUuid": "b5f985ca_6ce29122",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 51
+      },
+      "revId": "07ed9046242166d307d90a0102a54a7f4c3090ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
