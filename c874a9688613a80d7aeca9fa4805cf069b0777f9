@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "283a721f_e6ff8de1",
+        "filename": "wasi-js-bindings/js/dataview.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-03-31T05:48:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2741c187_22b84147",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "c874a9688613a80d7aeca9fa4805cf069b0777f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37b6a9a0_1c6ffe1b",
         "filename": "wasi-js-bindings/js/dataview.js",
         "patchSetId": 12
@@ -93,6 +117,30 @@
       "revId": "c874a9688613a80d7aeca9fa4805cf069b0777f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff22767d_076797a3",
+        "filename": "wasi-js-bindings/js/dataview.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-03-31T05:48:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4c8c5da6_a89f9c6f",
+      "range": {
+        "startLine": 54,
+        "startChar": 46,
+        "endLine": 54,
+        "endChar": 58
+      },
+      "revId": "c874a9688613a80d7aeca9fa4805cf069b0777f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
