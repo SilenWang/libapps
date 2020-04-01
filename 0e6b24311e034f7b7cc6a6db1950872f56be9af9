@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f9f1663f_da42ff9e",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-01T04:47:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10df1323_6681b4cf",
+      "revId": "0e6b24311e034f7b7cc6a6db1950872f56be9af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7cf7ae1_acd0883c",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 8
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "9cfe31c4_0b10836f",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-01T04:47:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7cf7ae1_acd0883c",
+      "revId": "0e6b24311e034f7b7cc6a6db1950872f56be9af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2c4e25b_4c5fc722",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 8
@@ -50,6 +86,24 @@
       "revId": "0e6b24311e034f7b7cc6a6db1950872f56be9af9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7622513c_b37f20b0",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-01T04:47:04Z",
+      "side": 1,
+      "message": "Done.  I changed screen.textAttributes.colorPalette to be colorPaletteOverrides so that I can change defaults in lib.colors.colorPalette, and then when switching between screens, I only need to change any overrides.",
+      "parentUuid": "f2c4e25b_4c5fc722",
+      "revId": "0e6b24311e034f7b7cc6a6db1950872f56be9af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
