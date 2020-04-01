@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "0bee8ec7_72035564",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-01T05:54:40Z",
+      "side": 1,
+      "message": "Actually, I deleted this field and changed screen.textAttributes.colorPaletteOverrides do the same sort of thing.",
+      "parentUuid": "f9f1663f_da42ff9e",
+      "revId": "0e6b24311e034f7b7cc6a6db1950872f56be9af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7cf7ae1_acd0883c",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 8
