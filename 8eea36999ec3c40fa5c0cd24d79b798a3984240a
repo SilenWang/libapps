@@ -16,6 +16,24 @@
       "revId": "8eea36999ec3c40fa5c0cd24d79b798a3984240a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f18582fa_6549c8bc",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-01T09:26:22Z",
+      "side": 0,
+      "message": "A bit weird, but not much more than how rgbToHex accepts rgb or rgba.\n\nIf you hadn\u0027t already worked out, I needed the parsing of x11 to return rgb rather than rgba to be consistent with how I\u0027m using all the css vars which assume there is no alpha.",
+      "parentUuid": "3ea88a6a_bb3ba7b0",
+      "revId": "8eea36999ec3c40fa5c0cd24d79b798a3984240a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

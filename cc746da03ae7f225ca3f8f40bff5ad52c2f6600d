@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f907dca3_f3681834",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-01T09:26:22Z",
+      "side": 1,
+      "message": "Yes, I will update this.  But this is equivalent in the work that gets done since setColroPalette does nothing when it detects that you are setting to the existing value.",
+      "parentUuid": "44afe595_381abc3c",
+      "revId": "cc746da03ae7f225ca3f8f40bff5ad52c2f6600d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "810a32d0_c4ae8884",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 11
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "26313e91_30ecdc3c",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 2862,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-01T09:26:22Z",
+      "side": 1,
+      "message": "Not to my understanding and testing.  There is no coercion done here.\n\nThe object comparisons (screen_ vs alternateScreen_) are the same for \u003d\u003d vs \u003d\u003d\u003d.  Objects are only equal if they are the same address.  Both sides are objects, no type coercion.\n\nThen the bool comparison state vs (...) is the same for \u003d\u003d vs \u003d\u003d\u003d.  Again no type coercion.",
+      "parentUuid": "810a32d0_c4ae8884",
+      "revId": "cc746da03ae7f225ca3f8f40bff5ad52c2f6600d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cce37089_31dadb0e",
         "filename": "hterm/js/hterm_terminal_tests.js",
         "patchSetId": 11
@@ -50,6 +86,24 @@
       "revId": "cc746da03ae7f225ca3f8f40bff5ad52c2f6600d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c59e294_d0d13dd7",
+        "filename": "hterm/js/hterm_terminal_tests.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-01T09:26:22Z",
+      "side": 1,
+      "message": "This was how clang auto-formats.  I\u0027ll do what I always do when I\u0027m not sure - create temp var and avoid wrapping.",
+      "parentUuid": "cce37089_31dadb0e",
+      "revId": "cc746da03ae7f225ca3f8f40bff5ad52c2f6600d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
