@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ea88a6a_bb3ba7b0",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-01T08:47:08Z",
+      "side": 0,
+      "message": "this func is called \"to rgba\" so it\u0027s weird that the API is changing to sometimes return an rgb ...",
+      "revId": "8eea36999ec3c40fa5c0cd24d79b798a3984240a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44afe595_381abc3c",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-01T08:47:08Z",
+      "side": 1,
+      "message": "don\u0027t you need to only walk this.screen_.textAttributes.colorPaletteOverrides and reset those ?",
+      "revId": "cc746da03ae7f225ca3f8f40bff5ad52c2f6600d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "810a32d0_c4ae8884",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 2862,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-01T08:47:08Z",
+      "side": 1,
+      "message": "i think this is one case where we want \u003d\u003d\u003d right ?",
+      "revId": "cc746da03ae7f225ca3f8f40bff5ad52c2f6600d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cce37089_31dadb0e",
+        "filename": "hterm/js/hterm_terminal_tests.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-01T08:47:08Z",
+      "side": 1,
+      "message": "i think hanging indent here is 2 spaces ?",
+      "revId": "cc746da03ae7f225ca3f8f40bff5ad52c2f6600d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
