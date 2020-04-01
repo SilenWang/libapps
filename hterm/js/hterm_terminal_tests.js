@@ -693,9 +693,25 @@ it('mouse-wheel-arrow-keys-primary', function() {
 });
 
 /**
- * Check paste() is working correctly. Note that we do not test the legacy
- * pasting using document.execCommand() because it is hard to simulate the
- * behavior.
+ * Install a mock function on terminal.onPasteData_(). After the mock function
+ * is called, terminal.onPasteData_ is restored to the previous value.
+ *
+ * @param {!hterm.Terminal} terminal The terminal to install the mock.
+ * @return {!Promise<string>} Promise which resolves to the paste data when the
+ *     mock function is called.
+ */
+function mockOnPasteData(terminal) {
+  return new Promise((resolve) => {
+    const oldOnPasteData = terminal.onPasteData_;
+    terminal.onPasteData_ = (data) => {
+      terminal.onPasteData_ = oldOnPasteData;
+      resolve(data);
+    };
+  });
+}
+
+/**
+ * Check paste() is working correctly.
  */
 it('paste', async function() {
   if (!navigator.clipboard) {
@@ -703,22 +719,48 @@ it('paste', async function() {
     return;
   }
 
-  const terminal = this.terminal;
   const oldReadText = navigator.clipboard.readText;
   navigator.clipboard.readText = async () => 'hello world';
-  const oldOnPasteData = terminal.onPasteData_;
-  const onPasteDataPromise = new Promise((resolve) => {
-    terminal.onPasteData_ = (data) => {
-      terminal.onPasteData_ = oldOnPasteData;
-      resolve(data);
-    };
-  });
+  const onPasteDataPromise = mockOnPasteData(this.terminal);
 
   try {
     assert.isNull(this.terminal.paste());
     assert.equal((await onPasteDataPromise), 'hello world');
   } finally {
     navigator.clipboard.readText = oldReadText;
+  }
+});
+
+/**
+ * Check paste() in legacy mode is working correctly.
+ */
+it('legacy-paste', async function() {
+  let oldReadText;
+  if (navigator.clipboard) {
+    oldReadText = navigator.clipboard.readText;
+    // Force legacy mode.
+    /** @suppress {checkTypes} */
+    navigator.clipboard.readText = undefined;
+  }
+
+  const terminal = this.terminal;
+  terminal.document_.execCommand = (command) => {
+    assert.equal(command, 'paste');
+    const data = new DataTransfer();
+    data.setData('text/plain', 'hello world');
+    terminal.document_.activeElement.dispatchEvent(
+        new ClipboardEvent('paste', {clipboardData: data}));
+    return true;
+  };
+  const onPasteDataPromise = mockOnPasteData(terminal);
+
+  try {
+    assert.isTrue(this.terminal.paste());
+    assert.equal((await onPasteDataPromise), 'hello world');
+  } finally {
+    if (oldReadText) {
+      navigator.clipboard.readText = oldReadText;
+    }
   }
 });
 
