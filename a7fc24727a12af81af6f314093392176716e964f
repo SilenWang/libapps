@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51647159_b59399bc",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 3989,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-02T06:06:07Z",
+      "side": 1,
+      "message": "outdated comment ?",
+      "revId": "a7fc24727a12af81af6f314093392176716e964f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
