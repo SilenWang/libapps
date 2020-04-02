@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff8005dd_95cc72a1",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-02T21:47:29Z",
+      "side": 1,
+      "message": "these APIs don\u0027t appear to be used ?",
+      "range": {
+        "startLine": 744,
+        "startChar": 0,
+        "endLine": 768,
+        "endChar": 2
+      },
+      "revId": "ea2ec228eca746f97ef43650a63942c0c175a58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
