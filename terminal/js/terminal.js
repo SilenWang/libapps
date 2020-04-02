@@ -48,6 +48,13 @@ terminal.msg = function(name, args) {
 };
 
 /**
+ * Create a new window to the options page for customizing preferences.
+ */
+terminal.openOptionsPage = function() {
+  lib.f.openWindow('/html/terminal_settings.html');
+};
+
+/**
  * Static initializer.
  *
  * This constructs a new hterm.Terminal instance and instructs it to run
@@ -62,6 +69,7 @@ terminal.init = function(element) {
 
   term.decorate(element);
   const runTerminal = function() {
+    term.onOpenOptionsPage = terminal.openOptionsPage;
     term.setCursorPosition(0, 0);
     term.setCursorVisible(true);
     term.runCommandClass(
@@ -107,7 +115,7 @@ terminal.init = function(element) {
        lib.f.openWindow('https://goo.gl/muppJj', '_blank');
      }},
     {name: terminal.msg('OPTIONS_BUTTON_LABEL'),
-     action: function() { location.hash = '#options'; }},
+     action: function() { terminal.openOptionsPage(); }},
   ]);
 
   return term;
