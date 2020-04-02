@@ -1,0 +1,125 @@
+{
+	"backup_prefs": {
+		"message": "Save backup"
+	},
+	"cmd_ssh_forget_host_title": {
+		"message": "Forget a known SSH host."
+	},
+	"cmd_ssh_help": {
+		"message": "The |username| and |hostname| parameters are required; |port| is optional. If port is not specified, it defaults to 22."
+	},
+	"connection_dialog_name": {
+		"message": "Connection Dialogue"
+	},
+	"console_crosh_options_notice": {
+		"message": "Did you know that there is a dedicated options page?\nNo need to modify 'term_' directly anymore!\nPress $1 to open it, or click:\n$2"
+	},
+	"console_nassh_options_notice": {
+		"message": "Did you know that there is a dedicated options page?\nNo need to modify 'term_' directly anymore.\n$1"
+	},
+	"disconnect_message": {
+		"message": "NaCl plug-in exited with status code $1."
+	},
+	"hterm_loading_resource_start": {
+		"message": "Loading $1 …"
+	},
+	"hterm_pref_alt_gr_mode": {
+		"message": "Select an AltGr detection heuristic.\n\n'null': Autodetect based on navigator.language:\n      'en-us' => 'none', else => 'right-alt'\n'none': Disable any AltGr-related munging.\n'ctrl-alt': Assume Ctrl+Alt means AltGr.\n'left-alt': Assume left Alt means AltGr.\n'right-alt': Assume right Alt means AltGr."
+	},
+	"hterm_pref_background_color": {
+		"message": "The background colour for text with no other colour attributes."
+	},
+	"hterm_pref_background_position": {
+		"message": "CSS value of the background image position.\n\nFor example:\n  10% 10%\n  centre"
+	},
+	"hterm_pref_color_palette_overrides": {
+		"message": "Override colours in the default palette.\n\nThis can be specified as an array or an object. If specified as an object it is assumed to be a sparse array, where each property is a numeric index into the colour palette.\n\nValues can be specified as almost any CSS colour value. This includes #RGB, #RRGGBB, rgb(...), rgba(...) and any colour names that are also part of the standard X11 rgb.txt file.\n\nYou can use 'null' to specify that the default value should not be changed. This is useful for skipping a small number of indices when the value is specified as an array.\n\nFor example, these set both colour index 1 to blue:\n  {1: \"#0000ff\"}\n  [null, \"#0000ff\"]"
+	},
+	"hterm_pref_cursor_blink_cycle": {
+		"message": "The text cursor blink rate in milliseconds.\n\nA two element array, the first of which is how long the text cursor should be on, the second is how long it should be off."
+	},
+	"hterm_pref_cursor_color": {
+		"message": "The colour of the visible text cursor."
+	},
+	"hterm_pref_desktop_notification_bell": {
+		"message": "If true, terminal bells in the background will create a Web Notification. https://www.w3.org/TR/notifications/\n\nDisplaying notifications requires permission from the user. When this option is set to true, hterm will attempt to ask the user for permission if necessary. Browsers may not show this permission request if it was not triggered by a user action.\n\nChrome extensions with the 'notifications' permission have permission to display notifications."
+	},
+	"hterm_pref_east_asian_ambiguous_as_two_column": {
+		"message": "Whether East Asian Ambiguous characters have two-column width."
+	},
+	"hterm_pref_enable_bold": {
+		"message": "If true, use bold weight font for text with the bold/bright attribute. False to use the normal weight font. Null to auto-detect."
+	},
+	"hterm_pref_enable_bold_as_bright": {
+		"message": "If true, use bright colours (8-15 on a 16-colour palette) for any text with the bold attribute. False otherwise."
+	},
+	"hterm_pref_foreground_color": {
+		"message": "The foreground colour for text with no other colour attributes."
+	},
+	"hterm_pref_hide_mouse_while_typing": {
+		"message": "Whether to automatically hide the mouse cursor when typing. By default, auto-detect whether the platform/OS handles this.\n\nNote: Some operating systems may override this setting and thus you might not always be able to disable it."
+	},
+	"hterm_pref_mouse_paste_button": {
+		"message": "Mouse paste button, or null to auto-detect.\n\nFor auto-detect, we'll use the middle mouse button for non-X11 platforms (including Chrome OS). On X11, we'll use the right mouse button (since the native window manager should paste via the middle mouse button).\n\n0 == left (primary) button.\n1 == middle (auxiliary) button.\n2 == right (secondary) button.\n\nThis option is independent of the setting for right-click paste.\n\nNote: This will handle left- & right-handed mice correctly."
+	},
+	"hterm_pref_mouse_right_click_paste": {
+		"message": "Paste on right mouse button clicks.\n\nThis option is independent of the 'mouse-paste-button' setting.\n\nNote: This will handle left- & right-handed mice correctly."
+	},
+	"hterm_pref_scroll_wheel_may_send_arrow_keys": {
+		"message": "When using the alternative screen buffer, and DECCKM (Application Cursor Keys) is active, mouse wheel scroll events will emulate arrow keys.\n\nIt can be temporarily disabled by holding the Shift key.\n\nThis frequently comes up when using pagers (less), reading man pages or text editors (vi/nano) or using screen/tmux."
+	},
+	"hterm_pref_use_default_window_copy": {
+		"message": "Whether to use the default browser/OS's copy behaviour.\n\nAllow the browser/OS to handle the copy event directly, which might improve compatibility with some systems (where copying doesn't work at all), but makes the text selection less robust.\n\nFor example, long lines that were automatically line wrapped will be copied with the new lines still in them."
+	},
+	"hterm_pref_word_break_match_left": {
+		"message": "Regular expression to halt matching to the left (start) of a selection.\n\nNormally this is a character class to reject specific characters.\nWe allow '~' and '.' by default as paths frequently start with those."
+	},
+	"hterm_title_pref_appearance": {
+		"message": "Appearance (fonts, colours, images)"
+	},
+	"hterm_title_pref_copypaste": {
+		"message": "Copy & paste"
+	},
+	"mount_button_label": {
+		"message": "SFTP mount"
+	},
+	"new_window_menu_label": {
+		"message": "New window"
+	},
+	"notify_copy": {
+		"message": "Selection copied"
+	},
+	"plugin_loading": {
+		"message": "Loading NaCl plug-in..."
+	},
+	"preferences_header": {
+		"message": "Profile settings"
+	},
+	"reconnect_message": {
+		"message": "(R)econnect, (C)hoose another connection or E(x)it?"
+	},
+	"restore_prefs": {
+		"message": "Restore backup"
+	},
+	"ssh_argstr_label": {
+		"message": "SSH arguments"
+	},
+	"terminal_clear_menu_label": {
+		"message": "Terminal clear"
+	},
+	"terminal_reset_menu_label": {
+		"message": "Terminal reset"
+	},
+	"tip_14": {
+		"message": "Holding Ctrl (Cmd on macOS) while right-clicking brings up a context menu."
+	},
+	"tip_6": {
+		"message": "Colour your output/prompt using basic 16 colours & 256 colours & full 24-bit colours: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
+	},
+	"unexpected_error": {
+		"message": "An unexpected error occurred; please check the JavaScript console for more details."
+	},
+	"welcome_faq": {
+		"message": "Answers to frequently asked questions: $1 (ctrl+click on links to open)"
+	}
+}
