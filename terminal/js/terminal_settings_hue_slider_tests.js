@@ -54,8 +54,9 @@ describe('hue_slider_tests.js', () => {
 
     assert.equal(getPicker(el).style.left, '25%');
 
-    // Manually call handler, as you can't set offsetX on a custom mouse event.
-    el.onClick_({offsetX: el.clientWidth * 0.75});
+    // Manually call handler, as you can't set offsetX on a custom pointer
+    // event, and the event handlers may throw an error for a fake pointerId.
+    el.update_({offsetX: el.clientWidth * 0.75});
     await el.updateComplete;
 
     assert.equal(getPicker(el).style.left, '75%');
@@ -70,7 +71,9 @@ describe('hue_slider_tests.js', () => {
 
     let listenerInvocations = 0;
     el.addEventListener('updated', () => ++listenerInvocations);
-    el.dispatchEvent(new MouseEvent('click'));
+    // Manually call handler, as you can't set offsetX on a custom pointer
+    // event, and the event handlers may throw an error for a fake pointerId.
+    el.update_({offsetX: el.clientWidth * 0.75});
     await el.updateComplete;
 
     assert.equal(listenerInvocations, 1);
