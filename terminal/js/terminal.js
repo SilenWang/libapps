@@ -4,7 +4,6 @@
 
 import {definePrefs, normalizePrefsInPlace, loadWebFont}
     from './terminal_common.js';
-import {TerminalMenu} from './terminal_menu.js';
 
 export const terminal = {};
 
@@ -278,4 +277,3 @@ terminal.migrateSettings = function(callback) {
   });
 };
 
-terminal.Menu = TerminalMenu;
