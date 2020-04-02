@@ -17,8 +17,21 @@ lib.Storage.TerminalPrivate = function(callback) {
    * @private
    */
   this.observers_ = [];
-  /** @private {!Object<string, *>} */
+
+  /**
+   * Local cache of terminalPrivate.getSettings.
+   *
+   * @private {!Object<string, *>}
+   */
   this.prefValue_ = {};
+
+  /**
+   * We do async writes to terminalPrivate.setSettings to allow multiple
+   * sync writes to be batched.
+   *
+   * @private {boolean}
+   */
+  this.prefValueInSync_ = true;
 
   // Load.
   chrome.terminalPrivate.getSettings((settings) => {
@@ -71,20 +84,32 @@ lib.Storage.TerminalPrivate.prototype.onSettingsChanged_ = function(settings) {
 };
 
 /**
- * Set pref then run callback.
+ * Set pref then run callback.  Writes are done async to allow multiple
+ * concurrent calls to this function to be batched into a single write.
  *
  * @param {function()=} callback Callback to run once pref is set.
  * @private
  */
 lib.Storage.TerminalPrivate.prototype.setPref_ = function(callback) {
-  chrome.terminalPrivate.setSettings(this.prefValue_, () => {
-    if (chrome.runtime.lastError) {
-      console.error(chrome.runtime.lastError.message);
+  this.prefValueInSync_ = false;
+  setTimeout(() => {
+    if (this.prefValueInSync_) {
+      if (callback) {
+        callback();
+      }
+      return;
     }
-    if (callback) {
-      callback();
-    }
-  });
+
+    chrome.terminalPrivate.setSettings(this.prefValue_, () => {
+      if (chrome.runtime.lastError) {
+        console.error(chrome.runtime.lastError.message);
+      }
+      this.prefValueInSync_ = true;
+      if (callback) {
+        callback();
+      }
+    });
+  }, 0);
 };
 
 /**
