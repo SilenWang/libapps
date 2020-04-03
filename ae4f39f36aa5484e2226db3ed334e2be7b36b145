@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "fc6b9d3b_59302525",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-03T08:56:56Z",
+      "side": 1,
+      "message": "let -\u003e const",
+      "revId": "ae4f39f36aa5484e2226db3ed334e2be7b36b145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4996fd9b_598cfdca",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-03T08:56:56Z",
+      "side": 1,
+      "message": "add spaces around the *",
+      "revId": "ae4f39f36aa5484e2226db3ed334e2be7b36b145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fff612bf_264ce294",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-03T08:56:56Z",
+      "side": 1,
+      "message": "future proofing: shouldn\u0027t this be relative to the background color rather than assuming white ?  i.e. when CrOS finally supports dark mode.",
+      "revId": "ae4f39f36aa5484e2226db3ed334e2be7b36b145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e510a30_3209c447",
         "filename": "terminal/js/terminal_settings_colorpicker.js",
         "patchSetId": 1
