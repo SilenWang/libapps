@@ -53,6 +53,29 @@
     },
     {
       "key": {
+        "uuid": "8c06b4ce_5c51b609",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-03T10:16:56Z",
+      "side": 1,
+      "message": "tooCloseToWhite",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 23
+      },
+      "revId": "ae4f39f36aa5484e2226db3ed334e2be7b36b145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e510a30_3209c447",
         "filename": "terminal/js/terminal_settings_colorpicker.js",
         "patchSetId": 1
