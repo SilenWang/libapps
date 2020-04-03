@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1797f114_89550ed4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-04-03T00:44:22Z",
+      "side": 1,
+      "message": "different",
+      "range": {
+        "startLine": 10,
+        "startChar": 37,
+        "endLine": 10,
+        "endChar": 45
+      },
+      "revId": "f130a3ad0b2d8fa4e9b03d8eafdb13d0d72781db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2ee8f80_a36c4c08",
+        "filename": "libdot/js/lib_storage_terminal_private.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-04-03T00:44:22Z",
+      "side": 1,
+      "message": "If I read this correctly, then only the first callback in a batch will be delayed until terminalPrivate.setSettings() response. Are you sure this is the correct way to do it? I think we want to delay all callbacks instead of just the first one.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 8
+      },
+      "revId": "f130a3ad0b2d8fa4e9b03d8eafdb13d0d72781db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
