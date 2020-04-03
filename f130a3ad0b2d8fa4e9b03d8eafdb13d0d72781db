@@ -117,6 +117,30 @@
       "revId": "f130a3ad0b2d8fa4e9b03d8eafdb13d0d72781db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea4fc8da_ec1bf0b0",
+        "filename": "libdot/js/lib_storage_terminal_private.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-03T01:20:50Z",
+      "side": 1,
+      "message": "I hadn\u0027t seen your comment, but I think I did exactly what you were thinking.  That is a good sign ;-)",
+      "parentUuid": "057e8b0a_9d3cddc6",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 8
+      },
+      "revId": "f130a3ad0b2d8fa4e9b03d8eafdb13d0d72781db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
