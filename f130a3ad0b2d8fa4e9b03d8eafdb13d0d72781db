@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "daf2aba2_047f35e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-03T01:15:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1797f114_89550ed4",
+      "range": {
+        "startLine": 10,
+        "startChar": 37,
+        "endLine": 10,
+        "endChar": 45
+      },
+      "revId": "f130a3ad0b2d8fa4e9b03d8eafdb13d0d72781db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2ee8f80_a36c4c08",
         "filename": "libdot/js/lib_storage_terminal_private.js",
         "patchSetId": 3
@@ -59,6 +83,30 @@
       "writtenOn": "2020-04-03T00:50:40Z",
       "side": 1,
       "message": "I think what we can do is to fire setTimeout() only when there is not a pending one. All callbacks should be stored in a member array. Before calling setSettings(), we copy the array into a local variable and clear the member array, and the callbacks in the local variable will all be triggered in setSettings()\u0027s complete callback.",
+      "parentUuid": "c2ee8f80_a36c4c08",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 8
+      },
+      "revId": "f130a3ad0b2d8fa4e9b03d8eafdb13d0d72781db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "057e8b0a_9d3cddc6",
+        "filename": "libdot/js/lib_storage_terminal_private.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-03T01:15:43Z",
+      "side": 1,
+      "message": "Good catch.  Updated to use an array of callbacks.",
       "parentUuid": "c2ee8f80_a36c4c08",
       "range": {
         "startLine": 94,
