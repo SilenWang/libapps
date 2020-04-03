@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e510a30_3209c447",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-04-03T06:01:30Z",
+      "side": 1,
+      "message": "I think this does not make a difference, but it is weird to use 100% when 50% already give you a circle.",
+      "range": {
+        "startLine": 97,
+        "startChar": 24,
+        "endLine": 97,
+        "endChar": 28
+      },
+      "revId": "ae4f39f36aa5484e2226db3ed334e2be7b36b145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
