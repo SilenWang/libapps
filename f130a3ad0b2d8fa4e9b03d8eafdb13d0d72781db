@@ -45,6 +45,30 @@
       "revId": "f130a3ad0b2d8fa4e9b03d8eafdb13d0d72781db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a22f531_016a21ab",
+        "filename": "libdot/js/lib_storage_terminal_private.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-04-03T00:50:40Z",
+      "side": 1,
+      "message": "I think what we can do is to fire setTimeout() only when there is not a pending one. All callbacks should be stored in a member array. Before calling setSettings(), we copy the array into a local variable and clear the member array, and the callbacks in the local variable will all be triggered in setSettings()\u0027s complete callback.",
+      "parentUuid": "c2ee8f80_a36c4c08",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 8
+      },
+      "revId": "f130a3ad0b2d8fa4e9b03d8eafdb13d0d72781db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
