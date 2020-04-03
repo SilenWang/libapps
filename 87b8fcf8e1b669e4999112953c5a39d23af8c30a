@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4508bb16_9c44ab39",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-03T01:48:00Z",
+      "side": 1,
+      "message": "Use single quote if possible.  I\u0027m not sure what we do in other places, but we generally prefer singl.",
+      "revId": "87b8fcf8e1b669e4999112953c5a39d23af8c30a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cceb54d6_c7721c73",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-03T01:48:00Z",
+      "side": 1,
+      "message": "looks like bad wrapping",
+      "range": {
+        "startLine": 248,
+        "startChar": 18,
+        "endLine": 249,
+        "endChar": 47
+      },
+      "revId": "87b8fcf8e1b669e4999112953c5a39d23af8c30a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
