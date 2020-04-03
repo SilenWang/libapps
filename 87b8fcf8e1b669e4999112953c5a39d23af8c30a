@@ -129,6 +129,30 @@
       "revId": "87b8fcf8e1b669e4999112953c5a39d23af8c30a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83f9ca73_96031a39",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-03T04:57:55Z",
+      "side": 1,
+      "message": "Sorry, it wasn\u0027t wrapping, it was the length of the line above that I was referring to.",
+      "parentUuid": "55446a97_bbe6c2b4",
+      "range": {
+        "startLine": 248,
+        "startChar": 18,
+        "endLine": 249,
+        "endChar": 47
+      },
+      "revId": "87b8fcf8e1b669e4999112953c5a39d23af8c30a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
