@@ -1895,6 +1895,10 @@
 		"description": "Label for the current terminal emulator profile name. Profiles are used to customize things like color and fonts.",
 		"message": "Current profile"
 	},
+	"TERMINAL_SETTINGS_BACKGROUND_IMAGE_HELP": {
+		"description": "Help text shown for the terminal 'background-image' preference.",
+		"message": "Background image URL. Must start with 'http://' or 'https://'. Empty string for no image.\n\nFor example:\n  https://goo.gl/anedTK"
+	},
 	"TERMINAL_SETTINGS_DROPDOWN_ALT_GR_MODE_AUTO": {
 		"description": "Label for AltGr key mode 'Auto' option. See TERMINAL_PREF_ALT_GR_MODE.",
 		"message": "Auto"
