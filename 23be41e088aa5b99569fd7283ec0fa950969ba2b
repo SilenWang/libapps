@@ -16,6 +16,24 @@
       "revId": "23be41e088aa5b99569fd7283ec0fa950969ba2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54b04663_1ba19ef7",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1995,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-07T22:44:02Z",
+      "side": 1,
+      "message": "i had thought about using that, but it\u0027s a little too magical for me atm, so i opted to leave it be.  i\u0027m not entirely sure of the runtime model of JS in this regard to understand it \u0026 be confident in it.",
+      "parentUuid": "dfab610b_0438a138",
+      "revId": "23be41e088aa5b99569fd7283ec0fa950969ba2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
