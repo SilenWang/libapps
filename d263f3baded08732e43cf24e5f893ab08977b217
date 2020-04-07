@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9196af64_0c6ca4e7",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-07T02:51:33Z",
+      "side": 1,
+      "message": "This is copied from HTERM_PREF_BACKGROUND_IMAGE.  I think it is ok to rely on it.",
+      "parentUuid": "a9763547_a89c066e",
+      "range": {
+        "startLine": 1904,
+        "startChar": 123,
+        "endLine": 1904,
+        "endChar": 144
+      },
+      "revId": "d263f3baded08732e43cf24e5f893ab08977b217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34182e90_9a5b29eb",
         "filename": "terminal/js/terminal_settings_app.js",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "57c9884d_a8f75c9d",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-07T02:51:33Z",
+      "side": 1,
+      "message": "Changed to RegExp.test.\n\nThe main thing that I need to make sure is that the user enters an absolute URL so that we don\u0027t try to resolve it as a relative path at chrome-untrusted://terminal/.  I think this is sufficient for that.",
+      "parentUuid": "34182e90_9a5b29eb",
+      "range": {
+        "startLine": 38,
+        "startChar": 25,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "d263f3baded08732e43cf24e5f893ab08977b217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8933185b_4930a63e",
         "filename": "terminal/js/terminal_settings_text.js",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "d263f3baded08732e43cf24e5f893ab08977b217",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13b21b39_f6c567b6",
+        "filename": "terminal/js/terminal_settings_text.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-07T02:51:33Z",
+      "side": 1,
+      "message": "I copied this from colorpicker, so I would prefer to keep them both the same.  I don\u0027t mind if we change them both in another CL.",
+      "parentUuid": "8933185b_4930a63e",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 15
+      },
+      "revId": "d263f3baded08732e43cf24e5f893ab08977b217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
