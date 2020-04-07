@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfab610b_0438a138",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1995,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-07T22:41:30Z",
+      "side": 1,
+      "message": "I\u0027ve never seen it before, but I just did a test, and this seems to work:\n\nhterm.Terminal.prototype.renumberRows_ \u003d function(\n    start, end, screen \u003d this.screen_) {",
+      "revId": "23be41e088aa5b99569fd7283ec0fa950969ba2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
