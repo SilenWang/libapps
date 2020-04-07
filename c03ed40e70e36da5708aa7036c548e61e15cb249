@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "348d946e_e5de885a",
+        "filename": "libdot/js/lib_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-07T22:08:52Z",
+      "side": 1,
+      "message": "either:\n\nlib.PreferenceManager.prootype.readStorage \u003d function(\n    callback \u003d undefined) {\n\nor:\n\nlib.PreferenceManager.prootype.readStorage \u003d function(\n    callback \u003d () \u003d\u003e {}) {\n\n\nSetting to undefined makes the most sense to me",
+      "revId": "c03ed40e70e36da5708aa7036c548e61e15cb249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
