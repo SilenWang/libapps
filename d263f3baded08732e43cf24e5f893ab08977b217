@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9763547_a89c066e",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-04-07T02:20:47Z",
+      "side": 1,
+      "message": "is it a good idea to put a real link here? Is the link permanent?",
+      "range": {
+        "startLine": 1904,
+        "startChar": 123,
+        "endLine": 1904,
+        "endChar": 144
+      },
+      "revId": "d263f3baded08732e43cf24e5f893ab08977b217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34182e90_9a5b29eb",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-04-07T02:20:47Z",
+      "side": 1,
+      "message": "use test() instead.\n\nI think maybe can use some standard url parsing function, but maybe it is an overkill.",
+      "range": {
+        "startLine": 38,
+        "startChar": 25,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "d263f3baded08732e43cf24e5f893ab08977b217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8933185b_4930a63e",
+        "filename": "terminal/js/terminal_settings_text.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-04-07T02:20:47Z",
+      "side": 1,
+      "message": "I think we should capture keydown instead",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 15
+      },
+      "revId": "d263f3baded08732e43cf24e5f893ab08977b217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
