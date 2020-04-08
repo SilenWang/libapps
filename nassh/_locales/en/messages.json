@@ -465,6 +465,10 @@
 		"description": "Label text shown for the hterm 'mouse-right-click-paste' preference. This refers to the user action of right clicking with their mouse so that they can paste content from the clipboard.",
 		"message": "Mouse right clicks paste content"
 	},
+	"HTERM_NAME_PREF_PADDING_SIZE": {
+		"description": "Label text shown for the hterm 'padding-size' preference.",
+		"message": "Padding size"
+	},
 	"HTERM_NAME_PREF_PAGE_KEYS_SCROLL": {
 		"description": "Label text shown for the hterm 'page-keys-scroll' preference. 'Page Up' and 'Page Down' refer to keyboard buttons and may be translated accordingly.",
 		"message": "Page Up/Down key scroll behavior"
@@ -756,6 +760,10 @@
 	"HTERM_PREF_MOUSE_RIGHT_CLICK_PASTE": {
 		"description": "Help text shown for the hterm 'mouse-right-click-paste' preference. The quote style may be changed as needed. Do not translate 'mouse-paste-button'.",
 		"message": "Paste on right mouse button clicks.\n\nThis option is independent of the \"mouse-paste-button\" setting.\n\nNote: This will handle left & right handed mice correctly."
+	},
+	"HTERM_PREF_PADDING_SIZE": {
+		"description": "Help text shown for the hterm 'padding-size' preference.",
+		"message": "The padding size in pixels for text within the terminal screen."
 	},
 	"HTERM_PREF_PAGE_KEYS_SCROLL": {
 		"description": "Help text shown for the hterm 'page-keys-scroll' preference. 'Page Up', 'Page Down', and 'Shift' are the keyboard buttons and may be translated as makes sense.",

@@ -41,9 +41,9 @@ beforeEach(function(done) {
   this.terminal = new hterm.Terminal();
 
   this.terminal.decorate(div);
-  this.terminal.setHeight(this.visibleRowCount);
-  this.terminal.setWidth(this.visibleColumnCount);
   this.terminal.onTerminalReady = () => {
+    this.terminal.setHeight(this.visibleRowCount);
+    this.terminal.setWidth(this.visibleColumnCount);
     this.terminal.setCursorPosition(0, 0);
     done();
   };
@@ -78,16 +78,18 @@ it('dimensions', function() {
     const divSize = hterm.getClientSize(this.div);
     const scrollPort = this.terminal.scrollPort_;
     const innerWidth = Math.round(
-        divSize.width - scrollPort.currentScrollbarWidthPx);
+        divSize.width - scrollPort.paddingSize -
+        Math.max(scrollPort.paddingSize, scrollPort.currentScrollbarWidthPx));
+    const innerHeight = divSize.height - (2 * scrollPort.paddingSize);
 
     assert.equal(innerWidth, Math.round(scrollPort.getScreenWidth()));
-    assert.equal(Math.round(divSize.height),
+    assert.equal(Math.round(innerHeight),
                  Math.round(scrollPort.getScreenHeight()));
 
     assert.equal(Math.floor(innerWidth / scrollPort.characterSize.width),
                  this.visibleColumnCount);
     assert.equal(
-        Math.round(divSize.height / scrollPort.characterSize.height),
+        Math.round(innerHeight / scrollPort.characterSize.height),
         this.visibleRowCount);
 
     assert.equal(this.terminal.screen_.getWidth(), this.visibleColumnCount);
@@ -553,9 +555,9 @@ it('display-img-max-dimensions', function(done) {
     const img = container.childNodes[0];
 
     // The image should take up the whole screen, but not more.
-    const body = this.terminal.document_.body;
-    assert.equal(img.clientHeight, body.clientHeight);
-    assert.equal(img.clientWidth, body.clientWidth);
+    const screenSize = this.terminal.scrollPort_.getScreenSize();
+    assert.equal(img.clientHeight, screenSize.height);
+    assert.equal(img.clientWidth, screenSize.width);
 
     done();
   };

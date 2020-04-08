@@ -574,6 +574,13 @@ hterm.PreferenceManager.defaultPreferences = {
       `Note: This will handle left & right handed mice correctly.`,
   ),
 
+  'padding-size': hterm.PreferenceManager.definePref_(
+      'Padding size',
+      hterm.PreferenceManager.Categories.Appearance,
+      8, 'int',
+      `The padding size in pixels for text within the terminal screen.`
+  ),
+
   'word-break-match-left': hterm.PreferenceManager.definePref_(
       'Automatic selection halting (to the left)',
       hterm.PreferenceManager.Categories.CopyPaste,
