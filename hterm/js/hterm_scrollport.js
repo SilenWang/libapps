@@ -93,6 +93,15 @@ hterm.ScrollPort = function(rowProvider) {
   this.lastTouch_ = {};
 
   /**
+   * Margin.  Top and left will be exactly this number.  Right and bottom
+   * already have a variable amount of margin of between 0 and characterSize,
+   * and will be adjusted by a suitable amount to look even.
+   */
+  this.margin = 8;
+  this.marginY_ = this.margin;
+  this.marginX_ = this.margin;
+
+  /**
    * True if the last scroll caused the scrollport to show the final row.
    */
   this.isScrolledEnd = true;
@@ -778,8 +787,8 @@ hterm.ScrollPort.prototype.setPasteOnDrop = function(pasteOnDrop) {
 hterm.ScrollPort.prototype.getScreenSize = function() {
   var size = hterm.getClientSize(lib.notNull(this.screen_));
   return {
-    height: size.height,
-    width: size.width - this.currentScrollbarWidthPx,
+    height: size.height - this.marginY_,
+    width: size.width - this.marginX_ - this.currentScrollbarWidthPx,
   };
 };
 
@@ -973,6 +982,19 @@ hterm.ScrollPort.prototype.measureCharacterSize = function(weight = '') {
 hterm.ScrollPort.prototype.syncCharacterSize = function() {
   this.characterSize = this.measureCharacterSize();
 
+  // Right and bottom margins are reduced by characterSize, but must be at
+  // least 25% of the specified value.
+  let marginBottom = this.margin - this.characterSize.height;
+  if (marginBottom < 0) {
+    marginBottom = this.margin / 4;
+  }
+  this.marginY_ = this.margin + marginBottom;
+  let marginRight = this.margin - this.characterSize.width;
+  if (marginRight < 0) {
+    marginRight = this.margin / 4;
+  }
+  this.marginX_ = this.margin + marginRight;
+
   this.resize();
 };
 
@@ -1040,13 +1062,9 @@ hterm.ScrollPort.prototype.syncRowNodesDimensions_ = function() {
   var visibleRowsHeight = this.visibleRowCount * this.characterSize.height;
 
   // Then the difference between the screen height and total row height needs to
-  // be made up for as top margin.  We need to record this value so it
+  // be made up for as bottom margin.  We need to record this value so it
   // can be used later to determine the topRowIndex.
-  this.visibleRowTopMargin = 0;
   this.visibleRowBottomMargin = screenSize.height - visibleRowsHeight;
-
-  this.topFold_.style.marginBottom = this.visibleRowTopMargin + 'px';
-
 
   var topFoldOffset = 0;
   var node = this.topFold_.previousSibling;
@@ -1058,8 +1076,8 @@ hterm.ScrollPort.prototype.syncRowNodesDimensions_ = function() {
   // Set the dimensions of the visible rows container.
   this.rowNodes_.style.width = screenSize.width + 'px';
   this.rowNodes_.style.height = visibleRowsHeight + topFoldOffset + 'px';
-  this.rowNodes_.style.left = this.screen_.offsetLeft + 'px';
-  this.rowNodes_.style.top = this.screen_.offsetTop - topFoldOffset + 'px';
+  this.rowNodes_.style.left = this.screen_.offsetLeft + this.margin + 'px';
+  this.rowNodes_.style.top = this.screen_.offsetTop + this.margin - topFoldOffset + 'px';
 };
 
 /**
@@ -1069,7 +1087,7 @@ hterm.ScrollPort.prototype.syncScrollHeight = function() {
   this.lastRowCount_ = this.rowProvider_.getRowCount();
   this.scrollArea_.style.height = (this.characterSize.height *
                                    this.lastRowCount_ +
-                                   this.visibleRowTopMargin +
+                                   this.marginY_ +
                                    this.visibleRowBottomMargin +
                                    'px');
 };
@@ -1506,7 +1524,7 @@ hterm.ScrollPort.prototype.selectAll = function() {
  */
 hterm.ScrollPort.prototype.getScrollMax_ = function() {
   return (hterm.getClientHeight(this.scrollArea_) +
-          this.visibleRowTopMargin + this.visibleRowBottomMargin -
+          this.marginY_ + this.visibleRowBottomMargin -
           hterm.getClientHeight(lib.notNull(this.screen_)));
 };
 
@@ -1521,8 +1539,7 @@ hterm.ScrollPort.prototype.scrollRowToTop = function(rowIndex) {
   this.isScrolledEnd = (
     rowIndex + this.visibleRowCount >= this.lastRowCount_);
 
-  var scrollTop = rowIndex * this.characterSize.height +
-      this.visibleRowTopMargin;
+  var scrollTop = rowIndex * this.characterSize.height + this.margin;
 
   var scrollMax = this.getScrollMax_();
   if (scrollTop > scrollMax) {
@@ -1549,7 +1566,7 @@ hterm.ScrollPort.prototype.scrollRowToBottom = function(rowIndex) {
     rowIndex + this.visibleRowCount >= this.lastRowCount_);
 
   var scrollTop = rowIndex * this.characterSize.height +
-      this.visibleRowTopMargin + this.visibleRowBottomMargin;
+      this.marginY_ + this.visibleRowBottomMargin;
   scrollTop -= this.visibleRowCount * this.characterSize.height;
 
   if (scrollTop < 0) {

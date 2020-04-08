@@ -1702,9 +1702,6 @@ menuitem:hover {
 :root {
   --hterm-charsize-width: ${this.scrollPort_.characterSize.width}px;
   --hterm-charsize-height: ${this.scrollPort_.characterSize.height}px;
-  /* Default position hides the cursor for when the window is initializing. */
-  --hterm-cursor-offset-col: -1;
-  --hterm-cursor-offset-row: -1;
   --hterm-blink-node-duration: 0.7s;
   --hterm-mouse-cursor-default: default;
   --hterm-mouse-cursor-text: text;
@@ -1744,7 +1741,7 @@ ${lib.colors.stockColorPalette.map((c, i) => `
 position: absolute;
 left: calc(var(--hterm-charsize-width) * var(--hterm-cursor-offset-col));
 top: calc(var(--hterm-charsize-height) * var(--hterm-cursor-offset-row));
-display: ${this.options_.cursorVisible ? '' : 'none'};
+display: none;
 width: var(--hterm-charsize-width);
 height: var(--hterm-charsize-height);
 background-color: var(--hterm-cursor-color);
@@ -3038,6 +3035,10 @@ hterm.Terminal.prototype.pauseCursorBlink_ = function() {
  * @return {boolean} True if the cursor is onscreen and synced.
  */
 hterm.Terminal.prototype.syncCursorPosition_ = function() {
+  if (!this.options_.cursorVisible) {
+    return false;
+  }
+
   var topRowIndex = this.scrollPort_.getTopRowIndex();
   var bottomRowIndex = this.scrollPort_.getBottomRowIndex(topRowIndex);
   var cursorRowIndex = this.scrollbackRows_.length +
@@ -3061,14 +3062,13 @@ hterm.Terminal.prototype.syncCursorPosition_ = function() {
   }
 
   if (cursorRowIndex > bottomRowIndex) {
-    // Cursor is scrolled off screen, move it outside of the visible area.
-    this.setCssVar('cursor-offset-row', '-1');
+    // Cursor is scrolled off screen, hide it.
+    this.cursorNode_.style.display = 'none';
     return false;
   }
 
-  if (this.options_.cursorVisible &&
-      this.cursorNode_.style.display == 'none') {
-    // Re-display the terminal cursor if it was hidden by the mouse cursor.
+  if (this.cursorNode_.style.display == 'none') {
+    // Re-display the terminal cursor if it was hidden.
     this.cursorNode_.style.display = '';
   }
 
@@ -3077,9 +3077,10 @@ hterm.Terminal.prototype.syncCursorPosition_ = function() {
   // cause the cursor tracking to be off.
   this.setCssVar(
       'cursor-offset-row',
-      `${cursorRowIndex - topRowIndex} + ` +
-      `${this.scrollPort_.visibleRowTopMargin}px`);
-  this.setCssVar('cursor-offset-col', this.screen_.cursorPosition.column);
+      `${cursorRowIndex - topRowIndex} + ${this.scrollPort_.margin}px`);
+  this.setCssVar(
+      'cursor-offset-col',
+     `${this.screen_.cursorPosition.column} + ${this.scrollPort_.margin}px`);
 
   this.cursorNode_.setAttribute('title',
                                 '(' + this.screen_.cursorPosition.column +
@@ -3801,7 +3802,7 @@ hterm.Terminal.prototype.onMouse_ = function(e) {
 
   // One based row/column stored on the mouse event.
   e.terminalRow = Math.floor(
-      (e.clientY - this.scrollPort_.visibleRowTopMargin) /
+      (e.clientY - this.scrollPort_.margin) /
       this.scrollPort_.characterSize.height) + 1;
   e.terminalColumn = Math.floor(
       e.clientX / this.scrollPort_.characterSize.width) + 1;
