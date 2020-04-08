@@ -22,6 +22,30 @@
       "revId": "21df3d07c1171e6f5a739633a601a51ecb9af6f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16c9db39_9cdeffdb",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-08T06:36:36Z",
+      "side": 1,
+      "message": "i ended up fixing this because it\u0027s what we do elsewhere in this func -- the other bindings above use spaces around the +.  so it seemed minor enough to not swim against the tide.",
+      "parentUuid": "397b1801_de669d5d",
+      "range": {
+        "startLine": 446,
+        "startChar": 4,
+        "endLine": 446,
+        "endChar": 32
+      },
+      "revId": "21df3d07c1171e6f5a739633a601a51ecb9af6f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
