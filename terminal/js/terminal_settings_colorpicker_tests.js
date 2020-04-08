@@ -62,7 +62,7 @@ describe('terminal_settings_colorpicker.js', () => {
     const slp = getElement(el, 'saturation-lightness-picker');
     const hs = getElement(el, 'hue-slider');
     const ts = getElement(el, 'transparency-slider');
-    return Promise.all([slp, hs, ts].map(x => x.updateComplete));
+    return Promise.all([slp, hs, ts].map((x) => x.updateComplete));
   }
 
   beforeEach(function() {
