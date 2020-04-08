@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "397b1801_de669d5d",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-08T06:31:13Z",
+      "side": 1,
+      "message": "This would be a fine place to suppress if you wanted to.  I would prefer to have lines a bit shorter in this section.  I\u0027m guessing syntax is:\n\n/* eslint-disable max-len, space-infix-ops */",
+      "range": {
+        "startLine": 446,
+        "startChar": 4,
+        "endLine": 446,
+        "endChar": 32
+      },
+      "revId": "21df3d07c1171e6f5a739633a601a51ecb9af6f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
