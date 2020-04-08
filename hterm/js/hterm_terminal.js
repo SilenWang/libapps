@@ -89,6 +89,9 @@ hterm.Terminal = function(profileId) {
   // Whether to temporarily disable blinking.
   this.cursorBlinkPause_ = false;
 
+  // Cursor is hidden when scrolling up pushes it off the bottom of the screen.
+  this.cursorOffScreen_ = false;
+
   // Pre-bound onCursorBlink_ handler, so we don't have to do this for each
   // cursor on/off servicing.
   this.myOnCursorBlink_ = this.onCursorBlink_.bind(this);
@@ -335,6 +338,20 @@ hterm.Terminal.prototype.setProfile = function(
 
     'backspace-sends-backspace': function(v) {
       terminal.keyboard.backspaceSendsBackspace = v;
+    },
+
+    'border-color': function(v) {
+      terminal.scrollPort_.setBorderColor(v);
+    },
+
+    'border-size': function(v) {
+      v = parseInt(v, 10);
+      if (v < 0) {
+        console.error(`Invalid border size: ${v}`);
+        return;
+      }
+      terminal.setCssVar('border-size', `${v}px`);
+      terminal.scrollPort_.setBorderSize(v);
     },
 
     'character-map-overrides': function(v) {
@@ -1701,9 +1718,7 @@ menuitem:hover {
 :root {
   --hterm-charsize-width: ${this.scrollPort_.characterSize.width}px;
   --hterm-charsize-height: ${this.scrollPort_.characterSize.height}px;
-  /* Default position hides the cursor for when the window is initializing. */
-  --hterm-cursor-offset-col: -1;
-  --hterm-cursor-offset-row: -1;
+  --hterm-border-size: 0;
   --hterm-blink-node-duration: 0.7s;
   --hterm-mouse-cursor-default: default;
   --hterm-mouse-cursor-text: text;
@@ -1740,16 +1755,19 @@ ${lib.colors.stockColorPalette.map((c, i) => `
   this.cursorNode_.id = 'hterm:terminal-cursor';
   this.cursorNode_.className = 'cursor-node';
   this.cursorNode_.style.cssText = `
-position: absolute;
-left: calc(var(--hterm-charsize-width) * var(--hterm-cursor-offset-col));
-top: calc(var(--hterm-charsize-height) * var(--hterm-cursor-offset-row));
-display: ${this.options_.cursorVisible ? '' : 'none'};
-width: var(--hterm-charsize-width);
-height: var(--hterm-charsize-height);
-background-color: var(--hterm-cursor-color);
-border-color: var(--hterm-cursor-color);
--webkit-transition: opacity, background-color 100ms linear;
--moz-transition: opacity, background-color 100ms linear;`;
+    background-color: var(--hterm-cursor-color);
+    border-color: var(--hterm-cursor-color);
+    display: none;
+    left: calc(var(--hterm-border-size) +
+        var(--hterm-charsize-width) * var(--hterm-cursor-offset-col));
+    height: var(--hterm-charsize-height);
+    position: absolute;
+    top: calc(var(--hterm-border-size) +
+        var(--hterm-charsize-height) * var(--hterm-cursor-offset-row));
+    -moz-transition: opacity, background-color 100ms linear;
+    -webkit-transition: opacity, background-color 100ms linear;
+    width: var(--hterm-charsize-width);
+  `;
 
   this.setCursorColor();
   this.setCursorBlink(!!this.prefs_.get('cursor-blink'));
@@ -3032,6 +3050,10 @@ hterm.Terminal.prototype.pauseCursorBlink_ = function() {
  * @return {boolean} True if the cursor is onscreen and synced.
  */
 hterm.Terminal.prototype.syncCursorPosition_ = function() {
+  if (!this.options_.cursorVisible) {
+    return false;
+  }
+
   const topRowIndex = this.scrollPort_.getTopRowIndex();
   const bottomRowIndex = this.scrollPort_.getBottomRowIndex(topRowIndex);
   const cursorRowIndex = this.scrollbackRows_.length +
@@ -3055,14 +3077,15 @@ hterm.Terminal.prototype.syncCursorPosition_ = function() {
   }
 
   if (cursorRowIndex > bottomRowIndex) {
-    // Cursor is scrolled off screen, move it outside of the visible area.
-    this.setCssVar('cursor-offset-row', '-1');
+    // Cursor is scrolled off screen, hide it.
+    this.cursorOffScreen_ = true;
+    this.cursorNode_.style.display = 'none';
     return false;
   }
 
-  if (this.options_.cursorVisible &&
-      this.cursorNode_.style.display == 'none') {
-    // Re-display the terminal cursor if it was hidden by the mouse cursor.
+  if (this.cursorNode_.style.display == 'none') {
+    // Re-display the terminal cursor if it was hidden.
+    this.cursorOffScreen_ = false;
     this.cursorNode_.style.display = '';
   }
 
@@ -3804,7 +3827,8 @@ hterm.Terminal.prototype.onMouse_ = function(e) {
     return;
   }
 
-  if (this.options_.cursorVisible && !reportMouseEvents) {
+  if (this.options_.cursorVisible && !reportMouseEvents &&
+      !this.cursorOffScreen_) {
     // If the cursor is visible and we're not sending mouse events to the
     // host app, then we want to hide the terminal cursor when the mouse
     // cursor is over top.  This keeps the terminal cursor from interfering

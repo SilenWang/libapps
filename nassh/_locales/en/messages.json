@@ -321,6 +321,14 @@
 		"description": "Label text shown for the hterm 'backspace-sends-backspace' preference.",
 		"message": "Backspace key behavior"
 	},
+	"HTERM_NAME_PREF_BORDER_COLOR": {
+		"description": "Label text shown for the hterm 'border-color' preference.",
+		"message": "Border color"
+	},
+	"HTERM_NAME_PREF_BORDER_SIZE": {
+		"description": "Label text shown for the hterm 'border-size' preference.",
+		"message": "Border size"
+	},
 	"HTERM_NAME_PREF_CHARACTER_MAP_OVERRIDES": {
 		"description": "Label text shown for the hterm 'character-map-overrides' preference. This maps input characters to different output characters as the user chooses. For example, they can change every 'f' character to be displayed as 'k' instead by providing a 'f'->'k' mapping. This only maps ASCII characters.",
 		"message": "Character map overrides"
@@ -612,6 +620,14 @@
 	"HTERM_PREF_BACKSPACE_SENDS_BACKSPACE": {
 		"description": "Help text shown for the hterm 'backspace-sends-backspace' preference. 'Backspace' refers to the keyboard button and may be translated as makes sense. The quoting style around the escape sequences may be freely changed. 'aka' is short for 'also known as' and should be translated accordingly. '^H' should be left as-is.",
 		"message": "If true, the Backspace key will send BS ('\\x08', aka ^H). Otherwise the Backspace key will send '\\x7f'."
+	},
+	"HTERM_PREF_BORDER_COLOR": {
+		"description": "Help text shown for the hterm 'border-color' preference.",
+		"message": "The border color shown around the outside of the terminal."
+	},
+	"HTERM_PREF_BORDER_SIZE": {
+		"description": "Help text shown for the hterm 'border-size' preference.",
+		"message": "The border size in pixels shown around the outside of the terminal."
 	},
 	"HTERM_PREF_CHARACTER_MAP_OVERRIDES": {
 		"description": "Help text shown for the hterm 'character-map-overrides' preference. Do not translate the example at all.",

@@ -213,6 +213,20 @@ hterm.PreferenceManager.defaultPreferences = {
       `the Backspace key will send '\\x7f'.`,
   ),
 
+  'border-color': hterm.PreferenceManager.definePref_(
+      'Border color',
+      hterm.PreferenceManager.Categories.Appearance,
+      '', 'color',
+      `The border color shown around the outside of the terminal.`
+  ),
+
+  'border-size': hterm.PreferenceManager.definePref_(
+      'Border size',
+      hterm.PreferenceManager.Categories.Appearance,
+      0, 'int',
+      `The border size in pixels shown around the outside of the terminal.`
+  ),
+
   'character-map-overrides': hterm.PreferenceManager.definePref_(
       'Character map overrides',
       hterm.PreferenceManager.Categories.Appearance,

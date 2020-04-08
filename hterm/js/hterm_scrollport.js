@@ -92,6 +92,12 @@ hterm.ScrollPort = function(rowProvider) {
   // by touch identifier since we can have more than one touch active.
   this.lastTouch_ = {};
 
+  // Size of border in pixels.
+  this.borderSize_ = 0;
+
+  // CSS color of border.
+  this.borderColor_ = '';
+
   /**
    * True if the last scroll caused the scrollport to show the final row.
    */
@@ -362,15 +368,17 @@ hterm.ScrollPort.prototype.paintIframeContents_ = function() {
                                               this.onResize_.bind(this));
 
   const doc = this.document_ = this.iframe_.contentDocument;
-  doc.body.style.cssText = (
-      'margin: 0px;' +
-      'padding: 0px;' +
-      'height: 100%;' +
-      'width: 100%;' +
-      'overflow: hidden;' +
-      'cursor: var(--hterm-mouse-cursor-style);' +
-      '-webkit-user-select: none;' +
-      '-moz-user-select: none;');
+  doc.body.style.cssText = `
+    background-color: rgb(var(--hterm-background-color));
+    cursor: var(--hterm-mouse-cursor-style);
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    padding: 0;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    width: 100%;
+  `;
 
   const metaCharset = doc.createElement('meta');
   metaCharset.setAttribute('charset', 'utf-8');
@@ -434,18 +442,17 @@ hterm.ScrollPort.prototype.paintIframeContents_ = function() {
   this.screen_.setAttribute('aria-readonly', 'true');
   this.screen_.setAttribute('tabindex', '-1');
   this.screen_.style.cssText = `
-      background-color: rgb(var(--hterm-background-color));
-      caret-color: transparent;
-      color: rgb(var(--hterm-foreground-color));
-      display: block;
-      font-family: monospace;
-      font-size: 15px;
-      font-variant-ligatures: none;
-      height: 100%;
-      overflow-y: scroll; overflow-x: hidden;
-      white-space: pre;
-      width: 100%;
-      outline: none !important;
+    caret-color: transparent;
+    color: rgb(var(--hterm-foreground-color));
+    display: block;
+    font-family: monospace;
+    font-size: 15px;
+    font-variant-ligatures: none;
+    height: 100%;
+    outline: none !important;
+    overflow-y: scroll; overflow-x: hidden;
+    white-space: pre;
+    width: 100%;
   `;
 
 
@@ -563,12 +570,13 @@ hterm.ScrollPort.prototype.paintIframeContents_ = function() {
   // This is the main container for the fixed rows.
   this.rowNodes_ = doc.createElement('div');
   this.rowNodes_.id = 'hterm:row-nodes';
-  this.rowNodes_.style.cssText = (
-      'display: block;' +
-      'position: fixed;' +
-      'overflow: hidden;' +
-      '-webkit-user-select: text;' +
-      '-moz-user-select: text;');
+  this.rowNodes_.style.cssText = `
+    display: block;
+    overflow: hidden;
+    position: fixed;
+    -moz-user-select: text;
+    -webkit-user-select: text;
+  `;
   this.screen_.appendChild(this.rowNodes_);
 
   // Two nodes to hold offscreen text during the copy event.
@@ -752,6 +760,7 @@ hterm.ScrollPort.prototype.blur = function() {
 /** @param {string} image */
 hterm.ScrollPort.prototype.setBackgroundImage = function(image) {
   this.screen_.style.backgroundImage = image;
+  this.syncBackgroundsForBorder_();
 };
 
 /** @param {string} size */
@@ -762,6 +771,36 @@ hterm.ScrollPort.prototype.setBackgroundSize = function(size) {
 /** @param {string} position */
 hterm.ScrollPort.prototype.setBackgroundPosition = function(position) {
   this.screen_.style.backgroundPosition = position;
+};
+
+/** @param {number} size */
+hterm.ScrollPort.prototype.setBorderSize = function(size) {
+  this.borderSize_ = size;
+};
+
+/** @param {string} color */
+hterm.ScrollPort.prototype.setBorderColor = function(color) {
+  this.borderColor_ = color;
+  this.syncBackgroundsForBorder_();
+};
+
+/**
+ * Set background colors of screen and rowNodes to look like a border.
+ * If a background image is set, or no border set, then use defaults,
+ * else set screen to border color, and rowNodes to background color
+ * to create a border effect.
+ *
+ * @private
+ */
+hterm.ScrollPort.prototype.syncBackgroundsForBorder_ = function() {
+  if (this.screen_.style.backgroundImage || this.borderSize == 0 ||
+      !this.borderColor_) {
+    this.screen_.style.backgroundColor = '';
+    this.rowNodes_.style.backgroundColor = '';
+  } else {
+    this.screen_.style.backgroundColor = this.borderColor_;
+    this.rowNodes_.style.backgroundColor = 'rgb(var(--hterm-background-color))';
+  }
 };
 
 /** @param {boolean} ctrlVPaste */
@@ -784,8 +823,8 @@ hterm.ScrollPort.prototype.setPasteOnDrop = function(pasteOnDrop) {
 hterm.ScrollPort.prototype.getScreenSize = function() {
   const size = hterm.getClientSize(lib.notNull(this.screen_));
   return {
-    height: size.height,
-    width: size.width - this.currentScrollbarWidthPx,
+    height: size.height - (2 * this.borderSize_),
+    width: size.width - this.borderSize_ - Math.max(this.borderSize_, this.currentScrollbarWidthPx),
   };
 };
 
@@ -1064,9 +1103,11 @@ hterm.ScrollPort.prototype.syncRowNodesDimensions_ = function() {
 
   // Set the dimensions of the visible rows container.
   this.rowNodes_.style.width = screenSize.width + 'px';
-  this.rowNodes_.style.height = visibleRowsHeight + topFoldOffset + 'px';
-  this.rowNodes_.style.left = this.screen_.offsetLeft + 'px';
-  this.rowNodes_.style.top = this.screen_.offsetTop - topFoldOffset + 'px';
+  this.rowNodes_.style.height = screenSize.height + topFoldOffset + 'px';
+  this.rowNodes_.style.left =
+      this.screen_.offsetLeft + this.borderSize_ + 'px';
+  this.rowNodes_.style.top =
+      this.screen_.offsetTop + this.borderSize_ - topFoldOffset + 'px';
 };
 
 /**
@@ -1076,6 +1117,7 @@ hterm.ScrollPort.prototype.syncScrollHeight = function() {
   this.lastRowCount_ = this.rowProvider_.getRowCount();
   this.scrollArea_.style.height = (this.characterSize.height *
                                    this.lastRowCount_ +
+                                   (2 * this.borderSize_) +
                                    this.visibleRowTopMargin +
                                    this.visibleRowBottomMargin +
                                    'px');
