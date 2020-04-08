@@ -45,6 +45,74 @@
       "revId": "15416039277f2395f14c9d4e3a31d0cccdc8b6e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3c8a30e_c9dd1c12",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-08T04:05:18Z",
+      "side": 1,
+      "message": "add a dangling comma",
+      "revId": "15416039277f2395f14c9d4e3a31d0cccdc8b6e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1a5e390_2b46ba39",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-08T04:05:18Z",
+      "side": 1,
+      "message": "this would be better as hslx.length \u003d\u003d\u003d 4 imo\n\nalso if hslx[3] is a string but not a number, this will be NaN.  i guess you don\u0027t so much about that ?",
+      "revId": "15416039277f2395f14c9d4e3a31d0cccdc8b6e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2b66b4c_a120f10f",
+        "filename": "libdot/js/lib_colors_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-08T04:05:18Z",
+      "side": 1,
+      "message": "decompose this\n\n data.forEach(([input, expect]) \u003d\u003e {\n\nor call it hslx/hsva if you prefer",
+      "revId": "15416039277f2395f14c9d4e3a31d0cccdc8b6e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88edc3fb_008121f1",
+        "filename": "libdot/js/lib_colors_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-08T04:05:18Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "15416039277f2395f14c9d4e3a31d0cccdc8b6e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
