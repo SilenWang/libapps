@@ -332,4 +332,36 @@ it('contrastRatio', () => {
   });
 });
 
+it('hslxArrayToHsvaArray', () => {
+  const data = [
+      [[0, 0, 0], [0, 0, 0, 1]],
+      [[277, 0, 100], [277, 0, 100, 1]],
+      [[95, 53, 36, 0], [95, 69, 55, 0]],
+      [[126, 53, 69, 1], [126, 38, 85, 1]],
+      [[172, 100, 69, 0.5], [172, 62, 100, 0.5]],
+  ];
+
+  data.forEach((ele) => {
+    const result = lib.colors.hslxArrayToHsvaArray(ele[0]);
+    assert.lengthOf(result, ele[1].length);
+    result.forEach((value, i) => assert.closeTo(value, ele[1][i], 1));
+  });
+});
+
+it('hsvxArrayToHslaArray', () => {
+  const data = [
+      [[0, 0, 0], [0, 0, 0, 1]],
+      [[277, 0, 100], [277, 0, 100, 1]],
+      [[95, 69, 55, 0], [95, 53, 36, 0]],
+      [[126, 38, 85, 1], [126, 52, 69, 1]],
+      [[172, 62, 100, 0.5], [172, 100, 69, 0.5]],
+  ];
+
+  data.forEach((ele) => {
+    const result = lib.colors.hsvxArrayToHslaArray(ele[0]);
+    assert.lengthOf(result, ele[1].length);
+    result.forEach((value, i) => assert.closeTo(value, ele[1][i], 1));
+  });
+});
+
 });
