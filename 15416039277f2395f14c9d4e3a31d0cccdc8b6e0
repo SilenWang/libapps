@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7949714c_de166f0c",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-08T03:10:42Z",
+      "side": 1,
+      "message": "so should be rounded",
+      "range": {
+        "startLine": 309,
+        "startChar": 3,
+        "endLine": 309,
+        "endChar": 10
+      },
+      "revId": "15416039277f2395f14c9d4e3a31d0cccdc8b6e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fdafcd0_f16da28c",
+        "filename": "libdot/js/lib_colors.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-08T03:10:42Z",
+      "side": 1,
+      "message": "so should be rounded",
+      "range": {
+        "startLine": 359,
+        "startChar": 3,
+        "endLine": 359,
+        "endChar": 10
+      },
+      "revId": "15416039277f2395f14c9d4e3a31d0cccdc8b6e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
