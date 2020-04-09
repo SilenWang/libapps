@@ -2,6 +2,66 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+
+/**
+ * Wrapper class for Uint8Array to enable efficient 
+ * concatenation of new UintArrays
+ */
+class TypedArrayConcat {
+    /**
+     * @param {{base: Uint8Array}} param0 
+     */
+    constructor({base}) {
+        this._filledTo = 0;
+        this._base = base;
+    }
+
+    /**
+     * 
+     * @param {number} start 
+     * @param {?number} end 
+     * @return {TypedArrayConcat}
+     */
+    subarray(start, end) {
+      const ret = new TypedArrayConcat({base: this.get().subarray(start, end)});
+      ret._filledTo = ret._base.length;
+      return ret;
+    }
+
+    /**
+     * @return {number}
+     */
+    get length() {
+      return this._filledTo;
+    }
+
+    /**
+     * 
+     * @param {Uint8Array} toAdd 
+     */
+    concat(toAdd) {
+        if (this._filledTo + toAdd.length > this._base.length) {
+          // Either double the size of the buffer or if not large 
+          // enough resize to the length of the new toAdd buffer
+          const newLength = Math.max(toAdd.length, this._base.length * 2);
+          const resized = new Uint8Array(newLength);
+          resized.set(this._base, 0);
+          this._base = resized;
+          return this.concat(toAdd);
+        }
+
+        this._base.set(toAdd, this._filledTo);
+        this._filledTo += toAdd.length;
+    }
+
+    /**
+     * @return {Uint8Array}
+     */
+    get() {
+        return this._base.subarray(0, this._filledTo);
+    }
+}
+
 /**
  * Base class of XHR or WebSocket backed streams.
  *
@@ -24,7 +84,7 @@ nassh.Stream.GoogleRelay = function(fd) {
   this.backoffMS_ = 0;
   this.backoffTimeout_ = null;
 
-  this.writeBuffer_ = new Uint8Array(0);
+  this.writeBuffer_ = new TypedArrayConcat({base: new Uint8Array(100)})
   // The total byte count we've written during this session.
   this.writeCount_ = 0;
   this.onWriteSuccess_ = null;
@@ -103,8 +163,7 @@ nassh.Stream.GoogleRelay.prototype.asyncWrite = function(data, onSuccess) {
     return;
   }
 
-  this.writeBuffer_ = lib.array.concatTyped(
-      this.writeBuffer_, new Uint8Array(data));
+  this.writeBuffer_.concat(new Uint8Array(data));
   this.onWriteSuccess_ = onSuccess;
 
   if (!this.backoffTimeout_) {
@@ -265,7 +324,7 @@ nassh.Stream.GoogleRelayXHR.prototype.sendWrite_ = function() {
     return;
   }
 
-  const dataBuffer = this.writeBuffer_.subarray(0, this.maxMessageLength);
+  const dataBuffer = this.writeBuffer_.get().subarray(0, this.maxMessageLength);
   const data = nassh.base64ToBase64Url(btoa(
       lib.codec.codeUnitArrayToString(dataBuffer)));
   this.writeRequest_.open('GET', this.relay_.relayServer +
@@ -332,7 +391,7 @@ nassh.Stream.GoogleRelayXHR.prototype.onWriteDone_ = function(e) {
     return;
   }
 
-  this.writeBuffer_ = this.writeBuffer_.subarray(this.lastWriteSize_);
+  this.writeBuffer_ = this.writeBuffer_.subarray(this.lastWriteSize_)
   this.writeCount_ += this.lastWriteSize_;
 
   this.requestSuccess_(false);
@@ -544,7 +603,7 @@ nassh.Stream.GoogleRelayWS.prototype.sendWrite_ = function() {
   }
 
   const dataBuffer = this.writeBuffer_.subarray(
-      this.sentCount_, this.sentCount_ + this.maxMessageLength);
+      this.sentCount_, this.sentCount_ + this.maxMessageLength).get()
   const buf = new ArrayBuffer(dataBuffer.length + 4);
   const u8 = new Uint8Array(buf, 4);
   const dv = new DataView(buf);
