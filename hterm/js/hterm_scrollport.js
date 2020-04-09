@@ -1984,7 +1984,7 @@ hterm.ScrollPort.prototype.onDragAndDrop_ = function(e) {
  * @param {boolean} state
  */
 hterm.ScrollPort.prototype.setScrollbarVisible = function(state) {
-  this.screen_.style.overflowY = state ? 'scroll' : 'hidden';
+  this.screen_.style.overflowY = state ? 'auto' : 'hidden';
 };
 
 /**
