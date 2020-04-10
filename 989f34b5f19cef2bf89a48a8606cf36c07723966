@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5615b070_85f4696e",
+        "filename": "nassh/js/nassh_stream_google_relay.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-10T04:18:22Z",
+      "side": 0,
+      "message": "the Google style guide requires semi-colons:\nhttps://google.github.io/styleguide/jsguide.html#disallowed-features-automatic-semicolon-insertion",
+      "revId": "989f34b5f19cef2bf89a48a8606cf36c07723966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

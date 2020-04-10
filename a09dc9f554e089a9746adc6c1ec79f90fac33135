@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "735abba3_22d4a5c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-10T04:18:22Z",
+      "side": 1,
+      "message": "add \"nassh:\" prefix at least",
+      "revId": "a09dc9f554e089a9746adc6c1ec79f90fac33135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0ba517a_2bd81784",
+        "filename": "nassh/js/nassh_stream_google_relay.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-10T04:18:22Z",
+      "side": 1,
+      "message": "this would be better housed in libdot/js/lib_array.js with the current array API.  that will allow us to re-use it in other stream classes (like ssh-fe \u0026 corpv4).\n\nyou can still use classes there.\n\n lib.array.xxx \u003d class {\n   ...\n };",
+      "revId": "a09dc9f554e089a9746adc6c1ec79f90fac33135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af4d015e_1f15a17d",
+        "filename": "nassh/js/nassh_stream_google_relay.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-10T04:18:22Z",
+      "side": 1,
+      "message": "the Google style guide bans uses 2 space indents:\nhttps://google.github.io/styleguide/jsguide.html#formatting-block-indentation",
+      "revId": "a09dc9f554e089a9746adc6c1ec79f90fac33135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1616a9a0_d617f386",
+        "filename": "nassh/js/nassh_stream_google_relay.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-10T04:18:22Z",
+      "side": 1,
+      "message": "doing {} params makes sense when there\u0027s many optional arguments, but we\u0027ll only ever have one right ?  so just make it (base).",
+      "revId": "a09dc9f554e089a9746adc6c1ec79f90fac33135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c95de8a_795223bb",
+        "filename": "nassh/js/nassh_stream_google_relay.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-10T04:18:22Z",
+      "side": 1,
+      "message": "the Google style guide uses trailing _ for private members:\nhttps://google.github.io/styleguide/jsguide.html#naming-non-constant-field-names",
+      "revId": "a09dc9f554e089a9746adc6c1ec79f90fac33135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bbf1e96_49e42f57",
+        "filename": "nassh/js/nassh_stream_google_relay.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-10T04:18:22Z",
+      "side": 1,
+      "message": "should fill out the jsdoc in all new code.  existing ones that omit details are usually when we backfilled jsdoc, or when things are simple/obvious (which doesn\u0027t usually apply to func that take multiple arguments).",
+      "revId": "a09dc9f554e089a9746adc6c1ec79f90fac33135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebc911fe_484924fe",
+        "filename": "nassh/js/nassh_stream_google_relay.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-10T04:18:22Z",
+      "side": 1,
+      "message": "the Google style guide bans getters/setters:\nhttps://google.github.io/styleguide/jsguide.html#features-classes-getters-and-setters\n\nfortunately it seems easy enough to fix by renaming |_filledTo| to |length|.",
+      "revId": "a09dc9f554e089a9746adc6c1ec79f90fac33135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c59856bf_07c1c762",
+        "filename": "nassh/js/nassh_stream_google_relay.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-10T04:18:22Z",
+      "side": 1,
+      "message": "period at the end of sentences",
+      "revId": "a09dc9f554e089a9746adc6c1ec79f90fac33135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d0741df_779f2c8d",
+        "filename": "nassh/js/nassh_stream_google_relay.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-10T04:18:22Z",
+      "side": 1,
+      "message": "if the buffer has 10 bytes, and toAdd is 300 bytes, you\u0027ll create a new buffer of 300 bytes, copy over the existing 10 bytes, then call concat.  which will see that you\u0027re still too low on space (you have 300 but you need 310), so you hit this code path again and do another allocation (for 600 bytes now) followed by another copy.\n\nguessing this should be toAdd.length + (this._base.length - this._filledTo).",
+      "revId": "a09dc9f554e089a9746adc6c1ec79f90fac33135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78d75412_35f19088",
+        "filename": "nassh/js/nassh_stream_google_relay.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-10T04:18:22Z",
+      "side": 1,
+      "message": "don\u0027t need the 0 as that\u0027s the default offset\n\nthen again, this is going to copy unused space that we don\u0027t need to -- base is a view of the entire buffer including free space.  i think you want to call set(new Uint8Array(this._base, this._filledTo)) to avoid wasting time on the unused bytes.",
+      "revId": "a09dc9f554e089a9746adc6c1ec79f90fac33135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "656f6b75_1a4b049e",
+        "filename": "nassh/js/nassh_stream_google_relay.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-10T04:18:22Z",
+      "side": 1,
+      "message": "do we need this at all ?  it kind of seems like we don\u0027t.  if we only had subarray() as our API, it\u0027d make this object look mostly like existing TypedArray APIs which is nice.",
+      "revId": "a09dc9f554e089a9746adc6c1ec79f90fac33135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "def52b1b_3df0f679",
+        "filename": "nassh/js/nassh_stream_google_relay.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-10T04:18:22Z",
+      "side": 1,
+      "message": "100 bytes is going to be exhausted after the initial ssh handshake ;)",
+      "revId": "a09dc9f554e089a9746adc6c1ec79f90fac33135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
