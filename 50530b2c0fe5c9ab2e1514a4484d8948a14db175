@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6669d7f_55fcd553",
+        "filename": "nassh/js/nassh_buffer_scatgat.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2020-04-15T23:51:08Z",
+      "side": 1,
+      "message": "A few inline comments for read() and ack() would make the code more readable and easier to verify semantically.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "50530b2c0fe5c9ab2e1514a4484d8948a14db175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
