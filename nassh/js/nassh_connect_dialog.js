@@ -826,6 +826,7 @@ nassh.ConnectDialog.prototype.deleteIdentity_ = function(identityName) {
     `/.ssh/${identityName}.pub`,
     `/.ssh/identity/${identityName}`,
     `/.ssh/identity/${identityName}.pub`,
+    `/.ssh/identity/${identityName}-cert.pub`,
   ];
   return Promise.all(files.map(removeFile))
     .finally(() => this.syncIdentityDropdown_());
@@ -982,7 +983,8 @@ nassh.ConnectDialog.prototype.onImportFiles_ = function(e) {
       const file = input.files[i];
 
       // Skip pub key halves as we don't need/use them.
-      if (file.name.endsWith('.pub')) {
+      // Except ssh has a naming convention for certificate files.
+      if (file.name.endsWith('.pub') && !file.name.endsWith('-cert.pub')) {
         resolve();
         return;
       }
