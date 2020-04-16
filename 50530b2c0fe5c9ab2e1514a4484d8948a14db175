@@ -22,6 +22,30 @@
       "revId": "50530b2c0fe5c9ab2e1514a4484d8948a14db175",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20180eee_d935c79b",
+        "filename": "nassh/js/nassh_buffer_scatgat.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-16T04:41:58Z",
+      "side": 1,
+      "message": "absolutely.  i meant to but got lost in the shuffle.",
+      "parentUuid": "c6669d7f_55fcd553",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "50530b2c0fe5c9ab2e1514a4484d8948a14db175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
