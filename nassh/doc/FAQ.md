@@ -469,9 +469,12 @@ version you have installed:
 
   The `ID` part will need to be changed to match the unique id assigned to each
   connection.  You can find it by loading Secure Shell into a tab, connecting
-  to the profile, then looking at the URL box.
-  This allows you to fully control the ssh parameters though: you may add
-  arguments or change the command line or relay settings.
+  to the profile, then looking at the URL box. (Hint: if you are having trouble
+  opening the profile in a tab, first open it in a window, then open Chrome
+  History and click the most recent entry.)
+
+  This allows you to fully control the ssh parameters: you may add arguments or
+  change the command line or relay settings in the profile settings.
 
 #### ssh:// links
 
