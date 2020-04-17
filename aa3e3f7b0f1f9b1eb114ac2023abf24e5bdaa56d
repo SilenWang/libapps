@@ -22,6 +22,30 @@
       "revId": "aa3e3f7b0f1f9b1eb114ac2023abf24e5bdaa56d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae65e108_e6c04653",
+        "filename": "nassh/js/nassh_buffer_scatgat.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-17T01:11:48Z",
+      "side": 1,
+      "message": "i had considered that and determined it wouldn\u0027t be an issue.  but i can leave that bread crumb for the next reader.\n\nwritePos_ counts in buffers, not bytes.  it\u0027s a JS number which is limited to 2^53 which is 9 peta.  so in order for this to be a problem, we\u0027d have to have 9 peta-chunks (in one direction) transferred in a single session.  at the smallest block size, it\u0027d prob be 40bytes, but on average more in the range of KB, so we\u0027d EB (exabyte) of data traffic in one direction before it\u0027d be a problem :).\n\nthe current NaCl interface is itself limited to 2^53 bytes, so we\u0027d fail that layer first.  the WASM interface will fix that limitation, but still unlikely we\u0027d worry about exabytes.\n\n\u003c/lastwords\u003e",
+      "parentUuid": "7a4d09b1_e27db00b",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 33
+      },
+      "revId": "aa3e3f7b0f1f9b1eb114ac2023abf24e5bdaa56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
