@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7aee42d7_bdb71749",
+        "filename": "nassh/_locales/ru/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2020-04-18T19:36:40Z",
+      "side": 1,
+      "message": "The translations will be updated separately, right?",
+      "range": {
+        "startLine": 441,
+        "startChar": 14,
+        "endLine": 441,
+        "endChar": 32
+      },
+      "revId": "255a10cff6f16919d669ab210f092dfb4bdf4e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
