@@ -112,7 +112,7 @@ hterm.PreferenceManager.defaultPreferences = {
       `\n` +
       `'null': Autodetect based on navigator.language:\n` +
       `      'en-us' => 'none', else => 'right-alt'\n` +
-      `'none': Disable any AltGr related munging.\n` +
+      `'none': Disable any AltGr emulation.\n` +
       `'ctrl-alt': Assume Ctrl+Alt means AltGr.\n` +
       `'left-alt': Assume left Alt means AltGr.\n` +
       `'right-alt': Assume right Alt means AltGr.`,
@@ -722,7 +722,9 @@ hterm.PreferenceManager.defaultPreferences = {
       'Meta+V paste behavior',
       hterm.PreferenceManager.Categories.Keyboard,
       true, 'bool',
-      `Whether Meta+V gets passed to host.`,
+      `Whether Meta+V gets passed to the browser.\n` +
+      `\n` +
+      `On some systems, this is used to paste content.`,
   ),
 
   'paste-on-drop': hterm.PreferenceManager.definePref_(
