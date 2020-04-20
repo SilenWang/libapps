@@ -76,7 +76,7 @@ it('polyfills-promise-finally', async () => {
     })
     .then((p) => {
       stack.push(p, 'then2');
-      throw 'then2error';
+      throw new Error('then2error');
     })
     .then((p) => {
       stack.push(p, 'then3');
