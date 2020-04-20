@@ -22,6 +22,30 @@
       "revId": "e42fe339b6d178cc3b455bc884ad4b997ffffb34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e535e42_8d4910a0",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-20T02:32:52Z",
+      "side": 1,
+      "message": "this one i changed because i was modifying the line.  the others i didn\u0027t touch the line.\n\ni have a pending CL to migrate hterm away from var entirely and it cleans this up.",
+      "parentUuid": "8f4ad4a7_5d99c049",
+      "range": {
+        "startLine": 173,
+        "startChar": 6,
+        "endLine": 173,
+        "endChar": 11
+      },
+      "revId": "e42fe339b6d178cc3b455bc884ad4b997ffffb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
