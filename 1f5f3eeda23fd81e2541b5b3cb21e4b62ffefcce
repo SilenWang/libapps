@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f15a9969_a7c63abb",
+        "filename": "package.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-20T05:20:53Z",
+      "side": 0,
+      "message": "update this to 7 while you\u0027re here",
+      "revId": "1f5f3eeda23fd81e2541b5b3cb21e4b62ffefcce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

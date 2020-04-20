@@ -34,6 +34,23 @@
       "revId": "fad2c278ce44333f8581deea0c93299c126f7917",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "968cc10a_36637267",
+        "filename": "package.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-20T05:20:53Z",
+      "side": 1,
+      "message": "hmm the sorting here is broken -- this should be before mocha",
+      "revId": "fad2c278ce44333f8581deea0c93299c126f7917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
