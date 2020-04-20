@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d20b4f96_db18050b",
+        "filename": "package.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-20T05:48:43Z",
+      "side": 1,
+      "message": "i didn\u0027t go to v23 because of a regression in it:\nhttps://github.com/gajus/eslint-plugin-jsdoc/issues/520",
+      "revId": "913761092912a08c5fd2193f9a46a8829109c5fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
