@@ -165,6 +165,7 @@ module.exports = {
 
   'settings': {
     'jsdoc': {
+      'mode': 'closure',
       'preferredTypes': {
         'object': 'Object',
       },
@@ -176,10 +177,6 @@ module.exports = {
         'class': 'constructor',
         'file': 'fileoverview',
         'returns': 'return',
-
-        // Stub out closure-specific tags so they get ignored.
-        'closurePrimitive': '',
-        'suppress': '',
       },
     },
   },
