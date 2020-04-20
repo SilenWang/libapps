@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f4ad4a7_5d99c049",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-20T00:05:26Z",
+      "side": 1,
+      "message": "You\u0027ve changed var to const here, but not in other places.",
+      "range": {
+        "startLine": 173,
+        "startChar": 6,
+        "endLine": 173,
+        "endChar": 11
+      },
+      "revId": "e42fe339b6d178cc3b455bc884ad4b997ffffb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
