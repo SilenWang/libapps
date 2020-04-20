@@ -22,6 +22,30 @@
       "revId": "1f5f3eeda23fd81e2541b5b3cb21e4b62ffefcce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a2bedbb_6c36235e",
+        "filename": "terminal/js/terminal_settings_colorpicker.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-04-20T04:52:51Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "72e49077_0ef67104",
+      "range": {
+        "startLine": 139,
+        "startChar": 9,
+        "endLine": 139,
+        "endChar": 36
+      },
+      "revId": "1f5f3eeda23fd81e2541b5b3cb21e4b62ffefcce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
