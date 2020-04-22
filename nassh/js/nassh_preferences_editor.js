@@ -76,13 +76,15 @@ window.addEventListener('DOMContentLoaded', (event) => {
     const icon = document.getElementById('icon');
     let size = '128';
     icon.style.width = `${size}px`;
-    if (!manifest.icons.hasOwnProperty(size)) {
+    // TODO(cl/): Switch ['icons'] back to .icons.
+    const icons = manifest['icons'];
+    if (!icons.hasOwnProperty(size)) {
       // Sort the keys in descending numeric order.
-      const keys = Object.keys(manifest.icons).map((x) => parseInt(x, 10)).sort(
+      const keys = Object.keys(icons).map((x) => parseInt(x, 10)).sort(
           (a, b) => a < b ? 1 : -1);
       size = keys[0];
     }
-    icon.src = lib.f.getURL(`${manifest.icons[size]}`);
+    icon.src = lib.f.getURL(`${icons[size]}`);
 
     // Set up reset button.
     document.getElementById('reset').onclick = function() {
