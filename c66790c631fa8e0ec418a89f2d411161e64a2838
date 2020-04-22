@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe40f138_54f493a1",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-22T07:01:30Z",
+      "side": 1,
+      "message": "this is ambiguous.  what elements are being padded ?  rows ?  cols ?  cells ?",
+      "revId": "c66790c631fa8e0ec418a89f2d411161e64a2838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07a55f00_439953c3",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-22T07:01:30Z",
+      "side": 1,
+      "message": "i\u0027ve been using template strings in here for all descriptions to keep it simple: no need to worry about constantly switching between quoting style on each individual line.",
+      "revId": "c66790c631fa8e0ec418a89f2d411161e64a2838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70d9e41c_42e3bf00",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-22T07:01:30Z",
+      "side": 1,
+      "message": "these changes to cursor display seem unrelated, or at least can be split out \u0026 landed by itself first.  this makes bisection of issues easier.",
+      "revId": "c66790c631fa8e0ec418a89f2d411161e64a2838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7de6688b_f75140dd",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-22T07:01:30Z",
+      "side": 1,
+      "message": "needs a NaN check too",
+      "revId": "c66790c631fa8e0ec418a89f2d411161e64a2838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33853c86_e6bccc3f",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-22T07:01:30Z",
+      "side": 1,
+      "message": "i\u0027m not super keen on adding functional changes, and sorting the list, and changing whitespace all at once\n\nthe previous ordering wasn\u0027t sorted, it was grouped by function.  imo it makes sense to retain that grouping rather than sorting.  see how it was (position,left,top) for location, (width,height) for sizing.",
+      "revId": "c66790c631fa8e0ec418a89f2d411161e64a2838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
