@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6d479ff_2788dd7a",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-22T07:03:50Z",
+      "side": 1,
+      "message": "should have a comment here explaining the origin of \"12\"",
+      "revId": "cf19cf97f6cb6fcc5205e4d844892ffb5d891be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36c85092_4e79a64e",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-22T07:03:50Z",
+      "side": 1,
+      "message": "add @const ?",
+      "revId": "cf19cf97f6cb6fcc5205e4d844892ffb5d891be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d1c8499_f1a6b742",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-22T07:03:50Z",
+      "side": 1,
+      "message": "any reason to make this public ?",
+      "revId": "cf19cf97f6cb6fcc5205e4d844892ffb5d891be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
