@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "614f9ace_be0bcdfd",
+        "filename": "libdot/js/lib_i18n.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-22T06:44:49Z",
+      "side": 1,
+      "message": "if we\u0027re doing the expansion in this func, seems like this should be returning [\u0027es_419\u0027, \u0027es\u0027]",
+      "revId": "7fcfea81f905fae1e9f6060c25df2d3aad791113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
