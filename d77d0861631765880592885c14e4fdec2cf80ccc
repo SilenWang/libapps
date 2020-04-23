@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "902ffaa6_1a16d85d",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-23T22:50:22Z",
+      "side": 1,
+      "message": "sort alphabetically",
+      "revId": "d77d0861631765880592885c14e4fdec2cf80ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ecfebcb_dc190a88",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-23T22:50:22Z",
+      "side": 1,
+      "message": "Does this works as async try/catch\n\n  try {\n    if (await loadWebFont(...)) {\n      term.syncFontFamily();\n    }\n  } catch (e) {\n    new Notification(...)\n  }",
+      "revId": "d77d0861631765880592885c14e4fdec2cf80ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8d2839d_87629575",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-23T22:50:22Z",
+      "side": 1,
+      "message": "return fontFamily \u003d\u003d DEFAULT_FONT_FAMILY ? fontFamily : `...`\n\nMaybe add \u0027monospace\u0027 as an extra fallback",
+      "revId": "d77d0861631765880592885c14e4fdec2cf80ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34478826_92717903",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-23T22:50:22Z",
+      "side": 1,
+      "message": "I think this will fail to match:\n\n font1, \u0027font 2\u0027, font3\n\nBetter to use:\n\n  fontFamily \u003d fontFamily.split(\u0027,\u0027, 1)[0].replace(/[\"\u0027]/g, \u0027\u0027)",
+      "revId": "d77d0861631765880592885c14e4fdec2cf80ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
