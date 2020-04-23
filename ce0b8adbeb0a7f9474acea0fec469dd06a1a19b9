@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7364ec9_30693522",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-23T06:15:27Z",
+      "side": 1,
+      "message": "i meant adding this to the description field for translators, but i guess it doesn\u0027t hurt to be more clear here",
+      "revId": "ce0b8adbeb0a7f9474acea0fec469dd06a1a19b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e25ef81_6f644425",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-23T06:15:27Z",
+      "side": 1,
+      "message": "this should be line wrapped since the arg below doesn\u0027t align with the (\n\ni.e. the rectangle rule: http://go/js-style#formatting-where-to-break",
+      "revId": "ce0b8adbeb0a7f9474acea0fec469dd06a1a19b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77c67c1d_d086aa4d",
+        "filename": "hterm/js/hterm_terminal_tests.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-23T06:15:27Z",
+      "side": 1,
+      "message": "hmm, seems a bit dicey, but if it works it\u0027s prob fine for now.  this is bordering on pulling on the threads like moving the height/width aspects.  we\u0027re going to have to clean that up at some point, but looks like you found a way forward for this CL :).",
+      "revId": "ce0b8adbeb0a7f9474acea0fec469dd06a1a19b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
