@@ -352,7 +352,7 @@ describe('terminal_settings_dropdown_tests.js', () => {
     // Style also apply to the "current value" <div> in additional to the
     // corresponding <li>.
     const getCurrentValueDivStyle = () => this.el.shadowRoot.querySelector(
-        '#container>div').getAttribute('style');
+        '#current-value').getAttribute('style');
     assert.equal(this.el.value, newOptions[0].value);
     assert.equal(getCurrentValueDivStyle(), style);
 
