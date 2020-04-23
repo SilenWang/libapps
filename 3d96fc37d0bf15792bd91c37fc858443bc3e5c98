@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5775f340_b0d5ce89",
+        "filename": "terminal/js/terminal_settings_dropdown.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-04-23T08:17:51Z",
+      "side": 1,
+      "message": "I didn\u0027t use \u0027disabled\u0027 because not sure whether a11y will confuse and think the whole dropdown is disabled.",
+      "range": {
+        "startLine": 120,
+        "startChar": 23,
+        "endLine": 120,
+        "endChar": 36
+      },
+      "revId": "3d96fc37d0bf15792bd91c37fc858443bc3e5c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
