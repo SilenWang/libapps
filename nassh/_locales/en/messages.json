@@ -1839,6 +1839,16 @@
 		"description": "The menu label to clear the terminal screen.",
 		"message": "Terminal Clear"
 	},
+	"TERMINAL_FONT_UNAVAILABLE": {
+		"description": "Message shown to the user when terminal fails to load a font.",
+		"message": "Font \"$FONT$\" is not available. Connect to the Internet and try again.",
+		"placeholders": {
+			"FONT": {
+				"content": "$1",
+				"example": "Noto Sans Mono"
+			}
+		}
+	},
 	"TERMINAL_NAME_PREF_ANSI_COLORS": {
 		"description": "Label text shown for the preference to set ANSI colors.  ANSI is an acronym for American National Standards Institute.  Terminals specify a default 16 colors for their display, this configuration allows users to override the default colors.",
 		"message": "ANSI colors"

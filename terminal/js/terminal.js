@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import {definePrefs, normalizePrefsInPlace, loadWebFont, watchBackgroundColor}
-    from './terminal_common.js';
+import {definePrefs, normalizePrefsInPlace, loadWebFont, watchBackgroundColor,
+  normalizeCSSFontFamily} from './terminal_common.js';
 
 export const terminal = {};
 
@@ -87,17 +87,23 @@ terminal.init = function(element) {
     normalizePrefsInPlace(prefs);
     watchBackgroundColor(prefs, /* updateBody= */ true);
 
-    const onFontFamilyChanged = async (fontFamily) => {
+    const onFontFamilyChanged = (cssFontFamily) => {
+      const fontFamily = normalizeCSSFontFamily(cssFontFamily);
       // If the user changes font quickly enough, we might have a pending
       // loadWebFont() task, but it should be harmless. Potentially, we can
       // implement a cancellable promise so that we can cancel it.
-      //
-      // TODO(lxj@google.com): catch and handle error raised by loadWebFont()
-      // somehow (e.g. show a notification).
-      if (await loadWebFont(element.querySelector('iframe').contentDocument,
-          fontFamily)) {
-        term.syncFontFamily();
-      }
+      loadWebFont(element.querySelector('iframe').contentDocument, fontFamily)
+          .then(
+              (isWebFont) => {
+                if (isWebFont) {
+                  term.syncFontFamily();
+                }
+              },
+              () => new Notification('', {
+                body: terminal.msg('TERMINAL_FONT_UNAVAILABLE', [fontFamily]),
+                tag: 'font-not-available',
+              }),
+          );
     };
     onFontFamilyChanged(prefs.get('font-family'));
     prefs.addObserver('font-family', onFontFamilyChanged);
