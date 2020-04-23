@@ -329,6 +329,7 @@ hterm.AccessibilityReader.prototype.announceAction_ =
     // Moving the cursor along the line. We check that no significant changes
     // have been queued. If they have, it may not just be a cursor movement and
     // it may be better to read those out.
+    lib.assert(this.lastCursorColumn_ !== null);
     if (this.lastCursorColumn_ != cursorColumn &&
         this.cursorChangeQueue_.join('').trim() == '') {
       // Announce the text between the old cursor position and the new one.
