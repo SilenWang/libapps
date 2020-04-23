@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b8d0bb6_c44f4a4f",
+        "filename": "hterm/js/hterm_accessibility_reader.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-23T01:57:21Z",
+      "side": 1,
+      "message": "The idiom is to do the assertion in-place:\n\n    if (lib.notNull(this.lastCursorColumn_) !\u003d cursorColumn \u0026\u0026\n        this.cursorChangeQueue_.join(\u0027\u0027).trim() \u003d\u003d \u0027\u0027) {",
+      "revId": "46913ca1816f20e193ebf512bc22776e55af4307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
