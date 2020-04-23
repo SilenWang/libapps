@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "961d45f3_115e1534",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-23T04:27:53Z",
+      "side": 1,
+      "message": "indent by 2 more spaces",
+      "revId": "31f63b923f393c4f7af5aec673a26a9b99c19a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50a8ae0a_830fa234",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-23T04:27:53Z",
+      "side": 1,
+      "message": "why allow 0 ?  copy \u0026 paste accident ?",
+      "revId": "31f63b923f393c4f7af5aec673a26a9b99c19a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "626c209b_979b9af4",
+        "filename": "hterm/js/hterm_terminal_tests.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-23T04:27:53Z",
+      "side": 1,
+      "message": "while experimenting with other CLs (probably the delayed font metrics logic), i ran into similar issues with this code.  but i didn\u0027t move it in because i think it was exposing problems with the internal state rather than problems with the API.  or at least we haven\u0027t properly documented the expected relationship here.\n\nif the user says they want a specific number of rows/cols, seems like we should be able to handle that request without having to delay it like this, otherwise it causes the size of the terminal to visibly jump around during initialization.",
+      "revId": "31f63b923f393c4f7af5aec673a26a9b99c19a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2824d35c_7029a0a4",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-23T04:27:53Z",
+      "side": 1,
+      "message": "should add another sentence like:\n\n This controls the size of the border around the terminal screen so the user can add some visible padding to the edges of the screen.",
+      "revId": "31f63b923f393c4f7af5aec673a26a9b99c19a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
