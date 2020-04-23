@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7332d204_5f9b5bcf",
+        "filename": "libdot/bin/closure-compiler",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-23T06:03:26Z",
+      "side": 1,
+      "message": "apparently the new archive uses like 0640 perms which kokoro doesn\u0027t like, so i\u0027ve changed it to force 0644 after unpacking",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 28
+      },
+      "revId": "c1d96a2f01b0e096c5d88a1eb0d34a7895cb398b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
