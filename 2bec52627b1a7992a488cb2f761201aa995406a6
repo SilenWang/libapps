@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5445c897_b5f9f308",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-23T02:01:48Z",
+      "side": 1,
+      "message": "optional:  I think this is simpler as:\n\n  if (this.keyboard.homeKeysScroll \u003d\u003d e.shiftKey) {\n\nand below",
+      "revId": "2bec52627b1a7992a488cb2f761201aa995406a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
