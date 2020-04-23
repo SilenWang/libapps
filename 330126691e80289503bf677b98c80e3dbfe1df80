@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "644ee2f3_f72c8845",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-04-23T04:17:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5bb3880_21123702",
+      "range": {
+        "startLine": 235,
+        "startChar": 13,
+        "endLine": 236,
+        "endChar": 26
+      },
+      "revId": "330126691e80289503bf677b98c80e3dbfe1df80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f42cbac_9e5d085a",
         "filename": "terminal/js/terminal_settings_app.js",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "69d279e5_d3ddcd95",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-04-23T04:17:38Z",
+      "side": 1,
+      "message": "I am not sure which is better. I think I am very slightly leaning towards not changing it.",
+      "parentUuid": "5f42cbac_9e5d085a",
+      "revId": "330126691e80289503bf677b98c80e3dbfe1df80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c8a3cf8_dc397758",
         "filename": "terminal/js/terminal_settings_fonts.js",
         "patchSetId": 2
@@ -56,6 +98,24 @@
       "revId": "330126691e80289503bf677b98c80e3dbfe1df80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37934760_f48e539a",
+        "filename": "terminal/js/terminal_settings_fonts.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-04-23T04:17:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c8a3cf8_dc397758",
+      "revId": "330126691e80289503bf677b98c80e3dbfe1df80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "ad9e8394_0cc9e19d",
+        "filename": "terminal/js/terminal_settings_fonts.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-04-23T04:17:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e6bc588_10e7ae58",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 31
+      },
+      "revId": "330126691e80289503bf677b98c80e3dbfe1df80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff605e78_5a229586",
         "filename": "terminal/js/terminal_settings_fonts_tests.js",
         "patchSetId": 2
@@ -93,6 +177,30 @@
       "writtenOn": "2020-04-23T00:35:26Z",
       "side": 1,
       "message": "optional: I\u0027ve only ever seen these as the verb form (resolve, reject) rather than noun form.",
+      "range": {
+        "startLine": 23,
+        "startChar": 54,
+        "endLine": 23,
+        "endChar": 72
+      },
+      "revId": "330126691e80289503bf677b98c80e3dbfe1df80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61a16c00_4ff1e69f",
+        "filename": "terminal/js/terminal_settings_fonts_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-04-23T04:17:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff605e78_5a229586",
       "range": {
         "startLine": 23,
         "startChar": 54,
@@ -119,6 +227,24 @@
       "revId": "330126691e80289503bf677b98c80e3dbfe1df80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd3cfa6f_a82d5068",
+        "filename": "terminal/js/terminal_settings_main.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-04-23T04:17:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8035d91_48ac34a3",
+      "revId": "330126691e80289503bf677b98c80e3dbfe1df80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
