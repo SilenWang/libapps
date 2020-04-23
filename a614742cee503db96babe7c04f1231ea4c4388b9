@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0bb76531_a8e4895f",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-04-23T04:11:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eb3c784_37515d04",
+      "revId": "a614742cee503db96babe7c04f1231ea4c4388b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4955d43b_594af3e6",
         "filename": "terminal/js/terminal_settings_dropdown.js",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2020-04-23T00:23:17Z",
       "side": 1,
       "message": "Is using \u0027nullish\u0027 rather than boolean coercion this to allow us to have empty string labels?",
+      "revId": "a614742cee503db96babe7c04f1231ea4c4388b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2fa4e632_64d39d50",
+        "filename": "terminal/js/terminal_settings_dropdown.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-04-23T04:11:27Z",
+      "side": 1,
+      "message": "yeah, it would. I am not sure whether we will use empty label though, but I think using nullish  makes logical sense.",
+      "parentUuid": "4955d43b_594af3e6",
       "revId": "a614742cee503db96babe7c04f1231ea4c4388b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
