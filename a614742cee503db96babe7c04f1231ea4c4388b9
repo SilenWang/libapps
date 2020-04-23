@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3eb3c784_37515d04",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-23T00:23:17Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure the lit template parser prefers to have quotes for setting attributes, properties, handlers, etc.  See \"Bind to a property\" in https://lit-element.polymer-project.org/guide/templates\n\n  .options\u003d\"\"${cursorShapeOptions}\n\nand below",
+      "revId": "a614742cee503db96babe7c04f1231ea4c4388b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4955d43b_594af3e6",
+        "filename": "terminal/js/terminal_settings_dropdown.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-23T00:23:17Z",
+      "side": 1,
+      "message": "Is using \u0027nullish\u0027 rather than boolean coercion this to allow us to have empty string labels?",
+      "revId": "a614742cee503db96babe7c04f1231ea4c4388b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
