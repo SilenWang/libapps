@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cae7b7a1_c710092e",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-23T05:28:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "961d45f3_115e1534",
+      "revId": "31f63b923f393c4f7af5aec673a26a9b99c19a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50a8ae0a_830fa234",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "31f63b923f393c4f7af5aec673a26a9b99c19a3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41da39cf_6d336135",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-23T05:28:15Z",
+      "side": 1,
+      "message": "yes - copy and paste error\n\nI took the code for screen-padding-size from here, so when you suggested I should be checking for isNan, I figured I should backport the fix to here, and voila.",
+      "parentUuid": "50a8ae0a_830fa234",
+      "revId": "31f63b923f393c4f7af5aec673a26a9b99c19a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3f0e3f17_915a01e2",
+        "filename": "hterm/js/hterm_terminal_tests.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-23T05:28:15Z",
+      "side": 1,
+      "message": "Reverted this to set Width and Height before onTerminalReady.\n\nI have also exposed hterm.Terminal.setScreenPaddingSize so that users can control this value prior to prefs being loaded if they want to avoid potential jumps.",
+      "parentUuid": "626c209b_979b9af4",
+      "revId": "31f63b923f393c4f7af5aec673a26a9b99c19a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2824d35c_7029a0a4",
         "filename": "nassh/_locales/en/messages.json",
         "patchSetId": 7
@@ -67,6 +121,24 @@
       "revId": "31f63b923f393c4f7af5aec673a26a9b99c19a3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "127fa3ec_fa938c69",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-23T05:28:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2824d35c_7029a0a4",
+      "revId": "31f63b923f393c4f7af5aec673a26a9b99c19a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
