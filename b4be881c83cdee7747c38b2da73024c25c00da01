@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b1ed9f0_5eb7ca59",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-24T05:58:02Z",
+      "side": 1,
+      "message": "probably should be 4 space indent?",
+      "revId": "b4be881c83cdee7747c38b2da73024c25c00da01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
