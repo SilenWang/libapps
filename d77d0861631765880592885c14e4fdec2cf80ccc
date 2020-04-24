@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bde4ac40_46f467a4",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-04-24T02:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "902ffaa6_1a16d85d",
+      "revId": "d77d0861631765880592885c14e4fdec2cf80ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ecfebcb_dc190a88",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "d77d0861631765880592885c14e4fdec2cf80ccc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d03d51fd_f7309df9",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-04-24T02:45:33Z",
+      "side": 1,
+      "message": "Done. Yes, I was trying to make sure we only catch exception from loadWebFont() but not syncFontFamily(). I guess that is not actually necessary and using try/catch is cleaner.",
+      "parentUuid": "3ecfebcb_dc190a88",
+      "revId": "d77d0861631765880592885c14e4fdec2cf80ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "849245ed_6eb15ec2",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-04-24T02:45:33Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e8d2839d_87629575",
+      "revId": "d77d0861631765880592885c14e4fdec2cf80ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34478826_92717903",
         "filename": "terminal/js/terminal_common.js",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "d77d0861631765880592885c14e4fdec2cf80ccc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22eb3ee5_8c17fb24",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-04-24T02:45:33Z",
+      "side": 1,
+      "message": "we have already splitted the font family css string",
+      "parentUuid": "34478826_92717903",
+      "revId": "d77d0861631765880592885c14e4fdec2cf80ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
