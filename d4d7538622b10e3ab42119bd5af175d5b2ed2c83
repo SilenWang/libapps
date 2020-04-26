@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "848a29ca_a75313dc",
+        "filename": "nassh/js/nassh_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-26T04:31:28Z",
+      "side": 1,
+      "message": "Given that there are no callers that specify storage, I would leave it out.",
+      "revId": "d4d7538622b10e3ab42119bd5af175d5b2ed2c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
