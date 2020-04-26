@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14e2225e_045d444c",
+        "filename": "nassh/js/nassh_extension_popup.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-04-26T04:36:58Z",
+      "side": 1,
+      "message": "I don\u0027t believe parseInt throws.  It returns NaN",
+      "revId": "24abf0335bc4802bb7a3de794d997624a383cf5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
