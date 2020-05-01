@@ -65,6 +65,11 @@ beforeEach(function(done) {
   this.terminal = new hterm.Terminal();
 
   this.terminal.decorate(div);
+  // Set some fairly large padding which is hopefully more likely to reveal
+  // bugs.  Update default value for screen-padding-size pref, and set initial
+  // value to be used prior to prefs loading.
+  this.terminal.getPrefs().definePreference('screen-padding-size', 20);
+  this.terminal.setScreenPaddingSize(20);
   this.terminal.setWidth(this.visibleColumnCount);
   this.terminal.setHeight(this.visibleRowCount);
   this.terminal.onTerminalReady = () => {
