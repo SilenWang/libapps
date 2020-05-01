@@ -597,7 +597,6 @@ hterm.Terminal.prototype.setProfile = function(
         console.error(`Invalid screen padding size: ${v}`);
         return;
       }
-      terminal.setCssVar('screen-padding-size', `${v}px`);
       terminal.setScreenPaddingSize(v);
     },
 
@@ -1172,6 +1171,7 @@ hterm.Terminal.prototype.getCursorShape = function() {
  * @param {number} size
  */
 hterm.Terminal.prototype.setScreenPaddingSize = function(size) {
+  this.setCssVar('screen-padding-size', `${size}px`);
   this.scrollPort_.setScreenPaddingSize(size);
 };
 
@@ -3818,14 +3818,33 @@ hterm.Terminal.prototype.onMouse_ = function(e) {
   }
 
   // One based row/column stored on the mouse event.
+  const padding = this.scrollPort_.screenPaddingSize;
   e.terminalRow = Math.floor(
-      (e.clientY - this.scrollPort_.visibleRowTopMargin) /
+      (e.clientY - this.scrollPort_.visibleRowTopMargin - padding) /
       this.scrollPort_.characterSize.height) + 1;
   e.terminalColumn = Math.floor(
-      e.clientX / this.scrollPort_.characterSize.width) + 1;
+      (e.clientX - padding) / this.scrollPort_.characterSize.width) + 1;
 
-  if (e.type == 'mousedown' && e.terminalColumn > this.screenSize.width) {
-    // Mousedown in the scrollbar area.
+  // Clamp column to closest value.
+  if (e.terminalColumn < 1) {
+    e.terminalColumn = 1;
+  } else if (e.terminalColumn > this.screenSize.width) {
+    e.terminalColumn = this.screenSize.width;
+  }
+
+  // Clamp row to closest value.
+  let topOrBottomPadding = false;
+  if (e.terminalRow < 1) {
+    e.terminalRow = 1;
+    topOrBottomPadding = true;
+  } else if (e.terminalRow > this.screenSize.height) {
+    e.terminalRow = this.screenSize.height;
+    topOrBottomPadding = true;
+  }
+
+  // Ignore mousedown in the scrollbar area, or top or bottom padding.
+  if (e.type == 'mousedown' &&
+      (e.clientX >= this.scrollPort_.getScrollbarX() || topOrBottomPadding)) {
     return;
   }
 
