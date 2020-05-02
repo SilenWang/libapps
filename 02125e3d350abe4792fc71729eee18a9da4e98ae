@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73d0083e_477acb74",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 3833,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-02T03:25:04Z",
+      "side": 1,
+      "message": "i think this is just lib.f.clamp right ?",
+      "range": {
+        "startLine": 3829,
+        "startChar": 0,
+        "endLine": 3833,
+        "endChar": 3
+      },
+      "revId": "02125e3d350abe4792fc71729eee18a9da4e98ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c378d723_b2306dea",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 3836,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-02T03:25:04Z",
+      "side": 1,
+      "message": "i would expect the same Y behavior as the X: if we click in the padding zone, we\u0027d use the cell below/above it",
+      "revId": "02125e3d350abe4792fc71729eee18a9da4e98ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
