@@ -341,7 +341,7 @@ have to re-import them.
   Secure Shell uses [OpenSSH], and [OpenSSH] has deprecated or dropped these as
   they are legacy and weak or insecure.
 
-  You can find out what ciphers are still supported by adding `-Q ciphers` to
+  You can find out what ciphers are still supported by adding `-Q cipher` to
   the ssh command line.
   If the cipher you want is listed there, you can use the `-c` option on the ssh
   command line to enable it.
@@ -556,6 +556,16 @@ You'll have to adjust your keyboard/muscle memory accordingly.
 
   You can also hold Ctrl while right clicking the terminal to bring up a context
   menu.  Under that is an option to clear all SSH known hosts.
+
+### Is the OpenSSH documentation included?
+
+  Yes! The label for the ssh command line ("SSH Arguments") is a link to the
+  OpenSSH documentation, which is included for offline reading. As this section
+  notes, some extra command line arguments or configuration options described
+  therein are not supported by Secure Shell.
+
+  This FAQ and other Secure Shell documentation are not currently included.
+  You should access this FAQ using the link in the welcome message.
 
 
 ## Terminal (hterm) Questions

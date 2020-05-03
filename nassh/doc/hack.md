@@ -113,7 +113,7 @@ level/color as legitmate errors.
 
 ## Manifests
 
-There are three manifest files in here currently.  The [manifest_v1.5.json] is
+There are two manifest files in here currently.  The [manifest_v1.5.json] is
 used to build the Secure Shell App and has been what we've used for the longest
 time, but is largely for Chrome OS only now.  The [manifest_ext.json] is used to
 build the Secure Shell Extension which works on all platforms (but lacks any
@@ -282,12 +282,18 @@ The vast majority of the code here lives under [js/].
 * Relay code.
   * [nassh_relay_corp.js]: Web relay `nassh.relay.Corp` code for proxying
     connections via [Corp Relay] protocol.
+  * [nassh_relay_corpv4.js]: Web relay code for the proxying connections via
+    SSH Relay v4 Protocol
+  * [nassh_relay_sshfe.js]: Web relay code for the proxying connections via
+    SSH-FE Protocol
 * Extension glue code
   * [nassh_background.js]: Background extension code.  
   * [nassh_main.js]: Main code to initialize a new connection and hand off.
 * Stream (I/O) related code
   * [nassh_stream.js]: Basic class for implementing all `nassh.Stream` streams.
   * [nassh_stream_relay_corp.js]: Stream for [Corp Relay] connections.
+  * [nassh_stream_relay_corpv4.js]: Stream for SSH Relay v4 connections.
+  * [nassh_stream_relay_sshfe.js]: Stream for SSH-FE connections.
   * [nassh_stream_set.js]: 
   * [nassh_stream_sftp.js]: Stream for passing binary SFTP data through.
   * [nassh_stream_sshagent.js]:
@@ -541,6 +547,8 @@ Here's a random list of documents which would be useful to people.
 [nassh_test.html]: ../html/nassh_test.html
 
 [crosh.js]: ../js/crosh.js
+[nasftp.js]: ../js/nasftp.js
+[nasftp_cli.js]: ../js/nasftp_cli.js
 [nassh.js]: ../js/nassh.js
 [nassh_agent.js]: ../js/nassh_agent.js
 [nassh_agent_backend.js]: ../js/nassh_agent_backend.js
@@ -558,6 +566,8 @@ Here's a random list of documents which would be useful to people.
 [nassh_preference_manager.js]: ../js/nassh_preference_manager.js
 [nassh_preferences_editor.js]: ../js/nassh_preferences_editor.js
 [nassh_relay_corp.js]: ../js/nassh_relay_corp.js
+[nassh_relay_corpv4.js]: ../js/nassh_relay_corpv4.js
+[nassh_relay_sshfe.js]: ../js/nassh_relay_sshfe.js
 [nassh_sftp_client.js]: ../js/nassh_sftp_client.js
 [nassh_sftp_fsp.js]: ../js/nassh_sftp_fsp.js
 [nassh_sftp_packet.js]: ../js/nassh_sftp_packet.js
@@ -565,6 +575,8 @@ Here's a random list of documents which would be useful to people.
 [nassh_sftp_status.js]: ../js/nassh_sftp_status.js
 [nassh_stream_relay_corp.js]: ../js/nassh_stream_relay_corp.js
 [nassh_stream.js]: ../js/nassh_stream.js
+[nassh_stream_relay_corpv4.js]: ../js/nassh_stream_relay_corpv4.js
+[nassh_stream_relay_sshfe.js]: ../js/nassh_stream_relay_sshfe.js
 [nassh_stream_set.js]: ../js/nassh_stream_set.js
 [nassh_stream_sftp.js]: ../js/nassh_stream_sftp.js
 [nassh_stream_sshagent.js]: ../js/nassh_stream_sshagent.js
@@ -576,7 +588,8 @@ Here's a random list of documents which would be useful to people.
 [FAQ]: FAQ.md
 
 [copy-data]: https://tools.ietf.org/html/draft-ietf-secsh-filexfer-extensions-00#section-7
-[Corp Relay: relay-protocol.md#corp-relay
+[Corp Relay]: relay-protocol.md#corp-relay
+[chrome.sockets]: https://developer.chrome.com/apps/manifest/sockets
 [crosh]: chromeos-crosh.md
 [gnubbyd]: https://chrome.google.com/webstore/detail/beknehfpfkghjoafdifaflglpjkojoco
 [NaCl]: https://developer.chrome.com/native-client

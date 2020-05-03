@@ -107,11 +107,12 @@ The [query string] settings:
     `version=2`.  See the [method field section](#corp-relay-method) below for
     more details.
 
-It responds with an eventual redirect to `chrome://EXT_ID/PATH`.
+It responds with an eventual redirect to `chrome-extension://EXT_ID/PATH`.
 The server might trigger intermediate redirects for its own purposes.
 The exact redirect method might be [HTTP 302], or an [HTML meta refresh], or a
 JavaScript redirect using a `<script>` tag.
-The client only cares about the eventual redirect to `chrome://EXT_ID/PATH`.
+The client only cares about the eventual redirect to
+`chrome-extension://EXT_ID/PATH`.
 
 The response format is determined by the `version` and `method` settings.
 
@@ -142,10 +143,10 @@ It may be `direct` or `js-redirect`.
 
 The `direct` method will return a JSON response with an [XSSI header].
 The client is responsible for parsing that response and operating on it (e.g.
-redirecting itself to `chrome://EXT_ID/PATH`).
+redirecting itself to `chrome-extension://EXT_ID/PATH`).
 
 The `js-redirect` method will generate a HTML document with a `<script>` tag to
-redirect to the `chrome://EXT_ID/PATH` path.
+redirect to the `chrome-extension://EXT_ID/PATH` path.
 The JSON response is [base64url] encoded in the [URI fragment].
 
 Secure Shell only supports `js-redirect` currently.
@@ -317,7 +318,8 @@ The selling points for this protocol over the older [Corp Relay]:
 
 ### Protocol Overview
 
-The initial cookie server lookup and `/cookie` API is the same as [Corp Relay].
+The initial cookie server lookup and `/cookie` API is the same as [Corp Relay],
+using version 2 of the [/cookie] protocol.
 What's different is the relay server protocol.
 
 The API endpoints have been chosen such that they can be implemented by the same
@@ -326,7 +328,7 @@ service as the older [Corp Relay].
 *  `/v4/connect?host=HOST&port=PORT`
 *  `/v4/reconnect?sid=SID&ack=ACK`
 
-### /v4/connect Protocol
+### /v4/connect Protocol {#corp-relay-v4-connect}
 
 Using [WebSockets], make one connection to `/connect` to the
 `RELAY_PROTOCOL://RELAY_HOST:RELAY_PORT` host to create a bidirectional socket.
@@ -346,7 +348,7 @@ Once connected, the protocol is the same as `/v4/connect`.
 
 The fields specified in the [query string]:
 
-*   `sid=SESSION_ID`: The session id returned from the [/proxy] call.
+*   `sid=SESSION_ID`: The session id returned from the [/v4/connect] call.
 *   `ack=READ_ACK`: The last read ack the client received.
 
 The `SESSION_ID` allows the relay server to validate the connection.
@@ -461,6 +463,7 @@ TODO
 [/proxy]: #corp-relay-proxy
 [/read]: #corp-relay-read
 [/write]: #corp-relay-write
+[/v4/connect]: #corp-relay-v4-connect
 
 [base64url]: https://en.wikipedia.org/wiki/Base64#URL_applications
 [big endian]: https://en.wikipedia.org/wiki/Endianness
@@ -480,7 +483,9 @@ TODO
 
 [FAQ]: ./FAQ.md
 [nassh_relay_corp.js]: ../js/nassh_relay_corp.js
+[nassh_relay_corpv4.js]: ../js/nassh_relay_corpv4.js
 [nassh_relay_sshfe.js]: ../js/nassh_relay_sshfe.js
 [nassh_stream_relay_corp.js]: ../js/nassh_stream_relay_corp.js
+[nassh_stream_relay_corpv4.js]: ../js/nassh_stream_relay_corpv4.js
 [nassh_stream_relay_sshfe.js]: ../js/nassh_stream_relay_sshfe.js
 [Options]: ./options.md

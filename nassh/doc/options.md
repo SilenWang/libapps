@@ -20,7 +20,7 @@ are extensions designed by Google rather than IETF standards.
 Do not confuse them with e-mail addresses.
 
 The default value is `corp-relay@google.com`.
-You can also specify `ssh-fe@google.com`.
+You can also specify `ssh-fe@google.com` or `corp-relay-v4@google.com`.
 
 ## `--proxy-host=<host>`
 
@@ -39,17 +39,25 @@ This is not the same username used to connect to the ssh server.
 Not all relay servers need or use this setting.
 If not specified, it will default to the ssh server username.
 
-## `--use-ssl=<bool>`
+## `--use-ssl`
 
-Whether to use HTTPS (the default) or HTTP when communicating with the relay
-server.
+Use HTTPS instead of HTTP (the default) when communicating with the relay
+server. If using WebSockets, use WSS instead of WS (the default).
 
-Even if you use HTTP, the actual ssh session will still be encrypted.
+Even if you use HTTP or WS, the actual ssh session will still be encrypted.
 
 ## `--use-xhr`
 
 Use XML HTTP requests (XHR) when communicating with the relay server instead of
 WebSockets.  Use of this depends on your relay server implementation.
+
+## `--relay-protocol=<version>`
+
+The version of the relay protocol to use when communicating with the relay
+server. Use of this depends on your relay server implementation.
+
+When using the `corp-relay@google.com` mode, specify `v2` to use version 2 of
+the /cookie protocol, rather than version 1 (the default).
 
 ## `--report-ack-latency`
 
