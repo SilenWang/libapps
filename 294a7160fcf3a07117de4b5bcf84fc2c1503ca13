@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d75646b_46e88f17",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-05-05T06:54:03Z",
+      "side": 1,
+      "message": "Semantically, this does not belong to the category selector. What about this:\n\n        \u003cdiv id\u003d\"left-panel\"\u003e                                                                                                                                                                      \n          \u003ch1\u003e${msg(\u0027PREFERENCES_HEADER_TERMINAL\u0027)}\u003c/h1\u003e                                                                                                                                           \n          \u003cterminal-settings-category-selector                                                                                                                                                     \n              @category-change\u003d\"${this.onCategoryChange_}\"\u003e                                                                                                                                        \n            \u003c!-- ... --\u003e                                                                                                                                                                           \n          \u003c/terminal-settings-category-selector\u003e                                                                                                                                                   \n        \u003c/div\u003e\n\nYou will also need to change css item `terminal-settings-category-selector` to `#left-panel`. And you don\u0027t need the change in the js file",
+      "range": {
+        "startLine": 198,
+        "startChar": 10,
+        "endLine": 198,
+        "endChar": 56
+      },
+      "revId": "294a7160fcf3a07117de4b5bcf84fc2c1503ca13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
