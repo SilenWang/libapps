@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e9126a6_29b014b6",
+        "filename": "terminal/html/terminal_settings.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-05-05T06:43:18Z",
+      "side": 1,
+      "message": "Maybe put it right after \u003cmeta\u003e?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 22
+      },
+      "revId": "b964c42dd9b5646878b175556325c341af7190bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
