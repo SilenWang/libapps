@@ -65,7 +65,8 @@ export class TerminalSettingsCategorySelectorElement extends LitElement {
   connectedCallback() {
     super.connectedCallback();
 
-    this.activate_(lib.notNull(this.firstElementChild));
+    this.activate_(lib.notNull(
+        this.querySelector('terminal-settings-category-option')));
     this.addEventListener('click', this.onClick_);
     this.addEventListener('keydown', this.onKeyDown_);
   }

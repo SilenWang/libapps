@@ -82,6 +82,12 @@ export class TerminalSettingsApp extends LitElement {
         top: 0;
       }
 
+      h1 {
+        font-size: 16px;
+        font-weight: 500;
+        padding-left: 24px;
+      }
+
       h4 {
         color: #212121;
         font-weight: 400;
@@ -189,6 +195,7 @@ export class TerminalSettingsApp extends LitElement {
     return html`
         <terminal-settings-category-selector
             @category-change="${this.onCategoryChange_}">
+          <h1>${msg('PREFERENCES_HEADER_TERMINAL')}</h1>
           <terminal-settings-category-option role="link" for="appearance">
             <h2 slot="title">${msg('TERMINAL_TITLE_PREF_APPEARANCE')}</h2>
           </terminal-settings-category-option>
