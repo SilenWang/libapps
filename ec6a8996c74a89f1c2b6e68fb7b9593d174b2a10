@@ -34,6 +34,24 @@
       "revId": "ec6a8996c74a89f1c2b6e68fb7b9593d174b2a10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66ed3f07_20e55fa4",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-05-06T04:03:20Z",
+      "side": 1,
+      "message": "I think it actually should be in terminal_main.js. I put it in terminal_common.js instead to allow tests to import and test it.",
+      "parentUuid": "64a2426a_cb35e87c",
+      "revId": "ec6a8996c74a89f1c2b6e68fb7b9593d174b2a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
