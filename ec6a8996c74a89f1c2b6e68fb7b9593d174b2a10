@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d10d209d_5ab8b6f9",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-06T03:04:42Z",
+      "side": 1,
+      "message": "This function should probably be in terminal.js rather than terminal_common.js",
+      "revId": "ec6a8996c74a89f1c2b6e68fb7b9593d174b2a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
