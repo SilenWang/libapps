@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ecfc80f_283d8406",
+        "filename": "nassh/doc/options.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-06T02:09:44Z",
+      "side": 0,
+      "message": "here too we can add `--no-use-xhr` so it\u0027s clearer",
+      "revId": "4605862ecdb12baf99694ccf18fa4273587ee5c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

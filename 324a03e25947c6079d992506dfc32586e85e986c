@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f61ab65d_9da81c12",
+        "filename": "nassh/doc/FAQ.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-06T02:09:44Z",
+      "side": 1,
+      "message": "\"cipher\" is what the manpages say, but ftr, \"ciphers\" works too:\n\n        case \u0027Q\u0027:\n            cp \u003d NULL;\n            if (strcmp(optarg, \"cipher\") \u003d\u003d 0 ||\n                strcasecmp(optarg, \"Ciphers\") \u003d\u003d 0)\n                cp \u003d cipher_alg_list(\u0027\\n\u0027, 0);",
+      "revId": "324a03e25947c6079d992506dfc32586e85e986c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d4b02c8_ebef81d4",
+        "filename": "nassh/doc/FAQ.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-06T02:09:44Z",
+      "side": 1,
+      "message": "we\u0027ve been putting two blank lines before each question",
+      "revId": "324a03e25947c6079d992506dfc32586e85e986c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fea3dda_03158111",
+        "filename": "nassh/doc/hack.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-06T02:09:44Z",
+      "side": 1,
+      "message": "we link [Corp Relay] above to the relay doc ... we should do the same here for [SSH Relay v4] and below with [SSH-FE]",
+      "range": {
+        "startLine": 286,
+        "startChar": 4,
+        "endLine": 286,
+        "endChar": 25
+      },
+      "revId": "324a03e25947c6079d992506dfc32586e85e986c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31514a9b_c7bed1d7",
+        "filename": "nassh/doc/hack.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-06T02:09:44Z",
+      "side": 1,
+      "message": "period at the end",
+      "revId": "324a03e25947c6079d992506dfc32586e85e986c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "398f98fd_b076561e",
+        "filename": "nassh/doc/hack.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-06T02:09:44Z",
+      "side": 1,
+      "message": "period at the end",
+      "revId": "324a03e25947c6079d992506dfc32586e85e986c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ad92adf_db19a749",
+        "filename": "nassh/doc/hack.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-06T02:09:44Z",
+      "side": 1,
+      "message": "we link [Corp Relay] above to the relay doc ... we should do the same here for [SSH Relay v4] and below with [SSH-FE]",
+      "revId": "324a03e25947c6079d992506dfc32586e85e986c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dd1ba31_de88259c",
+        "filename": "nassh/doc/options.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-06T02:09:44Z",
+      "side": 1,
+      "message": "how about we replace this with a ref to relay-protocol.md",
+      "revId": "324a03e25947c6079d992506dfc32586e85e986c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "777530b3_fc196d1c",
+        "filename": "nassh/doc/options.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-06T02:09:44Z",
+      "side": 1,
+      "message": "how about:\n\n ## `--use-ssl` \u0026 `--no-use-ssl`",
+      "revId": "324a03e25947c6079d992506dfc32586e85e986c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d866627_30cba8d1",
+        "filename": "nassh/doc/options.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-06T02:09:44Z",
+      "side": 1,
+      "message": "i would omit this.  lets keep it in relay-protocol.md so we don\u0027t duplicate.",
+      "revId": "324a03e25947c6079d992506dfc32586e85e986c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
