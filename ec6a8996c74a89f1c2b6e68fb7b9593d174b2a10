@@ -16,6 +16,24 @@
       "revId": "ec6a8996c74a89f1c2b6e68fb7b9593d174b2a10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64a2426a_cb35e87c",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-06T03:51:58Z",
+      "side": 1,
+      "message": "And another idea that just came to me is that you could override hterm.Terminal.prototype.setWindowTitle to intercept changes to the title.\n\nBut this approach is also fine.",
+      "parentUuid": "d10d209d_5ab8b6f9",
+      "revId": "ec6a8996c74a89f1c2b6e68fb7b9593d174b2a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
