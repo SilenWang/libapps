@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f8e445b_27e28eca",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-07T03:24:57Z",
+      "side": 1,
+      "message": "missing ;",
+      "revId": "2f3ea8d369b1e1d9c819a5a17c51b8ee15447e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
