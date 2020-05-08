@@ -239,6 +239,21 @@ lib.f.getOs = function() {
 };
 
 /**
+ * Get the current Chrome version.
+ *
+ * @return {?string} The version if we're running on Chrome, else null.
+ */
+lib.f.getChromeVersion = function() {
+  if (window.navigator && navigator.userAgent) {
+    const ary = navigator.userAgent.match(/\sChrome\/(\S+)/);
+    if (ary) {
+      return ary[1];
+    }
+  }
+  return null;
+};
+
+/**
  * Get the current Chrome milestone version.
  *
  * @return {number} The milestone number if we're running on Chrome, else NaN.
