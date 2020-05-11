@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07b226b6_695f9260",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 3253,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-11T06:21:41Z",
+      "side": 1,
+      "message": "what is \"500\" supposed to be ?",
+      "range": {
+        "startLine": 3253,
+        "startChar": 15,
+        "endLine": 3253,
+        "endChar": 18
+      },
+      "revId": "3391ad29c9f29109fa0df33b9e19baf52cf323f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac4dd00c_1a31561f",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 3255,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-11T06:21:41Z",
+      "side": 1,
+      "message": "the reason we used relative sizes is so they scale properly.  hardcoded pixels do not scale.  basically these only work for the small range of default settings and not past that.\n\nsame goes for hardcoding the font-size to 13px.",
+      "revId": "3391ad29c9f29109fa0df33b9e19baf52cf323f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
