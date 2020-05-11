@@ -3252,10 +3252,10 @@ hterm.Terminal.prototype.showOverlay = function(msg, timeout = 1500) {
 
     this.overlayNode_ = this.document_.createElement('div');
     this.overlayNode_.style.cssText = (
-        'border-radius: 15px;' +
-        'font-size: xx-large;' +
+        'border-radius: 12px;' +
+        'font: 500 13px "Noto Sans", sans-serif;' +
         'opacity: 0.75;' +
-        'padding: 0.2em 0.5em 0.2em 0.5em;' +
+        'padding: 12px 24px;' +
         'position: absolute;' +
         '-webkit-user-select: none;' +
         '-webkit-transition: opacity 180ms ease-in;' +
@@ -3270,7 +3270,6 @@ hterm.Terminal.prototype.showOverlay = function(msg, timeout = 1500) {
 
   this.overlayNode_.style.color = this.prefs_.get('background-color');
   this.overlayNode_.style.backgroundColor = this.prefs_.get('foreground-color');
-  this.overlayNode_.style.fontFamily = this.prefs_.get('font-family');
 
   this.overlayNode_.textContent = msg;
   this.overlayNode_.style.opacity = '0.75';
@@ -3687,7 +3686,7 @@ hterm.Terminal.prototype.copySelectionToClipboard = function() {
  */
 hterm.Terminal.prototype.overlaySize = function() {
   if (this.prefs_.get('enable-resize-status')) {
-    this.showOverlay(this.screenSize.width + 'x' + this.screenSize.height);
+    this.showOverlay(this.screenSize.width + ' x ' + this.screenSize.height);
   }
 };
 
