@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7119b9a5_0eacf0e0",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-05-11T06:37:52Z",
+      "side": 1,
+      "message": "I think we have this callback because the api \"returns\" an empty value when it is done. But this seems useless. Can we make the api not returning anything?",
+      "range": {
+        "startLine": 53,
+        "startChar": 41,
+        "endLine": 53,
+        "endChar": 49
+      },
+      "revId": "22da1baff256c0f81ba167b6101f381ecb2d767a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
