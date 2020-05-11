@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "26f5b482_9910c882",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 3253,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-05-11T23:50:05Z",
+      "side": 1,
+      "message": "Medium is not a valid css value. Also see the mapping at https://developer.mozilla.org/en-US/docs/Web/CSS/font-weight#Common_weight_name_mapping\n\nI think maybe having a separate \u0027font-weight\u0027 item would be cleaner, but google css guide says using shorthand if possible.",
+      "parentUuid": "6565bdfc_1974050c",
+      "range": {
+        "startLine": 3253,
+        "startChar": 15,
+        "endLine": 3253,
+        "endChar": 18
+      },
+      "revId": "3391ad29c9f29109fa0df33b9e19baf52cf323f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac4dd00c_1a31561f",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 4
