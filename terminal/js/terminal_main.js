@@ -48,6 +48,10 @@ window.addEventListener('DOMContentLoaded', () => {
       element.setAttribute('slot', event.detail.slot);
       event.target.appendChild(element);
       window.term_ = terminal.init(element);
+
+      window.term_.getPrefs().addObserver('font-size', (size) => {
+        element.style.fontSize = `${size}px`;
+      });
     });
     customElements.define(Manager.is, Manager);
   });
