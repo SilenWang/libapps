@@ -95,7 +95,9 @@ export function definePrefs(prefs) {
   prefs.definePreference('background-size', DEFAULT_BACKGROUND_SIZE);
   prefs.definePreference('cursor-color', DEFAULT_CURSOR_COLOR);
   prefs.definePreference('color-palette-overrides', DEFAULT_ANSI_COLORS);
+  prefs.definePreference('enable-resize-status', true);
   prefs.definePreference('font-size', DEFAULT_FONT_SIZE);
+  prefs.definePreference('font-family', fontFamilyToCSS(DEFAULT_FONT_FAMILY));
   prefs.definePreference('foreground-color', DEFAULT_FOREGROUND_COLOR);
   prefs.definePreference('pass-ctrl-tab', true);
   prefs.definePreference('screen-padding-size', DEFAULT_SCREEN_PADDING_SIZE);
