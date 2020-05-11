@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6565bdfc_1974050c",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 3253,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-11T16:59:16Z",
+      "side": 1,
+      "message": "use keywords like \"medium\" instead.  500 looks like a typo.",
+      "parentUuid": "efc00665_2b01de5f",
+      "range": {
+        "startLine": 3253,
+        "startChar": 15,
+        "endLine": 3253,
+        "endChar": 18
+      },
+      "revId": "3391ad29c9f29109fa0df33b9e19baf52cf323f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac4dd00c_1a31561f",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 4
