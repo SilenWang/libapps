@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e706c058_59604033",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 3689,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-11T04:48:14Z",
+      "side": 1,
+      "message": "use backticks: `${} x ${}`",
+      "range": {
+        "startLine": 3689,
+        "startChar": 21,
+        "endLine": 3689,
+        "endChar": 75
+      },
+      "revId": "3566a847ab8c183a4f9959ac9ab733e305325665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
