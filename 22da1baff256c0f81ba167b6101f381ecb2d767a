@@ -22,6 +22,30 @@
       "revId": "22da1baff256c0f81ba167b6101f381ecb2d767a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2d00cb4_d0692898",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-11T07:22:35Z",
+      "side": 1,
+      "message": "I agree, it is a bit useless, but I decided to include it since it is a common idiom and it is a bit easier to put it now, and then add params into the function than to not have a function at all and have to add it in future.",
+      "parentUuid": "7119b9a5_0eacf0e0",
+      "range": {
+        "startLine": 53,
+        "startChar": 41,
+        "endLine": 53,
+        "endChar": 49
+      },
+      "revId": "22da1baff256c0f81ba167b6101f381ecb2d767a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
