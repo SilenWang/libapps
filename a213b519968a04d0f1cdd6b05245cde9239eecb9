@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "10a4f2ae_273b280e",
+        "filename": "libdot/js/lib_f.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-12T05:54:02Z",
+      "side": 1,
+      "message": "OK, I\u0027m happy to leave that top line out for now.  We can add more in if needed.",
+      "parentUuid": "9b7364b2_8689bc57",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 37
+      },
+      "revId": "a213b519968a04d0f1cdd6b05245cde9239eecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c921672_74a98a84",
         "filename": "nassh/_locales/en/messages.json",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d932bde2_421ba7e7",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-12T05:54:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2c921672_74a98a84",
+      "range": {
+        "startLine": 1993,
+        "startChar": 46,
+        "endLine": 1993,
+        "endChar": 51
+      },
+      "revId": "a213b519968a04d0f1cdd6b05245cde9239eecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49c60724_178ffac0",
         "filename": "terminal/js/terminal_settings_app.js",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "a213b519968a04d0f1cdd6b05245cde9239eecb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdd5a277_e02333ed",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-12T05:54:02Z",
+      "side": 1,
+      "message": "I agree that I prefer the look without this.",
+      "parentUuid": "49c60724_178ffac0",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 7
+      },
+      "revId": "a213b519968a04d0f1cdd6b05245cde9239eecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
