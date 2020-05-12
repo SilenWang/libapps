@@ -1681,7 +1681,7 @@
 	},
 	"NOTIFY_COPY": {
 		"description": "Short status message displayed in a terminal overlay when text is automatically copied to the clipboard.",
-		"message": "Selection Copied"
+		"message": "Copied"
 	},
 	"OK_BUTTON_LABEL": {
 		"description": "The label for the OK button in dialogs when confirming user input. It will be shown along with a 'Cancel' button.",
