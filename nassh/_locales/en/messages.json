@@ -513,6 +513,14 @@
 		"description": "Label text shown for the 'screen-padding-size' preference.",
 		"message": "Screen padding size"
 	},
+	"HTERM_NAME_PREF_SCREEN_BORDER_SIZE": {
+		"description": "Label text shown for the 'screen-border-size' preference.",
+		"message": "Screen border size"
+	},
+	"HTERM_NAME_PREF_SCREEN_BORDER_COLOR": {
+		"description": "Label text shown for the 'screen-border-color' preference.",
+		"message": "Screen border color"
+	},
 	"HTERM_NAME_PREF_SCROLLBAR_VISIBLE": {
 		"description": "Label text shown for the 'scrollbar-visible' preference. This is a short description for controlling whether the scrollbar is always shown, or only shown on demand.",
 		"message": "Scrollbar visibility"
@@ -809,6 +817,15 @@
 		"description": "Help text shown for the 'padding-size' preference.",
 		"message": "The padding size in pixels around the border of the terminal screen.\n\nThis controls the size of the border around the terminal screen so the user can add some visible padding to the edges of the screen."
 	},
+    "HTERM_NAME_PREF_SCREEN_BORDER_SIZE": {
+		"description": "Help text shown for the 'screen-border-size' preference.",
+		"message": "The border size in pixels around the terminal screen.\n`\nThis controls the size of the border around the terminal screen to create a visible line at the edges of the screen.",
+	},
+	"HTERM_NAME_PREF_SCREEN_BORDER_COLOR": {
+		"description": "Help text shown for the 'screen-border-color' preference.",
+		"message": "The color for the border around the terminal screen.\n\nThis controls the color of the border around the terminal screen to create a visible line at the edges of the screen.",
+	},
+
 	"HTERM_PREF_SCROLLBAR_VISIBLE": {
 		"description": "Help text shown for the 'scrollbar-visible' preference.",
 		"message": "The vertical scrollbar mode."
