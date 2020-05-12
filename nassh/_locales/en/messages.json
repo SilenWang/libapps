@@ -819,11 +819,11 @@
 	},
     "HTERM_NAME_PREF_SCREEN_BORDER_SIZE": {
 		"description": "Help text shown for the 'screen-border-size' preference.",
-		"message": "The border size in pixels around the terminal screen.\n`\nThis controls the size of the border around the terminal screen to create a visible line at the edges of the screen.",
+		"message": "The border size in pixels around the terminal screen.\n`\nThis controls the size of the border around the terminal screen to create a visible line at the edges of the screen."
 	},
 	"HTERM_NAME_PREF_SCREEN_BORDER_COLOR": {
 		"description": "Help text shown for the 'screen-border-color' preference.",
-		"message": "The color for the border around the terminal screen.\n\nThis controls the color of the border around the terminal screen to create a visible line at the edges of the screen.",
+		"message": "The color for the border around the terminal screen.\n\nThis controls the color of the border around the terminal screen to create a visible line at the edges of the screen."
 	},
 
 	"HTERM_PREF_SCROLLBAR_VISIBLE": {
