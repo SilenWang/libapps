@@ -126,6 +126,9 @@ hterm.Terminal = function(profileId) {
   // The context menu object.
   this.contextMenu = new hterm.ContextMenu();
 
+  // The root window border size
+  this.termBorderSize_ = 0;
+
   // All terminal bell notifications that have been generated (not necessarily
   // shown).
   this.bellNotificationList_ = [];
@@ -600,6 +603,19 @@ hterm.Terminal.prototype.setProfile = function(
         return;
       }
       terminal.setScreenPaddingSize(v);
+    },
+
+    'screen-border-size': function(v) {
+      v = parseInt(v, 10);
+      if (isNaN(v) || v < 0) {
+        console.error(`Invalid screen border size: ${v}`);
+        return;
+      }
+      terminal.setScreenBorderSize(v);
+    },
+
+    'screen-border-color': function(v) {
+      terminal.setScreenBorderColor(v);
     },
 
     'scroll-on-keystroke': function(v) {
@@ -1178,6 +1194,35 @@ hterm.Terminal.prototype.setScreenPaddingSize = function(size) {
 };
 
 /**
+ * Set the screen border size in pixels.
+ *
+ * @param {number} size
+ */
+hterm.Terminal.prototype.setScreenBorderSize = function(size) {
+  this.setCssVar('screen-border-size', `${size}px`);
+  this.termBorderSize_ = size
+};
+
+/**
+ * Set the screen border color.
+ *
+ * @param {string} color in CSS format
+ */
+hterm.Terminal.prototype.setScreenBorderColor = function(color) {
+  this.setCssVar('screen-border-color', `${color}`);
+};
+
+/**
+ * Get the total padding needed for the hterm.
+ *
+ * The total padding for hterm is the border size + the screen padding.
+ * Note that the scrollPort only needs to consider the screen padding.
+ */
+hterm.Terminal.prototype.getTotalPadding = function() {
+  return this.termBorderSize_ + this.scrollPort_.screenPaddingSize
+}
+
+/**
  * Set the width of the terminal, resizing the UI to match.
  *
  * @param {?number} columnCount
@@ -1189,11 +1234,11 @@ hterm.Terminal.prototype.setWidth = function(columnCount) {
   }
 
   const rightPadding = Math.max(
-      this.scrollPort_.screenPaddingSize,
+      this.getTotalPadding(),
       this.scrollPort_.currentScrollbarWidthPx);
   this.div_.style.width = Math.ceil(
       this.scrollPort_.characterSize.width * columnCount +
-      this.scrollPort_.screenPaddingSize + rightPadding) + 'px';
+      this.getTotalPadding() + rightPadding) + 'px';
   this.realizeSize_(columnCount, this.screenSize.height);
   this.scheduleSyncCursorPosition_();
 };
@@ -1210,7 +1255,7 @@ hterm.Terminal.prototype.setHeight = function(rowCount) {
   }
 
   this.div_.style.height = this.scrollPort_.characterSize.height * rowCount +
-                           (2 * this.scrollPort_.screenPaddingSize) + 'px';
+                           (2 * this.getTotalPadding()) + 'px';
   this.realizeSize_(this.screenSize.width, rowCount);
   this.scheduleSyncCursorPosition_();
 };
@@ -1738,6 +1783,8 @@ menuitem:hover {
 ${lib.colors.stockColorPalette.map((c, i) => `
   --hterm-color-${i}: ${lib.colors.crackRGB(c).slice(0, 3).join(',')};
 `).join('')}
+
+  border: var(--hterm-screen-border-size) solid var(--hterm-screen-border-color);
 }
 .uri-node:hover {
   text-decoration: underline;
@@ -1766,9 +1813,9 @@ ${lib.colors.stockColorPalette.map((c, i) => `
   this.cursorNode_.className = 'cursor-node';
   this.cursorNode_.style.cssText = `
 position: absolute;
-left: calc(var(--hterm-screen-padding-size) +
+left: calc(var(--hterm-screen-padding-size) + var(--hterm-screen-border-size) +
     var(--hterm-charsize-width) * var(--hterm-cursor-offset-col));
-top: calc(var(--hterm-screen-padding-size) +
+top: calc(var(--hterm-screen-padding-size) + var(--hterm-screen-border-size) +
     var(--hterm-charsize-height) * var(--hterm-cursor-offset-row));
 display: ${this.options_.cursorVisible ? '' : 'none'};
 width: var(--hterm-charsize-width);
@@ -3820,7 +3867,7 @@ hterm.Terminal.prototype.onMouse_ = function(e) {
   }
 
   // One based row/column stored on the mouse event.
-  const padding = this.scrollPort_.screenPaddingSize;
+  const padding = this.getTotalPadding();
   e.terminalRow = Math.floor(
       (e.clientY - this.scrollPort_.visibleRowTopMargin - padding) /
       this.scrollPort_.characterSize.height) + 1;
