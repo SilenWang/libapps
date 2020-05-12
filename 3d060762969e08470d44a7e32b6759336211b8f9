@@ -52,6 +52,24 @@
       "revId": "3d060762969e08470d44a7e32b6759336211b8f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d6ed396_9e88f4c9",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 3382,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-12T08:08:26Z",
+      "side": 1,
+      "message": "the reason for this is to make sure that all localized messages hterm uses are namespaced and to guarantee there are no conflicts with other projects.  otherwise people using hterm \u0026 localized output need to review every message hterm loads to see if it starts clashing with their own registered values.\n\nsince you\u0027re changing the message, it\u0027s going to need to be retranslated anyways, so giving it a new msgid at the same time should be fine.",
+      "parentUuid": "fcb7ce67_8df7b7c8",
+      "revId": "3d060762969e08470d44a7e32b6759336211b8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

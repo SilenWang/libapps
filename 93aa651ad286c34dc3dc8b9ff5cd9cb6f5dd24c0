@@ -22,6 +22,30 @@
       "revId": "93aa651ad286c34dc3dc8b9ff5cd9cb6f5dd24c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "819157f0_75c4f8fe",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-12T08:08:26Z",
+      "side": 0,
+      "message": "this is fine\n\nif you\u0027re worried about providing an API for embeders to override, you\u0027d want to pull out the notification body of copyStringToClipboard into a new helper like hterm.Terminal.prototype.showClipboardNotice.",
+      "parentUuid": "d8fab14e_9ba6f511",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "93aa651ad286c34dc3dc8b9ff5cd9cb6f5dd24c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
