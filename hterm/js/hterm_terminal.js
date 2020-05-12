@@ -602,6 +602,19 @@ hterm.Terminal.prototype.setProfile = function(
       terminal.setScreenPaddingSize(v);
     },
 
+    'screen-border-size': function(v) {
+      v = parseInt(v, 10);
+      if (isNaN(v) || v < 0) {
+        console.error(`Invalid screen border size: ${v}`);
+        return;
+      }
+      terminal.setScreenBorderSize(v);
+    },
+
+    'screen-border-color': function(v) {
+      terminal.setScreenBorderColor(v);
+    },
+
     'scroll-on-keystroke': function(v) {
       terminal.scrollOnKeystroke_ = v;
     },
@@ -1178,6 +1191,24 @@ hterm.Terminal.prototype.setScreenPaddingSize = function(size) {
 };
 
 /**
+ * Set the screen border size in pixels.
+ *
+ * @param {number} size
+ */
+hterm.Terminal.prototype.setScreenBorderSize = function(size) {
+  this.setCssVar('screen-border-size', `${size}px`);
+};
+
+/**
+ * Set the screen border color.
+ *
+ * @param {string} color
+ */
+hterm.Terminal.prototype.setScreenBorderColor = function(color) {
+  this.setCssVar('screen-border-color', `${color}`);
+};
+
+/**
  * Set the width of the terminal, resizing the UI to match.
  *
  * @param {?number} columnCount
@@ -1738,6 +1769,8 @@ menuitem:hover {
 ${lib.colors.stockColorPalette.map((c, i) => `
   --hterm-color-${i}: ${lib.colors.crackRGB(c).slice(0, 3).join(',')};
 `).join('')}
+
+  border: var(--hterm-screen-border-size) solid var(--hterm-screen-border-color);
 }
 .uri-node:hover {
   text-decoration: underline;

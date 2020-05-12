@@ -513,6 +513,10 @@
 		"description": "Label text shown for the 'screen-padding-size' preference.",
 		"message": "Screen padding size"
 	},
+	"HTERM_NAME_PREF_SCREEN_BORDER_SIZE": {
+		"description": "Label text shown for the 'screen-border-size' preference.",
+		"message": "Screen border size"
+	},
 	"HTERM_NAME_PREF_SCROLLBAR_VISIBLE": {
 		"description": "Label text shown for the 'scrollbar-visible' preference. This is a short description for controlling whether the scrollbar is always shown, or only shown on demand.",
 		"message": "Scrollbar visibility"
