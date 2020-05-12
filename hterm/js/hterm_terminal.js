@@ -602,6 +602,19 @@ hterm.Terminal.prototype.setProfile = function(
       terminal.setScreenPaddingSize(v);
     },
 
+    'screen-border-size': function(v) {
+      v = parseInt(v, 10);
+      if (isNaN(v) || v < 0) {
+        console.error(`Invalid screen border size: ${v}`);
+        return;
+      }
+      terminal.setScreenBorderSize(v);
+    },
+
+    'screen-border-color': function(v) {
+      terminal.div_.style.borderColor = v;
+    },
+
     'scroll-on-keystroke': function(v) {
       terminal.scrollOnKeystroke_ = v;
     },
@@ -1178,6 +1191,16 @@ hterm.Terminal.prototype.setScreenPaddingSize = function(size) {
 };
 
 /**
+ * Set the screen border size in pixels.
+ *
+ * @param {number} size
+ */
+hterm.Terminal.prototype.setScreenBorderSize = function(size) {
+  this.div_.style.borderWidth = `${size}px`;
+  this.scrollPort_.resize();
+};
+
+/**
  * Set the width of the terminal, resizing the UI to match.
  *
  * @param {?number} columnCount
@@ -1629,6 +1652,9 @@ hterm.Terminal.prototype.decorate = function(div) {
   }
 
   this.div_ = div;
+  this.div_.style.borderStyle = 'solid';
+  this.div_.style.borderWidth = 0;
+  this.div_.style.boxSizing = 'border-box';
 
   this.accessibilityReader_ = new hterm.AccessibilityReader(div);
 
