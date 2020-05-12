@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "e91c4bb7_accc5ec6",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1773,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-12T21:50:26Z",
+      "side": 1,
+      "message": "I\u0027ve just patched this in and set border to 25, and padding to 25.  I see that besides cursor position, we also need to find a solution for selected rows which are held above or below the fold.  And I didn\u0027t test, but I expect calculations for a11y buttons are also off.\n\nYou can test the a11y buttons on chromeos by turning on chromevox (ctrl+alt+z).  Create a page with scroll `printf \"%d\\n\" {1..300}`, and then use search + up/down to navigate up and down the rows.  When you get to top or bottom rows, a button should appear that you can click (search+space) to scroll a page.",
+      "parentUuid": "2aba2ab8_f778c8a0",
+      "revId": "c44721c1eea0868702561cb9d58e7babb5170c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc487efe_07b341a1",
         "filename": "nassh/_locales/en/messages.json",
         "patchSetId": 3
