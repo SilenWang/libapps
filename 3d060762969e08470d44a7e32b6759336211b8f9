@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7bb8b4c_641fe7b9",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 3382,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-12T02:21:09Z",
+      "side": 1,
+      "message": "There is no need for a fallback message.\n\n  `${svg}\u003cdiv\u003e${hterm.msg(\u0027NOTIFY_COPY\u0027)}\u003c/div\u003e`\n\nI would prefer to split the string where there is whitespace.  I.e. don\u0027t split \u0027viewBox\u0027\n\nDoes it work to do it like:\n\n    this.clipboardNotice_.innerHTML \u003d `\n      \u003csvg xmlns\u003d\"http://www.w3.org/2000/svg\" height\u003d\"24px\"\n          viewBox\u003d\"0 0 24 24\" width\u003d\"24px\" fill\u003d\"${getForegroundColor()}\"\u003e\n        \u003cpath d\u003d\"M0 0h24v24H0V0z\" fill\u003d\"none\"/\u003e\n        \u003cpath d\u003d\"M18 21H4V7H2v14c0 1.1.9 2 2 2h14v-2zm3-4V3c0-1.1-.9-2-2-2H8c-1.1\n            0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2zm-2 0H8V3h11v14z\"/\u003e\n      \u003c/svg\u003e\n      \u003cdiv\u003e${hterm.msg(\u0027NOTIFY_COPY\u0027)}\u003c/div\u003e\n    `;",
+      "revId": "3d060762969e08470d44a7e32b6759336211b8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
