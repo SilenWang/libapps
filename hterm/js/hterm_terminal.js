@@ -3242,6 +3242,20 @@ hterm.Terminal.prototype.showZoomWarning_ = function(state) {
  *     stay up forever (or until the next overlay).
  */
 hterm.Terminal.prototype.showOverlay = function(msg, timeout = 1500) {
+  this.showOverlayWithNode(new Text(msg), timeout);
+};
+
+/**
+ * Show the terminal overlay for a given amount of time.
+ *
+ * The terminal overlay appears in inverse video, centered over the terminal.
+ *
+ * @param {!Node} node The node to display in the overlay.
+ * @param {?number=} timeout The amount of time to wait before fading out
+ *     the overlay.  Defaults to 1.5 seconds.  Pass null to have the overlay
+ *     stay up forever (or until the next overlay).
+ */
+hterm.Terminal.prototype.showOverlayWithNode = function(node, timeout = 1500) {
   if (!this.overlayNode_) {
     if (!this.div_) {
       return;
@@ -3269,7 +3283,8 @@ hterm.Terminal.prototype.showOverlay = function(msg, timeout = 1500) {
   this.overlayNode_.style.backgroundColor = this.prefs_.get('foreground-color');
   this.overlayNode_.style.fontSize = this.prefs_.get('font-size');
 
-  this.overlayNode_.textContent = msg;
+  this.overlayNode_.textContent = '';  // Remove all children first.
+  this.overlayNode_.appendChild(node);
   this.overlayNode_.style.opacity = '0.75';
 
   if (!this.overlayNode_.parentNode) {
@@ -3288,7 +3303,7 @@ hterm.Terminal.prototype.showOverlay = function(msg, timeout = 1500) {
     clearTimeout(this.overlayTimeout_);
   }
 
-  this.accessibilityReader_.assertiveAnnounce(msg);
+  this.accessibilityReader_.assertiveAnnounce(this.overlayNode_.textContent);
 
   if (timeout === null) {
     return;
@@ -3355,7 +3370,18 @@ hterm.Terminal.prototype.paste = function() {
  */
 hterm.Terminal.prototype.copyStringToClipboard = function(str) {
   if (this.prefs_.get('enable-clipboard-notice')) {
-    setTimeout(this.showOverlay.bind(this, hterm.notifyCopyMessage, 500), 200);
+    if (!this.clipboardNotice_) {
+      this.clipboardNotice_ = this.document_.createElement('div');
+      this.clipboardNotice_.style.textAlign = 'center';
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" height="24px" view` +
+          `Box="0 0 24 24" width="24px" fill="#000000"><path d="M0 0h24v24H0V` +
+          `0z" fill="none"/><path d="M18 21H4V7H2v14c0 1.1.9 2 2 2h14v-2zm3-4` +
+          `V3c0-1.1-.9-2-2-2H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9` +
+          ` 2-2zm-2 0H8V3h11v14z"/></svg>`;
+      this.clipboardNotice_.innerHTML =
+          `${svg}<div>${hterm.msg('NOTIFY_COPY', [], 'Copied')}</div>`;
+    }
+    setTimeout(() => this.showOverlayWithNode(this.clipboardNotice_, 500), 200);
   }
 
   hterm.copySelectionToClipboard(this.document_, str);
