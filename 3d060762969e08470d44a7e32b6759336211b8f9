@@ -34,6 +34,24 @@
       "revId": "3d060762969e08470d44a7e32b6759336211b8f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcb7ce67_8df7b7c8",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 3382,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-05-12T04:57:22Z",
+      "side": 1,
+      "message": "It turned out that I actually need to use `hterm.messageManager()`. hterm.msg() prepends \"HTERM_\" to the string id.\n\nsvg fill color changed to \"currentColor\" to inherit parent\u0027s \"color\".",
+      "parentUuid": "428b0660_faaba557",
+      "revId": "3d060762969e08470d44a7e32b6759336211b8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
