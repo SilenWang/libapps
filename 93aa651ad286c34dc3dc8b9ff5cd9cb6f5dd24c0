@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8fab14e_9ba6f511",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-05-12T02:00:39Z",
+      "side": 0,
+      "message": "@vapier: I removed this because nassh/hterm/terminal can just use the same notification, and also because we cannot use localized string here. Let me know if you think we should keep this.",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "93aa651ad286c34dc3dc8b9ff5cd9cb6f5dd24c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
