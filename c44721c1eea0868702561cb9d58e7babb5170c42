@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c880bc9e_a79758c0",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1420834
+      },
+      "writtenOn": "2020-05-12T23:55:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c08edc8_7d5a5c98",
+      "revId": "c44721c1eea0868702561cb9d58e7babb5170c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2aba2ab8_f778c8a0",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 3
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "df2c36be_1dc5aa53",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1773,
+      "author": {
+        "id": 1420834
+      },
+      "writtenOn": "2020-05-12T23:55:31Z",
+      "side": 1,
+      "message": "Sorry, operator error when cleaning up this CL, I got to the wrong conclusion.\nI recovered that code, but I can\u0027t get the a11y buttons to show up, even with padding \u003d 0 and border \u003d 0.  Any idea?",
+      "parentUuid": "e91c4bb7_accc5ec6",
+      "revId": "c44721c1eea0868702561cb9d58e7babb5170c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc487efe_07b341a1",
         "filename": "nassh/_locales/en/messages.json",
         "patchSetId": 3
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "3d4fc896_11ec3c24",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1420834
+      },
+      "writtenOn": "2020-05-12T23:55:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc487efe_07b341a1",
+      "revId": "c44721c1eea0868702561cb9d58e7babb5170c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cf40166_c5d04f86",
         "filename": "nassh/_locales/en/messages.json",
         "patchSetId": 3
@@ -85,6 +139,24 @@
       "revId": "c44721c1eea0868702561cb9d58e7babb5170c42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c83ee351_54ef0f45",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1420834
+      },
+      "writtenOn": "2020-05-12T23:55:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cf40166_c5d04f86",
+      "revId": "c44721c1eea0868702561cb9d58e7babb5170c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
