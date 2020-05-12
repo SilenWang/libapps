@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b7364b2_8689bc57",
+        "filename": "libdot/js/lib_f.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-05-12T05:29:57Z",
+      "side": 1,
+      "message": "Is this what Ben wants? I feel like giving the chrome version here is not something very useful. Also, getting the browser version from the user agent seems to be discouraged by the spec  https://developer.mozilla.org/en-US/docs/Web/API/NavigatorID/userAgent",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 37
+      },
+      "revId": "a213b519968a04d0f1cdd6b05245cde9239eecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c921672_74a98a84",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-05-12T05:29:57Z",
+      "side": 1,
+      "message": "Maybe should quote it. ... \"about\" section, or ... \"About\" section",
+      "range": {
+        "startLine": 1993,
+        "startChar": 46,
+        "endLine": 1993,
+        "endChar": 51
+      },
+      "revId": "a213b519968a04d0f1cdd6b05245cde9239eecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49c60724_178ffac0",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-05-12T05:29:57Z",
+      "side": 1,
+      "message": "I am not sure about this. It looks weird to me when there are no lines separating all the sections. If you look at https://docs.google.com/presentation/d/1ujPmfk-uMNdTGrVPiaskkC_1OEBOkEjgx9INDpF2X9c/edit#slide\u003did.g7552ce4b3c_0_5 , most last items except for  section Theme, Keyboard and Miscellaneous have the lines. I suspect it is a mistake that keyboard and miscellaneous do not have the lines.\n\nI think we should keep the lines and confirm with Ben before removing them.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 7
+      },
+      "revId": "a213b519968a04d0f1cdd6b05245cde9239eecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
