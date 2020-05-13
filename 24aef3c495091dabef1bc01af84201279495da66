@@ -22,6 +22,30 @@
       "revId": "24aef3c495091dabef1bc01af84201279495da66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "080cb308_ffdf3d01",
+        "filename": "terminal/html/terminal.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-13T09:28:02Z",
+      "side": 1,
+      "message": "I\u0027ve made them consistent at least.  We can make a change like that in another CL.",
+      "parentUuid": "c097790f_e11693a0",
+      "range": {
+        "startLine": 8,
+        "startChar": 17,
+        "endLine": 8,
+        "endChar": 18
+      },
+      "revId": "24aef3c495091dabef1bc01af84201279495da66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
