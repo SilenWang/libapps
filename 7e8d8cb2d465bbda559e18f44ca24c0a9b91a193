@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7d06a7c3_88056a84",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1420834
+      },
+      "writtenOn": "2020-05-13T22:16:23Z",
+      "side": 1,
+      "message": "Agreed.  I set the border to 1 as well, for people to notice the new option.",
+      "parentUuid": "0fdcbf04_c1982891",
+      "revId": "7e8d8cb2d465bbda559e18f44ca24c0a9b91a193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e50308d9_91dd5ac7",
         "filename": "nassh/_locales/en/messages.json",
         "patchSetId": 6
@@ -39,6 +57,30 @@
       "revId": "7e8d8cb2d465bbda559e18f44ca24c0a9b91a193",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4523cfd9_fcba6a72",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1420834
+      },
+      "writtenOn": "2020-05-13T22:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e50308d9_91dd5ac7",
+      "range": {
+        "startLine": 822,
+        "startChar": 69,
+        "endLine": 822,
+        "endChar": 70
+      },
+      "revId": "7e8d8cb2d465bbda559e18f44ca24c0a9b91a193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
