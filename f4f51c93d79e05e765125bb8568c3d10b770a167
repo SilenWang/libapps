@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e36329c6_0de5ea85",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-13T13:11:56Z",
+      "side": 1,
+      "message": "this needs to be conditional.  people running older CrOS will get crosh via Secure Shell which won\u0027t have these APIs.",
+      "revId": "f4f51c93d79e05e765125bb8568c3d10b770a167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
