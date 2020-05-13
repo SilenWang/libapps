@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "5815cad0_ac993b5e",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1773,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-13T00:41:23Z",
+      "side": 1,
+      "message": "If you are using crosh to test and you have a very recent chrome build, you might need to patch in https://chromium-review.googlesource.com/c/apps/libapps/+/2195880\n\nBut I\u0027m still seeing a lot of things off when setting border and padding to 25.",
+      "parentUuid": "df2c36be_1dc5aa53",
+      "revId": "c44721c1eea0868702561cb9d58e7babb5170c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc487efe_07b341a1",
         "filename": "nassh/_locales/en/messages.json",
         "patchSetId": 3
