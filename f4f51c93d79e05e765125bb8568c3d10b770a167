@@ -16,6 +16,24 @@
       "revId": "f4f51c93d79e05e765125bb8568c3d10b770a167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "093046f2_e8776412",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-13T21:18:31Z",
+      "side": 1,
+      "message": "Thanks.  We added these APIs what I thought was quite a long time ago, and I thought they would be in stable by now, but it turns out they are in 82 and not quite stable yet.",
+      "parentUuid": "e36329c6_0de5ea85",
+      "revId": "f4f51c93d79e05e765125bb8568c3d10b770a167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
