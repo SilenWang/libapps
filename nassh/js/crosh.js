@@ -163,17 +163,12 @@ Crosh.init = function() {
     terminal.command.keyboard_ = terminal.keyboard;
   };
   terminal.onTerminalReady = function() {
-    if (window.chrome && chrome.accessibilityFeatures &&
-        chrome.accessibilityFeatures.spokenFeedback) {
-      chrome.accessibilityFeatures.spokenFeedback.onChange.addListener(
-          (details) => terminal.setAccessibilityEnabled(details.value));
-      chrome.accessibilityFeatures.spokenFeedback.get({}, function(details) {
-        terminal.setAccessibilityEnabled(details.value);
-        runCrosh();
-      });
-    } else {
+    chrome.terminalPrivate.onA11yStatusChanged.addListener(
+        (enabled) => terminal.setAccessibilityEnabled(enabled));
+    chrome.terminalPrivate.getA11yStatus((enabled) => {
+      terminal.setAccessibilityEnabled(enabled);
       runCrosh();
-    }
+    });
   };
 
   terminal.contextMenu.setItems([
