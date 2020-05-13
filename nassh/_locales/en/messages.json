@@ -565,6 +565,10 @@
 		"description": "Label text shown for the 'word-break-match-right' preference. When automatically expanding the user's selection, this controls when to stop expanding the selection to the right of content. This will be used when double clicking text and deciding how much text to the right of he cursor to automatically select.",
 		"message": "Automatic selection halting (to the right)"
 	},
+	"HTERM_OPTIONS_BUTTON_LABEL": {
+		"description": "The label for the options button. This opens the program's settings/options/preferences page.",
+		"message": "Options"
+	},
 	"HTERM_POPUP_INLINE_IMAGE": {
 		"description": "Message shown when asking users how they want to display inline images. 'inline' means the images will be displayed directly instead of being downloaded.",
 		"message": "Inline Images"
