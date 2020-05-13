@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c097790f_e11693a0",
+        "filename": "terminal/html/terminal.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-05-13T06:40:56Z",
+      "side": 1,
+      "message": "as per google html guide, we should actually use double quotation for all html attributes.",
+      "range": {
+        "startLine": 8,
+        "startChar": 17,
+        "endLine": 8,
+        "endChar": 18
+      },
+      "revId": "24aef3c495091dabef1bc01af84201279495da66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
