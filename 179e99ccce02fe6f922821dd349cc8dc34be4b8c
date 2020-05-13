@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4712332_4fccf42e",
+        "filename": "hterm/images/copy.svg",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-13T13:59:51Z",
+      "side": 1,
+      "message": "where did this copy icon come from ?  it doesn\u0027t seem to be the standard polymer or material design one.\n* https://www.webcomponents.org/element/@polymer/iron-icons/demo/demo/index.html\n* https://github.com/google/material-design-icons/blob/master/content/svg/production/ic_content_copy_48px.svg\n\ni don\u0027t know what other standards we\u0027d use",
+      "revId": "179e99ccce02fe6f922821dd349cc8dc34be4b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
