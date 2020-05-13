@@ -144,6 +144,24 @@
     },
     {
       "key": {
+        "uuid": "c3d7d8c7_f1365944",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1773,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-13T22:21:09Z",
+      "side": 1,
+      "message": "resolved",
+      "parentUuid": "bb99e752_81dd406c",
+      "revId": "c44721c1eea0868702561cb9d58e7babb5170c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc487efe_07b341a1",
         "filename": "nassh/_locales/en/messages.json",
         "patchSetId": 3
