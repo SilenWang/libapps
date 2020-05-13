@@ -70,6 +70,24 @@
       "revId": "3d060762969e08470d44a7e32b6759336211b8f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5a0fe8d_b6d0a9fc",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 3382,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-05-13T00:04:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d6ed396_9e88f4c9",
+      "revId": "3d060762969e08470d44a7e32b6759336211b8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
