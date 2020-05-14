@@ -16,6 +16,24 @@
       "revId": "179e99ccce02fe6f922821dd349cc8dc34be4b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db34ea84_9ea84ffd",
+        "filename": "hterm/images/copy.svg",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-05-14T00:36:04Z",
+      "side": 1,
+      "message": "I took it from https://icons.googleplex.com/#icon\u003dcontent_copy\u0026search\u003dcopy\u0026set\u003dgooglematerialicons\n\nI guess it might be more appropriate to take it from open source repo. I have replaced it with your second link, and changed width and height to use `em` so it scales along with the text.",
+      "parentUuid": "e4712332_4fccf42e",
+      "revId": "179e99ccce02fe6f922821dd349cc8dc34be4b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
