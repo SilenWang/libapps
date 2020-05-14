@@ -59,6 +59,12 @@ hterm.Keyboard.Bindings.OsDefaults = {
     'Alt+Shift+I': 'PASS',
     // Switch input method.
     'Ctrl+Space': 'PASS',
+    // Dock window left/right.
+    'Alt+[': 'PASS',
+    'Alt+]': 'PASS',
+    // Maximize/minimize window.
+    'Alt++ 'PASS',
+    'Alt+-': 'PASS',
   },
   'linux': {
   },
