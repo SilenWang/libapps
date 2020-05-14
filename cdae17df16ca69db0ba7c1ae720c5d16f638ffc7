@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "cbe61a30_44e46210",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1420834
+      },
+      "writtenOn": "2020-05-14T22:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31400416_c8a414b2",
+      "revId": "cdae17df16ca69db0ba7c1ae720c5d16f638ffc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ceb09d0f_8e1a4286",
         "filename": "hterm/js/hterm_preference_manager.js",
         "patchSetId": 1
