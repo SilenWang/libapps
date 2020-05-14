@@ -48,6 +48,9 @@ chrome.terminalPrivate.onProcessOutput;
 chrome.terminalPrivate.onSettingsChanged;
 
 /** @param {function()} callback */
+chrome.terminalPrivate.openWindow = function(callback) {};
+
+/** @param {function()} callback */
 chrome.terminalPrivate.openOptionsPage = function(callback) {};
 
 /** @param {!Object<string, *>} callback */
