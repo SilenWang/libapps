@@ -79,6 +79,30 @@
       "revId": "b3bdac4c4e94e22b2b0857dbfc231560857ec951",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffca9648_c6854526",
+        "filename": "hterm/js/hterm_terminal_tests.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-14T01:13:23Z",
+      "side": 1,
+      "message": "Actually:\n\n   const innerHeight \u003d divSize.height - (2 * scrollPort.screenPaddingSize) -\n                       (2 * this.terminal.screenBorderSize_);",
+      "parentUuid": "74314571_dbd588ad",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "b3bdac4c4e94e22b2b0857dbfc231560857ec951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
