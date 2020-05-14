@@ -34,6 +34,24 @@
       "revId": "179e99ccce02fe6f922821dd349cc8dc34be4b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8eeff35e_c544be5a",
+        "filename": "hterm/images/copy.svg",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-14T03:06:17Z",
+      "side": 1,
+      "message": "wish Google was better at keeping these things in sync :/",
+      "parentUuid": "db34ea84_9ea84ffd",
+      "revId": "179e99ccce02fe6f922821dd349cc8dc34be4b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
