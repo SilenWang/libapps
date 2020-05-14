@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4da6765f_1e74868d",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-14T01:06:06Z",
+      "side": 1,
+      "message": "The special-case for rightPadding needs to stay as-is with border added after.\n\nJust change width to add (2 * this.screenBorderSize_).  And add extra parenthesis on the (... * columnCount) while you\u0027re here.\n\n  this.div_.style.width \u003d Math.ceil(\n      (this.scrollPort_.characterSize.width * columnCount) +\n      this.scrollPort_.screenPaddingSize + rightPadding +\n      (2 * this.screenBorderSize_)) + \u0027px\u0027;",
+      "revId": "b3bdac4c4e94e22b2b0857dbfc231560857ec951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bc9c4fe_f39b900b",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-14T01:06:06Z",
+      "side": 1,
+      "message": "Add extra parenthesis to top line.\n\n  this.div_.style.height \u003d (this.scrollPort_.characterSize.height * rowCount) +\n                           (2 * this.scrollPort_.screenPaddingSize) +\n                           (2 * this.screenBorderSize_) + \u0027px\u0027;",
+      "revId": "b3bdac4c4e94e22b2b0857dbfc231560857ec951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed04a543_9fefad80",
+        "filename": "hterm/js/hterm_terminal_tests.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-14T01:06:06Z",
+      "side": 1,
+      "message": "const innerWidth \u003d Math.round(\n        divSize.width - scrollPort.screenPaddingSize - rightPadding -\n        (2 * this.terminal.screenBorderSize_));",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 45
+      },
+      "revId": "b3bdac4c4e94e22b2b0857dbfc231560857ec951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74314571_dbd588ad",
+        "filename": "hterm/js/hterm_terminal_tests.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-14T01:06:06Z",
+      "side": 1,
+      "message": "indentation:\n\n    const innerHeight \u003d divSize.height - (2 * scrollPort.screenPaddingSize) -\n        (2 * this.terminal.screenBorderSize_);",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "b3bdac4c4e94e22b2b0857dbfc231560857ec951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
