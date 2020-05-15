@@ -88,6 +88,24 @@
       "revId": "5c07be608c5db132d6b0ac865d6cb0aa0cffa421",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bddf3d43_83cc023e",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 3319,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-15T05:21:52Z",
+      "side": 1,
+      "message": "My recollection is that I delayed setting the css var until prefs were loaded to avoid flicker.\n\nIt does seem that we show the resize overlay before prefs load.",
+      "parentUuid": "879ce5a0_51d049a9",
+      "revId": "5c07be608c5db132d6b0ac865d6cb0aa0cffa421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
