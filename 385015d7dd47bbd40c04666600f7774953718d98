@@ -109,6 +109,24 @@
     },
     {
       "key": {
+        "uuid": "5d2a23a9_096a4c8b",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1753,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-15T20:39:49Z",
+      "side": 1,
+      "message": "You probably need to rebase and make sure you have my most recentl CL crrev.com/c/2203738 which adds the --hterm-font-size css var.",
+      "parentUuid": "35bd9964_86042e8f",
+      "revId": "385015d7dd47bbd40c04666600f7774953718d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab3da689_03076c85",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 1
