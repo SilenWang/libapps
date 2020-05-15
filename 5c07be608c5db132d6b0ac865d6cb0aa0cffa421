@@ -106,6 +106,24 @@
       "revId": "5c07be608c5db132d6b0ac865d6cb0aa0cffa421",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a500fa80_c1ae03d2",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 3319,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-15T05:47:50Z",
+      "side": 1,
+      "message": "i think the resize overlay often flashes when first initializing the terminal, prob because it\u0027s in the middle of loading prefs which trigger window size recalculations (perhaps more than once)\n\nmaybe we should keep the size overlay from showing at all until prefs have fully finished loading\n\nalternatively, we keep the terminal a black box until prefs have finished loading.  that too would avoid the flashing off the terminal font/colors shifting \u0026 resizing.",
+      "parentUuid": "bddf3d43_83cc023e",
+      "revId": "5c07be608c5db132d6b0ac865d6cb0aa0cffa421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
