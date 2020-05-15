@@ -70,6 +70,24 @@
       "revId": "5c07be608c5db132d6b0ac865d6cb0aa0cffa421",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "879ce5a0_51d049a9",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 3319,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-15T05:12:33Z",
+      "side": 1,
+      "message": "i thought you sorted that out with --hterm-background-color CSS vars ?  we assume that is initialized elsewhere in hterm like the contextmenu \u0026 TextAttributes.  is the trouble that we\u0027re showing the overlay before we\u0027ve finished initializing preferences/CSS vars ?",
+      "parentUuid": "dde94197_8dcd6da0",
+      "revId": "5c07be608c5db132d6b0ac865d6cb0aa0cffa421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
