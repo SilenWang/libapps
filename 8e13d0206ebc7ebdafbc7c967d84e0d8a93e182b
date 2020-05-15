@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d65026b0_8d17d1bd",
+        "filename": "terminal/js/terminal_settings_dropdown.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-15T21:19:00Z",
+      "side": 1,
+      "message": "That makes sense.  I didn\u0027t notice that more subtle difference.  I opened the dropdown and still saw all the styles, so I couldn\u0027t tell if this was intended to do more than I was seeing.",
+      "parentUuid": "72f2292f_0a1604ba",
+      "revId": "8e13d0206ebc7ebdafbc7c967d84e0d8a93e182b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cec94a9_fc29af39",
         "filename": "terminal/js/terminal_settings_theme.js",
         "patchSetId": 5
@@ -69,6 +87,24 @@
       "revId": "8e13d0206ebc7ebdafbc7c967d84e0d8a93e182b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd9486df_702b346a",
+        "filename": "terminal/js/terminal_settings_theme.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-15T21:19:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea918179_b56acb2b",
+      "revId": "8e13d0206ebc7ebdafbc7c967d84e0d8a93e182b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
