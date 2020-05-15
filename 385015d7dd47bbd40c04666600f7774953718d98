@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "35bd9964_86042e8f",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1753,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-15T08:05:54Z",
+      "side": 1,
+      "message": "screenshot is glinux, but I just tried now on eve and it looks the same",
+      "parentUuid": "08ffc8a0_dc57f894",
+      "revId": "385015d7dd47bbd40c04666600f7774953718d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab3da689_03076c85",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 1
