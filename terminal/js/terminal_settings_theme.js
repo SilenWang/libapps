@@ -217,9 +217,9 @@ const THEMES = {
  * @type {string}
  */
 const RESET =
-    '<svg width="16px" height="16px" xmlns="http://www.w3.org/2000/svg">' +
+    '<svg width="20px" height="20px" xmlns="http://www.w3.org/2000/svg">' +
     '<path d="M3,5 A6,6 0 1,1 2,9 M2,2 v4 h4" ' +
-    'fill="none" stroke-width="2" stroke="white"/></svg>';
+    'fill="none" stroke-width="1.75" stroke="white"/></svg>';
 
 export class TerminalSettingsThemeElement extends LitElement {
   static get is() { return 'terminal-settings-theme'; }
@@ -260,31 +260,67 @@ export class TerminalSettingsThemeElement extends LitElement {
   /** @override */
   static get styles() {
     return [stylesVars, stylesButtonContainer, stylesDialog, css`
+      #themes {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0;
+        max-width: 600px;
+        width: 100%;
+      }
+
       .theme {
+        cursor: pointer;
+        flex-basis: 25%;
+        margin: 0;
+        max-width: 150px;
+      }
+
+      .theme-inner {
         border: 1px solid #e5e5e5;
         border-radius: 8px;
         cursor: pointer;
-        display: inline-block;
-        margin: 0 8px 8px 0;
+        height: 88px;
+        margin: 8px 0 0 8px;
         overflow: hidden;
+        position: relative;
+      }
+
+      .theme:nth-child(-n+4) > .theme-inner {
+        margin: 0 0 0 8px;
       }
 
       .preview {
+        height: 48px;
+        min-width: 100%;
+        overflow: hidden;
         position: relative;
       }
 
       .preview pre {
         font-family: 'Noto Sans Mono';
-        font-size: 5px;
-        line-height: 6px;
+        font-size: 4px;
+        line-height: 5px;
         margin: 0;
-        padding: 4px;
+        padding: 9px 10px;
+        position: absolute;
+        white-space: pre;
       }
 
       .label {
-        color: rgb(95, 99, 104);
-        font-weight: 500;
-        padding: 10px;
+        background-color: #fff;
+        bottom: 0;
+        color: #202124;
+        font-weight: 400;
+        line-height: 40px;
+        position: absolute;
+        width: 100%;
+      }
+
+      .label p {
+        margin: 0 10px;
+        overflow: hidden; 
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
       .theme[active-theme] .label {
@@ -293,19 +329,28 @@ export class TerminalSettingsThemeElement extends LitElement {
       }
 
       .reset {
-        background: rgba(0, 0, 0, 0.5) no-repeat 16px 12px
-          url('data:image/svg+xml;utf8,${unsafeCSS(RESET)}');
+        background-color: rgba(0, 0, 0, 0.6);
         bottom: 0;
         color: #fff;
         display: none;
-        font-weight: bold;
+        font-size: 13px;
+        font-weight: 500;
         left: 0;
         margin: 0;
-        padding: 12px 0 0 40px;
+        padding: 0;
         position: absolute;
         right: 0;
         top: 0;
+        width: 100%;
         z-index: 10;
+      }
+
+      .reset div {
+        background: url('data:image/svg+xml;utf8,${unsafeCSS(RESET)}') no-repeat left;
+        line-height: 20px;
+        margin: 14px auto;
+        padding: 0 0 0 28px;
+        width: 38px;
       }
 
       .theme[active-theme][reset-theme] .reset {
@@ -325,8 +370,9 @@ export class TerminalSettingsThemeElement extends LitElement {
               @click="${this.onClicked_.bind(this, t.id)}"
               ?active-theme="${this.theme_.id === t.id}"
               ?reset-theme="${this.theme_.hasVariations()}">
-          <div class="preview" aria-hidden="true"
-              style="background-color:${t.background};color:${t.font}">
+            <div class="theme-inner">
+              <div class="preview" aria-hidden="true"
+                  style="background-color:${t.background};color:${t.font}">
 <pre>drwxr-xr-x 1 joel 13:28 ${span(t.ansi[12], '.')}
 drwxr-xr-x 1 root 07:00 ${span(t.ansi[12], '..')}
 -rw-r--r-- 1 joel 15:24 .bashrc
@@ -334,9 +380,10 @@ drwxr-xr-x 1 joel 10:38 ${span(t.ansi[12], '.config')}
 -rwxr-xr-x 1 joel 14:30 ${span(t.ansi[10], 'autoexec.bat')}
 ${span(t.ansi[10], 'joel@penguin')}:${span(t.ansi[12], '~')
 }$ ls -al<span style="background:${t.cursor}"> </span></pre>
-              <div class="reset">${msg('TERMINAL_SETTINGS_RESET_LABEL')}</div>
+                <div class="reset"><div>Reset</div></div>
+              </div>
+              <div class="label"><p>${msg(t.translationKey)}</p></div>
             </div>
-            <div class="label">${msg(t.translationKey)}</div>
           </div>`)}
         </div>
         <dialog>

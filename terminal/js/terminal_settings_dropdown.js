@@ -122,7 +122,7 @@ export class TerminalSettingsDropdownElement extends TerminalSettingsElement {
         }
 
         .option[aria-selected="true"] {
-          background-color: rgb(213, 229, 255);
+          background-color: rgb(232, 240, 254);
         }
 
         .option:not([disabled]):hover {
@@ -164,7 +164,7 @@ export class TerminalSettingsDropdownElement extends TerminalSettingsElement {
     }
     return html`
         <div id="container" role="button" aria-expanded="${this.expanded}" >
-          <div id="current-value" style="${selectedStyle}"
+          <div id="current-value"
               ?data-disabled="${selectedDisabled}"
           >
             ${selectedLabel}
