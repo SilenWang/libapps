@@ -34,6 +34,24 @@
       "revId": "5c07be608c5db132d6b0ac865d6cb0aa0cffa421",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "835c85aa_8f360129",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 3319,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-15T04:58:52Z",
+      "side": 1,
+      "message": "OK, but the point about this always using this.prefs_.get(\u0027foreground-color\u0027) which is the saved pref and not the active pref still stands\n\nforeground \u0026 background color can be changed on the fly by the remote and aren\u0027t saved to the prefs.  that\u0027s why we have the CSS vars in the first place.",
+      "parentUuid": "f94db1c7_963ee002",
+      "revId": "5c07be608c5db132d6b0ac865d6cb0aa0cffa421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
