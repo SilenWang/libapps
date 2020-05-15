@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ca1df33a_87cc93a9",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1753,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-15T06:40:25Z",
+      "side": 1,
+      "message": "See the screenshots on the bug.  It is working for me.  I\u0027m expecting a variable spaced font.",
+      "parentUuid": "abf1e145_79b1d5a3",
+      "revId": "385015d7dd47bbd40c04666600f7774953718d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab3da689_03076c85",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-05-15T06:33:56Z",
       "side": 1,
       "message": "seems like these should be in em rather than px so they scale with the font size\n\ncomparing to the context menu in CrOS, this padding seems kind of high.  you really want it this big ?  something like 0.5em \u0026 1em seems to be a bit tighter.",
+      "revId": "385015d7dd47bbd40c04666600f7774953718d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c703c23c_e270c405",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-15T06:40:25Z",
+      "side": 1,
+      "message": "I\u0027ve done a combination of copying styles from canvas app, and https://material-components.github.io/material-components-web-components/demos/menu/.  I\u0027m happy to make this tighter.",
+      "parentUuid": "ab3da689_03076c85",
       "revId": "385015d7dd47bbd40c04666600f7774953718d98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
