@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "044808ef_d2a5df30",
+        "filename": "terminal/js/terminal_settings_dropdown.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-15T07:26:39Z",
+      "side": 1,
+      "message": "Ben or Jason, what is the significance of this change?",
+      "revId": "8e13d0206ebc7ebdafbc7c967d84e0d8a93e182b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cec94a9_fc29af39",
+        "filename": "terminal/js/terminal_settings_theme.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-15T07:26:39Z",
+      "side": 1,
+      "message": "Ben and Jason, please validate these against https://docs.google.com/spreadsheets/d/1wzY65VZVD7w4pV7B7Ggx0yTOh62WFKl0_-QbJBIkllM/edit#gid\u003d0",
+      "revId": "8e13d0206ebc7ebdafbc7c967d84e0d8a93e182b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
