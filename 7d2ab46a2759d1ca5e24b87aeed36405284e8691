@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80b7be92_87479bd9",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 3308,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-05-15T04:04:00Z",
+      "side": 1,
+      "message": "I think this is only executed if the node hasn\u0027t been created yet.",
+      "range": {
+        "startLine": 3296,
+        "startChar": 4,
+        "endLine": 3308,
+        "endChar": 6
+      },
+      "revId": "7d2ab46a2759d1ca5e24b87aeed36405284e8691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
