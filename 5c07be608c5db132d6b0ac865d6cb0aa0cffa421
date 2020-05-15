@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "933cb00d_187103ef",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 3319,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-15T04:52:55Z",
+      "side": 1,
+      "message": "this never restyles though.  we execute once while attaching and then it retains that style forever.  i think you want to add an else case that switches it to the css vars once it\u0027s loaded.",
+      "revId": "5c07be608c5db132d6b0ac865d6cb0aa0cffa421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
