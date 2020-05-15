@@ -3294,8 +3294,8 @@ hterm.Terminal.prototype.showOverlayWithNode = function(node, timeout = 1500) {
 
     this.overlayNode_ = this.document_.createElement('div');
     this.overlayNode_.style.cssText = (
-        'color: var(--hterm-background-color);' +
-        'background-color: var(--hterm-foreground-color);' +
+        'color: rgb(var(--hterm-background-color));' +
+        'background-color: rgb(var(--hterm-foreground-color));' +
         'border-radius: 12px;' +
         'font: 500 1em "Noto Sans", sans-serif;' +
         'opacity: 0.75;' +
@@ -3312,6 +3312,8 @@ hterm.Terminal.prototype.showOverlayWithNode = function(node, timeout = 1500) {
     }, true);
   }
 
+  //this.overlayNode_.style.color = this.prefs_.get('background-color');
+  //this.overlayNode_.style.backgroundColor = this.prefs_.get('foreground-color');
   this.overlayNode_.style.fontSize = this.prefs_.get('font-size');
 
   this.overlayNode_.textContent = '';  // Remove all children first.
@@ -3319,7 +3321,7 @@ hterm.Terminal.prototype.showOverlayWithNode = function(node, timeout = 1500) {
   this.overlayNode_.style.opacity = '0.75';
 
   if (!this.overlayNode_.parentNode) {
-    this.div_.appendChild(this.overlayNode_);
+    this.document_.body.appendChild(this.overlayNode_);
   }
 
   const divSize = hterm.getClientSize(lib.notNull(this.div_));
