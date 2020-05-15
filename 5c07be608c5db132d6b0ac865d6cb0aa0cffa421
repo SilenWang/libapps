@@ -52,6 +52,24 @@
       "revId": "5c07be608c5db132d6b0ac865d6cb0aa0cffa421",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dde94197_8dcd6da0",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 3319,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-15T05:01:16Z",
+      "side": 1,
+      "message": "I\u0027m looking at that now.  I see that at startup, getForegroundColor returns null, whereas the pref will at least return a default value.  I\u0027m not sure what the best thing to do is.",
+      "parentUuid": "835c85aa_8f360129",
+      "revId": "5c07be608c5db132d6b0ac865d6cb0aa0cffa421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
