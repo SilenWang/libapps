@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "72f2292f_0a1604ba",
+        "filename": "terminal/js/terminal_settings_dropdown.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1301568
+      },
+      "writtenOn": "2020-05-15T18:31:39Z",
+      "side": 1,
+      "message": "Sorry, this is a partial walk back of the behavior we agreed to with the dropdown styling fonts in the font dropdown in their own font faces. For consistency with the way Docs/Sheets/Slides do it, I have removed the styling from the \"current value\" button you click to expand the dropdown, but retained the individual font styles in the list of fonts in the dropdown.",
+      "parentUuid": "044808ef_d2a5df30",
+      "revId": "8e13d0206ebc7ebdafbc7c967d84e0d8a93e182b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7cec94a9_fc29af39",
         "filename": "terminal/js/terminal_settings_theme.js",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2020-05-15T07:26:39Z",
       "side": 1,
       "message": "Ben and Jason, please validate these against https://docs.google.com/spreadsheets/d/1wzY65VZVD7w4pV7B7Ggx0yTOh62WFKl0_-QbJBIkllM/edit#gid\u003d0",
+      "revId": "8e13d0206ebc7ebdafbc7c967d84e0d8a93e182b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea918179_b56acb2b",
+        "filename": "terminal/js/terminal_settings_theme.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1301568
+      },
+      "writtenOn": "2020-05-15T18:31:39Z",
+      "side": 1,
+      "message": "Verified they look correct to me. Thanks!",
+      "parentUuid": "7cec94a9_fc29af39",
       "revId": "8e13d0206ebc7ebdafbc7c967d84e0d8a93e182b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
