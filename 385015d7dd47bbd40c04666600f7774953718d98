@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "bd6db9da_e8ccb955",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1753,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-05-15T06:57:06Z",
+      "side": 1,
+      "message": "that\u0027s not what i\u0027m getting in the hterm/html/hterm.html test page.  it\u0027s using the monospace fonts.",
+      "parentUuid": "ca1df33a_87cc93a9",
+      "revId": "385015d7dd47bbd40c04666600f7774953718d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab3da689_03076c85",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 1
