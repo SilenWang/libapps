@@ -3293,18 +3293,19 @@ hterm.Terminal.prototype.showOverlayWithNode = function(node, timeout = 1500) {
     }
 
     this.overlayNode_ = this.document_.createElement('div');
-    this.overlayNode_.style.cssText = (
-        'color: var(--hterm-background-color);' +
-        'background-color: var(--hterm-foreground-color);' +
-        'border-radius: 12px;' +
-        'font: 500 1em "Noto Sans", sans-serif;' +
-        'opacity: 0.75;' +
-        'padding: 0.923em 1.846em;' +
-        'position: absolute;' +
-        '-webkit-user-select: none;' +
-        '-webkit-transition: opacity 180ms ease-in;' +
-        '-moz-user-select: none;' +
-        '-moz-transition: opacity 180ms ease-in;');
+    this.overlayNode_.style.cssText = `
+      background-color: ${this.prefs_.get('foreground-color')};
+      border-radius: 12px;
+      color: ${this.prefs_.get('background-color')};
+      font: 500 ${this.prefs_.get('font-size')}px "Noto Sans", sans-serif;
+      opacity: 0.75;
+      padding: 0.923em 1.846em;
+      position: absolute;
+      -moz-transition: opacity 180ms ease-in;
+      -webkit-transition: opacity 180ms ease-in;
+      -moz-user-select: none;
+      -webkit-user-select: none;
+    `; 
 
     this.overlayNode_.addEventListener('mousedown', function(e) {
       e.preventDefault();
@@ -3312,14 +3313,11 @@ hterm.Terminal.prototype.showOverlayWithNode = function(node, timeout = 1500) {
     }, true);
   }
 
-  this.overlayNode_.style.fontSize = this.prefs_.get('font-size');
-
   this.overlayNode_.textContent = '';  // Remove all children first.
   this.overlayNode_.appendChild(node);
-  this.overlayNode_.style.opacity = '0.75';
 
   if (!this.overlayNode_.parentNode) {
-    this.div_.appendChild(this.overlayNode_);
+    this.document_.body.appendChild(this.overlayNode_);
   }
 
   const divSize = hterm.getClientSize(lib.notNull(this.div_));
