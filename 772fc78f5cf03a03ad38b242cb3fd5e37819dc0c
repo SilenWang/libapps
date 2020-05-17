@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5a5e15f_0396712b",
+        "filename": "terminal/js/terminal_settings_theme.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-05-17T22:33:44Z",
+      "side": 1,
+      "message": "Ben, could we put these back to the bigger values? For me at least, the 5px font size was my limit where I could still get some sense of the others colors besides bg.\n\nWhen I put them back to 5px/6px, I find changing padding padding below to \u00276px 10px\u0027 looks best.",
+      "revId": "772fc78f5cf03a03ad38b242cb3fd5e37819dc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
