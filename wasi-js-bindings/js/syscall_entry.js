@@ -12,6 +12,16 @@ import * as util from './util.js';
 import * as WASI from './wasi.js';
 
 /**
+ * Determine whether the return value is an errno or an object.
+ *
+ * @param {*} value
+ * @return {boolean}
+ */
+function isErrno(value) {
+  return Number.isInteger(/** @type {number} */ (value));
+}
+
+/**
  * Base class for creating syscall entries.
  *
  * @unrestricted https://github.com/google/closure-compiler/issues/1737
@@ -100,7 +110,7 @@ export class Base {
   traceCall(func, prefix, ...args) {
     this.logGroup(`${prefix}(${args.join(', ')})`);
     const ret = func(...args);
-    if (typeof ret === 'number') {
+    if (isErrno(ret)) {
       let style;
       switch (ret) {
         case WASI.errno.ESUCCESS:
@@ -245,7 +255,7 @@ export class WasiPreview1 extends Base {
   /** @override */
   sys_args_get(argv, argv_buf) {
     const ret = this.handle_args_get();
-    if (typeof ret === 'number') {
+    if (isErrno(ret)) {
       return ret;
     }
 
@@ -272,7 +282,7 @@ export class WasiPreview1 extends Base {
   /** @override */
   sys_args_sizes_get(argc, argv_size) {
     const ret = this.handle_args_sizes_get();
-    if (typeof ret === 'number') {
+    if (isErrno(ret)) {
       return ret;
     }
 
@@ -289,7 +299,7 @@ export class WasiPreview1 extends Base {
    */
   sys_clock_res_get(clockid, resolution_ptr) {
     const ret = this.handle_clock_res_get(clockid);
-    if (typeof ret === 'number') {
+    if (isErrno(ret)) {
       return ret;
     }
 
@@ -305,7 +315,7 @@ export class WasiPreview1 extends Base {
   sys_clock_time_get(clockid, precision, time_ptr) {
     // TODO: Figure out what to do with precision.
     const ret = this.handle_clock_time_get(clockid);
-    if (typeof ret === 'number') {
+    if (isErrno(ret)) {
       return ret;
     }
 
@@ -317,7 +327,7 @@ export class WasiPreview1 extends Base {
   /** @override */
   sys_environ_get(envp, env_buf) {
     const ret = this.handle_environ_get();
-    if (typeof ret === 'number') {
+    if (isErrno(ret)) {
       return ret;
     }
 
@@ -347,7 +357,7 @@ export class WasiPreview1 extends Base {
   /** @override */
   sys_environ_sizes_get(env_size, env_buf) {
     const ret = this.handle_environ_sizes_get();
-    if (typeof ret === 'number') {
+    if (isErrno(ret)) {
       return ret;
     }
 
@@ -383,7 +393,7 @@ export class WasiPreview1 extends Base {
   /** @override */
   sys_fd_fdstat_get(fd, buf) {
     const ret = this.handle_fd_fdstat_get(fd);
-    if (typeof ret === 'number') {
+    if (isErrno(ret)) {
       return ret;
     }
 
@@ -406,7 +416,7 @@ export class WasiPreview1 extends Base {
   /** @override */
   sys_fd_filestat_get(fd, filestat_ptr) {
     const ret = this.handle_fd_filestat_get(fd);
-    if (typeof ret === 'number') {
+    if (isErrno(ret)) {
       return ret;
     }
 
@@ -462,7 +472,7 @@ export class WasiPreview1 extends Base {
   /** @override */
   sys_fd_prestat_dir_name(fd, path_ptr, path_len) {
     const ret = this.handle_fd_prestat_dir_name(fd);
-    if (typeof ret === 'number') {
+    if (isErrno(ret)) {
       return ret;
     }
 
@@ -475,7 +485,7 @@ export class WasiPreview1 extends Base {
   /** @override */
   sys_fd_prestat_get(fd, buf) {
     const ret = this.handle_fd_prestat_get(fd);
-    if (typeof ret === 'number') {
+    if (isErrno(ret)) {
       return ret;
     }
 
@@ -523,7 +533,7 @@ export class WasiPreview1 extends Base {
       const iovec = dvIovs.getIovec(iovs_off, true);
       const buf = this.getMem_(iovec.buf, iovec.buf + iovec.buf_len);
       const ret = this.handle_fd_read(fd, iovec.buf_len);
-      if (typeof ret === 'number') {
+      if (isErrno(ret)) {
         if (ret === WASI.errno.ESUCCESS) {
           nread += iovec.buf_len;
         } else {
@@ -555,7 +565,7 @@ export class WasiPreview1 extends Base {
   sys_fd_readdir(fd, buf_ptr, buf_len, cookie, size_ptr) {
     const buf = this.getMem_(buf_ptr, buf_ptr + buf_len);
     const ret = this.handle_fd_readdir(fd, buf, cookie);
-    if (typeof ret === 'number') {
+    if (isErrno(ret)) {
       return ret;
     }
 
@@ -579,7 +589,7 @@ export class WasiPreview1 extends Base {
     }
 
     const ret = this.handle_fd_seek(fd, offset, whence);
-    if (typeof ret === 'number') {
+    if (isErrno(ret)) {
       return ret;
     }
 
@@ -599,7 +609,7 @@ export class WasiPreview1 extends Base {
    */
   sys_fd_tell(fd, offset_ptr) {
     const ret = this.handle_fd_tell(fd);
-    if (typeof ret === 'number') {
+    if (isErrno(ret)) {
       return ret;
     }
 
@@ -652,7 +662,7 @@ export class WasiPreview1 extends Base {
     }
 
     const ret = this.handle_path_filestat_get(fd, lookupflags, path);
-    if (typeof ret === 'number') {
+    if (isErrno(ret)) {
       return ret;
     }
 
@@ -701,7 +711,7 @@ export class WasiPreview1 extends Base {
     const ret = this.handle_path_open(
         dirfd, dirflags, path, o_flags, fs_rights_base, fs_rights_inheriting,
         fdflags);
-    if (typeof ret === 'number') {
+    if (isErrno(ret)) {
       return ret;
     }
 
@@ -719,7 +729,7 @@ export class WasiPreview1 extends Base {
 
     const buf = this.getMem_(buf_ptr, buf_ptr + buf_len);
     const ret = this.handle_path_readlink(fd, path, buf);
-    if (typeof ret === 'number') {
+    if (isErrno(ret)) {
       return ret;
     }
 
