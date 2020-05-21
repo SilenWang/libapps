@@ -29,7 +29,7 @@ export class WasshExperimental extends SyscallEntry.Base {
 
   sys_sock_create(sock_ptr, domain, type, protocol) {
     const ret = this.handle_sock_create(domain, type, protocol);
-    if (typeof ret === 'number') {
+    if (SyscallEntry.isErrno(ret)) {
       return ret;
     }
 
@@ -99,7 +99,7 @@ export class WasshExperimental extends SyscallEntry.Base {
    */
   sys_sock_get_name(sock, family_ptr, port_ptr, addr_ptr, remote) {
     const ret = this.handle_sock_get_name(sock, remote);
-    if (typeof ret === 'number') {
+    if (SyscallEntry.isErrno(ret)) {
       return ret;
     }
 
@@ -131,7 +131,7 @@ export class WasshExperimental extends SyscallEntry.Base {
 
   sys_sock_get_opt(sock, level, name, value_ptr) {
     const ret = this.handle_sock_get_opt(sock, level, name);
-    if (typeof ret === 'number') {
+    if (SyscallEntry.isErrno(ret)) {
       return ret;
     }
 
@@ -146,7 +146,7 @@ export class WasshExperimental extends SyscallEntry.Base {
 
   sys_fd_dup(oldfd, newfd_ptr) {
     const ret = this.handle_fd_dup(oldfd);
-    if (typeof ret === 'number') {
+    if (SyscallEntry.isErrno(ret)) {
       return ret;
     }
 
@@ -168,7 +168,7 @@ export class WasshExperimental extends SyscallEntry.Base {
    */
   sys_tty_get_window_size(fd, winsize_ptr) {
     const ret = this.handle_tty_get_window_size(fd);
-    if (typeof ret === 'number') {
+    if (SyscallEntry.isErrno(ret)) {
       return ret;
     }
 
@@ -206,7 +206,7 @@ export class WasshExperimental extends SyscallEntry.Base {
     }
 
     const ret = this.handle_readpassphrase(prompt, buf_len - 1, !!echo);
-    if (typeof ret === 'number') {
+    if (SyscallEntry.isErrno(ret)) {
       return ret;
     }
 

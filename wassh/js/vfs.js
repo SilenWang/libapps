@@ -7,7 +7,7 @@
  * @suppress {moduleLoad}
  */
 
-import {WASI} from '../../wasi-js-bindings/index.js';
+import {SyscallEntry, WASI} from '../../wasi-js-bindings/index.js';
 
 /**
  * An abstraction for registering a handler for paths.
@@ -725,7 +725,7 @@ export class VFS {
     this.debug(`stat(${path})`);
 
     const handler = this.findHandler_(path);
-    if (typeof handler === 'number') {
+    if (SyscallEntry.isErrno(handler)) {
       return handler;
     }
     return handler.stat();
@@ -740,7 +740,7 @@ export class VFS {
     this.debug(`statat(${fd}, ${path})`);
 
     const resolvedPath = this.resolvePath_(fd, path);
-    if (typeof resolvedPath === 'number') {
+    if (SyscallEntry.isErrno(resolvedPath)) {
       return resolvedPath;
     }
     return this.stat(resolvedPath);
@@ -756,12 +756,12 @@ export class VFS {
     this.debug(`open(${path}, ${fs_flags}, ${o_flags})`);
 
     const handler = this.findHandler_(path);
-    if (typeof handler === 'number') {
+    if (SyscallEntry.isErrno(handler)) {
       return handler;
     }
 
     const handle = await handler.open(path, fs_flags, o_flags);
-    if (typeof handle === 'number') {
+    if (SyscallEntry.isErrno(handle)) {
       return handle;
     }
     const fd = this.openHandle(handle);
@@ -781,7 +781,7 @@ export class VFS {
 
     // NB: dirflags currently only involves symlinks which we don't support.
     const resolvedPath = this.resolvePath_(dfd, path);
-    if (typeof resolvedPath === 'number') {
+    if (SyscallEntry.isErrno(resolvedPath)) {
       return resolvedPath;
     }
     return this.open(resolvedPath, fs_flags, o_flags);
@@ -826,7 +826,7 @@ export class VFS {
     this.debug(`mkdirat(${fd}, ${path})`);
 
     const resolvedPath = this.resolvePath_(fd, path);
-    if (typeof resolvedPath === 'number') {
+    if (SyscallEntry.isErrno(resolvedPath)) {
       return resolvedPath;
     }
     return this.mkdir(resolvedPath);
@@ -860,11 +860,11 @@ export class VFS {
                `${new_path})`);
 
     const oldResolvedPath = this.resolvePath_(old_fd, old_path);
-    if (typeof oldResolvedPath === 'number') {
+    if (SyscallEntry.isErrno(oldResolvedPath)) {
       return oldResolvedPath;
     }
     const newResolvedPath = this.resolvePath_(new_fd, new_path);
-    if (typeof newResolvedPath === 'number') {
+    if (SyscallEntry.isErrno(newResolvedPath)) {
       return newResolvedPath;
     }
 
@@ -880,11 +880,11 @@ export class VFS {
     this.debug(`link(${old_path}, ${new_path})`);
 
     const oldHandler = this.findHandler_(old_path);
-    if (typeof oldHandler === 'number') {
+    if (SyscallEntry.isErrno(oldHandler)) {
       return oldHandler;
     }
     const newHandler = this.findHandler_(new_path);
-    if (typeof newHandler === 'number') {
+    if (SyscallEntry.isErrno(newHandler)) {
       return newHandler;
     }
 
@@ -906,11 +906,11 @@ export class VFS {
     this.debug(`renameat(${old_fd}, ${old_path}, ${new_fd}, ${new_path})`);
 
     const oldResolvedPath = this.resolvePath_(old_fd, old_path);
-    if (typeof oldResolvedPath === 'number') {
+    if (SyscallEntry.isErrno(oldResolvedPath)) {
       return oldResolvedPath;
     }
     const newResolvedPath = this.resolvePath_(new_fd, new_path);
-    if (typeof newResolvedPath === 'number') {
+    if (SyscallEntry.isErrno(newResolvedPath)) {
       return newResolvedPath;
     }
 
@@ -926,11 +926,11 @@ export class VFS {
     this.debug(`rename(${old_path}, ${new_path})`);
 
     const oldHandler = this.findHandler_(old_path);
-    if (typeof oldHandler === 'number') {
+    if (SyscallEntry.isErrno(oldHandler)) {
       return oldHandler;
     }
     const newHandler = this.findHandler_(new_path);
-    if (typeof newHandler === 'number') {
+    if (SyscallEntry.isErrno(newHandler)) {
       return newHandler;
     }
 
@@ -949,7 +949,7 @@ export class VFS {
   async unlinkat(fd, path) {
     this.debug(`unlinkat(${fd}, ${path})`);
     const resolvedPath = this.resolvePath_(fd, path);
-    if (typeof resolvedPath === 'number') {
+    if (SyscallEntry.isErrno(resolvedPath)) {
       return resolvedPath;
     }
     return this.unlink(resolvedPath);
@@ -962,7 +962,7 @@ export class VFS {
   async unlink(path) {
     this.debug(`unlink(${path})`);
     const handler = this.findHandler_(path);
-    if (typeof handler === 'number') {
+    if (SyscallEntry.isErrno(handler)) {
       return handler;
     }
     return handler.unlink(path);

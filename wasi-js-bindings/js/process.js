@@ -7,6 +7,7 @@
  */
 
 import {Program} from './program.js';
+import {isErrno} from './syscall_entry.js';
 import {SyscallLock} from './syscall_lock.js';
 import {WasiView} from './dataview.js';
 import * as util from './util.js';
@@ -291,7 +292,7 @@ export class Background extends Base {
     let ret = WASI.errno.ENOSYS;
     if (method in this.handler) {
       ret = await this.handler[method].apply(this.handler, args);
-      if (typeof ret !== 'number') {
+      if (!isErrno(ret)) {
         this.lock.setData(ret);
         ret = -1;
       }

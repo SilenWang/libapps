@@ -8,7 +8,9 @@
  * @suppress {checkTypes} module$__$wasi_js_bindings$js naming confusion.
  */
 
-import {SyscallHandler, WASI} from '../../wasi-js-bindings/index.js';
+import {
+  SyscallEntry, SyscallHandler, WASI,
+} from '../../wasi-js-bindings/index.js';
 import * as Constants from './constants.js';
 import * as Sockets from './sockets.js';
 import * as VFS from './vfs.js';
@@ -119,7 +121,7 @@ export class RemoteReceiverWasiPreview1 extends SyscallHandler.Base {
   /** @override */
   async handle_path_filestat_get(fd, lookupflags, path) {
     const stat = await this.vfs.statat(fd, path);
-    if (typeof stat === 'number') {
+    if (SyscallEntry.isErrno(stat)) {
       return stat;
     }
 
@@ -144,7 +146,7 @@ export class RemoteReceiverWasiPreview1 extends SyscallHandler.Base {
     }
 
     const stat = await this.vfs.stat(fh.path);
-    if (typeof stat === 'number') {
+    if (SyscallEntry.isErrno(stat)) {
       return stat;
     }
 
