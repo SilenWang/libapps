@@ -71,6 +71,70 @@ nassh.goog.findGnubbyExtension = function() {
   });
 };
 
+/** @const */
+nassh.goog.gcse = {};
+
+/**
+ * The default extension id for managing certs.
+ *
+ * We default to the stable version.  If the dev version is available, we'll
+ * switch on the fly below.  We don't currently allow people to control this.
+ * This aligns with the gnubby team preferences: https://crbug.com/902588
+ *
+ * @type {string}
+ */
+nassh.goog.gcse.defaultExtension = 'cfmgaohenjcikllcgjpepfadgbflcjof';
+
+/**
+ * Find a usable GCSE extension.
+ */
+nassh.goog.gcse.findExtension = function() {
+  // If we're not in an extension context, nothing to do.
+  if (!window.chrome || !chrome.runtime) {
+    return;
+  }
+
+  const devId = 'oncenbbimcccjedkmajnncfllmbnmbnp';
+
+  // Ping the dev extension to see if it's installed/enabled/alive.
+  nassh.runtimeSendMessage(devId, {'action': 'hello'}).then((result) => {
+    // If the probe worked, return the id, else return nothing so we can
+    // clear out all the pending promises.  We don't check the value of the
+    // status field as it will be "error" which is confusing -- while the
+    // "hello" action is specifically reserved, it isn't handled :).
+    if (result !== undefined && result['status']) {
+      console.log(`found GCSE dev extension ${devId}`);
+      nassh.goog.gcse.defaultExtension = devId;
+    }
+  }).catch((e) => {});
+};
+
+/**
+ * Refresh the SSH cert if it's old.
+ *
+ * @param {!hterm.Terminal.IO} io Handle to the terminal for showing status.
+ * @return {!Promise<void>} Resolve once things are in sync.
+ */
+nassh.goog.gcse.refresh = function(io) {
+  io.print(nassh.msg('SSH_CERT_CHECK_START'));
+  return nassh.runtimeSendMessage(nassh.goog.gcse.defaultExtension,
+                                  {'action': 'certificate_expiry'})
+    .then((result) => {
+      if (result.status === 'OK') {
+        // Refresh the certificate if it expires in the next hour.
+        const now = new Date().getTime() / 1000;
+        const hoursLeft = Math.floor((result.expires - now) / 60 / 60);
+        io.println(nassh.msg('SSH_CERT_CHECK_RESULT', [hoursLeft]));
+        if (hoursLeft < 1) {
+          io.showOverlay('Refreshing SSH certificate');
+          return nassh.runtimeSendMessage({'action': 'request_certificate'});
+        }
+      } else {
+        io.println(` failed: ${result.error}`);
+      }
+    });
+};
+
 /**
  * Register various Google extension probing.
  *
@@ -79,6 +143,7 @@ nassh.goog.findGnubbyExtension = function() {
  */
 lib.registerInit('goog init', function(onInit) {
   nassh.goog.findGnubbyExtension();
+  nassh.goog.gcse.findExtension();
 
   onInit();
 });
