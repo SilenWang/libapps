@@ -44,21 +44,15 @@ nassh.goog.findGnubbyExtension = function() {
   ];
 
   // Ping the extension to see if it's installed/enabled/alive.
-  const check = (id) => new Promise((resolve, reject) => {
-    chrome.runtime.sendMessage(id, {'type': 'HELLO'}, (result) => {
-      // If the remote side doesn't exist (which is normal), Chrome complains
-      // if we don't read the lastError.  Clear that here.
-      lib.f.lastError();
-
+  const check = (id) => {
+    return nassh.runtimeSendMessage(id, {'type': 'HELLO'}).then((result) => {
       // If the probe worked, return the id, else return nothing so we can
       // clear out all the pending promises.
       if (result !== undefined && result['rc'] == 0) {
-        resolve(id);
-      } else {
-        resolve();
+        return id;
       }
-    });
-  });
+    }).catch((e) => {});
+  };
 
   // Guess a reasonable default based on the OS.
   nassh.goog.defaultGnubbyExtension =
