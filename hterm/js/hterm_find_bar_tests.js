@@ -119,5 +119,4 @@ it('handles-findbar-input', function() {
   assert.equal(this.inputElement.value, 'Hello World');
   assert.equal(doc.activeElement, this.inputElement);
 });
-
 });
