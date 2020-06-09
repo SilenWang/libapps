@@ -858,6 +858,13 @@ hterm.PreferenceManager.defaultPreferences = {
       `\n` +
       `By default, we prompt until a choice is made.`,
   ),
+
+  'find-result-color': hterm.PreferenceManager.definePref_(
+      'Find results hightlight color',
+      hterm.PreferenceManager.Categories.Appearance,
+      'rgb(102, 204, 255, 0.4)', 'color',
+      `The background color to highlight search results of find bar`,
+  ),
 };
 
 hterm.PreferenceManager.prototype =
