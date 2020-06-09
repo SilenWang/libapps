@@ -186,7 +186,11 @@ hterm.Terminal = function(profileId) {
   this.setProfile(profileId || 'default',
                   function() { this.onTerminalReady(); }.bind(this));
 
-  /** @const */
+  /**
+   * Find bar handler.
+   *
+   * @const
+   */
   this.findBar = new hterm.FindBar(this);
 };
 
@@ -4245,4 +4249,11 @@ hterm.Terminal.prototype.onOpenOptionsPage = function() {};
  */
 hterm.Terminal.prototype.onOpenOptionsPage_ = function() {
   this.onOpenOptionsPage();
+};
+
+/**
+ * @return {!hterm.ScrollPort}
+ */
+hterm.Terminal.prototype.getScrollPort = function() {
+  return this.scrollPort_;
 };
