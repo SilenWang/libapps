@@ -21,6 +21,12 @@ hterm.FindBar = function(terminal) {
    */
   this.terminal_ = terminal;
 
+  /**
+   * @private {!hterm.ScrollPort}
+   * @const
+   */
+  this.scrollPort_ = terminal.getScrollPort();
+
   /** @private {?Element} */
   this.findBar_ = null;
 
@@ -38,7 +44,55 @@ hterm.FindBar = function(terminal) {
 
   /** @type {boolean} */
   this.underTest = false;
+
+  /**
+   * The Map that stores all the results of find bar.
+   * The key of map will act like row number and value contains
+   * the corresponding find-row ,an array of results whose starting index
+   * lies within the row and a wrapper belonging to result of previous row
+   * in case of line overflow.
+   *
+   * @private {!Map<number, !hterm.FindBar.RowResult>}
+   * @const
+   */
+  this.results_ = new Map();
+
+  /**
+   * Timeouts of findbar that need to be clear.
+   *
+   * @private {!Object}
+   * @const
+   */
+  this.timeouts_ = {};
+
+  /** @private {string} */
+  this.inputText_ = '';
+
+  /** @private {?Element} */
+  this.resultScreen_ = null;
+
+  /**
+   * Findbar is visible or not.
+   *
+   * @private {boolean}
+   */
+  this.isVisible_ = false;
+
+  /**
+   * Keep track of visible rows.
+   *
+   * @private {!Array<!Element>}
+   */
+  this.visibleRows_ = [];
 };
+
+/** @typedef {{findRow: !Element,
+    rowResult: !Array<!hterm.FindBar.Result>,
+    overflowWrapper : ?Element}} */
+hterm.FindBar.RowResult;
+
+/** @typedef {{index: number, wrapper: !Element, overflow: boolean}} */
+hterm.FindBar.Result;
 
 /**
  * Add find bar to the terminal.
@@ -77,6 +131,13 @@ hterm.FindBar.prototype.decorate = function(document) {
   this.closeButton_.addEventListener('click', el(this.close));
 
   document.body.appendChild(this.findBar_);
+
+  this.resultScreen_ = document.createElement('div');
+  this.resultScreen_.id = 'hterm:find-result-screen';
+  this.resultScreen_.innerHTML = lib.resource.getData('hterm/html/find_screen');
+
+  this.terminal_.setCssVar('find-result-color',
+      this.terminal_.getPrefs().getString('find-result-color'));
 };
 
 /**
@@ -87,26 +148,207 @@ hterm.FindBar.prototype.display = function() {
     // TODO(crbug.com/209178): To be implemented.
     return;
   }
+  this.onScroll_ = this.onScroll_.bind(this);
+  this.scrollPort_.subscribe('scroll', this.onScroll_);
+
   this.findBar_.classList.add('enabled');
   this.findBar_.removeAttribute('aria-hidden');
   this.input_.focus();
+  this.isVisible_ = true;
+
+  this.redraw_();
+  this.terminal_.getDocument().body.appendChild(this.resultScreen_);
+
+  // Dispatch event for stored text in findbar.
+  this.input_.dispatchEvent(new Event('input'));
 };
 
 /**
  * Close find bar.
  */
 hterm.FindBar.prototype.close = function() {
+  // Clear all results of findbar.
+  this.resultScreen_.remove();
+
+  this.scrollPort_.unsubscribe('scroll', this.onScroll_);
+
   this.findBar_.classList.remove('enabled');
   this.findBar_.setAttribute('aria-hidden', 'true');
   this.terminal_.focus();
+
+  this.isVisible_ = false;
+};
+
+/**
+ * Find all the matching strings in terminal and insert
+ * them into the result map.
+ */
+hterm.FindBar.prototype.syncResults_ = function() {
+  // Clear all the results.
+  this.results_.clear();
+
+  // No input text means no results. Just redraw find-bar on result screen.
+  if (this.inputText_ == '') {
+    this.redraw_();
+    return;
+  }
+
+  const topRowIndex = this.scrollPort_.getTopRowIndex();
+  const rowCount = this.terminal_.getRowCount();
+
+  const batchSize = 50;
+
+  // Search visible screen first and then remaining portions.
+  const slots = [[topRowIndex, rowCount, 1], [topRowIndex - 1, -1, -1]];
+  let slotNumber = 0;
+  let [row, end, add] = slots[slotNumber];
+
+  // Runs a batch and schedule the next run asynchronously.
+  const runNextBatch = () => {
+    if (this.timeouts_.results || !this.isVisible_) {
+      return;
+    }
+    for (let i = 0; i < batchSize && row != end; i++) {
+      this.updateRowResult_(row);
+      row = row + add;
+    }
+    if (row == end) {
+      slotNumber++;
+      if (slotNumber == slots.length) {
+        return;
+      }
+      [row, end, add] = slots[slotNumber];
+    }
+    setTimeout(runNextBatch);
+  };
+  runNextBatch();
+};
+
+/**
+ * Find the results for a particular row and set them in result map.
+ * Returns an array of rows which may require update
+ * if the particular row is changed.
+ *
+ * @param {number} row
+ * @return {!Array<number>}
+ */
+hterm.FindBar.prototype.findRowResult_ = function(row) {
+  // No input text means no results.
+  if (this.inputText_ == '') {
+    const newRow = {
+      findRow: this.terminal_.getDocument().createElement('find-row'),
+      rowResult: [],
+      overflowWrapper: null,
+    };
+    this.results_.set(row, newRow);
+    return [];
+  }
+
+  const searchText = this.inputText_;
+  const rowCount = this.terminal_.getRowCount();
+  const rowsThatNeedUpdate = [];
+
+  /**
+   * Find the rows which may required to be updated
+   * along with this particular row.
+   */
+  let prevText = '';
+  let previousRow = row - 1;
+  while (previousRow != -1 && prevText.length <= 2 * searchText.length
+      && this.terminal_.getRowNode(previousRow).getAttribute('line-overflow')) {
+      prevText = this.terminal_.getRowText(previousRow) + prevText;
+      rowsThatNeedUpdate.push(previousRow);
+      previousRow = previousRow - 1;
+  }
+
+  let nextText = '';
+  let nextRow = row + 1;
+  if (this.terminal_.getRowNode(row).getAttribute('line-overflow')) {
+    while (nextRow != rowCount && nextText.length <= searchText.length
+      && this.terminal_.getRowNode(nextRow).getAttribute('line-overflow')) {
+      nextText = nextText + this.terminal_.getRowText(nextRow);
+      rowsThatNeedUpdate.push(nextRow);
+      nextRow = nextRow + 1;
+    }
+    if (nextRow != rowCount && nextText.length <= searchText.length) {
+      nextText = nextText + this.terminal_.getRowText(nextRow);
+      rowsThatNeedUpdate.push(nextRow);
+      nextRow = nextRow + 1;
+    }
+  }
+
+  /**
+   * Combine all text and retain information about
+   * starting and ending index of row to be searched.
+   */
+  let rowText = this.terminal_.getRowText(row).toLowerCase();
+  let index;
+  let startIndex = 0;
+  const rowLength = rowText.length;
+  const startRowIndex = prevText.length;
+  const endRowIndex = startRowIndex + rowLength - 1;
+  rowText = prevText + rowText + nextText;
+
+  index = rowText.indexOf(searchText, startIndex);
+
+  // Search has to be started from index just before startRowIndex.
+  while (index + searchText.length < startRowIndex && index != -1) {
+    startIndex = index + searchText.length;
+    index = rowText.indexOf(searchText, startIndex);
+  }
+
+  const rowResult = [];
+  const findRow = this.terminal_.getDocument().createElement('find-row');
+  let overflowWrapper = null;
+  // Find matching text.
+  while (index <= endRowIndex && index != -1) {
+    let left = index - startRowIndex;
+    let width = searchText.length;
+    let overflow = false;
+
+    // Handle overflow of wrapper.
+    if (index < startRowIndex) {
+      left = 0;
+      width = searchText.length - (startRowIndex - index);
+    }
+    width = Math.min(width, rowLength - left);
+    if (width != searchText.length) {
+      overflow = true;
+    }
+
+    const wrapper = this.terminal_.getDocument().createElement('div');
+    wrapper.classList.add('wrapper');
+    wrapper.style.left = `calc(var(--hterm-charsize-width) * ${left})`;
+    wrapper.style.width = `calc(var(--hterm-charsize-width) * ${width})`;
+
+    // Push in row result only if starting index of match lies within the row.
+    if (index >= startRowIndex) {
+      rowResult.push({index, wrapper, overflow});
+    } else {
+      overflowWrapper = wrapper;
+    }
+    findRow.append(wrapper);
+    startIndex = index + searchText.length;
+    index = rowText.indexOf(searchText, startIndex);
+  }
+
+  this.results_.set(row, {findRow, rowResult, overflowWrapper});
+  return rowsThatNeedUpdate;
 };
 
 /**
  * @param {!Event} event The event triggered on input in find bar.
  */
 hterm.FindBar.prototype.onInput_ = function(event) {
-  // TODO(crbug.com/209178): To be implemented.
-  event.preventDefault();
+  this.inputText_ = event.target.value.toLowerCase();
+
+  // If a timeouts is already pending, reset the clock due to the new input.
+  clearTimeout(this.timeouts_.results);
+
+  this.timeouts_.results = setTimeout(() => {
+    delete this.timeouts_.results;
+    this.syncResults_();
+  }, 200);
 };
 
 /**
@@ -130,6 +372,109 @@ hterm.FindBar.prototype.onKeyDown_ = function(event) {
   if (event.key == 'Escape') {
     this.close();
   }
+  if (event.ctrlKey && event.key == 'f') {
+    event.preventDefault();
+  }
   // TODO(crbug.com/209178): To be implemented.
   event.stopPropagation();
+};
+
+/**
+ * Event triggered during text input in terminal.
+ */
+hterm.FindBar.prototype.onTerminalTextInput = function() {
+  if (!this.isVisible_) {
+    return;
+  }
+
+  // Delete the result of row updated, find and redraw new results on terminal.
+  const cursorRow = this.terminal_.getCursorRow()
+      + this.scrollPort_.getTopRowIndex();
+
+  // Update result map.
+  this.updateRowResult_(cursorRow, true);
+};
+
+/**
+ * Event triggered when screen is scrolled.
+ */
+hterm.FindBar.prototype.onScroll_ = function() {
+  this.scheduleSyncRedrawResults_();
+};
+
+/**
+ * Synchronize redrawing of search results present on the screen.
+ *
+ * The sync will happen asynchronously, soon after the call stack winds down.
+ * Multiple calls will be coalesced into a single sync.
+ */
+hterm.FindBar.prototype.scheduleSyncRedrawResults_ = function() {
+  if (this.timeouts_.redraw) {
+    return;
+  }
+  this.timeouts_.redraw = setTimeout(() => {
+    this.redraw_();
+    delete this.timeouts_.redraw;
+  });
+};
+
+/**
+ * Redraws the results of findbar on visible find result screen.
+ */
+hterm.FindBar.prototype.redraw_ = function() {
+  const topRowIndex = this.scrollPort_.getTopRowIndex();
+  const bottomRowIndex = this.scrollPort_.getBottomRowIndex(topRowIndex);
+
+  // Clear the visible screen.
+  this.visibleRows_.forEach((row) => {
+    row.remove();
+  });
+  this.visibleRows_ = [];
+
+  for (let row = topRowIndex; row <= bottomRowIndex; row++) {
+    const newRow = this.fetchRowNode_(row);
+    this.resultScreen_.appendChild(newRow);
+    this.visibleRows_.push(newRow);
+  }
+};
+
+/**
+ * Update row result. Redraw the results of the row
+ * if within visible find result screen.
+ *
+ * @param {number} row
+ * @param {boolean=} updateRequiredRows
+ * Update rows that may change if this particular row changes.
+ */
+hterm.FindBar.prototype.updateRowResult_ = function(row, updateRequiredRows) {
+  const rowsThatNeedUpdate = this.findRowResult_(row);
+
+  const topRowIndex = this.scrollPort_.getTopRowIndex();
+  const bottomRowIndex = this.scrollPort_.getBottomRowIndex(topRowIndex);
+  const findRow = this.fetchRowNode_(row);
+
+  // Draws row only if within visible screen.
+  if (row >= topRowIndex && row <= bottomRowIndex) {
+    this.visibleRows_[row - topRowIndex].replaceWith(findRow);
+    this.visibleRows_[row - topRowIndex] = findRow;
+  }
+
+  if (updateRequiredRows) {
+    rowsThatNeedUpdate.forEach((row) => {
+      this.updateRowResult_(row);
+    });
+  }
+};
+
+/**
+ * Fetch find-row.
+ *
+ * @param {number} row
+ * @return {!Element}
+ */
+hterm.FindBar.prototype.fetchRowNode_ = function(row) {
+  if (this.results_.has(row)) {
+    return this.results_.get(row).findRow;
+  }
+  return this.terminal_.getDocument().createElement('find-row');
 };
