@@ -39,7 +39,6 @@ hterm.PubSub.prototype.subscribe = function(subject, callback) {
   if (!(subject in this.observers_)) {
     this.observers_[subject] = [];
   }
-
   this.observers_[subject].push(callback);
 };
 
@@ -55,12 +54,10 @@ hterm.PubSub.prototype.unsubscribe = function(subject, callback) {
   if (!list) {
     throw new Error(`Invalid subject: ${subject}`);
   }
-
   const i = list.indexOf(callback);
   if (i < 0) {
     throw new Error(`Not subscribed: ${subject}`);
   }
-
   list.splice(i, 1);
 };
 
