@@ -4238,3 +4238,10 @@ hterm.Terminal.prototype.onOpenOptionsPage = function() {};
 hterm.Terminal.prototype.onOpenOptionsPage_ = function() {
   this.onOpenOptionsPage();
 };
+
+/**
+ * Display the Find Bar
+ */
+hterm.Terminal.prototype.displayFindBar = function() {
+  this.scrollPort_.findBar.displayFindBar();
+};
