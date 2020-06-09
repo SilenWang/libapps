@@ -132,6 +132,9 @@ hterm.ScrollPort = function(rowProvider) {
   this.ariaHiddenSelectionRows_ = [];
 
   this.DEBUG_ = false;
+
+  // Added the FindBar object in ScrollPort here
+  this.findBar = new hterm.FindBar();
 };
 
 /**
@@ -527,6 +530,7 @@ hterm.ScrollPort.prototype.paintIframeContents_ = function() {
   doc.body.appendChild(this.screen_);
   doc.body.appendChild(this.scrollDownButton_);
   doc.body.appendChild(this.optionsButton_);
+  this.findBar.setFindBar(doc);  // Added find Bar element here
 
   // We only allow the scroll buttons to display after a delay, otherwise the
   // page up button can flash onto the screen during the intial change in focus.
