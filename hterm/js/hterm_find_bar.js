@@ -21,6 +21,11 @@ hterm.FindBar = function(terminal) {
    */
   this.terminal_ = terminal;
 
+  /** @private {!hterm.ScrollPort}
+   *  @const
+   */
+  this.scrollPort_ = terminal.getScrollPort();
+
   /** @private {?Element} */
   this.findBar_ = null;
 
@@ -38,7 +43,21 @@ hterm.FindBar = function(terminal) {
 
   /** @type {boolean} */
   this.underTest = true;
+
+  /**
+   * The Array that stores all the findings.
+   *
+   * @private {!Array<!hterm.FindBar.finding>}
+   */
+  this.findings_ = [];
+
+  // Timeouts of findbar that need to be clear.
+  this.timeoutFindBar = null;
 };
+
+/** @typedef {{row: number, index: number, wrapper: !Element}} */
+hterm.FindBar.finding;
+
 
 /**
  * @param {!Document} document
@@ -73,9 +92,12 @@ hterm.FindBar.prototype.decorate = function(document) {
   this.input_.addEventListener('keydown', el(this.onKeyDown_));
   this.input_.addEventListener('keypress', el(this.onKeyPressed_));
   this.input_.addEventListener('textInput', el(this.onInputText_));
+  this.input_.addEventListener('focus', el(this.onFocus_));
   this.closeButton_.addEventListener('click', el(this.close));
 
   document.body.appendChild(this.findBar_);
+
+  this.terminal_.setCssVar('findings-color', 'rgb(102, 204, 255, 0.5)');
 };
 
 /**
@@ -95,16 +117,71 @@ hterm.FindBar.prototype.display = function() {
  * Close find bar.
  */
 hterm.FindBar.prototype.close = function() {
+  this.removeFinds();
   this.findBar_.classList.remove('enabled');
   this.findBar_.setAttribute('aria-hidden', 'true');
   this.terminal_.focus();
 };
 
 /**
+ * Finds the matching strings in terminal and
+ * append wrapper span in respective x-rows.
+ *
+ * @param {string} searchText
+ */
+hterm.FindBar.prototype.findText = function(searchText) {
+  if (searchText == '') {
+    return;
+  }
+  const rowNumber = this.terminal_.getRowCount();
+  // Case-insensitive search.
+  searchText = searchText.toLowerCase();
+  let gotTop = false;
+
+  for (let row = 0; row < rowNumber; row++) {
+    const rowText = this.terminal_.getRowText(row).toLowerCase();
+    let index;
+    let startIndex = 0;
+    while ((index = rowText.indexOf(searchText, startIndex)) != -1) {
+      if (!gotTop) {
+        // Scroll up to first match keeping it at 5th position.
+        this.scrollPort_.scrollRowToTop(Math.max(0, row - 5));
+        gotTop = true;
+      }
+
+      const wrapper = this.terminal_.getDocument().createElement('div');
+      wrapper.style.cssText = `
+        box-sizing: border-box;
+        background-color: var(--hterm-findings-color);
+        height: var(--hterm-charsize-height);
+        left: calc(var(--hterm-charsize-width) * ${index});
+        opacity: 1;
+        position: absolute;
+        width: calc(var(--hterm-charsize-width) * ${searchText.length})`;
+
+      // Append to x-row.
+      this.terminal_.getRowNode(row).prepend(wrapper);
+      this.findings_.push({row, index, wrapper});
+      startIndex = index + searchText.length;
+    }
+  }
+};
+
+/**
+ * @return {void}
+ */
+hterm.FindBar.prototype.removeFinds = function() {
+  this.findings_.forEach((finding) => {
+    finding.wrapper.remove();
+  });
+  this.findings_ = [];
+};
+
+/**
  * @param {!Event} event The event triggered on input in find bar.
  */
 hterm.FindBar.prototype.onInput_ = function(event) {
-  // TODO(crbug.com/209178): To be implemented.
+  this.syncFindings_(event.target.value);
   event.preventDefault();
 };
 
@@ -131,4 +208,29 @@ hterm.FindBar.prototype.onKeyDown_ = function(event) {
   }
   // TODO(crbug.com/209178): To be implemented.
   event.stopPropagation();
+};
+
+/**
+ * @param {!Event} event The event triggered on focus change in find bar.
+ */
+hterm.FindBar.prototype.onFocus_ = function(event) {
+  this.syncFindings_(event.target.value);
+  event.stopPropagation();
+};
+
+
+/**
+ * Synchronizes the findings in terminal.
+ *
+ * @param {string} searchText
+ */
+hterm.FindBar.prototype.syncFindings_ = function(searchText) {
+  if (this.timeoutFindBar) {
+    return;
+  }
+  this.timeoutFindBar = setTimeout(() => {
+    this.removeFinds();
+    this.findText(searchText);
+    delete this.timeoutFindBar;
+  });
 };
