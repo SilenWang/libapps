@@ -46,6 +46,9 @@ beforeEach(function() {
  * Remove the terminal.
  */
 afterEach(function() {
+  if (this.findBar.isVisible_) {
+    this.findBar.close();
+  }
   window.document.body.removeChild(this.div);
 });
 
@@ -119,5 +122,4 @@ it('handles-findbar-input', function() {
   assert.equal(this.inputElement.value, 'Hello World');
   assert.equal(doc.activeElement, this.inputElement);
 });
-
 });
