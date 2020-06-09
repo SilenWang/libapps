@@ -60,7 +60,7 @@ hterm.PubSub.prototype.unsubscribe = function(subject, callback) {
   if (i < 0) {
     throw new Error(`Not subscribed: ${subject}`);
   }
-
+  
   list.splice(i, 1);
 };
 
