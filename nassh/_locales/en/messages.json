@@ -432,7 +432,11 @@
 	"HTERM_NAME_PREF_ENVIRONMENT": {
 		"description": "Label text shown for the 'environment' preference.",
 		"message": "Environment variables"
-	},
+  },
+	"HTERM_NAME_PREF_FIND_RESULT_COLOR": {
+		"description": "Label text shown for the 'find-result-color' preference.",
+		"message": "Find results hightlight color"
+	},  
 	"HTERM_NAME_PREF_FONT_FAMILY": {
 		"description": "Label text shown for the 'font-family' preference.",
 		"message": "Text font family"
@@ -744,7 +748,11 @@
 	"HTERM_PREF_ENVIRONMENT": {
 		"description": "Help text shown for the 'environment' preference.",
 		"message": "The initial set of environment variables, as an object."
-	},
+  },
+	"HTERM_PREF_FIND_RESULT_COLOR": {
+		"description": "Label text shown for the 'find-result-color' preference.",
+		"message": "The background color to highlight search results of find bar."
+	},   
 	"HTERM_PREF_FONT_FAMILY": {
 		"description": "Help text shown for the 'font-family' preference.",
 		"message": "Default font family for the terminal text."
