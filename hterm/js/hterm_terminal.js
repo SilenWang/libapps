@@ -4246,3 +4246,10 @@ hterm.Terminal.prototype.onOpenOptionsPage = function() {};
 hterm.Terminal.prototype.onOpenOptionsPage_ = function() {
   this.onOpenOptionsPage();
 };
+
+/**
+ * @return {!hterm.ScrollPort}
+ */
+hterm.Terminal.prototype.getScrollPort = function() {
+  return this.scrollPort_;
+};
