@@ -185,6 +185,11 @@ hterm.Terminal = function(profileId) {
 
   this.setProfile(profileId || 'default',
                   function() { this.onTerminalReady(); }.bind(this));
+
+   /** @private {!hterm.FindBar}
+    *  @const
+    */
+   this.findBar_ = new hterm.FindBar();
 };
 
 /**
@@ -1863,6 +1868,8 @@ border-color: var(--hterm-cursor-color);
 
   this.scrollPort_.focus();
   this.scrollPort_.scheduleRedraw();
+
+  this.findBar_.decorate(this.document_);  // Added find Bar element here
 };
 
 /**
@@ -4237,4 +4244,11 @@ hterm.Terminal.prototype.onOpenOptionsPage = function() {};
  */
 hterm.Terminal.prototype.onOpenOptionsPage_ = function() {
   this.onOpenOptionsPage();
+};
+
+/**
+ * @return {!hterm.FindBar}
+ */
+hterm.Terminal.prototype.getFindBar = function(){
+  return this.findBar_;
 };
