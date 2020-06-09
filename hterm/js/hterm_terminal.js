@@ -3770,6 +3770,7 @@ hterm.Terminal.prototype.onVTKeystroke = function(string) {
 
   this.pauseCursorBlink_();
 
+  this.findBar.onTerminalTextInput();
   this.io.onVTKeystroke(string);
 };
 
@@ -4104,6 +4105,7 @@ hterm.Terminal.prototype.onPasteData_ = function(data) {
   }
 
   this.io.sendString(data);
+  this.findBar.onTerminalTextInput();
 };
 
 /**
@@ -4245,4 +4247,11 @@ hterm.Terminal.prototype.onOpenOptionsPage = function() {};
  */
 hterm.Terminal.prototype.onOpenOptionsPage_ = function() {
   this.onOpenOptionsPage();
+};
+
+/**
+ * @return {!hterm.ScrollPort}
+ */
+hterm.Terminal.prototype.getScrollPort = function() {
+  return this.scrollPort_;
 };

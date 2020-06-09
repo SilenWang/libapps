@@ -21,6 +21,12 @@ hterm.FindBar = function(terminal) {
    */
   this.terminal_ = terminal;
 
+  /**
+   *  @private {!hterm.ScrollPort}
+   *  @const
+   */
+  this.scrollPort_ = terminal.getScrollPort();
+
   /** @private {?Element} */
   this.findBar_ = null;
 
@@ -38,7 +44,33 @@ hterm.FindBar = function(terminal) {
 
   /** @type {boolean} */
   this.underTest = false;
+
+  /**
+   * The Array that stores all the results of find bar.
+   * The index of array will act like row number.
+   *
+   * @private {!Array<!Array<!hterm.FindBar.Result>>}
+   */
+  this.results_ = [];
+
+  // Timeouts of findbar that need to be clear.
+  this.timeout_ = {};
+
+  /** @private {string} */
+  this.inputText_ = '';
+
+  /** @private {?Element} */
+  this.resultArea_ = null;
+
+  /** @private {boolean} */
+  this.isDisplay = false;
+
+  // Keep track of subscribers.
+  this.subscribers_ = {};
 };
+
+/** @typedef {{index: number, wrapper: !Element}} */
+hterm.FindBar.Result;
 
 /**
  * @param {!Document} document
@@ -76,6 +108,12 @@ hterm.FindBar.prototype.decorate = function(document) {
   this.closeButton_.addEventListener('click', el(this.close));
 
   document.body.appendChild(this.findBar_);
+
+  this.resultArea_ = document.createElement('div');
+  this.resultArea_.id = 'hterm:find-result-area';
+  document.body.appendChild(this.resultArea_);
+
+  this.terminal_.setCssVar('find-result-color', 'rgb(102, 204, 255, 0.5)');
 };
 
 /**
@@ -86,25 +124,82 @@ hterm.FindBar.prototype.display = function() {
     // TODO(crbug.com/209178): To be implemented.
     return;
   }
+  const el = (e) => /** @type {!EventListener} */ (e.bind(this));
+  this.subscribers_.scroll = el(this.onScroll_);
+  this.scrollPort_.subscribe('scroll', this.subscribers_.scroll);
   this.findBar_.classList.add('enabled');
   this.findBar_.removeAttribute('aria-hidden');
   this.input_.focus();
+  this.isDisplay = true;
 };
 
 /**
  * Close find bar.
  */
 hterm.FindBar.prototype.close = function() {
+  this.removeResults_();
   this.findBar_.classList.remove('enabled');
   this.findBar_.setAttribute('aria-hidden', 'true');
   this.terminal_.focus();
+  this.scrollPort_.unsubscribe('scroll', this.subscribers_.scroll);
+  this.isDisplay = false;
+};
+
+/**
+ * Find all the matching strings in terminal and push
+ * them into the array row-wise.
+ */
+hterm.FindBar.prototype.syncResults_ = function() {
+  this.removeResults_();
+
+  let searchText = this.inputText_;
+  if (searchText == '') {
+    return;
+  }
+  const rowNumber = this.terminal_.getRowCount();
+  // Case-insensitive search.
+  searchText = searchText.toLowerCase();
+
+  for (let row = 0; row < rowNumber; row++) {
+    const rowText = this.terminal_.getRowText(row).toLowerCase();
+    let index;
+    let startIndex = 0;
+    const rowResult = [];
+    while ((index = rowText.indexOf(searchText, startIndex)) != -1) {
+      const wrapper = this.terminal_.getDocument().createElement('div');
+      wrapper.style.cssText = `
+        box-sizing: border-box;
+        background-color: var(--hterm-find-result-color);
+        height: var(--hterm-charsize-height);
+        left: calc(var(--hterm-screen-padding-size) + 
+              var(--hterm-charsize-width) * ${index});
+        opacity: 1;
+        position: absolute;
+        width: calc(var(--hterm-charsize-width) * ${searchText.length});`;
+
+      rowResult.push({index, wrapper});
+      startIndex = index + searchText.length;
+    }
+    // Push results row-wise.
+    this.results_.push(rowResult);
+  }
+  this.scheduleSyncRedrawResults_();
+};
+
+/**
+ * Clear all the search results.
+ */
+hterm.FindBar.prototype.removeResults_ = function() {
+  this.resultArea_.textContent = '';
+  this.results_ = [];
 };
 
 /**
  * @param {!Event} event The event triggered on input in find bar.
  */
 hterm.FindBar.prototype.onInput_ = function(event) {
-  // TODO(crbug.com/209178): To be implemented.
+  this.inputText_ = event.target.value;
+  this.scheduleSyncResults_();
   event.preventDefault();
 };
 
@@ -131,4 +226,75 @@ hterm.FindBar.prototype.onKeyDown_ = function(event) {
   }
   // TODO(crbug.com/209178): To be implemented.
   event.stopPropagation();
+};
+
+
+/**
+ * Synchronize the search results in terminal.
+ *
+ * The sync will happen asynchronously, soon after the call stack winds down.
+ * Multiple calls will be coalesced into a single sync.
+ */
+hterm.FindBar.prototype.scheduleSyncResults_ = function() {
+  if (this.timeout_.results) {
+    return;
+  }
+  this.timeout_.results = setTimeout(() => {
+    this.syncResults_();
+    delete this.timeout_.results;
+  });
+};
+
+/**
+ * Event triggered during text input in terminal.
+ */
+hterm.FindBar.prototype.onTerminalTextInput = function() {
+  if (!this.isDisplay) {
+    return;
+  }
+  this.scheduleSyncResults_();
+};
+
+/**
+ * Event triggered when screen is scrolled.
+ */
+hterm.FindBar.prototype.onScroll_ = function() {
+  this.scheduleSyncRedrawResults_();
+};
+
+/**
+ * Synchronize redrawing of search results present on the screen.
+ *
+ * The sync will happen asynchronously, soon after the call stack winds down.
+ * Multiple calls will be coalesced into a single sync.
+ */
+hterm.FindBar.prototype.scheduleSyncRedrawResults_ = function() {
+  if (this.timeout_.redrawResults) {
+    return;
+  }
+  this.timeout_.redrawResults = setTimeout(() => {
+    this.syncRedrawResults_();
+    delete this.timeout_.redrawResults;
+  });
+};
+
+/**
+ * Redraw and highlight all the search results present on the screen.
+ */
+hterm.FindBar.prototype.syncRedrawResults_ = function() {
+  // No input text means empty result array.
+  if (this.inputText_ == '') {
+    return;
+  }
+  this.resultArea_.textContent = '';
+  const topRowIndex = this.scrollPort_.getTopRowIndex();
+  const bottomRowIndex = this.scrollPort_.getBottomRowIndex(topRowIndex);
+  for (let row = topRowIndex; row <= bottomRowIndex; row++) {
+    this.results_[row].forEach((result) => {
+      result.wrapper.style.top =
+          `calc(var(--hterm-screen-padding-size) + ` +
+           `var(--hterm-charsize-height) * ${row - topRowIndex})`;
+      this.resultArea_.appendChild(result.wrapper);
+    });
+  }
 };
