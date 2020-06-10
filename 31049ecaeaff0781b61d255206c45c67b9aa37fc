@@ -1,0 +1,353 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81fa61fa_e0a97032",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-10T04:34:16Z",
+      "side": 1,
+      "message": "Change this to:\n\n  hterm: add find bar\n\nWe start with the name of the component (libapps, hterm, nassh, terminal).",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "31049ecaeaff0781b61d255206c45c67b9aa37fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82c4b402_c9c8365e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-10T04:34:16Z",
+      "side": 1,
+      "message": "This description could be better.\n\nThe find bar opens when a user presses Ctrl+Shift+F, and allows the user to search for text in the terminal output. It closes either by the ESC key, or by clicking the close button. The find bar will take keyboard focus while it is open.",
+      "revId": "31049ecaeaff0781b61d255206c45c67b9aa37fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "465fa46a_679ceec0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-10T04:34:16Z",
+      "side": 1,
+      "message": "No need for this line",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 47
+      },
+      "revId": "31049ecaeaff0781b61d255206c45c67b9aa37fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "880f0578_9004738d",
+        "filename": "hterm/html/hterm.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-10T04:34:16Z",
+      "side": 1,
+      "message": "sort this alphabetically - and other places like this",
+      "revId": "31049ecaeaff0781b61d255206c45c67b9aa37fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cef5dad6_bbcbf473",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-10T04:34:16Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "31049ecaeaff0781b61d255206c45c67b9aa37fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "340bf369_17eeffa4",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-10T04:34:16Z",
+      "side": 1,
+      "message": "Annotate each field with its type.  See https://github.com/google/closure-compiler/wiki/Annotating-JavaScript-for-the-Closure-Compiler\n\nIf the fields are named well, I don\u0027t think they need any extra comments.\n\n /** @private {?Document} */\n this.document_;",
+      "revId": "31049ecaeaff0781b61d255206c45c67b9aa37fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd79c53c_7a67d14d",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-10T04:34:16Z",
+      "side": 1,
+      "message": "Maybe name this \u0027isDisplayed_\u0027 so that it is clear that it is a boolean.",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "31049ecaeaff0781b61d255206c45c67b9aa37fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98a1222c_879d2b79",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-10T04:34:16Z",
+      "side": 1,
+      "message": "Add find bar to the specified document.",
+      "revId": "31049ecaeaff0781b61d255206c45c67b9aa37fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fcaa660_e5b8b190",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-10T04:34:16Z",
+      "side": 1,
+      "message": "It is an idiom to use a name like \u0027decorate\u0027 when you pass a Document or Element to be used as a host.",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "31049ecaeaff0781b61d255206c45c67b9aa37fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb43f428_6ee0966f",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-10T04:34:16Z",
+      "side": 1,
+      "message": "Would it be simpler to apply the style directly to the findBar_ and other elements?",
+      "revId": "31049ecaeaff0781b61d255206c45c67b9aa37fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c0f7d84_add344e2",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-10T04:34:16Z",
+      "side": 1,
+      "message": "Could you use innerHtml here to do a lot of this?\n\nthis.findBar_ \u003d document.createElement(\u0027div\u0027);\nthis.findBar_.innerHtml \u003d `\n \u003cdiv id\u003d\u003e ... \u003c/div\u003e\n \u003cdiv id\u003d\u003e ... \u003c/div\u003e\n \u003cdiv id\u003d\u003e ... \u003c/div\u003e\n`",
+      "revId": "31049ecaeaff0781b61d255206c45c67b9aa37fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "327ac38e_6412ea5f",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-10T04:34:16Z",
+      "side": 1,
+      "message": "It is ok to give a simple description here since the code is quite obvious.\n\n \"Display find bar.\"",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 34
+      },
+      "revId": "31049ecaeaff0781b61d255206c45c67b9aa37fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b1ab4e9_b0382f61",
+        "filename": "hterm/js/hterm_find_tests.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-10T04:34:16Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "31049ecaeaff0781b61d255206c45c67b9aa37fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4030da07_3e73db24",
+        "filename": "hterm/js/hterm_find_tests.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-10T04:34:16Z",
+      "side": 1,
+      "message": "This code is in the \u0027afterEach\u0027 function.  I don\u0027t think it is needed here.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 77
+      },
+      "revId": "31049ecaeaff0781b61d255206c45c67b9aa37fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbba3643_ff69767d",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-10T04:34:16Z",
+      "side": 1,
+      "message": "Display the find bar.",
+      "range": {
+        "startLine": 774,
+        "startChar": 0,
+        "endLine": 775,
+        "endChar": 49
+      },
+      "revId": "31049ecaeaff0781b61d255206c45c67b9aa37fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93279a46_5b91087d",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-10T04:34:16Z",
+      "side": 1,
+      "message": "symbol",
+      "range": {
+        "startLine": 778,
+        "startChar": 12,
+        "endLine": 778,
+        "endChar": 25
+      },
+      "revId": "31049ecaeaff0781b61d255206c45c67b9aa37fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9de6fa9c_6873dccb",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-10T04:34:16Z",
+      "side": 1,
+      "message": "Create a \u0027displayFindBar\u0027 function on terminal.  Then this becomes:\n\nthis.keyboard.terminal.displayFindBar();",
+      "revId": "31049ecaeaff0781b61d255206c45c67b9aa37fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
