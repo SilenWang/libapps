@@ -1,0 +1,284 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5324c94_a7ea3df3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T05:24:41Z",
+      "side": 1,
+      "message": "Bug: 1017553",
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3dfd192_5070f7a5",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T05:24:41Z",
+      "side": 1,
+      "message": "Change filename to hterm_find_bar.js to be consistent with class name.",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 13
+      },
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04458bd9_ee77220e",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T05:24:41Z",
+      "side": 1,
+      "message": "Make this an i18n message.\n\ne,g.\nhterm.msg(\u0027BUTTON_CLOSE\u0027);\n\nAdd to nassh/_locales/en/messages.json",
+      "range": {
+        "startLine": 135,
+        "startChar": 58,
+        "endLine": 135,
+        "endChar": 72
+      },
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7053fe18_ff4fe19c",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T05:24:41Z",
+      "side": 1,
+      "message": "id\u003d\"#find-bar-close\"",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 9
+      },
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69aafadd_5d3f1d7f",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T05:24:41Z",
+      "side": 1,
+      "message": "this.findBar_.getElementById(\u0027find-bar-close\u0027).addEventListener(\n    \u0027click\u0027, this.close.bind(this));",
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d96a0fca_ce831e41",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T05:24:41Z",
+      "side": 1,
+      "message": "/**\n * Close find bar.\n */\nhterm.FindBar.prototype.close \u003d function(){\n  this.findBar_.classList.remove(\u0027enabled\u0027);\n  this.document_.body.querySelector(\u0027x-screen\u0027).focus();\n};",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 2
+      },
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86e59131_30ad5660",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T05:24:41Z",
+      "side": 1,
+      "message": "Set the comment for all these functions to:\n\n// TODO(crbug.com/1017553): To be implemented.",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 39
+      },
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "021eb1cf_a996268c",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T05:24:41Z",
+      "side": 1,
+      "message": "function not needed",
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c49d5322_0775de47",
+        "filename": "hterm/js/hterm_find_tests.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T05:24:41Z",
+      "side": 1,
+      "message": "delete this empty line",
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86a80c83_6f38c084",
+        "filename": "hterm/js/hterm_find_tests.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T05:24:41Z",
+      "side": 1,
+      "message": "Dont create a new FindBar.  Use this.terminal.findBar_",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8533a958_3b52f05c",
+        "filename": "hterm/js/hterm_find_tests.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T05:24:41Z",
+      "side": 1,
+      "message": "Make this either this.terminal.displayFindBar(), or this.terminal.findBar_.display().\n\nOr\n  this.terminal.getFindBar().display()",
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3d68065_eb73ca10",
+        "filename": "hterm/js/hterm_find_tests.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T05:24:41Z",
+      "side": 1,
+      "message": "I\u0027m not really sure about having a test that needs to take 300ms.\n\nMaybe \n\n  // Find bar should be closed by default.\n  assert.isFalse(this.findBarDiv.classList.includes(\u0027enabled\u0027));\n  // check posistion of top?\n\n  findBar.show();\n  assert.isTrue(this.findBarDiv.classList.includes(\u0027enabled\u0027));\n  // check position of top\n\n  this.terminal.getFindBar().close()\n  assert.isFalse(this.findBarDiv.classList.includes(\u0027enabled\u0027));",
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2ea18d6_6586cf7d",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T05:24:41Z",
+      "side": 1,
+      "message": "Put this variable in hterm.Terminal.\n\nMake this private unless there is a particular need to be public.\n\n   /** @private {!hterm.FindBar} */\n  this.findBar_ \u003d new hterm.FindBar();",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 37
+      },
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c57a76fc_961c7a4f",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 4247,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T05:24:41Z",
+      "side": 1,
+      "message": "We probably don\u0027t have a need for this function right now.",
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

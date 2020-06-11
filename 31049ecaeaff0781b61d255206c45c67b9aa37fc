@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "f25226d0_b58b3001",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T05:24:41Z",
+      "side": 1,
+      "message": "You need to add your own newline chars.  Keep it to 72 chars I think",
+      "parentUuid": "d1e893a1_38f80f9e",
+      "revId": "31049ecaeaff0781b61d255206c45c67b9aa37fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "465fa46a_679ceec0",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -374,6 +392,30 @@
       "revId": "31049ecaeaff0781b61d255206c45c67b9aa37fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2ca98a5_c6abe304",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T05:24:41Z",
+      "side": 1,
+      "message": "Go for just |decorate|.",
+      "parentUuid": "500f8096_c3154ebb",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "31049ecaeaff0781b61d255206c45c67b9aa37fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
