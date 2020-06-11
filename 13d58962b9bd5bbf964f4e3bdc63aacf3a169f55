@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "467f072d_32b1581a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T23:57:31Z",
+      "side": 1,
+      "message": "Sorry, the bug number has changed now.  Use the format I suggested.\n\nBug: 209178",
+      "parentUuid": "856a2194_e500f013",
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3dfd192_5070f7a5",
         "filename": "hterm/js/hterm_find.js",
         "patchSetId": 7
@@ -81,6 +99,30 @@
       "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13bd8fba_4fcabac9",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T23:57:31Z",
+      "side": 1,
+      "message": "Put the copyright back",
+      "parentUuid": "a012da92_5ac31554",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 13
+      },
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -175,6 +217,30 @@
       "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d8d08ba_f7d9165b",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T23:57:31Z",
+      "side": 1,
+      "message": "Don\u0027t include the empty args and default message.  Just\n\n hterm.msg(\u0027BUTTON_CLOSE\u0027);",
+      "parentUuid": "80f1dd3a_6c920dca",
+      "range": {
+        "startLine": 135,
+        "startChar": 58,
+        "endLine": 135,
+        "endChar": 72
+      },
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -278,6 +344,30 @@
     },
     {
       "key": {
+        "uuid": "86e611d2_29be7a05",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T23:57:31Z",
+      "side": 1,
+      "message": "Fix comment",
+      "parentUuid": "e5201440_25671f7e",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 2
+      },
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "86e59131_30ad5660",
         "filename": "hterm/js/hterm_find.js",
         "patchSetId": 7
@@ -322,6 +412,30 @@
       "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50a6396e_2810d212",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T23:57:31Z",
+      "side": 1,
+      "message": "Bug now changed to 209178.\n\nPlease update comments for onInput, onKeyPressed, onInputText to be:\n\n// TODO(crbug.com/209178): To be implemented.",
+      "parentUuid": "b13cf000_4412a551",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 39
+      },
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -591,6 +705,24 @@
       "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9908fc3_daae3618",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 4247,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T23:57:31Z",
+      "side": 1,
+      "message": "Delete this function and refer to the field directly.\n\nterminal.findBar.",
+      "parentUuid": "3ebfb35a_aec03959",
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

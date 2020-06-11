@@ -1,0 +1,271 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78446432_d4e386db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T23:57:31Z",
+      "side": 1,
+      "message": "Use full grammar and punctuation.  The last sentence would be better moved to be the first sentence.\n\nE.g.\n\nThe find bar allows users to search for text in the terminal output.  It displays and is focused when Ctrl+Shift+F is pressed.\nIt closes either by pressing the ESC key (focus should be on the\nfind bar), or when the close button is clicked. The focus will then\nreturn to the terminal.",
+      "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91e80735_a2ff0478",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T23:57:31Z",
+      "side": 1,
+      "message": "delete empty line\nhttps://google.github.io/styleguide/jsguide.html#formatting-vertical-whitespace",
+      "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef8cca0f_0008d011",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T23:57:31Z",
+      "side": 1,
+      "message": "Remove the comment.\n\n  /** @private {?Document} *?\n  this.document_;",
+      "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaacceb6_25352200",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T23:57:31Z",
+      "side": 1,
+      "message": "delete empty line",
+      "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc4cc079_9d161b24",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T23:57:31Z",
+      "side": 1,
+      "message": "Make all comments complete sentences including period.\n\nIn this case, I don\u0027t think the comment is needed.",
+      "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aa456c3_c1d60020",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T23:57:31Z",
+      "side": 1,
+      "message": "Is the id used?  If not, delete it.",
+      "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3976a81_ef366fd3",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T23:57:31Z",
+      "side": 1,
+      "message": "Move this indentation to either zero, or 4.",
+      "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "535786b6_5bc36597",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T23:57:31Z",
+      "side": 1,
+      "message": "The double backslash seems confusing to me.  I think it is ok to remove the \u0027hterm:\u0027 prefix.  Use \u0027find-bar\u0027 as the prefix for all IDs.\n\n #find-bar {\n   ...\n }",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50945288_24735f23",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T23:57:31Z",
+      "side": 1,
+      "message": "#find-bar-vertical-separator",
+      "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb14da1a_8904d3d8",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T23:57:31Z",
+      "side": 1,
+      "message": "delete trailing spaces\n\nYou can run the linter and test pages locally:\n\n hterm/bin/lint \u0026\u0026 hterm/bin/load_tests",
+      "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5151a8d2_a0c441c1",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T23:57:31Z",
+      "side": 1,
+      "message": "Delete |before| and |after|, and move this logic into |beforeEach| and |afterEach|.  Take a look at how other tests do this.",
+      "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe9aa7e5_aa98f9e1",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T23:57:31Z",
+      "side": 1,
+      "message": "If we were going to use this, format it as:\n\n  /**\n   * @private {!hterm.FindBar}\n   * @const\n   */\n\nBut, it is better to make this public similar to this.keyboard and other fields.  Since we are constructing it in-place, I don\u0027t believe that we need to tell closure compiler the type.  Having const is good though.\n\nSo make it:\n\n  /** @const */\n  this.findBar \u003d new hterm.FindBar();",
+      "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48b52c38_ef25d0e9",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 1706,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T23:57:31Z",
+      "side": 1,
+      "message": "Maybe here have:\n\n  this.findBar_.decorate(this.document_);",
+      "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7618dc63_57f02900",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 1872,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T23:57:31Z",
+      "side": 1,
+      "message": "Delete comment.\n\nDo you think it makes more sense for this to be in Terminal.decorate?  Or above just after |this.accessibilityReader_.decorate(this.document_);|",
+      "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20abfcfc_ce52b028",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 14
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-11T23:57:31Z",
+      "side": 1,
+      "message": "Make this more generic since it might be reused in other places.\n\n\t\"HTERM_BUTTON_CLOSE\": {\n\t\t\"description\": \"Button label for closing the currently focused visual element.\",\n\t\t\"message\": \"Close\"\n\t},",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 3
+      },
+      "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
