@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a07491e8_9e4e03be",
+        "filename": "hterm/html/hterm.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-12T21:57:30Z",
+      "side": 1,
+      "message": "This would be better using lib.registerInit.  See below",
+      "revId": "72cd982450989acc304ef64d315cd364be707860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b93ba8bd_4e073693",
+        "filename": "hterm/html/hterm.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-12T21:57:30Z",
+      "side": 1,
+      "message": "// Load i18n messages.\nlib.registerInit(\u0027messages\u0027, async (onInit) \u003d\u003e {\n  // Try to load the messages database from nassh.  This isn\u0027t strictly needed\n  // (so if it fails, it should be fine), but does help when testing locally.\n  // $1 here means we search the user\u0027s language.  Change it to \u0027en\u0027 or another\n  // specific language to test those specifically.\n  const lang \u003d \u0027$1\u0027;\n  await hterm.messageManager.findAndLoadMessages(\n      lib.f.getURL(`../../nassh/_locales/${lang}/messages.json`));\n  onInit();\n});",
+      "revId": "72cd982450989acc304ef64d315cd364be707860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
