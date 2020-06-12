@@ -670,6 +670,18 @@ You'll have to adjust your keyboard/muscle memory accordingly.
   this.  It will also disable "real" bold characters, using only bright
   colors to indicate bold.
 
+### Which fonts are supported?
+
+  The following fonts are bundled with Secure Shell and loaded automatically
+  as web fonts. These bundled fonts include PowerLine symbols:
+   * Cousine
+   * Deja Vu Sans Mono
+   * Inconsolata
+   * Noto Sans Mono
+   * Roboto Mono
+   * Source Code Pro
+
+  You can also specify other fonts if they are installed on your system.
 
 ### How do I change the default font size?
 

@@ -12,6 +12,7 @@ js/*.rollup.js
 
 # Stuff we build for distribution
 dist
+fonts
 /nassh-*.tgz
 
 # npm related dirs.
