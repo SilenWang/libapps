@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "b8337f4f_56990ec8",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-06-12T01:00:06Z",
+      "side": 1,
+      "message": "Joel probably means\n\n  /** @private {?Document} */",
+      "parentUuid": "ef8cca0f_0008d011",
+      "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eaacceb6_25352200",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 14
@@ -144,6 +162,29 @@
     },
     {
       "key": {
+        "uuid": "09aec5fb_f37bb9e2",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-06-12T01:00:06Z",
+      "side": 1,
+      "message": "don\u0027t append unit when the number is 0",
+      "range": {
+        "startLine": 63,
+        "startChar": 10,
+        "endLine": 63,
+        "endChar": 13
+      },
+      "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "50945288_24735f23",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 14
@@ -155,6 +196,29 @@
       "writtenOn": "2020-06-11T23:57:31Z",
       "side": 1,
       "message": "#find-bar-vertical-separator",
+      "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a372d656_1c3727ef",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-06-12T01:00:06Z",
+      "side": 1,
+      "message": "indentation is off. Also, it might be better to put the image in a file in hterm/image and then  loaded here with `lib.resource.getData()`. Here is an example which adds copy.svg: https://chromium-review.googlesource.com/c/apps/libapps/+/2195222",
+      "range": {
+        "startLine": 128,
+        "startChar": 6,
+        "endLine": 129,
+        "endChar": 51
+      },
       "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
