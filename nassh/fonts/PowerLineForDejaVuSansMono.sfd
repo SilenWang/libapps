@@ -1,0 +1,66 @@
+SplineFontDB: 3.2
+FontName: PowerLineForDejaVuSansMono
+FullName: PowerLine For DejaVu Sans Mono
+FamilyName: PowerLine For DejaVu Sans Mono
+Weight: Regular
+Copyright: 
+UComments: "2020-6-16: Created with FontForge (http://fontforge.org)"
+Version: 001.000
+ItalicAngle: 0
+UnderlinePosition: -85
+UnderlineWidth: 90
+Ascent: 1556
+Descent: 492
+InvalidEm: 0
+LayerCount: 2
+Layer: 0 0 "Back" 1
+Layer: 1 0 "Fore" 0
+XUID: [1021 845 -1117194560 3375304]
+FSType: 0
+OS2Version: 0
+OS2_WeightWidthSlopeOnly: 0
+OS2_UseTypoMetrics: 1
+CreationTime: 1592263765
+ModificationTime: 1592265865
+PfmFamily: 17
+TTFWeight: 400
+TTFWidth: 5
+LineGap: 0
+VLineGap: 0
+OS2TypoAscent: 1556
+OS2TypoAOffset: 1
+OS2TypoDescent: -492
+OS2TypoDOffset: 1
+OS2TypoLinegap: 410
+OS2WinAscent: 1901
+OS2WinAOffset: 1
+OS2WinDescent: 483
+OS2WinDOffset: 1
+HheadAscent: 1901
+HheadAOffset: 1
+HheadDescent: -483
+HheadDOffset: 1
+OS2Vendor: 'PfEd'
+MarkAttachClasses: 1
+DEI: 91125
+Encoding: ISO8859-1
+UnicodeInterp: none
+NameList: AGL For New Fonts
+DisplaySize: -48
+AntiAlias: 1
+FitToEm: 0
+WinInfo: 0 18 10
+OnlyBitmaps: 1
+BeginPrivate: 0
+EndPrivate
+BeginChars: 256 1
+
+StartChar: uni0000
+Encoding: 0 0 0
+Width: 1233
+VWidth: 0
+Flags: W
+LayerCount: 2
+EndChar
+EndChars
+EndSplineFont

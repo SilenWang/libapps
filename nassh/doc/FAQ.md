@@ -670,6 +670,28 @@ You'll have to adjust your keyboard/muscle memory accordingly.
   this.  It will also disable "real" bold characters, using only bright
   colors to indicate bold.
 
+### Which fonts are supported?
+
+  The following fonts are bundled with Secure Shell and loaded automatically
+  as web fonts:
+   * Cousine
+   * Deja Vu Sans Mono
+   * Inconsolata
+   * Noto Sans Mono
+   * Roboto Mono
+   * Source Code Pro
+
+  You can also specify other fonts if they are installed on your system.
+
+### Can I use PowerLine fonts?
+
+  PowerLine symbols are included as web fonts and loaded for each of the
+  bundled fonts. The fonts use the naming convention `PowerLine For ${font}`.
+  They can be specified along with the main font to provide the required
+  symbols. E.g.
+
+     term_.prefs_.set('font-family',
+         '"Noto Sans Mono", "PowerLine For Noto Sans Mono"')
 
 ### How do I change the default font size?
 

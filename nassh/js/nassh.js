@@ -455,3 +455,38 @@ nassh.osc8Link = function(url, text = url) {
   }
   return `\x1b]8;;${url}\x07${text}\x1b]8;;\x07`;
 };
+
+/**
+ * Load local web fonts.
+ *
+ * @param {!Document} document The document to load into.
+ */
+nassh.loadWebFonts = function(document) {
+  const strip = (s) => s.replace(/\s/g, '');
+  const fonts = [
+    'Cousine',
+    'Deja Vu Sans Mono',
+    'Inconsolata',
+    'Noto Sans Mono',
+    'Roboto Mono',
+    'Source Code Pro'
+  ];
+  const style = document.createElement('style');
+  style.textContent = fonts.map((f) => `
+    @font-face {
+      font-family: '${f}';
+      src: url('../fonts/${strip(f)}-Regular.woff2') format('woff2');
+      font-weight: normal;
+    }
+    @font-face {
+      font-family: '${f}';
+      src: url('../fonts/${strip(f)}-Bold.woff2') format('woff2');
+      font-weight: bold;
+    }
+    @font-face {
+      font-family: 'PowerLine For ${f}';
+      src: url('../fonts/PowerLineFor${strip(f)}.woff2') format('woff2');
+      unicode-range: U+2693,U+270E,U+2714,U+273C,U+2B06-2B07,U+E0A0-E0D4;
+    }`).join('');
+  document.head.appendChild(style);
+};
