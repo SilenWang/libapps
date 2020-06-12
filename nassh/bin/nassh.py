@@ -30,3 +30,4 @@ class HelperProgram(libdot.HelperProgram):
 
 generate_changelog = HelperProgram('generate-changelog')
 mkdeps = HelperProgram('mkdeps')
+fonts = HelperProgram('fonts')
