@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "68d6dad0_25966d23",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-12T09:39:47Z",
+      "side": 1,
+      "message": "you\u0027ll want to use \"Bug: \" instead of \"BUG\u003d\" in this repo",
+      "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91e80735_a2ff0478",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 14
