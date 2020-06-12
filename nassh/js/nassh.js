@@ -455,3 +455,42 @@ nassh.osc8Link = function(url, text = url) {
   }
   return `\x1b]8;;${url}\x07${text}\x1b]8;;\x07`;
 };
+
+/**
+ * Load local web fonts.
+ *
+ * @param {!Document} document The document to load into.
+ * @return {!Promise<!Array<void>>} Promise which resolves when all fonts load.
+ */
+nassh.loadWebFonts = function(document) {
+  const fonts = [
+    'Cousine',
+    'DejaVu Sans Mono',
+    'Inconsolata',
+    'Noto Sans Mono',
+    'Roboto Mono',
+    'Source Code Pro',
+  ];
+  const loaded = [];
+  const load = (font) => {
+    loaded.push(font.load().then(() => { document.fonts.add(font); }));
+  };
+  const unicodeRange =
+      'U+2693,U+26A1,U+2699,U+270E,U+2714,U+2718,U+273C,U+279C,U+27A6,' +
+      'U+2B06-2B07,U+E0A0-E0D4';
+  fonts.forEach((fontName) => {
+    const fileName = fontName.replace(/\s/g, '');
+    load(new FontFace(fontName, `url('../fonts/${fileName}-Regular.woff2')`));
+    load(new FontFace(
+        fontName, `url('../fonts/${fileName}-Bold.woff2')`, {weight: 'bold'}));
+    load(new FontFace(
+        fontName,
+        `url('../fonts/PowerlineFor${fileName}.woff2')`,
+        {unicodeRange}));
+    load(new FontFace(
+        fontName,
+        `url('../fonts/PowerlineFor${fileName}.woff2')`,
+        {unicodeRange, weight: 'bold'}));
+  });
+  return Promise.all(loaded);
+};
