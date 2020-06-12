@@ -84,6 +84,14 @@ function initContent(io) {
 function setupHterm() {
   const term = new hterm.Terminal();
 
+  // Try to load the messages database from nassh.  This isn't strictly needed
+  // (so if it fails, it should be fine), but does help when testing locally.
+  // $1 here means we search the user's language.  Change it to 'en' or another
+  // specific language to test those specifically.
+  const lang = '$1';
+  hterm.messageManager.findAndLoadMessages(
+      lib.f.getURL(`../../nassh/_locales/${lang}/messages.json`));
+
   term.onTerminalReady = function() {
     const io = this.io.push();
     function printPrompt() {
