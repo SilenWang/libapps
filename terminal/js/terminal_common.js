@@ -51,17 +51,29 @@ export const DEFAULT_FONT_SIZE = 13;
 export const DEFAULT_SCREEN_PADDING_SIZE = 8;
 export const DEFAULT_THEME = 'dark';
 
+
+/**
+ * Return PowerLine font name associated with specified font.
+ *
+ * @param {string} fontFamily one of the fonts in SUPPORTED_FONT_FAMILIES.
+ * @return {string}
+ */
+function powerLineFontName(fontFamily) {
+  return `PowerLineFor${fontFamily.replace(/\s/g, '')}`;
+}
+
 /**
  * Convert a font family to a CSS string.
  *
- * @param {string} fontFamily one of the font in SUPPORTED_FONT_FAMILIES.
+ * @param {string} fontFamily one of the fonts in SUPPORTED_FONT_FAMILIES.
  * @return {string}
  */
 export function fontFamilyToCSS(fontFamily) {
+  const powerline = powerLineFontName(fontFamily);
   if (fontFamily === DEFAULT_FONT_FAMILY) {
-    return fontFamily;
+    return `'${fontFamily}', '${powerline}'`;
   }
-  return `'${fontFamily}', '${DEFAULT_FONT_FAMILY}'`;
+  return `'${fontFamily}', '${powerline}', '${DEFAULT_FONT_FAMILY}'`;
 }
 
 /**
@@ -129,6 +141,22 @@ export function normalizePrefsInPlace(prefs) {
     const rgb = lib.colors.setAlpha(backgroundColor, 1);
     prefs.set('background-color', lib.colors.rgbToHex(rgb).toUpperCase());
   }
+}
+
+/**
+ * Load local PowerLine web fonts.
+ *
+ * @param {!Document} document The document to load into.
+ */
+export function loadPowerLineFonts(document) {
+  const style = document.createElement('style');
+  style.textContent = Array.from(SUPPORTED_FONT_FAMILIES.keys()).map((f) => `
+    @font-face {
+      font-family: '${powerLineFontName(f)}';
+      src: url('../fonts/${powerLineFontName(f)}.woff2') format('woff2');
+      unicode-range: U+E0A0-E0D4;
+    }`).join('');
+  document.head.appendChild(style);
 }
 
 /**

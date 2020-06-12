@@ -262,7 +262,8 @@ def mkcrosh(enable_minify, enable_gzip):
 
     # Copy over the Terminal project.
     terminal = os.path.join(libdot.LIBAPPS_DIR, 'terminal')
-    for subdir in ('css', 'html', 'js'):
+    for subdir in ('css', 'fonts', 'html', 'js'):
+        os.makedirs(os.path.join(tmpdir, subdir), exist_ok=True)
         for path in glob.glob(os.path.join(terminal, subdir, '*')):
             if not fnmatch.fnmatch(path, '*_test*'):
                 shutil.copy(path, os.path.join(tmpdir, subdir))

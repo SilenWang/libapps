@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import {definePrefs, loadWebFont, normalizeCSSFontFamily, normalizePrefsInPlace,
-  watchBackgroundColor} from './terminal_common.js';
+import {definePrefs, loadPowerLineFonts, loadWebFont, normalizeCSSFontFamily,
+  normalizePrefsInPlace, watchBackgroundColor} from './terminal_common.js';
 
 export const terminal = {};
 
@@ -106,6 +106,7 @@ terminal.init = function(element) {
     definePrefs(prefs);
     normalizePrefsInPlace(prefs);
     watchBackgroundColor(prefs, /* updateBody= */ true);
+    loadPowerLineFonts(term.getDocument());
 
     const onFontFamilyChanged = async (cssFontFamily) => {
       const fontFamily = normalizeCSSFontFamily(cssFontFamily);
@@ -113,8 +114,7 @@ terminal.init = function(element) {
       // loadWebFont() task, but it should be harmless. Potentially, we can
       // implement a cancellable promise so that we can cancel it.
       try {
-        if (await loadWebFont(element.querySelector('iframe').contentDocument,
-              fontFamily)) {
+        if (await loadWebFont(term.getDocument(), fontFamily)) {
           term.syncFontFamily();
         }
       } catch (error) {
