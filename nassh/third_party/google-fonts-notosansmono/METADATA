@@ -1,0 +1,11 @@
+name: "Noto Sans Mono font"
+description: "Noto Sans Mono font"
+
+third_party {
+  url {
+    type: HOMEPAGE
+    value: "https://github.com/googlefonts/noto-fonts/tree/master/hinted/NotoSansMono"
+  }
+  version: "2019.09.27"
+  last_upgrade_date { year: 2019 month: 07 day: 15 }
+}
