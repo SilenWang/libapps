@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2a5014e8_b39a117b",
+        "filename": "nassh/js/nassh_google.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2020-06-12T23:57:37Z",
+      "side": 1,
+      "message": "I don\u0027t feel strongly. I was thinking of how goog is a google namespace, and goog.js will be obvious to the readers: https://google.github.io/styleguide/jsguide.html.\n\nFeel free to leave unnchanged. It\u0027s a minor issue, and there isn\u0027t anything particularly wrong with using \"google.js\".",
+      "parentUuid": "7e4735cd_6cab527a",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "0deaf55850565f599dc43ede36a6606847af26af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c71649a_e86a782f",
         "filename": "nassh/js/nassh_google.js",
         "patchSetId": 2
@@ -93,6 +117,30 @@
       "revId": "0deaf55850565f599dc43ede36a6606847af26af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bfda4f9_67fde3c6",
+        "filename": "nassh/js/nassh_google.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2020-06-12T23:57:37Z",
+      "side": 1,
+      "message": "Your explanation was too kind and detailed. You could have stopped at the first sentence, because I clearly can\u0027t read code today. :)",
+      "parentUuid": "ae2f5d9f_65381e5b",
+      "range": {
+        "startLine": 69,
+        "startChar": 17,
+        "endLine": 69,
+        "endChar": 29
+      },
+      "revId": "0deaf55850565f599dc43ede36a6606847af26af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
