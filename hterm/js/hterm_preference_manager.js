@@ -445,10 +445,14 @@ hterm.PreferenceManager.defaultPreferences = {
   'font-family': hterm.PreferenceManager.definePref_(
       'Text font family',
       hterm.PreferenceManager.Categories.Appearance,
-      '"DejaVu Sans Mono", "Noto Sans Mono", "Everson Mono", FreeMono, ' +
-      'Menlo, Terminal, monospace',
+      '"DejaVu Sans Mono" "PowerLine For DejaVu Sans Mono", ' +
+      '"Noto Sans Mono", "PowerLine For Noto Sans Mono", "Everson Mono", ' +
+      'FreeMono, Menlo, Terminal, monospace',
       'string',
-      `Default font family for the terminal text.`,
+      `Default font family for the terminal text. ` +
+      `The following fonts are included and can be used, or you can specify ` +
+      `a font installed on your system: 'Cousine', 'Deja Vu Sans Mono', ` +
+      `'Inconsolata', 'Noto Sans Mono', 'Roboto Mono', 'Source Code Pro'.`
   ),
 
   'font-size': hterm.PreferenceManager.definePref_(

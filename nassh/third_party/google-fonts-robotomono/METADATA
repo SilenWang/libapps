@@ -1,0 +1,11 @@
+name: "Roboto Mono font"
+description: "Roboto Mono font"
+
+third_party {
+  url {
+    type: HOMEPAGE
+    value: "https://github.com/google/fonts/tree/master/apache/robotomono/static"
+  }
+  version: "3.0.0"
+  last_upgrade_date { year: 2019 month: 07 day: 15 }
+}
