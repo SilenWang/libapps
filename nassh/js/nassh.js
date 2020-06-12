@@ -455,3 +455,47 @@ nassh.osc8Link = function(url, text = url) {
   }
   return `\x1b]8;;${url}\x07${text}\x1b]8;;\x07`;
 };
+
+/**
+ * Load local web fonts.
+ *
+ * @param {!Document} document The document to load into.
+ * @param {function()=} onLoadingDone optional function to call each time a font
+ *     loads.
+ */
+nassh.loadWebFonts = function(document, onLoadingDone) {
+  // fontName: isWebFont.
+  const fonts = {
+    'Noto Sans Mono': false,
+    'Cousine': false,
+    'Inconsolata': true,
+    'Roboto Mono': true,
+    'Source Code Pro': true,
+  };
+  const imports = [];
+  const fontFaces = [];
+  for (const fontName in fonts) {
+    if (fonts[fontName]) {
+      imports.push(`@import url('https://fonts.googleapis.com/css2?family=` +
+        `${encodeURIComponent(fontName)}:wght@400;700&display=swap');`);
+    }
+    fontFaces.push(`
+      @font-face {
+        font-family: 'Powerline For ${fontName}';
+        src: url('../fonts/PowerlineFor${fontName.replace(/\s/g, '')}.woff2')
+             format('woff2');
+        font-weight: normal bold;
+        unicode-range:
+            U+2693,U+26A1,U+2699,U+270E,U+2714,U+2718,U+273C,U+279C,U+27A6,
+            U+2B06-2B07,U+E0A0-E0D4;
+      }`);
+  }
+
+  const style = document.createElement('style');
+  style.textContent = imports.join('\n') + fontFaces.join('');
+  document.head.appendChild(style);
+
+  if (onLoadingDone) {
+    document.fonts.addEventListener('loadingdone', onLoadingDone);
+  }
+};
