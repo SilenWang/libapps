@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe126653_10bc32b1",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2020-06-12T23:30:43Z",
+      "side": 1,
+      "message": "Let\u0027s use or omit the \"...\" consistently here and in SSH_CERT_CHECK_REFRESH?",
+      "range": {
+        "startLine": 1878,
+        "startChar": 48,
+        "endLine": 1878,
+        "endChar": 51
+      },
+      "revId": "0a12d8c20266411cdff12e391bd4264fca6b4ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c6023d0_a11e10c4",
+        "filename": "nassh/js/nassh_google.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2020-06-12T23:30:43Z",
+      "side": 1,
+      "message": "Any value in generalize this code and the code for findGnubbyExtension, parameterized by the default id and a list of ids to probe?",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 42
+      },
+      "revId": "0a12d8c20266411cdff12e391bd4264fca6b4ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60abadd2_3596c8f7",
+        "filename": "nassh/js/nassh_google.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2020-06-12T23:30:43Z",
+      "side": 1,
+      "message": "Maybe add here that we expect no side-effects on refresh failures, so the connection attempt may proceed with the remaining ~1h of valid SSH cert?",
+      "range": {
+        "startLine": 113,
+        "startChar": 3,
+        "endLine": 113,
+        "endChar": 36
+      },
+      "revId": "0a12d8c20266411cdff12e391bd4264fca6b4ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d3e4b1d_28773d17",
+        "filename": "nassh/js/nassh_google.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2020-06-12T23:30:43Z",
+      "side": 1,
+      "message": "Do we have to have the asymmetry between default gnubby vs gcse extenstion ids are encapsulated?",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 0
+      },
+      "revId": "0a12d8c20266411cdff12e391bd4264fca6b4ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
