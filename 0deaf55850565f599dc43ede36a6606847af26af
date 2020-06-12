@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7e4735cd_6cab527a",
+        "filename": "nassh/js/nassh_google.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-12T23:48:17Z",
+      "side": 1,
+      "message": "i struggled with this.  i thought having \"nassh_google.js\" was better for spelling things out (this is Google-only stuff), but \"nassh.goog\" was OK for coding purposes.",
+      "parentUuid": "b274c6b6_0c7873fe",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "0deaf55850565f599dc43ede36a6606847af26af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8c71649a_e86a782f",
         "filename": "nassh/js/nassh_google.js",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2020-06-12T22:24:37Z",
       "side": 1,
       "message": "\"probe for ${id}\" to be explicit about what was probed?",
+      "range": {
+        "startLine": 69,
+        "startChar": 17,
+        "endLine": 69,
+        "endChar": 29
+      },
+      "revId": "0deaf55850565f599dc43ede36a6606847af26af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae2f5d9f_65381e5b",
+        "filename": "nassh/js/nassh_google.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-12T23:48:17Z",
+      "side": 1,
+      "message": "|id| isn\u0027t in this closure.  it\u0027s only in the extensions.map callback above.\n\n(id) \u003d\u003e check(id) is the callback to extensions.map which produces a new array of promises.\n\nPromise.all() then consumes all of those and waits for them to settle before calling this (results) \u003d\u003e {...} func.\n\nso i could include ${extensions} in the log output here, but since it\u0027s a constant of ids, i figured it wasn\u0027t worth the noise as it\u0027d be ~160 chars of just unreadable ids.",
+      "parentUuid": "8c71649a_e86a782f",
       "range": {
         "startLine": 69,
         "startChar": 17,
