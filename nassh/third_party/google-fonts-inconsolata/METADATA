@@ -1,0 +1,11 @@
+name: "Inconsolata font"
+description: "Inconsolata font"
+
+third_party {
+  url {
+    type: HOMEPAGE
+    value: "https://github.com/googlefonts/Inconsolata"
+  }
+  version: "3.000"
+  last_upgrade_date { year: 2019 month: 07 day: 15 }
+}
