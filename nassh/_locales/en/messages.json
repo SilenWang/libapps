@@ -730,8 +730,8 @@
 		"message": "The initial set of environment variables, as an object."
 	},
 	"HTERM_PREF_FONT_FAMILY": {
-		"description": "Help text shown for the 'font-family' preference.",
-		"message": "Default font family for the terminal text."
+		"description": "Help text shown for the 'font-family' preference. Do not translate font names in the list provided.",
+		"message": "Default font family for the terminal text. The following fonts are included and can be used, or you can specify a font installed on your system: 'Cousine', 'Deja Vu Sans Mono', 'Inconsolata', 'Noto Sans Mono', 'Roboto Mono', 'Source Code Pro'."
 	},
 	"HTERM_PREF_FONT_SIZE": {
 		"description": "Help text shown for the 'font-size' preference.",

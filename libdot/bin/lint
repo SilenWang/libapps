@@ -216,6 +216,11 @@ def main(argv, get_default_paths=get_known_sources, basedir=None, mkdeps=None,
     }
     checks = []
 
+    IGNORE_EXTENSIONS = ['.ttf', '.woff2']
+    ignore_files = [x for x in opts.paths
+                    if os.path.splitext(x)[1] in IGNORE_EXTENSIONS]
+    tolint_paths -= set(ignore_files)
+
     js_files = [x for x in opts.paths if x.endswith('.js')]
     tolint_paths -= set(js_files)
     if js_files and opts.js:
@@ -249,8 +254,8 @@ def main(argv, get_default_paths=get_known_sources, basedir=None, mkdeps=None,
         'Dockerfile', 'LICENSE', 'Makefile', 'METADATA', 'OWNERS',
     }
     TEXT_EXTENSIONS = {
-        '.cfg', '.concat', '.css', '.el', '.json', '.md', '.sh', '.svg', '.txt',
-        '.vim', '.xml',
+        '.cfg', '.concat', '.css', '.el', '.json', '.md', '.sfd', '.sh',
+        '.svg', '.txt', '.vim', '.xml',
     }
     text_files = [x for x in opts.paths
                   if (os.path.basename(x) in TEXT_FILENAMES or
