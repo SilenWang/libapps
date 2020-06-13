@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "9ff16d60_0905ce26",
+        "filename": "nassh/js/nassh_google.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2020-06-13T00:34:40Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "a234e96d_79ef2ff4",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 42
+      },
+      "revId": "0a12d8c20266411cdff12e391bd4264fca6b4ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60abadd2_3596c8f7",
         "filename": "nassh/js/nassh_google.js",
         "patchSetId": 2
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "not sure what you mean ...",
       "parentUuid": "4d3e4b1d_28773d17",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 0
+      },
+      "revId": "0a12d8c20266411cdff12e391bd4264fca6b4ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "080d3c9b_947dc4da",
+        "filename": "nassh/js/nassh_google.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2020-06-13T00:34:40Z",
+      "side": 1,
+      "message": "Solving similar issues symmetrically would result in either of these: 😊\n\n  nassh.goog.findGnubbyExtension();\n  nassh.goog.findGcseExtension();\n\n  nassh.goog.gnubby.findExtension();\n  nassh.goog.gcse.findExtension();\n\nAlso not a blocking comment for this change -- if it makes sense to do, a separate CL is fine.",
+      "parentUuid": "f26ad90f_ee9fb589",
       "range": {
         "startLine": 147,
         "startChar": 0,
