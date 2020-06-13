@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c979ca08_407da8c0",
+        "filename": "hterm/html/hterm.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-13T02:46:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a07491e8_9e4e03be",
+      "revId": "72cd982450989acc304ef64d315cd364be707860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b93ba8bd_4e073693",
         "filename": "hterm/html/hterm.html",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-06-12T21:57:30Z",
       "side": 1,
       "message": "// Load i18n messages.\nlib.registerInit(\u0027messages\u0027, async (onInit) \u003d\u003e {\n  // Try to load the messages database from nassh.  This isn\u0027t strictly needed\n  // (so if it fails, it should be fine), but does help when testing locally.\n  // $1 here means we search the user\u0027s language.  Change it to \u0027en\u0027 or another\n  // specific language to test those specifically.\n  const lang \u003d \u0027$1\u0027;\n  await hterm.messageManager.findAndLoadMessages(\n      lib.f.getURL(`../../nassh/_locales/${lang}/messages.json`));\n  onInit();\n});",
+      "revId": "72cd982450989acc304ef64d315cd364be707860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76709be7_88e405c4",
+        "filename": "hterm/html/hterm.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-13T02:46:31Z",
+      "side": 1,
+      "message": "mmm lib.registerInit doesn\u0027t support async.  so i guess the terminal code is broken atm.",
+      "parentUuid": "b93ba8bd_4e073693",
       "revId": "72cd982450989acc304ef64d315cd364be707860",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
