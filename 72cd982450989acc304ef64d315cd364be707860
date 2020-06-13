@@ -87,6 +87,24 @@
       "revId": "72cd982450989acc304ef64d315cd364be707860",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de139a1d_33c44b67",
+        "filename": "hterm/html/hterm.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-13T03:14:39Z",
+      "side": 1,
+      "message": "appearing to work is not the same as working reliably ;)\n\nlib.init is not marked async, nor does it expect the registered init funcs to return promises.  it only supports synchronous calls.  it moves on to the next init func as soon as it returns, not when it resolves.\n\ni\u0027ll look at supporting optional promises in it.",
+      "parentUuid": "4fe64730_35b9d1d9",
+      "revId": "72cd982450989acc304ef64d315cd364be707860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
