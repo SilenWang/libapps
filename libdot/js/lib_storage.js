@@ -17,6 +17,7 @@ lib.Storage = function() {};
  *
  * @param {function(!Object)} callback The function to invoke when the storage
  *     changes.
+ * @abstract
  */
 lib.Storage.prototype.addObserver = function(callback) {};
 
@@ -24,6 +25,7 @@ lib.Storage.prototype.addObserver = function(callback) {};
  * Unregister a change observer.
  *
  * @param {function(!Object)} callback A previously registered callback.
+ * @abstract
  */
 lib.Storage.prototype.removeObserver = function(callback) {};
 
@@ -32,6 +34,7 @@ lib.Storage.prototype.removeObserver = function(callback) {};
  *
  * @param {function()=} callback The function to invoke when the delete has
  *     completed.
+ * @abstract
  */
 lib.Storage.prototype.clear = function(callback) {};
 
@@ -41,6 +44,7 @@ lib.Storage.prototype.clear = function(callback) {};
  * @param {string} key The key to look up.
  * @param {function(*)} callback The function to invoke when the value has
  *     been retrieved.
+ * @abstract
  */
 lib.Storage.prototype.getItem = function(key, callback) {};
 
@@ -50,6 +54,7 @@ lib.Storage.prototype.getItem = function(key, callback) {};
  * @param {?Array<string>} keys The keys to look up.  Pass null for all keys.
  * @param {function(!Object)} callback The function to invoke when the values
  *     have been retrieved.
+ * @abstract
  */
 lib.Storage.prototype.getItems = function(keys, callback) {};
 
@@ -62,6 +67,7 @@ lib.Storage.prototype.getItems = function(keys, callback) {};
  * @param {function()=} callback Function to invoke when the set is complete.
  *     You don't have to wait for the set to complete in order to read the value
  *     since the local cache is updated synchronously.
+ * @abstract
  */
 lib.Storage.prototype.setItem = function(key, value, callback) {};
 
@@ -72,6 +78,7 @@ lib.Storage.prototype.setItem = function(key, value, callback) {};
  * @param {function()=} callback Function to invoke when the set is complete.
  *     You don't have to wait for the set to complete in order to read the value
  *     since the local cache is updated synchronously.
+ * @abstract
  */
 lib.Storage.prototype.setItems = function(obj, callback) {};
 
@@ -82,6 +89,7 @@ lib.Storage.prototype.setItems = function(obj, callback) {};
  * @param {function()=} callback Function to invoke when the remove is complete.
  *     You don't have to wait for the set to complete in order to read the value
  *     since the local cache is updated synchronously.
+ * @abstract
  */
 lib.Storage.prototype.removeItem = function(key, callback) {};
 
@@ -92,5 +100,6 @@ lib.Storage.prototype.removeItem = function(key, callback) {};
  * @param {function()=} callback Function to invoke when the remove is complete.
  *     You don't have to wait for the set to complete in order to read the value
  *     since the local cache is updated synchronously.
+ * @abstract
  */
 lib.Storage.prototype.removeItems = function(ary, callback) {};
