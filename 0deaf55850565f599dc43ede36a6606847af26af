@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "6538cb23_30c6ba0a",
+        "filename": "nassh/js/nassh_google.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-13T04:19:41Z",
+      "side": 1,
+      "message": "yeah, i\u0027m a little worried that nassh.goog might be confused with the plain goog namespace, but maybe it\u0027s OK",
+      "parentUuid": "2a5014e8_b39a117b",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "0deaf55850565f599dc43ede36a6606847af26af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c71649a_e86a782f",
         "filename": "nassh/js/nassh_google.js",
         "patchSetId": 2
