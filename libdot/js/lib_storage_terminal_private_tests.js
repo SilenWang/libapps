@@ -54,10 +54,29 @@ class StorageAreaFake {
  * Initialize the storage fakes & APIs.
  */
 beforeEach(function() {
-  const fake = new StorageAreaFake();
-  this.storage = new lib.Storage.TerminalPrivate(fake);
+  this.fake = new StorageAreaFake();
+  this.storage = new lib.Storage.TerminalPrivate(this.fake);
 });
 
 lib.Storage.ApiTest();
+
+/**
+ * Make sure multiple writes collapse into one.
+ */
+it('coalesce-writes', function(done) {
+  const storage = this.storage;
+  let called = 0;
+  this.fake.setSettings = (items, callback = () => {}) => {
+    ++called;
+    callback();
+  };
+  storage.setItem('1', 2);
+  storage.setItem('3', 2);
+  storage.setItem('4', 2);
+  setTimeout(() => {
+    assert.equal(called, 1);
+    done();
+  }, 10);
+});
 
 });
