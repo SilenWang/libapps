@@ -126,6 +126,30 @@
     },
     {
       "key": {
+        "uuid": "4df4095a_8ee6299f",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-14T21:53:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13bd8fba_4fcabac9",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 13
+      },
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04458bd9_ee77220e",
         "filename": "hterm/js/hterm_find.js",
         "patchSetId": 7
@@ -232,6 +256,30 @@
       "side": 1,
       "message": "Don\u0027t include the empty args and default message.  Just\n\n hterm.msg(\u0027BUTTON_CLOSE\u0027);",
       "parentUuid": "80f1dd3a_6c920dca",
+      "range": {
+        "startLine": 135,
+        "startChar": 58,
+        "endLine": 135,
+        "endChar": 72
+      },
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec0b2c84_7436c09a",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-14T21:53:56Z",
+      "side": 1,
+      "message": "There is some issue related to hterm.msg() function . It is working fine when live but failing in unit tests so keeping it as it is for now.",
+      "parentUuid": "8d8d08ba_f7d9165b",
       "range": {
         "startLine": 135,
         "startChar": 58,
@@ -368,6 +416,30 @@
     },
     {
       "key": {
+        "uuid": "62b8e9fb_ce0c3b18",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-14T21:53:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86e611d2_29be7a05",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 2
+      },
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86e59131_30ad5660",
         "filename": "hterm/js/hterm_find.js",
         "patchSetId": 7
@@ -436,6 +508,30 @@
       "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6882969_9825132b",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-14T21:53:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50a6396e_2810d212",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 39
+      },
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -723,6 +819,24 @@
       "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8de2c3d7_e8f95552",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 4247,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-14T21:53:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9908fc3_daae3618",
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
