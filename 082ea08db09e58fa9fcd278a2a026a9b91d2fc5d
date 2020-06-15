@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b8e9ee1_dc51781f",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-15T04:29:07Z",
+      "side": 1,
+      "message": "// Create find bar.\n\nUse present active tense, rather than past tense.",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 22
+      },
+      "revId": "082ea08db09e58fa9fcd278a2a026a9b91d2fc5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac2e4306_0661d23f",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-15T04:29:07Z",
+      "side": 1,
+      "message": "Inline these below.\n\n  this.findBar_.innerHTML \u003d `\n    \u003cinput type\u003d\"text\" aria-label\u003d\"find\"\u003e\n    \u003cdiv id\u003d\"find-bar-vertical-separator\" tabindex\u003d\"-1\"\u003e\u003c/div\u003e\n    \u003cdiv class\u003d\"button\" role\u003d\"button\" aria-label\u003d\"previous\"\u003e\n      ${lib.resource.getData(\u0027hterm/images/cross\u0027)}\n    \u003c/div\u003e\n    \u003cdiv class\u003d\"button\" role\u003d\"button\" aria-label\u003d\"next\"\u003e\n      ${lib.resource.getData(\u0027hterm/images/up_arrow\u0027)}\n    \u003c/div\u003e\n    \u003cdiv id\u003d\"find-bar-close\" class\u003d\"button enabled\" role\u003d\"button\"\n        aria-label\u003d\"${hterm.msg(\u0027BUTTON_CLOSE\u0027)}\"\u003e\n      ${lib.resource.getData(\u0027hterm/images/down_arrow\u0027)}\n    \u003c/div\u003e`;",
+      "revId": "082ea08db09e58fa9fcd278a2a026a9b91d2fc5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "164fb488_8382dfa0",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-15T04:29:07Z",
+      "side": 1,
+      "message": "missing quotes",
+      "range": {
+        "startLine": 129,
+        "startChar": 9,
+        "endLine": 129,
+        "endChar": 61
+      },
+      "revId": "082ea08db09e58fa9fcd278a2a026a9b91d2fc5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f324d2a0_2776a5f9",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-15T04:29:07Z",
+      "side": 1,
+      "message": "I like \u0027id\u0027 to go first.",
+      "range": {
+        "startLine": 130,
+        "startChar": 9,
+        "endLine": 130,
+        "endChar": 12
+      },
+      "revId": "082ea08db09e58fa9fcd278a2a026a9b91d2fc5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

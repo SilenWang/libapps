@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "04d9cee8_5c596bda",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-15T04:29:07Z",
+      "side": 1,
+      "message": "This still has errors for spacing \"ESC key(focus\" and other things.  Feel free to cut and paste from my example.",
+      "parentUuid": "58c9a56f_951351bb",
+      "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68d6dad0_25966d23",
         "filename": "/COMMIT_MSG",
         "patchSetId": 14
@@ -154,6 +172,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "b8337f4f_56990ec8",
+      "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c7e4091_949c3155",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-15T04:29:07Z",
+      "side": 1,
+      "message": "Do the same for the other vars.\n\n  /** @private {?Document}  */\n  this.document_ \u003d null;\n \n  /** @private {?Element} */\n  this.findBar_ \u003d null;\n\n  /** @private {?Element} */\n  this.input_ \u003d null;",
+      "parentUuid": "0645a4c3_df17b661",
       "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -648,6 +684,24 @@
       "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2cc8164d_67265bb0",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 1872,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-15T04:29:07Z",
+      "side": 1,
+      "message": "The comment is still there",
+      "parentUuid": "6fa6e1f2_292d5f0b",
+      "revId": "62e43f4a5336cf0fca6e6e1576884429e7ebf1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
