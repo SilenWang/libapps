@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7de6f31d_4c621451",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-15T21:48:01Z",
+      "side": 1,
+      "message": "add a \"hterm:\" prefix here",
+      "revId": "30bcb8d9ca5c812e2be60cbb683bcee8948da364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c482e38_f6e9e0cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-15T21:48:01Z",
+      "side": 1,
+      "message": "why not chain ?  should be easy to implement since current OSC 10/11/12 already chain.\n\n $ printf \u0027\\e]10;?;?;?\\a\u0027",
+      "range": {
+        "startLine": 9,
+        "startChar": 35,
+        "endLine": 9,
+        "endChar": 53
+      },
+      "revId": "30bcb8d9ca5c812e2be60cbb683bcee8948da364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ceb1819_d818f80f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-15T21:48:01Z",
+      "side": 1,
+      "message": "OSC 4 also supports \u0027?\u0027",
+      "revId": "30bcb8d9ca5c812e2be60cbb683bcee8948da364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "505379c7_863f9920",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1931,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-15T21:48:01Z",
+      "side": 1,
+      "message": "use `` template strings to combine this rather than +",
+      "revId": "30bcb8d9ca5c812e2be60cbb683bcee8948da364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
