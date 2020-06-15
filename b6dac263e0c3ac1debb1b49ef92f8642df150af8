@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2ddd3886_13100285",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-15T07:12:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e98887a2_2ea99c51",
+      "revId": "b6dac263e0c3ac1debb1b49ef92f8642df150af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f5d089b_a378b8d7",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 20
@@ -33,6 +51,24 @@
       "revId": "b6dac263e0c3ac1debb1b49ef92f8642df150af8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee12b05d_cdeb6711",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-15T07:12:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f5d089b_a378b8d7",
+      "revId": "b6dac263e0c3ac1debb1b49ef92f8642df150af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "a642abf7_4ce97448",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-15T07:12:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "240a7a68_23390742",
+      "revId": "b6dac263e0c3ac1debb1b49ef92f8642df150af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e3f4cda_ea6359d1",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 20
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "b78723c8_0ef7deab",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-15T07:12:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e3f4cda_ea6359d1",
+      "revId": "b6dac263e0c3ac1debb1b49ef92f8642df150af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1835c6d3_580dd053",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 20
@@ -84,6 +156,24 @@
       "revId": "b6dac263e0c3ac1debb1b49ef92f8642df150af8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f676c279_9a4c273e",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-15T07:12:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1835c6d3_580dd053",
+      "revId": "b6dac263e0c3ac1debb1b49ef92f8642df150af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +200,30 @@
     },
     {
       "key": {
+        "uuid": "43672160_4d10bb9f",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-15T07:12:45Z",
+      "side": 1,
+      "message": "I think its better to remove this comment in onKeyPressed Function",
+      "parentUuid": "74eec515_c4411246",
+      "range": {
+        "startLine": 196,
+        "startChar": 2,
+        "endLine": 196,
+        "endChar": 47
+      },
+      "revId": "b6dac263e0c3ac1debb1b49ef92f8642df150af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b45921d_417ef086",
         "filename": "hterm/js/hterm_find_bar_tests.js",
         "patchSetId": 20
@@ -124,6 +238,24 @@
       "revId": "b6dac263e0c3ac1debb1b49ef92f8642df150af8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba12d699_13f9b769",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-15T07:12:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b45921d_417ef086",
+      "revId": "b6dac263e0c3ac1debb1b49ef92f8642df150af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -150,6 +282,30 @@
     },
     {
       "key": {
+        "uuid": "f01a47d3_d167e05b",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-15T07:12:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a8add2d_30e6f651",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "b6dac263e0c3ac1debb1b49ef92f8642df150af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc5a1ef2_c0aa0afc",
         "filename": "hterm/js/hterm_find_bar_tests.js",
         "patchSetId": 20
@@ -170,6 +326,30 @@
       "revId": "b6dac263e0c3ac1debb1b49ef92f8642df150af8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfb19d21_5f18c8d6",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-15T07:12:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc5a1ef2_c0aa0afc",
+      "range": {
+        "startLine": 53,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 28
+      },
+      "revId": "b6dac263e0c3ac1debb1b49ef92f8642df150af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -196,6 +376,30 @@
     },
     {
       "key": {
+        "uuid": "118a2db4_5f02e258",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-15T07:12:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee4e86a5_5cc1e951",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 12
+      },
+      "revId": "b6dac263e0c3ac1debb1b49ef92f8642df150af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c791f344_9bf96cae",
         "filename": "hterm/js/hterm_find_bar_tests.js",
         "patchSetId": 20
@@ -219,6 +423,30 @@
     },
     {
       "key": {
+        "uuid": "18d9408e_96d1051d",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-15T07:12:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c791f344_9bf96cae",
+      "range": {
+        "startLine": 93,
+        "startChar": 5,
+        "endLine": 93,
+        "endChar": 12
+      },
+      "revId": "b6dac263e0c3ac1debb1b49ef92f8642df150af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f53a114e_444c4a46",
         "filename": "hterm/js/hterm_find_bar_tests.js",
         "patchSetId": 20
@@ -239,6 +467,30 @@
       "revId": "b6dac263e0c3ac1debb1b49ef92f8642df150af8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c297d95_a81c93c5",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-15T07:12:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f53a114e_444c4a46",
+      "range": {
+        "startLine": 106,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 12
+      },
+      "revId": "b6dac263e0c3ac1debb1b49ef92f8642df150af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
