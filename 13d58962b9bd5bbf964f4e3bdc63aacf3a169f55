@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "9949eb14_48602f3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-15T05:21:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24e3ef0a_d6cee915",
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3dfd192_5070f7a5",
         "filename": "hterm/js/hterm_find.js",
         "patchSetId": 7
@@ -307,6 +325,30 @@
       "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7b3e9b8_b59b1460",
+        "filename": "hterm/js/hterm_find.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-15T05:21:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec0b2c84_7436c09a",
+      "range": {
+        "startLine": 135,
+        "startChar": 58,
+        "endLine": 135,
+        "endChar": 72
+      },
+      "revId": "13d58962b9bd5bbf964f4e3bdc63aacf3a169f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
