@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5972c421_058251c2",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-06-15T04:28:10Z",
+      "side": 1,
+      "message": "optional: I think it might be good to keep it consistent by always quoting it.",
+      "range": {
+        "startLine": 74,
+        "startChar": 29,
+        "endLine": 74,
+        "endChar": 41
+      },
+      "revId": "495cee50e6943445a3a333f786cc8b2be0217f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
