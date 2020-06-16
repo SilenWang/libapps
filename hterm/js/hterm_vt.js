@@ -1928,15 +1928,13 @@ hterm.VT.OSC['10'] = function(parseState) {
     colorValue = lib.colors.rgbToX11(
         this.terminal.getForegroundColor());
     if (colorValue) {
-      this.terminal.io.sendString('\x1b]10;' + colorValue  + '\x07');
+      this.terminal.io.sendString(`\x1b]10;${colorValue}\x07`);
     }
-
-    return;
-  }
-
-  const colorX11 = lib.colors.x11ToCSS(colorValue);
-  if (colorX11) {
-    this.terminal.setForegroundColor(colorX11);
+  } else {
+    const colorX11 = lib.colors.x11ToCSS(colorValue);
+    if (colorX11) {
+      this.terminal.setForegroundColor(colorX11);
+    }
   }
 
   if (args.length > 0) {
@@ -1966,15 +1964,13 @@ hterm.VT.OSC['11'] = function(parseState) {
     colorValue = lib.colors.rgbToX11(
         this.terminal.getBackgroundColor());
     if (colorValue) {
-      this.terminal.io.sendString('\x1b]11;' + colorValue  + '\x07');
+      this.terminal.io.sendString(`\x1b]11;${colorValue}\x07`);
     }
-
-    return;
-  }
-
-  const colorX11 = lib.colors.x11ToCSS(colorValue);
-  if (colorX11) {
-    this.terminal.setBackgroundColor(colorX11);
+  } else {
+    const colorX11 = lib.colors.x11ToCSS(colorValue);
+    if (colorX11) {
+      this.terminal.setBackgroundColor(colorX11);
+    }
   }
 
   if (args.length > 0) {
@@ -2004,15 +2000,13 @@ hterm.VT.OSC['12'] = function(parseState) {
     colorValue = lib.colors.rgbToX11(
         this.terminal.getCursorColor());
     if (colorValue) {
-      this.terminal.io.sendString('\x1b]12;' + colorValue  + '\x07');
+      this.terminal.io.sendString(`\x1b]12;${colorValue}\x07`);
     }
-
-    return;
-  }
-
-  const colorX11 = lib.colors.x11ToCSS(colorValue);
-  if (colorX11) {
-    this.terminal.setCursorColor(colorX11);
+  } else {
+    const colorX11 = lib.colors.x11ToCSS(colorValue);
+    if (colorX11) {
+      this.terminal.setCursorColor(colorX11);
+    }
   }
 
   /* Note: If we support OSC 13+, we'd chain it here.

@@ -1862,11 +1862,31 @@ it('OSC-10', function() {
     const backColor = this.terminal.getBackgroundColor();
     const cursorColor = this.terminal.getCursorColor();
 
+
+    let resultString;
+
+    this.terminal.io.sendString = (str) => resultString = str;
+
+
+    // To red
     this.terminal.interpret('\x1b]10;red\x07');
     assert.equal('rgb(255, 0, 0)', this.terminal.getForegroundColor());
 
+    // Read it back
+    this.terminal.interpret('\x1b]10;?\x07');
+    let x11_red = lib.colors.rgbToX11(
+        this.terminal.getForegroundColor());
+    assert.equal(resultString, `\x1b]10;${x11_red}\x07`);
+
+    // To white
     this.terminal.interpret('\x1b]10;white\x07');
     assert.equal('rgb(255, 255, 255)', this.terminal.getForegroundColor());
+
+    // Read it back
+    this.terminal.interpret('\x1b]10;?\x07');
+    let x11_white = lib.colors.rgbToX11(
+        this.terminal.getForegroundColor());
+    assert.equal(resultString, `\x1b]10;${x11_white}\x07`);
 
     // Make sure other colors aren't changed by accident.
     assert.equal(backColor, this.terminal.getBackgroundColor());
@@ -1881,11 +1901,30 @@ it('OSC-11', function() {
     const foreColor = this.terminal.getForegroundColor();
     const cursorColor = this.terminal.getCursorColor();
 
+    let resultString;
+
+    this.terminal.io.sendString = (str) => resultString = str;
+
+
+    // To red
     this.terminal.interpret('\x1b]11;red\x07');
     assert.equal('rgb(255, 0, 0)', this.terminal.getBackgroundColor());
 
+    // Read it back
+    this.terminal.interpret('\x1b]11;?\x07');
+    let x11_red = lib.colors.rgbToX11(
+        this.terminal.getBackgroundColor());
+    assert.equal(resultString, `\x1b]11;${x11_red}\x07`);
+
+    // To white
     this.terminal.interpret('\x1b]11;white\x07');
     assert.equal('rgb(255, 255, 255)', this.terminal.getBackgroundColor());
+
+    // Read it back
+    this.terminal.interpret('\x1b]11;?\x07');
+    let x11_white = lib.colors.rgbToX11(
+        this.terminal.getBackgroundColor());
+    assert.equal(resultString, `\x1b]11;${x11_white}\x07`);
 
     // Make sure other colors aren't changed by accident.
     assert.equal(foreColor, this.terminal.getForegroundColor());
@@ -1900,11 +1939,30 @@ it('OSC-12', function() {
     const foreColor = this.terminal.getForegroundColor();
     const backColor = this.terminal.getBackgroundColor();
 
+    let resultString;
+
+    this.terminal.io.sendString = (str) => resultString = str;
+
+    // To red
     this.terminal.interpret('\x1b]12;red\x07');
     assert.equal('rgb(255, 0, 0)', this.terminal.getCursorColor());
 
+    // Read it back
+    this.terminal.interpret('\x1b]12;?\x07');
+    let x11_red = lib.colors.rgbToX11(
+        this.terminal.getCursorColor());
+    assert.equal(resultString, `\x1b]12;${x11_red}\x07`);
+
+
+    //To white
     this.terminal.interpret('\x1b]12;white\x07');
     assert.equal('rgb(255, 255, 255)', this.terminal.getCursorColor());
+
+    // Read it back
+    this.terminal.interpret('\x1b]12;?\x07');
+    let x11_white = lib.colors.rgbToX11(
+        this.terminal.getCursorColor());
+    assert.equal(resultString, `\x1b]12;${x11_white}\x07`);
 
     // Make sure other colors aren't changed by accident.
     assert.equal(foreColor, this.terminal.getForegroundColor());
@@ -1915,17 +1973,42 @@ it('OSC-12', function() {
  * Verify chaining color change requests.
  */
 it('OSC-10-11-12', function() {
+    let resultString;
+
+    this.terminal.io.sendString = (str) => resultString += str;
+
     // Set 10-11-12 at once.
     this.terminal.interpret('\x1b]10;red;green;blue\x07');
     assert.equal('rgb(255, 0, 0)', this.terminal.getForegroundColor());
     assert.equal('rgb(0, 255, 0)', this.terminal.getBackgroundColor());
     assert.equal('rgb(0, 0, 255)', this.terminal.getCursorColor());
 
+    // Read it back
+    resultString = "";
+    this.terminal.interpret('\x1b]10;?;?;?\x07');
+
+    assert.equal(resultString, [
+        "\x1b]10;rgb:ffff/0000/0000\x07",
+        "\x1b]11;rgb:0000/ffff/0000\x07",
+        "\x1b]12;rgb:0000/0000/ffff\x07"].join(""));
+
+
+
+
     // Set 11-12 at once (and 10 stays the same).
     this.terminal.interpret('\x1b]11;white;black\x07');
     assert.equal('rgb(255, 0, 0)', this.terminal.getForegroundColor());
     assert.equal('rgb(255, 255, 255)', this.terminal.getBackgroundColor());
     assert.equal('rgb(0, 0, 0)', this.terminal.getCursorColor());
+
+    // Read it back
+    resultString = "";
+    this.terminal.interpret('\x1b]11;?;?;\x07');
+
+    assert.equal(resultString, [
+        "\x1b]11;rgb:ffff/ffff/ffff\x07",
+        "\x1b]12;rgb:0000/0000/0000\x07"].join(""));
+
   });
 
 /**
