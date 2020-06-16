@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8d3e2ea_71837591",
+        "filename": "hterm/js/hterm_vt_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-16T04:50:10Z",
+      "side": 1,
+      "message": "only need 1 blank line when spacing",
+      "revId": "05d100eb36b415d8144308c4126727140cd0ed2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc71a684_b2c1e320",
+        "filename": "hterm/js/hterm_vt_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-16T04:50:10Z",
+      "side": 1,
+      "message": "comments are full sentences, and we use periods at the ends of sentences",
+      "revId": "05d100eb36b415d8144308c4126727140cd0ed2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46fe6282_6079313a",
+        "filename": "hterm/js/hterm_vt_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1877,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-16T04:50:10Z",
+      "side": 1,
+      "message": "since we know the x11 colors will never change, it\u0027s fine to inline them below in the assert statement.  that will also help catch bugs in the implementation in case something goes wrong with the look up logic.",
+      "revId": "05d100eb36b415d8144308c4126727140cd0ed2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ad51f9d_d7a1bf06",
+        "filename": "hterm/js/hterm_vt_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1987,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-16T04:50:10Z",
+      "side": 1,
+      "message": "use single quotes",
+      "revId": "05d100eb36b415d8144308c4126727140cd0ed2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0921769_6b2c038b",
+        "filename": "hterm/js/hterm_vt_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-16T04:50:10Z",
+      "side": 1,
+      "message": "use + to concat the string rather than creating an array \u0026 joining it",
+      "revId": "05d100eb36b415d8144308c4126727140cd0ed2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb9bf884_84f5c8a1",
+        "filename": "hterm/js/hterm_vt_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 2011,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-16T04:50:10Z",
+      "side": 1,
+      "message": "trim this line",
+      "revId": "05d100eb36b415d8144308c4126727140cd0ed2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
