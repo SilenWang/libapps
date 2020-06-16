@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce76d80a_b7f6039e",
+        "filename": "hterm/images/copy.svg",
+        "patchSetId": 22
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-16T10:04:20Z",
+      "side": 1,
+      "message": "I don\u0027t think this line was intentional?  Remove it.",
+      "revId": "e14864dafa3f826f03936efa011f663bea8a7b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
