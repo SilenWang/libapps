@@ -12,27 +12,10 @@ import {SUPPORTED_FONT_FAMILIES, fontFamilyToCSS} from './terminal_common.js';
 import './terminal_settings_dropdown.js';
 
 export class TerminalSettingsFonts extends LitElement {
-  /** @override */
-  static get properties() {
-    return {
-      loadedWebFonts_: {
-        type: Array,
-      },
-    };
-  }
-
   constructor() {
     super();
-
-    this.loadedWebFonts_ = [];
-    window.webFontPromises.forEach(async (promise, font) => {
-      try {
-        await promise;  // Ignore return value. It must be true.
-        this.loadedWebFonts_.push(font);
-        this.requestUpdate();
-      } catch (error) {
-        // Do nothing.
-      }
+    document.fonts.addEventListener('loadingdone', (e) => {
+      this.requestUpdate();
     });
   }
 
@@ -43,7 +26,7 @@ export class TerminalSettingsFonts extends LitElement {
           value: fontFamilyToCSS(font),
           label: font,
           style: `font-family: ${font}`,
-          disabled: isWebFont && !this.loadedWebFonts_.includes(font),
+          disabled: isWebFont && !document.fonts.check(`13px ${font}`),
         }),
     );
     return html`

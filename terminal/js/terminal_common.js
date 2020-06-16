@@ -59,9 +59,10 @@ export const DEFAULT_THEME = 'dark';
  */
 export function fontFamilyToCSS(fontFamily) {
   if (fontFamily === DEFAULT_FONT_FAMILY) {
-    return fontFamily;
+    return `'${fontFamily}', 'Powerline For ${fontFamily}'`;
   }
-  return `'${fontFamily}', '${DEFAULT_FONT_FAMILY}'`;
+  return `'${fontFamily}', 'Powerline For ${fontFamily}', ` +
+      `'${DEFAULT_FONT_FAMILY}'`;
 }
 
 /**
@@ -132,50 +133,40 @@ export function normalizePrefsInPlace(prefs) {
 }
 
 /**
- * Load a web font into a document object.
+ * Load local web fonts.
  *
- * @param {!Document} document The document to load the web font into.
- * @param {string} fontFamily The font family to load.
- * @param {?string=} link_id The id for the <link> element. Existing element
- *     with the same id will be removed first. If this is not specified, a
- *     default value will be used.
- * @return {!Promise<boolean>} Reject if cannot load the font. Otherwise, it
- *     resolves to a boolean indicating whether the font is a web font or not.
+ * @param {!Document} document The document to load into.
+ * @param {function()=} onLoadingDone optional function to call each time a font
+ *     loads.
  */
-export function loadWebFont(document, fontFamily, link_id) {
-  return new Promise((resolve, reject) => {
-    link_id = link_id || 'terminal:web-font-link';
-    if (!SUPPORTED_FONT_FAMILIES.get(fontFamily)) {
-      // Not a web font.
-      resolve(false);
-      return;
+export function loadWebFonts(document, onLoadingDone) {
+  const style = document.createElement('style');
+  const imports = [];
+  const fontFaces = [];
+  SUPPORTED_FONT_FAMILIES.forEach((isWebFont, fontName) => {
+    if (isWebFont) {
+      // Load normal (400) and bold (700).
+      imports.push(`@import url('https://fonts.googleapis.com/css2?family=` +
+        `${encodeURIComponent(fontName)}:wght@400;700&display=swap');`);
     }
+    fontFaces.push(`
+      @font-face {
+        font-family: 'Powerline For ${fontName}';
+        src: url('../fonts/PowerlineFor${fontName.replace(/\s/g, '')}.woff2')
+             format('woff2');
+        font-weight: normal bold;
+        unicode-range: 
+            U+2693,U+26A1,U+2699,U+270E,U+2714,U+2718,U+273C,U+279C,U+27A6,
+            U+2B06-2B07,U+E0A0-E0D4;
 
-    const head = document.querySelector('head');
-    let link = head.querySelector(`#${CSS.escape(link_id)}`);
-    if (link) {
-      link.remove();
-    }
-    link = document.createElement('link');
-    link.id = link_id;
-    link.href = `https://fonts.googleapis.com/css2?family=` +
-        `${encodeURIComponent(fontFamily)}&display=swap`;
-    link.rel = 'stylesheet';
-    link.addEventListener('load', async () => {
-      // 'X' is the character of which hterm measures the size. For the font
-      // size, the default one is used because it probably does not matter.
-      const fonts = await document.fonts.load(
-          `${DEFAULT_FONT_SIZE}px "${fontFamily}"`, 'X');
-      if (fonts.length === 0) {
-        reject(new Error('Unable to load fonts'));
-      } else {
-        resolve(true);
-      }
-    });
-    link.addEventListener('error',
-        () => reject(new Error('Unable to load css')));
-    head.appendChild(link);
+      }`);
   });
+  style.textContent = imports.join('\n') + fontFaces.join('');
+  document.head.appendChild(style);
+
+  if (onLoadingDone) {
+    document.fonts.addEventListener('loadingdone', onLoadingDone);
+  }
 }
 
 /**
