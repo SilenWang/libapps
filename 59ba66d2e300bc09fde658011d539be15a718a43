@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc64d2ce_60f33ade",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-16T06:30:18Z",
+      "side": 1,
+      "message": "hterm doesn\u0027t ship fonts, so it shouldn\u0027t list any here.  it also avoids having to constantly get updated translations whenever we want to make a change.",
+      "revId": "59ba66d2e300bc09fde658011d539be15a718a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f8ac45d_2596b35c",
+        "filename": "libdot/bin/lint",
+        "patchSetId": 10
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-16T06:30:18Z",
+      "side": 1,
+      "message": "you want to update get_known_sources above instead",
+      "revId": "59ba66d2e300bc09fde658011d539be15a718a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
