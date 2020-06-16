@@ -16,6 +16,24 @@
       "revId": "e14864dafa3f826f03936efa011f663bea8a7b8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a9d3208_03825576",
+        "filename": "hterm/images/copy.svg",
+        "patchSetId": 22
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-16T13:33:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ce76d80a_b7f6039e",
+      "revId": "e14864dafa3f826f03936efa011f663bea8a7b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
