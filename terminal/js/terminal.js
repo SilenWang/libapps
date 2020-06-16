@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import {definePrefs, loadWebFont, normalizeCSSFontFamily, normalizePrefsInPlace,
-  watchBackgroundColor} from './terminal_common.js';
+import {definePrefs, loadWebFonts, normalizePrefsInPlace, watchBackgroundColor}
+  from './terminal_common.js';
 
 export const terminal = {};
 
@@ -102,34 +102,16 @@ terminal.init = function(element) {
     term.command.keyboard_ = term.keyboard;
   };
   term.onTerminalReady = function() {
+    loadWebFonts(term.getDocument());
+    // If the user changes font, we must resync terminal after a new font loads.
+    term.getDocument().fonts.addEventListener('loadingdone', (e) => {
+      term.syncFontFamily();
+    });
+
     const prefs = term.getPrefs();
     definePrefs(prefs);
     normalizePrefsInPlace(prefs);
     watchBackgroundColor(prefs, /* updateBody= */ true);
-
-    const onFontFamilyChanged = async (cssFontFamily) => {
-      const fontFamily = normalizeCSSFontFamily(cssFontFamily);
-      // If the user changes font quickly enough, we might have a pending
-      // loadWebFont() task, but it should be harmless. Potentially, we can
-      // implement a cancellable promise so that we can cancel it.
-      try {
-        if (await loadWebFont(element.querySelector('iframe').contentDocument,
-              fontFamily)) {
-          term.syncFontFamily();
-        }
-      } catch (error) {
-        /* eslint-disable no-new */
-        new Notification(
-            terminal.msg('TERMINAL_FONT_UNAVAILABLE', [fontFamily]),
-            {
-              body: terminal.msg('TERMINAL_TRY_AGAIN_WITH_INTERNET'),
-              tag: 'TERMINAL_FONT_UNAVAILABLE',
-            },
-        );
-      }
-    };
-    onFontFamilyChanged(prefs.get('font-family'));
-    prefs.addObserver('font-family', onFontFamilyChanged);
 
     chrome.terminalPrivate.onA11yStatusChanged.addListener(
         (enabled) => term.setAccessibilityEnabled(enabled));
