@@ -8,20 +8,16 @@
 
 // TODO(lxj@google.com) Move code duplicated in both terminal and settings here.
 
-// The value of an entry is true if it is a web font from fonts.google.com,
-// otherwise it is a local font. Note that the UI shows the fonts in the same
-// order as the entries'.
-//
-// @type {!Map<string, boolean>}
-export const SUPPORTED_FONT_FAMILIES = new Map([
-  // The first font is the default font. It must be a local font.
-  ['Noto Sans Mono', false],
-  ['Cousine', false],
-  ['Roboto Mono', true],
-  ['Inconsolata', true],
-  ['Source Code Pro', true],
-]);
-export const DEFAULT_FONT_FAMILY = SUPPORTED_FONT_FAMILIES.keys().next().value;
+/** @type {!Array<string>} */
+export const SUPPORTED_FONT_FAMILIES = [
+  'Noto Sans Mono', // The first font is the default font.
+  'Cousine',
+  'DejaVu Sans Mono',
+  'Roboto Mono',
+  'Inconsolata',
+  'Source Code Pro',
+];
+export const DEFAULT_FONT_FAMILY = SUPPORTED_FONT_FAMILIES[0];
 export const SUPPORTED_FONT_SIZES = [10, 11, 12, 13, 14, 16, 18, 20];
 
 /** @type {!Array<string>} */
@@ -52,19 +48,6 @@ export const DEFAULT_SCREEN_PADDING_SIZE = 8;
 export const DEFAULT_THEME = 'dark';
 
 /**
- * Convert a font family to a CSS string.
- *
- * @param {string} fontFamily one of the font in SUPPORTED_FONT_FAMILIES.
- * @return {string}
- */
-export function fontFamilyToCSS(fontFamily) {
-  if (fontFamily === DEFAULT_FONT_FAMILY) {
-    return fontFamily;
-  }
-  return `'${fontFamily}', '${DEFAULT_FONT_FAMILY}'`;
-}
-
-/**
  * Normalize a css font family string and return one of the font family in
  * SUPPORTED_FONT_FAMILIES.
  *
@@ -75,7 +58,7 @@ export function normalizeCSSFontFamily(cssFontFamily) {
   for (let fontFamily of cssFontFamily.split(',')) {
     // The regex can never fail, so it is safe to just use the result.
     fontFamily = fontFamily.match(/^\s*['"]?(.*?)['"]?\s*$/)[1];
-    if (SUPPORTED_FONT_FAMILIES.has(fontFamily)) {
+    if (SUPPORTED_FONT_FAMILIES.includes(fontFamily)) {
       return fontFamily;
     }
   }
@@ -95,7 +78,7 @@ export function definePrefs(prefs) {
   prefs.definePreference('background-size', DEFAULT_BACKGROUND_SIZE);
   prefs.definePreference('cursor-color', DEFAULT_CURSOR_COLOR);
   prefs.definePreference('color-palette-overrides', DEFAULT_ANSI_COLORS);
-  prefs.definePreference('font-family', fontFamilyToCSS(DEFAULT_FONT_FAMILY));
+  prefs.definePreference('font-family', DEFAULT_FONT_FAMILY);
   prefs.definePreference('font-size', DEFAULT_FONT_SIZE);
   prefs.definePreference('foreground-color', DEFAULT_FOREGROUND_COLOR);
   prefs.definePreference('pass-ctrl-tab', true);
@@ -111,8 +94,8 @@ export function definePrefs(prefs) {
  */
 export function normalizePrefsInPlace(prefs) {
 
-  prefs.set('font-family', fontFamilyToCSS(normalizeCSSFontFamily(
-      /** @type {string} */(prefs.get('font-family')))));
+  prefs.set('font-family', normalizeCSSFontFamily(
+      /** @type {string} */(prefs.get('font-family'))));
 
   if (!SUPPORTED_FONT_SIZES.includes(prefs.get('font-size'))) {
     prefs.set('font-size', DEFAULT_FONT_SIZE);
@@ -132,50 +115,25 @@ export function normalizePrefsInPlace(prefs) {
 }
 
 /**
- * Load a web font into a document object.
+ * Load local web fonts.
  *
- * @param {!Document} document The document to load the web font into.
- * @param {string} fontFamily The font family to load.
- * @param {?string=} link_id The id for the <link> element. Existing element
- *     with the same id will be removed first. If this is not specified, a
- *     default value will be used.
- * @return {!Promise<boolean>} Reject if cannot load the font. Otherwise, it
- *     resolves to a boolean indicating whether the font is a web font or not.
+ * @param {!Document} document The document to load into.
+ * @return {!Promise<!Array<void>>} Promise which resolves when all fonts load.
  */
-export function loadWebFont(document, fontFamily, link_id) {
-  return new Promise((resolve, reject) => {
-    link_id = link_id || 'terminal:web-font-link';
-    if (!SUPPORTED_FONT_FAMILIES.get(fontFamily)) {
-      // Not a web font.
-      resolve(false);
-      return;
-    }
-
-    const head = document.querySelector('head');
-    let link = head.querySelector(`#${CSS.escape(link_id)}`);
-    if (link) {
-      link.remove();
-    }
-    link = document.createElement('link');
-    link.id = link_id;
-    link.href = `https://fonts.googleapis.com/css2?family=` +
-        `${encodeURIComponent(fontFamily)}&display=swap`;
-    link.rel = 'stylesheet';
-    link.addEventListener('load', async () => {
-      // 'X' is the character of which hterm measures the size. For the font
-      // size, the default one is used because it probably does not matter.
-      const fonts = await document.fonts.load(
-          `${DEFAULT_FONT_SIZE}px "${fontFamily}"`, 'X');
-      if (fonts.length === 0) {
-        reject(new Error('Unable to load fonts'));
-      } else {
-        resolve(true);
-      }
-    });
-    link.addEventListener('error',
-        () => reject(new Error('Unable to load css')));
-    head.appendChild(link);
+export function loadWebFonts(document) {
+  const strip = (s) => s.replace(/\s/g, '');
+  const loaded = [];
+  const load = (f) => {
+    loaded.push(f.load().then(() => { document.fonts.add(f); }));
+  };
+  SUPPORTED_FONT_FAMILIES.forEach((f) => {
+    load(new FontFace(f, `url('../fonts/${strip(f)}-Regular.woff2')`));
+    load(new FontFace(f, `url('../fonts/${strip(f)}-Bold.woff2')`,
+        {weight: 'bold'}));
+    load(new FontFace(f, `url('../fonts/PowerlineFor${strip(f)}.woff2')`,
+        {unicodeRange: 'U+2693,U+270E,U+2714,U+273C,U+2B06-2B07,U+E0A0-E0D4'}));
   });
+  return Promise.all(loaded);
 }
 
 /**
