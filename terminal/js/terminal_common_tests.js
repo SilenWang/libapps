@@ -10,8 +10,6 @@ import {DEFAULT_BACKGROUND_COLOR, DEFAULT_FONT_SIZE, SUPPORTED_FONT_FAMILIES,
   SUPPORTED_FONT_SIZES, definePrefs, normalizePrefsInPlace, fontFamilyToCSS,
   setUpTitleCacheHandler} from './terminal_common.js';
 
-const fontFamilies = Array.from(SUPPORTED_FONT_FAMILIES.keys());
-
 describe('terminal_common_tests.js', () => {
   let preferenceManager;
 
@@ -29,15 +27,20 @@ describe('terminal_common_tests.js', () => {
     }
 
     assertNormalizationResult('font-family', 'invalid', fontFamilyToCSS(
-        fontFamilies[0]));
-    assertNormalizationResult('font-family', fontFamilies[1],
-        fontFamilyToCSS(fontFamilies[1]));
-    assertNormalizationResult('font-family', fontFamilyToCSS(fontFamilies[1]),
-        fontFamilyToCSS(fontFamilies[1]));
+        SUPPORTED_FONT_FAMILIES[0]));
+    assertNormalizationResult(
+        'font-family',
+        SUPPORTED_FONT_FAMILIES[1],
+        fontFamilyToCSS(SUPPORTED_FONT_FAMILIES[1]));
+    assertNormalizationResult(
+        'font-family',
+        fontFamilyToCSS(SUPPORTED_FONT_FAMILIES[1]),
+        fontFamilyToCSS(SUPPORTED_FONT_FAMILIES[1]));
     // Select first valid font if it is a list
-    assertNormalizationResult('font-family',
-        `invalid, ${fontFamilies[1]}, ${fontFamilies[0]}`,
-        fontFamilyToCSS(fontFamilies[1]));
+    assertNormalizationResult(
+        'font-family',
+        `invalid, ${SUPPORTED_FONT_FAMILIES[1]}, ${SUPPORTED_FONT_FAMILIES[0]}`,
+        fontFamilyToCSS(SUPPORTED_FONT_FAMILIES[1]));
 
     assertNormalizationResult('font-size', 1000, DEFAULT_FONT_SIZE);
     assertNormalizationResult('font-size', SUPPORTED_FONT_SIZES[0],
