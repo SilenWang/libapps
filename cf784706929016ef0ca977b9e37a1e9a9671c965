@@ -574,6 +574,23 @@
     },
     {
       "key": {
+        "uuid": "e173847c_8ed4b86f",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-17T08:20:28Z",
+      "side": 1,
+      "message": "If we don\u0027t want to bundle the full fonts, I could change this function to just declare the css @font-face for each of the 6 fonts loading from googlefonts with local fallback.\n\nWe could just bundle the powerline glyphs and declare them here also.\n\nThis at least helps users that they don\u0027t need to understand and set user-css pref.\n\nThey can set either: \u0027DejaVu Sans Mono\u0027 to get just dejava with no powerline, or set: \"\u0027DejaVu Sans Mono\u0027, \u0027Powerline For DejaVu Sans Mono\u0027\" to get dejavu with powerline.",
+      "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "40ae6484_147522de",
         "filename": "nassh/third_party/powerline/LICENSE",
         "patchSetId": 16
