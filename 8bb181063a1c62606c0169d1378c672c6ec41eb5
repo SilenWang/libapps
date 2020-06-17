@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "1bdf94bb_e21bcaac",
+        "filename": "hterm/images/cross.svg",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T07:33:48Z",
+      "side": 1,
+      "message": "where did these images come from and how were their names picked ?  if we\u0027re going with MD (and i think that\u0027s what we want), shouldn\u0027t we be copying them from the MD project ?\n\nhttps://www.webcomponents.org/element/@polymer/iron-icons/demo/demo/index.html\n\nMD calls this \"close\", not \"cross\".\nhttps://raw.githubusercontent.com/google/material-design-icons/master/navigation/svg/production/ic_close_48px.svg\n\ni picked 48px because that\u0027s what copy.svg is using atm, but it\u0027s svg, so shouldn\u0027t be a big deal.",
+      "revId": "8bb181063a1c62606c0169d1378c672c6ec41eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ceef3ed_1dc8fc17",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T07:33:48Z",
+      "side": 1,
+      "message": "this is a lot of CSS \u0026 HTML we\u0027re embedding here.  we\u0027ve found this to be pretty unwieldy in other places too, and hard to lint or sanity check (since it\u0027s just a text blob).\n\nwhat if we embed it as a resource like we do with images ?  that\u0027ll also allow you to quickly test/preview it in a web browser by just looking at it directly.\n\ni.e. create html/find_bar.html, move this css content there as a \u003cstyle\u003e element, and move all the html code below there too.  we don\u0027t need the full html/head/body tags of course.",
+      "revId": "8bb181063a1c62606c0169d1378c672c6ec41eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c08ba12_7bd121f1",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T07:33:48Z",
+      "side": 1,
+      "message": "what is with the \"google\" namespace ?  we should use \"hterm\".",
+      "revId": "8bb181063a1c62606c0169d1378c672c6ec41eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c519547_fac7a920",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T07:33:48Z",
+      "side": 1,
+      "message": "no space before the :\n\ncomes up a bunch in here",
+      "revId": "8bb181063a1c62606c0169d1378c672c6ec41eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f11fd316_52f710bb",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 24
@@ -25,6 +93,40 @@
     },
     {
       "key": {
+        "uuid": "e212569c_ec22d9b1",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T07:33:48Z",
+      "side": 1,
+      "message": "every id we use in hterm we\u0027ve given a \"hterm:\" prefix to avoid clashes/confusion",
+      "revId": "8bb181063a1c62606c0169d1378c672c6ec41eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff71bd9b_1f5e223b",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T07:33:48Z",
+      "side": 1,
+      "message": "nit: prob want |e| here instead of |f| since |f| has no meaning.  or maybe |listener|.",
+      "revId": "8bb181063a1c62606c0169d1378c672c6ec41eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f4589093_6507e43b",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 24
@@ -42,6 +144,57 @@
         "endLine": 136,
         "endChar": 66
       },
+      "revId": "8bb181063a1c62606c0169d1378c672c6ec41eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bc94bd3_99d4bc8d",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T07:33:48Z",
+      "side": 1,
+      "message": "4 space indent",
+      "revId": "8bb181063a1c62606c0169d1378c672c6ec41eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "614d16e5_9d26b498",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T07:33:48Z",
+      "side": 1,
+      "message": "all these event handlers are private, so they should have _ suffixes",
+      "revId": "8bb181063a1c62606c0169d1378c672c6ec41eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9584901c_490031ff",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T07:33:48Z",
+      "side": 1,
+      "message": "this is actually Ctrl+Shift+F only, not Ctrl+F",
       "revId": "8bb181063a1c62606c0169d1378c672c6ec41eb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
