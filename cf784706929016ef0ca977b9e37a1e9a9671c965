@@ -1,0 +1,299 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "238bf352_a3d5ad50",
+        "filename": "nassh/bin/nassh.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T06:08:55Z",
+      "side": 1,
+      "message": "keep sorted",
+      "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "982d2445_1a02ad42",
+        "filename": "nassh/doc/fonts.md",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T06:08:55Z",
+      "side": 1,
+      "message": "how about just \"Bundled Fonts\"",
+      "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72f5697a_b5e9b515",
+        "filename": "nassh/doc/fonts.md",
+        "patchSetId": 16
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T06:08:55Z",
+      "side": 1,
+      "message": "the * shouldn\u0027t be indented",
+      "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fff0289d_e8294099",
+        "filename": "nassh/doc/fonts.md",
+        "patchSetId": 16
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T06:08:55Z",
+      "side": 1,
+      "message": "add [TOC] here",
+      "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f17e434a_4c6b92a9",
+        "filename": "nassh/doc/fonts.md",
+        "patchSetId": 16
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T06:08:55Z",
+      "side": 1,
+      "message": "should be ##",
+      "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3de3c63a_d8b28c0e",
+        "filename": "nassh/doc/fonts.md",
+        "patchSetId": 16
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T06:08:55Z",
+      "side": 1,
+      "message": "style guide says to put blank lines around # headers",
+      "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01128024_23eea301",
+        "filename": "nassh/doc/fonts.md",
+        "patchSetId": 16
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T06:08:55Z",
+      "side": 1,
+      "message": "add \"css\" here for syntax highlighting",
+      "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e73523ab_fb296951",
+        "filename": "nassh/doc/fonts.md",
+        "patchSetId": 16
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T06:08:55Z",
+      "side": 1,
+      "message": "\"font-family\"",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 12
+      },
+      "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bbaf6a8_bc0563f1",
+        "filename": "nassh/doc/fonts.md",
+        "patchSetId": 16
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T06:08:55Z",
+      "side": 1,
+      "message": "these are a lot of steps.  feels like maybe we should have a top-level fonts/ dir with scripts to automate this for us.  or if we create a fonts.git, put a script in there to do it for us.\n\nif it\u0027s a sep fonts.git, we could prob write some small terrible shell scripts rather than everything in python ;).",
+      "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c371208b_3f38494c",
+        "filename": "nassh/doc/fonts.md",
+        "patchSetId": 16
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T06:08:55Z",
+      "side": 1,
+      "message": "the ls isn\u0027t needed\n\nuse single ` quotes here",
+      "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c02532ec_2af9d4cd",
+        "filename": "nassh/doc/fonts.md",
+        "patchSetId": 16
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T06:08:55Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed9a6b02_8bacce51",
+        "filename": "nassh/doc/fonts.md",
+        "patchSetId": 16
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T06:08:55Z",
+      "side": 1,
+      "message": "drop the en-US/",
+      "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2e5e324_3dceddf3",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T06:08:55Z",
+      "side": 1,
+      "message": "if i\u0027m reading this correctly, this function forces all fonts to be loaded even if none (or just one) of them are used.  isn\u0027t this wasteful ?\n\ni guess this is a sledge hammer for crrev.com/c/1537367 ?",
+      "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0ec767b_1d40e1a5",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T06:08:55Z",
+      "side": 1,
+      "message": "since |f| is not obvious, can we use a longer name ?",
+      "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bd253f4_f2e6ca34",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T06:08:55Z",
+      "side": 1,
+      "message": "seems like we should pull strip(f) out into a local const since it gets repeated on every line",
+      "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e483666_161283dd",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T06:08:55Z",
+      "side": 1,
+      "message": "indent is off",
+      "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40ae6484_147522de",
+        "filename": "nassh/third_party/powerline/LICENSE",
+        "patchSetId": 16
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-17T06:08:55Z",
+      "side": 1,
+      "message": "trim trailing whitespace in this file",
+      "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
