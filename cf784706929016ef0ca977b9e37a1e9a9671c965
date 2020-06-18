@@ -487,6 +487,24 @@
     },
     {
       "key": {
+        "uuid": "887989a4_91143ed4",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-18T08:48:46Z",
+      "side": 1,
+      "message": "for my own edification, with the new CL using CSS only to specify @font-face, Chrome only loads fonts when they\u0027re used, so specifying all of them shouldn\u0027t trigger excessive loading (which i\u0027m mostly concerned about loading overhead rather than memory usage)\n\nif loading a full font takes ~100msec, and we\u0027re loading like 6, adding ~600msec to startup time sounds undesirable :)",
+      "parentUuid": "dba20eba_8ddf6285",
+      "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0ec767b_1d40e1a5",
         "filename": "nassh/js/nassh.js",
         "patchSetId": 16
@@ -586,6 +604,24 @@
       "side": 1,
       "message": "This is what clang-format produces.  Our linters are happy with it.",
       "parentUuid": "4e483666_161283dd",
+      "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ec674ba3_b12d361f",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-18T08:48:46Z",
+      "side": 1,
+      "message": "erm, i don\u0027t know what i was talking about here.  the indent is correct.  i thought i saw 3 spaces before.",
+      "parentUuid": "935dd0d9_4fed22ed",
       "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
