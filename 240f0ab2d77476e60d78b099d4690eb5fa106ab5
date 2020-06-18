@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b3678b4_8926e580",
+        "filename": ".gitignore",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-18T08:48:49Z",
+      "side": 1,
+      "message": "if you don\u0027t anchor the path (use a leading /), then it ignores all paths that match.  i.e. this means /nassh/_locales/ is now in the ignore path which is not what we want.",
+      "revId": "240f0ab2d77476e60d78b099d4690eb5fa106ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccd75945_2c57d0db",
+        "filename": ".gitignore",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-18T08:48:49Z",
+      "side": 1,
+      "message": "lets put terminal-specific paths in terminal/.gitignore.  i pulled other project-specific entries out of here already.",
+      "revId": "240f0ab2d77476e60d78b099d4690eb5fa106ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f30a29d_9ee471b4",
+        "filename": "terminal/.gitignore",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-18T08:48:49Z",
+      "side": 1,
+      "message": "period at the end",
+      "revId": "240f0ab2d77476e60d78b099d4690eb5fa106ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "899e81ab_5e2db8cd",
+        "filename": "terminal/.gitignore",
+        "patchSetId": 10
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-18T08:48:49Z",
+      "side": 1,
+      "message": "add leading /",
+      "revId": "240f0ab2d77476e60d78b099d4690eb5fa106ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4549896b_26b4c2a3",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-18T08:48:49Z",
+      "side": 1,
+      "message": "imo powerline use should be a checkbox in the settings page (perhaps defaulting to enabled)",
+      "revId": "240f0ab2d77476e60d78b099d4690eb5fa106ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
