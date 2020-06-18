@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a8203c71_a8b5ea07",
+        "filename": "nassh/bin/fonts_create_bundle",
+        "patchSetId": 20
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-18T12:06:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "879df1bf_0e8b51d2",
+      "revId": "a124615802a568b3e5be01a26048caa68e1381dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "457bd69b_34258fb8",
         "filename": "nassh/bin/fonts_create_bundle",
         "patchSetId": 20
@@ -33,6 +51,24 @@
       "revId": "a124615802a568b3e5be01a26048caa68e1381dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d18e382c_d7f3b3d2",
+        "filename": "nassh/bin/fonts_create_bundle",
+        "patchSetId": 20
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-18T12:06:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "457bd69b_34258fb8",
+      "revId": "a124615802a568b3e5be01a26048caa68e1381dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "66400244_825a727f",
+        "filename": "nassh/bin/fonts_create_bundle",
+        "patchSetId": 20
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-18T12:06:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7538c08a_6992baab",
+      "revId": "a124615802a568b3e5be01a26048caa68e1381dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "349ef259_c2457e37",
         "filename": "nassh/bin/fonts_create_bundle",
         "patchSetId": 20
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "bc321a11_60d8c2f4",
+        "filename": "nassh/bin/fonts_create_bundle",
+        "patchSetId": 20
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-18T12:06:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "349ef259_c2457e37",
+      "revId": "a124615802a568b3e5be01a26048caa68e1381dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7399acd2_02542042",
         "filename": "nassh/doc/FAQ.md",
         "patchSetId": 20
@@ -84,6 +156,24 @@
       "revId": "a124615802a568b3e5be01a26048caa68e1381dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c422919_0f636f91",
+        "filename": "nassh/doc/FAQ.md",
+        "patchSetId": 20
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-18T12:06:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7399acd2_02542042",
+      "revId": "a124615802a568b3e5be01a26048caa68e1381dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +200,30 @@
     },
     {
       "key": {
+        "uuid": "6d180885_11ffa551",
+        "filename": "nassh/doc/fonts.md",
+        "patchSetId": 20
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-18T12:06:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c9eb549_cecba745",
+      "range": {
+        "startLine": 8,
+        "startChar": 13,
+        "endLine": 8,
+        "endChar": 22
+      },
+      "revId": "a124615802a568b3e5be01a26048caa68e1381dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c8ccdb9_57a02ed5",
         "filename": "nassh/doc/fonts.md",
         "patchSetId": 20
@@ -133,6 +247,30 @@
     },
     {
       "key": {
+        "uuid": "bfd6642b_0dc2d522",
+        "filename": "nassh/doc/fonts.md",
+        "patchSetId": 20
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-18T12:06:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c8ccdb9_57a02ed5",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "a124615802a568b3e5be01a26048caa68e1381dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a0b45ed_0e6ddde9",
         "filename": "nassh/doc/fonts.md",
         "patchSetId": 20
@@ -147,6 +285,24 @@
       "revId": "a124615802a568b3e5be01a26048caa68e1381dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4904641d_a30fe970",
+        "filename": "nassh/doc/fonts.md",
+        "patchSetId": 20
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-18T12:06:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a0b45ed_0e6ddde9",
+      "revId": "a124615802a568b3e5be01a26048caa68e1381dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -167,6 +323,24 @@
     },
     {
       "key": {
+        "uuid": "7998238f_aa6230ec",
+        "filename": "nassh/doc/fonts.md",
+        "patchSetId": 20
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-18T12:06:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a4889b0_54203cc7",
+      "revId": "a124615802a568b3e5be01a26048caa68e1381dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42eb0df7_4b4782a8",
         "filename": "nassh/doc/fonts.md",
         "patchSetId": 20
@@ -181,6 +355,24 @@
       "revId": "a124615802a568b3e5be01a26048caa68e1381dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3ef3c56_914e9316",
+        "filename": "nassh/doc/fonts.md",
+        "patchSetId": 20
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-18T12:06:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42eb0df7_4b4782a8",
+      "revId": "a124615802a568b3e5be01a26048caa68e1381dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -201,6 +393,24 @@
     },
     {
       "key": {
+        "uuid": "09387dfe_a7fff94c",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-18T12:06:08Z",
+      "side": 1,
+      "message": "I like the idea of putting this hterm.Terminal. It needs to go in setupScrollPort_ where we have the iframe document where fonts get loaded.",
+      "parentUuid": "5150a4ef_8544c825",
+      "revId": "a124615802a568b3e5be01a26048caa68e1381dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ab12530_484bfbb9",
         "filename": "nassh/js/nassh.js",
         "patchSetId": 20
@@ -215,6 +425,24 @@
       "revId": "a124615802a568b3e5be01a26048caa68e1381dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcd0d876_5ff02360",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-18T12:06:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ab12530_484bfbb9",
+      "revId": "a124615802a568b3e5be01a26048caa68e1381dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -238,6 +466,30 @@
       "revId": "a124615802a568b3e5be01a26048caa68e1381dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cfe0999_49dfdca1",
+        "filename": "nassh/third_party/nerd-fonts/0001-Generate-Powerline-fonts-for-nassh.patch",
+        "patchSetId": 20
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-18T12:06:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9002018b_d24ae242",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 65
+      },
+      "revId": "a124615802a568b3e5be01a26048caa68e1381dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
