@@ -469,6 +469,24 @@
     },
     {
       "key": {
+        "uuid": "dba20eba_8ddf6285",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-18T07:51:12Z",
+      "side": 1,
+      "message": "This is all changed now.  We will load full fonts from the network, and only load powerline fonts from our local bundle on-demand.",
+      "parentUuid": "60fc5640_c0d49d9f",
+      "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0ec767b_1d40e1a5",
         "filename": "nassh/js/nassh.js",
         "patchSetId": 16
@@ -588,6 +606,24 @@
       "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46c1b5c8_2ace5ab0",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-18T07:51:12Z",
+      "side": 1,
+      "message": "Changed now so that powerline is listed with a different font name.",
+      "parentUuid": "e173847c_8ed4b86f",
+      "revId": "cf784706929016ef0ca977b9e37a1e9a9671c965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
