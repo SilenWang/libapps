@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5df57028_0423cfe9",
+        "filename": ".gitignore",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-18T12:15:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b3678b4_8926e580",
+      "revId": "240f0ab2d77476e60d78b099d4690eb5fa106ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccd75945_2c57d0db",
         "filename": ".gitignore",
         "patchSetId": 10
@@ -33,6 +51,24 @@
       "revId": "240f0ab2d77476e60d78b099d4690eb5fa106ab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74ca2e4c_e2f23891",
+        "filename": ".gitignore",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-18T12:15:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccd75945_2c57d0db",
+      "revId": "240f0ab2d77476e60d78b099d4690eb5fa106ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f162adcb_963f8d05",
+        "filename": "terminal/.gitignore",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-18T12:15:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f30a29d_9ee471b4",
+      "revId": "240f0ab2d77476e60d78b099d4690eb5fa106ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "899e81ab_5e2db8cd",
         "filename": "terminal/.gitignore",
         "patchSetId": 10
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "d1f96110_1d4aa0f7",
+        "filename": "terminal/.gitignore",
+        "patchSetId": 10
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-18T12:15:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "899e81ab_5e2db8cd",
+      "revId": "240f0ab2d77476e60d78b099d4690eb5fa106ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4549896b_26b4c2a3",
         "filename": "terminal/js/terminal_common.js",
         "patchSetId": 10
@@ -84,6 +156,24 @@
       "revId": "240f0ab2d77476e60d78b099d4690eb5fa106ab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df0d5008_fd6d8787",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-18T12:15:51Z",
+      "side": 1,
+      "message": "Ack.  I\u0027ll go with this for now but check with our UX.",
+      "parentUuid": "4549896b_26b4c2a3",
+      "revId": "240f0ab2d77476e60d78b099d4690eb5fa106ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
