@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3eb3a4b8_65b26a63",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 28
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-19T06:34:24Z",
+      "side": 1,
+      "message": "should mention that the icons were taken from github.com/google/material-design-icons/",
+      "revId": "624019d1f28aaeef223b7077a22aa7bf41ecc758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e49b00a_8c69ba3d",
+        "filename": "hterm/images/down_arrow.svg",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-19T06:34:24Z",
+      "side": 1,
+      "message": "were you going to grab the arrows from MD too ?\n\nhttps://raw.githubusercontent.com/google/material-design-icons/master/navigation/svg/production/ic_expand_more_24px.svg\nhttps://raw.githubusercontent.com/google/material-design-icons/master/navigation/svg/production/ic_expand_less_24px.svg",
+      "revId": "624019d1f28aaeef223b7077a22aa7bf41ecc758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "720bb9a2_35fedd6e",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 29
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-19T06:34:24Z",
+      "side": 1,
+      "message": "call it \"underTest\" or something.  we don\u0027t generally tie things to \"mocha\".",
+      "revId": "695683ed7074a846d0d19692391c337d53711ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a38c46e7_faf67908",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 29
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-19T06:34:24Z",
+      "side": 1,
+      "message": "once you pass in |div| instead of |document| (see comment later on), you can just append to the div",
+      "revId": "695683ed7074a846d0d19692391c337d53711ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "048bef2f_5b108238",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 29
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-19T06:34:24Z",
+      "side": 1,
+      "message": "if you don\u0027t plan on using the elements outside of this func, there\u0027s no need to hold refs to them.  you can just use `const upArrow` here and be done.\n\neven if you add event handlers for them, you don\u0027t need to save references.  the event bindings (like below) should suffice.",
+      "revId": "695683ed7074a846d0d19692391c337d53711ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77a0f230_242cd6ef",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 29
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-19T06:34:24Z",
+      "side": 1,
+      "message": "this should be on the previous line\n\nyou can also simplify by making it exit early:\n\n if (!this.isMocha) {\n   // TODO(crbug.com/209178): To be implemented.\n   return;\n }",
+      "revId": "695683ed7074a846d0d19692391c337d53711ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0495791d_6281a0d4",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 29
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-19T06:34:24Z",
+      "side": 1,
+      "message": "once you pass in |div|, you can focus that instead of snooping for x-screen",
+      "revId": "695683ed7074a846d0d19692391c337d53711ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcf2d27c_e1f933db",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 29
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-19T06:34:24Z",
+      "side": 1,
+      "message": "should be 2 space indent",
+      "revId": "695683ed7074a846d0d19692391c337d53711ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaf97a49_190ef569",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 29
+      },
+      "lineNbr": 1705,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-19T06:34:24Z",
+      "side": 1,
+      "message": "this should be passing in this.div_ instead so it\u0027s binding to the terminal instance and not making assumptions about the document layout",
+      "revId": "695683ed7074a846d0d19692391c337d53711ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
