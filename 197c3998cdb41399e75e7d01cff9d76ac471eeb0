@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "73744622_7b12c59b",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-19T21:49:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f494014b_3952def9",
+      "revId": "197c3998cdb41399e75e7d01cff9d76ac471eeb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e57cab1_f0a473fe",
         "filename": "nassh/.gitignore",
         "patchSetId": 21
@@ -33,6 +51,24 @@
       "revId": "197c3998cdb41399e75e7d01cff9d76ac471eeb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff171483_308d679b",
+        "filename": "nassh/.gitignore",
+        "patchSetId": 21
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-19T21:49:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e57cab1_f0a473fe",
+      "revId": "197c3998cdb41399e75e7d01cff9d76ac471eeb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
