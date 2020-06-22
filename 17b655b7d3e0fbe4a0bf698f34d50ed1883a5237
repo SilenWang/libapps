@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "eef3a573_06cd420e",
+        "filename": "hterm/html/find_bar.html",
+        "patchSetId": 34
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-22T20:11:34Z",
+      "side": 1,
+      "message": "If we toggle display property, the css transition will not work . If it is really important we can either try to do transition using js or remove transition altogether.",
+      "parentUuid": "df774526_89c97cf9",
+      "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec455cc9_bfd39046",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 34
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "8838d188_41dc408c",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 34
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-22T20:11:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec455cc9_bfd39046",
+      "range": {
+        "startLine": 12,
+        "startChar": 23,
+        "endLine": 12,
+        "endChar": 76
+      },
+      "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ad92b04_277bb08b",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 34
@@ -56,6 +98,24 @@
       "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2ac5264_d5ebfe0e",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 34
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-22T20:11:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ad92b04_277bb08b",
+      "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "750ab52c_9ea714b5",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 34
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-22T20:11:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0c27e8f_1c9fc6d7",
+      "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c6eb528_3fcc50ac",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 34
@@ -90,6 +168,24 @@
       "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd8530d2_c3f41460",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 34
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-22T20:11:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c6eb528_3fcc50ac",
+      "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "662a14f8_9e13412c",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 34
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-22T20:11:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6fe00a8_8a6a1178",
+      "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f27c6813_cfd85d39",
         "filename": "hterm/js/hterm_find_bar_tests.js",
         "patchSetId": 34
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "93292d82_867c7bee",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 34
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-22T20:11:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f27c6813_cfd85d39",
+      "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4edb9fe2_f98b3a3f",
         "filename": "hterm/js/hterm_find_bar_tests.js",
         "patchSetId": 34
@@ -141,6 +273,24 @@
       "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dcd2e67_c8364dbe",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 34
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-22T20:11:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4edb9fe2_f98b3a3f",
+      "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -164,6 +314,30 @@
       "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79c37579_2f9dcf30",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 34
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-22T20:11:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b09ef605_f2d3b3d0",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 5
+      },
+      "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
