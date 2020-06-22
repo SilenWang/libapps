@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a025998a_6e45f814",
+        "filename": "libdot/js/lib_storage_memory.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-22T22:42:08Z",
+      "side": 1,
+      "message": "Do you need both await and setTimeout?",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 20
+      },
+      "revId": "95eeeba69beec28363dcb5edbf58316d5cda2201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd1661a7_4c28dc9b",
+        "filename": "libdot/js/lib_storage_terminal_private.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-22T22:42:08Z",
+      "side": 1,
+      "message": "optional: use await\n\n  await this.initCache_();\n  const e \u003d {};\n\n  for (const key in obj) {\n    e[key] \u003d {oldValue: this.prefValue_[key], newValue: obj[key]};\n    this.prefValue_[key] \u003d obj[key];\n  }\n\n  await this.setPref_();\n  for (const observer of this.observers_) {\n    observer(e);\n  }",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 5
+      },
+      "revId": "95eeeba69beec28363dcb5edbf58316d5cda2201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f682f98_96047045",
+        "filename": "libdot/js/lib_storage_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-22T22:42:08Z",
+      "side": 1,
+      "message": "optional: this could be an async function and you can use await.",
+      "revId": "95eeeba69beec28363dcb5edbf58316d5cda2201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
