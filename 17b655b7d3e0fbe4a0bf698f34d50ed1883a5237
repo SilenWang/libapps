@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df774526_89c97cf9",
+        "filename": "hterm/html/find_bar.html",
+        "patchSetId": 34
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-22T09:37:21Z",
+      "side": 1,
+      "message": "instead of leaving it visible all the time and moving it around, use display:none when it isn\u0027t enabled, and display:flex when it is",
+      "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec455cc9_bfd39046",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 34
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-22T09:37:21Z",
+      "side": 1,
+      "message": "drop this part of the text ... it doesn\u0027t add anything, and the shortcut might change",
+      "range": {
+        "startLine": 12,
+        "startChar": 23,
+        "endLine": 12,
+        "endChar": 76
+      },
+      "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ad92b04_277bb08b",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 34
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-22T09:37:21Z",
+      "side": 1,
+      "message": "the /** should never have content -- move this down to a dedicated line",
+      "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0c27e8f_1c9fc6d7",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 34
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-22T09:37:21Z",
+      "side": 1,
+      "message": "pass the document as an argument instead of pulling it indirectly",
+      "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c6eb528_3fcc50ac",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 34
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-22T09:37:21Z",
+      "side": 1,
+      "message": "you should create the top most element directly:\n\n this.findBar_ \u003d document.createElement(\u0027div\u0027);\n this.findBar_.id \u003d \u0027hterm:find-bar\u0027;\n this.findBar_.setAttribute(\u0027aria-hidden\u0027, \u0027true\u0027);\n this.findBar_.innerHtml \u003d lib.resource.getData(\u0027hterm/html/find_bar\u0027);\n\nthen at the end of this func once it\u0027s fully initialized, add it to the document:\n\n document.body.appendChild(this.findBar_);",
+      "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6fe00a8_8a6a1178",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 34
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-22T09:37:21Z",
+      "side": 1,
+      "message": "unindent the body of this by 2 spaces.  i know it doesn\u0027t follow our style rules, but it\u0027s what we\u0027ve been doing in all our tests to avoid excessive indentation.",
+      "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f27c6813_cfd85d39",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 34
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-22T09:37:21Z",
+      "side": 1,
+      "message": "test code can access private fields, so you can just do this.findBar.findBar_ rather than search for the element\n\nsame for the elements below",
+      "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4edb9fe2_f98b3a3f",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 34
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-22T09:37:21Z",
+      "side": 1,
+      "message": "you can use assert.includes to get better diagnostics when things fail.  not sure if there\u0027s a better way to write this though.\n\n const classes \u003d (ele) \u003d\u003e Array.from(ele.classList.values());\n\n assert.include(classes(this.findBarDiv), \u0027enabled\u0027)",
+      "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b09ef605_f2d3b3d0",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 34
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-22T09:37:21Z",
+      "side": 1,
+      "message": "the desc is redundant.  you can one line it:\n\n /** @const */",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 5
+      },
+      "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

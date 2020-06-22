@@ -69,6 +69,24 @@
       "revId": "624019d1f28aaeef223b7077a22aa7bf41ecc758",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "994a3b6a_32782e33",
+        "filename": "hterm/images/down_arrow.svg",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-22T09:37:21Z",
+      "side": 1,
+      "message": "can you use the same names to make it clear where they\u0027re coming from ?",
+      "parentUuid": "2c10d269_7aa26da4",
+      "revId": "624019d1f28aaeef223b7077a22aa7bf41ecc758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
