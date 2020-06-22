@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44919888_7bfd518c",
+        "filename": "libdot/js/lib_storage_terminal_private.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-22T22:10:37Z",
+      "side": 1,
+      "message": "I think it is safer to stick with the approach to copy prefValueWriteCallbacks_ and then clear it in case any of the callbacks are reentrant.\n\n    // Force deferment to help coalesce.\n    setTimeout(() \u003d\u003e {\n      const callbacks \u003d this.prefValueWriteCallbacks_;\n      this.prefValueWriteCallbacks_ \u003d [];\n      this.storage_.setSettings(this.prefValue_, () \u003d\u003e {\n        const err \u003d lib.f.lastError();\n        if (err) {\n          console.error(err);\n        }\n        callbacks.forEach((r) \u003d\u003e r());\n      });\n    });",
+      "revId": "0f341ad8df17fa06705bd10ead3ab90832f62bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f35ad109_4722d14c",
+        "filename": "libdot/js/lib_storage_terminal_private_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-22T22:10:37Z",
+      "side": 1,
+      "message": "nice test",
+      "revId": "0f341ad8df17fa06705bd10ead3ab90832f62bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
