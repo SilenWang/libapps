@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3e97c0e2_ceae99e8",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 29
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-22T07:20:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "720bb9a2_35fedd6e",
+      "revId": "695683ed7074a846d0d19692391c337d53711ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a38c46e7_faf67908",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 29
@@ -33,6 +51,24 @@
       "revId": "695683ed7074a846d0d19692391c337d53711ef0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b5e041a_5f0e4483",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 29
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-22T07:20:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a38c46e7_faf67908",
+      "revId": "695683ed7074a846d0d19692391c337d53711ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d9e9cf70_d0c233d8",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 29
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-22T07:20:26Z",
+      "side": 1,
+      "message": "Actually i will be using them during search enabling/disabling arrow keys. Close button I can avoid.",
+      "parentUuid": "048bef2f_5b108238",
+      "revId": "695683ed7074a846d0d19692391c337d53711ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77a0f230_242cd6ef",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 29
@@ -67,6 +121,24 @@
       "revId": "695683ed7074a846d0d19692391c337d53711ef0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b60e56b_835f8b96",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 29
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-22T07:20:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77a0f230_242cd6ef",
+      "revId": "695683ed7074a846d0d19692391c337d53711ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "ead7dcf5_62610340",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 29
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-22T07:20:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0495791d_6281a0d4",
+      "revId": "695683ed7074a846d0d19692391c337d53711ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcf2d27c_e1f933db",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 29
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "099288d6_188f876c",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 29
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-22T07:20:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcf2d27c_e1f933db",
+      "revId": "695683ed7074a846d0d19692391c337d53711ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aaf97a49_190ef569",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 29
@@ -118,6 +226,24 @@
       "revId": "695683ed7074a846d0d19692391c337d53711ef0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a41b203_c9ffc25f",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 29
+      },
+      "lineNbr": 1705,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-22T07:20:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaf97a49_190ef569",
+      "revId": "695683ed7074a846d0d19692391c337d53711ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

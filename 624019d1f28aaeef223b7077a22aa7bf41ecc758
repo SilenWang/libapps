@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9afe9ca5_0caa1567",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 28
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-22T07:20:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eb3a4b8_65b26a63",
+      "revId": "624019d1f28aaeef223b7077a22aa7bf41ecc758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e49b00a_8c69ba3d",
         "filename": "hterm/images/down_arrow.svg",
         "patchSetId": 28
@@ -33,6 +51,24 @@
       "revId": "624019d1f28aaeef223b7077a22aa7bf41ecc758",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c10d269_7aa26da4",
+        "filename": "hterm/images/down_arrow.svg",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-06-22T07:20:26Z",
+      "side": 1,
+      "message": "yes arrow icons are also from MD",
+      "parentUuid": "7e49b00a_8c69ba3d",
+      "revId": "624019d1f28aaeef223b7077a22aa7bf41ecc758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
