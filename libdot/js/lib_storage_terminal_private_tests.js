@@ -70,13 +70,14 @@ it('coalesce-writes', function(done) {
     ++called;
     callback();
   };
-  storage.setItem('1', 2);
-  storage.setItem('3', 2);
-  storage.setItem('4', 2);
-  setTimeout(() => {
+  Promise.all([
+    storage.setItem('1', 2),
+    storage.setItem('3', 2),
+    storage.setItem('4', 2),
+  ]).then(() => {
     assert.equal(called, 1);
     done();
-  }, 10);
+  });
 });
 
 });
