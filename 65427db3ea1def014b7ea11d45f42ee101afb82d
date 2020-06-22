@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c12548d_70a0a6c9",
+        "filename": "libdot/js/lib_storage_terminal_private.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-22T22:47:34Z",
+      "side": 1,
+      "message": "nice use of await ;-)",
+      "revId": "65427db3ea1def014b7ea11d45f42ee101afb82d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4df957bc_9a690b10",
+        "filename": "libdot/js/lib_storage_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-22T22:47:34Z",
+      "side": 1,
+      "message": "I did suspect that you might change all these to async/await in the last CL.",
+      "revId": "65427db3ea1def014b7ea11d45f42ee101afb82d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
