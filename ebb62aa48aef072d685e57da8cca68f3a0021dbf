@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60b4f122_3c32095b",
+        "filename": "libdot/js/lib_storage_terminal_private.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-22T22:35:45Z",
+      "side": 1,
+      "message": "optional:\n\n  await this.initCache_();\n  for (const key of keys) {\n    delete this.prefValue_[key];\n  }\n  return this.setPref_();",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 27
+      },
+      "revId": "ebb62aa48aef072d685e57da8cca68f3a0021dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cc236fa_707f5ae0",
+        "filename": "libdot/js/lib_storage_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-22T22:35:45Z",
+      "side": 1,
+      "message": "optional: You could make this function async and use await.",
+      "revId": "ebb62aa48aef072d685e57da8cca68f3a0021dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
