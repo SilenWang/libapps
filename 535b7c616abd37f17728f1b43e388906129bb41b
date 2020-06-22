@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "491cc047_c9259a24",
+        "filename": "libdot/js/lib_storage_local.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-22T21:52:32Z",
+      "side": 1,
+      "message": "storage \u003d window.localStorage",
+      "range": {
+        "startLine": 15,
+        "startChar": 29,
+        "endLine": 15,
+        "endChar": 48
+      },
+      "revId": "535b7c616abd37f17728f1b43e388906129bb41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
