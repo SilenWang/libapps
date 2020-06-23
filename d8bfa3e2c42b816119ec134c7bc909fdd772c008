@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "846b710f_7f39ac1a",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-06-23T06:46:35Z",
+      "side": 0,
+      "message": "Removing this is because you have added code in hterm to do this automatically right?",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 32
+      },
+      "revId": "d8bfa3e2c42b816119ec134c7bc909fdd772c008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbb16b85_3ffa8066",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-06-23T06:46:35Z",
+      "side": 1,
+      "message": "oops, does the disable directive escape the surrounding block? Anyway, we can also replace the disable line with /* eslint-disable-next-line no-new */ to avoid the ending line.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 34
+      },
+      "revId": "aa4f6788c7a682f50a121ecfb2f6776f786995af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
