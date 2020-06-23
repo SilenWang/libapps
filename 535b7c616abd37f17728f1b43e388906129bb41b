@@ -22,6 +22,30 @@
       "revId": "535b7c616abd37f17728f1b43e388906129bb41b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cdc8685_32be35c8",
+        "filename": "libdot/js/lib_storage_local.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-23T05:00:35Z",
+      "side": 1,
+      "message": "i had that originally, but the default definition of window.localStorage is to allow null, so closure wouldn\u0027t allow it:\n\n libdot/js/lib_storage_local.js:15: ERROR - [JSC_TYPE_MISMATCH] default \n value has wrong type\n found   : (Storage|null)\n required: (Storage|undefined)\n lib.Storage.Local \u003d function(storage \u003d window.localStorage) {\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nso i would still need the logic below to conditionalize the storage_ assignment, at which point i figured it was easier to go with this undefined form",
+      "parentUuid": "491cc047_c9259a24",
+      "range": {
+        "startLine": 15,
+        "startChar": 29,
+        "endLine": 15,
+        "endChar": 48
+      },
+      "revId": "535b7c616abd37f17728f1b43e388906129bb41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
