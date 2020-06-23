@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "96af4d91_bcbdd025",
+        "filename": "libdot/js/lib_storage_terminal_private.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-23T05:38:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "44919888_7bfd518c",
+      "revId": "0f341ad8df17fa06705bd10ead3ab90832f62bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f35ad109_4722d14c",
         "filename": "libdot/js/lib_storage_terminal_private_tests.js",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-06-22T22:10:37Z",
       "side": 1,
       "message": "nice test",
+      "revId": "0f341ad8df17fa06705bd10ead3ab90832f62bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d4b59d4b_27b55fea",
+        "filename": "libdot/js/lib_storage_terminal_private_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-23T05:38:51Z",
+      "side": 1,
+      "message": "i\u0027ll see if i can come up with one for your recursive writes edge case",
+      "parentUuid": "f35ad109_4722d14c",
       "revId": "0f341ad8df17fa06705bd10ead3ab90832f62bfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
