@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c4db0a2_b47519e8",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-23T04:53:18Z",
+      "side": 1,
+      "message": "strip trailing whitespace",
+      "revId": "ab059d7e184f17bd1bb595927b5707ab41704386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
