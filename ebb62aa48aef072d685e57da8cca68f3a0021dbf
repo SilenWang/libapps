@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "60656349_a5c482f8",
+        "filename": "libdot/js/lib_storage_terminal_private.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-23T05:42:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "60b4f122_3c32095b",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 27
+      },
+      "revId": "ebb62aa48aef072d685e57da8cca68f3a0021dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cc236fa_707f5ae0",
         "filename": "libdot/js/lib_storage_tests.js",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "ebb62aa48aef072d685e57da8cca68f3a0021dbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c3884d0_4c127a1a",
+        "filename": "libdot/js/lib_storage_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-23T05:42:29Z",
+      "side": 1,
+      "message": "i do that in the very end of this CL stack once all the APIs are based on promises.  i don\u0027t think i want to do it in the middle as mixing async/await with callbacks is messy, and the callback-\u003epromise tweaks here are pretty tiny to keep it moving forward.",
+      "parentUuid": "7cc236fa_707f5ae0",
+      "revId": "ebb62aa48aef072d685e57da8cca68f3a0021dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
