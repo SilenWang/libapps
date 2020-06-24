@@ -42,6 +42,9 @@ hterm.FindBar = function(terminal) {
   /** @private {?Element} */
   this.closeButton_ = null;
 
+  /** @private {?Element} */
+  this.counter_ = null;
+
   /** @type {boolean} */
   this.underTest = false;
 
@@ -84,6 +87,49 @@ hterm.FindBar = function(terminal) {
    * @private {!Array<!Element>}
    */
   this.visibleRows_ = [];
+
+  /** @private {boolean} */
+  this.upArrowEnabled_ = false;
+
+  /** @private {boolean} */
+  this.downArrowEnabled_ = false;
+
+  /**
+   * Keep track of position of selected result.
+   *
+   * @private {number}
+   */
+  this.currentResult_ = 0;
+
+  /**
+   * Keep track of row of selected result.
+   *
+   * @private {number}
+   */
+  this.currentRow_ = 0;
+
+  /**
+   * Keep track of index of selected result.
+   *
+   * @private {number}
+   */
+  this.currentIndex_ = 0;
+
+  /**
+   * Keep track of changes in position of selected result.
+   *
+   * @private {number}
+   */
+  this.changeCurrentResult_ = 0;
+
+  /** @private {number} */
+  this.resultCount_ = 0;
+
+  /** @private {boolean} */
+  this.gotFirstResult_ = false;
+
+  /** @private {!Array<?Element>} */
+  this.wrapperSelected_ = [];
 };
 
 /** @typedef {{findRow: !Element,
@@ -109,6 +155,8 @@ hterm.FindBar.prototype.decorate = function(document) {
   this.upArrow_ = this.findBar_.querySelector('#hterm\\:find-bar-up');
   this.downArrow_ = this.findBar_.querySelector('#hterm\\:find-bar-down');
   this.closeButton_ = this.findBar_.querySelector('#hterm\\:find-bar-close');
+  this.closeButton_ = this.findBar_.querySelector('#hterm\\:find-bar-close');
+  this.counter_ = this.findBar_.querySelector('#hterm\\:find-bar-count');
 
   // Add aria-label and svg icons.
   this.upArrow_.innerHTML = lib.resource
@@ -129,6 +177,8 @@ hterm.FindBar.prototype.decorate = function(document) {
   this.input_.addEventListener('keypress', el(this.onKeyPressed_));
   this.input_.addEventListener('textInput', el(this.onInputText_));
   this.closeButton_.addEventListener('click', el(this.close));
+  this.upArrow_.addEventListener('click', el(this.onPrevious_));
+  this.downArrow_.addEventListener('click', el(this.onNext_));
 
   document.body.appendChild(this.findBar_);
 
@@ -138,6 +188,8 @@ hterm.FindBar.prototype.decorate = function(document) {
 
   this.terminal_.setCssVar('find-result-color',
       this.terminal_.getPrefs().getString('find-result-color'));
+  this.terminal_.setCssVar('find-result-select-color',
+      this.terminal_.getPrefs().getString('find-result-select-color'));
 };
 
 /**
@@ -184,8 +236,9 @@ hterm.FindBar.prototype.close = function() {
  * them into the result map.
  */
 hterm.FindBar.prototype.syncResults_ = function() {
-  // Clear all the results.
+  // Clear all the results and reset the counter.
   this.results_.clear();
+  this.resetCounter_();
 
   // No input text means no results. Just redraw find-bar on result screen.
   if (this.inputText_ == '') {
@@ -375,6 +428,9 @@ hterm.FindBar.prototype.onKeyDown_ = function(event) {
   if (event.ctrlKey && event.key == 'f') {
     event.preventDefault();
   }
+  if (event.key == 'Enter') {
+    this.onNext_();
+  }
   // TODO(crbug.com/209178): To be implemented.
   event.stopPropagation();
 };
@@ -439,15 +495,17 @@ hterm.FindBar.prototype.redraw_ = function() {
 };
 
 /**
- * Update row result. Redraw the results of the row
- * if within visible find result screen.
+ * Update row result. Redraw the results of the row if within visible 
+ * find result screen. Also position of selected result is updated.
  *
  * @param {number} row
  * @param {boolean=} updateRequiredRows
  * Update rows that may change if this particular row changes.
  */
-hterm.FindBar.prototype.updateRowResult_ = function(row, updateRequiredRows) {
+hterm.FindBar.prototype.updateRowResult_ = function(row, updateOverflow) {
+  const prevRowResult = this.results_.get(row);
   const rowsThatNeedUpdate = this.findRowResult_(row);
+  const updatedRowResult = this.results_.get(row);
 
   const topRowIndex = this.scrollPort_.getTopRowIndex();
   const bottomRowIndex = this.scrollPort_.getBottomRowIndex(topRowIndex);
@@ -464,6 +522,61 @@ hterm.FindBar.prototype.updateRowResult_ = function(row, updateRequiredRows) {
       this.updateRowResult_(row);
     });
   }
+
+  // Update the total count of result.
+  if (prevRowResult) {
+    this.resultCount_ -= prevRowResult.rowResult.length;
+  }
+  this.resultCount_ += updatedRowResult.rowResult.length;
+
+  // Update on first result.
+  if (!this.gotFirstResult_ && this.resultCount_) {
+    this.startCounterAtRow_(row);
+  }
+
+  // Reset counter when all results are deleted.
+  if (this.gotFirstResult_ && !this.resultCount_) {
+    this.resetCounter_();
+  }
+
+  if (this.resultCount_) {
+    // Update the position of selected result keeping the row and index same.
+    if (this.currentRow_ > row) {
+      if (prevRowResult) {
+        this.currentResult_ -= prevRowResult.rowResult.length;
+      }
+      this.currentResult_ += updatedRowResult.rowResult.length;
+    }
+
+    /**
+     * Update row, index and position of selected result as
+     * the row of selected result is modified.
+     */
+    if (this.currentRow_ == row) {
+      if (updatedRowResult.rowResult.length) {
+        const newIndex = Math.min(this.currentIndex_,
+            updatedRowResult.rowResult.length - 1);
+        this.currentResult_ -= (this.currentIndex_ - newIndex);
+        this.currentIndex_ = newIndex;
+      }
+      else {
+        this.currentResult_ -= (this.currentIndex_ + 1);
+        /**
+         * Choose direction to search for new rows. If no results are
+         * present above choose down direction else choose up direction.
+         */
+        const add = (this.currentResult_ >= 1 ? -1 : 1);
+        this.currentRow_ += add;
+        let currentRow = this.results_.get(this.currentRow_);
+        while (!currentRow.rowResult.length) {
+          this.currentRow_ += add;
+          currentRow = this.results_.get(this.currentRow_);
+        }
+        this.currentIndex_ = currentRow.rowResult.length - 1;
+      }
+    }
+  }
+  this.syncCounter_();
 };
 
 /**
@@ -477,4 +590,155 @@ hterm.FindBar.prototype.fetchRowNode_ = function(row) {
     return this.results_.get(row).findRow;
   }
   return this.terminal_.getDocument().createElement('find-row');
+};
+
+/**
+ * Synchronize the counter.
+ * The sync will happen asynchronously, soon after the call stack winds down.
+ * Multiple calls will be coalesced into a single sync.
+ */
+hterm.FindBar.prototype.scheduleSyncCounter_ = function() {
+  if (this.timeouts_.syncCounter) {
+    return;
+  }
+  this.timeouts_.syncCounter = setTimeout(() => {
+    this.syncCounter_();
+    delete this.timeouts_.syncCounter;
+  });
+};
+
+/**
+ * Synchronize the counter for findbar and enable/disable the buttons.
+ */
+hterm.FindBar.prototype.syncCounter_ = function() {
+  let row = this.results_.get(this.currentRow_);
+
+  // Some events want to change position of selected result.
+  if (this.changeCurrentResult_) {
+    // Make sure position of selected results stay within limits.
+    let newCurrentResult = this.currentResult_ + this.changeCurrentResult_;
+    newCurrentResult = Math.min(Math.max(newCurrentResult, 1),
+        this.resultCount_);
+
+    this.changeCurrentResult_ = newCurrentResult - this.currentResult_;
+    this.currentResult_ = newCurrentResult;
+
+    // Mode forward within the row if not possible go to next row.
+    if (this.changeCurrentResult_ > 0) {
+      while (row.rowResult.length <= this.currentIndex_
+            + this.changeCurrentResult_) {
+        this.changeCurrentResult_ -=
+            (row.rowResult.length - this.currentIndex_);
+        this.currentRow_++;
+        row = this.results_.get(this.currentRow_);
+        this.currentIndex_ = 0;
+      }
+      this.currentIndex_ += this.changeCurrentResult_;
+      this.changeCurrentResult_ = 0;
+    }
+    // Mode backward within the row if not possible go to previous row.
+    if (this.changeCurrentResult_ < 0) {
+      while (this.currentIndex_ + this.changeCurrentResult_ < 0) {
+        this.changeCurrentResult_ += (this.currentIndex_ + 1);
+        this.currentRow_--;
+        row = this.results_.get(this.currentRow_);
+        this.currentIndex_ = row.rowResult.length - 1;
+      }
+      this.currentIndex_ += this.changeCurrentResult_;
+      this.changeCurrentResult_ = 0;
+    }
+    this.scrollPort_.scrollRowToTop(Math.max(this.currentRow_ - 5, 0));
+  }
+  // Enable/disable buttons.
+  if (this.currentResult_ > 1 && !this.upArrowEnabled_) {
+    this.upArrowEnabled_ = true;
+    this.upArrow_.classList.add('enabled');
+  }
+  if (this.currentResult_ <= 1 && this.upArrowEnabled_) {
+    this.upArrowEnabled_ = false;
+    this.upArrow_.classList.remove('enabled');
+  }
+  if (this.currentResult_ != this.resultCount_ && !this.downArrowEnabled_) {
+    this.downArrowEnabled_ = true;
+    this.downArrow_.classList.add('enabled');
+  }
+  if (this.currentResult_ == this.resultCount_ && this.downArrowEnabled_) {
+    this.downArrowEnabled_ = false;
+    this.downArrow_.classList.remove('enabled');
+  }
+
+  // Remove previous selected result.
+  this.wrapperSelected_.forEach((wrapper) => {
+    wrapper.classList.remove('selected');
+  });
+  this.wrapperSelected_ = [];
+
+  // Add new selected result if available.
+  if (this.resultCount_) {
+    if (row.rowResult[this.currentIndex_].overflow) {
+      let currentRow = this.currentRow_ + 1;
+      let currentResult = this.results_.get(currentRow);
+      // Add overflow wrappers.
+      while (!currentResult.overflowWrapper
+          && !currentResult.rowResult.length) {
+        this.wrapperSelected_.push(currentResult.overflowWrapper);
+        currentRow++;
+        currentResult = this.results_.get(currentRow);
+      }
+      this.wrapperSelected_.push(currentResult.overflowWrapper);
+      this.wrapperSelected_.push(row.rowResult[this.currentIndex_].wrapper);
+    }
+    else {
+      this.wrapperSelected_.push(row.rowResult[this.currentIndex_].wrapper);
+    }
+  }
+
+  // Update the counter.
+  this.counter_.textContent = `${this.currentResult_} / ${this.resultCount_}`;
+
+  this.wrapperSelected_.forEach((wrapper) => {
+    wrapper.classList.add('selected');
+  });
+};
+
+/**
+ * Shift current result to next position.
+ */
+hterm.FindBar.prototype.onNext_ = function() {
+  this.changeCurrentResult_ += 1;
+  this.scheduleSyncCounter_();
+};
+
+/**
+ * Shift current result to previous position.
+ */
+hterm.FindBar.prototype.onPrevious_ = function() {
+  this.changeCurrentResult_ -= 1;
+  this.scheduleSyncCounter_();
+};
+
+/**
+ * Resets the counter.
+ */
+hterm.FindBar.prototype.resetCounter_ = function() {
+  this.currentRow_ = 0;
+  this.currentIndex_ = 0;
+  this.currentResult_ = 0;
+  this.resultCount_ = 0;
+  this.gotFirstResult_ = false;
+};
+
+/**
+ * Starts the counter at particular row.
+ *
+ * @param {number} row
+ */
+hterm.FindBar.prototype.startCounterAtRow_ = function(row) {
+  this.gotFirstResult_ = true;
+  this.currentRow_ = row;
+  this.currentIndex_ = 0;
+  this.currentResult_ = 1;
+
+  // Scroll to first result.
+  this.scrollPort_.scrollRowToTop(Math.max(this.currentRow_ - 5, 0));
 };
