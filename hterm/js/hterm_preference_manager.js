@@ -865,6 +865,13 @@ hterm.PreferenceManager.defaultPreferences = {
       'rgb(102, 204, 255, 0.4)', 'color',
       `The background color to highlight search results of find bar.`,
   ),
+
+  'find-result-select-color': hterm.PreferenceManager.definePref_(
+    'Find selected result hightlight color',
+    hterm.PreferenceManager.Categories.Appearance,
+    'rgb(102, 204, 255, 0.7)', 'color',
+    `The background color to highlight selected search result of find bar.`,
+  ),
 };
 
 hterm.PreferenceManager.prototype =
