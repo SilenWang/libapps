@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "9eef6d16_6d7194e5",
+        "filename": "hterm/html/find_bar.html",
+        "patchSetId": 34
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-25T00:20:12Z",
+      "side": 1,
+      "message": "we\u0027ve been using single quotes in html files for attributes",
+      "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df774526_89c97cf9",
         "filename": "hterm/html/find_bar.html",
         "patchSetId": 34
@@ -31,6 +48,24 @@
       "side": 1,
       "message": "If we toggle display property, the css transition will not work . If it is really important we can either try to do transition using js or remove transition altogether.",
       "parentUuid": "df774526_89c97cf9",
+      "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92d9475e_ec5654b5",
+        "filename": "hterm/html/find_bar.html",
+        "patchSetId": 34
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-25T00:20:12Z",
+      "side": 1,
+      "message": "i would omit the transition for now.  we don\u0027t have too many UI elements atm, so we don\u0027t have any guidelines for them.",
+      "parentUuid": "eef3a573_06cd420e",
       "revId": "17b655b7d3e0fbe4a0bf698f34d50ed1883a5237",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
