@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c802a9f4_34cf4da2",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-25T02:09:24Z",
+      "side": 1,
+      "message": "\u0027results\u0027 or \u0027searchResults\u0027 is a better name than findings.",
+      "revId": "61cc90ec8e2faf2ba48eaaab11c3ab9bdba263bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f902061_e96f1f48",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-25T02:09:24Z",
+      "side": 1,
+      "message": "/** @private {string} */",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 5
+      },
+      "revId": "61cc90ec8e2faf2ba48eaaab11c3ab9bdba263bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6362747_3d85d542",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-25T02:09:24Z",
+      "side": 1,
+      "message": "Use a capital letter for a type.\n\nhterm.FindBar.Finding\n\nOr I prefer:\n\nhterm.FindBar.Results",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 21
+      },
+      "revId": "61cc90ec8e2faf2ba48eaaab11c3ab9bdba263bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "505746a8_c52f6c1d",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-25T02:09:24Z",
+      "side": 1,
+      "message": "Only 1 empty line here",
+      "revId": "61cc90ec8e2faf2ba48eaaab11c3ab9bdba263bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "876d26b4_db53af57",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-25T02:09:24Z",
+      "side": 1,
+      "message": "Eventually we probably want to integrate this with prefs.",
+      "revId": "61cc90ec8e2faf2ba48eaaab11c3ab9bdba263bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e72fc681_942bd269",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-25T02:09:24Z",
+      "side": 1,
+      "message": "I don\u0027t want to do it this way.  I don\u0027t want search results to modify the x-rows at all.\n\nI think the best approach is to create a separate div which is similar in one sense to the cursor layer, but which spans the height of the entire virtual screen like how we manage the scrollbar.\n\nWe can use absolute positioning to layer highlight bars on it.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 44
+      },
+      "revId": "61cc90ec8e2faf2ba48eaaab11c3ab9bdba263bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d41c7f49_e4cd85b7",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-25T02:09:24Z",
+      "side": 1,
+      "message": "Can you use regular expression matching?  Converting all text to lowercase could be very slow and use a lot of memory.",
+      "revId": "61cc90ec8e2faf2ba48eaaab11c3ab9bdba263bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ea3398e_d37d5c26",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-06-25T02:09:24Z",
+      "side": 1,
+      "message": "Don\u0027t include a return annotation if the function does not return a result.",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 176,
+        "endChar": 17
+      },
+      "revId": "61cc90ec8e2faf2ba48eaaab11c3ab9bdba263bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
