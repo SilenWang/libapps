@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "376bd028_6a4315df",
+        "filename": "libdot/js/lib_storage_terminal_private.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-25T04:24:15Z",
+      "side": 1,
+      "message": "so looking at this more, the current code is correct because these aren\u0027t actual callbacks, they\u0027re just resolves.  the callbacks will be run once this execution chain returns and starts processing the resolved promises.\n\ni\u0027ll rename the internal var to make it clearer, and add a comment.",
+      "parentUuid": "96af4d91_bcbdd025",
+      "revId": "0f341ad8df17fa06705bd10ead3ab90832f62bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f35ad109_4722d14c",
         "filename": "libdot/js/lib_storage_terminal_private_tests.js",
         "patchSetId": 1
