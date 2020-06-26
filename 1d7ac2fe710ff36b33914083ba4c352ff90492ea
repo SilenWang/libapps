@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04433b63_875402e0",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 42
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-26T06:57:42Z",
+      "side": 1,
+      "message": "should be only one space before the @",
+      "revId": "1d7ac2fe710ff36b33914083ba4c352ff90492ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ca60f10_fb802288",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 42
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-26T06:57:42Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "1d7ac2fe710ff36b33914083ba4c352ff90492ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53def73e_6e52385d",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 42
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-26T06:57:42Z",
+      "side": 1,
+      "message": "@ tags should be at the end of jsdoc blocks.  see how you wrote the hterm.FindBar one above.",
+      "revId": "1d7ac2fe710ff36b33914083ba4c352ff90492ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
