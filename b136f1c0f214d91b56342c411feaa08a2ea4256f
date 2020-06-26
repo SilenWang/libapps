@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6be6ab99_4edaf6c8",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-26T20:31:39Z",
+      "side": 1,
+      "message": "only one space before the @",
+      "revId": "b136f1c0f214d91b56342c411feaa08a2ea4256f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fc5d455_a4f45e0b",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-26T20:31:39Z",
+      "side": 1,
+      "message": "should add a @private {...} otherwise closure just treats this as an object with any values",
+      "revId": "b136f1c0f214d91b56342c411feaa08a2ea4256f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38b5eed4_7df6f461",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-26T20:31:39Z",
+      "side": 1,
+      "message": "add a short desc of the field",
+      "revId": "b136f1c0f214d91b56342c411feaa08a2ea4256f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bf4e47c_428650a4",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-26T20:31:39Z",
+      "side": 1,
+      "message": "you want |isVisible| instead",
+      "revId": "b136f1c0f214d91b56342c411feaa08a2ea4256f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbf9a05e_224184d8",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-26T20:31:39Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "b136f1c0f214d91b56342c411feaa08a2ea4256f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8de66e01_cc76e590",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-26T20:31:39Z",
+      "side": 1,
+      "message": "we use css vars to keep prefs/state in sync, not for general coloring like this.  you should move this to the base css settings instead.",
+      "revId": "b136f1c0f214d91b56342c411feaa08a2ea4256f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25499d70_4da2a2e2",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-26T20:31:39Z",
+      "side": 1,
+      "message": "trim trailing whitespace",
+      "revId": "b136f1c0f214d91b56342c411feaa08a2ea4256f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d26ef446_14b04d55",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-06-26T20:31:39Z",
+      "side": 1,
+      "message": "only one blank line",
+      "revId": "b136f1c0f214d91b56342c411feaa08a2ea4256f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
