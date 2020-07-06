@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23f8cb19_07d93b29",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-06T06:19:10Z",
+      "side": 1,
+      "message": "I remember in the last CL, vapier recommended to put the html/css stuff in to a resource file. Should we do the same here?",
+      "range": {
+        "startLine": 146,
+        "startChar": 24,
+        "endLine": 146,
+        "endChar": 40
+      },
+      "revId": "681ca7da76ca6caf04dda49c9f5c5e1139526fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c384925a_658d1311",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-06T06:19:10Z",
+      "side": 1,
+      "message": "do you need this? It seems that you are doing this in redraw_() already.",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 179,
+        "endChar": 3
+      },
+      "revId": "681ca7da76ca6caf04dda49c9f5c5e1139526fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd66a487_7a11f094",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-06T06:19:10Z",
+      "side": 1,
+      "message": "I am not sure why `this.subscribers` is needed at all. Can you do `this.onScroll_ \u003d this.onScroll_.bind(this)` in the constructor and directly use it instead?",
+      "range": {
+        "startLine": 193,
+        "startChar": 2,
+        "endLine": 193,
+        "endChar": 26
+      },
+      "revId": "681ca7da76ca6caf04dda49c9f5c5e1139526fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da62e456_7daf1a39",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-06T06:19:10Z",
+      "side": 1,
+      "message": "I don\u0027t this is necessary at all. Rename runNextPhrase() to runNextBatch() and let it takes an argument `startRowIndex`. Inside RunNextBatch(), you will schedule the next one like this: RunNextBatch(max(startRowIndex-batchSize, 0))",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 0
+      },
+      "revId": "681ca7da76ca6caf04dda49c9f5c5e1139526fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e13789ce_b5313bd1",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-06T06:19:10Z",
+      "side": 1,
+      "message": "what if inputText_ change back to serachText very quickly? E.g. \u0027apple\u0027 -\u003e \u0027applex\u0027 -\u003e \u0027apple\u0027. Then you might have two runNextPhrase() running. We should make this cancelable.\n\nPotentially, you can have a separate scheduler class which support \".cancel()\", but this is up to you.",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 5
+      },
+      "revId": "681ca7da76ca6caf04dda49c9f5c5e1139526fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c704e140_075924ca",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-06T06:19:10Z",
+      "side": 1,
+      "message": "remove variable `currentBatch` and replace this with\n\nfor (let i \u003d 0; i \u003c batchSize \u0026\u0026 row !\u003d end; i++)",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 52
+      },
+      "revId": "681ca7da76ca6caf04dda49c9f5c5e1139526fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e5b493e_1e442749",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-06T06:19:10Z",
+      "side": 1,
+      "message": "can you just inline all the values instead of assign them to a variables first? There are also some other useless variables, please go through the code and remove them",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 60
+      },
+      "revId": "681ca7da76ca6caf04dda49c9f5c5e1139526fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d3bde8b_462d5058",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-06T06:19:10Z",
+      "side": 1,
+      "message": "seems that you just want to clear children of this.resultScreen_.\nyou can just this.resultScreen_.textContent \u003d \u0027\u0027, which should be faster",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 471,
+        "endChar": 5
+      },
+      "revId": "681ca7da76ca6caf04dda49c9f5c5e1139526fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82df6208_a047717b",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-06T06:19:10Z",
+      "side": 1,
+      "message": "updateRowResult_",
+      "range": {
+        "startLine": 488,
+        "startChar": 24,
+        "endLine": 488,
+        "endChar": 30
+      },
+      "revId": "681ca7da76ca6caf04dda49c9f5c5e1139526fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21175638_4cf84104",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-06T06:19:10Z",
+      "side": 1,
+      "message": "updateOverflow",
+      "range": {
+        "startLine": 488,
+        "startChar": 57,
+        "endLine": 488,
+        "endChar": 71
+      },
+      "revId": "681ca7da76ca6caf04dda49c9f5c5e1139526fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
