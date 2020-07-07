@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "1bc98337_03b844c1",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-07T00:20:28Z",
+      "side": 1,
+      "message": "For rows in the same batch, it does not matter which rows get processed first, right?\nso you just need to let `runNextPhrase()` (which should be renamed to runNextBatch()) take two arguments `startRowIndex` and `endRowIndex` (I change my mind a bit here. Let\u0027s also pass the end index), and the function will process all the rows in between in order. It will also schedule the next call like this `setTimeout(() \u003d\u003e runNextPhrase(max(0, startRowIndex-batchSize), startRowIndex))`.\n\nLet me know if this does not make sense.",
+      "parentUuid": "7284bdaf_78a2236c",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 0
+      },
+      "revId": "681ca7da76ca6caf04dda49c9f5c5e1139526fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e13789ce_b5313bd1",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 36
