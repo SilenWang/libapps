@@ -13,7 +13,7 @@ describe('hterm_find_bar_tests.js', () => {
 /**
  * Ensure fresh terminal is used for every test case.
  */
-beforeEach(function() {
+beforeEach(function(done) {
   const document = window.document;
 
   const div = this.div = document.createElement('div');
@@ -21,31 +21,37 @@ beforeEach(function() {
   div.style.height = '100%';
   div.style.width = '100%';
 
+  const width = 23;
+
   document.body.appendChild(div);
 
   this.terminal = new hterm.Terminal();
   this.terminal.decorate(div);
-  this.terminal.installKeyboard();
+  this.terminal.setWidth(width);
+  this.terminal.onTerminalReady = () => {
+    this.terminal.installKeyboard();
+    this.findBar = this.terminal.findBar;
+    this.document = this.terminal.getDocument();
 
-  this.findBar = this.terminal.findBar;
-  this.document = this.terminal.getDocument();
+    // Store HTML elements.
+    /** @suppress {visibility} */
+    this.findBarDiv = this.findBar.findBar_;
+    /** @suppress {visibility} */
+    this.inputElement = this.findBar.input_;
+    /** @suppress {visibility} */
+    this.closeButton = this.findBar.closeButton_;
 
-  // Store HTML elements.
-  /** @suppress {visibility} */
-  this.findBarDiv = this.findBar.findBar_;
-  /** @suppress {visibility} */
-  this.inputElement = this.findBar.input_;
-  /** @suppress {visibility} */
-  this.closeButton = this.findBar.closeButton_;
-
-  // Add check to indicate test state.
-  this.findBar.underTest = true;
+    // Add check to indicate test state.
+    this.findBar.underTest = true;
+    done();
+  };
 });
 
 /**
  * Remove the terminal.
  */
 afterEach(function() {
+  this.findBar.close();
   window.document.body.removeChild(this.div);
 });
 
@@ -118,6 +124,173 @@ it('handles-findbar-input', function() {
 
   assert.equal(this.inputElement.value, 'Hello World');
   assert.equal(doc.activeElement, this.inputElement);
+});
+
+/**
+ * Test findInRow function with fake input and fake text on terminal
+ * assuming no overflow.
+ */
+it('handles-findbar-row-search-without-overflow', function() {
+  const sampleText = `Findbar Findbar Findbar`;
+  const searchText = 'fInDbAr';
+
+  // Contains the matching index for searchText and sampleText above.
+  const matches = [0, 8, 16];
+
+  // Test for 1st row.
+  this.terminal.io.println(sampleText);
+
+  this.findBar.display();
+  setInputElementValue(searchText, this.inputElement);
+
+  this.findBar.findInRow_(0);
+  const rowResult = this.findBar.results_.get(0);
+  assert.deepEqual(rowResult, matches);
+});
+
+/**
+ * Test closing of findbar in middle of searching process.
+ */
+it('handles-closing-findbar-during-searching', function(done) {
+  const sampleText = `Findbar Findbar Findbar`;
+  const searchText = 'fInDbAr';
+
+  for (let i = 0; i < 10; i++) {
+    this.terminal.io.println(sampleText);
+  }
+
+  this.findBar.display();
+  this.findBar.batchSize = 2;
+  setInputElementValue(searchText, this.inputElement);
+
+  // Close findbar after 3rd batch run.
+  const runCloseAfterBatch = 3;
+  this.findBar.addBatchCallback(runCloseAfterBatch, () => {
+    this.findBar.close();
+  });
+
+  let batchNum = 1;
+  const runNextBatch = () => {
+    // Searching should finish.
+    if (batchNum == runCloseAfterBatch) {
+      // No pending search.
+      assert.isNull(this.findBar.pendingFind_);
+      // Results are cleared.
+      assert.isEmpty(this.findBar.results_);
+      done();
+      return;
+    }
+    setTimeout(runNextBatch);
+    batchNum++;
+  };
+
+  // Set runNextBatch just after the first search batch.
+  this.findBar.addBatchCallback(1, runNextBatch);
+});
+
+/**
+ * Test changing of searchText in middle of searching process.
+ */
+it('handles-changing-of-searchtext-during-searching', function(done) {
+  const sampleText = `Findbar Findbar Findbar`;
+  const searchText = 'fInDbAr';
+  const changedSearchText = 'bAr';
+
+  // Contains the matching index for searchText and sampleText above.
+  let matches = [0, 8, 16];
+  const changedMatches = [4, 12, 20];
+
+  for (let i = 0; i < 10; i++) {
+    this.terminal.io.println(sampleText);
+  }
+
+  this.findBar.display();
+  this.findBar.batchSize = 2;
+  setInputElementValue(searchText, this.inputElement);
+
+  const changeSearchTextAfterBatch = 3;
+
+  // First 3 batches should run for intial searchText.
+  let batchNum = 1;
+  let batchCount = 3;
+  let isSearchTextChanged = false;
+
+  const runNextBatch = () => {
+    // Search Text has changed or searching is finished.
+    if (batchNum == batchCount) {
+      const totalRows = (batchCount) * this.findBar.batchSize;
+      assert.equal(this.findBar.results_.size, totalRows);
+      for (let row = 0; row < totalRows; row++) {
+        assert.deepEqual(this.findBar.results_.get(row), matches);
+      }
+      if (isSearchTextChanged) {
+        done();
+      }
+      return;
+    }
+    setTimeout(runNextBatch);
+    batchNum++;
+  };
+
+  // Restart searching with new parameters. All 5 batches should run.
+  const restartSearch = () => {
+    isSearchTextChanged = true;
+    matches = changedMatches;
+    batchNum = 1;
+    batchCount = 5;
+    runNextBatch();
+  };
+
+  // Change searchText after 3rd batch run.
+  const changeSearchText = () => {
+    setInputElementValue(changedSearchText, this.inputElement);
+    delete this.findBar.batchCallbacks_[3];
+    this.findBar.addBatchCallback(1, restartSearch);
+  };
+  this.findBar.addBatchCallback(changeSearchTextAfterBatch, changeSearchText);
+
+  // Set runNextBatch just after the first search batch.
+  this.findBar.addBatchCallback(1, runNextBatch);
+});
+
+/**
+ * Test searching process with fake input and fake text on terminal
+ * assuming no overflow.
+ */
+it('handles-findbar-search-without-overflow', function(done) {
+  const sampleText = `Findbar Findbar Findbar`;
+  const searchText = 'fInDbAr';
+
+  // Contains the matching index for searchText and sampleText above.
+  const matches = [0, 8, 16];
+
+  for (let i = 0; i < 10; i++) {
+    this.terminal.io.println(sampleText);
+  }
+
+  this.findBar.display();
+  this.findBar.batchSize = 2;
+  const batchCount = 5;
+
+  setInputElementValue(searchText, this.inputElement);
+  let batchNum = 1;
+
+  const runNextBatch = () => {
+    // Searching is finished.
+    if (batchNum == batchCount) {
+      for (let row = 0; row < 10; row++) {
+        const rowResult = this.findBar.results_.get(row);
+        assert.deepEqual(rowResult, matches);
+      }
+      done();
+      return;
+    }
+    setTimeout(runNextBatch);
+    batchNum++;
+  };
+
+  // Set runNextBatch just after the first search batch.
+  this.findBar.addBatchCallback(1, runNextBatch);
 });
 
 });

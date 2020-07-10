@@ -38,6 +38,41 @@ hterm.FindBar = function(terminal) {
 
   /** @type {boolean} */
   this.underTest = false;
+
+  /**
+   * Stores current search results mapping row number to a list of row indices.
+   *
+   * @private {!Map<number, !Array<number>>}
+   * @const
+   */
+  this.results_ = new Map();
+
+  /**
+   * Timeout ID of pending find batch to run.
+   * Null indicates no search in progress.
+   *
+   * @private {?number}
+   */
+  this.pendingFind_ = null;
+
+  /**
+   * Lower case of find input field.
+   *
+   * @private {string}
+   */
+  this.searchText_ = '';
+
+  /** @private {number} */
+  this.batchNum_ = 0;
+
+  /**
+   * @private {!Object<number, function()>}
+   * @const
+   */
+  this.batchCallbacks_ = {};
+
+  /** @type {number} */
+  this.batchSize = 50;
 };
 
 /**
@@ -90,6 +125,10 @@ hterm.FindBar.prototype.display = function() {
   this.findBar_.classList.add('enabled');
   this.findBar_.removeAttribute('aria-hidden');
   this.input_.focus();
+  this.isVisible_ = true;
+
+  // Dispatch event for stored text in findbar.
+  this.input_.dispatchEvent(new Event('input'));
 };
 
 /**
@@ -99,14 +138,77 @@ hterm.FindBar.prototype.close = function() {
   this.findBar_.classList.remove('enabled');
   this.findBar_.setAttribute('aria-hidden', 'true');
   this.terminal_.focus();
+
+  clearTimeout(this.pendingFind_);
+  this.pendingFind_ = null;
+  this.results_.clear();
+};
+
+/**
+ * Enable batch-wise searching when search text changes.
+ */
+hterm.FindBar.prototype.syncResults_ = function() {
+  this.batchNum_ = 0;
+  // Clear all the results.
+  this.results_.clear();
+
+  // No input text means no results.
+  if (this.searchText_ == '') {
+    return;
+  }
+
+  let row = 0;
+  const rowCount = this.terminal_.getRowCount();
+  const runNextBatch = () => {
+    const batchEnd = Math.min(row + this.batchSize, rowCount);
+    while (row < batchEnd) {
+      this.findInRow_(row++);
+    }
+    if (row < rowCount) {
+      this.pendingFind_ = setTimeout(runNextBatch);
+    } else {
+      this.pendingFind_ = null;
+    }
+    this.batchNum_++;
+    const callback = this.batchCallbacks_[this.batchNum_];
+    if (callback) {
+      callback();
+    }
+  };
+  runNextBatch();
+};
+
+/**
+ * Find the results for a particular row and set them in result map.
+ *
+ * @param {number} row
+ */
+hterm.FindBar.prototype.findInRow_ = function(row) {
+  const rowText = this.terminal_.getRowText(row).toLowerCase();
+  const rowResult = [];
+  let i;
+  let startIndex = 0;
+
+  // Find and create highlight for matching texts.
+  while ((i = rowText.indexOf(this.searchText_, startIndex)) != -1) {
+    rowResult.push(i);
+    startIndex = i + this.searchText_.length;
+  }
+
+  if (rowResult.length) {
+    this.results_.set(row, rowResult);
+  }
 };
 
 /**
  * @param {!Event} event The event triggered on input in find bar.
  */
 hterm.FindBar.prototype.onInput_ = function(event) {
-  // TODO(crbug.com/209178): To be implemented.
-  event.preventDefault();
+  this.searchText_ = event.target.value.toLowerCase();
+
+  // If a batch is already pending, reset it.
+  clearTimeout(this.pendingFind_);
+  this.pendingFind_ = setTimeout(this.syncResults_.bind(this), 0);
 };
 
 /**
@@ -134,6 +236,7 @@ hterm.FindBar.prototype.onKeyDown_ = function(event) {
   event.stopPropagation();
 };
 
+
 /**
  * Set the background color to highlight find results.
  *
@@ -146,4 +249,14 @@ hterm.FindBar.prototype.setFindResultColor = function(color) {
   }
 
   this.terminal_.setCssVar('find-result-color', color);
+};
+
+/**
+ * Callbacks are to mapped to its batch number.
+ *
+ * @param {number} batchNum
+ * @param {function()} callback
+ */
+hterm.FindBar.prototype.addBatchCallback = function(batchNum, callback) {
+  this.batchCallbacks_[batchNum] = callback;
 };
