@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06be9d60_4bd30495",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-10T02:37:22Z",
+      "side": 1,
+      "message": "Mike, what do you think if we change the strings for \u0027Alt+1..9 switch tab behavior\u0027 to \u0027Alt+1..9 switch tab/app behavior\u0027.  I think it is just in linux that Alt+num is switch tab, but in CrOS it opens the app corresponding to the shelf pin position. ",
+      "revId": "4aae1be994f09763d486206d5471fd10d4a0b967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
