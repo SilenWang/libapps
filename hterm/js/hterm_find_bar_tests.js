@@ -13,7 +13,7 @@ describe('hterm_find_bar_tests.js', () => {
 /**
  * Ensure fresh terminal is used for every test case.
  */
-beforeEach(function() {
+beforeEach(function(done) {
   const document = window.document;
 
   const div = this.div = document.createElement('div');
@@ -25,21 +25,23 @@ beforeEach(function() {
 
   this.terminal = new hterm.Terminal();
   this.terminal.decorate(div);
-  this.terminal.installKeyboard();
+  this.terminal.onTerminalReady = () => {
+    this.terminal.installKeyboard();
+    this.findBar = this.terminal.findBar;
+    this.document = this.terminal.getDocument();
 
-  this.findBar = this.terminal.findBar;
-  this.document = this.terminal.getDocument();
+    // Store HTML elements.
+    /** @suppress {visibility} */
+    this.findBarDiv = this.findBar.findBar_;
+    /** @suppress {visibility} */
+    this.inputElement = this.findBar.input_;
+    /** @suppress {visibility} */
+    this.closeButton = this.findBar.closeButton_;
 
-  // Store HTML elements.
-  /** @suppress {visibility} */
-  this.findBarDiv = this.findBar.findBar_;
-  /** @suppress {visibility} */
-  this.inputElement = this.findBar.input_;
-  /** @suppress {visibility} */
-  this.closeButton = this.findBar.closeButton_;
-
-  // Add check to indicate test state.
-  this.findBar.underTest = true;
+    // Add check to indicate test state.
+    this.findBar.underTest = true;
+    done();
+  };
 });
 
 /**
@@ -118,6 +120,42 @@ it('handles-findbar-input', function() {
 
   assert.equal(this.inputElement.value, 'Hello World');
   assert.equal(doc.activeElement, this.inputElement);
+});
+
+/**
+ * Test searching process with fake input and fake text on terminal
+ * assuming no overflow.
+ */
+it('handles-findbar-search-without-overflow', function(done) {
+  let sampleText = `That that is, is; that that is not, `+
+      `is not. Is that it? It is.`;
+  let searchText = 'ThAt';
+  // Avoid overflow.
+  this.terminal.setWidth(sampleText.length);
+  this.terminal.io.print(sampleText);
+
+  this.findBar.display();
+  setInputElementValue(searchText, this.inputElement);
+
+  const matches = [];
+  let index;
+  let startIndex = 0;
+  sampleText = sampleText.toLowerCase();
+  searchText = searchText.toLowerCase();
+
+  while ((index = sampleText.indexOf(searchText, startIndex)) != -1) {
+    matches.push(index);
+    startIndex = index + searchText.length;
+  }
+
+  setTimeout(() => {
+    const rowResult = this.findBar.results_.get(0).rowResult;
+    assert.equal(rowResult.length, matches.length);
+    matches.forEach((match, index) => {
+      assert.equal(rowResult[index].index, match);
+    });
+    done();
+  }, 200);
 });
 
 });

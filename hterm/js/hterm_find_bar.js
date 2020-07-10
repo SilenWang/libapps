@@ -21,6 +21,12 @@ hterm.FindBar = function(terminal) {
    */
   this.terminal_ = terminal;
 
+  /**
+   * @private {!hterm.ScrollPort}
+   * @const
+   */
+  this.scrollPort_ = terminal.getScrollPort();
+
   /** @private {?Element} */
   this.findBar_ = null;
 
@@ -38,7 +44,40 @@ hterm.FindBar = function(terminal) {
 
   /** @type {boolean} */
   this.underTest = false;
+
+  /**
+   * The Map that stores all the results of find bar.
+   * Stores current search results mapping row number to result.
+   *
+   * @private {!Map<number, !hterm.FindBar.RowResult>}
+   * @const
+   */
+  this.results_ = new Map();
+
+  /**
+   * Timeouts of findbar that need to be clear.
+   *
+   * @private {!Object}
+   * @const
+   */
+  this.timeouts_ = {};
+
+  /** @private {string} */
+  this.inputText_ = '';
+
+  /**
+   * Findbar is visible or not.
+   *
+   * @private {boolean}
+   */
+  this.isVisible_ = false;
 };
+
+/** @typedef {{rowResult: !Array<!hterm.FindBar.Result>}} */
+hterm.FindBar.RowResult;
+
+/** @typedef {{index: number}} */
+hterm.FindBar.Result;
 
 /**
  * Add find bar to the terminal.
@@ -90,6 +129,10 @@ hterm.FindBar.prototype.display = function() {
   this.findBar_.classList.add('enabled');
   this.findBar_.removeAttribute('aria-hidden');
   this.input_.focus();
+  this.isVisible_ = true;
+
+  // Dispatch event for stored text in findbar.
+  this.input_.dispatchEvent(new Event('input'));
 };
 
 /**
@@ -99,14 +142,94 @@ hterm.FindBar.prototype.close = function() {
   this.findBar_.classList.remove('enabled');
   this.findBar_.setAttribute('aria-hidden', 'true');
   this.terminal_.focus();
+
+  this.isVisible_ = false;
+};
+
+/**
+ * Enable batch-wise searching when search text changes.
+ */
+hterm.FindBar.prototype.syncResults_ = function() {
+  // Clear all the results.
+  this.results_.clear();
+
+  // No input text means no results.
+  if (this.inputText_ == '') {
+    return;
+  }
+
+  const topRowIndex = this.scrollPort_.getTopRowIndex();
+  const rowCount = this.terminal_.getRowCount();
+
+  const batchSize = 50;
+
+  // Search visible screen first and then remaining portions.
+  const slots = [[topRowIndex, rowCount, 1], [topRowIndex - 1, -1, -1]];
+  let slotNumber = 0;
+  let [row, end, add] = slots[slotNumber];
+
+  // Runs a batch and schedule the next run asynchronously.
+  const runNextBatch = () => {
+    if (this.timeouts_.results || !this.isVisible_) {
+      return;
+    }
+    for (let i = 0; i < batchSize && row != end; i++) {
+      this.findRowResult_(row);
+      row = row + add;
+    }
+    if (row == end) {
+      slotNumber++;
+      if (slotNumber == slots.length) {
+        return;
+      }
+      [row, end, add] = slots[slotNumber];
+    }
+    setTimeout(runNextBatch);
+  };
+  runNextBatch();
+};
+
+/**
+ * Find the results for a particular row and set them in result map.
+ *
+ * @param {number} row
+ */
+hterm.FindBar.prototype.findRowResult_ = function(row) {
+  // No input text means no results.
+  if (this.inputText_ == '') {
+    return;
+  }
+
+  const rowText = this.terminal_.getRowText(row).toLowerCase();
+  const searchText = this.inputText_;
+  const rowResult = [];
+  let index;
+  let startIndex = 0;
+
+  // Find and create highlight for matching texts.
+  while ((index = rowText.indexOf(searchText, startIndex)) != -1) {
+    rowResult.push({index});
+    startIndex = index + searchText.length;
+  }
+
+  if (rowResult.length) {
+    this.results_.set(row, {rowResult});
+  }
 };
 
 /**
  * @param {!Event} event The event triggered on input in find bar.
  */
 hterm.FindBar.prototype.onInput_ = function(event) {
-  // TODO(crbug.com/209178): To be implemented.
-  event.preventDefault();
+  this.inputText_ = event.target.value.toLowerCase();
+
+  // If a timeouts is already pending, reset the clock due to the new input.
+  clearTimeout(this.timeouts_.results);
+
+  this.timeouts_.results = setTimeout(() => {
+    delete this.timeouts_.results;
+    this.syncResults_();
+  }, 200);
 };
 
 /**
