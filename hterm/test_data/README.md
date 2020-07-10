@@ -4,6 +4,7 @@ These are test files for checking behavior/rendering of hterm.
 They come from a bunch of random sources.
 
 * [deva.txt](./deva.txt): From https://benizi.com/vim/devanagari/.
+* [findbar_test.txt](./findbar_test.txt): A portion from https://norvig.com/big.txt.
 * [utf-8.html](./utf-8.html): UTF-8 sampler from
   http://kermitproject.org/utf8.html.
 * [utf-8.txt](./utf-8.txt): Snippets from above page for easier testing.
