@@ -1,0 +1,335 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c301135_7f62d0d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 51
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-10T00:01:04Z",
+      "side": 1,
+      "message": "I\u0027m struggling to understand this code, particularly findRowResult_.  The CL is already nearly 400 lines without any tests.  Please split this CL into smaller pieces which are closer to 100 lines.\n\nStart with a very simple implementation which does not consider any line wrapping or that rows could update and include tests.  Then have follow-on CLs which add these features with relevant tests.",
+      "revId": "0705e923658cb6a26ad27e95c277fe1831a8ec46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6773d7d2_0b67ccc0",
+        "filename": "hterm/html/find_screen.html",
+        "patchSetId": 51
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-10T00:01:04Z",
+      "side": 1,
+      "message": "pointer-events should come before position",
+      "revId": "0705e923658cb6a26ad27e95c277fe1831a8ec46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcde9cfc_6a8931c9",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 51
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-10T00:01:04Z",
+      "side": 1,
+      "message": "Stores current search results mapping row number to result.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 30
+      },
+      "revId": "0705e923658cb6a26ad27e95c277fe1831a8ec46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "843dce32_3549b6fa",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 51
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-10T00:01:04Z",
+      "side": 1,
+      "message": "No need for any description here, or a type since you are assigning it to a value.\n\n  /** @private */\n  this.isVisible_ \u003d false;",
+      "revId": "0705e923658cb6a26ad27e95c277fe1831a8ec46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87853939_e385b8fd",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 51
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-10T00:01:04Z",
+      "side": 1,
+      "message": "Format this @typedef better.  See example at https://chromium.googlesource.com/apps/libapps/+/master/hterm/js/hterm_keyboard_bindings.js#7\n\nAdd some description here about what each field is.  Same for hterm.FindBar.Result",
+      "revId": "0705e923658cb6a26ad27e95c277fe1831a8ec46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2544599c_b730733d",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 51
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-10T00:01:04Z",
+      "side": 1,
+      "message": "Move this into hterm_terminal.js:487 above \u0027font-family\u0027 where pref observers are set.  Somthing like:\n\n  \u0027find-result-color\u0027: function(v) {\n    terminal.findBar.setFindResultColor(v);\n  },",
+      "revId": "0705e923658cb6a26ad27e95c277fe1831a8ec46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85dcdbcf_e5796b99",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 51
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-10T00:01:04Z",
+      "side": 1,
+      "message": "Is the code ready to remove this section?",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 3
+      },
+      "revId": "0705e923658cb6a26ad27e95c277fe1831a8ec46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4c801b7_83a943c9",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 51
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-10T00:01:04Z",
+      "side": 1,
+      "message": "I would prefer to have a separate variable for the bound function rather than hiding the prototype.onScroll_ with the member field.  Regardless, this should be done in the constructor once, which makes it simpler to reason that the object we subscribe with is the same object that we unsubscribe with.",
+      "revId": "0705e923658cb6a26ad27e95c277fe1831a8ec46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35a7e90c_45130a4f",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 51
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-10T00:01:04Z",
+      "side": 1,
+      "message": "What can make a particular row change?",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 36
+      },
+      "revId": "0705e923658cb6a26ad27e95c277fe1831a8ec46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "348934ad_84928cdc",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 51
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-10T00:01:04Z",
+      "side": 1,
+      "message": "Is it possible for this function to be called when inputText_ is empty?  Rather than have extra code like this, it would be better to ensure that this function is only called when inputText_ is non-empty.",
+      "revId": "0705e923658cb6a26ad27e95c277fe1831a8ec46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "555456f3_78c18467",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 51
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-10T00:01:04Z",
+      "side": 1,
+      "message": "It is more common to use single-line comments rather than block for this sort of comment.",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 5
+      },
+      "revId": "0705e923658cb6a26ad27e95c277fe1831a8ec46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f77bb0b_ad3cd1df",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 51
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-10T00:01:04Z",
+      "side": 1,
+      "message": "Is this comment still true?",
+      "range": {
+        "startLine": 378,
+        "startChar": 2,
+        "endLine": 378,
+        "endChar": 47
+      },
+      "revId": "0705e923658cb6a26ad27e95c277fe1831a8ec46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abac8ba6_8f6325df",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 51
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-10T00:01:04Z",
+      "side": 1,
+      "message": "This looks like you are creating elements for every row regardless of whether there is a match or not.  Could you only create elements for the matches?",
+      "revId": "0705e923658cb6a26ad27e95c277fe1831a8ec46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04b9992f_fb25daa7",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 51
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-10T00:01:04Z",
+      "side": 1,
+      "message": "Are you planning to add tests?",
+      "revId": "0705e923658cb6a26ad27e95c277fe1831a8ec46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9b5a404_e88eff0f",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 51
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-10T00:01:04Z",
+      "side": 1,
+      "message": "This list looks mostly ordered.  Move this up above font-family",
+      "range": {
+        "startLine": 862,
+        "startChar": 3,
+        "endLine": 862,
+        "endChar": 20
+      },
+      "revId": "0705e923658cb6a26ad27e95c277fe1831a8ec46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cf3b9d8_23e6b826",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 51
+      },
+      "lineNbr": 4257,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-10T00:01:04Z",
+      "side": 1,
+      "message": "Move this function up just above updateCssCharSize so that it is next to other functions that relate to scrollport.",
+      "revId": "0705e923658cb6a26ad27e95c277fe1831a8ec46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd061085_0ad14c01",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 51
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-10T00:01:04Z",
+      "side": 1,
+      "message": "The background color to highlight find results.",
+      "range": {
+        "startLine": 754,
+        "startChar": 14,
+        "endLine": 754,
+        "endChar": 75
+      },
+      "revId": "0705e923658cb6a26ad27e95c277fe1831a8ec46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
