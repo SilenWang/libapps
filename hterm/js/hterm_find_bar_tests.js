@@ -13,7 +13,7 @@ describe('hterm_find_bar_tests.js', () => {
 /**
  * Ensure fresh terminal is used for every test case.
  */
-beforeEach(function() {
+beforeEach(function(done) {
   const document = window.document;
 
   const div = this.div = document.createElement('div');
@@ -25,21 +25,23 @@ beforeEach(function() {
 
   this.terminal = new hterm.Terminal();
   this.terminal.decorate(div);
-  this.terminal.installKeyboard();
+  this.terminal.onTerminalReady = () => {
+    this.terminal.installKeyboard();
+    this.findBar = this.terminal.findBar;
+    this.document = this.terminal.getDocument();
 
-  this.findBar = this.terminal.findBar;
-  this.document = this.terminal.getDocument();
+    // Store HTML elements.
+    /** @suppress {visibility} */
+    this.findBarDiv = this.findBar.findBar_;
+    /** @suppress {visibility} */
+    this.inputElement = this.findBar.input_;
+    /** @suppress {visibility} */
+    this.closeButton = this.findBar.closeButton_;
 
-  // Store HTML elements.
-  /** @suppress {visibility} */
-  this.findBarDiv = this.findBar.findBar_;
-  /** @suppress {visibility} */
-  this.inputElement = this.findBar.input_;
-  /** @suppress {visibility} */
-  this.closeButton = this.findBar.closeButton_;
-
-  // Add check to indicate test state.
-  this.findBar.underTest = true;
+    // Add check to indicate test state.
+    this.findBar.underTest = true;
+    done();
+  };
 });
 
 /**
@@ -118,6 +120,65 @@ it('handles-findbar-input', function() {
 
   assert.equal(this.inputElement.value, 'Hello World');
   assert.equal(doc.activeElement, this.inputElement);
+});
+
+/**
+ * Test searching process with fake input and fake text on terminal
+ * assuming no overflow.
+ */
+it('handles-findbar-search-without-overflow', function(done) {
+  let sampleText = `James, while John had had "had", had had "had had";` +
+    `"had had" had had a better effect on the teacher.`;
+  let searchText = 'HAd';
+
+  // Width is choosen to avoid wrapping of matches for sampleText above.
+  const width = 15;
+  const height = 2;
+  this.terminal.setWidth(width);
+  this.terminal.setHeight(height);
+  this.terminal.io.print(sampleText);
+
+  this.findBar.display();
+  setInputElementValue(searchText, this.inputElement);
+
+  // Map row number to result.
+  const matches = new Map();
+  let index;
+  let startIndex = 0;
+  sampleText = sampleText.toLowerCase();
+  searchText = searchText.toLowerCase();
+
+  while ((index = sampleText.indexOf(searchText, startIndex)) != -1) {
+    const row = Math.floor(index / width);
+    if (matches.has(row)) {
+      matches.get(row).push(index % width);
+    } else {
+      matches.set(row, [index % width]);
+    }
+    startIndex = index + searchText.length;
+  }
+
+  const batchSize = 50;
+  const batchCount = Math.ceil(this.terminal.getRowCount() / batchSize) + 1;
+  let batch = 1;
+  const runNextBatch = () => {
+    // Searching is finished.
+    if (batch == batchCount) {
+      matches.forEach((rowMatch, row) => {
+        const rowResult = this.findBar.results_.get(row)
+            .rowResult.map((result) => result.index);
+        assert.deepEqual(rowResult, rowMatch);
+      });
+      done();
+      return;
+    }
+    batch++;
+    setTimeout(runNextBatch);
+  };
+
+  setTimeout(() => {
+    runNextBatch();
+  }, 200);
 });
 
 });
