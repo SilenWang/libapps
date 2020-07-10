@@ -3143,6 +3143,11 @@ hterm.Terminal.prototype.syncCursorPosition_ = function() {
         cursorLineText, cursorRowIndex, cursorColumnIndex);
   }
 
+  if (this.findBar.isVisible) {
+    // Report the new position of the cursor to FindBar.
+    this.findBar.afterCursorChange(cursorRowIndex);
+  }
+
   if (cursorRowIndex > bottomRowIndex) {
     // Cursor is scrolled off screen, hide it.
     this.cursorOffScreen_ = true;
@@ -3234,6 +3239,13 @@ hterm.Terminal.prototype.scheduleSyncCursorPosition_ = function() {
         this.screen_.rowsArray[this.screen_.cursorPosition.row].innerText;
     this.accessibilityReader_.beforeCursorChange(
         cursorLineText, cursorRowIndex, cursorColumnIndex);
+  }
+
+  if (this.findBar.isVisible) {
+    // Report the previous position of the cursor to FindBar.
+    const cursorRowIndex = this.scrollbackRows_.length +
+        this.screen_.cursorPosition.row;
+    this.findBar.beforeCursorChange(cursorRowIndex);
   }
 
   this.timeouts_.syncCursor = setTimeout(() => {
