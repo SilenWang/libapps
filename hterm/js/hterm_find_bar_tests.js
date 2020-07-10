@@ -191,4 +191,24 @@ it('clears-results-and-restarts-when-input-changes', function(done) {
   setInputElementValue('fInDbAr', this.inputElement);
 });
 
+/**
+ * Change Terminal text when findbar is visible.
+ */
+it('changes-results-when-terminal-text-changes', function(done) {
+  this.findBar.isVisible = true;
+  this.findBar.searchText_ = 'findbar';
+
+  const matches = {};
+  for (let i = 0; i < 10; i++) {
+    this.terminal.io.println(`Findbar Findbar Findbar`);
+    matches[i] = [0, 8, 16];
+  }
+
+  // Wait for cursor to sync position.
+  setTimeout(() => {
+    assert.deepEqual(this.findBar.results_, matches);
+    done();
+  });
+});
+
 });

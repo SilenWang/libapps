@@ -74,6 +74,13 @@ hterm.FindBar = function(terminal) {
 
   /** @type {number} */
   this.batchSize = 50;
+
+  /**
+   * Findbar is visible or not.
+   *
+   * @type {boolean}
+   */
+  this.isVisible = false;
 };
 
 /**
@@ -126,6 +133,7 @@ hterm.FindBar.prototype.display = function() {
   this.findBar_.classList.add('enabled');
   this.findBar_.removeAttribute('aria-hidden');
   this.input_.focus();
+  this.isVisible = true;
 
   // Dispatch event for stored text in findbar.
   this.input_.dispatchEvent(new Event('input'));
@@ -138,6 +146,7 @@ hterm.FindBar.prototype.close = function() {
   this.findBar_.classList.remove('enabled');
   this.findBar_.setAttribute('aria-hidden', 'true');
   this.terminal_.focus();
+  this.isVisible = false;
 
   this.stopSearch();
   this.results_ = {};
@@ -190,6 +199,10 @@ hterm.FindBar.prototype.syncResults_ = function() {
  * @param {number} row
  */
 hterm.FindBar.prototype.findInRow_ = function(row) {
+  if (this.searchText_ == '') {
+    return;
+  }
+
   const rowText = this.terminal_.getRowText(row).toLowerCase();
   const rowResult = [];
   let i;
@@ -238,8 +251,36 @@ hterm.FindBar.prototype.onKeyDown_ = function(event) {
   if (event.key == 'Escape') {
     this.close();
   }
+  if (event.ctrlKey && event.key == 'f') {
+    event.preventDefault();
+  }
   // TODO(crbug.com/209178): To be implemented.
   event.stopPropagation();
+};
+
+/**
+ * Capture previous position of cursor. This allows cursor changes to be tracked
+ * and related rows results to be modified.
+ *
+ * @param {number} cursorRowIndex
+ */
+hterm.FindBar.prototype.beforeCursorChange = function(cursorRowIndex) {
+  this.startCursorRow_ = cursorRowIndex;
+};
+
+/**
+ * Capture new position of cursor. This allows cursor changes to be tracked
+ * and related rows results to be modified.
+ *
+ * @param {number} cursorRowIndex
+ */
+hterm.FindBar.prototype.afterCursorChange = function(cursorRowIndex) {
+  if (this.startCursorRow_ === undefined) {
+    return;
+  }
+  for (let row = this.startCursorRow_; row <= cursorRowIndex; row++) {
+    this.findInRow_(row);
+  }
 };
 
 /**
