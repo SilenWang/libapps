@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "499d1ffb_78fb144c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-13T04:10:37Z",
+      "side": 1,
+      "message": "Shivang, remove reviewers and maybe abandon since we are splitting this.",
+      "revId": "d0fe9433f4999f865cf5969a3407b48bbb162eb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
