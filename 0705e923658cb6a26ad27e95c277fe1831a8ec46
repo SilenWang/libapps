@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "60543762_e151131d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 51
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-13T04:09:56Z",
+      "side": 1,
+      "message": "Shivang, could you remove all reviewers and maybe abandon in the Gerrit UI.",
+      "parentUuid": "cdd283ff_8d0b589a",
+      "revId": "0705e923658cb6a26ad27e95c277fe1831a8ec46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6773d7d2_0b67ccc0",
         "filename": "hterm/html/find_screen.html",
         "patchSetId": 51
