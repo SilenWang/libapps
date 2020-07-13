@@ -1,0 +1,380 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eed7dfc0_b15e777d",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-13T04:04:03Z",
+      "side": 1,
+      "message": "cleared",
+      "range": {
+        "startLine": 58,
+        "startChar": 41,
+        "endLine": 58,
+        "endChar": 46
+      },
+      "revId": "fb205cda6924de097b0570192687152bbe260243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77776481_403d6d9c",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-13T04:04:03Z",
+      "side": 1,
+      "message": "This object seems to only have a single \u0027results\u0027 field which is used.  Could you store the timeout id number only?\n\n/**\n * Timeout ID of pending find batch to run.  Null indicates no search in progress.\n *\n * @type {?number}\n * @private\n */\nthis.pendingFind_ \u003d null;",
+      "revId": "fb205cda6924de097b0570192687152bbe260243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00906902_f673839c",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-13T04:04:03Z",
+      "side": 1,
+      "message": "/**\n * Lower case of find input field.\n *\n * @private {string}\n */\nthis.searchText_ \u003d \u0027\u0027;",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "fb205cda6924de097b0570192687152bbe260243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d9d7222_e7938590",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-13T04:04:03Z",
+      "side": 1,
+      "message": "I don\u0027t think is needed.",
+      "revId": "fb205cda6924de097b0570192687152bbe260243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb03bb23_27f39642",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-13T04:04:03Z",
+      "side": 1,
+      "message": "I\u0027m guessing that these structs will get extra fields in follow-on CLs, but for now, could you make this.results_ map to be:\n\n* Stores current search results mapping row number to list of row indices.\n* @type {!Map\u003cnumber, !Array\u003cnumber\u003e}",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 0
+      },
+      "revId": "fb205cda6924de097b0570192687152bbe260243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a658eed1_f9b3f391",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-13T04:04:03Z",
+      "side": 1,
+      "message": "Is \u0027textInput\u0027 a valid event?  I only see a reference to IE which is not relevant to us.  Maybe you can delete the onInputText_ function?",
+      "revId": "fb205cda6924de097b0570192687152bbe260243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44302842_b11ad6ae",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-13T04:04:03Z",
+      "side": 1,
+      "message": "Maybe we shouldn\u0027t send this event unless we know that the previous search was cancelled part way through.  I think for the initial implementation, we should leave this out.",
+      "revId": "fb205cda6924de097b0570192687152bbe260243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba96bd15_a0b86f8d",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-13T04:04:03Z",
+      "side": 1,
+      "message": "Rather than setting isVisible to control if we should stop batches, we can just clear the next batch right now.\n\n  clearTimeout(this.pendingFind_);",
+      "revId": "fb205cda6924de097b0570192687152bbe260243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95cf7372_49a92c23",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-13T04:04:03Z",
+      "side": 1,
+      "message": "Make batchSize a member field so it can be modified for testing.",
+      "revId": "fb205cda6924de097b0570192687152bbe260243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e09e910f_c316b20a",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-13T04:04:03Z",
+      "side": 1,
+      "message": "For simplicity let\u0027s make the initial implementation scan from 0 to rowCount.\n\n  let row \u003d 0;\n  const rowCount \u003d this.terminal_.getRowCount();\n  const runNextBatch \u003d () \u003d\u003e {\n    const batchEnd \u003d Math.min(row + this.batchSize, rowCount);\n    while (row \u003c batchEnd) {\n      this.findInRow_(row++);\n    }\n    if (row \u003c rowCount) {\n      this.pendingFind_ \u003d setTimeout(runNextBatch);\n    } else {\n      this.pendingFind_ \u003d null;\n    }\n  };\n  runNextBatch();",
+      "revId": "fb205cda6924de097b0570192687152bbe260243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1eec6c2_f94f6de4",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-13T04:04:03Z",
+      "side": 1,
+      "message": "I think this should be:\n\n  this.pendingFind_ \u003d setTimeout(runNextBatch);",
+      "revId": "fb205cda6924de097b0570192687152bbe260243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cce75204_346f29f5",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-13T04:04:03Z",
+      "side": 1,
+      "message": "I prefer a name like: \u0027findResultsInRow_\u0027 or \u0027findInRow_\u0027 or \u0027searchRow_\u0027",
+      "range": {
+        "startLine": 197,
+        "startChar": 24,
+        "endLine": 197,
+        "endChar": 38
+      },
+      "revId": "fb205cda6924de097b0570192687152bbe260243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84f16341_6fa0b8d1",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-13T04:04:03Z",
+      "side": 1,
+      "message": "This check is not needed. We shouldn\u0027t even be calling this function if we don\u0027t have valid search text.",
+      "revId": "fb205cda6924de097b0570192687152bbe260243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5697120e_2a957636",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-13T04:04:03Z",
+      "side": 1,
+      "message": "No need for this local \u0027searchText\u0027.",
+      "revId": "fb205cda6924de097b0570192687152bbe260243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14ec2938_c0fd9521",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-13T04:04:03Z",
+      "side": 1,
+      "message": "index can be declared inline in the while loop.",
+      "revId": "fb205cda6924de097b0570192687152bbe260243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e888974_c49627ae",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-13T04:04:03Z",
+      "side": 1,
+      "message": "let index\n\nI would use \u0027i\u0027 to be shorter.",
+      "range": {
+        "startLine": 210,
+        "startChar": 10,
+        "endLine": 210,
+        "endChar": 15
+      },
+      "revId": "fb205cda6924de097b0570192687152bbe260243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08201bbc_4e0944d8",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-13T04:04:03Z",
+      "side": 1,
+      "message": "optional: I would make this more explicit.\n\n  if (rowResult.length \u003e 0) {",
+      "revId": "fb205cda6924de097b0570192687152bbe260243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9c8960c_6cdfa231",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-13T04:04:03Z",
+      "side": 1,
+      "message": "this.searchText_ \u003d event.target.value.toLowerCase();\n\n  // If a batch is already pending, reset it.\n  clearTimeout(this.pendingFind_);\n  this.pendingFind_ \u003d setTimeout(this.syncResults_.bind(this), 0);\n\nGiven that we are doing work in small batches, I don\u0027t think we need to have a 200ms delay.  If we do have any delay, it should be a member field so we change it for tests.",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 10
+      },
+      "revId": "fb205cda6924de097b0570192687152bbe260243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "513a36d0_d8a33607",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-13T04:04:03Z",
+      "side": 1,
+      "message": "This function isn\u0027t needed.  We have already cleared this.results_ at the start of syncResults_, so we should just call this.findRowResult_ for each row rather than updateRowRowResult_.",
+      "revId": "fb205cda6924de097b0570192687152bbe260243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8494ec07_1bc8d833",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-13T04:04:03Z",
+      "side": 1,
+      "message": "This test looks like it is a second implementation, but I must confess I have not understood it closely.  It is better for test to not re-implement the logic you are testing, but to have hard-coded expectations.\n\nGiven the logic that we have so far, we should have a test for:\n* findInRow to validate that it always gets the correct set of indices and puts results into the map when needed.\n* close causes any current batches to stop\n* changing input causes current batches to stop and a new batch to start\n* a full test which waits for all batches to stop and validates results map.\n\nMaybe adding a field like batchCount which increments for each batch could help some of the test validation.\n\nThe test validate will either need to call setTimeout at strategic times.  You could either directly call setTimeout, or create a helper function which returns a promise which returns when batchCount gets to an expected value.\n\nIf you aren\u0027t sure about the tests, then just get the other code updated first, and we can do some pair programming for testing.",
+      "revId": "fb205cda6924de097b0570192687152bbe260243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
