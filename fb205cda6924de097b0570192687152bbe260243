@@ -283,6 +283,24 @@
     },
     {
       "key": {
+        "uuid": "e7a90a19_11473018",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-14T03:12:21Z",
+      "side": 1,
+      "message": "Why does it have to start?",
+      "parentUuid": "6d81202e_567794ba",
+      "revId": "fb205cda6924de097b0570192687152bbe260243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba96bd15_a0b86f8d",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 6
@@ -768,6 +786,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "8494ec07_1bc8d833",
+      "revId": "fb205cda6924de097b0570192687152bbe260243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3ce4448_cfec00bc",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-14T03:12:21Z",
+      "side": 1,
+      "message": "These are looking good.  I have some ideas to update them that we can do together.",
+      "parentUuid": "f72e6d01_1cacb90f",
       "revId": "fb205cda6924de097b0570192687152bbe260243",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

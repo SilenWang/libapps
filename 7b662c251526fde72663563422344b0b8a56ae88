@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6ee37c7_1724d3f2",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-14T03:12:21Z",
+      "side": 1,
+      "message": "to a list",
+      "range": {
+        "startLine": 43,
+        "startChar": 54,
+        "endLine": 43,
+        "endChar": 61
+      },
+      "revId": "7b662c251526fde72663563422344b0b8a56ae88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3154ab0_6a1d64a9",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-14T03:12:21Z",
+      "side": 1,
+      "message": "keep the @private and @const",
+      "revId": "7b662c251526fde72663563422344b0b8a56ae88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3b575a4_b5953388",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-14T03:12:21Z",
+      "side": 1,
+      "message": "combine these:\n\n@private {?number}",
+      "revId": "7b662c251526fde72663563422344b0b8a56ae88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f9c9e78_3ae441d8",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-14T03:12:21Z",
+      "side": 1,
+      "message": "Make this a public field so that tests can change it without compiler errors.\n\n/** @type {number} */\nthis.batchSize \u003d 50;",
+      "revId": "7b662c251526fde72663563422344b0b8a56ae88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78d870a7_3a5f7a8e",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-14T03:12:21Z",
+      "side": 1,
+      "message": "This comment is no longer valid",
+      "revId": "7b662c251526fde72663563422344b0b8a56ae88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f8fb6b8_58986a10",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-14T03:12:21Z",
+      "side": 1,
+      "message": "Register a callback to be run after the specified batch.  Used for testing.",
+      "range": {
+        "startLine": 259,
+        "startChar": 3,
+        "endLine": 259,
+        "endChar": 47
+      },
+      "revId": "7b662c251526fde72663563422344b0b8a56ae88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
