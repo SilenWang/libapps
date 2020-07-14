@@ -39,6 +39,30 @@
       "revId": "ed618a68fd71f373797706bbdefd1fb60f21fc84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29667f31_c0c60d31",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-14T01:12:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7235807_68faa3fa",
+      "range": {
+        "startLine": 753,
+        "startChar": 18,
+        "endLine": 753,
+        "endChar": 23
+      },
+      "revId": "ed618a68fd71f373797706bbdefd1fb60f21fc84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
