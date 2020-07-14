@@ -233,6 +233,30 @@
       "revId": "7b662c251526fde72663563422344b0b8a56ae88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6594127_d1b6fb6b",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-14T03:56:54Z",
+      "side": 1,
+      "message": "You must have missed this",
+      "parentUuid": "6b2e53a5_1bf301ac",
+      "range": {
+        "startLine": 259,
+        "startChar": 3,
+        "endLine": 259,
+        "endChar": 47
+      },
+      "revId": "7b662c251526fde72663563422344b0b8a56ae88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

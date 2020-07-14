@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c18caf86_e69ebf51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-14T03:56:54Z",
+      "side": 1,
+      "message": "Shivang are you free right now to chat?",
+      "revId": "38455c434c04355338fbc127341735395e3bbfa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "920429bc_9adde29b",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-14T03:56:54Z",
+      "side": 1,
+      "message": "delete this line",
+      "revId": "38455c434c04355338fbc127341735395e3bbfa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "458e1d40_58ed791f",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-14T03:56:54Z",
+      "side": 1,
+      "message": "delete this line",
+      "revId": "38455c434c04355338fbc127341735395e3bbfa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
