@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b9825fa_687b1069",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-14T00:36:17Z",
+      "side": 1,
+      "message": "lgtm with nit",
+      "revId": "ed618a68fd71f373797706bbdefd1fb60f21fc84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7235807_68faa3fa",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-14T00:36:17Z",
+      "side": 1,
+      "message": "Help text?",
+      "range": {
+        "startLine": 753,
+        "startChar": 18,
+        "endLine": 753,
+        "endChar": 23
+      },
+      "revId": "ed618a68fd71f373797706bbdefd1fb60f21fc84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
