@@ -301,6 +301,24 @@
     },
     {
       "key": {
+        "uuid": "dc78fdb1_c9df676c",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-14T06:56:33Z",
+      "side": 1,
+      "message": "This is fine as we discussed.",
+      "parentUuid": "e7a90a19_11473018",
+      "revId": "fb205cda6924de097b0570192687152bbe260243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba96bd15_a0b86f8d",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 6
