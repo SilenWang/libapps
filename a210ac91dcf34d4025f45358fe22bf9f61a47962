@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6491291c_5dfcd1a3",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-15T01:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b81320f2_6727d8f8",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 28
+      },
+      "revId": "a210ac91dcf34d4025f45358fe22bf9f61a47962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52868468_0f9d9cc6",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "a210ac91dcf34d4025f45358fe22bf9f61a47962",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16a0aa30_8c9fe278",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-15T01:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52868468_0f9d9cc6",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 47
+      },
+      "revId": "a210ac91dcf34d4025f45358fe22bf9f61a47962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "37ebbb29_c0738f6d",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-15T01:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e105193_b44e9190",
+      "range": {
+        "startLine": 189,
+        "startChar": 1,
+        "endLine": 189,
+        "endChar": 2
+      },
+      "revId": "a210ac91dcf34d4025f45358fe22bf9f61a47962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88a56eef_3bbefeae",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 11
@@ -105,6 +177,30 @@
       "writtenOn": "2020-07-15T00:35:06Z",
       "side": 1,
       "message": "should we have a small delay here? like 100ms?",
+      "range": {
+        "startLine": 217,
+        "startChar": 58,
+        "endLine": 217,
+        "endChar": 60
+      },
+      "revId": "a210ac91dcf34d4025f45358fe22bf9f61a47962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3c6b919_16729a39",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-15T01:01:02Z",
+      "side": 1,
+      "message": "Since we are doing searching in batches . I think its not necessary to add delay.",
+      "parentUuid": "88a56eef_3bbefeae",
       "range": {
         "startLine": 217,
         "startChar": 58,
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "0a119371_2fda381d",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-15T01:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9aa117c6_d12c276a",
+      "range": {
+        "startLine": 267,
+        "startChar": 24,
+        "endLine": 267,
+        "endChar": 40
+      },
+      "revId": "a210ac91dcf34d4025f45358fe22bf9f61a47962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "850bcddb_e585f56b",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 11
@@ -160,6 +280,30 @@
       "revId": "a210ac91dcf34d4025f45358fe22bf9f61a47962",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aebcc2e9_5c7e5507",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-15T01:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "850bcddb_e585f56b",
+      "range": {
+        "startLine": 277,
+        "startChar": 24,
+        "endLine": 277,
+        "endChar": 41
+      },
+      "revId": "a210ac91dcf34d4025f45358fe22bf9f61a47962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
