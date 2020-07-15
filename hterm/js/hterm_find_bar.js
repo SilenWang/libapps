@@ -137,6 +137,14 @@ hterm.FindBar = function(terminal) {
 
   /** @private {?Element} */
   this.wrapperSelected_ = null;
+
+  /**
+   * Sorted list of index of rows which contains one or more results.
+   *
+   * @private {!Array<number>}
+   * @const
+   */
+  this.haveResults_ = [];
 };
 
 /** @typedef {{findRow: ?Element, rowResult: !Array<!hterm.FindBar.Result>}} */
@@ -182,6 +190,8 @@ hterm.FindBar.prototype.decorate = function(document) {
   this.input_.addEventListener('keypress', el(this.onKeyPressed_));
   this.input_.addEventListener('textInput', el(this.onInputText_));
   this.closeButton_.addEventListener('click', el(this.close));
+  this.upArrow_.addEventListener('click', el(this.onPrevious_));
+  this.downArrow_.addEventListener('click', el(this.onNext_));
 
   document.body.appendChild(this.findBar_);
 
@@ -261,7 +271,8 @@ hterm.FindBar.prototype.syncResults_ = function() {
   const runNextBatch = () => {
     const batchEnd = Math.min(this.batchRow_ + this.batchSize, rowCount);
     while (this.batchRow_ < batchEnd) {
-      this.findInRow_(this.batchRow_++);
+      this.findInRow_(this.batchRow_);
+      this.batchRow_++;
     }
     if (this.batchRow_ < rowCount) {
       this.pendingFind_ = setTimeout(runNextBatch);
@@ -302,7 +313,11 @@ hterm.FindBar.prototype.findInRow_ = function(row) {
       this.startCounterAtRow_(row);
     }
   }
-
+  // Push index of row that contains one or more results.
+  // Row index is pushed in order of searching to keep list sorted.
+  if (row == this.batchRow_ && rowResult.length) {
+    this.haveResults_.push(row);
+  }
   // Update Counters.
   let diff = rowResult.length;
   if (prevResult) {
@@ -346,6 +361,9 @@ hterm.FindBar.prototype.onInputText_ = function(event) {
 hterm.FindBar.prototype.onKeyDown_ = function(event) {
   if (event.key == 'Escape') {
     this.close();
+  }
+  if (event.key == 'Enter') {
+    this.onNext_();
   }
   // Stop Ctrl+F inside hterm find input opening browser find.
   if (event.ctrlKey && event.key == 'f') {
@@ -483,7 +501,7 @@ hterm.FindBar.prototype.runBatchCallbackForTest_ = function(batchNum) {
 
 
 /**
- * Update the counter for findbar.
+ * Update the counter for findbar and enable/disable buttons on reset.
  */
 hterm.FindBar.prototype.setCounter_ = function() {
   // Reset the counter if no results are present.
@@ -491,10 +509,142 @@ hterm.FindBar.prototype.setCounter_ = function() {
     this.selectedRow_ = 0;
     this.selectedIndex_ = 0;
     this.selectedResult_ = 0;
+    this.upArrow_.classList.remove('enabled');
+    this.downArrow_.classList.remove('enabled');
   }
+
   // Update the counter.
   this.counter_.textContent = `${this.selectedResult_}/${this.resultCount_}`;
   this.setSelectedResultHighlight_();
+};
+
+/**
+ * Returns the last index of element which compare less than or equal value.
+ * Returns -1 if no such element is present.
+ *
+ * @param {!Array<number>} arr Array to be searched
+ * @param {number} value
+ * @return {number}
+ */
+const lessEqual = (arr, value) => {
+  let index = -1;
+  let low = 0;
+  let high = arr.length - 1;
+  while (low <= high) {
+    const mid = Math.floor((low + high) / 2);
+    if (arr[mid] <= value) {
+      index = mid;
+      low = mid + 1;
+    } else {
+      high = mid - 1;
+    }
+  }
+  return index;
+};
+
+/**
+ * Next instance of result is selected if available.
+ */
+hterm.FindBar.prototype.onNext_ = function() {
+  if (!this.downArrow_.classList.contains('enabled')) {
+    return;
+  }
+  if (this.results_[this.selectedRow_] && this.selectedIndex_
+        < this.results_[this.selectedRow_].rowResult.length - 1) {
+    this.selectedIndex_ += 1;
+    this.selectedResult_ += 1;
+  } else {
+    // Store all rows in sorted manner which are visble and
+    // have atleast one result.
+    const topRowIndex = this.scrollPort_.getTopRowIndex();
+    const bottomRowIndex = this.scrollPort_.getBottomRowIndex(topRowIndex);
+    const visibleHaveRows = [];
+    for (let row = topRowIndex; row <= bottomRowIndex; row++) {
+      if (this.results_[row]) {
+        visibleHaveRows.push(row);
+      }
+    }
+    // Binary search on visible screen for next result.
+    let rowIndex = lessEqual(visibleHaveRows, this.selectedRow_);
+    if (rowIndex == visibleHaveRows.length - 1) {
+      if (!this.haveResults_.length) {
+        this.selectedRow_ = visibleHaveRows[0];
+        this.selectedResult_ = 1;
+      } else {
+        // Binary search on all rows which have been searched.
+        rowIndex = lessEqual(this.haveResults_, this.selectedRow_);
+        if (rowIndex == this.haveResults_.length - 1) {
+          this.selectedRow_ = this.haveResults_[0];
+          this.selectedResult_ = 1;
+        } else {
+          this.selectedRow_ = this.haveResults_[rowIndex + 1];
+          this.selectedResult_ += 1;
+        }
+      }
+    } else {
+      this.selectedRow_ = visibleHaveRows[rowIndex + 1];
+      this.selectedResult_ += 1;
+    }
+    this.selectedIndex_ = 0;
+  }
+  this.setCounter_();
+  this.scrollToResult_();
+};
+
+/**
+ * Previous instance of result is selected if available.
+ */
+hterm.FindBar.prototype.onPrevious_ = function() {
+  if (!this.upArrow_.classList.contains('enabled')) {
+    return;
+  }
+  if (this.selectedIndex_ > 0) {
+    this.selectedIndex_ -= 1;
+    this.selectedResult_ -= 1;
+  } else {
+    // Store all rows in sorted manner which are visble and
+    // have atleast one result.
+    const topRowIndex = this.scrollPort_.getTopRowIndex();
+    const bottomRowIndex = this.scrollPort_.getBottomRowIndex(topRowIndex);
+    const visibleHaveRows = [];
+    for (let row = topRowIndex; row <= bottomRowIndex; row++) {
+      if (this.results_[row]) {
+        visibleHaveRows.push(row);
+      }
+    }
+
+    // Binary search on visible screen for next result.
+    let rowIndex = lessEqual(visibleHaveRows, this.selectedRow_);
+    if (rowIndex != -1 && visibleHaveRows[rowIndex] == this.selectedRow_) {
+      rowIndex--;
+    }
+    if (rowIndex == -1) {
+      if (!this.haveResults_.length) {
+        this.selectedRow_ = visibleHaveRows[visibleHaveRows.length - 1];
+        this.selectedResult_ = this.resultCount_;
+      } else {
+        // Binary search on all rows which have been searched.
+        let rowIndex = lessEqual(this.haveResults_, this.selectedRow_);
+        if (rowIndex != -1 &&
+            this.haveResults_[rowIndex] == this.selectedRow_) {
+          rowIndex--;
+        }
+        if (rowIndex == -1) {
+          this.selectedRow_ = this.haveResults_[this.haveResults_.length - 1];
+          this.selectedResult_ = this.resultCount_;
+        } else {
+          this.selectedRow_ = this.haveResults_[rowIndex];
+          this.selectedResult_ -= 1;
+        }
+      }
+    } else {
+      this.selectedRow_ = visibleHaveRows[rowIndex];
+      this.selectedResult_ -= 1;
+    }
+    this.selectedIndex_ = this.results_[this.selectedRow_].rowResult.length - 1;
+  }
+  this.setCounter_();
+  this.scrollToResult_();
 };
 
 /**
@@ -506,6 +656,8 @@ hterm.FindBar.prototype.startCounterAtRow_ = function(row) {
   this.selectedRow_ = row;
   this.selectedIndex_ = 0;
   this.selectedResult_ = 1;
+  this.upArrow_.classList.add('enabled');
+  this.downArrow_.classList.add('enabled');
   this.scrollToResult_();
 };
 
