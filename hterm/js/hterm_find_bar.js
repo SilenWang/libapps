@@ -21,6 +21,12 @@ hterm.FindBar = function(terminal) {
    */
   this.terminal_ = terminal;
 
+  /**
+   * @private {!hterm.ScrollPort}
+   * @const
+   */
+  this.scrollPort_ = terminal.getScrollPort();
+
   /** @private {?Element} */
   this.findBar_ = null;
 
@@ -40,9 +46,9 @@ hterm.FindBar = function(terminal) {
   this.underTest = false;
 
   /**
-   * Stores current search results mapping row number to a list of row indices.
+   * Stores current search results mapping row number to row results.
    *
-   * @private {!Object<number, !Array<number>>}
+   * @private {!Object<number, !hterm.FindBar.RowResult>}
    */
   this.results_ = {};
 
@@ -53,6 +59,14 @@ hterm.FindBar = function(terminal) {
    * @private {?number}
    */
   this.pendingFind_ = null;
+
+  /**
+   * Timeout ID of pending scrolling.
+   * Null indicates no scrolling in progress.
+   *
+   * @private {?number}
+   */
+  this.pendingScroll_ = null;
 
   /**
    * Lower case of find input field.
@@ -74,7 +88,22 @@ hterm.FindBar = function(terminal) {
 
   /** @type {number} */
   this.batchSize = 50;
+
+  /**
+   * Keep track of visible rows.
+   *
+   * @private {!Array<!Element>}
+   */
+  this.visibleRows_ = [];
+
+  this.onScroll_ = this.onScroll_.bind(this);
 };
+
+/** @typedef {{findRow: !Element, rowResult: !Array<!hterm.FindBar.Result>}} */
+hterm.FindBar.RowResult;
+
+/** @typedef {{index: number, wrapper: !Element}} */
+hterm.FindBar.Result;
 
 /**
  * Add find bar to the terminal.
@@ -113,6 +142,10 @@ hterm.FindBar.prototype.decorate = function(document) {
   this.closeButton_.addEventListener('click', el(this.close));
 
   document.body.appendChild(this.findBar_);
+
+  this.resultScreen_ = document.createElement('div');
+  this.resultScreen_.id = 'hterm:find-result-screen';
+  this.resultScreen_.innerHTML = lib.resource.getData('hterm/html/find_screen');
 };
 
 /**
@@ -123,9 +156,14 @@ hterm.FindBar.prototype.display = function() {
     // TODO(crbug.com/209178): To be implemented.
     return;
   }
+  this.scrollPort_.subscribe('scroll', this.onScroll_);
+
   this.findBar_.classList.add('enabled');
   this.findBar_.removeAttribute('aria-hidden');
   this.input_.focus();
+
+  this.redraw_();
+  this.terminal_.getDocument().body.appendChild(this.resultScreen_);
 
   // Start searching for stored text in findbar.
   this.input_.dispatchEvent(new Event('input'));
@@ -135,12 +173,18 @@ hterm.FindBar.prototype.display = function() {
  * Close find bar.
  */
 hterm.FindBar.prototype.close = function() {
+  // Clear all results of findbar.
+  this.resultScreen_.remove();
+
+  this.scrollPort_.unsubscribe('scroll', this.onScroll_);
+
   this.findBar_.classList.remove('enabled');
   this.findBar_.setAttribute('aria-hidden', 'true');
   this.terminal_.focus();
 
   this.stopSearch();
   this.results_ = {};
+  this.resultScreen_.remove();
 };
 
 /**
@@ -162,8 +206,9 @@ hterm.FindBar.prototype.syncResults_ = function() {
   // Clear all the results.
   this.results_ = {};
 
-  // No input text means no results.
+  // No input text means no results. Just redraw find-bar on result screen.
   if (this.searchText_ == '') {
+    this.redraw_();
     return;
   }
 
@@ -193,17 +238,38 @@ hterm.FindBar.prototype.syncResults_ = function() {
 hterm.FindBar.prototype.findInRow_ = function(row) {
   const rowText = this.terminal_.getRowText(row).toLowerCase();
   const rowResult = [];
+  const findRow = this.terminal_.getDocument().createElement('find-row');
+
   let i;
   let startIndex = 0;
 
   // Find and create highlight for matching texts.
   while ((i = rowText.indexOf(this.searchText_, startIndex)) != -1) {
-    rowResult.push(i);
+    let left = i;
+    let width = this.searchText_.length;
+
+    const wrapper = this.terminal_.getDocument().createElement('div');
+    wrapper.classList.add('wrapper');
+    wrapper.style.left = `calc(var(--hterm-charsize-width) * ${left})`;
+    wrapper.style.width = `calc(var(--hterm-charsize-width) * ${width})`;
+
+    rowResult.push({i, wrapper});
+    findRow.append(wrapper);;
     startIndex = i + this.searchText_.length;
   }
 
   if (rowResult.length) {
-    this.results_[row] = rowResult;
+    this.results_[row] = {findRow, rowResult};
+  } else {
+    delete this.results_[row];
+  }
+
+  const topRowIndex = this.scrollPort_.getTopRowIndex();
+  const bottomRowIndex = this.scrollPort_.getBottomRowIndex(topRowIndex);
+
+  if (row >= topRowIndex && row <= bottomRowIndex) {
+    this.visibleRows_[row - topRowIndex].replaceWith(findRow);
+    this.visibleRows_[row - topRowIndex] = findRow;
   }
 };
 
@@ -267,6 +333,62 @@ hterm.FindBar.prototype.setFindResultColor = function(color) {
  */
 hterm.FindBar.prototype.setBatchCallbackForTest = function(batchNum, callback) {
   this.batchCallbacksForTest_[batchNum] = callback;
+};
+
+/**
+ * Redraws the results of findbar on visible find result screen.
+ */
+hterm.FindBar.prototype.redraw_ = function() {
+  const topRowIndex = this.scrollPort_.getTopRowIndex();
+  const bottomRowIndex = this.scrollPort_.getBottomRowIndex(topRowIndex);
+
+  // Clear the visible screen.
+  this.visibleRows_.forEach((row) => {
+    row.remove();
+  });
+  this.visibleRows_ = [];
+
+  for (let row = topRowIndex; row <= bottomRowIndex; row++) {
+    const newRow = this.fetchRowNode_(row);
+    this.resultScreen_.appendChild(newRow);
+    this.visibleRows_.push(newRow);
+  }
+};
+
+/**
+ * Fetch find row element.
+ *
+ * @param {number} row
+ * @return {!Element}
+ */
+hterm.FindBar.prototype.fetchRowNode_ = function(row) {
+  if (this.results_[row]) {
+    return this.results_[row].findRow;
+  }
+  return this.terminal_.getDocument().createElement('find-row');
+};
+
+/**
+ * Event triggered when screen is scrolled.
+ */
+hterm.FindBar.prototype.onScroll_ = function() {
+  this.scheduleSyncRedrawResults_();
+};
+
+/**
+ * Synchronize redrawing of search results present on the screen.
+ *
+ * The sync will happen asynchronously, soon after the call stack winds down.
+ * Multiple calls will be coalesced into a single sync.
+ */
+hterm.FindBar.prototype.scheduleSyncRedrawResults_ = function() {
+  if (this.pendingScroll_) {
+    return;
+  }
+  this.pendingScroll_ = setTimeout(() => {
+    this.redraw_();
+    delete this.pendingScroll_
+  });
 };
 
 /**
