@@ -21,17 +21,20 @@ beforeEach(function(done) {
   div.style.height = '100%';
   div.style.width = '100%';
 
-  const width = 23;
+  const width = 25;
+  const height = 4;
 
   document.body.appendChild(div);
 
   this.terminal = new hterm.Terminal();
   this.terminal.decorate(div);
   this.terminal.setWidth(width);
+  this.terminal.setHeight(height);
   this.terminal.onTerminalReady = () => {
     this.terminal.installKeyboard();
     this.findBar = this.terminal.findBar;
     this.document = this.terminal.getDocument();
+    this.scrollPort = this.terminal.getScrollPort();
 
     // Store HTML elements.
     /** @suppress {visibility} */
@@ -126,6 +129,14 @@ it('handles-findbar-input', function() {
   assert.equal(doc.activeElement, this.inputElement);
 });
 
+const extractIndexes = (results) => {
+  const extractResults = {};
+  Object.keys(results).forEach((row) => {
+    extractResults[row] = results[row].rowResult.map((row) => row.index);
+  });
+  return extractResults;
+};
+
 /**
  * Test findInRow.
  */
@@ -136,11 +147,11 @@ it('finds-matches-in-a-row', function() {
 
   // Rows with matches should be added to results.
   this.findBar.findInRow_(0);
-  assert.deepEqual(this.findBar.results_, {0: [0, 8, 16]});
+  assert.deepEqual(extractIndexes(this.findBar.results_), {0: [0, 8, 16]});
 
   // Rows with no matches should not be added to results.
   this.findBar.findInRow_(1);
-  assert.deepEqual(this.findBar.results_, {0: [0, 8, 16]});
+  assert.deepEqual(extractIndexes(this.findBar.results_), {0: [0, 8, 16]});
 });
 
 /**
@@ -173,22 +184,57 @@ it('clears-results-and-restarts-when-input-changes', function(done) {
   }
 
   this.findBar.setBatchCallbackForTest(0, () => {
-    assert.deepEqual(this.findBar.results_, {0: [4, 12, 20]});
+    assert.deepEqual(extractIndexes(this.findBar.results_), {0: [4, 12, 20]});
     done();
   });
 
   this.findBar.setBatchCallbackForTest(3, () => {
-    assert.deepEqual(this.findBar.results_, {0: [0, 8, 16]});
+    assert.deepEqual(extractIndexes(this.findBar.results_), {0: [0, 8, 16]});
     setInputElementValue('bAr', this.inputElement);
   });
 
   this.findBar.setBatchCallbackForTest(4, () => {
-    assert.deepEqual(this.findBar.results_, {0: [4, 12, 20]});
+    assert.deepEqual(extractIndexes(this.findBar.results_), {0: [4, 12, 20]});
   });
 
   this.findBar.display();
   this.findBar.batchSize = 2;
   setInputElementValue('fInDbAr', this.inputElement);
+});
+
+/**
+ * Test updateInRow.
+ */
+it('renders-changes-in-a-visible-row', function() {
+  this.terminal.io.println('Findbar Findbar Findbar');
+  for (let i = 0; i < 3; i++) {
+    this.terminal.io.println('No matches in this row.');
+  }
+  this.terminal.io.println('Findbar Findbar Findbar');
+
+  const document = this.terminal.getDocument();
+  const screen = this.terminal.screen_;
+  const matches = [0, 8, 16];
+  const domRectMatches = [];
+  matches.forEach((match) => {
+    const range = document.createRange();
+    screen.setRange_(this.terminal.getRowNode(0), match, match + 7, range);
+    domRectMatches.push(range.getBoundingClientRect());
+  })
+
+  this.findBar.searchText_ = 'findbar';
+  this.terminal.getDocument().body.appendChild(this.findBar.resultScreen_);
+
+  this.scrollPort.scrollRowToTop(0);
+
+  // Visible row should be rendered.
+  this.findBar.updateInRow_(0);
+  const {rowResult} = this.findBar.results_[0];
+  assert.deepEqual(domRectMatches, rowResult.map((row) => row.wrapper.getBoundingClientRect()));
+
+  // Non-visible row should not be rendered.
+  this.findBar.updateInRow_(4);
+  assert.isNull(this.findBar.results_[4].findRow);
 });
 
 });
