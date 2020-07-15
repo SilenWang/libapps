@@ -277,4 +277,44 @@ it('changes-count-of-results', function(done) {
   setInputElementValue('fInDbAr', this.inputElement);
 });
 
+/**
+ * Test syncCounter.
+ */
+it('selects-and-scroll-to-next-result', function(done) {
+  this.terminal.io.println('Findbar Findbar');
+  for (let i = 0; i < 10; i++) {
+    this.terminal.io.println('No match');
+  }
+  this.terminal.io.println('Findbar Findbar');
+
+  this.findBar.setBatchCallbackForTest(0, () => {
+    assert.include(classes(this.findBar.results_[0].rowResult[0].wrapper),
+        'selected');
+    this.findBar.changeSelectedResult_ = 1;
+    this.findBar.syncCounter_();
+    assert.include(classes(this.findBar.results_[0].rowResult[1].wrapper),
+        'selected');
+    this.findBar.changeSelectedResult_ = 1;
+    this.findBar.syncCounter_();
+    // Wait for scrolling.
+    setTimeout(() => {
+      assert.equal(this.scrollPort.getTopRowIndex(), 10);
+      assert.include(classes(this.findBar.results_[11].rowResult[0].wrapper),
+          'selected');
+      done();
+    }, 10);
+  });
+  
+  // Wait for scrollDown in terminal.js.
+  setTimeout(() => {
+    this.scrollPort.scrollRowToTop(0);
+    // Wait to scroll to top.
+    setTimeout(() => {
+      this.findBar.display();
+      this.findBar.batchSize = 2;
+      setInputElementValue('fInDbAr', this.inputElement);
+    });
+  }, 10);
+});
+
 });
