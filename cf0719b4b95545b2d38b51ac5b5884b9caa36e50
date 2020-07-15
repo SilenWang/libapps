@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed7d50d0_018b407c",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-15T07:25:26Z",
+      "side": 1,
+      "message": "Use a different name for the member field than the function name.",
+      "revId": "cf0719b4b95545b2d38b51ac5b5884b9caa36e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5529a708_5e0bccd6",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-15T07:25:26Z",
+      "side": 1,
+      "message": "Either rename \u0027i\u0027 to be \u0027left\u0027 or use \u0027i\u0027 in the single place where \u0027left\u0027 is used.",
+      "revId": "cf0719b4b95545b2d38b51ac5b5884b9caa36e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc8e8b14_2dd26876",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-15T07:25:26Z",
+      "side": 1,
+      "message": "It feels like a waste of memory to have so many wrapper elements which are all very similar to each other and are not on the screen.\n\nWhat do you think about just creating them on-demand in redraw as needed. We could then put them into results_ and cache them for if/when they are used again after a scroll.",
+      "revId": "cf0719b4b95545b2d38b51ac5b5884b9caa36e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ed074d3_1162257a",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-15T07:25:26Z",
+      "side": 1,
+      "message": "Is this block of logic needed?  Doesn\u0027t redraw handle this?",
+      "revId": "cf0719b4b95545b2d38b51ac5b5884b9caa36e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
