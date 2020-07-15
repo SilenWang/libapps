@@ -198,4 +198,21 @@ it('clears-results-and-restarts-when-input-changes', function(done) {
   setInputElementValue('fInDbAr', this.inputElement);
 });
 
+/**
+ * Test findbar counter.
+ */
+it('changes-count-of-results', function(done) {
+  for (let i = 0; i < 6; i++) {
+    this.terminal.io.println('Findbar Findbar Findbar');
+  }
+
+  this.findBar.setBatchCallbackForTest(0, () => {
+    assert.equal(this.findBar.resultCount_, 18);
+    done();
+  });
+
+  this.findBar.display();
+  this.findBar.batchSize = 2;
+  setInputElementValue('fInDbAr', this.inputElement);
+});
 });
