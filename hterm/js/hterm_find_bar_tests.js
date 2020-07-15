@@ -51,7 +51,9 @@ beforeEach(function(done) {
  * Remove the terminal.
  */
 afterEach(function() {
-  this.findBar.close();
+  if (this.findBar.isVisible) {
+    this.findBar.close();
+  }
   window.document.body.removeChild(this.div);
 });
 
