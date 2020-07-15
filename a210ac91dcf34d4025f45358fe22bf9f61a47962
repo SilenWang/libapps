@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b81320f2_6727d8f8",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-15T00:35:06Z",
+      "side": 1,
+      "message": "If this is only used for testing, I think we should append \"ForTest\" to the name",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 28
+      },
+      "revId": "a210ac91dcf34d4025f45358fe22bf9f61a47962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52868468_0f9d9cc6",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-15T00:35:06Z",
+      "side": 1,
+      "message": "We know that we are dispatching the event when we look at the statement next line. There is no need to put a comment to explain the obvious. I would put a comment to describe the purpose of it instead: something like \"Kick off searching.\"",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 47
+      },
+      "revId": "a210ac91dcf34d4025f45358fe22bf9f61a47962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "811c3337_31e53c3a",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-15T00:35:06Z",
+      "side": 1,
+      "message": "I am not sure what this function name means. I think something like `StartFind_()` would be clearer. @joelhockey, what do you think?",
+      "range": {
+        "startLine": 160,
+        "startChar": 24,
+        "endLine": 160,
+        "endChar": 36
+      },
+      "revId": "a210ac91dcf34d4025f45358fe22bf9f61a47962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e105193_b44e9190",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-15T00:35:06Z",
+      "side": 1,
+      "message": "I would put a TODO comment here about supporting overflowed rows.",
+      "range": {
+        "startLine": 189,
+        "startChar": 1,
+        "endLine": 189,
+        "endChar": 2
+      },
+      "revId": "a210ac91dcf34d4025f45358fe22bf9f61a47962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88a56eef_3bbefeae",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-15T00:35:06Z",
+      "side": 1,
+      "message": "should we have a small delay here? like 100ms?",
+      "range": {
+        "startLine": 217,
+        "startChar": 58,
+        "endLine": 217,
+        "endChar": 60
+      },
+      "revId": "a210ac91dcf34d4025f45358fe22bf9f61a47962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9aa117c6_d12c276a",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-15T00:35:06Z",
+      "side": 1,
+      "message": "I would rename this to setBatchCallbackForTest(). `add` indicates that you can add multiple callbacks, but actually when you \"add\" a new one, it reset the callback.",
+      "range": {
+        "startLine": 267,
+        "startChar": 24,
+        "endLine": 267,
+        "endChar": 40
+      },
+      "revId": "a210ac91dcf34d4025f45358fe22bf9f61a47962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "850bcddb_e585f56b",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-15T00:35:06Z",
+      "side": 1,
+      "message": "runBatchCallbackForTest_",
+      "range": {
+        "startLine": 277,
+        "startChar": 24,
+        "endLine": 277,
+        "endChar": 41
+      },
+      "revId": "a210ac91dcf34d4025f45358fe22bf9f61a47962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
