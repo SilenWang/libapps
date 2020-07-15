@@ -288,4 +288,97 @@ it('changes-count-of-results', function(done) {
   setInputElementValue('fInDbAr', this.inputElement);
 });
 
+/**
+ * Test indexOf.
+ */
+it('finds-index-of', function() {
+  const arr = [1, 2, 4, 4, 5];
+  [
+    [0, -1],
+    [1, 0],
+    [2, 1],
+    [3, 1],
+    [4, 3],
+    [5, 4],
+    [6, 4],
+  ].forEach(([n, expected]) => {
+    assert.equal(hterm.FindBar.indexOf(arr, n), expected);
+  });
+});
+
+/**
+ * Test canUseMatchingRowsIndex_.
+ */
+it('finds-where-to-find-next', function() {
+  // Visible screen has already been searched.
+  this.findBar.batchRow_ = 3;
+  assert(this.findBar.canUseMatchingRowsIndex_(1));
+
+  this.findBar.batchRow_ = 2;
+  this.findBar.matchingRowsIndex_ = [0, 1];
+
+  // Next position is to be searched.
+  this.findBar.selectedRow_ = 0;
+  assert(this.findBar.canUseMatchingRowsIndex_(1));
+  this.findBar.selectedRow_ = 2;
+  assert(!this.findBar.canUseMatchingRowsIndex_(1));
+
+  // Previous position is to be searched.
+  this.findBar.selectedRow_ = 0;
+  assert(!this.findBar.canUseMatchingRowsIndex_(-1));
+  this.findBar.selectedRow_ = 1;
+  assert(this.findBar.canUseMatchingRowsIndex_(-1));
+  this.findBar.selectedRow_ = 2;
+  assert(!this.findBar.canUseMatchingRowsIndex_(-1));
+});
+
+/**
+ * Test onNext
+ */
+it('finds-next', function() {
+  this.terminal.io.println('Findbar Findbar');
+  for (let i = 0; i < 2; i++) {
+    this.terminal.io.println('No matches in this row.');
+  }
+  this.terminal.io.println('Findbar');
+  this.findBar.searchText_ = 'findbar';
+  this.findBar.findInRow_(0);
+  this.findBar.findInRow_(3);
+
+  this.findBar.startMatchCountAtRow_(0);
+  this.findBar.downArrow_.classList.add('enabled');
+
+  // Next present in row.
+  this.findBar.onNext_();
+  assert.equal(this.findBar.selectedRow_, 0);
+  assert.equal(this.findBar.selectedRowIndex_, 1);
+  assert.equal(this.findBar.selectedOrdinal_, 1);
+
+  // canUseMatchingRowsIndex_ returns true.
+  this.findBar.batchRow_ = 4;
+  this.findBar.matchingRowsIndex_ = [0, 3];
+  this.findBar.onNext_();
+  assert.equal(this.findBar.selectedRow_, 3);
+  assert.equal(this.findBar.selectedRowIndex_, 0);
+  assert.equal(this.findBar.selectedOrdinal_, 2);
+
+  this.findBar.onNext_();
+  assert.equal(this.findBar.selectedRow_, 0);
+  assert.equal(this.findBar.selectedRowIndex_, 0);
+  assert.equal(this.findBar.selectedOrdinal_, 0);
+
+  // Searching incomplete.
+  this.findBar.batchRow_ = 1;
+  this.findBar.selectedRowIndex_ = 1;
+  this.findBar.matchingRowsIndex_ = [0];
+
+  this.scrollPort.scrollRowToBottom(4);
+
+  // Selected result not within visible screen.
+  this.findBar.onNext_();
+  assert.equal(this.findBar.selectedRow_, 3);
+  assert.equal(this.findBar.selectedRowIndex_, 0);
+  assert.equal(this.findBar.selectedOrdinal_, 1);
+});
+
 });
