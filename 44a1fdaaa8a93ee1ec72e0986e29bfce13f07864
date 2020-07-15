@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "373fd16c_1f580ac6",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-15T02:53:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffe8c257_e5999e81",
+      "revId": "44a1fdaaa8a93ee1ec72e0986e29bfce13f07864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "073d9f6f_f4aa795e",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2020-07-15T02:04:42Z",
       "side": 1,
       "message": "Should this be batching in case it is very large?",
+      "revId": "44a1fdaaa8a93ee1ec72e0986e29bfce13f07864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "644b1c09_eb8e9029",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-15T02:53:22Z",
+      "side": 1,
+      "message": "Okay one way I am thinking is to modify syncResult function to take two parameters startrow and endrow. It will then modify results between these two rows.",
+      "parentUuid": "073d9f6f_f4aa795e",
       "revId": "44a1fdaaa8a93ee1ec72e0986e29bfce13f07864",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "44a1fdaaa8a93ee1ec72e0986e29bfce13f07864",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60416204_60d16d45",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 4272,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-15T02:53:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bede791_102c9e86",
+      "revId": "44a1fdaaa8a93ee1ec72e0986e29bfce13f07864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
