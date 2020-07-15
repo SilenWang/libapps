@@ -42,6 +42,9 @@ hterm.FindBar = function(terminal) {
   /** @private {?Element} */
   this.closeButton_ = null;
 
+  /** @private {?Element} */
+  this.counter_ = null;
+
   /** @type {boolean} */
   this.underTest = false;
 
@@ -68,6 +71,14 @@ hterm.FindBar = function(terminal) {
    * @private {?number}
    */
   this.pendingRedraw_ = null;
+
+  /**
+   * Timeout ID of pending counter process.
+   * Null indicates no counter in progress.
+   *
+   * @private {?number}
+   */
+  this.pendingCounter_ = null;
 
   /**
    * Lower case of find input field.
@@ -114,6 +125,29 @@ hterm.FindBar = function(terminal) {
    * @const
    */
   this.onScroll_ = this.scheduleRedraw_.bind(this);
+
+  /**
+   * Keep track of row of selected result.
+   *
+   * @private {number}
+   */
+  this.selectedRow_ = 0;
+
+  /**
+   * Keep track of index of selected result.
+   *
+   * @private {number}
+   */
+  this.selectedIndex_ = 0;
+
+  /** @private {number} */
+  this.resultCount_ = 0;
+
+  /** @private {boolean} */
+  this.gotFirstResult_ = false;
+
+  /** @private {?Element} */
+  this.wrapperSelected_ = null;
 };
 
 /** @typedef {{findRow: ?Element, rowResult: !Array<!hterm.FindBar.Result>}} */
@@ -137,6 +171,8 @@ hterm.FindBar.prototype.decorate = function(document) {
   this.upArrow_ = this.findBar_.querySelector('#hterm\\:find-bar-up');
   this.downArrow_ = this.findBar_.querySelector('#hterm\\:find-bar-down');
   this.closeButton_ = this.findBar_.querySelector('#hterm\\:find-bar-close');
+  this.closeButton_ = this.findBar_.querySelector('#hterm\\:find-bar-close');
+  this.counter_ = this.findBar_.querySelector('#hterm\\:find-bar-count');
 
   // Add aria-label and svg icons.
   this.upArrow_.innerHTML = lib.resource
@@ -221,6 +257,7 @@ hterm.FindBar.prototype.syncResults_ = function() {
   this.batchRow_ = 0;
   this.batchNum_ = 0;
   this.results_ = {};
+  this.resetCounters_();
   this.redraw_();
 
   // No input means no result. Just redraw the results.
@@ -234,6 +271,7 @@ hterm.FindBar.prototype.syncResults_ = function() {
     while (this.batchRow_ < batchEnd) {
       this.findInRow_(this.batchRow_++);
     }
+    this.syncCounter_();
     if (this.batchRow_ < rowCount) {
       this.pendingFind_ = setTimeout(runNextBatch);
     } else {
@@ -254,6 +292,8 @@ hterm.FindBar.prototype.findInRow_ = function(row) {
   if (this.searchText_ == '') {
     return;
   }
+  const prevResult = this.results_[row];
+
   const rowText = this.terminal_.getRowText(row).toLowerCase();
   const rowResult = [];
 
@@ -266,6 +306,20 @@ hterm.FindBar.prototype.findInRow_ = function(row) {
   }
   if (rowResult.length && !this.results_[row]) {
     this.results_[row] = {findRow: null, rowResult};
+    if (this.gotFirstResult_ == false) {
+      this.startCounterAtRow_(row);
+    }
+  }
+
+  // Update Counters.
+  let diff = rowResult.length;
+  if (prevResult) {
+    diff -= prevResult.rowResult.length;
+  }
+
+  this.resultCount_ += diff;
+  if (row < this.selectedRow_) {
+    this.selectedResult_ += diff;
   }
 };
 
@@ -324,7 +378,7 @@ hterm.FindBar.prototype.setFindResultColor = function(color) {
 };
 
 /**
- * Set the background color to highlight the selected find result.
+ * Set the background color to highlight find selected result.
  *
  * @param {string=} color The color to set.  If not defined, we reset to the
  *     saved user preference.
@@ -367,6 +421,8 @@ hterm.FindBar.prototype.redraw_ = function() {
     this.resultScreen_.appendChild(newRow);
     this.visibleRows_.push(newRow);
   }
+
+  this.setSelectedResultHighlight_();
 };
 
 /**
@@ -430,5 +486,91 @@ hterm.FindBar.prototype.runBatchCallbackForTest_ = function(batchNum) {
   if (callback) {
     callback();
     delete this.batchCallbacksForTest_[batchNum];
+  }
+};
+
+/**
+ * Synchronize the counter.
+ * The sync will happen asynchronously, soon after the call stack winds down.
+ * Multiple calls will be coalesced into a single sync.
+ */
+hterm.FindBar.prototype.scheduleSyncCounter_ = function() {
+  if (this.pendingCounter_) {
+    return;
+  }
+  this.pendingCounter_ = setTimeout(() => {
+    this.syncCounter_();
+    delete this.pendingCounter_;
+  });
+};
+
+/**
+ * Synchronize the counter for findbar.
+ */
+hterm.FindBar.prototype.syncCounter_ = function() {
+  if (!this.resultCount_) {
+    this.resetCounters_();
+    return;
+  }
+  // Update the counter.
+  this.counter_.textContent = `${this.selectedResult_}/${this.resultCount_}`;
+  this.setSelectedResultHighlight_();
+};
+
+/**
+ * Resets the counter.
+ */
+hterm.FindBar.prototype.resetCounters_ = function() {
+  this.selectedRow_ = 0;
+  this.selectedIndex_ = 0;
+  this.selectedResult_ = 0;
+  this.resultCount_ = 0;
+  this.gotFirstResult_ = false;
+  this.counter_.textContent = `0/0`;
+  this.setSelectedResultHighlight_();
+};
+
+/**
+ * Starts the counter at particular row.
+ *
+ * @param {number} row
+ */
+hterm.FindBar.prototype.startCounterAtRow_ = function(row) {
+  this.gotFirstResult_ = true;
+  this.selectedRow_ = row;
+  this.selectedIndex_ = 0;
+  this.selectedResult_ = 1;
+  this.scrollToResult_();
+};
+
+/**
+ * Scroll the terminal up/down depending upon the row of selected result.
+ */
+hterm.FindBar.prototype.scrollToResult_ = function() {
+  const topRowIndex = this.scrollPort_.getTopRowIndex();
+  const bottomRowIndex = this.scrollPort_.getBottomRowIndex(topRowIndex);
+
+  if (this.selectedRow_ < topRowIndex || this.selectedRow_ > bottomRowIndex) {
+    this.scrollPort_.scrollRowToMiddle(this.selectedRow_);
+   }
+};
+
+ /**
+  * Sets CSS to highlight selected result.
+  */
+ hterm.FindBar.prototype.setSelectedResultHighlight_ = function() {
+  // Remove selected result.
+  if (this.wrapperSelected_) {
+    this.wrapperSelected_.classList.remove('selected');
+    this.wrapperSelected_ = null;
+  }
+
+  // Select new instance of result.
+  if (this.resultCount_) {
+    this.wrapperSelected_ = this.results_[this.selectedRow_]
+        .rowResult[this.selectedIndex_].wrapper;
+    if (this.wrapperSelected_) {
+      this.wrapperSelected_.classList.add('selected');
+    }
   }
 };
