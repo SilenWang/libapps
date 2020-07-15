@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "301c4ae5_c2c2715c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-15T22:39:08Z",
+      "side": 1,
+      "message": "I have to set this option today, and seeing \"switch tab\" there is a bit weird since that is no the behavior in chromeos.",
+      "revId": "1069838215b2350e244b78641cbaeeea57f219a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
