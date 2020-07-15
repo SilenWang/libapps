@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ce9bfb1e_f00e6dca",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-15T13:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed7d50d0_018b407c",
+      "revId": "cf0719b4b95545b2d38b51ac5b5884b9caa36e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5529a708_5e0bccd6",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "cf0719b4b95545b2d38b51ac5b5884b9caa36e50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d370d24_6a948b9c",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-15T13:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5529a708_5e0bccd6",
+      "revId": "cf0719b4b95545b2d38b51ac5b5884b9caa36e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "a4f1ebfa_906ab5e6",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-15T13:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc8e8b14_2dd26876",
+      "revId": "cf0719b4b95545b2d38b51ac5b5884b9caa36e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ed074d3_1162257a",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2020-07-15T07:25:26Z",
       "side": 1,
       "message": "Is this block of logic needed?  Doesn\u0027t redraw handle this?",
+      "revId": "cf0719b4b95545b2d38b51ac5b5884b9caa36e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a63d36f7_7b113734",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-15T13:27:40Z",
+      "side": 1,
+      "message": "Yes we need this. When search process is going on and the user goes to screen which has not been covered by searching process then these changes have to be rendered. I am considering moving this logic to other function.",
+      "parentUuid": "2ed074d3_1162257a",
       "revId": "cf0719b4b95545b2d38b51ac5b5884b9caa36e50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
