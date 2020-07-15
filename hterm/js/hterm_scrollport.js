@@ -1329,7 +1329,6 @@ hterm.ScrollPort.prototype.drawVisibleRows_ = function(
       deadNode.parentNode.removeChild(deadNode);
     }
   };
-
   // Shorthand for things we're going to use a lot.
   const selectionStartRow = this.selection.startRow;
   const selectionEndRow = this.selection.endRow;
