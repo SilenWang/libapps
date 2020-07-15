@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "3364f3f7_430351bc",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-15T03:22:06Z",
+      "side": 1,
+      "message": "I don\u0027t think you should use cursor changes to detect that text has changed.\n\nYou should be able to do much better by looking at hterm_screen.{insertString,overwriteString}.  You could either hook in some calls directly there to update find, or have that code send an event that find can observe.\n\nI think you also need to look out for functions that are changing rows such as hterm_terminal.moveRows_.\n\nLook for anything that touches termil scrollbackRows_ or screen rowsArray",
+      "parentUuid": "644b1c09_eb8e9029",
+      "revId": "44a1fdaaa8a93ee1ec72e0986e29bfce13f07864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5bede791_102c9e86",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 5

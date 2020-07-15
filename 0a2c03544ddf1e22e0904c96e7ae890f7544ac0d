@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7640fe8_819824be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-15T03:22:06Z",
+      "side": 1,
+      "message": "I\u0027m setting -1 on the code review to indicate that I don\u0027t think this is the correct way to achieve what you want to do.\n\nMaybe you should leave this code for now, and get started on some code to render the results.",
+      "revId": "0a2c03544ddf1e22e0904c96e7ae890f7544ac0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
