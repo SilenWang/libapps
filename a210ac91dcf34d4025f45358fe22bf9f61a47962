@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3de1175c_c3eaed66",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-15T01:28:46Z",
+      "side": 1,
+      "message": "I do like startFind better than syncResults, but either are OK with me.  startFind is a more obvious name about what the function does, but syncResults matches the style of many other sync* functions in hterm.\n\nI\u0027m happy for Shivang to decide here.",
+      "parentUuid": "811c3337_31e53c3a",
+      "range": {
+        "startLine": 160,
+        "startChar": 24,
+        "endLine": 160,
+        "endChar": 36
+      },
+      "revId": "a210ac91dcf34d4025f45358fe22bf9f61a47962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e105193_b44e9190",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 11
@@ -210,6 +234,30 @@
       "revId": "a210ac91dcf34d4025f45358fe22bf9f61a47962",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "892bc0b3_6b427aee",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-15T01:28:46Z",
+      "side": 1,
+      "message": "I agree that it is not necessary to add any delay.  (I was the one who suggested to take it away).  I don\u0027t believe there is any performance penalty to start immediately, and I think the user experience that each letter you type starts matching is consistent with chrome search.",
+      "parentUuid": "b3c6b919_16729a39",
+      "range": {
+        "startLine": 217,
+        "startChar": 58,
+        "endLine": 217,
+        "endChar": 60
+      },
+      "revId": "a210ac91dcf34d4025f45358fe22bf9f61a47962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
