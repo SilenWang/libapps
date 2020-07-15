@@ -284,4 +284,21 @@ it('changes-count-of-results', function(done) {
   setInputElementValue('fInDbAr', this.inputElement);
 });
 
+/**
+ * Test indexOf.
+ */
+it('finds-largest-index-of-element-less-or-equal-to-value', function() {
+  // Value is present in array.
+  assert.equal(hterm.FindBar.indexOf([1, 2, 3, 4], 2), 1);
+
+  // Value is not present in array.
+  assert.equal(hterm.FindBar.indexOf([1, 3, 4, 5], 2), 0);
+
+  // All elements less than value.
+  assert.equal(hterm.FindBar.indexOf([1, 2, 3, 4], 5), 3);
+
+  // All elements more than value.
+  assert.equal(hterm.FindBar.indexOf([1, 2, 3, 4], 0), -1);
+});
+
 });
