@@ -1605,6 +1605,33 @@ hterm.ScrollPort.prototype.scrollRowToBottom = function(rowIndex) {
 };
 
 /**
+ * Scroll the given rowIndex to the middle of the hterm.ScrollPort.
+ *
+ * @param {number} rowIndex Index of the target row.
+ */
+hterm.ScrollPort.prototype.scrollRowToMiddle = function(rowIndex) {
+  this.syncScrollHeight();
+
+  this.isScrolledEnd = (
+    rowIndex + this.visibleRowCount >= this.lastRowCount_);
+
+  let scrollTop = rowIndex * this.characterSize.height +
+      this.visibleRowTopMargin;
+  scrollTop -= Math.round(this.visibleRowCount / 2) * this.characterSize.height;
+
+  if (scrollTop < 0) {
+    scrollTop = 0;
+  }
+
+  if (this.screen_.scrollTop == scrollTop) {
+    return;
+  }
+
+  this.screen_.scrollTop = scrollTop;
+  this.scheduleRedraw();
+};
+
+/**
  * Return the row index of the first visible row.
  *
  * This is based on the scroll position.  If a redraw_ is in progress this
