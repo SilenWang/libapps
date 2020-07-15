@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffe8c257_e5999e81",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-15T02:04:42Z",
+      "side": 1,
+      "message": "Add a comment above this:\n// Stop Ctrl+F inside hterm find input opening browser find.",
+      "revId": "44a1fdaaa8a93ee1ec72e0986e29bfce13f07864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "073d9f6f_f4aa795e",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-15T02:04:42Z",
+      "side": 1,
+      "message": "Should this be batching in case it is very large?",
+      "revId": "44a1fdaaa8a93ee1ec72e0986e29bfce13f07864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bede791_102c9e86",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 4272,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-15T02:04:42Z",
+      "side": 1,
+      "message": "delete extra line",
+      "revId": "44a1fdaaa8a93ee1ec72e0986e29bfce13f07864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
