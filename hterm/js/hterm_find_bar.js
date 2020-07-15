@@ -42,6 +42,9 @@ hterm.FindBar = function(terminal) {
   /** @private {?Element} */
   this.closeButton_ = null;
 
+  /** @private {?Element} */
+  this.matchCount_ = null;
+
   /** @type {boolean} */
   this.underTest = false;
 
@@ -114,6 +117,33 @@ hterm.FindBar = function(terminal) {
    * @const
    */
   this.onScroll_ = this.scheduleRedraw_.bind(this);
+
+  /**
+   * Keep track of row of selected result.
+   *
+   * @private {number}
+   */
+  this.selectedRow_ = 0;
+
+  /**
+   * Keep track of index of selected result in a row.
+   *
+   * @private {number}
+   */
+  this.selectedIndexInRow_ = 0;
+
+  /**
+   * Keep track of index of selected result among all results.
+   *
+   * @private {number}
+   */
+  this.indexOfSelectedResult_ = 0;
+
+  /** @private {number} */
+  this.resultCount_ = 0;
+
+  /** @private {?Element} */
+  this.selectedResult_ = null;
 };
 
 /** @typedef {{findRow: ?Element, rowResult: !Array<!hterm.FindBar.Result>}} */
@@ -137,6 +167,8 @@ hterm.FindBar.prototype.decorate = function(document) {
   this.upArrow_ = this.findBar_.querySelector('#hterm\\:find-bar-up');
   this.downArrow_ = this.findBar_.querySelector('#hterm\\:find-bar-down');
   this.closeButton_ = this.findBar_.querySelector('#hterm\\:find-bar-close');
+  this.closeButton_ = this.findBar_.querySelector('#hterm\\:find-bar-close');
+  this.matchCount_ = this.findBar_.querySelector('#hterm\\:find-bar-count');
 
   // Add aria-label and svg icons.
   this.upArrow_.innerHTML = lib.resource
@@ -201,6 +233,8 @@ hterm.FindBar.prototype.close = function() {
 
   this.stopSearch();
   this.results_ = {};
+  this.resultCount_ = 0;
+  this.setMatchCount_();
 };
 
 /**
@@ -221,7 +255,9 @@ hterm.FindBar.prototype.syncResults_ = function() {
   this.batchRow_ = 0;
   this.batchNum_ = 0;
   this.results_ = {};
+  this.resultCount_ = 0;
   this.redraw_();
+  this.setMatchCount_();
 
   // No input means no result. Just redraw the results.
   if (this.searchText_ == '') {
@@ -240,6 +276,7 @@ hterm.FindBar.prototype.syncResults_ = function() {
       this.stopSearch();
     }
     this.runBatchCallbackForTest_(++this.batchNum_);
+    this.setMatchCount_();
   };
   runNextBatch();
 };
@@ -254,6 +291,8 @@ hterm.FindBar.prototype.findInRow_ = function(row) {
   if (this.searchText_ == '') {
     return;
   }
+  const prevResult = this.results_[row];
+
   const rowText = this.terminal_.getRowText(row).toLowerCase();
   const rowResult = [];
 
@@ -266,6 +305,20 @@ hterm.FindBar.prototype.findInRow_ = function(row) {
   }
   if (rowResult.length && !this.results_[row]) {
     this.results_[row] = {findRow: null, rowResult};
+    if (this.resultCount_ === 0) {
+      this.startMatchCountAtRow_(row);
+    }
+  }
+
+  // Update matchCount parameters.
+  let diff = rowResult.length;
+  if (prevResult) {
+    diff -= prevResult.rowResult.length;
+  }
+
+  this.resultCount_ += diff;
+  if (row < this.selectedRow_) {
+    this.indexOfSelectedResult_ += diff;
   }
 };
 
@@ -367,6 +420,8 @@ hterm.FindBar.prototype.redraw_ = function() {
     this.resultScreen_.appendChild(newRow);
     this.visibleRows_.push(newRow);
   }
+
+  this.setSelectedResultHighlight_();
 };
 
 /**
@@ -430,5 +485,66 @@ hterm.FindBar.prototype.runBatchCallbackForTest_ = function(batchNum) {
   if (callback) {
     callback();
     delete this.batchCallbacksForTest_[batchNum];
+  }
+};
+
+
+/**
+ * Update the matchCount for findbar.
+ */
+hterm.FindBar.prototype.setMatchCount_ = function() {
+  // Reset the matchCount if no results are present.
+  if (this.resultCount_ === 0) {
+    this.selectedRow_ = 0;
+    this.selectedIndexInRow_ = 0;
+    this.indexOfSelectedResult_ = 0;
+  }
+  // Update the matchCount.
+  this.matchCount_.textContent =
+      `${this.indexOfSelectedResult_}/${this.resultCount_}`;
+  this.setSelectedResultHighlight_();
+};
+
+/**
+ * Starts the matchCount at particular row.
+ *
+ * @param {number} row
+ */
+hterm.FindBar.prototype.startMatchCountAtRow_ = function(row) {
+  this.selectedRow_ = row;
+  this.selectedIndexInRow_ = 0;
+  this.indexOfSelectedResult_ = 1;
+  this.scrollToResult_();
+};
+
+/**
+ * Scroll the terminal up/down depending upon the row of selected result.
+ */
+hterm.FindBar.prototype.scrollToResult_ = function() {
+  const topRowIndex = this.scrollPort_.getTopRowIndex();
+  const bottomRowIndex = this.scrollPort_.getBottomRowIndex(topRowIndex);
+
+  if (this.selectedRow_ < topRowIndex || this.selectedRow_ > bottomRowIndex) {
+    this.scrollPort_.scrollRowToMiddle(this.selectedRow_);
+  }
+};
+
+ /**
+  * Sets CSS to highlight selected result.
+  */
+ hterm.FindBar.prototype.setSelectedResultHighlight_ = function() {
+  // Remove selected result.
+  if (this.selectedResult_) {
+    this.selectedResult_.classList.remove('selected');
+    this.selectedResult_ = null;
+  }
+
+  // Select new instance of result.
+  if (this.resultCount_) {
+    this.selectedResult_ = this.results_[this.selectedRow_]
+        .rowResult[this.selectedIndexInRow_].wrapper;
+    if (this.selectedResult_) {
+      this.selectedResult_.classList.add('selected');
+    }
   }
 };
