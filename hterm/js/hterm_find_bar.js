@@ -144,6 +144,14 @@ hterm.FindBar = function(terminal) {
 
   /** @private {?Element} */
   this.selectedResult_ = null;
+
+  /**
+   * Sorted list of matching row numbers.
+   *
+   * @private {!Array<number>}
+   * @const
+   */
+  this.matchingRowsSorted_ = [];
 };
 
 /** @typedef {{findRow: ?Element, rowResult: !Array<!hterm.FindBar.Result>}} */
@@ -189,6 +197,8 @@ hterm.FindBar.prototype.decorate = function(document) {
   this.input_.addEventListener('keypress', el(this.onKeyPressed_));
   this.input_.addEventListener('textInput', el(this.onInputText_));
   this.closeButton_.addEventListener('click', el(this.close));
+  this.upArrow_.addEventListener('click', el(this.onPrevious_));
+  this.downArrow_.addEventListener('click', el(this.onNext_));
 
   document.body.appendChild(this.findBar_);
 
@@ -268,7 +278,11 @@ hterm.FindBar.prototype.syncResults_ = function() {
   const runNextBatch = () => {
     const batchEnd = Math.min(this.batchRow_ + this.batchSize, rowCount);
     while (this.batchRow_ < batchEnd) {
-      this.findInRow_(this.batchRow_++);
+      // Matching rows are pushed in order of searching to keep list sorted.
+      if (this.findInRow_(this.batchRow_)) {
+        this.matchingRowsSorted_.push(this.batchRow_);
+      }
+      this.batchRow_++;
     }
     if (this.batchRow_ < rowCount) {
       this.pendingFind_ = setTimeout(runNextBatch);
@@ -286,10 +300,11 @@ hterm.FindBar.prototype.syncResults_ = function() {
  * TODO(crbug.com/209178): Add support for overflowed rows.
  *
  * @param {number} row
+ * @return {boolean}
  */
 hterm.FindBar.prototype.findInRow_ = function(row) {
   if (this.searchText_ == '') {
-    return;
+    return false;
   }
   const prevResult = this.results_[row];
 
@@ -310,7 +325,7 @@ hterm.FindBar.prototype.findInRow_ = function(row) {
     }
   }
 
-  // Update matchCount parameters.
+  // Update the matchCount.
   let diff = rowResult.length;
   if (prevResult) {
     diff -= prevResult.rowResult.length;
@@ -320,6 +335,8 @@ hterm.FindBar.prototype.findInRow_ = function(row) {
   if (row < this.selectedRow_) {
     this.indexOfSelectedResult_ += diff;
   }
+
+  return !!this.results_[row];
 };
 
 /**
@@ -353,6 +370,17 @@ hterm.FindBar.prototype.onInputText_ = function(event) {
 hterm.FindBar.prototype.onKeyDown_ = function(event) {
   if (event.key == 'Escape') {
     this.close();
+  }
+  if (event.key == 'Enter') {
+    this.onNext_();
+  }
+  if (event.ctrlKey && event.key == 'g') {
+    this.onNext_();
+    event.preventDefault();
+  }
+  if (event.ctrlKey && event.key == 'f') {
+    this.onPrevious_();
+    event.preventDefault();
   }
   // Stop Ctrl+F inside hterm find input opening browser find.
   if (event.ctrlKey && event.key == 'f') {
@@ -490,7 +518,7 @@ hterm.FindBar.prototype.runBatchCallbackForTest_ = function(batchNum) {
 
 
 /**
- * Update the matchCount for findbar.
+ * Update the matchCount for findbar and enable/disable buttons on reset.
  */
 hterm.FindBar.prototype.setMatchCount_ = function() {
   // Reset the matchCount if no results are present.
@@ -498,11 +526,144 @@ hterm.FindBar.prototype.setMatchCount_ = function() {
     this.selectedRow_ = 0;
     this.selectedIndexInRow_ = 0;
     this.indexOfSelectedResult_ = 0;
+    this.upArrow_.classList.remove('enabled');
+    this.downArrow_.classList.remove('enabled');
   }
   // Update the matchCount.
   this.matchCount_.textContent =
       `${this.indexOfSelectedResult_}/${this.resultCount_}`;
   this.setSelectedResultHighlight_();
+};
+
+/**
+ * Returns the largest index of arr with value <= arr[index], or -1.
+ *
+ * @param {!Array<number>} arr Array to be searched
+ * @param {number} value
+ * @return {number}
+ */
+hterm.FindBar.indexOf = function(arr, value) {
+  let index = -1;
+  let low = 0;
+  let high = arr.length - 1;
+  while (low <= high) {
+    const mid = Math.floor((low + high) / 2);
+    if (arr[mid] <= value) {
+      index = mid;
+      low = mid + 1;
+    } else {
+      high = mid - 1;
+    }
+  }
+  return index;
+};
+
+/**
+ * Select the next match.
+ */
+hterm.FindBar.prototype.onNext_ = function() {
+  if (!this.downArrow_.classList.contains('enabled')) {
+    return;
+  }
+  const selectedRow = this.results_[this.selectedRow_];
+  if (selectedRow && this.selectedIndex_ < selectedRow.rowResult.length - 1) {
+    this.selectedIndex_ += 1;
+    this.indexOfSelectedResult_ += 1;
+  } else {
+    // Store all rows in sorted manner which are visble and
+    // have atleast one result.
+    const topRowIndex = this.scrollPort_.getTopRowIndex();
+    const bottomRowIndex = this.scrollPort_.getBottomRowIndex(topRowIndex);
+    const visibleHaveRows = [];
+    for (let row = topRowIndex; row <= bottomRowIndex; row++) {
+      if (this.results_[row]) {
+        visibleHaveRows.push(row);
+      }
+    }
+    // Binary search on visible screen for next result.
+    let rowIndex = hterm.FindBar.indexOf(visibleHaveRows, this.selectedRow_);
+    if (rowIndex == visibleHaveRows.length - 1) {
+      if (!this.matchingRowsSorted_.length) {
+        this.selectedRow_ = visibleHaveRows[0];
+        this.indexOfSelectedResult_ = 1;
+      } else {
+        // Binary search on all rows which have been searched.
+        rowIndex = hterm.FindBar.indexOf(this.matchingRowsSorted_,
+            this.selectedRow_);
+        if (rowIndex == this.matchingRowsSorted_.length - 1) {
+          this.selectedRow_ = this.matchingRowsSorted_[0];
+          this.indexOfSelectedResult_ = 1;
+        } else {
+          this.selectedRow_ = this.matchingRowsSorted_[rowIndex + 1];
+          this.indexOfSelectedResult_ += 1;
+        }
+      }
+    } else {
+      this.selectedRow_ = visibleHaveRows[rowIndex + 1];
+      this.indexOfSelectedResult_ += 1;
+    }
+    this.selectedIndex_ = 0;
+  }
+  this.setMatchCount_();
+  this.scrollToResult_();
+};
+
+/**
+ * Select the previous match.
+ */
+hterm.FindBar.prototype.onPrevious_ = function() {
+  if (!this.upArrow_.classList.contains('enabled')) {
+    return;
+  }
+  if (this.selectedIndex_ > 0) {
+    this.selectedIndex_ -= 1;
+    this.indexOfSelectedResult_ -= 1;
+  } else {
+    // Store all rows in sorted manner which are visble and
+    // have atleast one result.
+    const topRowIndex = this.scrollPort_.getTopRowIndex();
+    const bottomRowIndex = this.scrollPort_.getBottomRowIndex(topRowIndex);
+    const visibleHaveRows = [];
+    for (let row = topRowIndex; row <= bottomRowIndex; row++) {
+      if (this.results_[row]) {
+        visibleHaveRows.push(row);
+      }
+    }
+
+    // Binary search on visible screen for next result.
+    let rowIndex = hterm.FindBar.indexOf(visibleHaveRows, this.selectedRow_);
+    if (rowIndex != -1 && visibleHaveRows[rowIndex] == this.selectedRow_) {
+      rowIndex--;
+    }
+    if (rowIndex == -1) {
+      if (!this.matchingRowsSorted_.length) {
+        this.selectedRow_ = visibleHaveRows[visibleHaveRows.length - 1];
+        this.indexOfSelectedResult_ = this.resultCount_;
+      } else {
+        // Binary search on all rows which have been searched.
+        let rowIndex = hterm.FindBar.indexOf(this.matchingRowsSorted_,
+            this.selectedRow_);
+        if (rowIndex != -1 &&
+            this.matchingRowsSorted_[rowIndex] == this.selectedRow_) {
+          rowIndex--;
+        }
+        if (rowIndex == -1) {
+          this.selectedRow_ =
+              this.matchingRowsSorted_[this.matchingRowsSorted_.length - 1];
+          this.indexOfSelectedResult_ = this.resultCount_;
+        } else {
+          this.selectedRow_ = this.matchingRowsSorted_[rowIndex];
+          this.indexOfSelectedResult_ -= 1;
+        }
+      }
+    } else {
+      this.selectedRow_ = visibleHaveRows[rowIndex];
+      this.indexOfSelectedResult_ -= 1;
+    }
+    this.selectedIndex_ = this.results_[this.selectedRow_].rowResult.length - 1;
+  }
+  this.setMatchCount_();
+  this.scrollToResult_();
 };
 
 /**
@@ -514,6 +675,8 @@ hterm.FindBar.prototype.startMatchCountAtRow_ = function(row) {
   this.selectedRow_ = row;
   this.selectedIndexInRow_ = 0;
   this.indexOfSelectedResult_ = 1;
+  this.upArrow_.classList.add('enabled');
+  this.downArrow_.classList.add('enabled');
   this.scrollToResult_();
 };
 
