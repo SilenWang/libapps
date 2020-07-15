@@ -72,7 +72,7 @@ const classes = (ele) => Array.from(ele.classList.values());
 it('findbar-visible', function() {
   // Find bar should be non-null, closed by default and not visible.
   assert(this.findBarDiv);
-  assert.isFalse(this.findBarDiv.classList.contains('enabled'));
+  assert.notInclude(classes(this.findBarDiv), 'enabled');
   assert.isAtMost(this.findBarDiv.getBoundingClientRect().bottom, 0);
 
   this.findBar.display();
@@ -136,18 +136,37 @@ const extractIndexes = (results) => {
 /**
  * Test findInRow.
  */
-it('finds-matches-in-a-row', function() {
+it('finds-matches-in-a-row-and-updates-count', function() {
   this.terminal.io.println('Findbar Findbar Findbar');
-  this.terminal.io.println('No matches in this row.');
+  for (let i = 0; i < 10; i++) {
+    this.terminal.io.println('No matches in this row.');
+  }
+  this.terminal.io.println('Findbar Findbar Findbar');
   this.findBar.searchText_ = 'findbar';
 
-  // Rows with matches should be added to results.
-  this.findBar.findInRow_(0);
-  assert.deepEqual(extractIndexes(this.findBar.results_), {0: [0, 8, 16]});
+  this.scrollPort.scrollRowToTop(0);
+  // Rows with matches should be added to results and scroll to
+  // first result at middle of screen.
+  this.findBar.findInRow_(11);
+  assert.deepEqual(extractIndexes(this.findBar.results_), {11: [0, 8, 16]});
+  assert.equal(this.findBar.resultCount_, 3);
+  assert.equal(this.scrollPort.getTopRowIndex(), 9);
+  assert.equal(this.findBar.selectedResult_, 1);
 
   // Rows with no matches should not be added to results.
   this.findBar.findInRow_(1);
-  assert.deepEqual(extractIndexes(this.findBar.results_), {0: [0, 8, 16]});
+  assert.deepEqual(extractIndexes(this.findBar.results_), {11: [0, 8, 16]});
+  assert.equal(this.findBar.resultCount_, 3);
+  assert.equal(this.scrollPort.getTopRowIndex(), 9);
+  assert.equal(this.findBar.selectedResult_, 1);
+
+  // Rows above selected result with matches should be added to results.
+  this.findBar.findInRow_(0);
+  assert.deepEqual(extractIndexes(this.findBar.results_), {11: [0, 8, 16],
+      0: [0, 8, 16]});
+  assert.equal(this.findBar.resultCount_, 6);
+  assert.equal(this.scrollPort.getTopRowIndex(), 9);
+  assert.equal(this.findBar.selectedResult_, 4);
 });
 
 /**
@@ -198,4 +217,53 @@ it('clears-results-and-restarts-when-input-changes', function(done) {
   setInputElementValue('fInDbAr', this.inputElement);
 });
 
+const mathFloor = (obj) => {
+  return Object.fromEntries(Object.entries(obj).map(
+    ([k, v]) => [k, Math.floor(v)]));
+};
+
+/**
+ * Test redraw.
+ */
+it('draws-results-on-screen-and-first-result-is-selected', function() {
+  this.terminal.io.println('Findbar is here.');
+  this.terminal.io.println('Here is the findbar.');
+
+  this.findBar.searchText_ = 'findbar';
+  this.findBar.batchRow_ = -1;
+  this.findBar.redraw_();
+
+  const wrapper1 = this.findBar.results_[0].rowResult[0].wrapper;
+  // First result should be selected.
+  assert.include(classes(wrapper1), 'selected');
+
+  // Wrapper should be on top of matching text.
+  const range = document.createRange();
+  this.terminal.screen_.setRange_(this.terminal.getRowNode(0), 0, 8, range);
+  assert.deepEqual(mathFloor(range.getBoundingClientRect()),
+      mathFloor(wrapper1.getBoundingClientRect()));
+
+  // Wrapper should be on top of matching text.
+  this.terminal.screen_.setRange_(this.terminal.getRowNode(1), 12, 20, range);
+  assert.deepEqual(mathFloor(range.getBoundingClientRect()),
+      mathFloor(wrapper1.getBoundingClientRect()));
+});
+
+/**
+ * Test findbar counter.
+ */
+it('changes-count-of-results', function(done) {
+  for (let i = 0; i < 6; i++) {
+    this.terminal.io.println('Findbar Findbar Findbar');
+  }
+
+  this.findBar.setBatchCallbackForTest(0, () => {
+    assert.equal(this.findBar.counter_.textContent, '13/18');
+    done();
+  });
+
+  this.findBar.display();
+  this.findBar.batchSize = 2;
+  setInputElementValue('fInDbAr', this.inputElement);
+});
 });
