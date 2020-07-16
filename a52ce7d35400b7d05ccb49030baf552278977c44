@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2968188_84a27ded",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-16T04:00:10Z",
+      "side": 1,
+      "message": "put this back to what it was:\n\n   * Timeout ID of pending find batch to run.\n   * Null indicates no search in progress.",
+      "revId": "a52ce7d35400b7d05ccb49030baf552278977c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fd867c0_50bc4d07",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-16T04:00:10Z",
+      "side": 1,
+      "message": "I don\u0027t like the updateInRow_ function.\n\nCan we make this just call findInRow_, and then after the current batch is complete, if we detect that we have touched the screen, then we can schedule a redraw:\n\n    // Schedule redraw if this batch might change the visible screen.\n    const topRowIndex \u003d this.scrollPort_.getTopRowIndex();\n    const bottomRowIndex \u003d this.scrollPort_.getBottomRowIndex(topRowIndex);\n    if (row \u003c\u003d bottomRowIndex \u0026\u0026 batchEnd \u003e topRowIndex {\n      this.scheduleRedraw_();\n    }\n\n    while (row \u003c batchEnd) {\n      this.findInRow_(row++);\n    }",
+      "revId": "a52ce7d35400b7d05ccb49030baf552278977c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

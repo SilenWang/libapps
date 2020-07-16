@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "6c4db3d0_314ee26d",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-16T04:00:10Z",
+      "side": 1,
+      "message": "You changed the description on pendingFind_.  Update this description.",
+      "parentUuid": "dc9f3744_497bde2c",
+      "revId": "95868348e8d27f000b1e8bc50a739c607cb32dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4ab9482_7f79e602",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 6
@@ -163,6 +181,24 @@
       "revId": "95868348e8d27f000b1e8bc50a739c607cb32dce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cf74c3c_41543b29",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-16T04:00:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6a14af35_70f4e909",
+      "revId": "95868348e8d27f000b1e8bc50a739c607cb32dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
