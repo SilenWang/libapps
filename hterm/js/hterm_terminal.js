@@ -488,6 +488,10 @@ hterm.Terminal.prototype.setProfile = function(
       terminal.findBar.setFindResultColor(v);
     },
 
+    'find-select-result-color': function(v) {
+      terminal.findBar.setFindSelectResultColor(v);
+    },
+
     'font-family': function(v) {
       terminal.syncFontFamily();
     },
