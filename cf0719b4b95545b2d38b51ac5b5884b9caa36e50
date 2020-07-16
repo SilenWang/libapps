@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1816eafe_aa1914b7",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-16T01:46:26Z",
+      "side": 1,
+      "message": "onScrollObserver_ could be a good name?  Definitely keep the binding in the ctor.\n\n  this.onScrollObserver_ \u003d this.onScroll_.bind(this);\n\nActually, this.onScroll_ is doing so little you should just inline it here.\n\n\n\n  /**\n   * Listens for scroll events and redraws results.\n   *\n   * @private {function()}\n   */\n  this.onScroll_ \u003d this.scheduleRedraw_.bind(this);",
+      "parentUuid": "ce9bfb1e_f00e6dca",
+      "revId": "cf0719b4b95545b2d38b51ac5b5884b9caa36e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5529a708_5e0bccd6",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 2

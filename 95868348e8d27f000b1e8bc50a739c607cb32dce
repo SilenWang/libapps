@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f488044_94469ce6",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-16T01:46:26Z",
+      "side": 1,
+      "message": "I think a better name is pendingRedraw_\n\n  /**\n   * Timeout ID of pending redraw.\n   * Null indicates no redraw is scheduled.\n   *\n   * @private {?number}\n   */\n  this.pendingRedraw_ \u003d null;",
+      "revId": "95868348e8d27f000b1e8bc50a739c607cb32dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4ab9482_7f79e602",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-16T01:46:26Z",
+      "side": 1,
+      "message": "this.scollPort_.subscribe(\u0027scroll\u0027, this.onScroll_);",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 58
+      },
+      "revId": "95868348e8d27f000b1e8bc50a739c607cb32dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3adbe90_7897bf57",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-16T01:46:26Z",
+      "side": 1,
+      "message": "this.scrollPort_.unsubscribe(\u0027scroll\u0027, this.onScroll_);",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 0
+      },
+      "revId": "95868348e8d27f000b1e8bc50a739c607cb32dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62f4c85c_342582bd",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-16T01:46:26Z",
+      "side": 1,
+      "message": "Does resultScreen_ ever get its children cleared?",
+      "revId": "95868348e8d27f000b1e8bc50a739c607cb32dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86e7bb85_73e76c2e",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-16T01:46:26Z",
+      "side": 1,
+      "message": "scheduleRedraw_",
+      "range": {
+        "startLine": 423,
+        "startChar": 24,
+        "endLine": 423,
+        "endChar": 50
+      },
+      "revId": "95868348e8d27f000b1e8bc50a739c607cb32dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "271f176b_b75a7120",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-16T01:46:26Z",
+      "side": 1,
+      "message": "optional:\n\n const extractIndexes \u003d (results) \u003d\u003e {\n   return Object.fromEntries(Object.entries(results).map(\n       ([rowNum, v]) \u003d\u003e [rowNum, v.rowResult.map(row \u003d\u003e row.index)]))\n };",
+      "revId": "95868348e8d27f000b1e8bc50a739c607cb32dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
