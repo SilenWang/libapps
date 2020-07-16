@@ -324,6 +324,20 @@ hterm.FindBar.prototype.setFindResultColor = function(color) {
 };
 
 /**
+ * Set the background color to highlight find selected result.
+ *
+ * @param {string=} color The color to set.  If not defined, we reset to the
+ *     saved user preference.
+ */
+hterm.FindBar.prototype.setFindSelectResultColor = function(color) {
+  if (color === undefined) {
+    color = this.terminal_.getPrefs().getString('find-select-result-color');
+  }
+
+  this.terminal_.setCssVar('find-select-result-color', color);
+};
+
+/**
  * Register a callback to be run after the specified batch (1-based).
  * Use batchNum 0 to set a callback to be run when search stops.
  * Used for testing.
