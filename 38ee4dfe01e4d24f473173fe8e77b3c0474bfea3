@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9be07920_592b5dce",
+        "filename": "hterm/html/find_bar.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-17T04:48:44Z",
+      "side": 1,
+      "message": "do you need !important",
+      "revId": "38ee4dfe01e4d24f473173fe8e77b3c0474bfea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca521f5c_e47ef5dd",
+        "filename": "hterm/html/find_bar.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-17T04:48:44Z",
+      "side": 1,
+      "message": "chromium doesn\u0027t put space around the \u0027/\u0027",
+      "range": {
+        "startLine": 72,
+        "startChar": 33,
+        "endLine": 72,
+        "endChar": 48
+      },
+      "revId": "38ee4dfe01e4d24f473173fe8e77b3c0474bfea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47777f4c_3a4c8ae2",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-17T04:48:44Z",
+      "side": 1,
+      "message": "I don\u0027t see anything calling this function.\n\nI\u0027m also don\u0027t see much happening in syncCounter_ (update text, change a class on 2 elements) that warrants making this async and coallescing calls to it",
+      "revId": "38ee4dfe01e4d24f473173fe8e77b3c0474bfea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bb341b3_85a8b14d",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-17T04:48:44Z",
+      "side": 1,
+      "message": "Does this function get called from more than 1 place?  If it is only in 1 place, I will inline this code there.\n\nOtherwise, use plural form since you are restting more than 1 thing: \u0027resetCounters_\u0027",
+      "revId": "38ee4dfe01e4d24f473173fe8e77b3c0474bfea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aa3ec84_ac12b5eb",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-17T04:48:44Z",
+      "side": 1,
+      "message": "chromium search seems to scroll the selected row to the middle.  You could add a new function to scrollport to support this.\n\n if (this.selectedRow_ \u003c topRowIndex || this.selectedRow_ \u003e bottomRowIndex) {\n  this.scrollPort_.scrollRowToMidle(this.selectedRow_);\n }",
+      "revId": "38ee4dfe01e4d24f473173fe8e77b3c0474bfea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7d9f74e_bd088841",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-17T04:48:44Z",
+      "side": 1,
+      "message": "I wouldn\u0027t use the word \u0027draw\u0027.  This isn\u0027t really adding dom elements.  What about \u0027setSelectedResultHighlight\u0027\n\n /**\n  * Sets CSS to highlight selected result.\n  */\n hterm.FindBar.prototype.setSelectedResultHighlight \u003d function() {",
+      "range": {
+        "startLine": 555,
+        "startChar": 0,
+        "endLine": 558,
+        "endChar": 56
+      },
+      "revId": "38ee4dfe01e4d24f473173fe8e77b3c0474bfea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
