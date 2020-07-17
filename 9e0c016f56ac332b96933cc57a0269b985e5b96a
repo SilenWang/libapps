@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f8ebb4b2_f8520283",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-17T02:19:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d30c4392_b796589a",
+      "range": {
+        "startLine": 452,
+        "startChar": 3,
+        "endLine": 452,
+        "endChar": 27
+      },
+      "revId": "9e0c016f56ac332b96933cc57a0269b985e5b96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22f5c1ec_451b001b",
         "filename": "hterm/js/hterm_preference_manager.js",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "9e0c016f56ac332b96933cc57a0269b985e5b96a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2edfab29_54a0b0ae",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-17T02:19:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22f5c1ec_451b001b",
+      "range": {
+        "startLine": 456,
+        "startChar": 5,
+        "endLine": 456,
+        "endChar": 60
+      },
+      "revId": "9e0c016f56ac332b96933cc57a0269b985e5b96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d78212f9_41986b98",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-17T02:19:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74d3e41d_69177731",
+      "range": {
+        "startLine": 440,
+        "startChar": 2,
+        "endLine": 440,
+        "endChar": 42
+      },
+      "revId": "9e0c016f56ac332b96933cc57a0269b985e5b96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97a1c55e_4bb59dd1",
         "filename": "nassh/_locales/en/messages.json",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "e0047e39_61ad338f",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-17T02:19:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97a1c55e_4bb59dd1",
+      "range": {
+        "startLine": 442,
+        "startChar": 14,
+        "endLine": 442,
+        "endChar": 50
+      },
+      "revId": "9e0c016f56ac332b96933cc57a0269b985e5b96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eccb97e8_1e5b8333",
         "filename": "nassh/_locales/en/messages.json",
         "patchSetId": 3
@@ -114,6 +210,30 @@
       "revId": "9e0c016f56ac332b96933cc57a0269b985e5b96a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84ec8e8d_cabb565a",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-17T02:19:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eccb97e8_1e5b8333",
+      "range": {
+        "startLine": 760,
+        "startChar": 2,
+        "endLine": 760,
+        "endChar": 37
+      },
+      "revId": "9e0c016f56ac332b96933cc57a0269b985e5b96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
