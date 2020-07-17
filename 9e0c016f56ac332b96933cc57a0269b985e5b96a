@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "c266c7db_ae0d49b4",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-17T02:38:49Z",
+      "side": 1,
+      "message": "Use the exact text I gave",
+      "parentUuid": "2edfab29_54a0b0ae",
+      "range": {
+        "startLine": 456,
+        "startChar": 5,
+        "endLine": 456,
+        "endChar": 60
+      },
+      "revId": "9e0c016f56ac332b96933cc57a0269b985e5b96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74d3e41d_69177731",
         "filename": "nassh/_locales/en/messages.json",
         "patchSetId": 3
