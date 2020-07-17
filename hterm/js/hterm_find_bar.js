@@ -73,6 +73,14 @@ hterm.FindBar = function(terminal) {
   this.pendingRedraw_ = null;
 
   /**
+   * Timeout ID of pending counter process.
+   * Null indicates no counter in progress.
+   *
+   * @private {?number}
+   */
+  this.pendingCounter_ = null;
+
+  /**
    * Lower case of find input field.
    *
    * @private {string}
@@ -132,6 +140,13 @@ hterm.FindBar = function(terminal) {
    */
   this.selectedIndex_ = 0;
 
+  /**
+   * Keep track of changes in position of selected result.
+   *
+   * @private {number}
+   */
+  this.changeSelectedResult_ = 0;
+
   /** @private {number} */
   this.resultCount_ = 0;
 
@@ -182,6 +197,8 @@ hterm.FindBar.prototype.decorate = function(document) {
   this.input_.addEventListener('keypress', el(this.onKeyPressed_));
   this.input_.addEventListener('textInput', el(this.onInputText_));
   this.closeButton_.addEventListener('click', el(this.close));
+  this.upArrow_.addEventListener('click', el(this.onPrevious_));
+  this.downArrow_.addEventListener('click', el(this.onNext_));
 
   document.body.appendChild(this.findBar_);
 
@@ -347,6 +364,9 @@ hterm.FindBar.prototype.onKeyDown_ = function(event) {
   if (event.key == 'Escape') {
     this.close();
   }
+  if (event.key == 'Enter') {
+    this.onNext_();
+  }
   // Stop Ctrl+F inside hterm find input opening browser find.
   if (event.ctrlKey && event.key == 'f') {
     event.preventDefault();
@@ -370,7 +390,7 @@ hterm.FindBar.prototype.setFindResultColor = function(color) {
 };
 
 /**
- * Set the background color to highlight find selected result.
+ * Set the background color to highlight the selected find result.
  *
  * @param {string=} color The color to set.  If not defined, we reset to the
  *     saved user preference.
@@ -483,7 +503,7 @@ hterm.FindBar.prototype.runBatchCallbackForTest_ = function(batchNum) {
 
 
 /**
- * Update the counter for findbar.
+ * Update the counter for findbar and enable/disable buttons.
  */
 hterm.FindBar.prototype.setCounter_ = function() {
   // Reset the counter if no results are present.
@@ -492,9 +512,101 @@ hterm.FindBar.prototype.setCounter_ = function() {
     this.selectedIndex_ = 0;
     this.selectedResult_ = 0;
   }
+
+  // Enable/disable buttons.
+  if (this.selectedResult_ > 1 && !this.upArrowEnabled_) {
+    this.upArrowEnabled_ = true;
+    this.upArrow_.classList.add('enabled');
+  }
+  if (this.selectedResult_ <= 1 && this.upArrowEnabled_) {
+    this.upArrowEnabled_ = false;
+    this.upArrow_.classList.remove('enabled');
+  }
+  if (this.selectedResult_ != this.resultCount_ && !this.downArrowEnabled_) {
+    this.downArrowEnabled_ = true;
+    this.downArrow_.classList.add('enabled');
+  }
+  if (this.selectedResult_ == this.resultCount_ && this.downArrowEnabled_) {
+    this.downArrowEnabled_ = false;
+    this.downArrow_.classList.remove('enabled');
+  }
+
   // Update the counter.
   this.counter_.textContent = `${this.selectedResult_}/${this.resultCount_}`;
   this.setSelectedResultHighlight_();
+};
+
+/**
+ * Synchronizes counters.
+ */
+hterm.FindBar.prototype.syncCounter_ = function() {
+  if (!this.changeSelectedResult_) {
+    return;
+  }
+  // Make sure position of selected results stay within limits.
+  let newSelectedResult = this.selectedResult_ + this.changeSelectedResult_;
+  newSelectedResult = Math.min(Math.max(newSelectedResult, 1),
+      this.resultCount_);
+
+  this.changeSelectedResult_ = newSelectedResult - this.selectedResult_;
+  this.selectedResult_ = newSelectedResult;
+
+  const rowIndexes = Object.keys(this.results_);
+  let rowNum = rowIndexes.indexOf(this.selectedRow_.toString());
+  this.selectedIndex_ += this.changeSelectedResult_;
+  this.changeSelectedResult_ = 0;
+
+  // Move forward within the row if not possible go to next row.
+  while (this.selectedIndex_
+      >= this.results_[parseInt(rowIndexes[rowNum], 10)].rowResult.length) {
+    this.selectedIndex_ -=
+        this.results_[parseInt(rowIndexes[rowNum++], 10)].rowResult.length;
+  }
+  // Move backward within the row if not possible go to previous row.
+  while (this.selectedIndex_ < 0) {
+    this.selectedIndex_ +=
+        this.results_[parseInt(rowIndexes[--rowNum], 10)].rowResult.length;
+  }
+  this.selectedRow_ = parseInt(rowIndexes[rowNum], 10);
+  this.scrollToResult_();
+  this.setCounter_();
+};
+
+/**
+ * Synchronize the counter.
+ * The sync will happen asynchronously, soon after the call stack winds down.
+ * Multiple calls will be coalesced into a single sync.
+ */
+hterm.FindBar.prototype.scheduleSyncCounter_ = function() {
+  if (this.pendingCounter_) {
+    return;
+  }
+  this.pendingCounter_ = setTimeout(() => {
+    this.syncCounter_();
+    delete this.pendingCounter_;
+  });
+};
+
+/**
+ * Next instance of result is selected if available.
+ */
+hterm.FindBar.prototype.onNext_ = function() {
+  if (!this.downArrowEnabled_) {
+    return;
+  }
+  this.changeSelectedResult_ += 1;
+  this.scheduleSyncCounter_();
+};
+
+/**
+ * Previous instance of result is selected if available.
+ */
+hterm.FindBar.prototype.onPrevious_ = function() {
+  if (!this.upArrowEnabled_) {
+    return;
+  }
+  this.changeSelectedResult_ -= 1;
+  this.scheduleSyncCounter_();
 };
 
 /**
