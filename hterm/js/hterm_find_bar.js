@@ -140,6 +140,13 @@ hterm.FindBar = function(terminal) {
    */
   this.selectedIndex_ = 0;
 
+  /**
+   * Keep track of changes in position of selected result.
+   *
+   * @private {number}
+   */
+  this.changeSelectedResult_ = 0;
+
   /** @private {number} */
   this.resultCount_ = 0;
 
@@ -193,6 +200,8 @@ hterm.FindBar.prototype.decorate = function(document) {
   this.input_.addEventListener('keypress', el(this.onKeyPressed_));
   this.input_.addEventListener('textInput', el(this.onInputText_));
   this.closeButton_.addEventListener('click', el(this.close));
+  this.upArrow_.addEventListener('click', el(this.onPrevious_));
+  this.downArrow_.addEventListener('click', el(this.onNext_));
 
   document.body.appendChild(this.findBar_);
 
@@ -355,6 +364,9 @@ hterm.FindBar.prototype.onKeyDown_ = function(event) {
   if (event.key == 'Escape') {
     this.close();
   }
+  if (event.key == 'Enter') {
+    this.onNext_();
+  }
   // Stop Ctrl+F inside hterm find input opening browser find.
   if (event.ctrlKey && event.key == 'f') {
     event.preventDefault();
@@ -378,7 +390,7 @@ hterm.FindBar.prototype.setFindResultColor = function(color) {
 };
 
 /**
- * Set the background color to highlight find selected result.
+ * Set the background color to highlight the selected find result.
  *
  * @param {string=} color The color to set.  If not defined, we reset to the
  *     saved user preference.
@@ -505,16 +517,85 @@ hterm.FindBar.prototype.scheduleSyncCounter_ = function() {
 };
 
 /**
- * Synchronize the counter for findbar.
+ * Synchronize the counter for findbar and enable/disable the buttons.
  */
 hterm.FindBar.prototype.syncCounter_ = function() {
   if (!this.resultCount_) {
     this.resetCounters_();
     return;
   }
+  // Some events want to change position of selected result.
+  if (this.changeSelectedResult_) {
+    // Make sure position of selected results stay within limits.
+    let newSelectedResult = this.selectedResult_ + this.changeSelectedResult_;
+    newSelectedResult = Math.min(Math.max(newSelectedResult, 1),
+        this.resultCount_);
+
+    this.changeSelectedResult_ = newSelectedResult - this.selectedResult_;
+    this.selectedResult_ = newSelectedResult;
+
+    const rowIndexes = Object.keys(this.results_);
+    let rowNum = rowIndexes.indexOf(this.selectedRow_.toString());
+    this.selectedIndex_ += this.changeSelectedResult_;
+    this.changeSelectedResult_ = 0;
+
+    // Move forward within the row if not possible go to next row.
+    while (this.selectedIndex_
+        >= this.results_[parseInt(rowIndexes[rowNum], 10)].rowResult.length) {
+      this.selectedIndex_ -=
+          this.results_[parseInt(rowIndexes[rowNum++], 10)].rowResult.length;
+    }
+    // Move backward within the row if not possible go to previous row.
+    while (this.selectedIndex_ < 0) {
+      this.selectedIndex_ +=
+          this.results_[parseInt(rowIndexes[--rowNum], 10)].rowResult.length;
+    }
+    this.selectedRow_ = parseInt(rowIndexes[rowNum], 10);
+    this.scrollToResult_();
+  }
+  // Enable/disable buttons.
+  if (this.selectedResult_ > 1 && !this.upArrowEnabled_) {
+    this.upArrowEnabled_ = true;
+    this.upArrow_.classList.add('enabled');
+  }
+  if (this.selectedResult_ <= 1 && this.upArrowEnabled_) {
+    this.upArrowEnabled_ = false;
+    this.upArrow_.classList.remove('enabled');
+  }
+  if (this.selectedResult_ != this.resultCount_ && !this.downArrowEnabled_) {
+    this.downArrowEnabled_ = true;
+    this.downArrow_.classList.add('enabled');
+  }
+  if (this.selectedResult_ == this.resultCount_ && this.downArrowEnabled_) {
+    this.downArrowEnabled_ = false;
+    this.downArrow_.classList.remove('enabled');
+  }
+
   // Update the counter.
   this.counter_.textContent = `${this.selectedResult_}/${this.resultCount_}`;
   this.setSelectedResultHighlight_();
+};
+
+/**
+ * Next instance of result is selected if available.
+ */
+hterm.FindBar.prototype.onNext_ = function() {
+  if (!this.downArrowEnabled_) {
+    return;
+  }
+  this.changeSelectedResult_ += 1;
+  this.scheduleSyncCounter_();
+};
+
+/**
+ * Previous instance of result is selected if available.
+ */
+hterm.FindBar.prototype.onPrevious_ = function() {
+  if (!this.upArrowEnabled_) {
+    return;
+  }
+  this.changeSelectedResult_ -= 1;
+  this.scheduleSyncCounter_();
 };
 
 /**
