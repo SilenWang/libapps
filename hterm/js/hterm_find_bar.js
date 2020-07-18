@@ -226,6 +226,7 @@ hterm.FindBar.prototype.display = function() {
   this.input_.focus();
 
   this.terminal_.getDocument().body.appendChild(this.resultScreen_);
+  this.isVisible = true;
 
   // Start searching for stored text in findbar.
   this.input_.dispatchEvent(new Event('input'));
@@ -243,6 +244,7 @@ hterm.FindBar.prototype.close = function() {
   this.findBar_.classList.remove('enabled');
   this.findBar_.setAttribute('aria-hidden', 'true');
   this.terminal_.focus();
+  this.isVisible = false;
 
   this.stopSearch();
   this.results_ = {};
@@ -296,8 +298,9 @@ hterm.FindBar.prototype.syncResults_ = function() {
  * TODO(crbug.com/209178): Add support for overflowed rows.
  *
  * @param {number} row
+ * @param {boolean=} updateRequired True if row have to be updated.
  */
-hterm.FindBar.prototype.findInRow_ = function(row) {
+hterm.FindBar.prototype.findInRow_ = function(row, updateRequired) {
   if (this.searchText_ == '') {
     return;
   }
@@ -313,7 +316,7 @@ hterm.FindBar.prototype.findInRow_ = function(row) {
     rowResult.push({index: i, wrapper: null});
     startIndex = i + this.searchText_.length;
   }
-  if (rowResult.length && !this.results_[row]) {
+  if (rowResult.length && (!this.results_[row] || updateRequired)) {
     this.results_[row] = {findRow: null, rowResult};
     if (this.gotFirstResult_ == false) {
       this.startCounterAtRow_(row);
@@ -329,6 +332,9 @@ hterm.FindBar.prototype.findInRow_ = function(row) {
   this.resultCount_ += diff;
   if (row < this.selectedRow_) {
     this.selectedResult_ += diff;
+  }
+  if (row == this.selectedRow_) {
+    this.selectedResult_ += this.selectedIndex_;
   }
 };
 
@@ -654,4 +660,18 @@ hterm.FindBar.prototype.scrollToResult_ = function() {
       this.wrapperSelected_.classList.add('selected');
     }
   }
+};
+
+/**
+ * Notify the changes on terminal.
+ *
+ * @param {number} row
+ */
+hterm.FindBar.prototype.notifyChange = function(row) {
+  if (!this.isVisible) {
+    return;
+  }
+  this.findInRow_(row, true);
+  this.redraw_();
+  this.syncCounter_();
 };
