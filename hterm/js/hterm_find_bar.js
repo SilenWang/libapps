@@ -147,6 +147,20 @@ hterm.FindBar = function(terminal) {
    */
   this.changeSelectedResult_ = 0;
 
+  /**
+   * Keep track of position of selected result.
+   *
+   * @private {?number}
+   */
+  this.selectedResult_ = 0;
+
+  /**
+   * False if selectedResult is undecided.
+   *
+   * @private {?number}
+   */
+  this.isSelectedResult_ = true;
+
   /** @private {number} */
   this.resultCount_ = 0;
 
@@ -223,6 +237,7 @@ hterm.FindBar.prototype.display = function() {
   this.input_.focus();
 
   this.terminal_.getDocument().body.appendChild(this.resultScreen_);
+  this.isVisible = true;
 
   // Start searching for stored text in findbar.
   this.input_.dispatchEvent(new Event('input'));
@@ -240,6 +255,7 @@ hterm.FindBar.prototype.close = function() {
   this.findBar_.classList.remove('enabled');
   this.findBar_.setAttribute('aria-hidden', 'true');
   this.terminal_.focus();
+  this.isVisible = false;
 
   this.stopSearch();
   this.results_ = {};
@@ -296,8 +312,9 @@ hterm.FindBar.prototype.syncResults_ = function() {
  * TODO(crbug.com/209178): Add support for overflowed rows.
  *
  * @param {number} row
+ * @param {boolean=} isUpdateRequired True if row have to be updated.
  */
-hterm.FindBar.prototype.findInRow_ = function(row) {
+hterm.FindBar.prototype.findInRow_ = function(row, isUpdateRequired) {
   if (this.searchText_ == '') {
     return;
   }
@@ -313,11 +330,14 @@ hterm.FindBar.prototype.findInRow_ = function(row) {
     rowResult.push({index: i, wrapper: null});
     startIndex = i + this.searchText_.length;
   }
-  if (rowResult.length && !this.results_[row]) {
+  if (rowResult.length && (!this.results_[row] || isUpdateRequired)) {
     this.results_[row] = {findRow: null, rowResult};
     if (this.resultCount_ == 0) {
       this.startCounterAtRow_(row);
     }
+  }
+  if (!rowResult.length && isUpdateRequired) {
+    delete this.results_[row];
   }
 
   // Update Counters.
@@ -325,10 +345,17 @@ hterm.FindBar.prototype.findInRow_ = function(row) {
   if (prevResult) {
     diff -= prevResult.rowResult.length;
   }
-
   this.resultCount_ += diff;
   if (row < this.selectedRow_) {
     this.selectedResult_ += diff;
+  } else if (row == this.selectedRow_) {
+    let newIndex = Math.min(this.selectedIndex_ + 1, rowResult.length) - 1;
+    this.selectedResult_ -= (this.selectedIndex_ - newIndex);
+    if (rowResult.length) {
+      this.selectedIndex_ = newIndex;
+    } else {
+      this.isSelectedResult_ = false;
+    }
   }
 };
 
@@ -511,6 +538,7 @@ hterm.FindBar.prototype.setCounter_ = function() {
     this.selectedRow_ = 0;
     this.selectedIndex_ = 0;
     this.selectedResult_ = 0;
+    this.isSelectedResult_ = true;
   }
 
   // Enable/disable buttons.
@@ -531,6 +559,14 @@ hterm.FindBar.prototype.setCounter_ = function() {
     this.downArrow_.classList.remove('enabled');
   }
 
+  // Handles the case when no results are present on the selected row.
+  // This occur due to changes in text in terminal.
+  // It displays '?' asking user if they would like to select next/previous row.
+  if (this.isSelectedResult_ == false) {
+    this.counter_.textContent = `?/${this.resultCount_}`;
+    return;
+  }
+
   // Update the counter.
   this.counter_.textContent = `${this.selectedResult_}/${this.resultCount_}`;
   this.setSelectedResultHighlight_();
@@ -542,6 +578,28 @@ hterm.FindBar.prototype.setCounter_ = function() {
 hterm.FindBar.prototype.syncCounter_ = function() {
   if (!this.changeSelectedResult_) {
     return;
+  }
+  if (this.isSelectedResult_ == false) {
+    const rowIndexes = Object.keys(this.results_);
+    if (this.selectedResult_ == 0) {
+      this.selectedRow_ = parseInt(rowIndexes[0], 10);
+      this.selectedIndex_ = 0;
+      this.selectedResult_ += 1;
+      this.changeSelectedResult_ -= 1;
+    } else {
+      let selectRow;
+      rowIndexes.forEach((rowNum) => {
+        const rowNumInt = parseInt(rowNum, 10);
+        if (rowNumInt < this.selectedRow_) {
+          selectRow = rowNumInt;
+        }
+      });
+      this.selectedRow_ = selectRow;
+      this.selectedIndex_ =
+          this.results_[this.selectedRow_].rowResult.length - 1;
+      this.changeSelectedResult_ += 1;
+    }
+    this.isSelectedResult_ = true;
   }
   // Make sure position of selected results stay within limits.
   let newSelectedResult = this.selectedResult_ + this.changeSelectedResult_;
@@ -568,8 +626,8 @@ hterm.FindBar.prototype.syncCounter_ = function() {
         this.results_[parseInt(rowIndexes[--rowNum], 10)].rowResult.length;
   }
   this.selectedRow_ = parseInt(rowIndexes[rowNum], 10);
-  this.scrollToResult_();
   this.setCounter_();
+  this.scrollToResult_();
 };
 
 /**
@@ -644,11 +702,25 @@ hterm.FindBar.prototype.scrollToResult_ = function() {
   }
 
   // Select new instance of result.
-  if (this.resultCount_) {
+  if (this.resultCount_ && this.isSelectedResult_) {
     this.wrapperSelected_ = this.results_[this.selectedRow_]
         .rowResult[this.selectedIndex_].wrapper;
     if (this.wrapperSelected_) {
       this.wrapperSelected_.classList.add('selected');
     }
   }
+};
+
+/**
+ * Notify the changes on terminal.
+ *
+ * @param {number} row
+ */
+hterm.FindBar.prototype.notifyChange = function(row) {
+  if (!this.isVisible) {
+    return;
+  }
+  this.findInRow_(row, true);
+  this.setCounter_();
+  this.redraw_();
 };
