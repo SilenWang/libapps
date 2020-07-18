@@ -139,6 +139,13 @@ hterm.FindBar = function(terminal) {
    */
   this.selectedOrdinal_ = -1;
 
+  /**
+   * False if selectedResult is undecided.
+   *
+   * @private {boolean}
+   */
+  this.isSelectedResult_ = true;
+
   /** @private {number} */
   this.resultCount_ = 0;
 
@@ -224,6 +231,7 @@ hterm.FindBar.prototype.display = function() {
   this.findBar_.removeAttribute('aria-hidden');
   this.input_.focus();
   this.resultScreen_.style.display = '';
+  this.isVisible = true;
 
   // Start searching for stored text in findbar.
   this.input_.dispatchEvent(new Event('input'));
@@ -241,6 +249,7 @@ hterm.FindBar.prototype.close = function() {
   this.findBar_.classList.remove('enabled');
   this.findBar_.setAttribute('aria-hidden', 'true');
   this.terminal_.focus();
+  this.isVisible = false;
 
   this.stopSearch();
   this.results_ = {};
@@ -302,18 +311,24 @@ hterm.FindBar.prototype.syncResults_ = function() {
  * TODO(crbug.com/209178): Add support for overflowed rows.
  *
  * @param {number} rowNum
+ * @param {boolean=} isUpdateRequired True if row have to be updated.
  * @return {boolean}
  */
-hterm.FindBar.prototype.findInRow_ = function(rowNum) {
+hterm.FindBar.prototype.findInRow_
+    = function(rowNum, isUpdateRequired = false) {
   if (!this.searchText_) {
     return false;
   }
 
-  if (this.results_[rowNum]) {
+  if (this.results_[rowNum] && !isUpdateRequired) {
     return true;
   }
 
   const rowText = this.terminal_.getRowText(rowNum).toLowerCase();
+  let diff = 0;
+  if (this.results_[rowNum]) {
+    diff -= this.results_[rowNum].rowResult.length;
+  }
   const rowResult = [];
 
   let i;
@@ -323,9 +338,8 @@ hterm.FindBar.prototype.findInRow_ = function(rowNum) {
   while ((i = rowText.indexOf(this.searchText_, startIndex)) != -1) {
     rowResult.push({index: i, highlighter: null});
     startIndex = i + this.searchText_.length;
-    matchFound = true;
   }
-
+    
   if (rowResult.length) {
     this.results_[rowNum] = {findRow: null, rowResult};
     if (this.resultCount_ === 0) {
@@ -335,11 +349,17 @@ hterm.FindBar.prototype.findInRow_ = function(rowNum) {
       this.downArrow_.classList.add('enabled');
       this.scrollToResult_();
     }
+    matchFound = true;
+  }
+  else {
+    delete this.results_[rowNum];
   }
 
-  this.resultCount_ += rowResult.length;
+  // Update the matchCount.
+  diff += rowResult.length;
+  this.resultCount_ += diff;
   if (rowNum < this.selectedRow_) {
-    this.selectedOrdinal_ += rowResult.length;
+    this.selectedOrdinal_ += diff;
   }
 
   return matchFound;
@@ -537,9 +557,14 @@ hterm.FindBar.prototype.updateCounterLabel_ = function() {
     this.upArrow_.classList.remove('enabled');
     this.downArrow_.classList.remove('enabled');
   }
-  // Update the counterLabel.
-  this.counterLabel_.textContent = hterm.msg('FIND_MATCH_COUNT',
-      [this.selectedOrdinal_ + 1, this.resultCount_]);
+   // Update the counterLabel.
+  if (!this.isSelectedResult_) {
+    this.counterLabel_.textContent = `${this.resultCount_} matches`;
+  }
+  else {
+    this.counterLabel_.textContent = hterm.msg('FIND_MATCH_COUNT',
+        [this.selectedOrdinal_ + 1, this.resultCount_]);
+  }
   this.highlightSelectedResult_();
 };
 
@@ -596,6 +621,46 @@ hterm.FindBar.prototype.canUseMatchingRowsIndex_ = function(step) {
  *     direction.
  */
 hterm.FindBar.prototype.selectNext_ = function(step) {
+  // Handles case when selected Result is undecided.
+  if (!this.isSelectedResult_) {
+    this.isSelectedResult_ = true;
+    this.selectedOrdinal_ = this.resultCount_ - 1;
+    const cursorRowIndex = this.terminal_.getCursorRow()
+        + this.scrollPort_.getTopRowIndex();
+    const cursorColumnIndex = this.terminal_.getCursorColumn();
+    const bottomRowIndex = this.terminal_.getRowCount() - 1;
+    this.selectedRow_ = -1;
+
+    for (let rowNum = cursorRowIndex; rowNum <= bottomRowIndex; rowNum++) {
+      if (this.results_[rowNum]) {
+        this.selectedOrdinal_ -= this.results_[rowNum].rowResult.length;
+      }
+    }
+    const index = this.matchingRowsIndex_;
+    let i = hterm.FindBar.indexOf(index, cursorRowIndex);
+    i = (i == -1 ? index.length - 1 : i)
+    this.selectedRow_ = index[i];
+    const selectedRow  = this.results_[this.selectedRow_].rowResult
+        .map((row) => row.index);
+    if (cursorRowIndex == this.selectedRow_) {
+      const rowIndex = hterm.FindBar.indexOf(selectedRow,
+          cursorColumnIndex);
+      this.selectedRowIndex_ = (rowIndex == -1 ? 0 : rowIndex);
+      this.selectedOrdinal_ += (this.selectedRowIndex_ + 1);
+    } else {
+      this.selectedRowIndex_ = selectedRow.length - 1;
+    }
+    if (this.selectedOrdinal_ == -1) {
+      this.selectedOrdinal_ = this.resultCount_ - 1;
+    }
+    if (step < 0)
+    {
+      this.updateCounterLabel_();
+      this.scrollToResult_();
+      return;
+    }
+  }
+
   // Increment/decrement i by step modulo len.
   const circularStep = (i, len) => (i + len + step) % len;
 
@@ -684,11 +749,35 @@ hterm.FindBar.prototype.highlightSelectedResult_ = function() {
   }
 
   // Select new instance of result.
-  if (this.resultCount_) {
+  if (this.resultCount_ && this.isSelectedResult_) {
     this.selectedResult_ = this.results_[this.selectedRow_]
         .rowResult[this.selectedRowIndex_].highlighter;
     if (this.selectedResult_) {
       this.selectedResult_.classList.add('selected');
+    }
+  }
+};
+
+/**
+ * Notify the changes on terminal.
+ *
+ * @param {number} row
+ */
+hterm.FindBar.prototype.notifyChange = function(rowNum) {
+  if (!this.isVisible) {
+    return;
+  }
+  this.isSelectedResult_ = false;
+  this.findInRow_(rowNum, true);
+  this.updateCounterLabel_();
+  this.redraw_();
+  const index = this.matchingRowsIndex_
+  while (index.length && index[index.length - 1] >= rowNum) {
+    index.pop();
+  }
+  for (; rowNum <= this.terminal_.getRowCount(); rowNum++) {
+    if (this.results_[rowNum]) {
+      index.push(rowNum);
     }
   }
 };
