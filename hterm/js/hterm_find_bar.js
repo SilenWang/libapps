@@ -120,7 +120,7 @@ hterm.FindBar = function(terminal) {
    *
    * @private {number}
    */
-  this.selectedRow_ = 0;
+  this.selectedRowNum_ = 0;
 
   /**
    * Index of selected result in its row.
@@ -131,6 +131,7 @@ hterm.FindBar = function(terminal) {
 
   /**
    * Index of selected result among all results.
+   * -1 indicates that there is no current selected result.
    *
    * @private {number}
    */
@@ -139,16 +140,26 @@ hterm.FindBar = function(terminal) {
   /** @private {number} */
   this.resultCount_ = 0;
 
-  /** @private {?Element} */
+  /**
+   * Search match which is currently selected and will have a different
+   * highlight color.
+   *
+   * @private {?Element}
+   */
   this.selectedResult_ = null;
 
   /**
    * Sorted list of matching row numbers.
    *
    * @private {!Array<number>}
-   * @const
    */
   this.matchingRowsIndex_ = [];
+
+  /**
+   * False indicates that the current selected result is invalid and its up to
+   * user which row should be selected.
+   */
+  this.selectedResultKnown_ = true;
 };
 
 /** @typedef {{findRow: ?Element, rowResult: !Array<!hterm.FindBar.Result>}} */
@@ -215,6 +226,7 @@ hterm.FindBar.prototype.display = function() {
   this.findBar_.removeAttribute('aria-hidden');
   this.input_.focus();
   this.resultScreen_.style.display = '';
+  this.isVisible = true;
 
   // Start searching for stored text in findbar.
   this.input_.dispatchEvent(new Event('input'));
@@ -232,6 +244,7 @@ hterm.FindBar.prototype.close = function() {
   this.findBar_.classList.remove('enabled');
   this.findBar_.setAttribute('aria-hidden', 'true');
   this.terminal_.focus();
+  this.isVisible = false;
 
   this.stopSearch();
   this.results_ = {};
@@ -257,6 +270,7 @@ hterm.FindBar.prototype.syncResults_ = function() {
   this.batchNum_ = 0;
   this.results_ = {};
   this.resultCount_ = 0;
+  this.matchingRowsIndex_ = [];
   this.redraw_();
   this.updateCounterLabel_();
 
@@ -292,14 +306,16 @@ hterm.FindBar.prototype.syncResults_ = function() {
  * TODO(crbug.com/209178): Add support for overflowed rows.
  *
  * @param {number} rowNum
+ * @param {boolean=} update True if row should be updated.
  * @return {boolean} True if there is a match.
  */
-hterm.FindBar.prototype.findInRow_ = function(rowNum) {
+hterm.FindBar.prototype.findInRow_ = function(rowNum, update = false) {
   if (!this.searchText_) {
     return false;
   }
 
-  if (this.results_[rowNum]) {
+  const prev = this.results_[rowNum];
+  if (prev && !update) {
     return true;
   }
 
@@ -317,17 +333,21 @@ hterm.FindBar.prototype.findInRow_ = function(rowNum) {
   if (rowResult.length) {
     this.results_[rowNum] = {findRow: null, rowResult};
     if (this.resultCount_ === 0) {
-      this.selectedRow_ = rowNum;
+      this.selectedRowNum_ = rowNum;
       this.selectedOrdinal_ = 0;
       this.upArrowButton_.classList.add('enabled');
       this.downArrowButton_.classList.add('enabled');
       this.scrollToResult_();
     }
+  } else {
+    delete this.results_[rowNum];
   }
 
-  this.resultCount_ += rowResult.length;
-  if (rowNum < this.selectedRow_) {
-    this.selectedOrdinal_ += rowResult.length;
+  // Update the matchCount.
+  const diff = rowResult.length - (prev ? prev.rowResult.length : 0);
+  this.resultCount_ += diff;
+  if (rowNum < this.selectedRowNum_) {
+    this.selectedOrdinal_ += diff;
   }
 
   return rowResult.length > 0;
@@ -527,15 +547,20 @@ hterm.FindBar.prototype.runBatchCallbackForTest_ = function(batchNum) {
 hterm.FindBar.prototype.updateCounterLabel_ = function() {
   // Reset the counterLabel if no results are present.
   if (this.resultCount_ === 0) {
-    this.selectedRow_ = 0;
+    this.selectedRowNum_ = 0;
     this.selectedRowIndex_ = 0;
     this.selectedOrdinal_ = -1;
     this.upArrowButton_.classList.remove('enabled');
     this.downArrowButton_.classList.remove('enabled');
   }
-  // Update the counterLabel.
-  this.counterLabel_.textContent = hterm.msg('FIND_MATCH_COUNT',
-      [this.selectedOrdinal_ + 1, this.resultCount_]);
+   // Update the counterLabel.
+  if (this.selectedResultKnown_ === false) {
+    this.counterLabel_.textContent = hterm.msg(
+        'FIND_RESULT_COUNT', [this.resultCount_]);
+  } else {
+    this.counterLabel_.textContent = hterm.msg(
+        'FIND_COUNTER_LABEL', [this.selectedOrdinal_ + 1, this.resultCount_]);
+  }
   this.highlightSelectedResult_();
 };
 
@@ -573,11 +598,11 @@ hterm.FindBar.indexOf = function(arr, value) {
  */
 hterm.FindBar.prototype.canUseMatchingRowsIndex_ = function(step) {
   // We can use the matchingRowsIndex_ index to find next via binary search
-  // if either all batches are done, or if selectedRow_ is within the index.
+  // if either all batches are done, or if selectedRowNum_ is within the index.
   const topRowIndex = this.scrollPort_.getTopRowIndex();
   const bottomRowIndex = this.scrollPort_.getBottomRowIndex(topRowIndex);
   const index = this.matchingRowsIndex_;
-  const current = this.selectedRow_;
+  const current = this.selectedRowNum_;
 
   return this.batchRow_ > bottomRowIndex ||
       (step > 0 && current < index[index.length - 1]) ||
@@ -597,10 +622,16 @@ hterm.FindBar.prototype.canUseMatchingRowsIndex_ = function(step) {
  *     direction.
  */
 hterm.FindBar.prototype.selectNext_ = function(step) {
+  // Handles case when selected result is undecided.
+  if (this.selectedResultKnown_ === false) {
+    this.selectedRowNum_ = this.terminal_.getCursorRow()
+    + this.scrollPort_.getTopRowIndex();
+  }
+
   // Increment/decrement i by step modulo len.
   const circularStep = (i, len) => (i + len + step) % len;
 
-  const row = this.results_[this.selectedRow_];
+  const row = this.results_[this.selectedRowNum_];
   if (row && row.rowResult[this.selectedRowIndex_ + step] !== undefined) {
     // Move to another match on the same row.
     this.selectedRowIndex_ += step;
@@ -608,11 +639,12 @@ hterm.FindBar.prototype.selectNext_ = function(step) {
     let topRowIndex = this.scrollPort_.getTopRowIndex();
     const bottomRowIndex = this.scrollPort_.getBottomRowIndex(topRowIndex);
     const index = this.matchingRowsIndex_;
-    const current = this.selectedRow_;
+    const current = this.selectedRowNum_;
 
     if (this.canUseMatchingRowsIndex_(step)) {
-      const i = hterm.FindBar.indexOf(index, current);
-      this.selectedRow_ = index[circularStep(i, index.length)];
+      let i = hterm.FindBar.indexOf(index, current);
+      i = (this.selectedResultKnown_ === false && step < 0) ? i + 1 : i;
+      this.selectedRowNum_ = index[circularStep(i, index.length)];
     } else {
       // Not using the index, so brute force search in visible screen.
       let start = current + step;
@@ -622,24 +654,37 @@ hterm.FindBar.prototype.selectNext_ = function(step) {
       if (current < topRowIndex || current > bottomRowIndex) {
         start = step > 0 ? topRowIndex : bottomRowIndex;
       }
-      const end = step > 0 ? bottomRowIndex + 1 : topRowIndex - 1;
+      let end = step > 0 ? bottomRowIndex + 1 : topRowIndex - 1;
       // If we don't end up finding anything, use the first or last in index.
-      this.selectedRow_ = index[step > 0 ? 0 : index.length - 1];
+      this.selectedRowNum_ = index[step > 0 ? 0 : index.length - 1];
       for (let i = start; i != end; i += step) {
         if (this.results_[i]) {
-          this.selectedRow_ = i;
+          this.selectedRowNum_ = i;
           break;
         }
       }
+      if (this.selectedRowNum_ === undefined) {
+        end = step < 0 ? bottomRowIndex + 1 : topRowIndex - 1;
+        for (let i = start; i != end; i += -step) {
+          if (this.results_[i]) {
+            this.selectedRowNum_ = i;
+            this.selectedOrdinal_ -= step * this.results_[i].rowResult.length;
+          }
+        }
+      }
     }
-    const row = this.results_[this.selectedRow_];
+    const row = this.results_[this.selectedRowNum_];
     this.selectedRowIndex_ = step > 0 ? 0 : row.rowResult.length - 1;
   }
+
+  step = (this.selectedResultKnown_ == false && step > 0) ? 0 : step;
   this.selectedOrdinal_ = circularStep(
-      this.selectedOrdinal_,
-      this.resultCount_);
-  this.updateCounterLabel_();
+    this.selectedOrdinal_,
+    this.resultCount_);
+
+  this.selectedResultKnown_ = true;
   this.scrollToResult_();
+  this.updateCounterLabel_();
 };
 
 /**
@@ -669,8 +714,9 @@ hterm.FindBar.prototype.scrollToResult_ = function() {
   const topRowIndex = this.scrollPort_.getTopRowIndex();
   const bottomRowIndex = this.scrollPort_.getBottomRowIndex(topRowIndex);
 
-  if (this.selectedRow_ < topRowIndex || this.selectedRow_ > bottomRowIndex) {
-    this.scrollPort_.scrollRowToMiddle(this.selectedRow_);
+  if (this.selectedRowNum_ < topRowIndex ||
+        this.selectedRowNum_ > bottomRowIndex) {
+    this.scrollPort_.scrollRowToMiddle(this.selectedRowNum_);
   }
 };
 
@@ -685,11 +731,45 @@ hterm.FindBar.prototype.highlightSelectedResult_ = function() {
   }
 
   // Select new instance of result.
-  if (this.resultCount_) {
-    this.selectedResult_ = this.results_[this.selectedRow_]
+  if (this.resultCount_ && this.selectedResultKnown_) {
+    this.selectedResult_ = this.results_[this.selectedRowNum_]
         .rowResult[this.selectedRowIndex_].highlighter;
     if (this.selectedResult_) {
       this.selectedResult_.classList.add('selected');
+    }
+  }
+};
+
+/**
+ * Notify that one of the rows in screen has changed.
+ *
+ * @param {number} rowNum
+ */
+hterm.FindBar.prototype.notifyChange = function(rowNum) {
+  if (!this.isVisible) {
+    return;
+  }
+  const prev = this.results_[rowNum];
+  const found = this.findInRow_(rowNum, true);
+  if (this.selectedRowNum_ == rowNum) {
+    // If selected row is modified the first result of the row is selected.
+    this.selectedOrdinal_ -= this.selectedRowIndex_;
+    this.selectedRowIndex_ = 0;
+    this.selectedResultKnown_ = true;
+    if (!found) {
+      // If no results are present on the row we invalidate the selected result.
+      this.selectedResultKnown_ = false;
+    }
+  }
+  this.updateCounterLabel_();
+  this.redraw_();
+  // Update the index if the changed row needs to be added or removed.
+  if (!!prev !== found) {
+    const i = hterm.FindBar.indexOf(this.matchingRowsIndex_, rowNum);
+    if (found) {
+      this.matchingRowsIndex_.splice(i + 1, 0, rowNum);
+    } else {
+      this.matchingRowsIndex_.splice(i, 1);
     }
   }
 };
