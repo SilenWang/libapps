@@ -1718,6 +1718,7 @@ hterm.Terminal.prototype.setupScrollPort_ = function() {
   this.document_ = this.scrollPort_.getDocument();
   this.accessibilityReader_.decorate(this.document_);
   this.findBar.decorate(this.document_);
+  this.screen_.addFindBar(this.findBar);
 
   this.document_.body.oncontextmenu = function() { return false; };
   this.contextMenu.setDocument(this.document_);
@@ -4277,3 +4278,4 @@ hterm.Terminal.prototype.onOpenOptionsPage = function() {};
 hterm.Terminal.prototype.onOpenOptionsPage_ = function() {
   this.onOpenOptionsPage();
 };
+
