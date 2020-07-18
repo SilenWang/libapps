@@ -277,7 +277,7 @@ it('changes-count-of-results', function(done) {
 
   this.findBar.setBatchCallbackForTest(0, () => {
     assert.equal(this.findBar.counterLabel_.textContent,
-        hterm.msg('FIND_MATCH_COUNT', [13, 18]));
+        hterm.msg('FIND_COUNTER_LABEL', [13, 18]));
     done();
   });
 
@@ -309,7 +309,7 @@ it('finds-index-of', function() {
  */
 it('uses-index-correctly', function() {
   const expectCanUseMatchingRowsIndex = (selectedRow, step, expected) => {
-    this.findBar.selectedRow_ = selectedRow;
+    this.findBar.selectedRowNum_ = selectedRow;
     assert.equal(this.findBar.canUseMatchingRowsIndex_(step), expected);
   };
 
@@ -352,7 +352,7 @@ it('finds-next', function() {
 
   const expectNext = (row, index, ordinal) => {
     this.findBar.onNext_();
-    assert.equal(this.findBar.selectedRow_, row);
+    assert.equal(this.findBar.selectedRowNum_, row);
     assert.equal(this.findBar.selectedRowIndex_, index);
     assert.equal(this.findBar.selectedOrdinal_, ordinal);
   };
@@ -408,7 +408,7 @@ it('finds-previous', function() {
 
   const expectPrevious = (row, index, ordinal) => {
     this.findBar.onPrevious_();
-    assert.equal(this.findBar.selectedRow_, row);
+    assert.equal(this.findBar.selectedRowNum_, row);
     assert.equal(this.findBar.selectedRowIndex_, index);
     assert.equal(this.findBar.selectedOrdinal_, ordinal);
   };
