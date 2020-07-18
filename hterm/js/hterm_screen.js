@@ -82,6 +82,9 @@ hterm.Screen = function(columnCount = 0) {
   this.wordBreakMatchRight = null;
   /** @type {?string} */
   this.wordBreakMatchMiddle = null;
+
+  /** @private {?hterm.FindBar} */
+  this.findBar_ = null;
 };
 
 /**
@@ -485,6 +488,9 @@ hterm.Screen.prototype.insertString = function(str, wcwidth = undefined) {
   let cursorNodeText = cursorNode.textContent;
 
   this.cursorRowNode_.removeAttribute('line-overflow');
+  if (this.findBar_) {
+    this.findBar_.scheduleNotifyChanges(this.cursorPosition.row);
+  }
 
   // We may alter the width of the string by prepending some missing
   // whitespaces, so we need to record the string width ahead of time.
@@ -635,6 +641,10 @@ hterm.Screen.prototype.overwriteString = function(str, wcwidth = undefined) {
     wcwidth = lib.wc.strWidth(str);
   }
 
+  if (this.findBar_) {
+    this.findBar_.scheduleNotifyChanges(this.cursorPosition.row);
+  }
+
   if (this.textAttributes.matchesContainer(lib.notNull(this.cursorNode_)) &&
       this.cursorNode_.textContent.substr(this.cursorOffset_) ==
           str) {
@@ -661,6 +671,9 @@ hterm.Screen.prototype.overwriteString = function(str, wcwidth = undefined) {
 hterm.Screen.prototype.deleteChars = function(count) {
   let node = this.cursorNode_;
   let offset = this.cursorOffset_;
+  if (this.findBar_) {
+    this.findBar_.scheduleNotifyChanges(this.cursorPosition.row);
+  }
 
   const currentCursorColumn = this.cursorPosition.column;
   count = Math.min(count, this.columnCount_ - currentCursorColumn);
@@ -1091,3 +1104,13 @@ hterm.Screen.CursorState.prototype.restore = function(vt) {
   vt.G2 = this.G2;
   vt.G3 = this.G3;
 };
+
+/**
+ * Add Findbar.
+ *
+ * @param {!hterm.FindBar} FindBar
+ */
+hterm.Screen.prototype.addFindBar = function(FindBar) {
+  this.findBar_ = FindBar;
+};
+
