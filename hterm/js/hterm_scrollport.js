@@ -1584,24 +1584,7 @@ hterm.ScrollPort.prototype.scrollRowToTop = function(rowIndex) {
  * @param {number} rowIndex Index of the target row.
  */
 hterm.ScrollPort.prototype.scrollRowToBottom = function(rowIndex) {
-  this.syncScrollHeight();
-
-  this.isScrolledEnd = (
-    rowIndex + this.visibleRowCount >= this.lastRowCount_);
-
-  let scrollTop = rowIndex * this.characterSize.height +
-      this.visibleRowTopMargin + this.visibleRowBottomMargin;
-  scrollTop -= this.visibleRowCount * this.characterSize.height;
-
-  if (scrollTop < 0) {
-    scrollTop = 0;
-  }
-
-  if (this.screen_.scrollTop == scrollTop) {
-    return;
-  }
-
-  this.screen_.scrollTop = scrollTop;
+  this.scrollRowToTop(rowIndex - this.visibleRowCount);
 };
 
 /**
@@ -1610,25 +1593,7 @@ hterm.ScrollPort.prototype.scrollRowToBottom = function(rowIndex) {
  * @param {number} rowIndex Index of the target row.
  */
 hterm.ScrollPort.prototype.scrollRowToMiddle = function(rowIndex) {
-  this.syncScrollHeight();
-
-  this.isScrolledEnd = (
-    rowIndex + this.visibleRowCount >= this.lastRowCount_);
-
-  let scrollTop = rowIndex * this.characterSize.height +
-      this.visibleRowTopMargin;
-  scrollTop -= Math.round(this.visibleRowCount / 2) * this.characterSize.height;
-
-  if (scrollTop < 0) {
-    scrollTop = 0;
-  }
-
-  if (this.screen_.scrollTop == scrollTop) {
-    return;
-  }
-
-  this.screen_.scrollTop = scrollTop;
-  this.scheduleRedraw();
+  this.scrollRowToTop(rowIndex - Math.floor(this.visibleRowCount / 2));
 };
 
 /**
