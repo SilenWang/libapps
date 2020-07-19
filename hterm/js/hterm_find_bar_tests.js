@@ -149,14 +149,14 @@ it('finds-matches-in-a-row-and-updates-count', function() {
   this.findBar.findInRow_(11);
   assert.deepEqual(extractIndexes(this.findBar.results_), {11: [0, 8, 16]});
   assert.equal(this.findBar.resultCount_, 3);
-  assert.equal(this.scrollPort.getTopRowIndex(), 9);
+  assert.equal(this.scrollPort.getTopRowIndex(), 10);
   assert.equal(this.findBar.selectedResult_, 1);
 
   // Rows with no matches should not be added to results.
   this.findBar.findInRow_(1);
   assert.deepEqual(extractIndexes(this.findBar.results_), {11: [0, 8, 16]});
   assert.equal(this.findBar.resultCount_, 3);
-  assert.equal(this.scrollPort.getTopRowIndex(), 9);
+  assert.equal(this.scrollPort.getTopRowIndex(), 10);
   assert.equal(this.findBar.selectedResult_, 1);
 
   // Rows above selected result with matches should be added to results.
@@ -164,7 +164,7 @@ it('finds-matches-in-a-row-and-updates-count', function() {
   assert.deepEqual(extractIndexes(this.findBar.results_), {11: [0, 8, 16],
       0: [0, 8, 16]});
   assert.equal(this.findBar.resultCount_, 6);
-  assert.equal(this.scrollPort.getTopRowIndex(), 9);
+  assert.equal(this.scrollPort.getTopRowIndex(), 10);
   assert.equal(this.findBar.selectedResult_, 4);
 });
 
