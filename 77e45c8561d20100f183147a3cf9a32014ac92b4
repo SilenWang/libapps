@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "1e2f9647_b4b9f97e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-19T21:20:56Z",
+      "side": 1,
+      "message": "You need to change the order of these CLs so that this CL comes before crrev.com/c/2303229",
+      "revId": "77e45c8561d20100f183147a3cf9a32014ac92b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94796e39_fd718b2b",
         "filename": "hterm/js/hterm_scrollport.js",
         "patchSetId": 2
