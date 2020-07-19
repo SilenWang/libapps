@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e7ad608_ab44a30f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-19T23:11:22Z",
+      "side": 1,
+      "message": "hterm: move between find results",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "4fb7f35b86b453ec5112ea07053844dadf5fd4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a2ba39a_049a13c1",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-19T23:11:22Z",
+      "side": 1,
+      "message": "Could you add:\nCtrl+G -\u003e next\nCtrl+Shift+G -\u003e previous",
+      "revId": "4fb7f35b86b453ec5112ea07053844dadf5fd4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15e9d823_e7cf957e",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-19T23:11:22Z",
+      "side": 1,
+      "message": "chromium doesn\u0027t ever disable the buttons, it cycles around when you get to the end.",
+      "revId": "4fb7f35b86b453ec5112ea07053844dadf5fd4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d98a5885_74ed5ab6",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-19T23:11:22Z",
+      "side": 1,
+      "message": "Does this need to be async?  I can\u0027t think why it would make any difference, so I would not have scheduleSyncCounter.",
+      "revId": "4fb7f35b86b453ec5112ea07053844dadf5fd4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "217cf884_5e175824",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-19T23:11:22Z",
+      "side": 1,
+      "message": "These could be very slow on large datasets.  Could it work better to keep a sorted list of all rows which have search results?  The batching process could produce this list since batching happens in order.",
+      "range": {
+        "startLine": 554,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 64
+      },
+      "revId": "4fb7f35b86b453ec5112ea07053844dadf5fd4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
