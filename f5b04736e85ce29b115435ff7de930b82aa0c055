@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8368040c_3860d6f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-19T03:42:28Z",
+      "side": 1,
+      "message": "I have added some unit tests also.",
+      "revId": "f5b04736e85ce29b115435ff7de930b82aa0c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
