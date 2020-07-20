@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2871722e_25fb97ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:32:28Z",
+      "side": 1,
+      "message": "please keep your commit messages scoped.  this should be \"hterm:\".",
+      "revId": "a72e8bae7a43ff9b3dc20e13f55a978536775313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d0326d7_f1cfb556",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:32:28Z",
+      "side": 1,
+      "message": "style guide says all optional args need an explicit \u003d even if it\u0027s just \"\u003d undefined\".",
+      "revId": "a72e8bae7a43ff9b3dc20e13f55a978536775313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59c67025_bd2a5c8c",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:32:28Z",
+      "side": 1,
+      "message": "this is the same color as find-result-color.  what is the intention here ?",
+      "revId": "a72e8bae7a43ff9b3dc20e13f55a978536775313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
