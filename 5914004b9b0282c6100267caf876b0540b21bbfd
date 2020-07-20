@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fc40cab_8891296e",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:41:17Z",
+      "side": 1,
+      "message": "since isUpdateRequired is optional, it needs an explicit assignment here",
+      "revId": "5914004b9b0282c6100267caf876b0540b21bbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f832213d_e476cfdd",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:41:17Z",
+      "side": 1,
+      "message": "use \u003d\u003d\u003d",
+      "revId": "5914004b9b0282c6100267caf876b0540b21bbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cb0f285_5e575cc4",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:41:17Z",
+      "side": 1,
+      "message": "delete debug code",
+      "revId": "5914004b9b0282c6100267caf876b0540b21bbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c313bedc_eab05ae6",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:41:17Z",
+      "side": 1,
+      "message": "just use !this.isSelectedResult_",
+      "revId": "5914004b9b0282c6100267caf876b0540b21bbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab10fc48_97fb665e",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 2164,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:41:17Z",
+      "side": 1,
+      "message": "this should be outside this loop.  this print func is extremely hot.",
+      "revId": "5914004b9b0282c6100267caf876b0540b21bbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efa5b7d0_18eaf326",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 2326,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:41:17Z",
+      "side": 1,
+      "message": "wrap the entire argument",
+      "revId": "5914004b9b0282c6100267caf876b0540b21bbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a02483b_061cc5d7",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 2327,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:41:17Z",
+      "side": 1,
+      "message": "bad indentation -- should be 4 spaces",
+      "revId": "5914004b9b0282c6100267caf876b0540b21bbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f560fcf_63594533",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 2362,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:41:17Z",
+      "side": 1,
+      "message": "wrap the entire argument",
+      "revId": "5914004b9b0282c6100267caf876b0540b21bbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "410f377a_4afe4647",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 2363,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:41:17Z",
+      "side": 1,
+      "message": "bad indentation -- should be 4 spaces",
+      "revId": "5914004b9b0282c6100267caf876b0540b21bbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76bfdcc0_47e6d9ac",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 2371,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:41:17Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "5914004b9b0282c6100267caf876b0540b21bbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be09cfba_aae8fa4e",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 2445,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:41:17Z",
+      "side": 1,
+      "message": "you should delay the notification to outside the loops",
+      "revId": "5914004b9b0282c6100267caf876b0540b21bbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fe37c5d_ec00e87c",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 2570,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:41:17Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "5914004b9b0282c6100267caf876b0540b21bbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e816e63_8df14f71",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 2589,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:41:17Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "5914004b9b0282c6100267caf876b0540b21bbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76103818_4d4dfaad",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 2593,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:41:17Z",
+      "side": 1,
+      "message": "why do you need to notify a 2nd time ?",
+      "revId": "5914004b9b0282c6100267caf876b0540b21bbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
