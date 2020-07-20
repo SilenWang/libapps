@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0db67d0_50d31d19",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:46:28Z",
+      "side": 1,
+      "message": "this needs a comment.  seems like a violation of the basic API to pass negative values here.",
+      "revId": "80ac175be9f036888d98c04c2506116e1e93e8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
