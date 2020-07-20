@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b96bbbe_2a60d9b5",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:36:02Z",
+      "side": 1,
+      "message": "\"counter\" is a very generic term.  what is this counting ?\n\nplease fill out the jsdoc text to explain.",
+      "revId": "d3dab60be017330094cdf68878119b3355d138a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "845dd796_f9f6ae39",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:36:02Z",
+      "side": 1,
+      "message": "what is a \"wrapper\" ?",
+      "revId": "d3dab60be017330094cdf68878119b3355d138a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69ffaa55_17cd4b22",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:36:02Z",
+      "side": 1,
+      "message": "use \u003d\u003d\u003d",
+      "revId": "d3dab60be017330094cdf68878119b3355d138a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99fc626e_f29ac90e",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:36:02Z",
+      "side": 1,
+      "message": "the old text reads better to me",
+      "revId": "d3dab60be017330094cdf68878119b3355d138a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5ee7b05_4f686c01",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:36:02Z",
+      "side": 1,
+      "message": "use \u003d\u003d\u003d",
+      "revId": "d3dab60be017330094cdf68878119b3355d138a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3252e821_1f65270a",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:36:02Z",
+      "side": 1,
+      "message": "is this text meant for humans to read ?  if so, it needs to be localized using a message.",
+      "revId": "d3dab60be017330094cdf68878119b3355d138a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
