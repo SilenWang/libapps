@@ -16,6 +16,24 @@
       "revId": "80ac175be9f036888d98c04c2506116e1e93e8de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfd275d7_a51abb22",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-20T07:20:23Z",
+      "side": 1,
+      "message": "scrollRowToBottom and scrollRowToMiddle are calling this with values that could be negative.  And I think scrollLineUp could also pass a negative value here.\n\nThis check isn\u0027t strictly necessary since a negative scrollTop value always resets to zero.  But I still think it is worth having this code.\n\nShivang, could you follow up with a CL and put a comment such as:\n\n  // Reset to zero if any callers pass a negative value.\n\nI think this check could also be the first thing in the function before calling syncScrollHeight.",
+      "parentUuid": "a0db67d0_50d31d19",
+      "revId": "80ac175be9f036888d98c04c2506116e1e93e8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

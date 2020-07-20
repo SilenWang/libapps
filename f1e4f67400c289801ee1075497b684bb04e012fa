@@ -16,6 +16,24 @@
       "revId": "f1e4f67400c289801ee1075497b684bb04e012fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fd94c4c_d9ac919d",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-20T07:20:23Z",
+      "side": 0,
+      "message": "The old logic seems wrong to include any bottom margin if the intention is to put the row at the bottom of the screen, but keep it visible.  It probably made no difference though since we always align the rows correctly even if scrollTop isn\u0027t exact.",
+      "parentUuid": "e8ae354c_ae75cd35",
+      "revId": "f1e4f67400c289801ee1075497b684bb04e012fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
