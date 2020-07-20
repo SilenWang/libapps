@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea07bc7d_eacfe99e",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:30:28Z",
+      "side": 1,
+      "message": "don\u0027t go poking the document like this.  all DOM manipulation should only be in .decorate() above.\n\nyou should be able to just set the display style field to hide/show it dynamically.",
+      "revId": "da17d3a4e2a75739306989180d2331e5c725b83a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

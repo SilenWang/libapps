@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58fb88fe_55da9137",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-20T06:30:28Z",
+      "side": 0,
+      "message": "you should switch all these empty string tests to plain bool checks\n\n if (!this.searchText_) {\n\nat least some JS benchmarks suggest this performs faster",
+      "revId": "0c749ecae60b9f05b09217b0520e761ddb5c7648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
