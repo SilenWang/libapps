@@ -248,6 +248,24 @@
     },
     {
       "key": {
+        "uuid": "6bf44823_8820e3e1",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-21T07:38:29Z",
+      "side": 1,
+      "message": "localization isn\u0027t just about translations.  in RTL languages, this would be rendered as \"10/1\".  or the locale might use a different separator than \"/\" to delimit the number.\n\ni won\u0027t get into numeral usage (5 vs 六 vs ६ vs ...) as we don\u0027t currently support that, but someday we really should (not that you have to handle it now).",
+      "parentUuid": "3dc25b28_2afcbc32",
+      "revId": "d3dab60be017330094cdf68878119b3355d138a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "abf1bd4e_a0c2c1b7",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 13
