@@ -1,0 +1,261 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c50e5ace_344ef971",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-21T07:48:56Z",
+      "side": 1,
+      "message": "Sorted list of matching row numbers.",
+      "range": {
+        "startLine": 142,
+        "startChar": 5,
+        "endLine": 142,
+        "endChar": 69
+      },
+      "revId": "865620ae391458ed7968e1e42ae9f2d55a784f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e208d45_d9fcb3cd",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-21T07:48:56Z",
+      "side": 1,
+      "message": "matchingRows_ or matchingRowsSorted_",
+      "range": {
+        "startLine": 147,
+        "startChar": 7,
+        "endLine": 147,
+        "endChar": 19
+      },
+      "revId": "865620ae391458ed7968e1e42ae9f2d55a784f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3325c077_6f6d22ed",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-21T07:48:56Z",
+      "side": 1,
+      "message": "Make findInRow_ return a boolean for whether a match was found.\n\n  if (this.findInRow_(this.batchRow_)) {\n    this.matchingRows_.push(this.batchRow_);\n  }\n  this.batchRow_++;",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 23
+      },
+      "revId": "865620ae391458ed7968e1e42ae9f2d55a784f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04d26713_e8409f0c",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-21T07:48:56Z",
+      "side": 1,
+      "message": "move this code into the batch processing",
+      "revId": "865620ae391458ed7968e1e42ae9f2d55a784f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34d497d8_966b3ab3",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-21T07:48:56Z",
+      "side": 1,
+      "message": "Even if this isn\u0027t using any state of the hterm.FindBar object, it is better to put the function on the prototype, or you could make it a \u0027static\u0027 function (hterm.FindBar.lessEqual).",
+      "range": {
+        "startLine": 529,
+        "startChar": 0,
+        "endLine": 529,
+        "endChar": 35
+      },
+      "revId": "865620ae391458ed7968e1e42ae9f2d55a784f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "211d5741_6a8dda4c",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-21T07:48:56Z",
+      "side": 1,
+      "message": "indexOf is a better name:\n\n/**\n * Returns the largest index of arr with value \u003c\u003d arr[index], or -1.\n *\n * @param {!Array\u003cnumber\u003e} arr Array to be searched\n * @param {number} value\n * @return {number}\n */\nhterm.FindBar.indexOf \u003d function(arr, value) {",
+      "revId": "865620ae391458ed7968e1e42ae9f2d55a784f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43a946de_fde37714",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-21T07:48:56Z",
+      "side": 1,
+      "message": "add tests for this function",
+      "revId": "865620ae391458ed7968e1e42ae9f2d55a784f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dbd4356_2bd01bbd",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-21T07:48:56Z",
+      "side": 1,
+      "message": "Select the next match.",
+      "range": {
+        "startLine": 546,
+        "startChar": 3,
+        "endLine": 546,
+        "endChar": 52
+      },
+      "revId": "865620ae391458ed7968e1e42ae9f2d55a784f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "950d452a_a8200a7c",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-21T07:48:56Z",
+      "side": 1,
+      "message": "optional: create a local var for this.results_[this.selectedRow_] since it is used more than once.",
+      "revId": "865620ae391458ed7968e1e42ae9f2d55a784f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fda836d0_c7e5fbc5",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-21T07:48:56Z",
+      "side": 1,
+      "message": "We only need to look at visible rows if bottomRowIndex \u003e batchRow_",
+      "revId": "865620ae391458ed7968e1e42ae9f2d55a784f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16000547_6f4c35b5",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-21T07:48:56Z",
+      "side": 1,
+      "message": "There looks like a lot of similarity between onNext and onPrevious. Is it possible to factor much common code?",
+      "revId": "865620ae391458ed7968e1e42ae9f2d55a784f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dbf1682_a9a0de3a",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-21T07:48:56Z",
+      "side": 1,
+      "message": "Select the previous match.",
+      "range": {
+        "startLine": 595,
+        "startChar": 3,
+        "endLine": 595,
+        "endChar": 56
+      },
+      "revId": "865620ae391458ed7968e1e42ae9f2d55a784f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e327b7ec_435c9962",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-21T07:48:56Z",
+      "side": 1,
+      "message": "Add tests for onNext and onPrevious.  If needed, factor out the important code into functions that are easy to test.",
+      "revId": "865620ae391458ed7968e1e42ae9f2d55a784f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

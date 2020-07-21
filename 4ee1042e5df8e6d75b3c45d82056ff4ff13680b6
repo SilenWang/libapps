@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a2a1251_1e53818d",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-21T07:48:56Z",
+      "side": 0,
+      "message": "put this back",
+      "revId": "4ee1042e5df8e6d75b3c45d82056ff4ff13680b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
