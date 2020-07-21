@@ -70,6 +70,24 @@
       "revId": "80ac175be9f036888d98c04c2506116e1e93e8de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f23887c_45764a72",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-21T07:34:39Z",
+      "side": 1,
+      "message": "this doesn\u0027t explain why we\u0027d get a negative value in the first place.  the comment is just telling us what the small snippet of code already says.  it should provide a succinct explanation for when this would show up.  is the screen not filled ?",
+      "parentUuid": "f80383d8_47554d96",
+      "revId": "80ac175be9f036888d98c04c2506116e1e93e8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
