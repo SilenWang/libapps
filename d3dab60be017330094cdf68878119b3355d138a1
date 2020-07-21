@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ea834f47_560839f6",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-21T05:35:24Z",
+      "side": 1,
+      "message": "Maybe this could be \u0027matchCount\u0027.\n\nFeel free to use the chromium implementation to get ideas for variable names.\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:chrome/browser/ui/find_bar/find_bar_controller.h;l\u003d104-105;drc\u003d822464668a7f70077fc9703422c2d0298d86fbe3?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F",
+      "parentUuid": "2b96bbbe_2a60d9b5",
+      "revId": "d3dab60be017330094cdf68878119b3355d138a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "845dd796_f9f6ae39",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 13
@@ -98,6 +116,24 @@
       "writtenOn": "2020-07-20T06:36:02Z",
       "side": 1,
       "message": "is this text meant for humans to read ?  if so, it needs to be localized using a message.",
+      "revId": "d3dab60be017330094cdf68878119b3355d138a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7c1c53d_53c60aac",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-21T05:35:24Z",
+      "side": 1,
+      "message": "These are numbers showing how many matches were found and which one is currently selected - e.g. `1/10`. I wouldn\u0027t expect that we localize this.",
+      "parentUuid": "3252e821_1f65270a",
       "revId": "d3dab60be017330094cdf68878119b3355d138a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
