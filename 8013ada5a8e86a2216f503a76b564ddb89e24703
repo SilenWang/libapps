@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8f127e7_74f562ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-21T14:32:40Z",
+      "side": 1,
+      "message": "I have some confusion regarding onNext and onPrevious methods. I would like to discuss it in incoming meeting. I have made rest of the changes.",
+      "revId": "8013ada5a8e86a2216f503a76b564ddb89e24703",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
