@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0389abd2_42b00798",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-22T21:48:24Z",
+      "side": 1,
+      "message": "Row number of selected result.",
+      "range": {
+        "startLine": 122,
+        "startChar": 5,
+        "endLine": 122,
+        "endChar": 42
+      },
+      "revId": "d2818947d688586b089f4fbb2896338e7531705a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c753f8b_7312bdd0",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-22T21:48:24Z",
+      "side": 1,
+      "message": "Index of selected result in its row.",
+      "range": {
+        "startLine": 129,
+        "startChar": 5,
+        "endLine": 129,
+        "endChar": 53
+      },
+      "revId": "d2818947d688586b089f4fbb2896338e7531705a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d122080_5faece47",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-22T21:48:24Z",
+      "side": 1,
+      "message": "selectedRowIndex_",
+      "range": {
+        "startLine": 133,
+        "startChar": 7,
+        "endLine": 133,
+        "endChar": 26
+      },
+      "revId": "d2818947d688586b089f4fbb2896338e7531705a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68bc65ff_0160d2a1",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-22T21:48:24Z",
+      "side": 1,
+      "message": "Index of selected result among all results.",
+      "range": {
+        "startLine": 136,
+        "startChar": 5,
+        "endLine": 136,
+        "endChar": 62
+      },
+      "revId": "d2818947d688586b089f4fbb2896338e7531705a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f80f3aa9_f355c1c1",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-22T21:48:24Z",
+      "side": 1,
+      "message": "selectedOrdinal_",
+      "range": {
+        "startLine": 140,
+        "startChar": 7,
+        "endLine": 140,
+        "endChar": 29
+      },
+      "revId": "d2818947d688586b089f4fbb2896338e7531705a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16d6cc3b_b5d890a3",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-22T21:48:24Z",
+      "side": 1,
+      "message": "I think this should only check rowResult.length and always overwrite any existing value.\n\nOtherwise use prevResult here to check rather than this.results_[row].\n\n  if (rowResults.length \u0026\u0026 !prevResult) {",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 48
+      },
+      "revId": "d2818947d688586b089f4fbb2896338e7531705a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
