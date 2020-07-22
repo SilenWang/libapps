@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "beb2176d_3f55f60c",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-22T04:31:49Z",
+      "side": 1,
+      "message": "Can you remind me why we don\u0027t overwrite the row here?  I think we need to for the case where rowResult is different.",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 48
+      },
+      "revId": "cd67799f195220772af9e80590eb62ee5cc05f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2919a67c_8ad78503",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-22T04:31:49Z",
+      "side": 1,
+      "message": "Rather than look up the object here, can we keep a local variable \u0027matchFound\u0027 which is set when rowResult.length \u003e 0 and returned at the end.",
+      "revId": "cd67799f195220772af9e80590eb62ee5cc05f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bef2be8a_7fe8247d",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-22T04:31:49Z",
+      "side": 1,
+      "message": "Could you change your keyboard to Russian, and Dvorak and check that this logic matches what chromium does for shortcuts?  That is, check what keys you press to invoke find, and then do next/prev, and make sure that we match.  We probably need to use keyCode to be consistent. Docs about event.keyCode will all say that you shouldn\u0027t use it, but it usually the only mapping which correctly handles different langs and layouts.",
+      "revId": "cd67799f195220772af9e80590eb62ee5cc05f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19e5ea37_efae2551",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-22T04:31:49Z",
+      "side": 1,
+      "message": "this could be shorter such as \u0027finds-index-of\u0027",
+      "range": {
+        "startLine": 290,
+        "startChar": 4,
+        "endLine": 290,
+        "endChar": 57
+      },
+      "revId": "cd67799f195220772af9e80590eb62ee5cc05f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c464afe_f0ce35c6",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-22T04:31:49Z",
+      "side": 1,
+      "message": "No need for comments.\n\noptional: I would have an array such as : [1, 2, 3, 3, 4], then test values 0 through 5.",
+      "revId": "cd67799f195220772af9e80590eb62ee5cc05f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
