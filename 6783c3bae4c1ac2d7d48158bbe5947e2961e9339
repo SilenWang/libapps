@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "1fe2b767_ba1ba635",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 25
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-23T15:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7e71a6f_661db6ec",
+      "range": {
+        "startLine": 535,
+        "startChar": 25,
+        "endLine": 535,
+        "endChar": 52
+      },
+      "revId": "6783c3bae4c1ac2d7d48158bbe5947e2961e9339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a9222f4_69cbef1f",
         "filename": "nassh/_locales/en/messages.json",
         "patchSetId": 25

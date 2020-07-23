@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "faded8f3_e5861d3f",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-23T15:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a03979b8_143d34ab",
+      "range": {
+        "startLine": 46,
+        "startChar": 7,
+        "endLine": 46,
+        "endChar": 18
+      },
+      "revId": "f7d7bc8dc3127c513fe15e3f812fc86e4774ed20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bfd8f46_17007ff5",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 26
@@ -95,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7fcd7730_d03648d5",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-23T15:42:21Z",
+      "side": 1,
+      "message": "done in previous CL (https://chromium-review.googlesource.com/c/apps/libapps/+/2315459)",
+      "parentUuid": "ec5e2b06_3264a3e2",
+      "range": {
+        "startLine": 436,
+        "startChar": 10,
+        "endLine": 436,
+        "endChar": 11
+      },
+      "revId": "f7d7bc8dc3127c513fe15e3f812fc86e4774ed20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d537aef8_74552472",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 26
@@ -118,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "6064ee94_d8433a84",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-23T15:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d537aef8_74552472",
+      "range": {
+        "startLine": 495,
+        "startChar": 24,
+        "endLine": 495,
+        "endChar": 27
+      },
+      "revId": "f7d7bc8dc3127c513fe15e3f812fc86e4774ed20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9529255_42385f0a",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 26
@@ -138,6 +210,30 @@
       "revId": "f7d7bc8dc3127c513fe15e3f812fc86e4774ed20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f75d42e_5481abdc",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-23T15:42:21Z",
+      "side": 1,
+      "message": "Since it is used at one placed, it is inlined",
+      "parentUuid": "b9529255_42385f0a",
+      "range": {
+        "startLine": 513,
+        "startChar": 24,
+        "endLine": 513,
+        "endChar": 45
+      },
+      "revId": "f7d7bc8dc3127c513fe15e3f812fc86e4774ed20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
