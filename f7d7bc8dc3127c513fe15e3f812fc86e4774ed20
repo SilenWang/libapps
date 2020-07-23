@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a03979b8_143d34ab",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-23T04:20:49Z",
+      "side": 1,
+      "message": "Ideally, we will want a variable name to be self-explanatory (e.g. `closeButton`). What about calling this \"matchCountLabel_\" or \"matchCountBadge_\"? Actually, maybe can be shorter like \"counterLabel_\".\n\nAnother reason I don\u0027t like the name is that it is easy to confuse with \"resultCount_\"",
+      "range": {
+        "startLine": 46,
+        "startChar": 7,
+        "endLine": 46,
+        "endChar": 18
+      },
+      "revId": "f7d7bc8dc3127c513fe15e3f812fc86e4774ed20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bfd8f46_17007ff5",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-23T04:20:49Z",
+      "side": 1,
+      "message": "wrong type? I would also put this definition just under `this.results \u003d {}` so that related variables are put together.",
+      "range": {
+        "startLine": 145,
+        "startChar": 16,
+        "endLine": 145,
+        "endChar": 24
+      },
+      "revId": "f7d7bc8dc3127c513fe15e3f812fc86e4774ed20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d537aef8_74552472",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-23T04:20:49Z",
+      "side": 1,
+      "message": "nit: I think `update` is better than `set` for the name here.",
+      "range": {
+        "startLine": 495,
+        "startChar": 24,
+        "endLine": 495,
+        "endChar": 27
+      },
+      "revId": "f7d7bc8dc3127c513fe15e3f812fc86e4774ed20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9529255_42385f0a",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-23T04:20:49Z",
+      "side": 1,
+      "message": "call it `selectRow_`? I don\u0027t really understand what the current name means.",
+      "range": {
+        "startLine": 513,
+        "startChar": 24,
+        "endLine": 513,
+        "endChar": 45
+      },
+      "revId": "f7d7bc8dc3127c513fe15e3f812fc86e4774ed20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
