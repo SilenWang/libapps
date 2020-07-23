@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f22d65a0_12f11e52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-23T03:11:36Z",
+      "side": 1,
+      "message": "onNext() \u0026\u0026 onPrevious() test are incomplete.",
+      "revId": "6783c3bae4c1ac2d7d48158bbe5947e2961e9339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
