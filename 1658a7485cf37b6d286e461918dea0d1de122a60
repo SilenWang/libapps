@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32add894_30f5fb96",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 2189,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-23T12:15:03Z",
+      "side": 1,
+      "message": "Maybe we should just ignore any command where scrollTop \u003c 0  (i.e Pt from DECSTBM \u003c 1)?  The spec states that any command with top \u003e bottom or bottom larger than screen height should be ignored, and it seems that other terminals don\u0027t turn on any scroll region for dpkg.",
+      "revId": "1658a7485cf37b6d286e461918dea0d1de122a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
