@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03c93d33_1d6ca563",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-23T11:56:24Z",
+      "side": 1,
+      "message": "Do you want to change this to \u0027rowNum\u0027 like you did for fetchRowNode_?  And if there are any other places where there is {number} row, change them also",
+      "range": {
+        "startLine": 255,
+        "startChar": 46,
+        "endLine": 255,
+        "endChar": 49
+      },
+      "revId": "87a5bb46abbe7e82a27c4ccc0d1b38863de8500d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
