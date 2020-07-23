@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b668ab8f_8a3902e2",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-23T04:00:04Z",
+      "side": 1,
+      "message": "I do still need to know an answer to this question.",
+      "parentUuid": "fcb7712d_2e31a461",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 48
+      },
+      "revId": "cd67799f195220772af9e80590eb62ee5cc05f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2919a67c_8ad78503",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 15
@@ -180,6 +204,24 @@
       "revId": "cd67799f195220772af9e80590eb62ee5cc05f36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f8d1118_022a2ad2",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-23T04:00:04Z",
+      "side": 1,
+      "message": "You aren\u0027t checking for a value which is greater than your largest element. Your largest element is 5, so you should search for 6.\n\noptional:\nI think this is easier to read by doing each line explicitly:\n\n  assert.equal(hterm.FindBar.indexOf([1, 2, 3, 3, 4], 0), -1);\n  assert.equal(hterm.FindBar.indexOf([1, 2, 3, 3, 4], 1), 0);\n  assert.equal(hterm.FindBar.indexOf([1, 2, 3, 3, 4], 2), 1);\n  assert.equal(hterm.FindBar.indexOf([1, 2, 3, 3, 4], 3), 3);\n  assert.equal(hterm.FindBar.indexOf([1, 2, 3, 3, 4], 4), 4);\n  assert.equal(hterm.FindBar.indexOf([1, 2, 3, 3, 4], 5), 4);\n\nOr if you want to be more declarative, put the test and expected value together:\n\n  const arr \u003d [1, 2, 3, 3, 4];\n  [\n    [0, -1],\n    [1, 0],\n    [2, 1],\n    [3, 3],\n    [4, 4],\n    [5, 4],\n  ].forEach(([n, expected]) \u003d\u003e {\n    assert.equal(hterm.FindBar.indexOf(arr, n), expected);\n  });",
+      "parentUuid": "d36d5683_6d600f2f",
+      "revId": "cd67799f195220772af9e80590eb62ee5cc05f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

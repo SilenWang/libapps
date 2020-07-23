@@ -16,6 +16,166 @@
       "revId": "ebe925547e412ad9c6a61cde3cbb4e09b2e9f1fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8397785_fad3011f",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-23T04:00:04Z",
+      "side": 1,
+      "message": "Don\u0027t change it in this CL.  Make it a separate CL, and just delete the value, rather than change it.",
+      "revId": "ebe925547e412ad9c6a61cde3cbb4e09b2e9f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "598fbd29_650ecc16",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-23T04:00:04Z",
+      "side": 1,
+      "message": "matchingRowsIndex_",
+      "range": {
+        "startLine": 154,
+        "startChar": 7,
+        "endLine": 154,
+        "endChar": 26
+      },
+      "revId": "ebe925547e412ad9c6a61cde3cbb4e09b2e9f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ce51a0f_d9740039",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-23T04:00:04Z",
+      "side": 1,
+      "message": "* @private\n */\nhterm.FindBar.prototype.canUseMatchingRowsIndex_ \u003d function(step) {",
+      "range": {
+        "startLine": 570,
+        "startChar": 0,
+        "endLine": 571,
+        "endChar": 54
+      },
+      "revId": "ebe925547e412ad9c6a61cde3cbb4e09b2e9f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "177946ad_6d637f51",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-23T04:00:04Z",
+      "side": 1,
+      "message": "This function could help:\n\n  expectCanUseMatchingRowsIndex \u003d (selectedRow, step, expected) \u003d\u003e {\n    this.findBar.selectedRow_ \u003d selectedRow;\n    assert.equal(this.canUseMatchingRowsIndex_(step), expected);\n  }",
+      "revId": "ebe925547e412ad9c6a61cde3cbb4e09b2e9f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85472508_fe37b944",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-23T04:00:04Z",
+      "side": 1,
+      "message": "uses-index-correctly",
+      "range": {
+        "startLine": 304,
+        "startChar": 4,
+        "endLine": 304,
+        "endChar": 29
+      },
+      "revId": "ebe925547e412ad9c6a61cde3cbb4e09b2e9f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a364809_b06bb459",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-23T04:00:04Z",
+      "side": 1,
+      "message": "Isn\u0027t screen height 4?  So topRowIndex \u003d\u003d 0, bottomRowIndex \u003d\u003d 3?\n\nIt would be helpful to add a comment:\n\n  // Screen height is 4, topRowIndex \u003d\u003d 0, bottomRowIndex \u003d\u003d 3.\n  // Test when batching is complete.\n  asesrt.equal(this.terminal.getRowCount(), 4);\n  assert.equal(this.findBar.scrollPort_.getTopRowIndex(), 0);\n  assert.equal(this.findBar.scrollPort_.getBottomRowIndex(0), 3);\n  this.findBar.batchRow_ \u003d 5;\n  for (let i \u003d 0; i \u003c 4; i++) {\n    expectCanUseMatchingRowsIndex(i, -1, true);\n    expectCanUseMatchingRowsIndex(i, 1, true);\n  }",
+      "revId": "ebe925547e412ad9c6a61cde3cbb4e09b2e9f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c0d3d89_a441f537",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-23T04:00:04Z",
+      "side": 1,
+      "message": "Use assert.isTrue and assert.isFalse",
+      "range": {
+        "startLine": 307,
+        "startChar": 2,
+        "endLine": 307,
+        "endChar": 8
+      },
+      "revId": "ebe925547e412ad9c6a61cde3cbb4e09b2e9f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93de6996_5853c6ee",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-23T04:00:04Z",
+      "side": 1,
+      "message": "There are 4 rows, and 2 directions, so we can have 8 tests.\n\n  expectCanUseMatchingRowsIndex(0, 1, true);\n  expectCanUseMatchingRowsIndex(1, 1, false);\n  expectCanUseMatchingRowsIndex(2, 1, false);\n  expectCanUseMatchingRowsIndex(3, 1, false);\n  expectCanUseMatchingRowsIndex(0, -1, false);\n  expectCanUseMatchingRowsIndex(1, -1, true);\n  expectCanUseMatchingRowsIndex(2, -1, false);\n  expectCanUseMatchingRowsIndex(3, -1, false);",
+      "revId": "ebe925547e412ad9c6a61cde3cbb4e09b2e9f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
