@@ -34,6 +34,29 @@
       "revId": "6783c3bae4c1ac2d7d48158bbe5947e2961e9339",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a9222f4_69cbef1f",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 25
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-23T03:17:54Z",
+      "side": 1,
+      "message": "An concrete example at the end of this description could help:\n\n  Text displayed in the find bar to show how many matches were found, and which is currently selected. E.g \u00271/3\u0027.",
+      "range": {
+        "startLine": 277,
+        "startChar": 20,
+        "endLine": 277,
+        "endChar": 123
+      },
+      "revId": "6783c3bae4c1ac2d7d48158bbe5947e2961e9339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -160,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "1bc222be_532364a3",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-23T03:17:54Z",
+      "side": 1,
+      "message": "The old text is the text that was on this line before this CL:\n\n Set the background color to highlight the selected find result.",
+      "parentUuid": "f11163cf_44a6d636",
+      "revId": "d3dab60be017330094cdf68878119b3355d138a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c5ee7b05_4f686c01",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 13

@@ -281,6 +281,30 @@
       "revId": "d2818947d688586b089f4fbb2896338e7531705a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00818387_b9e3d225",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-23T03:17:54Z",
+      "side": 1,
+      "message": "Why are we not updating this.results_ when we are changing this.resultCount_ and this.selectedOrdinal_?\n\nI think this should be:\n\n  if (rowResult.length) {\n    this.results_[row] \u003d ...\n  }",
+      "parentUuid": "4c2a4cbd_6f5823c7",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 48
+      },
+      "revId": "d2818947d688586b089f4fbb2896338e7531705a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
