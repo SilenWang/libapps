@@ -19,6 +19,41 @@
     },
     {
       "key": {
+        "uuid": "af9c92ae_f3a7b57d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-23T06:12:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2871722e_25fb97ef",
+      "revId": "a72e8bae7a43ff9b3dc20e13f55a978536775313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1e01e4c_b2a3f724",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-23T06:12:33Z",
+      "side": 1,
+      "message": "I have made changes in another CL (https://chromium-review.googlesource.com/c/apps/libapps/+/2315458) since this CL is already merged.",
+      "revId": "a72e8bae7a43ff9b3dc20e13f55a978536775313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d0326d7_f1cfb556",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 7
@@ -36,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "a7bad830_2690c3c3",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-23T06:12:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d0326d7_f1cfb556",
+      "revId": "a72e8bae7a43ff9b3dc20e13f55a978536775313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59c67025_bd2a5c8c",
         "filename": "hterm/js/hterm_preference_manager.js",
         "patchSetId": 7
@@ -47,6 +100,24 @@
       "writtenOn": "2020-07-20T06:32:28Z",
       "side": 1,
       "message": "this is the same color as find-result-color.  what is the intention here ?",
+      "revId": "a72e8bae7a43ff9b3dc20e13f55a978536775313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d132a64_1b6c9593",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-23T06:12:33Z",
+      "side": 1,
+      "message": "Alpha value is different. This color is specifies the selected result.",
+      "parentUuid": "59c67025_bd2a5c8c",
       "revId": "a72e8bae7a43ff9b3dc20e13f55a978536775313",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
