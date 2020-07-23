@@ -22,6 +22,30 @@
       "revId": "87a5bb46abbe7e82a27c4ccc0d1b38863de8500d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58764247_97ac4f12",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-23T15:19:59Z",
+      "side": 1,
+      "message": "Ya sure it will differentiate it from row \u003d this.results_[rowNum]",
+      "parentUuid": "03c93d33_1d6ca563",
+      "range": {
+        "startLine": 255,
+        "startChar": 46,
+        "endLine": 255,
+        "endChar": 49
+      },
+      "revId": "87a5bb46abbe7e82a27c4ccc0d1b38863de8500d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
