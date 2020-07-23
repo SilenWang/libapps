@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcb641cd_6c61758c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-23T03:22:26Z",
+      "side": 1,
+      "message": "i can\u0027t see why we\u0027d want to allow this in the terminal by default",
+      "revId": "2fc05cbbd25aa6f31efef62151a4129488d5b0a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
