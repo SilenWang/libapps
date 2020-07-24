@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "a17299a9_b24ef425",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-24T07:13:50Z",
+      "side": 1,
+      "message": "looks like the final version merged still had a broken commit message",
+      "parentUuid": "af9c92ae_f3a7b57d",
+      "revId": "a72e8bae7a43ff9b3dc20e13f55a978536775313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1e01e4c_b2a3f724",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -118,6 +136,24 @@
       "side": 1,
       "message": "Alpha value is different. This color is specifies the selected result.",
       "parentUuid": "59c67025_bd2a5c8c",
+      "revId": "a72e8bae7a43ff9b3dc20e13f55a978536775313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb0351ec_fe45e2a4",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-24T07:13:50Z",
+      "side": 1,
+      "message": "OK\n\nthis isn\u0027t an rgb() though, this is rgba().  the find-result-color above is also broken.  this is causing parsing of prefs to fail.",
+      "parentUuid": "9d132a64_1b6c9593",
       "revId": "a72e8bae7a43ff9b3dc20e13f55a978536775313",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
