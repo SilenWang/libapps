@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1620ff8e_9526aab1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-24T07:47:05Z",
+      "side": 1,
+      "message": "just nits really",
+      "revId": "2f5f6fb3b2c33c1999c61ac3f3c201e870723c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d656a3e_9d007583",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 31
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-24T07:47:05Z",
+      "side": 1,
+      "message": "only one blank line",
+      "revId": "2f5f6fb3b2c33c1999c61ac3f3c201e870723c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59463c09_ee5788c5",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 31
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-24T07:47:05Z",
+      "side": 1,
+      "message": "only one blank line",
+      "revId": "2f5f6fb3b2c33c1999c61ac3f3c201e870723c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ae1a8c8_db8884f4",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 31
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-24T07:47:05Z",
+      "side": 1,
+      "message": "remove the leading space on this",
+      "range": {
+        "startLine": 519,
+        "startChar": 0,
+        "endLine": 523,
+        "endChar": 64
+      },
+      "revId": "2f5f6fb3b2c33c1999c61ac3f3c201e870723c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d366ea29_183a0edc",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 31
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-24T07:47:05Z",
+      "side": 1,
+      "message": "indent with tabs, not spaces",
+      "revId": "2f5f6fb3b2c33c1999c61ac3f3c201e870723c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f328923e_d54e549c",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 31
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-24T07:47:05Z",
+      "side": 1,
+      "message": "this should explain what \"1/3\" means.\n\n For example, \u00271/3\u0027 means \u0027the 1st of 3 results\u0027.",
+      "revId": "2f5f6fb3b2c33c1999c61ac3f3c201e870723c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
