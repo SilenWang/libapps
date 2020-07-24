@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "064f6570_7dc0a135",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-24T09:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ded6604_fcc05e84",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 387,
+        "endChar": 64
+      },
+      "revId": "620b9f4fd6b03799319370eb706d6ab9d41bc0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c09b2863_a63c16eb",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 24
@@ -36,6 +60,24 @@
       "writtenOn": "2020-07-24T08:03:24Z",
       "side": 1,
       "message": "why change from |key| to |keyCode| ?  we want to stick to |key| here (and above).",
+      "revId": "620b9f4fd6b03799319370eb706d6ab9d41bc0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2475576c_bfb4d394",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-24T09:05:59Z",
+      "side": 1,
+      "message": "This is done to support different types of keyboard like Dvorak, Russian etc.",
+      "parentUuid": "c09b2863_a63c16eb",
       "revId": "620b9f4fd6b03799319370eb706d6ab9d41bc0fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "68a8aeed_606e4db3",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-24T09:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f75fd26_4f8f7861",
+      "range": {
+        "startLine": 395,
+        "startChar": 0,
+        "endLine": 396,
+        "endChar": 26
+      },
+      "revId": "620b9f4fd6b03799319370eb706d6ab9d41bc0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e49ffc98_c3bdbfdb",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 24
@@ -79,6 +145,24 @@
       "revId": "620b9f4fd6b03799319370eb706d6ab9d41bc0fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29caf8b2_ba1aa35a",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-24T09:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e49ffc98_c3bdbfdb",
+      "revId": "620b9f4fd6b03799319370eb706d6ab9d41bc0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "bd6db9fe_4a7be532",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-24T09:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29308874_5717ed3f",
+      "revId": "620b9f4fd6b03799319370eb706d6ab9d41bc0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "763be71c_7f873678",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 24
@@ -113,6 +215,24 @@
       "revId": "620b9f4fd6b03799319370eb706d6ab9d41bc0fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f06001a0_32c97ce8",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-24T09:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "763be71c_7f873678",
+      "revId": "620b9f4fd6b03799319370eb706d6ab9d41bc0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
