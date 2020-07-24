@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd052016_357b8bf6",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-24T07:48:25Z",
+      "side": 1,
+      "message": "this is rgba(), not rgb().  it\u0027s causing the pref init to fail.\n\nalso, the indentation here is incorrect -- this should be using 4 spaces relative to the ( as you can see with font-family below.",
+      "revId": "1ec3a087c6694d71c1c20eca5fee41e1765b8ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
