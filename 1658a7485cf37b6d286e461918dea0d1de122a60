@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "2398344c_394f43cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-24T07:57:51Z",
+      "side": 1,
+      "message": "in CSI escape sequences, 0 is the default value if not specified (i.e. the parameter is omitted).\n\nthe xterm spec specifically says that the default value is the full size, so i think 0 is an acceptable value for both (either explicitly or implicitly).\nhttps://invisible-island.net/xterm/ctlseqs/ctlseqs.html\n\u003e CSI Ps ; Ps r\n\u003e Set Scrolling Region [top;bottom] (default \u003d full size of window) (DECSTBM), VT100.\n\nactually, the original VT also documents it that way, so a value of 0 meaning the full screen is correct.\nhttps://vt100.net/docs/vt102-ug/chapter5.html\n\u003e Set Top and Bottom Margins (DECSTBM)\n\u003e ESC  [  Pt   ;  Pb   r\n\u003e Selects top and bottom margins, defining the scrolling region. Pt is line number of first line in the scrolling region. Pb is line number of bottom line. If Pt and Pb are not selected, the complete screen is used (no margins).",
+      "revId": "1658a7485cf37b6d286e461918dea0d1de122a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3925dcfb_ac6ab104",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-24T07:57:51Z",
+      "side": 1,
+      "message": "unittests ?  i think we have ones for the scroll region already in hterm_vt_tests.js.",
+      "revId": "1658a7485cf37b6d286e461918dea0d1de122a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32add894_30f5fb96",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 2
@@ -13,6 +47,24 @@
       "writtenOn": "2020-07-23T12:15:03Z",
       "side": 1,
       "message": "Maybe we should just ignore any command where scrollTop \u003c 0  (i.e Pt from DECSTBM \u003c 1)?  The spec states that any command with top \u003e bottom or bottom larger than screen height should be ignored, and it seems that other terminals don\u0027t turn on any scroll region for dpkg.",
+      "revId": "1658a7485cf37b6d286e461918dea0d1de122a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef7894e8_b71f5eda",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 2189,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-24T07:57:51Z",
+      "side": 1,
+      "message": "we should silently ignore negative values",
+      "parentUuid": "32add894_30f5fb96",
       "revId": "1658a7485cf37b6d286e461918dea0d1de122a60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
