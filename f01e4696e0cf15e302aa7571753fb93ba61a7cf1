@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "56de82ee_25dbf333",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-24T07:41:00Z",
+      "side": 1,
+      "message": "should use bug crbug.com/1094894",
+      "revId": "f01e4696e0cf15e302aa7571753fb93ba61a7cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "55072c2f_88b6329e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -13,6 +30,23 @@
       "writtenOn": "2020-07-10T03:15:20Z",
       "side": 1,
       "message": "@vapier, ptal.\n\nI think this code has changed a bit since your initial comments.  Does this code look OK?",
+      "revId": "f01e4696e0cf15e302aa7571753fb93ba61a7cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2707fa92_4d2821af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-24T07:41:00Z",
+      "side": 1,
+      "message": "at some point, Chrome was treating LeftAlt differently from RightAlt.  it seems like that was reverted ?  i think that\u0027s for keybindings-os-defaults without disrupting people too much.\n\nwe\u0027ll have to add support for differentiating between left/right for alt/ctrl/shift, but i don\u0027t think that\u0027ll be too onerous to plumb.",
       "revId": "f01e4696e0cf15e302aa7571753fb93ba61a7cf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
