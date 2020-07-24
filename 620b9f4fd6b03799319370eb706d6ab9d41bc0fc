@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ded6604_fcc05e84",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-24T08:03:24Z",
+      "side": 1,
+      "message": "you check for Ctrl+G twice, so merge them\n\n if (event.ctrlKey \u0026\u0026 event.key \u003d\u003d\u003d \u0027g\u0027) {\n   if (event.shiftKey) {\n     this.onPrevious_();\n   } else {\n     this.onNext_();\n   }\n   event.preventDefault();\n }",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 387,
+        "endChar": 64
+      },
+      "revId": "620b9f4fd6b03799319370eb706d6ab9d41bc0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c09b2863_a63c16eb",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-24T08:03:24Z",
+      "side": 1,
+      "message": "why change from |key| to |keyCode| ?  we want to stick to |key| here (and above).",
+      "revId": "620b9f4fd6b03799319370eb706d6ab9d41bc0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f75fd26_4f8f7861",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-24T08:03:24Z",
+      "side": 1,
+      "message": "time to delete this todo ?",
+      "range": {
+        "startLine": 395,
+        "startChar": 0,
+        "endLine": 396,
+        "endChar": 26
+      },
+      "revId": "620b9f4fd6b03799319370eb706d6ab9d41bc0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e49ffc98_c3bdbfdb",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-24T08:03:24Z",
+      "side": 1,
+      "message": "indent by 4",
+      "revId": "620b9f4fd6b03799319370eb706d6ab9d41bc0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29308874_5717ed3f",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-24T08:03:24Z",
+      "side": 1,
+      "message": "indent by 4",
+      "revId": "620b9f4fd6b03799319370eb706d6ab9d41bc0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "763be71c_7f873678",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-24T08:03:24Z",
+      "side": 1,
+      "message": "line wrap all the args",
+      "revId": "620b9f4fd6b03799319370eb706d6ab9d41bc0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
