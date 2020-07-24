@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02ed32f4_7dd8d459",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 29
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-24T04:27:24Z",
+      "side": 1,
+      "message": "Do you need to remove the check for prevResult here?",
+      "revId": "ccca15a81ff5fd2457066b0f2fe64adf2e1e39c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58341381_2deb04bc",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 29
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-24T04:27:24Z",
+      "side": 1,
+      "message": "I\u0027m still not understanding what happens when we get prevResult.\n\nWhy do we not update this.results_ (in particular rowResult), but we do update resultCount_ and selectedOrdinal_?",
+      "revId": "ccca15a81ff5fd2457066b0f2fe64adf2e1e39c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
