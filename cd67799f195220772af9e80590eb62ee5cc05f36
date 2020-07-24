@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "4b52071e_d45e9754",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-24T02:25:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b668ab8f_8a3902e2",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 48
+      },
+      "revId": "cd67799f195220772af9e80590eb62ee5cc05f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2919a67c_8ad78503",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 15
@@ -222,6 +246,60 @@
       "revId": "cd67799f195220772af9e80590eb62ee5cc05f36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5466ade_08b3d005",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-24T02:25:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f8d1118_022a2ad2",
+      "revId": "cd67799f195220772af9e80590eb62ee5cc05f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4f8c507_4979e340",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-24T02:25:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f8d1118_022a2ad2",
+      "revId": "cd67799f195220772af9e80590eb62ee5cc05f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6cbbbb09_a0040098",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-24T02:25:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f8d1118_022a2ad2",
+      "revId": "cd67799f195220772af9e80590eb62ee5cc05f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

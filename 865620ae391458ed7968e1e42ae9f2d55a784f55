@@ -550,6 +550,24 @@
       "revId": "865620ae391458ed7968e1e42ae9f2d55a784f55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65e3f71d_ca4efa49",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-24T02:25:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e327b7ec_435c9962",
+      "revId": "865620ae391458ed7968e1e42ae9f2d55a784f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
