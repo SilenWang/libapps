@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "9d35dbc4_59a61864",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-25T21:10:19Z",
+      "side": 1,
+      "message": "This change is my direction.  keyCode is the only way to match how chromium works, and be consistent across different keyboard layouts.",
+      "parentUuid": "2475576c_bfb4d394",
+      "revId": "620b9f4fd6b03799319370eb706d6ab9d41bc0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f75fd26_4f8f7861",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 24
