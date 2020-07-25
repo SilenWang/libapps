@@ -22,6 +22,30 @@
       "revId": "151e203d4bd31c8c1544d892a0efe2e95a23b9c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41fc3058_e96a6b3b",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-25T08:58:53Z",
+      "side": 1,
+      "message": "yep, we want to update the default for v4 users.  i wanted to take small steps here which is why i didn\u0027t roll it out at once.  this seems to have settled, so i\u0027ve posted crrev.com/c/2319006.",
+      "parentUuid": "94b1ebaf_0e3f1c52",
+      "range": {
+        "startLine": 1255,
+        "startChar": 6,
+        "endLine": 1255,
+        "endChar": 35
+      },
+      "revId": "151e203d4bd31c8c1544d892a0efe2e95a23b9c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
