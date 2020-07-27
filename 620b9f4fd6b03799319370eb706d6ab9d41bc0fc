@@ -102,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "7f4362a1_4a26a533",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-27T12:19:36Z",
+      "side": 1,
+      "message": "err, what ?  |key| is set to \u0027f\u0027 regardless of keyboard layout.  you can verify this on your system:\nhttps://w3c.github.io/uievents/tools/key-event-viewer.html\n\nit\u0027s also documented that way:\nhttps://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent\n\ni don\u0027t know what you mean by matching chromium.  it treats Ctrl+F as find on US \u0026 Dvorak layouts which is what this code is doing here.",
+      "parentUuid": "9d35dbc4_59a61864",
+      "revId": "620b9f4fd6b03799319370eb706d6ab9d41bc0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7f75fd26_4f8f7861",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 24
