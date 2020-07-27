@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8b4a78c_e5866b38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-27T05:56:50Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "b186dde65be7ce8424b66ffcb07a61a0d14db73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e96a61f5_edd27402",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-27T05:56:50Z",
+      "side": 1,
+      "message": "remove the duplicated line.",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 77
+      },
+      "revId": "b186dde65be7ce8424b66ffcb07a61a0d14db73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a7d8294_49e50642",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-27T05:56:50Z",
+      "side": 1,
+      "message": "do we need this when we are closing the find bar?",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 29
+      },
+      "revId": "b186dde65be7ce8424b66ffcb07a61a0d14db73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
