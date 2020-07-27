@@ -120,6 +120,24 @@
     },
     {
       "key": {
+        "uuid": "15c0b9a0_f4f8f5e7",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-27T20:47:33Z",
+      "side": 1,
+      "message": "I have verified this.\n\nUS Keyboard : keyCode\u003d70, key\u003df, code\u003dKeyF\nDvorak      : keyCode\u003d70, key\u003df, code\u003dKeyY\nRussian     : keyCode\u003d70, key\u003da, code\u003dKeyF\n\nThe only way we can be consistent with chromium (and windows and everything else which uses Ctrl+F for find) is to use keycode.\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:chrome/browser/ui/views/accelerator_table.cc;l\u003d42;drc\u003d8e721d89fb9dbf5ed62cfa43f44d3d27ee1776de?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:ui/events/keycodes/keyboard_codes_posix.h;l\u003d91;drc\u003d8e721d89fb9dbf5ed62cfa43f44d3d27ee1776de?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F",
+      "parentUuid": "7f4362a1_4a26a533",
+      "revId": "620b9f4fd6b03799319370eb706d6ab9d41bc0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7f75fd26_4f8f7861",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 24
