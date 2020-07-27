@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "be22cff7_d974c933",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-27T09:47:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56de82ee_25dbf333",
+      "revId": "f01e4696e0cf15e302aa7571753fb93ba61a7cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55072c2f_88b6329e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -47,6 +65,24 @@
       "writtenOn": "2020-07-24T07:41:00Z",
       "side": 1,
       "message": "at some point, Chrome was treating LeftAlt differently from RightAlt.  it seems like that was reverted ?  i think that\u0027s for keybindings-os-defaults without disrupting people too much.\n\nwe\u0027ll have to add support for differentiating between left/right for alt/ctrl/shift, but i don\u0027t think that\u0027ll be too onerous to plumb.",
+      "revId": "f01e4696e0cf15e302aa7571753fb93ba61a7cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07f8033b_2dc18b17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-27T09:47:57Z",
+      "side": 1,
+      "message": "I\u0027ve changed this so that these shortcuts are set for all users of hterm, not just terminal. Is that what you were suggesting?",
+      "parentUuid": "2707fa92_4d2821af",
       "revId": "f01e4696e0cf15e302aa7571753fb93ba61a7cf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
