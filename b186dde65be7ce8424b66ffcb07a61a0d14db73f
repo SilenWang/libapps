@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "0b0b0b6a_1b82b3f6",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-27T07:32:37Z",
+      "side": 1,
+      "message": "i have made changes in next CL (https://chromium-review.googlesource.com/c/apps/libapps/+/2303235)",
+      "parentUuid": "e96a61f5_edd27402",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 77
+      },
+      "revId": "b186dde65be7ce8424b66ffcb07a61a0d14db73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a7d8294_49e50642",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 35
@@ -62,6 +86,30 @@
       "revId": "b186dde65be7ce8424b66ffcb07a61a0d14db73f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dded3d9e_7f475580",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-27T07:32:37Z",
+      "side": 1,
+      "message": "i have made changes in next CL (https://chromium-review.googlesource.com/c/apps/libapps/+/2303235)",
+      "parentUuid": "1a7d8294_49e50642",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 29
+      },
+      "revId": "b186dde65be7ce8424b66ffcb07a61a0d14db73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
