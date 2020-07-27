@@ -1,0 +1,359 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42c04ea7_aec9d8bd",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-27T23:21:08Z",
+      "side": 1,
+      "message": "We should probably change this to selectedRowNum_",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 19
+      },
+      "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c63e99a_23f72cc7",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-27T23:21:08Z",
+      "side": 1,
+      "message": "Could this be named \u0027selectedResultKnown_\u0027, or can we tell that selectedResult_ is unknown if we set it null?",
+      "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74258b45_791bd0ed",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-27T23:21:08Z",
+      "side": 1,
+      "message": "* @param {boolean\u003d} update True if row should be updated",
+      "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "397eb4ab_e5eb18c9",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-27T23:21:08Z",
+      "side": 1,
+      "message": "hterm.FindBar.prototype.findInRow_ \u003d function(rowNum, update \u003d false) {",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 50
+      },
+      "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd9e16b4_2c7fcc5b",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-27T23:21:08Z",
+      "side": 1,
+      "message": "const prevResult \u003d this.results_[rowNum];\n  if (prevResult \u0026\u0026 !update) {",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 51
+      },
+      "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4ba4ad0_92f50f04",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-27T23:21:08Z",
+      "side": 1,
+      "message": "if (prevResult) {\n    diff -\u003d prevResult.rowResult.length;\n  }",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 3
+      },
+      "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b4e1e08_2a65941e",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-27T23:21:08Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc3f7229_58b68364",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-27T23:21:08Z",
+      "side": 1,
+      "message": "} else {",
+      "range": {
+        "startLine": 351,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 8
+      },
+      "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2eaef10_63b6c8fb",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-27T23:21:08Z",
+      "side": 1,
+      "message": "could this be:\n\n  if (!this.selectedResult_)",
+      "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55b56b7a_4d3a7782",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-27T23:21:08Z",
+      "side": 1,
+      "message": "Need to localize, create a new hterm.msg",
+      "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb46c2cd_c67ee0aa",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-27T23:21:08Z",
+      "side": 1,
+      "message": "} else {",
+      "range": {
+        "startLine": 561,
+        "startChar": 0,
+        "endLine": 562,
+        "endChar": 8
+      },
+      "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8983dc47_175deee7",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-27T23:21:08Z",
+      "side": 1,
+      "message": "We are using \u0027index\u0027 in a lot of different ways.  It would be best to be consistent that ???Num is a row number, and ???Index is a string index (or column position).  Unfortunately, I\u0027ve also suggested the word \u0027index\u0027 for matchingRowsIndex.  Maybe it could be called matchingRowNumsSorted (I think we previously had it something like that).\n\n  const cursorRow \u003d this.terminal_.getCursorRow()\n      + this.scrollPort_.getTopRowIndex();\n  const cursorColIndex \u003d this.terminal_.getCursorColumn();\n  const bottomRowNum \u003d this.terminal_.getRowCount() - 1;",
+      "range": {
+        "startLine": 626,
+        "startChar": 0,
+        "endLine": 630,
+        "endChar": 27
+      },
+      "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bd4a25a_728d650f",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-27T23:21:08Z",
+      "side": 1,
+      "message": "Do you think we should rename this to \u0027binarySearch\u0027?",
+      "range": {
+        "startLine": 638,
+        "startChar": 26,
+        "endLine": 638,
+        "endChar": 33
+      },
+      "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdb145f9_978eeb32",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-27T23:21:08Z",
+      "side": 1,
+      "message": "I can\u0027t tell what this code does or why we need to do it.  Could you put it in its own function and add some function docs?",
+      "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00b54f38_a6ff3421",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-27T23:21:08Z",
+      "side": 1,
+      "message": "this.selectedResult_",
+      "range": {
+        "startLine": 750,
+        "startChar": 27,
+        "endLine": 750,
+        "endChar": 49
+      },
+      "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b086e13a_3a588f85",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-27T23:21:08Z",
+      "side": 1,
+      "message": "/**\n * Notify that one of the rows in screen has changed.\n *\n * @param {number} rowNum\n */\nhterm.FindBar.prototype.notifyChange \u003d function(rowNum) {",
+      "range": {
+        "startLine": 759,
+        "startChar": 0,
+        "endLine": 764,
+        "endChar": 57
+      },
+      "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42f7624f_42e651d0",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-27T23:21:08Z",
+      "side": 1,
+      "message": "My understanding is that we will either insert 1 row into the index, or remove 1 row from it, or do nothing.\n\n  const prev \u003d this.results_[rowNum];\n  if (rowNum \u003d\u003d\u003d this.selectedRowNum_) {\n    this.selectedResult_.classList.remove(\u0027selected\u0027);\n    this.selectedResult_ \u003d null;\n  }\n  const found \u003d this.findInRow_(rowNum, true);\n  this.updateCounterLabel_();\n  this.redraw();\n  // Update the index if the changed row needs to be added or removed.\n  if (!!prev !\u003d\u003d found) {\n    const i \u003d hterm.FindBar.indexOf(this.machingRowsIndex_);\n    if (found) {\n      this.matchingRowsIndex_.splice(i, 0, rowNum);\n    } else {\n      this.matchingRowsIndex_.splice(i, 1);\n    }\n  }",
+      "range": {
+        "startLine": 768,
+        "startChar": 0,
+        "endLine": 780,
+        "endChar": 3
+      },
+      "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
