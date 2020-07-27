@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fe681cf_6935c229",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-27T06:57:22Z",
+      "side": 1,
+      "message": "I\u0027ve fixed the handling for Pt set to zero, and I\u0027ve also fixed our scrolling behavior to work correctly when Pt is not set, but Pb is.",
+      "revId": "b55a5203804bf02de080b7b176e01cf741a1109b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
