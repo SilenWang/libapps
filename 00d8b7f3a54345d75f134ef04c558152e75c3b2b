@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8484aa8_94ad6b4e",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-28T05:08:25Z",
+      "side": 1,
+      "message": "the style we normally use is to wrap at the (, not the \u003d\n\n hterm.FindBar.prototype.findInRow_ \u003d function(\n     rowNum, update \u003d false) {",
+      "revId": "00d8b7f3a54345d75f134ef04c558152e75c3b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99fe3f3c_c543a7a6",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-28T05:08:25Z",
+      "side": 1,
+      "message": "wrap the 1st arg too.  this follows the js guide\u0027s \"rectangle rule\".\n\n    this.counterLabel_.textContent \u003d hterm.msg(\n        \u0027FIND_RESULT_COUNT\u0027, [this.resultCount_]);",
+      "revId": "00d8b7f3a54345d75f134ef04c558152e75c3b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfd0df19_47a28e92",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-28T05:08:25Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "00d8b7f3a54345d75f134ef04c558152e75c3b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e8fe892_bae04d73",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-28T05:08:25Z",
+      "side": 1,
+      "message": "what is \"I\" supposed to be ?  \"index\" ?  we try to avoid mashing l/L/i/I together because they can be hard to read based on the font.  this var might be rendered as \"coll\" for example.\n\njust write out \"colIndex\" if that\u0027s what it\u0027s supposed to be.  and then use \"rowIndex\" to be consistent.\n\nor just use \"row\" and \"col\".",
+      "revId": "00d8b7f3a54345d75f134ef04c558152e75c3b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be3b9912_0392d4b0",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-28T05:08:25Z",
+      "side": 1,
+      "message": "\"result\"",
+      "revId": "00d8b7f3a54345d75f134ef04c558152e75c3b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "890793f3_f568e23f",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-28T05:08:25Z",
+      "side": 1,
+      "message": "this should be on the previous line",
+      "revId": "00d8b7f3a54345d75f134ef04c558152e75c3b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7bbaf41_56d6fa13",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-28T05:08:25Z",
+      "side": 1,
+      "message": "|| goes on the previous line",
+      "revId": "00d8b7f3a54345d75f134ef04c558152e75c3b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62632451_bd3de912",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 2326,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-28T05:08:25Z",
+      "side": 1,
+      "message": "wrap all the args\n\ncomes up below too",
+      "revId": "00d8b7f3a54345d75f134ef04c558152e75c3b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dff99b7d_8298f19f",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 13
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-28T05:08:25Z",
+      "side": 1,
+      "message": "bad style -- only use tabs for indentation",
+      "revId": "00d8b7f3a54345d75f134ef04c558152e75c3b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
