@@ -264,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "1b4aea29_67e35cdf",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 2326,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-28T16:51:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62632451_bd3de912",
+      "revId": "00d8b7f3a54345d75f134ef04c558152e75c3b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dff99b7d_8298f19f",
         "filename": "nassh/_locales/en/messages.json",
         "patchSetId": 13
@@ -275,6 +293,24 @@
       "writtenOn": "2020-07-28T05:08:25Z",
       "side": 1,
       "message": "bad style -- only use tabs for indentation",
+      "revId": "00d8b7f3a54345d75f134ef04c558152e75c3b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f03216d2_52143b6d",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 13
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-28T16:51:23Z",
+      "side": 1,
+      "message": "Actually my editor is showing correct indentation but here in gerrit its not shown properly so i am little confused.",
+      "parentUuid": "dff99b7d_8298f19f",
       "revId": "00d8b7f3a54345d75f134ef04c558152e75c3b2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
