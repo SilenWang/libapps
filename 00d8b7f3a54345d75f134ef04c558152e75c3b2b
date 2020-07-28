@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d8d30bc8_72d707d0",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-28T16:43:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8484aa8_94ad6b4e",
+      "revId": "00d8b7f3a54345d75f134ef04c558152e75c3b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99fe3f3c_c543a7a6",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 13
@@ -33,6 +51,24 @@
       "revId": "00d8b7f3a54345d75f134ef04c558152e75c3b2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e55d0231_b79d1ad7",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-28T16:43:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99fe3f3c_c543a7a6",
+      "revId": "00d8b7f3a54345d75f134ef04c558152e75c3b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "08b35736_66137de8",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-28T16:43:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfd0df19_47a28e92",
+      "revId": "00d8b7f3a54345d75f134ef04c558152e75c3b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e8fe892_bae04d73",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 13
@@ -67,6 +121,24 @@
       "revId": "00d8b7f3a54345d75f134ef04c558152e75c3b2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d7fcc2e_ba3bdd15",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-28T16:43:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e8fe892_bae04d73",
+      "revId": "00d8b7f3a54345d75f134ef04c558152e75c3b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "e3dcc395_cc01f059",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-28T16:43:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be3b9912_0392d4b0",
+      "revId": "00d8b7f3a54345d75f134ef04c558152e75c3b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "890793f3_f568e23f",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 13
@@ -98,6 +188,24 @@
       "writtenOn": "2020-07-28T05:08:25Z",
       "side": 1,
       "message": "this should be on the previous line",
+      "revId": "00d8b7f3a54345d75f134ef04c558152e75c3b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ef2cf6a_93dd6ea1",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-28T16:43:12Z",
+      "side": 1,
+      "message": "SelectCloseToCursor , selects the result just behind cursor and hence if step is negative it doesnt need to be processed further.",
+      "parentUuid": "890793f3_f568e23f",
       "revId": "00d8b7f3a54345d75f134ef04c558152e75c3b2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -118,6 +226,24 @@
       "revId": "00d8b7f3a54345d75f134ef04c558152e75c3b2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0708f2e7_9686b646",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-28T16:43:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7bbaf41_56d6fa13",
+      "revId": "00d8b7f3a54345d75f134ef04c558152e75c3b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

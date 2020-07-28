@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "b163ed0f_69ecf812",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-28T16:43:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20761f20_e4700cae",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 50
+      },
+      "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd9e16b4_2c7fcc5b",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 9
@@ -258,6 +282,30 @@
       "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15b54b54_98ece971",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-28T16:43:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f8fa9d7_31031372",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 51
+      },
+      "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -440,6 +488,24 @@
       "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bf45ad7_18a6618a",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-28T16:43:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "129e26af_55b31ad7",
+      "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
