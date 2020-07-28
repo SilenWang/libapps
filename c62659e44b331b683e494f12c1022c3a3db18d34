@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4b9142f_cf2d32b3",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 37
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-28T04:59:45Z",
+      "side": 1,
+      "message": "we should be ignoring when altKey or metaKey are set.  prob want to ignore that for all shortcuts, so i guess put a single check at the top of the func.",
+      "revId": "c62659e44b331b683e494f12c1022c3a3db18d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

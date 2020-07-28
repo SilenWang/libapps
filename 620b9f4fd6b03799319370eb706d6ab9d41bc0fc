@@ -138,6 +138,24 @@
     },
     {
       "key": {
+        "uuid": "1d658d4f_b0fd7d8f",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-28T04:59:45Z",
+      "side": 1,
+      "message": "while i think you\u0027re correct that we need to use keyCode, i don\u0027t think your intermediate statements there are correct.\n\nyou are correct that Chrome itself is binding Find to the keyCode of 70.  but that doesn\u0027t mean the user is pressing Ctrl+F.  if the keyboard shortcut was really Ctrl+F, then my suggestion to use key\u003d\u003d\u0027f\u0027 would accomplish that.\n\nyour Russian example shows this clearly: the user is pressing Ctrl+а, not Ctrl+F.  Russian keyboards don\u0027t have a Ctrl+F anywhere on them.  Russian keyboard layouts have no Latin A-Z on them, although it can be hard to tell some apart.\nhttps://en.wikipedia.org/wiki/Keyboard_layout#/media/File:KB_Russian.svg\n\nlooking at other keyboard layouts like Thai can make this clearer when it\u0027s obvious none of the script is Latin.\nhttps://upload.wikimedia.org/wikipedia/en/d/d5/Thai_keyboard_layout.png\n\nbut for US Dvorak, it is not using the physical location of the F key as exists on the standard US, it\u0027s in the Dvorak location which is the Y key on the standard US layout.\n\ni don\u0027t know the exact rules that Chrome is applying here as to when it shifts location on the keyboard and when it doesn\u0027t.  maybe for English based layouts, Ctrl+F follows the new location, but for all others, the keycode is from the reference US qwerty keyboard layout.\n\nat any rate, this code needs a comment mentioning that it\u0027s matching keyCode because that\u0027s how Chrome itself behaves across keyboard layouts.",
+      "parentUuid": "15c0b9a0_f4f8f5e7",
+      "revId": "620b9f4fd6b03799319370eb706d6ab9d41bc0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f75fd26_4f8f7861",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 24
