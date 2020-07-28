@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "20761f20_e4700cae",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-28T06:50:33Z",
+      "side": 1,
+      "message": "This should now fit on one line.",
+      "parentUuid": "ca466d24_ab78de55",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 50
+      },
+      "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd9e16b4_2c7fcc5b",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 9
@@ -210,6 +234,30 @@
       "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f8fa9d7_31031372",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-28T06:50:33Z",
+      "side": 1,
+      "message": "Move the declaration of prev above this so that we only look up results_ once.",
+      "parentUuid": "2fe14e46_1b2ae1ed",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 51
+      },
+      "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -374,6 +422,24 @@
       "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "129e26af_55b31ad7",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-28T06:50:33Z",
+      "side": 1,
+      "message": "if (!this.selectedResult_)",
+      "parentUuid": "8440fde2_305148ce",
+      "revId": "ceb30bf4d989a77d4796b35ca20c047c6b0dc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {

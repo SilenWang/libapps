@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfc34904_c6fbe8d5",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-28T06:50:33Z",
+      "side": 1,
+      "message": "-1 indicates that there is no current selected result.",
+      "revId": "00f5b8b928c0c1505d693d652de09e4658e427a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "440c167d_6b234e83",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-28T06:50:33Z",
+      "side": 1,
+      "message": "/**\n   * Search match which is currently selected and will have a different\n   * highlight color.\n   *\n   * @private {?Element}\n   */\n  this.selectedResult_ \u003d null;\n\n\nIt is ok for this be null, but I don\u0027t like the idea of also having undefined have any meaning.  If it isn\u0027t possible to use {?Element}, then we should add the other boolean back.",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 30
+      },
+      "revId": "00f5b8b928c0c1505d693d652de09e4658e427a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec635238_ba4c766f",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-28T06:50:33Z",
+      "side": 1,
+      "message": "if (this.selectedResult_)",
+      "revId": "00f5b8b928c0c1505d693d652de09e4658e427a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "650c8c06_359aa9f1",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-28T06:50:33Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we only clear selectedResult_ if it was in the row that changes?  If it is in any other row which has not changed, then I don\u0027t think we need to clear it.",
+      "revId": "00f5b8b928c0c1505d693d652de09e4658e427a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
