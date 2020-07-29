@@ -425,6 +425,30 @@
     },
     {
       "key": {
+        "uuid": "fb43f73f_12569951",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 28
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-29T02:46:37Z",
+      "side": 1,
+      "message": "Yes, I agree that this could be a good optimization for a future CL.  Thanks for that suggestion.",
+      "parentUuid": "628049c9_fd8fd132",
+      "range": {
+        "startLine": 612,
+        "startChar": 0,
+        "endLine": 614,
+        "endChar": 63
+      },
+      "revId": "4f0cb39c7e7723df5444beef34ab4cd664635fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81dcec85_5e372de8",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 28
