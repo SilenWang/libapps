@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2d248ac_e4d7acad",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 40
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-29T01:00:33Z",
+      "side": 1,
+      "message": "space",
+      "range": {
+        "startLine": 593,
+        "startChar": 17,
+        "endLine": 593,
+        "endChar": 18
+      },
+      "revId": "3bfb480064e7b57fa7498bf0447c87a94a5dd068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ce57292_97217b0f",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 40
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-29T01:00:33Z",
+      "side": 1,
+      "message": "can this give an undefined? I see that you initialize `selectedRow_` to 0, so is undefined a valid value for selectedRow?",
+      "range": {
+        "startLine": 631,
+        "startChar": 26,
+        "endLine": 631,
+        "endChar": 64
+      },
+      "revId": "3bfb480064e7b57fa7498bf0447c87a94a5dd068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb8c6176_21b3d532",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 40
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-29T01:00:33Z",
+      "side": 1,
+      "message": "Does this always update the ordinal to the correct value (even when we cannot use the index)?",
+      "range": {
+        "startLine": 642,
+        "startChar": 0,
+        "endLine": 644,
+        "endChar": 25
+      },
+      "revId": "3bfb480064e7b57fa7498bf0447c87a94a5dd068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
