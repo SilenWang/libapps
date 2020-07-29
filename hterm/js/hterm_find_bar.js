@@ -45,9 +45,6 @@ hterm.FindBar = function(terminal) {
   /** @private {?Element} */
   this.counterLabel_ = null;
 
-  /** @type {boolean} */
-  this.underTest = false;
-
   /**
    * Stores current search results mapping row number to row results.
    * Also works as cache for find-rows.
@@ -212,11 +209,6 @@ hterm.FindBar.prototype.decorate = function(document) {
  * Display find bar.
  */
 hterm.FindBar.prototype.display = function() {
-  if (!this.underTest) {
-    // TODO(crbug.com/209178): To be implemented.
-    return;
-  }
-
   this.scrollPort_.subscribe('scroll', this.onScroll_);
 
   this.findBar_.classList.add('enabled');
