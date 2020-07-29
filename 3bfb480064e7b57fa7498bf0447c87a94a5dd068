@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e13a5e79_0cee5e70",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 40
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-29T02:52:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2d248ac_e4d7acad",
+      "range": {
+        "startLine": 593,
+        "startChar": 17,
+        "endLine": 593,
+        "endChar": 18
+      },
+      "revId": "3bfb480064e7b57fa7498bf0447c87a94a5dd068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ce57292_97217b0f",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 40
