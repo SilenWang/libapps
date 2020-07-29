@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "7cb4b0e7_bf970a39",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-29T04:13:27Z",
+      "side": 1,
+      "message": "Could you add the JS doc description I suggested?",
+      "parentUuid": "2fb8be06_b092c69d",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 30
+      },
+      "revId": "00f5b8b928c0c1505d693d652de09e4658e427a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec635238_ba4c766f",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 12
@@ -151,6 +175,24 @@
       "revId": "00f5b8b928c0c1505d693d652de09e4658e427a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83d972f7_5c21842d",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-29T04:13:27Z",
+      "side": 1,
+      "message": "Please answer my question.",
+      "parentUuid": "8cd390ed_6bd5e28b",
+      "revId": "00f5b8b928c0c1505d693d652de09e4658e427a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

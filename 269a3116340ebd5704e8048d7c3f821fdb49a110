@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d75dec5_0e6426e8",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-29T04:13:27Z",
+      "side": 1,
+      "message": "!\u003d\u003d",
+      "range": {
+        "startLine": 348,
+        "startChar": 61,
+        "endLine": 348,
+        "endChar": 63
+      },
+      "revId": "269a3116340ebd5704e8048d7c3f821fdb49a110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da7aeebe_bb9aa289",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-29T04:13:27Z",
+      "side": 1,
+      "message": "cursorRowMatches",
+      "range": {
+        "startLine": 609,
+        "startChar": 8,
+        "endLine": 609,
+        "endChar": 17
+      },
+      "revId": "269a3116340ebd5704e8048d7c3f821fdb49a110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59c35525_80997aaa",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-29T04:13:27Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d",
+      "range": {
+        "startLine": 648,
+        "startChar": 28,
+        "endLine": 648,
+        "endChar": 30
+      },
+      "revId": "269a3116340ebd5704e8048d7c3f821fdb49a110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70576420_e569dad2",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-29T04:13:27Z",
+      "side": 1,
+      "message": "Instead of calling selectCloseToCursor, would it work to set this.selectedRowNum_ to the cursor row and then let the code fall through and do the regular processing below to find the next selected row up/down?\n\nCould we add some tests for selectNext_ where selectedOrdinal_ \u003d\u003d\u003d -1?",
+      "revId": "269a3116340ebd5704e8048d7c3f821fdb49a110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "597bcae4_40d736fd",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-29T04:13:27Z",
+      "side": 1,
+      "message": "Can you add tests for notifyChange?",
+      "revId": "269a3116340ebd5704e8048d7c3f821fdb49a110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
