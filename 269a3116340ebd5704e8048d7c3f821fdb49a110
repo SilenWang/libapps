@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5905e0ae_e6e48b7e",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-30T00:00:07Z",
+      "side": 1,
+      "message": "I think we should keep another variable to validated selected result as changing ordinal to -1 may lead to loss of information.",
+      "parentUuid": "6d75dec5_0e6426e8",
+      "range": {
+        "startLine": 348,
+        "startChar": 61,
+        "endLine": 348,
+        "endChar": 63
+      },
+      "revId": "269a3116340ebd5704e8048d7c3f821fdb49a110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da7aeebe_bb9aa289",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 20
@@ -45,6 +69,30 @@
       "revId": "269a3116340ebd5704e8048d7c3f821fdb49a110",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3d4b7aa_8d94c238",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-30T00:00:07Z",
+      "side": 1,
+      "message": "This function not needed.",
+      "parentUuid": "da7aeebe_bb9aa289",
+      "range": {
+        "startLine": 609,
+        "startChar": 8,
+        "endLine": 609,
+        "endChar": 17
+      },
+      "revId": "269a3116340ebd5704e8048d7c3f821fdb49a110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "890e9f88_3093b911",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-30T00:00:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59c35525_80997aaa",
+      "range": {
+        "startLine": 648,
+        "startChar": 28,
+        "endLine": 648,
+        "endChar": 30
+      },
+      "revId": "269a3116340ebd5704e8048d7c3f821fdb49a110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70576420_e569dad2",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 20
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "0568d4d5_d3a0c09d",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-30T00:00:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70576420_e569dad2",
+      "revId": "269a3116340ebd5704e8048d7c3f821fdb49a110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "597bcae4_40d736fd",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 20
@@ -102,6 +192,24 @@
       "revId": "269a3116340ebd5704e8048d7c3f821fdb49a110",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea39bd70_c7c7435c",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-30T00:00:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "597bcae4_40d736fd",
+      "revId": "269a3116340ebd5704e8048d7c3f821fdb49a110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

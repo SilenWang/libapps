@@ -108,6 +108,30 @@
     },
     {
       "key": {
+        "uuid": "024f6f29_754f3bc7",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-30T00:00:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cb4b0e7_bf970a39",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 30
+      },
+      "revId": "00f5b8b928c0c1505d693d652de09e4658e427a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec635238_ba4c766f",
         "filename": "hterm/js/hterm_find_bar.js",
         "patchSetId": 12
@@ -193,6 +217,24 @@
       "revId": "00f5b8b928c0c1505d693d652de09e4658e427a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e40e85ab_f45f3e38",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-30T00:00:07Z",
+      "side": 1,
+      "message": "Yes , If results are present on selected row after the changes then, selected Result is moved to first result on the row else the selected result is invalidated and its up to user to decide which row is to be selected.",
+      "parentUuid": "83d972f7_5c21842d",
+      "revId": "00f5b8b928c0c1505d693d652de09e4658e427a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
