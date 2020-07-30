@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e42bba4_ed4171cb",
+        "filename": "hterm/js/hterm_preference_manager_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-30T23:29:17Z",
+      "side": 1,
+      "message": "seems like you could assert the typeof is boolean ?  i don\u0027t think there\u0027s any other value for that type than true or false ?",
+      "revId": "90159f1e3c762521de6be493581af6843815f18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9bd3a00_36ad6c43",
+        "filename": "hterm/js/hterm_preference_manager_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-30T23:29:17Z",
+      "side": 1,
+      "message": "put this into a {} block instead to avoid disabling the lint warning\n\n case \u0027color\u0027: {\n   ...\n }",
+      "revId": "90159f1e3c762521de6be493581af6843815f18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1758947_57a3c803",
+        "filename": "hterm/js/hterm_preference_manager_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-30T23:29:17Z",
+      "side": 1,
+      "message": "there\u0027s an assert.typeOf method for this i discovered recently",
+      "revId": "90159f1e3c762521de6be493581af6843815f18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e072daf_16b15eca",
+        "filename": "hterm/js/hterm_preference_manager_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-30T23:29:17Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "90159f1e3c762521de6be493581af6843815f18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
