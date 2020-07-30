@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b4c73ba_011222ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-30T08:24:33Z",
+      "side": 1,
+      "message": "have you tested the scenario of moving windows from one display to the other ?  the window wouldn\u0027t resize in that situation.  that\u0027s what i was looking into with https://crbug.com/800430#c4 \u0026 using the existing scrollport ruler we have today.",
+      "revId": "6b1519d61eccf9a62774e125fdb82745b4325e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
