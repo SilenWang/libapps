@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f998cc33_0320f6ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-30T20:54:09Z",
+      "side": 1,
+      "message": "lgtm\n\nMike and Jason, today is Shivang\u0027s last day.  If you get a chance, please look at this.",
+      "revId": "c93ad8e21257ea83df68cd66b9ca90377bb59ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7db58c05_9f6da608",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 30
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-30T20:54:09Z",
+      "side": 1,
+      "message": "there",
+      "range": {
+        "startLine": 176,
+        "startChar": 33,
+        "endLine": 176,
+        "endChar": 37
+      },
+      "revId": "c93ad8e21257ea83df68cd66b9ca90377bb59ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "450d0005_662268a0",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 30
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-30T20:54:09Z",
+      "side": 1,
+      "message": "s",
+      "range": {
+        "startLine": 645,
+        "startChar": 30,
+        "endLine": 645,
+        "endChar": 34
+      },
+      "revId": "c93ad8e21257ea83df68cd66b9ca90377bb59ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12d6fb25_6ea092b6",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 30
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-30T20:54:09Z",
+      "side": 1,
+      "message": "optional:\n\nno need for callbackNum:\n\n  callbacks.shift()();",
+      "revId": "c93ad8e21257ea83df68cd66b9ca90377bb59ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9707f9d_703923e3",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 30
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-30T20:54:09Z",
+      "side": 1,
+      "message": "optional:\n\n  callbacks.push(",
+      "range": {
+        "startLine": 480,
+        "startChar": 2,
+        "endLine": 480,
+        "endChar": 17
+      },
+      "revId": "c93ad8e21257ea83df68cd66b9ca90377bb59ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a296bd4_9070ac8c",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 30
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-30T20:54:09Z",
+      "side": 1,
+      "message": "optional:\n\n  callbacks.push(done);",
+      "range": {
+        "startLine": 499,
+        "startChar": 2,
+        "endLine": 499,
+        "endChar": 30
+      },
+      "revId": "c93ad8e21257ea83df68cd66b9ca90377bb59ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10ecdadb_d718520c",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 30
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-30T20:54:09Z",
+      "side": 1,
+      "message": "Sorry Shivang, I\u0027ve changed my mind about this, and I think we should go back to notifying findBar of changes from inside terminal.  Even though it means there are more places where we would call scheduleNotifyChange, it gives us greater scope to be more efficient when we know we are going to repeatedly call insertString or overwriteString such as in terminal print, fill, deleteChars.",
+      "revId": "c93ad8e21257ea83df68cd66b9ca90377bb59ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
