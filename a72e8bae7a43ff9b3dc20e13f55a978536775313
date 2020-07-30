@@ -175,6 +175,24 @@
       "revId": "a72e8bae7a43ff9b3dc20e13f55a978536775313",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e265fb7a_9db99cec",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-30T22:35:53Z",
+      "side": 1,
+      "message": "fixed in crrev.com/c/2330670",
+      "parentUuid": "bb0351ec_fe45e2a4",
+      "revId": "a72e8bae7a43ff9b3dc20e13f55a978536775313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
