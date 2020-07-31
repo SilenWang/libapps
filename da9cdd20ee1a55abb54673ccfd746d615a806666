@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97a9247b_02a07d43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-31T20:21:10Z",
+      "side": 1,
+      "message": "I will submit for Shivang since his account is probably closed now.",
+      "revId": "da9cdd20ee1a55abb54673ccfd746d615a806666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
