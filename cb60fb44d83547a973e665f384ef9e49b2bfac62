@@ -33,6 +33,24 @@
       "revId": "cb60fb44d83547a973e665f384ef9e49b2bfac62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b06638cd_ff25a9d2",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-31T08:52:05Z",
+      "side": 1,
+      "message": "await 0 seems to be good to reschedule once, but multiple calls in a row seem to coallesce.",
+      "parentUuid": "64bbb4ca_ad72b5d5",
+      "revId": "cb60fb44d83547a973e665f384ef9e49b2bfac62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
