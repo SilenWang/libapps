@@ -39,6 +39,30 @@
       "revId": "0ec34f7ec57f10703118822fa034ae61523969c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e3dd7a5_ca3a0a1d",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2020-07-31T06:45:43Z",
+      "side": 1,
+      "message": "+1\n\nE.g. when the user disables --resume-connection for the v4 relay, please.",
+      "parentUuid": "1713c7a6_afd1010d",
+      "range": {
+        "startLine": 320,
+        "startChar": 62,
+        "endLine": 320,
+        "endChar": 63
+      },
+      "revId": "0ec34f7ec57f10703118822fa034ae61523969c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
