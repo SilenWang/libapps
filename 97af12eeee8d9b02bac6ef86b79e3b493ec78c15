@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65ffbac7_52df27e2",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-31T08:32:04Z",
+      "side": 1,
+      "message": "... by clearing the array in situ:\n\n this.matchingRowsIndex_.length \u003d 0;",
+      "revId": "97af12eeee8d9b02bac6ef86b79e3b493ec78c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
