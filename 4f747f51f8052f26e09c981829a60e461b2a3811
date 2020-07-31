@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7145cd7f_aff5cf74",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-31T08:08:13Z",
+      "side": 1,
+      "message": "can this just be document.body.appendChild ?  why does this need to reach into this.terminal_ ?",
+      "revId": "4f747f51f8052f26e09c981829a60e461b2a3811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
