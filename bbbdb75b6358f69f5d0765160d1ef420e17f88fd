@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "049f31b3_b8bfbfdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-31T08:38:00Z",
+      "side": 1,
+      "message": "i thought i had commented on this ...\n\nfont-family is probably the most significant, but other font attributes can affect the size too.  it\u0027s a bit of missing coverage we\u0027ve had.",
+      "revId": "bbbdb75b6358f69f5d0765160d1ef420e17f88fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
