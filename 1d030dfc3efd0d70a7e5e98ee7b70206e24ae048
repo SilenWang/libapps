@@ -1,0 +1,289 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1feeb07c_48cf7d8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-31T08:23:10Z",
+      "side": 1,
+      "message": "mostly nits",
+      "revId": "1d030dfc3efd0d70a7e5e98ee7b70206e24ae048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52204285_b9e4d49d",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-31T08:23:10Z",
+      "side": 1,
+      "message": "hanging indent with ( is 4 spaces per the style guide",
+      "revId": "1d030dfc3efd0d70a7e5e98ee7b70206e24ae048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a99bcab9_a37b4095",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-31T08:23:10Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "1d030dfc3efd0d70a7e5e98ee7b70206e24ae048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6c88e46_d18d206f",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-31T08:23:10Z",
+      "side": 1,
+      "message": "trim this blank line",
+      "revId": "1d030dfc3efd0d70a7e5e98ee7b70206e24ae048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95cff4fd_d66ac895",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-31T08:23:10Z",
+      "side": 1,
+      "message": "only one blank line  needed",
+      "revId": "1d030dfc3efd0d70a7e5e98ee7b70206e24ae048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e66de105_fe3bee0b",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-31T08:23:10Z",
+      "side": 1,
+      "message": "this should be aligned with the (",
+      "revId": "1d030dfc3efd0d70a7e5e98ee7b70206e24ae048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08c89737_1fa51c55",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-31T08:23:10Z",
+      "side": 1,
+      "message": "indent from { should be 2 spaces, not 4",
+      "revId": "1d030dfc3efd0d70a7e5e98ee7b70206e24ae048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79784e7e_d87da74d",
+        "filename": "hterm/js/hterm_find_bar_tests.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-31T08:23:10Z",
+      "side": 1,
+      "message": "use callbacks.push like you do below",
+      "revId": "1d030dfc3efd0d70a7e5e98ee7b70206e24ae048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bac1b8ec_415a8369",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 2191,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-31T08:23:10Z",
+      "side": 1,
+      "message": "this fits on one line",
+      "range": {
+        "startLine": 2190,
+        "startChar": 0,
+        "endLine": 2191,
+        "endChar": 41
+      },
+      "revId": "1d030dfc3efd0d70a7e5e98ee7b70206e24ae048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbfc83a6_534376df",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 2345,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-31T08:23:10Z",
+      "side": 1,
+      "message": "this fits on one line",
+      "range": {
+        "startLine": 2344,
+        "startChar": 0,
+        "endLine": 2345,
+        "endChar": 39
+      },
+      "revId": "1d030dfc3efd0d70a7e5e98ee7b70206e24ae048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2627b773_112be708",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 2376,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-31T08:23:10Z",
+      "side": 1,
+      "message": "this fits on one line",
+      "range": {
+        "startLine": 2375,
+        "startChar": 0,
+        "endLine": 2376,
+        "endChar": 37
+      },
+      "revId": "1d030dfc3efd0d70a7e5e98ee7b70206e24ae048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06d6b6f2_5f558990",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 2588,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-31T08:23:10Z",
+      "side": 1,
+      "message": "bad indentation",
+      "revId": "1d030dfc3efd0d70a7e5e98ee7b70206e24ae048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ba33311_e456930f",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 2590,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-31T08:23:10Z",
+      "side": 1,
+      "message": "this fits on one line",
+      "range": {
+        "startLine": 2589,
+        "startChar": 0,
+        "endLine": 2590,
+        "endChar": 41
+      },
+      "revId": "1d030dfc3efd0d70a7e5e98ee7b70206e24ae048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b3ff4c6_d19de56e",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 2613,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-31T08:23:10Z",
+      "side": 1,
+      "message": "this fits on one line",
+      "range": {
+        "startLine": 2612,
+        "startChar": 0,
+        "endLine": 2613,
+        "endChar": 39
+      },
+      "revId": "1d030dfc3efd0d70a7e5e98ee7b70206e24ae048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22637fba_3457b890",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 36
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-31T08:23:10Z",
+      "side": 1,
+      "message": "just an FYI, updating msgids often invalidates existing translations as the system considers them different.  we try to spend time coming up with encompassing names so we don\u0027t have to rename in the future.  it\u0027s kind of annoying :/.",
+      "revId": "1d030dfc3efd0d70a7e5e98ee7b70206e24ae048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

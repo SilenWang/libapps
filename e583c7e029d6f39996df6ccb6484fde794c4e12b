@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b4338c4_c758aa19",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 36
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-07-31T08:23:10Z",
+      "side": 0,
+      "message": "this idiom is repeated in this func a _lot_.  could we write a short arrow func to reduce the boiler plate without making it unreadable ?\n\n const stepOnce \u003d (prev, next) \u003d\u003e step \u003e 0 : prev : next;\n\nfeel free to use a diff name than |stepOnce| if you can come up with a better one ;).",
+      "revId": "e583c7e029d6f39996df6ccb6484fde794c4e12b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
