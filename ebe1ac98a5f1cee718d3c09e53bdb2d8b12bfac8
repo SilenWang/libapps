@@ -16,6 +16,24 @@
       "revId": "ebe1ac98a5f1cee718d3c09e53bdb2d8b12bfac8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57d523a4_f3ba801d",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 33
+      },
+      "lineNbr": 2382,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-31T02:09:02Z",
+      "side": 1,
+      "message": "I put the function here since there was a if condition which returns. I will put the function at top. Also scheduleNotifyChange keeps track of changed rows and change find results after all the rows have been changed by the user so in my opinion the position of this function will not matter.",
+      "parentUuid": "5ebd855e_2b3c5141",
+      "revId": "ebe1ac98a5f1cee718d3c09e53bdb2d8b12bfac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
