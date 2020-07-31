@@ -16,6 +16,24 @@
       "revId": "6b1519d61eccf9a62774e125fdb82745b4325e30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "005dfc09_711de9e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-07-31T00:17:52Z",
+      "side": 1,
+      "message": "I just tested it and it works. It appears that resize event is indeed fired in the situation. I am going to close the bug.",
+      "parentUuid": "4b4c73ba_011222ae",
+      "revId": "6b1519d61eccf9a62774e125fdb82745b4325e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
