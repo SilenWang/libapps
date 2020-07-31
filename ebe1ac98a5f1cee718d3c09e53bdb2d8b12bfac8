@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ebd855e_2b3c5141",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 33
+      },
+      "lineNbr": 2382,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-07-31T01:56:54Z",
+      "side": 1,
+      "message": "I think this one isn\u0027t needed since we always call the one below.",
+      "revId": "ebe1ac98a5f1cee718d3c09e53bdb2d8b12bfac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
