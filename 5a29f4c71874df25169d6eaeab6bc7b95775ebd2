@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3551161d_ff98ca85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-31T02:58:22Z",
+      "side": 1,
+      "message": "lgtm, I think we can add some unit tests for this.",
+      "revId": "5a29f4c71874df25169d6eaeab6bc7b95775ebd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
