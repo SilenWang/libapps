@@ -16,6 +16,24 @@
       "revId": "278ddf3462b7d45b534f6ab0a6bb685778768975",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce1cfed1_eda9f666",
+        "filename": "hterm/js/hterm_find_bar.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1425208
+      },
+      "writtenOn": "2020-07-31T09:54:36Z",
+      "side": 0,
+      "message": "Done in https://chromium-review.googlesource.com/c/apps/libapps/+/2305810",
+      "parentUuid": "607de0bf_71bad642",
+      "revId": "278ddf3462b7d45b534f6ab0a6bb685778768975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
