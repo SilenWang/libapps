@@ -13,6 +13,7 @@ import {SUPPORTED_FONT_SIZES} from './terminal_common.js';
 import {stylesVars} from './terminal_settings_styles.js';
 import './terminal_settings_ansi_colors.js';
 import './terminal_settings_app.js';
+import './terminal_settings_background.js';
 import './terminal_settings_category_selector.js';
 import './terminal_settings_checkbox.js';
 import './terminal_settings_colorpicker.js';
@@ -96,6 +97,20 @@ export class TerminalSettingsApp extends LitElement {
 
       #left-panel {
         min-width: 192px;
+      }
+
+      terminal-settings-background img {
+        border-radius: 8px;
+        height: 40px;
+        width: 40px;
+      }
+
+      terminal-settings-background input[type="file"] {
+        display: none;
+      }
+
+      terminal-settings-background terminal-settings-button {
+        margin-left: 6px;
       }
 
       terminal-settings-category-option {
@@ -238,16 +253,7 @@ export class TerminalSettingsApp extends LitElement {
 
           <section>
             <h3>${msg('TERMINAL_TITLE_PREF_BACKGROUND')}</h3>
-
-            <ul class="section-body">
-              <li class="setting-container"
-                  title="${msg('HTERM_PREF_BACKGROUND_COLOR')}">
-                <h4>${msg('TERMINAL_NAME_PREF_COLOR')}</h4>
-                <terminal-settings-colorpicker preference="background-color"
-                    disableTransparency>
-                </terminal-settings-colorpicker>
-              </li>
-            </ul>
+            <terminal-settings-background />
           </section>
 
           <section>
