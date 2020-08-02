@@ -439,7 +439,8 @@ hterm.ScrollPort.prototype.paintIframeContents_ = function() {
   this.screen_.setAttribute('aria-readonly', 'true');
   this.screen_.setAttribute('tabindex', '-1');
   this.screen_.style.cssText = `
-      background-color: rgb(var(--hterm-background-color));
+      background-color:
+        rgba(var(--hterm-background-color), var(--hterm-background-alpha));
       caret-color: transparent;
       color: rgb(var(--hterm-foreground-color));
       display: block;
@@ -756,11 +757,6 @@ hterm.ScrollPort.prototype.focus = function() {
  */
 hterm.ScrollPort.prototype.blur = function() {
   this.screen_.blur();
-};
-
-/** @param {string} image */
-hterm.ScrollPort.prototype.setBackgroundImage = function(image) {
-  this.screen_.style.backgroundImage = image;
 };
 
 /** @param {string} size */

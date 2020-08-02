@@ -335,7 +335,7 @@ hterm.Terminal.prototype.setProfile = function(
     },
 
     'background-image': function(v) {
-      terminal.scrollPort_.setBackgroundImage(v);
+      terminal.setBackgroundImage(v);
     },
 
     'background-size': function(v) {
@@ -751,6 +751,22 @@ hterm.Terminal.prototype.setSelectionEnabled = function(state) {
 };
 
 /**
+ * Set the background image.
+ *
+ * If you want this setting to persist, set it through prefs_, rather than
+ * with this method.
+ *
+ * @param {string=} cssUrl The image to set as a css url.  If not defined, we
+ *     reset to the saved user preference.
+ */
+hterm.Terminal.prototype.setBackgroundImage = function(cssUrl) {
+  if (cssUrl === undefined) {
+    cssUrl = this.prefs_.getString('background-image');
+  }
+  this.document_.body.style.backgroundImage = cssUrl;
+};
+
+/**
  * Set the background color.
  *
  * If you want this setting to persist, set it through prefs_, rather than
@@ -766,6 +782,10 @@ hterm.Terminal.prototype.setBackgroundColor = function(color) {
 
   this.backgroundColor_ = lib.colors.normalizeCSS(color);
   this.setRgbColorCssVar('background-color', this.backgroundColor_);
+
+  const ary = lib.colors.crackRGB(lib.notNull(this.backgroundColor_));
+  const alpha = ary && ary.length >= 4 ? ary[3] : '1';
+  this.setCssVar('background-alpha', alpha);
 };
 
 /**
@@ -1696,8 +1716,6 @@ hterm.Terminal.prototype.decorate = function(div) {
  * @private
  */
 hterm.Terminal.prototype.setupScrollPort_ = function() {
-  this.scrollPort_.setBackgroundImage(
-      this.prefs_.getString('background-image'));
   this.scrollPort_.setBackgroundSize(this.prefs_.getString('background-size'));
   this.scrollPort_.setBackgroundPosition(
       this.prefs_.getString('background-position'));
