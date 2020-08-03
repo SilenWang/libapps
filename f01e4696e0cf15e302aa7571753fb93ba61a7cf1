@@ -104,6 +104,24 @@
       "revId": "f01e4696e0cf15e302aa7571753fb93ba61a7cf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8efc3e69_4a3f42bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-08-03T06:52:28Z",
+      "side": 1,
+      "message": "doing it in hterm is half of what i was suggesting ;)\n\ncrbug.com/758715 is required for the other half\n\ni think that strikes a better balance when we\u0027re taking away shortcuts by default",
+      "parentUuid": "37547f33_dfa4f53d",
+      "revId": "f01e4696e0cf15e302aa7571753fb93ba61a7cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
