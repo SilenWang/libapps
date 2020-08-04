@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f560b90_a8b239b2",
+        "filename": "terminal/js/terminal_settings_background.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-08-04T05:40:33Z",
+      "side": 1,
+      "message": "Why do we need to have the whole background section in a custom element? Can we just follow the existing structure of settings-app by:\n* putting back \u003cul class\u003d\"section-body\u003e and \u003cli\u003e elements to the settings-app.\n* creating a new element TerminaSettingsImagePicker, which only deals with the image but not the background color, and adding it to a new \u003cli\u003e in the background section of the settings-app",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 11
+      },
+      "revId": "9038de6b3452e3167ba6f47d860466622bb1c442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a5c161a_4ac03750",
+        "filename": "terminal/js/terminal_settings_background.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-08-04T05:40:33Z",
+      "side": 1,
+      "message": "When I set an image of size 4.7mb, nothing happened and there was an error log of \"exceeded the quota\" in the console. I think we should caputure the error and at least show an notification? Some other ideas:\n* we should enlarge the quota for the terminal\n* store the data more efficiently? I googled a bit and it seems that you can use indexeddb api to store binary data",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 60
+      },
+      "revId": "9038de6b3452e3167ba6f47d860466622bb1c442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
