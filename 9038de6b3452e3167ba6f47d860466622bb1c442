@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b77a9571_a045180f",
+        "filename": "terminal/js/terminal_settings_background.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-08-04T06:21:12Z",
+      "side": 1,
+      "message": "1/ The UX spec shows a number of rows with position and blending, and there is interaction between when the rows are shown.\n\nhttps://docs.google.com/presentation/d/1fPF7iwUiCNzDcSdFzgkYiHMHAmpMul84RCpthXRnYhM/edit#slide\u003did.g899fe3b491_0_39\n\nI don\u0027t want to add position or blending, but if we ever did add them the logic to control them is better to be encapsulated in TerminalSettingsBackground rather in TerminalSettingsApp.\n\n2/ The logic for the image picker is not generic enough that it could be a standalone, reusable element such as TerminalSettingsImagePicker.  It interacts with the pref, and localStorage in ways very specific for the background image.  At best it could be TerminalSettingsBackgroundImagePicker, in which case I think it is simple enough to just have TerminalSettingsBackground.",
+      "parentUuid": "5f560b90_a8b239b2",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 11
+      },
+      "revId": "9038de6b3452e3167ba6f47d860466622bb1c442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a5c161a_4ac03750",
         "filename": "terminal/js/terminal_settings_background.js",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "9038de6b3452e3167ba6f47d860466622bb1c442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "923dcc24_12f3c7bb",
+        "filename": "terminal/js/terminal_settings_background.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-08-04T06:21:12Z",
+      "side": 1,
+      "message": "error message added",
+      "parentUuid": "5a5c161a_4ac03750",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 60
+      },
+      "revId": "9038de6b3452e3167ba6f47d860466622bb1c442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
