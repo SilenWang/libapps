@@ -122,6 +122,24 @@
       "revId": "f01e4696e0cf15e302aa7571753fb93ba61a7cf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73c0d291_df52cf8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-08-04T22:33:03Z",
+      "side": 1,
+      "message": "keybindings-os-defaults is not set by default, so I think it is fine to give this option to users even before we implement crbug.com/758715.\n\nI don\u0027t mind whether we make these 4 shortcuts apply in hterm, or only in terminal.  Let me know and I can either rollback to PS4, or I will change this CL to only set the parser identifiers, and I can do the terminal changes separately.",
+      "parentUuid": "8efc3e69_4a3f42bf",
+      "revId": "f01e4696e0cf15e302aa7571753fb93ba61a7cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
