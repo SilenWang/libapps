@@ -52,6 +52,24 @@
       "revId": "b6873069701b187bd88c3c3660e9a68809773571",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfbbc585_7793cb73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-08-05T07:27:56Z",
+      "side": 1,
+      "message": "For now, I\u0027ll change StorageEvent handling to match getItems.  I\u0027ll see about changing terminal to use lib.Storage.Local.",
+      "parentUuid": "d3c79310_eb5243b6",
+      "revId": "b6873069701b187bd88c3c3660e9a68809773571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
