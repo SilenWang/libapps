@@ -16,6 +16,24 @@
       "revId": "bbbdb75b6358f69f5d0765160d1ef420e17f88fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "888fc952_75021929",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-08-05T05:51:58Z",
+      "side": 1,
+      "message": "You are saying that we don\u0027t sync the css size when some other font preferences change? Can you give an example?",
+      "parentUuid": "049f31b3_b8bfbfdc",
+      "revId": "bbbdb75b6358f69f5d0765160d1ef420e17f88fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
