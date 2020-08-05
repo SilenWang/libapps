@@ -22,6 +22,30 @@
       "revId": "b8cf4ca6f9094f82e9128c3cfa9cfce8cdb8b061",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d5d6ef9_57b98c2d",
+        "filename": "terminal/js/terminal_settings_background_image.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-08-05T04:34:32Z",
+      "side": 1,
+      "message": "OK, I\u0027ll set max width to 100px.",
+      "parentUuid": "dfb6ca34_b709a9eb",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 25
+      },
+      "revId": "b8cf4ca6f9094f82e9128c3cfa9cfce8cdb8b061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

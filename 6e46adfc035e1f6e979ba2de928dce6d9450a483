@@ -90,6 +90,30 @@
     },
     {
       "key": {
+        "uuid": "e53795f3_89c098eb",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 8
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-08-05T04:34:32Z",
+      "side": 1,
+      "message": "yes, I think it is common for small messages to not have period.  I don\u0027t really care either way.",
+      "parentUuid": "48fa8736_c5af64be",
+      "range": {
+        "startLine": 2010,
+        "startChar": 32,
+        "endLine": 2010,
+        "endChar": 41
+      },
+      "revId": "6e46adfc035e1f6e979ba2de928dce6d9450a483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ea4c03f_544e3af8",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 8
