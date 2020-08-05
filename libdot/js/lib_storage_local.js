@@ -32,15 +32,18 @@ lib.Storage.Local.prototype.onStorage_ = function(e) {
     return;
   }
 
-  // JS throws an exception if JSON.parse is given an empty string. So here we
-  // only parse if the value is truthy. This mean the empty string, undefined
-  // and null will not be parsed.
-  const prevValue = e.oldValue ? JSON.parse(e.oldValue) : e.oldValue;
-  const curValue = e.newValue ? JSON.parse(e.newValue) : e.newValue;
+  // Return parsed JSON, or s if parse fails.
+  const checkJson = (s) => {
+    try {
+      return JSON.parse(s);
+    } catch (e) {
+      return s;
+    }
+  };
   const o = {};
   o[e.key] = {
-    oldValue: prevValue,
-    newValue: curValue,
+    oldValue: checkJson(e.oldValue),
+    newValue: checkJson(e.newValue),
   };
 
   for (let i = 0; i < this.observers_.length; i++) {
