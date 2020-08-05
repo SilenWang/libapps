@@ -52,6 +52,24 @@
       "revId": "bbbdb75b6358f69f5d0765160d1ef420e17f88fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50389a20_b4046c93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-08-05T06:34:08Z",
+      "side": 1,
+      "message": "ic. I don\u0027t think we need to worry about font-smoothing though. When it changes we call terminal.syncFontFamily() (in hterm_terminal.js)",
+      "parentUuid": "cb82701f_8337d9d3",
+      "revId": "bbbdb75b6358f69f5d0765160d1ef420e17f88fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
