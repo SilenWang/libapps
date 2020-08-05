@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3c7a5245_c63e3b87",
+        "filename": "terminal/js/terminal_settings_background.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-08-05T00:55:38Z",
+      "side": 1,
+      "message": "Made TerminalSettingsBackgroundImageElement",
+      "parentUuid": "b77a9571_a045180f",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 11
+      },
+      "revId": "9038de6b3452e3167ba6f47d860466622bb1c442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a5c161a_4ac03750",
         "filename": "terminal/js/terminal_settings_background.js",
         "patchSetId": 3
