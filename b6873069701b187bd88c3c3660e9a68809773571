@@ -34,6 +34,24 @@
       "revId": "b6873069701b187bd88c3c3660e9a68809773571",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3c79310_eb5243b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-08-05T05:58:02Z",
+      "side": 1,
+      "message": "i think you have two options here which i outline in the end.  a little bit of journey anyways ...\n\ntechnically, hterm isn\u0027t assuming any of this.  hterm is using the libdot APIs to abstract that away.  it utilizes lib.Storage to abstract the underlying storage \u0026 that provides consistent guarantees, and it passes that storage to lib.PreferenceManager to construct preference objects.  if you want to poke preferences behind the back of both of those APIs, you\u0027re responsible for maintaining the correctness guarantees.  that\u0027s not what you\u0027re doing in Terminal, i\u0027m just laying some base expectations.\n\nlib.Storage.Local\u0027s API guarantees are that the underlying storage it gets/sets is JSON encoded.  if it fails to parse as JSON, then something is corrupted.  was it supposed to be a number ?  a string ?  something else ?  what if the thing doing it wrong tried to store a string that happens to also be valid JSON representation ?  it would be returned as the parsed object, not as the string.\n\nlib.Storage APIs don\u0027t really have a way of carving out a namespace it cares about.  prob too late to add that.  looking at the Web Storage APIs, i don\u0027t think it\u0027s possible to construct your own.\n\ni would argue that the right thing for terminal would be to use lib.Storage.Local instead of accessing window.localStorage directly.  i don\u0027t really see a reason why it would need to.  the libdot APIs add no real override.  failing that, i would argue that items in the storage not get/set by lib.Storage shouldn\u0027t be surfaced there in the first place.  so if JSON.parse fails, return and don\u0027t notify any observers.  they wouldn\u0027t care about the item anyways since it\u0027s not something they\u0027re accessing.\n\nall that said, the current getItem API matches what you\u0027re doing here.  i think it\u0027s wrong, but it\u0027s been this way since the API was first added in Jan 2013, and it\u0027s prob not worth chasing down changing it atm.  if you want to make an internal helper to consolidate the logic between the two funcs to make it clear they\u0027re matching (bug-for-bug), go for it.",
+      "parentUuid": "0b8eb469_2dd7a68f",
+      "revId": "b6873069701b187bd88c3c3660e9a68809773571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
