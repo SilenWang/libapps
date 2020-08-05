@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "8aa56f8f_3191f585",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 8
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-08-05T04:09:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9aba1be_7103c4c5",
+      "range": {
+        "startLine": 2010,
+        "startChar": 32,
+        "endLine": 2010,
+        "endChar": 41
+      },
+      "revId": "6e46adfc035e1f6e979ba2de928dce6d9450a483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ea4c03f_544e3af8",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 8
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "9abe48a1_9c9bf8e5",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-08-05T04:09:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ea4c03f_544e3af8",
+      "range": {
+        "startLine": 108,
+        "startChar": 13,
+        "endLine": 108,
+        "endChar": 33
+      },
+      "revId": "6e46adfc035e1f6e979ba2de928dce6d9450a483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9157154e_67907423",
         "filename": "terminal/js/terminal_settings_background_image.js",
         "patchSetId": 8
@@ -85,6 +133,30 @@
       "revId": "6e46adfc035e1f6e979ba2de928dce6d9450a483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a549503_3865fc68",
+        "filename": "terminal/js/terminal_settings_background_image.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-08-05T04:09:44Z",
+      "side": 1,
+      "message": "Done.  I changed fixed height/width to only set max-height which works for me.",
+      "parentUuid": "9157154e_67907423",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 41
+      },
+      "revId": "6e46adfc035e1f6e979ba2de928dce6d9450a483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
