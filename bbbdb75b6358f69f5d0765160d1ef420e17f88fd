@@ -34,6 +34,24 @@
       "revId": "bbbdb75b6358f69f5d0765160d1ef420e17f88fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb82701f_8337d9d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-08-05T06:05:01Z",
+      "side": 1,
+      "message": "pathologically the font-smoothing could affect this, but more practically the user or embeder could apply custom css to tweak the font like making it bolder\n\nmy CL:1537367 attempted to handle any font changes, but i wasn\u0027t able to get it stable",
+      "parentUuid": "888fc952_75021929",
+      "revId": "bbbdb75b6358f69f5d0765160d1ef420e17f88fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
