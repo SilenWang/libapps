@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "48fa8736_c5af64be",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 8
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-08-05T04:31:46Z",
+      "side": 1,
+      "message": "Is the removal of period intentional?",
+      "parentUuid": "8aa56f8f_3191f585",
+      "range": {
+        "startLine": 2010,
+        "startChar": 32,
+        "endLine": 2010,
+        "endChar": 41
+      },
+      "revId": "6e46adfc035e1f6e979ba2de928dce6d9450a483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ea4c03f_544e3af8",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 8

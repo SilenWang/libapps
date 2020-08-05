@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfb6ca34_b709a9eb",
+        "filename": "terminal/js/terminal_settings_background_image.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-08-05T04:31:46Z",
+      "side": 1,
+      "message": "do we also want to add max-width here? I tested it and the aspect ratio is still correct.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 25
+      },
+      "revId": "b8cf4ca6f9094f82e9128c3cfa9cfce8cdb8b061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
