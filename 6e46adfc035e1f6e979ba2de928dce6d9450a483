@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da239577_e7987522",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-08-05T03:44:19Z",
+      "side": 1,
+      "message": "my only real concern is the image aspect ratio thing. Can we fix it?",
+      "revId": "6e46adfc035e1f6e979ba2de928dce6d9450a483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9aba1be_7103c4c5",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 8
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-08-05T03:44:19Z",
+      "side": 1,
+      "message": "nit: I feel that we only need to tell them \"Image is too large\", but it might be just me, so your call.",
+      "range": {
+        "startLine": 2010,
+        "startChar": 32,
+        "endLine": 2010,
+        "endChar": 41
+      },
+      "revId": "6e46adfc035e1f6e979ba2de928dce6d9450a483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ea4c03f_544e3af8",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-08-05T03:44:19Z",
+      "side": 1,
+      "message": "nit: would it be clearer to call it `watchLocalStorageBackgroundImage()`?",
+      "range": {
+        "startLine": 108,
+        "startChar": 13,
+        "endLine": 108,
+        "endChar": 33
+      },
+      "revId": "6e46adfc035e1f6e979ba2de928dce6d9450a483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9157154e_67907423",
+        "filename": "terminal/js/terminal_settings_background_image.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-08-05T03:44:19Z",
+      "side": 1,
+      "message": "This is likely to change the image aspect ratio and I think it is really ugly. Can we use something keeping the aspect ratio? One way seems to be using a `\u003cdiv\u003e` and set the background image with css.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 41
+      },
+      "revId": "6e46adfc035e1f6e979ba2de928dce6d9450a483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
