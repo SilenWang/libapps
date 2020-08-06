@@ -7,7 +7,7 @@
  *
  * @suppress {moduleLoad}
  */
-import {css, html} from './lit_element.js';
+import {css, html, unsafeCSS} from './lit_element.js';
 import {TerminalSettingsElement} from './terminal_settings_element.js';
 import './terminal_settings_button.js';
 import './terminal_settings_textfield.js';
@@ -27,6 +27,18 @@ export const BACKGROUND_IMAGE_CONVERTER = {
     return `url(${prefix}${display})`;
   },
 };
+
+const FOLDER_OPEN =
+    '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" ' +
+    'width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M20 ' +
+    '6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 ' +
+    '2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/></svg>';
+
+const CLEAR =
+    '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" ' +
+    'width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M19 6.41L17.59 ' +
+    '5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 ' +
+    '17.59 13.41 12z"/></svg>';
 
 export class TerminalSettingsBackgroundImageElement extends
     TerminalSettingsElement {
@@ -63,16 +75,31 @@ export class TerminalSettingsBackgroundImageElement extends
 
       img {
         border-radius: 8px;
+        margin-left: 6px;
         max-height: 40px;
         max-width: 100px;
       }
 
-      input[type="file"] {
-        display: none;
+      #bg-file {
+        background: url('data:image/svg+xml;utf8,${unsafeCSS(FOLDER_OPEN)}')
+            no-repeat left;
+        cursor: pointer;
+        height: 24px;
+        margin-left: 6px;
+        width: 24px;
       }
 
-      terminal-settings-button {
+      #bg-remove {
+        background: url('data:image/svg+xml;utf8,${unsafeCSS(CLEAR)}')
+            no-repeat left;
+        cursor: pointer;
+        height: 24px;
         margin-left: 6px;
+        width: 24px;
+      }
+
+      input[type="file"] {
+        display: none;
       }
     `;
   }
@@ -83,7 +110,7 @@ export class TerminalSettingsBackgroundImageElement extends
     /** @private {string} */
     this.imagePreviewSrc = '';
     /** @private {boolean} */
-    this.showUrl = false;
+    this.showUrl = true;
     /** @private {string} */
     this.errorMsg = '';
   }
@@ -94,22 +121,18 @@ export class TerminalSettingsBackgroundImageElement extends
 
     const textfield = html`
       <terminal-settings-textfield preference="background-image"
-          .converter=${BACKGROUND_IMAGE_CONVERTER}>
+           placeholder="${msg('URL_LABEL')}"
+           .converter=${BACKGROUND_IMAGE_CONVERTER}>
       </terminal-settings-textfield>
     `;
     const previewRemove = html`
       <img src="${this.imagePreviewSrc}">
-      <terminal-settings-button id="bg-remove" @click="${this.onRemove_}">
-        ${msg('REMOVE_LABEL')}
-      </terminal-settings-button>
+      <div id="bg-remove"  title="${msg('REMOVE_LABEL')}"
+          @click="${this.onRemove_}" />
     `;
     const select = html`
-      <terminal-settings-button id="bg-url" @click="${this.onShowUrl_}">
-        ${msg('URL_LABEL')}
-      </terminal-settings-button>
-      <terminal-settings-button id ="bg-file" @click="${this.onOpenFile_}">
-        ${msg('FILE_LABEL')}
-      </terminal-settings-button>
+      <div id ="bg-file" title="${msg('FILE_LABEL')}"
+          @click="${this.onOpenFile_}"/>
       <input id="upload" type="file" @change="${this.onFileChange_}"/>
     `;
 
@@ -123,22 +146,16 @@ export class TerminalSettingsBackgroundImageElement extends
   /** @override */
   preferenceChanged_(prefValue) {
     super.preferenceChanged_(prefValue);
-    this.showUrl = !!prefValue;
+    const localImage = window.localStorage.getItem(this.preference);
+    this.showUrl = !!prefValue || !localImage;
     this.imagePreviewSrc =
         BACKGROUND_IMAGE_CONVERTER.preferenceToDisplay(prefValue) ||
-        window.localStorage.getItem(this.preference);
-  }
-
-  /** @param {!Event} event */
-  onShowUrl_(event) {
-    this.errorMsg = '';
-    this.showUrl = true;
+        localImage;
   }
 
   /** @param {!Event} event */
   onOpenFile_(event) {
     this.errorMsg = '';
-    this.showUrl = false;
     this.shadowRoot.querySelector('#upload').click();
   }
 
@@ -147,6 +164,7 @@ export class TerminalSettingsBackgroundImageElement extends
     this.imagePreviewSrc = '';
     this.errorMsg = '';
     window.localStorage.removeItem(this.preference);
+    this.showUrl = true;
     this.uiChanged_('');
   }
 
@@ -159,6 +177,7 @@ export class TerminalSettingsBackgroundImageElement extends
       try {
         window.localStorage.setItem(this.preference, dataUrl);
         this.imagePreviewSrc = dataUrl;
+        this.showUrl = false;
       } catch (e) {
         console.error(e);
         this.errorMsg = hterm.messageManager.get(

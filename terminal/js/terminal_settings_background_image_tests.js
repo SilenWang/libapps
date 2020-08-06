@@ -69,15 +69,6 @@ describe('terminal_settings_background_image_tests.js', () => {
     assert.equal(this.el.imagePreviewSrc, svgDataUrl);
   });
 
-  it('shows-textfield-on-url-click', async function() {
-    assert.isNull(this.el.querySelector('terminal-settings-textfield'));
-    this.el.shadowRoot.querySelector('#bg-url').click();
-
-    await this.el.updateComplete;
-    assert.isNotNull(
-        this.el.shadowRoot.querySelector('terminal-settings-textfield'));
-  });
-
   it('clears-pref-and-storage-on-remove-click', async function() {
     window.localStorage.setItem('background-image', svgDataUrl);
     await window.preferenceManager.set('background-image', `url(${hubble})`);
@@ -91,10 +82,9 @@ describe('terminal_settings_background_image_tests.js', () => {
 
   it('shows-correct-elements', async function() {
     // No image is set.
-    assert.isNull(
+    assert.isNotNull(
         this.el.shadowRoot.querySelector('terminal-settings-textfield'));
     assert.isNull(this.el.shadowRoot.querySelector('img'));
-    assert.isNotNull(this.el.shadowRoot.querySelector('#bg-url'));
     assert.isNotNull(this.el.shadowRoot.querySelector('#bg-file'));
     assert.isNull(this.el.shadowRoot.querySelector('#bg-remove'));
 
@@ -106,7 +96,6 @@ describe('terminal_settings_background_image_tests.js', () => {
     assert.isNull(
         this.el.shadowRoot.querySelector('terminal-settings-textfield'));
     assert.isNotNull(this.el.shadowRoot.querySelector('img'));
-    assert.isNull(this.el.shadowRoot.querySelector('#bg-url'));
     assert.isNull(this.el.shadowRoot.querySelector('#bg-file'));
     assert.isNotNull(this.el.shadowRoot.querySelector('#bg-remove'));
 
@@ -117,7 +106,6 @@ describe('terminal_settings_background_image_tests.js', () => {
     assert.isNotNull(
         this.el.shadowRoot.querySelector('terminal-settings-textfield'));
     assert.isNotNull(this.el.shadowRoot.querySelector('img'));
-    assert.isNull(this.el.shadowRoot.querySelector('#bg-url'));
     assert.isNull(this.el.shadowRoot.querySelector('#bg-file'));
     assert.isNotNull(this.el.shadowRoot.querySelector('#bg-remove'));
   });
