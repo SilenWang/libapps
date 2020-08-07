@@ -89,12 +89,16 @@ function! s:get_OSC52_DCS (str)
 endfunction
 
 " Echo a string to the terminal without munging the escape sequences.
-"
-" This function causes the terminal to flash as a side effect.  It would be
-" better if it didn't, but I can't figure out how.
-function! s:rawecho (str)
-  exec("silent! !echo " . shellescape(a:str))
-  redraw!
+function! s:rawecho(str)
+  if filewritable('/dev/stderr')
+    " If possible, write the escape sequence directly to stderr.
+    call writefile([a:str], '/dev/stderr', 'b')
+  else
+    " Otherwise, fall back on a shell command to write the escape sequence. This
+    " requires a redraw and causes the screen to flash as a side effect.
+    exec("silent! !echo " . shellescape(a:str))
+    redraw!
+  endif
 endfunction
 
 " Lookup table for s:b64encode.
