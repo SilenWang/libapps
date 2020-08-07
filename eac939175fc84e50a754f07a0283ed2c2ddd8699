@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd62ad33_b4490412",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001886
+      },
+      "writtenOn": "2020-08-07T07:35:47Z",
+      "side": 1,
+      "message": "This is extracted from my fork at https://github.com/ShikChen/osc52.vim. Thanks bcat@ for the great PR at https://github.com/ShikChen/osc52.vim/pull/1.\n\nIt\u0027s my first time send CL to hterm repo. Do we still need to sign CLA [1] given that we are already googlers?\n\n[1] https://chromium.googlesource.com/apps/libapps/+/refs/heads/master/HACK.md#clas",
+      "revId": "eac939175fc84e50a754f07a0283ed2c2ddd8699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
