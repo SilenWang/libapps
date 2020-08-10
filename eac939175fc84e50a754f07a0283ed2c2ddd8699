@@ -33,6 +33,41 @@
       "revId": "eac939175fc84e50a754f07a0283ed2c2ddd8699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f645fbac_4b0f92af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437908
+      },
+      "writtenOn": "2020-08-10T15:01:15Z",
+      "side": 1,
+      "message": "Thanks for upstreaming this! 😊",
+      "revId": "eac939175fc84e50a754f07a0283ed2c2ddd8699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b47b234_e798e0fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437908
+      },
+      "writtenOn": "2020-08-10T15:01:15Z",
+      "side": 1,
+      "message": "I\u0027m not sure, to be honest. I don\u0027t use Neovim. :)\n\nI have been using the writefile-based rawecho implementation on regular Vim for about a week now and it seems to work fine (without the annoying flash every time I copy).",
+      "parentUuid": "f970a34d_31d6dfd0",
+      "revId": "eac939175fc84e50a754f07a0283ed2c2ddd8699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
