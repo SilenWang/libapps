@@ -68,6 +68,24 @@
       "revId": "eac939175fc84e50a754f07a0283ed2c2ddd8699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfe45690_a874f518",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437908
+      },
+      "writtenOn": "2020-08-10T15:31:36Z",
+      "side": 1,
+      "message": "Regarding the modified Neovim patch, it seems to do the same thing, but with Lua instead of Vimscript for the file API. I\u0027m not sure if that\u0027s better, worse, or indifferent.\n\nHowever, I\u0027m pretty sure we want to write to stderr (as this CL does) and not stdout (as the other one does) in any case, to avoid any buffering.",
+      "parentUuid": "f645fbac_4b0f92af",
+      "revId": "eac939175fc84e50a754f07a0283ed2c2ddd8699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
