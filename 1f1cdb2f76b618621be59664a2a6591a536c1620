@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73f4846b_d8a5d4b9",
+        "filename": "terminal/js/terminal_settings_background_image.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-08-11T00:42:42Z",
+      "side": 1,
+      "message": "I think it is weird to dismiss the dialog and display the error here when error happens. What do you think about displaying the error message in the dialog instead?",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 47
+      },
+      "revId": "1f1cdb2f76b618621be59664a2a6591a536c1620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
