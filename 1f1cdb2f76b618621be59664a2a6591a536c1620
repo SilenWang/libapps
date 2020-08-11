@@ -46,6 +46,30 @@
       "revId": "1f1cdb2f76b618621be59664a2a6591a536c1620",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8fc66d11_5f169d81",
+        "filename": "terminal/js/terminal_settings_background_image.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-08-11T00:54:36Z",
+      "side": 1,
+      "message": "yes, let\u0027s do that",
+      "parentUuid": "89b7c366_36172f22",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 47
+      },
+      "revId": "1f1cdb2f76b618621be59664a2a6591a536c1620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
