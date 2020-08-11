@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7da43851_6c256d74",
+        "filename": "hterm/etc/osc52.vim",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001886
+      },
+      "writtenOn": "2020-08-11T03:52:12Z",
+      "side": 1,
+      "message": "Hi, this does not work on my neovim when trying to copy more than 1K bytes at once. Could you help check if https://crrev.com/c/2342513 works for you?\n\nYou can point the plugin to https://github.com/ShikChen/osc52.vim to test if you are using some plugin manager like vim-plug. Thanks.",
+      "revId": "3dbc407908ae6b3a64a9d35ab5c7e4ea62e40ec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
