@@ -22,6 +22,30 @@
       "revId": "1f1cdb2f76b618621be59664a2a6591a536c1620",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89b7c366_36172f22",
+        "filename": "terminal/js/terminal_settings_background_image.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-08-11T00:46:59Z",
+      "side": 1,
+      "message": "When I talked with Ben, this is what we decided for now.  We can discuss at the weekly UI meeting and change if needed.",
+      "parentUuid": "73f4846b_d8a5d4b9",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 47
+      },
+      "revId": "1f1cdb2f76b618621be59664a2a6591a536c1620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
