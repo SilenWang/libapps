@@ -121,4 +121,24 @@ it('overrides-ctrl-n-keymap-and-calls-openWindow', async function() {
   await mockTerminalPrivateController.on('openWindow');
   assert.equal(3, callCount);
 });
+
+it('gets-new-tab-url', async function() {
+  const cwd = '123';
+  const p = 'args[]=--cwd%3D123';
+  const tests = [
+    ['http://host', `http://host?${p}`],
+    ['http://host/', `http://host/?${p}`],
+    ['http://host/path', `http://host/path?${p}`],
+    ['http://host/path/', `http://host/path/?${p}`],
+    ['http://host/path?args[]=--cwd%3D456', `http://host/path?${p}`],
+    ['http://host/path?args[]=--cwd%3D456&a=b', `http://host/path?${p}&a=b`],
+    ['http://host/path?a=b', `http://host/path?a=b&${p}`],
+    ['http://host/path?a=b&args[]=--cwd%3D456', `http://host/path?a=b&${p}`],
+  ];
+  for (const [u, expected] of tests) {
+    assert.equal(u, terminal.getNewTabUrl(u));
+    assert.equal(expected, terminal.getNewTabUrl(u, cwd));
+  }
+});
+
 });
