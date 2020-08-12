@@ -54,6 +54,53 @@ terminal.openOptionsPage = function() {
 };
 
 /**
+ * Returns URL for new tab based on current URL.
+ *
+ * @param {string} currentUrl current URL.
+ * @param {string=} cwd optional value to set for cwd.
+ * @return {string} URL for a new tab.
+ */
+terminal.getNewTabUrl = function(currentUrl, cwd) {
+  if (!cwd) {
+    return currentUrl;
+  }
+  const argsCwd = 'args[]=' + encodeURIComponent('--cwd=' + cwd);
+  const re = /args\[\]=--cwd[^&]*/;
+  if (currentUrl.match(re)) {
+    return currentUrl.replace(re, argsCwd);
+  }
+  const sep = currentUrl.indexOf('?') !== -1 ? '&' : '?';
+  return currentUrl + sep + argsCwd;
+};
+
+/**
+ * Either send a ^T or open a new tab.
+ *
+ * @this {!hterm.Keyboard.KeyMap}
+ * @param {!KeyboardEvent} e The event to process.
+ * @param {!hterm.Keyboard.KeyDef} k
+ * @return {!hterm.Keyboard.KeyDefFunction|string} Key action or sequence.
+ * TODO(crbug.com/1113207): Remove suppress once terminalPrivate externs update
+ *   with getContainerShellPid.
+ * @suppress {checkTypes}
+ */
+terminal.onCtrlT = function(e, k) {
+  if (e.shiftKey || this.keyboard.terminal.passCtrlT) {
+    const id = this.keyboard.terminal.command.id_;
+    return function(e, k) {
+      chrome.terminalPrivate.getContainerShellPid(
+          id, (pid) => {
+            chrome.tabs.create(
+                {url: terminal.getNewTabUrl(window.location.href, pid)});
+          });
+      return hterm.Keyboard.KeyActions.CANCEL;
+    };
+  }
+
+  return '\x14';
+};
+
+/**
  * Either send a ^N or open a new tabbed terminal window.
  *
  * @this {!hterm.Keyboard.KeyMap}
@@ -94,6 +141,7 @@ terminal.init = function(element) {
 
     term.onOpenOptionsPage = terminal.openOptionsPage;
     term.keyboard.keyMap.keyDefs[78].control = terminal.onCtrlN;
+    term.keyboard.keyMap.keyDefs[84].control = terminal.onCtrlT;
     term.setCursorPosition(0, 0);
     term.setCursorVisible(true);
     term.runCommandClass(
