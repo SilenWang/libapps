@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "b3a61819_28dadd8a",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-08-14T06:08:26Z",
+      "side": 1,
+      "message": "i haven\u0027t looked super close, but are you sure ?  you want to maintain the current argv[] search param, but remove any --cwd that might exist, and then append your new --cwd setting ?\n\noff the top of my head:\n\n const url \u003d new URL(currentUrl);\n const params \u003d new URLSearchParams(url.search);\n const args \u003d params.getAll(\u0027argv[]\u0027);\n params.delete(\u0027argv[]\u0027);\n const argCwd \u003d encodeURIComponent(`--cwd\u003d${cwd}`);\n let found \u003d false;\n for (let i \u003d 0; i \u003c args.length; ++i) {\n   let arg \u003d args[i];\n   if (arg.startswith(\u0027--cwd\u003d\u0027)) {\n     arg \u003d argCwd;\n   }\n   params.append(\u0027argv[]\u0027, arg);\n }\n if (!found) {\n   params.append(\u0027argv[]\u0027, argCwd);\n }\n url.search \u003d params.toString();\n return url;\n\ni guess if you don\u0027t care about position of --cwd, it\u0027s even easier.\n\n ...\n params.delete(\u0027argv[]\u0027);\n params.append(\u0027argv[]\u0027, encodeURIComponent(`--cwd\u003d${cwd}`));\n args.forEach((arg) \u003d\u003e {\n   if (!arg.startswith(\u0027--cwd\u003d\u0027)) {\n     params.append(\u0027argv[]\u0027, arg);\n   }\n });\n ...",
+      "parentUuid": "03d815a5_fa7d10ae",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "revId": "eeb0205c529ad1d2f2bf043f2ad36f4b28956a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a20b5ec8_7087617e",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 2
