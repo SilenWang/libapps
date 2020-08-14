@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c19e2dfb_c6801aa1",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-08-14T00:40:37Z",
+      "side": 1,
+      "message": "I think might be cleaner to use API like URLSearchParams to manipulate the url.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "revId": "eeb0205c529ad1d2f2bf043f2ad36f4b28956a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
