@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "03d815a5_fa7d10ae",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-08-14T02:38:53Z",
+      "side": 1,
+      "message": "URLSearchParams doesn\u0027t support having multiple params with the same name like we are doing with \"args[]\", so whether we use URLSearchParams or not, eventually, I need to parse \"--cwd\u003d....\".\n\nI think I\u0027ve got a better way to handle cwd in any case without requiring any change to the web app.",
+      "parentUuid": "be989cfa_2907cfbb",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "revId": "eeb0205c529ad1d2f2bf043f2ad36f4b28956a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a20b5ec8_7087617e",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 2
