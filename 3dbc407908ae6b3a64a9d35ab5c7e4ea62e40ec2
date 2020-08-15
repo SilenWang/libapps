@@ -16,6 +16,24 @@
       "revId": "3dbc407908ae6b3a64a9d35ab5c7e4ea62e40ec2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c20333b5_28e6a6a6",
+        "filename": "hterm/etc/osc52.vim",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1445993
+      },
+      "writtenOn": "2020-08-15T18:44:58Z",
+      "side": 1,
+      "message": "(I thought I sent out my comment but apparently it\u0027s in draft mode)\n\nI tried mine patch to copy the whole osc52.vim file, which is ~5k bytes, and it worked.\n\n2342513 also works for me for both Linux and Mac, but I think /dev/stderr might have portability issues on other systems (e.g. Windows) compare to lua? Maybe we should merge 2342513 first, then I can rebase this change as a fallback to people using neovim but /dev/stderr doesn\u0027t work.",
+      "parentUuid": "7da43851_6c256d74",
+      "revId": "3dbc407908ae6b3a64a9d35ab5c7e4ea62e40ec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
