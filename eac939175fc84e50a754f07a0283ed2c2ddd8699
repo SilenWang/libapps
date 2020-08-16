@@ -104,6 +104,24 @@
       "revId": "eac939175fc84e50a754f07a0283ed2c2ddd8699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "657075e2_c08bcc9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001886
+      },
+      "writtenOn": "2020-08-16T09:05:11Z",
+      "side": 1,
+      "message": "The lua implementation has the same caveat as my previous attempted fix [1] with chansend(). Those neovim only solutions would fail when sending more than 1024 bytes at once.\n\nHmm looks like what we want is sending the control sequence to the current tty, and stdout/stderr is a proxy to that. Maybe we should call writefile() with /dev/tty directly instead of /dev/stderr?\n\nFor buffering, writefile() would call open() and close() on the file, so it should be fine.\n\n[1] https://github.com/ShikChen/osc52.vim/commit/b70d1bce5b213372ee1a39561a89a93a347ca035",
+      "parentUuid": "d2d74964_2accd6ca",
+      "revId": "eac939175fc84e50a754f07a0283ed2c2ddd8699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
