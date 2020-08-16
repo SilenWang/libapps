@@ -34,6 +34,24 @@
       "revId": "3dbc407908ae6b3a64a9d35ab5c7e4ea62e40ec2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57f200f9_98b4de35",
+        "filename": "hterm/etc/osc52.vim",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001886
+      },
+      "writtenOn": "2020-08-16T09:18:31Z",
+      "side": 1,
+      "message": "I tested again with different conditions:\n\n1. Under tmux, it works only under 1K bytes.\n2. Without tmux, it does not work :(\n\nMy testing environment:\n* macOS 10.15.5\n* iTerm2 3.3.12\n* Tmux 3.1\n* NVIM 0.4.3\n* The $TERM variable outside tmux is xterm-256color, and inside tmux is screen-256color.",
+      "parentUuid": "c20333b5_28e6a6a6",
+      "revId": "3dbc407908ae6b3a64a9d35ab5c7e4ea62e40ec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
