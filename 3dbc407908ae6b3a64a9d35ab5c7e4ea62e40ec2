@@ -52,6 +52,24 @@
       "revId": "3dbc407908ae6b3a64a9d35ab5c7e4ea62e40ec2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9097e5be_90c20fda",
+        "filename": "hterm/etc/osc52.vim",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1445993
+      },
+      "writtenOn": "2020-08-18T02:14:05Z",
+      "side": 1,
+      "message": "Maybe it\u0027s iTerm2\u0027s problem? I have no problem copying the whole osc52.vim file with or without tmux, using Secure Shell. I no longer have Mac to test iTerm2.",
+      "parentUuid": "57f200f9_98b4de35",
+      "revId": "3dbc407908ae6b3a64a9d35ab5c7e4ea62e40ec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
