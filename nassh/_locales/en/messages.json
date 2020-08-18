@@ -79,6 +79,10 @@
 			}
 		}
 	},
+	"CONFIRM_BUTTON_LABEL": {
+		"description": "The label for the confirm button in dialogs when confirming user input. It will be shown along with a 'Cancel' button.",
+		"message": "Confirm"
+	},
 	"CONNECTING": {
 		"description": "Status message shown when connecting to a SSH server.",
 		"message": "Connecting to $DESTINATION$...",
@@ -2044,6 +2048,10 @@
 	"TERMINAL_SETTINGS_RESET_DIALOG_TITLE": {
 		"description": "Title for the settings theme reset dialog. The confirmation dialog is shown when a user clicks to reset a theme and restore the default colors and settings.",
 		"message": "Reset theme"
+	},
+	"TERMINAL_SETTINGS_BACKGROUND_IMAGE_DIALOG_TITLE": {
+		"description": "Title for the background image dialog. The dialog allows the user to enter image URL manually or select a background image file.",
+		"message": "Enter image URL"
 	},
 	"TERMINAL_SETTINGS_RESET_LABEL": {
 		"description": "Label for terminal settings reset theme. Clicking reset will restore the default colors and settings for a theme.",
