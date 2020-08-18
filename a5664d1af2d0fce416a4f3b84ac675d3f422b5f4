@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76cdcc1d_d84ecd53",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-08-18T05:13:44Z",
+      "side": 1,
+      "message": "hterm_terminal also has an observer on this pref setting the background image https://osscs.corp.google.com/chromiumos/chromiumos/codesearch/+/master:src/third_party/libapps/hterm/js/hterm_terminal.js;l\u003d338?q\u003dhterm_terminal\u0026ss\u003dchromiumos%2Fchromiumos%2Fcodesearch:src%2Fthird_party%2Flibapps%2F.\n\nWill we always win here? Should we actively reset the sync pref if there is something in local storage?",
+      "range": {
+        "startLine": 328,
+        "startChar": 4,
+        "endLine": 328,
+        "endChar": 22
+      },
+      "revId": "a5664d1af2d0fce416a4f3b84ac675d3f422b5f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2759ffad_76f508d9",
+        "filename": "terminal/js/terminal_settings_background_image.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-08-18T05:13:44Z",
+      "side": 1,
+      "message": "nit: it seems that you can do this after setting the data url successfully instead of resetting and recovering after failure.",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 24
+      },
+      "revId": "a5664d1af2d0fce416a4f3b84ac675d3f422b5f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
