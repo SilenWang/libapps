@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59251baa_4ade556d",
+        "filename": "terminal/js/terminal_settings_background_image.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-08-20T05:02:41Z",
+      "side": 1,
+      "message": "Can we just ignore the pref?  I would rather let users still set that if they want and have it sync.  Then any local file in settings will only apply to the local machine.",
+      "revId": "6ff37c66cf167dc23b6b8bb1bb869976ac6692db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb667107_69940348",
+        "filename": "terminal/js/terminal_settings_background_image_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-08-20T05:02:41Z",
+      "side": 1,
+      "message": "this can probably be deleted?",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 74
+      },
+      "revId": "6ff37c66cf167dc23b6b8bb1bb869976ac6692db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be512f58_dca0aa33",
+        "filename": "terminal/js/terminal_settings_background_image_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-08-20T05:02:41Z",
+      "side": 1,
+      "message": "clears-storage-and-preview-on-remove-click\n\nignore pref",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 57
+      },
+      "revId": "6ff37c66cf167dc23b6b8bb1bb869976ac6692db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
