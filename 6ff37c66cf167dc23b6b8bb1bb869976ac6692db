@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b3cd8585_9d68a140",
+        "filename": "terminal/js/terminal_settings_background_image.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-08-20T05:41:39Z",
+      "side": 1,
+      "message": "Done. I was thinking if the user has set a background url, then it would be weird that when they clicks the remove it just shows up another background image, but I guess it is going to be weird no matter what we do as long as the background url settings is not exposed.",
+      "parentUuid": "59251baa_4ade556d",
+      "revId": "6ff37c66cf167dc23b6b8bb1bb869976ac6692db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb667107_69940348",
         "filename": "terminal/js/terminal_settings_background_image_tests.js",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "330f05a4_ff9100fd",
+        "filename": "terminal/js/terminal_settings_background_image_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-08-20T05:41:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb667107_69940348",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 74
+      },
+      "revId": "6ff37c66cf167dc23b6b8bb1bb869976ac6692db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be512f58_dca0aa33",
         "filename": "terminal/js/terminal_settings_background_image_tests.js",
         "patchSetId": 1
@@ -62,6 +104,30 @@
       "revId": "6ff37c66cf167dc23b6b8bb1bb869976ac6692db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c24924c0_b934914c",
+        "filename": "terminal/js/terminal_settings_background_image_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-08-20T05:41:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be512f58_dca0aa33",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 57
+      },
+      "revId": "6ff37c66cf167dc23b6b8bb1bb869976ac6692db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
