@@ -58,9 +58,7 @@ hterm.ContextMenu.prototype.regenerate_ = function() {
   }
 
   // Clear out existing menu entries.
-  while (this.element_.firstChild) {
-    this.element_.removeChild(this.element_.firstChild);
-  }
+  this.element_.replaceChildren();
 
   this.menu_.forEach(({name, action}) => {
     const menuitem = this.document_.createElement('menuitem');

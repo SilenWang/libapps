@@ -100,9 +100,7 @@ ColumnList.prototype.scheduleRedraw = function() {
 ColumnList.prototype.redraw = function() {
   const div = this.div_;
 
-  while (div.firstChild) {
-    div.removeChild(div.firstChild);
-  }
+  div.replaceChildren();
 
   div.setAttribute('tabindex', '0');
   div.setAttribute('role', 'listbox');

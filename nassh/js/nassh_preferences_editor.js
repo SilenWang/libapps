@@ -519,16 +519,9 @@ PreferencesEditor.prototype.syncPage = function() {
   const menu = document.getElementById('options-settings-menu');
   const eles = document.getElementById('settings');
 
-  /** @param {?Element} parent The node to clear out. */
-  const deleteChildren = (parent) => {
-    while (parent.hasChildNodes()) {
-      parent.removeChild(parent.firstChild);
-    }
-  };
-
   // Clear out previously generated nodes.
-  deleteChildren(menu);
-  deleteChildren(eles);
+  menu.replaceChildren();
+  eles.replaceChildren();
 
   // Create the table of settings.
   for (let i = 0; i < hterm.PreferenceManager.categoryDefinitions.length; i++) {

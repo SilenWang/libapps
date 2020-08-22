@@ -763,9 +763,7 @@ ConnectDialog.prototype.syncIdentityDropdown_ = async function(onSuccess) {
   }
 
   // Reset the list with the current set of keys.
-  while (identitySelect.firstChild) {
-    identitySelect.removeChild(identitySelect.firstChild);
-  }
+  identitySelect.replaceChildren();
 
   const option = document.createElement('option');
   option.textContent = '[default]';

@@ -47,3 +47,21 @@ lib.polyfill.BlobText = function() {
 if (typeof Blob.prototype.arrayBuffer != 'function') {
   Blob.prototype.text = lib.polyfill.BlobText;
 }
+
+/**
+ * https://developer.mozilla.org/en-US/docs/Web/API/ParentNode/replaceChildren
+ *
+ * @param {*} args Nodes or strings for the new children.
+ */
+lib.polyfill.ElementReplaceChildren = function(...args) {
+  // First clear the existing nodes.
+  while (this.lastChild) {
+    this.removeChild(this.lastChild);
+  }
+  // Then add the new nodes.
+  this.append(...args);
+};
+
+if (typeof Element.prototype.replaceChildren != 'function') {
+  Element.prototype.replaceChildren = lib.polyfill.ElementReplaceChildren;
+}

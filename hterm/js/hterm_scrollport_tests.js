@@ -82,9 +82,7 @@ beforeEach(function(done) {
  * Delete the scrollport we created for the test.
  */
 afterEach(function() {
-  while (this.div.firstChild) {
-    this.div.removeChild(this.div.firstChild);
-  }
+  this.div.replaceChildren();
 });
 
 /**
