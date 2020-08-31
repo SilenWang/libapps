@@ -59,13 +59,6 @@ export class TerminalSettingsBackgroundImageElement extends LitElement {
         display: none;
       }
 
-      .open-folder {
-        background: url('data:image/svg+xml;utf8,${unsafeCSS(FOLDER_OPEN)}')
-            no-repeat left;
-        display: inline-block;
-        padding-left: 30px;
-      }
-
       .button-left-margin {
         margin-left: 8px;
       }
@@ -88,7 +81,7 @@ export class TerminalSettingsBackgroundImageElement extends LitElement {
       <terminal-settings-button id='bg-select' class="button-left-margin"
         aria-description="${msg('TERMINAL_SETTINGS_BACKGROUND_IMAGE_HELP')}"
         @click="${this.onOpenFile_}">
-        <span class="open-folder">${msg('SELECT_LABEL')}</span>
+        ${msg('SELECT_LABEL')}
       </terminal-settings-button>
     `;
     const previewRemove = html`
