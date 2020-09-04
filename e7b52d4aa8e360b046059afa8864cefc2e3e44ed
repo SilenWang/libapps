@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57ef6aa3_fc69eeb5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-09-04T07:45:13Z",
+      "side": 1,
+      "message": "add \"nassh:\" prefix",
+      "revId": "e7b52d4aa8e360b046059afa8864cefc2e3e44ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb10df3a_76e6a6ba",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-09-04T07:45:13Z",
+      "side": 1,
+      "message": "period at the end",
+      "revId": "e7b52d4aa8e360b046059afa8864cefc2e3e44ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a17194da_3aa655b8",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-09-04T07:45:13Z",
+      "side": 1,
+      "message": "do we have to worry about this colliding in the future with a registered namespace ?  or not so much ?",
+      "revId": "e7b52d4aa8e360b046059afa8864cefc2e3e44ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
