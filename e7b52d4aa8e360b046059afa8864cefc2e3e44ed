@@ -19,6 +19,42 @@
     },
     {
       "key": {
+        "uuid": "2b6a0272_5238c1ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2020-09-04T07:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57ef6aa3_fc69eeb5",
+      "revId": "e7b52d4aa8e360b046059afa8864cefc2e3e44ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1fb0ca65_fc7cf6e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2020-09-04T07:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57ef6aa3_fc69eeb5",
+      "revId": "e7b52d4aa8e360b046059afa8864cefc2e3e44ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ec17cf6_8b8beb71",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "afc4fe73_74e6de81",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2020-09-04T07:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb10df3a_76e6a6ba",
+      "revId": "e7b52d4aa8e360b046059afa8864cefc2e3e44ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a17194da_3aa655b8",
         "filename": "nassh/js/nassh_agent_message_types.js",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "e7b52d4aa8e360b046059afa8864cefc2e3e44ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50244e01_bf552a8b",
+        "filename": "nassh/js/nassh_agent_message_types.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2020-09-04T07:56:33Z",
+      "side": 1,
+      "message": "Not much since OIDs are hierarchical. Apart from pre-release and dev versions, nothing should ever reference an OID below one that represents a curve. Also, as per https://www.alvestrand.no/objectid/1.3.6.1.4.1.11591.15.1.html, that part of the OID tree is managed by GnuPG. Based on this test (https://github.com/gpg/gnupg/blob/0904b8ef348a52335c378bee6dc90a978885d66f/common/t-openpgp-oid.c#L159) they are aware of others using non-standard OIDs.",
+      "parentUuid": "a17194da_3aa655b8",
+      "revId": "e7b52d4aa8e360b046059afa8864cefc2e3e44ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
