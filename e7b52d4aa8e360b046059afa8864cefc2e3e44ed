@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "1ec17cf6_8b8beb71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2020-09-04T07:46:40Z",
+      "side": 1,
+      "message": "@Mike: I am having trouble testing the change. If I load SecureShellApp-*.zip as an extension (packaged with NaCl from the 0.33 release), I receive a \"port 22 connection refused\" error whenever I try to connect to an SSH server.\n\nI have verified using the debugger that dropping the `.0` suffix of the OID read from the Yubikey (into `curveOid` in `fetchKeyInfo()`) makes the ed25519 work as expected though, so given how short the CL is local testing might not be necessary.",
+      "revId": "e7b52d4aa8e360b046059afa8864cefc2e3e44ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb10df3a_76e6a6ba",
         "filename": "nassh/js/nassh_agent_message_types.js",
         "patchSetId": 2
