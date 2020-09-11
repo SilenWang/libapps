@@ -33,6 +33,23 @@
       "revId": "13add9b9e7f8cdd0dad8adebe55654952ff7f4f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d4c4c566_f3240f44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2020-09-11T05:11:07Z",
+      "side": 1,
+      "message": "Notice next() is a function of %SegmentIterator.prototype% NOT %Segments.prototype%\nand your code can only get %SegmentIterator.prototype% from %Segments.prototype% [ @@iterator ] (). \nYour test code is trying to call %Segments.prototype%.next() which is NOT defined in the spec. The spec only defines %SegmentIterator.prototype%.next ()\n\n",
+      "revId": "13add9b9e7f8cdd0dad8adebe55654952ff7f4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
