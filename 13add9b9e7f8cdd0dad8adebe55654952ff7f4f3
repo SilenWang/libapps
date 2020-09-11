@@ -16,6 +16,23 @@
       "revId": "13add9b9e7f8cdd0dad8adebe55654952ff7f4f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c04ad50_c7e5c87a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2020-09-11T05:05:13Z",
+      "side": 1,
+      "message": "or \nlet segmenter \u003d new Intl.Segmenter(\u0027en\u0027);\nlet segments \u003d seg.segment(\u0027asdf\u0027);\nlet segmentIterator \u003d segments[Symbol.iterator]();\nlet nextReturn \u003d segmentIterator.next();\nconsole.log(nextReturn);\n\u003e {value: {segment: \"a\", index: 0, input: \"asdf\"}, done: false}\nnextReturn \u003d segmentIterator.next();\nconsole.log(nextReturn);\n\u003e {value: {segment: \"s\", index: 1, input: \"asdf\"}, done: false}\nnextReturn \u003d segmentIterator.next();\nconsole.log(nextReturn);\n\u003e {value: {segment: \"d\", index: 2, input: \"asdf\"}, done: false}\nnextReturn \u003d segmentIterator.next();\nconsole.log(nextReturn);\n\u003e {value: {segment: \"f\", index: 3, input: \"asdf\"}, done: false}\nnextReturn \u003d segmentIterator.next();\nconsole.log(nextReturn);\n\u003e {value: undefined, done: true}",
+      "revId": "13add9b9e7f8cdd0dad8adebe55654952ff7f4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
