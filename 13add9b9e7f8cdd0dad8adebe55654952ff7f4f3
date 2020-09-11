@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5821b0a0_bc3479da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2020-09-11T04:55:26Z",
+      "side": 1,
+      "message": "your test case itself is incorrect. \nChrome work perfectly with \nlet segmenter \u003d new Intl.Segmenter(\u0027en\u0027);\nfor (let it of segmenter.segment(\u0027asdf\u0027)) {\n  console.log(it.segment) \n}",
+      "revId": "13add9b9e7f8cdd0dad8adebe55654952ff7f4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
