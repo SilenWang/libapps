@@ -1390,6 +1390,18 @@ nassh.agent.backends.GSC.SmartCardManager.prototype.fetchKeyInfo =
           // Curve is determined by the subsequent bytes encoding the OID.
           const curveOidBytes = appRelatedData.lookup(0xC3).value.slice(1);
           curveOid = nassh.agent.messages.decodeOid(curveOidBytes);
+          if (!(curveOid in nassh.agent.messages.OidToCurveInfo) &&
+              this.reader().toLowerCase().includes('yubikey') &&
+              curveOidBytes.length > 0) {
+            // https://crbug.com/1120933#c10:
+            // Certain Yubikeys (those with firmware version below 5.2.8) may
+            // return an additional uninitialized byte with the OID that should
+            // be ignored. Since there are no curve OIDs that are prefixes of
+            // other valid curve OIDs, we get by without detecting the
+            // firmware version explicitly.
+            const fixedCurveOidBytes = curveOidBytes.slice(0, -1);
+            curveOid = nassh.agent.messages.decodeOid(fixedCurveOidBytes);
+          }
           if (!(curveOid in nassh.agent.messages.OidToCurveInfo)) {
             throw new Error(
                 `SmartCardManager.fetchKeyInfo: unsupported curve OID: ` +
