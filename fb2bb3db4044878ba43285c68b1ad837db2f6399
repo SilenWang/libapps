@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b31f07af_05094f33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2020-09-14T09:18:25Z",
+      "side": 1,
+      "message": "I fixed the nits but am uncertain what to test for here as we seem to be lacking a specification. Yubico has instructed us simply to \"ignore the last byte\" of the raw OID and that\u0027s what we do. Testing how exactly e.g. different human-readable, decoded OIDs are affected by this is possible, but would seem pointless to me as we haven\u0027t received any known-good test vectors from Yubico. \n\nDo you have an idea of what you would like to see tested here?\n\nYubico will send me a few Yubikeys with 5.2.8 once it\u0027s out and I will verify they work with Secure Shell asap.",
+      "parentUuid": "2f49ecc7_18e465cd",
+      "revId": "fb2bb3db4044878ba43285c68b1ad837db2f6399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6613e08f_fc09dd81",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -60,6 +78,24 @@
     },
     {
       "key": {
+        "uuid": "7b1707ea_8ab619aa",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2020-09-14T09:18:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6613e08f_fc09dd81",
+      "revId": "fb2bb3db4044878ba43285c68b1ad837db2f6399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07b8c188_ba41e35a",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
@@ -74,6 +110,24 @@
       "revId": "fb2bb3db4044878ba43285c68b1ad837db2f6399",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f505eb3_1b6626df",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2020-09-14T09:18:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07b8c188_ba41e35a",
+      "revId": "fb2bb3db4044878ba43285c68b1ad837db2f6399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
