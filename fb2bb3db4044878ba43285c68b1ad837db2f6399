@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "3e412c9f_ef56757b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2020-09-16T14:21:21Z",
+      "side": 1,
+      "message": "I refactored the code and added tests.\n\nNote though that while we are testing on the level of human-readable OIDs, the fix is only specified on the raw ASN.1-encoded OID (\"drop the last byte\"). But the tests do serve the purpose of confirming that this fixes the actual problem I encountered with my YK 5.",
+      "parentUuid": "58b1a70c_3ce5335f",
+      "revId": "fb2bb3db4044878ba43285c68b1ad837db2f6399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6613e08f_fc09dd81",
         "filename": "nassh/js/nassh_agent_backend_gsc.js",
         "patchSetId": 1
