@@ -1,0 +1,11 @@
+name: "gtest"
+description: "Google Testing and Mocking Framework"
+
+third_party {
+  url {
+    type: HOMEPAGE
+    value: "https://github.com/google/googletest"
+  }
+  version: "1.16.0"
+  last_upgrade_date { year: 2025 month: 2 day: 7 }
+}

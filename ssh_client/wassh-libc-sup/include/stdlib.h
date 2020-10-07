@@ -17,6 +17,8 @@ __BEGIN_DECLS
 #define unlockpt(fd) 0
 char* ptsname(int fd);
 
+int mkstemp(char *name);
+
 __END_DECLS
 
 #endif
