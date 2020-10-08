@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "035ea6ce_b26e706d",
+        "filename": "terminal/js/terminal_dialog.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-10-08T22:38:17Z",
+      "side": 1,
+      "message": "terminal-dialog",
+      "range": {
+        "startLine": 6,
+        "startChar": 37,
+        "endLine": 6,
+        "endChar": 55
+      },
+      "revId": "1dbe2f8005aaed0dcbad22a096c73d8752a43d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
