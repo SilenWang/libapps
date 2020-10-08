@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a378667_f4ea05cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-10-08T22:51:31Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "7aa3c032834a94494018db05c39ef4f1f21b57a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfc75b9e_217e2ef0",
+        "filename": "ssh_client/third_party/binaryen/METADATA",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-10-08T22:51:31Z",
+      "side": 1,
+      "message": "Needs a file upload - https://commondatastorage.googleapis.com/chromeos-localmirror/secureshell/binaryen-version_97-x86_64-linux.tar.gz currently returns a not found page.",
+      "range": {
+        "startLine": 9,
+        "startChar": 12,
+        "endLine": 9,
+        "endChar": 15
+      },
+      "revId": "7aa3c032834a94494018db05c39ef4f1f21b57a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
