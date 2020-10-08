@@ -2,8 +2,9 @@
 
 Chrome has been deprecating Chrome-specific technologies in favor of standard
 web platform features as they become available.
-Historically, Secure Shell has built on top of a lot of those Chrome-only
-features because there was no other option.
+Historically, Secure Shell has built on top of a lot of those [Chrome App]-only
+features because there was no other option
+[when they were launched][Chrome App launch].
 As a project that has been in active development for almost a decade, and has
 many active users (1 million+ [7DA]'s), we need to make sure things continue to
 work for everyone even as the underlying platform shifts.
@@ -145,6 +146,8 @@ https://dev.chromium.org/chromium-os/developer-information-for-chrome-os-devices
 
 
 [7DA]: https://support.google.com/analytics/answer/6171863
+[Chrome Apps]: https://developer.chrome.com/apps/about_apps
+[Chrome Apps launch]: https://blog.chromium.org/2013/02/chrome-app-launcher-developer-preview.html
 [Chrome Apps deprecation]: https://blog.chromium.org/2016/08/from-chrome-apps-to-web.html
 [Chrome Apps EOL]: https://blog.chromium.org/2020/01/moving-forward-from-chrome-apps.html
 [chrome.sockets API]: https://developer.chrome.com/apps/manifest/sockets
