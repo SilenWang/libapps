@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3513675e_dcbb265d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-10-08T06:21:22Z",
+      "side": 1,
+      "message": "wdyt of this ?  i can keep it locally until CrOS (one day?) gets dark mode support.",
+      "revId": "6db5fc98a9855a9d24a4307993a765631a035cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
