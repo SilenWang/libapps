@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aec6093_c7ca3f39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-10-08T22:50:49Z",
+      "side": 1,
+      "message": "LGTM, just remember to upload the blobs to commondatastorage.googleapis.com.",
+      "revId": "f38c177f9e0e9455048a70f86c4bd64487af31fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b777b5d_949c667d",
+        "filename": "ssh_client/third_party/wasmtime/METADATA",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1326241
+      },
+      "writtenOn": "2020-10-08T22:50:49Z",
+      "side": 1,
+      "message": "https://commondatastorage.googleapis.com/chromeos-localmirror/secureshell/wasmtime-v0.20.0-x86_64-linux.tar.xz gives a 404, needs an upload",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "f38c177f9e0e9455048a70f86c4bd64487af31fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
