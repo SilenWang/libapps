@@ -648,4 +648,11 @@ export class RemoteReceiverWasiPreview1 extends SyscallHandler.Base {
       this.notify_();
     }
   }
+
+  async handle_readpassphrase(prompt, max_len) {
+    const fh = this.vfs.getFileHandle(1);
+    const te = new TextEncoder();
+    fh.write(te.encode(prompt));
+    return {pass: 'yes'};
+  }
 }

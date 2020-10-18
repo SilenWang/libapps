@@ -13,6 +13,7 @@
 
 #include <errno.h>
 #include <stdint.h>
+#include <string.h>
 
 #include <wasi/api.h>
 
@@ -53,6 +54,18 @@ __wasi_fd_t fd_dup2(__wasi_fd_t oldfd, __wasi_fd_t newfd) {
     return -1;
   }
   return newfd;
+}
+
+SYSCALL(readpassphrase)(const char* prompt, __wasi_size_t prompt_len,
+                        char* buf, __wasi_size_t buf_len);
+char* readpassphrase(const char* prompt, char* buf, size_t buf_len, int flags) {
+  __wasi_errno_t error = __wassh_readpassphrase(prompt, strlen(prompt), buf,
+                                                buf_len);
+  if (error != 0) {
+    errno = error;
+    return NULL;
+  }
+  return buf;
 }
 
 SYSCALL(sock_create)(__wasi_fd_t* sock, int domain, int type);
