@@ -22,6 +22,7 @@ C_SOURCES := \
 	dup.c \
 	dup2.c \
 	getsockopt.c \
+	ioctl.c \
 	setsockopt.c \
 	signal.c \
 	socket.c \
