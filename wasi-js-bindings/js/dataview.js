@@ -406,3 +406,113 @@ WasiView.subscription_fd_readwrite_t = {
   },
   struct_size: 4,
 };
+
+/**
+ * DataView with methods for working with WASI C library structures.
+ *
+ * NB: Use of this class is provided more for experimentation rather than
+ * official stable work.  Any syscall interface should only ever be using
+ * the stable WASI API and never reaching directly into wasi-libc structs.
+ *
+ * @implements {WasiViewInterface}
+ */
+export class WasiLibcView extends WasiView {
+  static fromWasiView(view) {
+    return new WasiLibcView(view.buffer, view.byteOffset, view.byteLength);
+  }
+
+  /**
+   * @param {number} byteOffset
+   * @param {!Object} value
+   * @param {boolean=} littleEndian
+   */
+  setInAddr(byteOffset, value, littleEndian = false) {
+    this.setInPort(0, value.sin_port, littleEndian);
+
+    if (typeof value.sin_addr === 'string') {
+      const u8 = new Uint8Array(this.buffer, this.byteOffset, this.byteLength);
+      const sin_addr = value.sin_addr.split('.').map((x) => parseInt(x, 10));
+      u8.set(sin_addr, 4);
+    } else if (typeof value.sin_addr === 'number') {
+      this.setInAddr(4, value.sin_addr);
+    } else if (value.sin_addr.length === 4) {
+      const u8 = new Uint8Array(this.buffer, this.byteOffset, this.byteLength);
+      u8.set(value.sin_addr, 4);
+    } else {
+      throw new Error(`Unable to handle sin_addr "${value.sin_addr}"`);
+    }
+  }
+
+  /**
+   * @param {number} byteOffset
+   * @param {!Object} value
+   * @param {boolean=} littleEndian
+   */
+  setInAddr6(byteOffset, value, littleEndian = false) {
+    this.setInPort(0, value.sin6_port, littleEndian);
+    this.setUint32(4, value.sin6_flowinfo ?? 0, littleEndian);
+    this.setUint32(24, value.sin6_scope_id ?? 0, littleEndian);
+
+    if (typeof value.sin6_addr === 'string') {
+      const u8 = new Uint8Array(this.buffer, this.byteOffset, this.byteLength);
+      const sin6_addr = value.sin6_addr.split(':').map((x) => parseInt(x, 16));
+      u8.set(sin6_addr, 16);
+    } else if (value.sin6_addr.length === 16) {
+      const u8 = new Uint8Array(this.buffer, this.byteOffset, this.byteLength);
+      u8.set(value.sin6_addr, 8);
+    } else {
+      throw new Error(`Unable to handle sin6_addr "${value.sin6_addr}"`);
+    }
+  }
+}
+
+/**
+ * These match the __wasi_*_t typedefs.
+ *
+ * @override
+ * @type {!Object<string, !Array<string>>}
+ */
+WasiLibcView.typedefs = {
+  'Uint8': [
+    'Sigset',
+  ],
+  'Uint16': [
+    'InPort', 'SaFamily',
+  ],
+  'Int32': [
+    'Blksize', 'Ssize',
+  ],
+  'Uint32': [
+    'Gid', 'InAddr', 'Mode', 'Nfds', 'Socklen',
+  ],
+  'BigInt64': [
+    'Blkcnt', 'Clock', 'Off', 'Suseconds', 'Time',
+  ],
+  'BigUint64': [
+    'Dev', 'Ino', 'Nlink',
+  ],
+};
+Object.entries(WasiLibcView.typedefs).forEach(([type, wasiTypes]) => {
+  wasiTypes.forEach((wasiType) => {
+    // Make sure we don't clash with WasiView.
+    if (WasiView.prototype[`get${wasiType}`] !== undefined) {
+      throw new Error(`"${wasiType}" defined on both WASI & wasi-libc views`);
+    }
+    WasiView.prototype[`get${wasiType}`] = DataView.prototype[`get${type}`];
+    WasiView.prototype[`set${wasiType}`] = DataView.prototype[`set${type}`];
+  });
+});
+
+/*
+ * struct sockaddr_in {
+ *   in_port_t sin_port;
+ *   struct in_addr sin_addr;
+ * };
+ */
+WasiLibcView.sockaddr_in_t = {
+  fields: {
+    sin_port: {offset: 0, type: 'InPort'},
+    sin_addr: {offset: 2, type: 'InAddr'},
+  },
+  struct_size: 4,
+};
