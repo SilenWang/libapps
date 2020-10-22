@@ -16,6 +16,24 @@
       "message": "Is this file meant to be deleted?",
       "revId": "925c87dfa137294610ac864e3093bb7c420a9cd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36127f31_cc91d321",
+        "filename": "libdot/concat/libdot.concat",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-10-22T21:14:47Z",
+      "side": 0,
+      "message": "it was supposed to be deleted in a diff CL",
+      "parentUuid": "01d6313a_b3c1032e",
+      "revId": "925c87dfa137294610ac864e3093bb7c420a9cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
