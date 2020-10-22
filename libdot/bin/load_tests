@@ -21,6 +21,11 @@ TEST_PAGE = (libdot.DIR / "html" / "lib_test.html").relative_to(
 )
 
 
+def _mkdeps(_opts):
+    """Build the required deps for the test suite."""
+    libdot.npm.run(["run", "build:deps"], cwd=libdot.DIR)
+
+
 def get_parser(port: int = 8080):
     """Get a parser for our test runner."""
     parser = libdot.ArgumentParser(
@@ -194,7 +199,7 @@ def test_runner_main(argv, path, serve=False, mkdeps=None):
 
 def main(argv):
     """The main func!"""
-    return test_runner_main(argv, TEST_PAGE, serve=True)
+    return test_runner_main(argv, TEST_PAGE, serve=True, mkdeps=_mkdeps)
 
 
 if __name__ == "__main__":

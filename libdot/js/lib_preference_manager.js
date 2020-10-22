@@ -2,10 +2,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import * as lib from '../index.js';
 
 /**
- * Constructor for lib.PreferenceManager objects.
+ * Constructor for PreferenceManager objects.
  *
  * These objects deal with persisting changes to stable storage and notifying
  * consumers when preferences change.
@@ -23,7 +23,7 @@
  *     should start with a '/'.  If not provided, it defaults to '/'.
  * @constructor
  */
-lib.PreferenceManager = function(storage, prefix = '/') {
+export function PreferenceManager(storage, prefix = '/') {
   this.storage = storage;
   this.storageObserver_ = this.onStorageChange_.bind(this);
   this.storage.addObserver(this.storageObserver_);
@@ -40,7 +40,7 @@ lib.PreferenceManager = function(storage, prefix = '/') {
   // to elide redundant storage writes (for quota reasons).
   this.isImportingJson_ = false;
 
-  /** @type {!Object<string, !lib.PreferenceManager.Record>} */
+  /** @type {!Object<string, !PreferenceManager.Record>} */
   this.prefRecords_ = {};
   this.globalObservers_ = [];
   this.prefixObservers_ = [];
@@ -62,7 +62,7 @@ lib.PreferenceManager = function(storage, prefix = '/') {
   //    }
   //  }
   this.childLists_ = {};
-};
+}
 
 /**
  * Used internally to indicate that the current value of the preference should
@@ -72,7 +72,7 @@ lib.PreferenceManager = function(storage, prefix = '/') {
  *
  * @type {symbol}
  */
-lib.PreferenceManager.prototype.DEFAULT_VALUE = Symbol('DEFAULT_VALUE');
+PreferenceManager.prototype.DEFAULT_VALUE = Symbol('DEFAULT_VALUE');
 
 /**
  * An individual preference.
@@ -84,7 +84,7 @@ lib.PreferenceManager.prototype.DEFAULT_VALUE = Symbol('DEFAULT_VALUE');
  * @param {*} defaultValue The default value for this preference.
  * @constructor
  */
-lib.PreferenceManager.Record = function(name, defaultValue) {
+PreferenceManager.Record = function(name, defaultValue) {
   this.name = name;
   this.defaultValue = defaultValue;
   this.currentValue = this.DEFAULT_VALUE;
@@ -96,27 +96,27 @@ lib.PreferenceManager.Record = function(name, defaultValue) {
  *
  * @type {symbol}
  */
-lib.PreferenceManager.Record.prototype.DEFAULT_VALUE =
-    lib.PreferenceManager.prototype.DEFAULT_VALUE;
+PreferenceManager.Record.prototype.DEFAULT_VALUE =
+    PreferenceManager.prototype.DEFAULT_VALUE;
 
 /**
  * Register a callback to be invoked when this preference changes.
  *
- * @param {function(string, string, !lib.PreferenceManager)} observer The
+ * @param {function(string, string, !PreferenceManager)} observer The
  *     function to invoke.  It will receive the new value, the name of the
  *     preference, and a reference to the PreferenceManager as parameters.
  */
-lib.PreferenceManager.Record.prototype.addObserver = function(observer) {
+PreferenceManager.Record.prototype.addObserver = function(observer) {
   this.observers.push(observer);
 };
 
 /**
  * Unregister an observer callback.
  *
- * @param {function(string, string, !lib.PreferenceManager)} observer A
+ * @param {function(string, string, !PreferenceManager)} observer A
  *     previously registered callback.
  */
-lib.PreferenceManager.Record.prototype.removeObserver = function(observer) {
+PreferenceManager.Record.prototype.removeObserver = function(observer) {
   const i = this.observers.indexOf(observer);
   if (i >= 0) {
     this.observers.splice(i, 1);
@@ -128,7 +128,7 @@ lib.PreferenceManager.Record.prototype.removeObserver = function(observer) {
  *
  * @return {*} The value for this preference.
  */
-lib.PreferenceManager.Record.prototype.get = function() {
+PreferenceManager.Record.prototype.get = function() {
   const result = this.currentValue === this.DEFAULT_VALUE ?
       this.defaultValue : this.currentValue;
 
@@ -148,7 +148,7 @@ lib.PreferenceManager.Record.prototype.get = function() {
  * @param {string} prefix
  * @param {function()=} callback Optional function to invoke when completed.
  */
-lib.PreferenceManager.prototype.setPrefix = function(prefix, callback) {
+PreferenceManager.prototype.setPrefix = function(prefix, callback) {
   if (!prefix.endsWith('/')) {
     prefix += '/';
   }
@@ -192,7 +192,7 @@ lib.PreferenceManager.prototype.setPrefix = function(prefix, callback) {
  * @param {function()=} callback Optional function to invoke when the read
  *     has completed.
  */
-lib.PreferenceManager.prototype.readStorage = function(callback = undefined) {
+PreferenceManager.prototype.readStorage = function(callback = undefined) {
   let pendingChildren = 0;
 
   function onChildComplete() {
@@ -242,12 +242,12 @@ lib.PreferenceManager.prototype.readStorage = function(callback = undefined) {
  * @param {string|number|boolean|!Object|!Array|null} value The default value of
  *     this preference.  Anything that can be represented in JSON is a valid
  *     default value.
- * @param {function(*, string, !lib.PreferenceManager)=} onChange A
+ * @param {function(*, string, !PreferenceManager)=} onChange A
  *     function to invoke when the preference changes.  It will receive the new
  *     value, the name of the preference, and a reference to the
  *     PreferenceManager as parameters.
  */
-lib.PreferenceManager.prototype.definePreference = function(
+PreferenceManager.prototype.definePreference = function(
     name, value, onChange = undefined) {
 
   let record = this.prefRecords_[name];
@@ -255,7 +255,7 @@ lib.PreferenceManager.prototype.definePreference = function(
     this.changeDefault(name, value);
   } else {
     record = this.prefRecords_[name] =
-        new lib.PreferenceManager.Record(name, value);
+        new PreferenceManager.Record(name, value);
   }
 
   if (onChange) {
@@ -270,7 +270,7 @@ lib.PreferenceManager.prototype.definePreference = function(
  *     array should contain the [key, value, onChange] parameters for a
  *     preference.
  */
-lib.PreferenceManager.prototype.definePreferences = function(defaults) {
+PreferenceManager.prototype.definePreferences = function(defaults) {
   for (let i = 0; i < defaults.length; i++) {
     this.definePreference(defaults[i][0], defaults[i][1], defaults[i][2]);
   }
@@ -289,12 +289,12 @@ lib.PreferenceManager.prototype.definePreferences = function(defaults) {
  *     preference on this PreferenceManager used to store the ordered list of
  *     child ids.  It is also used in get/add/remove operations to identify the
  *     list of children to operate on.
- * @param {function(!lib.PreferenceManager, string)} childFactory A function
+ * @param {function(!PreferenceManager, string)} childFactory A function
  *     that will be used to generate instances of these children.  The factory
- *     function will receive the parent lib.PreferenceManager object and a
- *     unique id for the new child preferences.
+ *     function will receive the parent PreferenceManager object and a unique id
+ *     for the new child preferences.
  */
-lib.PreferenceManager.prototype.defineChildren = function(
+PreferenceManager.prototype.defineChildren = function(
     listName, childFactory) {
 
   // Define a preference to hold the ordered list of child ids.
@@ -307,21 +307,21 @@ lib.PreferenceManager.prototype.defineChildren = function(
 /**
  * Register a callback to be invoked when PreferenceManager prefix changes.
  *
- * @param {function(string, !lib.PreferenceManager)} observer The
- *     function to invoke.  It will receive the new prefix, and a reference
- *     to the PreferenceManager as parameters.
+ * @param {function(string, !PreferenceManager)} observer The function to
+ *     invoke.  It will receive the new prefix, and a reference to the
+ *     PreferenceManager as parameters.
  */
-lib.PreferenceManager.prototype.addPrefixObserver = function(observer) {
+PreferenceManager.prototype.addPrefixObserver = function(observer) {
   this.prefixObservers_.push(observer);
 };
 
 /**
  * Unregister an observer callback.
  *
- * @param {function(string, !lib.PreferenceManager)} observer A
- *     previously registered callback.
+ * @param {function(string, !PreferenceManager)} observer A previously
+ *     registered callback.
  */
-lib.PreferenceManager.prototype.removePrefixObserver = function(observer) {
+PreferenceManager.prototype.removePrefixObserver = function(observer) {
   const i = this.prefixObservers_.indexOf(observer);
   if (i >= 0) {
     this.prefixObservers_.splice(i, 1);
@@ -332,9 +332,9 @@ lib.PreferenceManager.prototype.removePrefixObserver = function(observer) {
  * Register to observe preference changes.
  *
  * @param {string} name The name of preference you wish to observe..
- * @param {function(*, string, !lib.PreferenceManager)} observer The callback.
+ * @param {function(*, string, !PreferenceManager)} observer The callback.
  */
-lib.PreferenceManager.prototype.addObserver = function(name, observer) {
+PreferenceManager.prototype.addObserver = function(name, observer) {
   if (!(name in this.prefRecords_)) {
     throw new Error(`Unknown preference: ${name}`);
   }
@@ -350,7 +350,7 @@ lib.PreferenceManager.prototype.addObserver = function(name, observer) {
  * @param {!Object} map A map of preference specific callbacks.  Pass null if
  *     you don't need any.
  */
-lib.PreferenceManager.prototype.addObservers = function(global, map) {
+PreferenceManager.prototype.addObservers = function(global, map) {
   if (global && typeof global != 'function') {
     throw new Error('Invalid param: globals');
   }
@@ -372,10 +372,10 @@ lib.PreferenceManager.prototype.addObservers = function(global, map) {
  * Remove preference observer.
  *
  * @param {string} name The name of preference you wish to stop observing.
- * @param {function(*, string, !lib.PreferenceManager)} observer The observer to
+ * @param {function(*, string, !PreferenceManager)} observer The observer to
  *     remove.
  */
-lib.PreferenceManager.prototype.removeObserver = function(name, observer) {
+PreferenceManager.prototype.removeObserver = function(name, observer) {
   if (!(name in this.prefRecords_)) {
     throw new Error(`Unknown preference: ${name}`);
   }
@@ -392,7 +392,7 @@ lib.PreferenceManager.prototype.removeObserver = function(name, observer) {
  * This can be used if you've changed a preference manager out from under
  * a live object, for example when switching to a different prefix.
  */
-lib.PreferenceManager.prototype.notifyAll = function() {
+PreferenceManager.prototype.notifyAll = function() {
   for (const name in this.prefRecords_) {
     this.notifyChange_(name);
   }
@@ -403,7 +403,7 @@ lib.PreferenceManager.prototype.notifyAll = function() {
  *
  * @param {string} name The name of the preference that changed.
  */
-lib.PreferenceManager.prototype.notifyChange_ = function(name) {
+PreferenceManager.prototype.notifyChange_ = function(name) {
   const record = this.prefRecords_[name];
   if (!record) {
     throw new Error('Unknown preference: ' + name);
@@ -431,8 +431,7 @@ lib.PreferenceManager.prototype.notifyChange_ = function(name) {
  * @param {?string=} prefix Optional prefix to include in the id.
  * @return {string} The id.
  */
-lib.PreferenceManager.newRandomId = function(
-    existingIds = [], prefix = undefined) {
+PreferenceManager.newRandomId = function(existingIds = [], prefix = undefined) {
   // Pick a random, unique 4-digit hex identifier for the new profile.
   while (true) {
     let id = lib.f.randomInt(1, 0xffff).toString(16);
@@ -456,9 +455,9 @@ lib.PreferenceManager.newRandomId = function(
  * @param {string} listName The child list to create the new instance from.
  * @param {?string=} prefix Optional prefix to include in the child id.
  * @param {string=} id Optional id to override the generated id.
- * @return {!lib.PreferenceManager} The new child preference manager.
+ * @return {!PreferenceManager} The new child preference manager.
  */
-lib.PreferenceManager.prototype.createChild = function(
+PreferenceManager.prototype.createChild = function(
     listName, prefix = undefined, id = undefined) {
   const ids = /** @type {!Array<string>} */ (this.get(listName));
 
@@ -468,7 +467,7 @@ lib.PreferenceManager.prototype.createChild = function(
     }
 
   } else {
-    id = lib.PreferenceManager.newRandomId(ids, prefix);
+    id = PreferenceManager.newRandomId(ids, prefix);
   }
 
   const childManager = this.childFactories_[listName](this, id);
@@ -492,7 +491,7 @@ lib.PreferenceManager.prototype.createChild = function(
  *     remove.
  * @param {string} id The child ID.
  */
-lib.PreferenceManager.prototype.removeChild = function(listName, id) {
+PreferenceManager.prototype.removeChild = function(listName, id) {
   const prefs = this.getChild(listName, id);
   prefs.resetAll();
 
@@ -514,11 +513,11 @@ lib.PreferenceManager.prototype.removeChild = function(listName, id) {
  *
  * @param {string} listName The child list to look in.
  * @param {string} id The child ID.
- * @param {!lib.PreferenceManager=} defaultValue The value to return if the
+ * @param {!PreferenceManager=} defaultValue The value to return if the
  *     child is not found.
- * @return {!lib.PreferenceManager} The specified child PreferenceManager.
+ * @return {!PreferenceManager} The specified child PreferenceManager.
  */
-lib.PreferenceManager.prototype.getChild = function(
+PreferenceManager.prototype.getChild = function(
     listName, id, defaultValue = undefined) {
   if (!(listName in this.childLists_)) {
     throw new Error('Unknown child list: ' + listName);
@@ -547,7 +546,7 @@ lib.PreferenceManager.prototype.getChild = function(
  * @param {string} listName The child list to synchronize.
  * @param {function()=} callback Function to invoke when the sync finishes.
  */
-lib.PreferenceManager.prototype.syncChildList = function(
+PreferenceManager.prototype.syncChildList = function(
     listName, callback = undefined) {
   let pendingChildren = 0;
   function onChildStorage() {
@@ -602,7 +601,7 @@ lib.PreferenceManager.prototype.syncChildList = function(
  *
  * @param {string} name The preference to reset.
  */
-lib.PreferenceManager.prototype.reset = function(name) {
+PreferenceManager.prototype.reset = function(name) {
   const record = this.prefRecords_[name];
   if (!record) {
     throw new Error('Unknown preference: ' + name);
@@ -619,7 +618,7 @@ lib.PreferenceManager.prototype.reset = function(name) {
 /**
  * Reset all preferences back to their default state.
  */
-lib.PreferenceManager.prototype.resetAll = function() {
+PreferenceManager.prototype.resetAll = function() {
   const changed = [];
 
   for (const listName in this.childLists_) {
@@ -660,7 +659,7 @@ lib.PreferenceManager.prototype.resetAll = function() {
  * @param {*} b A value to compare.
  * @return {boolean} Whether the two are not equal.
  */
-lib.PreferenceManager.prototype.diff = function(a, b) {
+PreferenceManager.prototype.diff = function(a, b) {
   // If the types are different.
   if ((typeof a) !== (typeof b)) {
     return true;
@@ -692,7 +691,7 @@ lib.PreferenceManager.prototype.diff = function(a, b) {
  * @param {string} name The name of the parameter to change.
  * @param {*} newValue The new default value for the preference.
  */
-lib.PreferenceManager.prototype.changeDefault = function(name, newValue) {
+PreferenceManager.prototype.changeDefault = function(name, newValue) {
   const record = this.prefRecords_[name];
   if (!record) {
     throw new Error('Unknown preference: ' + name);
@@ -720,7 +719,7 @@ lib.PreferenceManager.prototype.changeDefault = function(name, newValue) {
  * @param {!Object} map A map of name -> value pairs specifying the new default
  *     values.
  */
-lib.PreferenceManager.prototype.changeDefaults = function(map) {
+PreferenceManager.prototype.changeDefaults = function(map) {
   for (const key in map) {
     this.changeDefault(key, map[key]);
   }
@@ -741,7 +740,7 @@ lib.PreferenceManager.prototype.changeDefaults = function(map) {
  * @return {!Promise<void>} Promise which resolves once all observers are
  *     notified.
  */
-lib.PreferenceManager.prototype.set = function(
+PreferenceManager.prototype.set = function(
     name, newValue, onComplete = undefined, saveToStorage = true) {
   const record = this.prefRecords_[name];
   if (!record) {
@@ -785,7 +784,7 @@ lib.PreferenceManager.prototype.set = function(
  * @param {string} name The preference to get.
  * @return {*} The preference's value.
  */
-lib.PreferenceManager.prototype.get = function(name) {
+PreferenceManager.prototype.get = function(name) {
   const record = this.prefRecords_[name];
   if (!record) {
     throw new Error('Unknown preference: ' + name);
@@ -800,7 +799,7 @@ lib.PreferenceManager.prototype.get = function(name) {
  * @param {string} name The preference to get.
  * @return {*} The preference's default value.
  */
-lib.PreferenceManager.prototype.getDefault = function(name) {
+PreferenceManager.prototype.getDefault = function(name) {
   const record = this.prefRecords_[name];
   if (!record) {
     throw new Error(`Unknown preference: ${name}`);
@@ -815,7 +814,7 @@ lib.PreferenceManager.prototype.getDefault = function(name) {
  * @param {string} name The preference to get.
  * @return {boolean}
  */
-lib.PreferenceManager.prototype.getBoolean = function(name) {
+PreferenceManager.prototype.getBoolean = function(name) {
   const result = this.get(name);
   lib.assert(typeof result == 'boolean');
   return result;
@@ -827,7 +826,7 @@ lib.PreferenceManager.prototype.getBoolean = function(name) {
  * @param {string} name The preference to get.
  * @return {number}
  */
-lib.PreferenceManager.prototype.getNumber = function(name) {
+PreferenceManager.prototype.getNumber = function(name) {
   const result = this.get(name);
   lib.assert(typeof result == 'number');
   return result;
@@ -839,7 +838,7 @@ lib.PreferenceManager.prototype.getNumber = function(name) {
  * @param {string} name The preference to get.
  * @return {string}
  */
-lib.PreferenceManager.prototype.getString = function(name) {
+PreferenceManager.prototype.getString = function(name) {
   const result = this.get(name);
   lib.assert(typeof result == 'string');
   return result;
@@ -852,7 +851,7 @@ lib.PreferenceManager.prototype.getString = function(name) {
  *
  * @return {!Object} The JSON preferences.
  */
-lib.PreferenceManager.prototype.exportAsJson = function() {
+PreferenceManager.prototype.exportAsJson = function() {
   const rv = {};
 
   for (const name in this.prefRecords_) {
@@ -883,7 +882,7 @@ lib.PreferenceManager.prototype.exportAsJson = function() {
  * @param {!Object} json The JSON settings to import.
  * @return {!Promise<void>} A promise that resolves once the import completes.
  */
-lib.PreferenceManager.prototype.importFromJson = async function(json) {
+PreferenceManager.prototype.importFromJson = async function(json) {
   this.isImportingJson_ = true;
 
   // Clear the current prefernces back to their defaults, and throw away any
@@ -926,7 +925,7 @@ lib.PreferenceManager.prototype.importFromJson = async function(json) {
  *
  * @param {string} listName The child list to synchronize.
  */
-lib.PreferenceManager.prototype.onChildListChange_ = function(listName) {
+PreferenceManager.prototype.onChildListChange_ = function(listName) {
   this.syncChildList(listName);
 };
 
@@ -935,7 +934,7 @@ lib.PreferenceManager.prototype.onChildListChange_ = function(listName) {
  *
  * @param {!Object} map Dictionary of changed settings.
  */
-lib.PreferenceManager.prototype.onStorageChange_ = function(map) {
+PreferenceManager.prototype.onStorageChange_ = function(map) {
   for (const key in map) {
     if (this.prefix) {
       if (key.lastIndexOf(this.prefix, 0) != 0) {

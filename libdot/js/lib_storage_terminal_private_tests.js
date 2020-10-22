@@ -6,6 +6,7 @@
  * @fileoverview Test suite for Terminal private storage.
  */
 
+import * as lib from '../index.js';
 import {storageApiTest} from './lib_storage_tests.js';
 
 describe('lib_storage_terminal_private_tests.js', () => {

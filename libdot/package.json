@@ -2,8 +2,9 @@
   "name": "libdot",
   "version": "9.0.0",
   "description": "Grab bag of JS utility libraries",
-  "main": "dist/js/libdot.js",
-  "unpkg": "dist/js/libdot.min.js",
+  "module": "index.js",
+  "type": "module",
+  "unpkg": "js/libdot.js",
   "repository": {
     "type": "git",
     "url": "https://chromium.googlesource.com/apps/libapps.git"
@@ -11,10 +12,8 @@
   "author": "ChromiumOS Authors",
   "license": "BSD-3-Clause",
   "files": [
-    "README.md",
-    "dist/js/libdot.js",
-    "dist/js/libdot.min.js",
-    "dist/js/libdot.min.js.map"
+    "dist/libdot.js",
+    "dist/libdot.js.map"
   ],
   "bugs": {
     "url": "https://hterm.org/x/newbug",
@@ -22,14 +21,22 @@
   },
   "homepage": "https://chromium.googlesource.com/apps/libapps/+/HEAD/libdot",
   "scripts": {
-    "prepare": "./bin/mkdist && cd dist/js && terser libdot.js --compress --mangle --output libdot.min.js --source-map url=libdot.min.js.map,includeSources",
+    "build": "cross-env NODE_ENV=production rollup -c -m",
+    "build:deps": "cross-env LIBAPPS_DEPS_ONLY= rollup -c",
+    "build:dev": "rollup -c --no-treeshake",
+    "prepare": "npm run build",
+    "pretest": "npm run build:deps",
     "test": "./bin/load_tests"
   },
   "devDependencies": {
     "chai": "~4",
+    "cross-env": "~7",
     "eslint": "~8",
     "mocha": "~10",
     "mocha-headless-chrome": "~4",
+    "rollup": "~2",
+    "rollup-plugin-git-info": "~1",
+    "rollup-plugin-terser": "~7",
     "terser": "~5"
   }
 }

@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import * as lib from '../index.js';
 
 /**
  * chrome.storage based class with an async interface that is interchangeable
@@ -12,12 +12,12 @@
  * @implements {lib.Storage}
  * @constructor
  */
-lib.Storage.Chrome = function(storage) {
+export function libStorageChrome(storage) {
   this.storage_ = storage;
   this.observers_ = [];
 
   storage.onChanged.addListener(this.onChanged_.bind(this));
-};
+}
 
 /**
  * Called by the storage implementation when the storage is modified.
@@ -25,7 +25,7 @@ lib.Storage.Chrome = function(storage) {
  * @param {!Object<string, !StorageChange>} changes Object mapping each key that
  *     changed to its corresponding StorageChange for that item.
  */
-lib.Storage.Chrome.prototype.onChanged_ = function(changes) {
+libStorageChrome.prototype.onChanged_ = function(changes) {
   this.observers_.forEach((o) => o(changes));
 };
 
@@ -36,7 +36,7 @@ lib.Storage.Chrome.prototype.onChanged_ = function(changes) {
  *     invoke when the storage changes.
  * @override
  */
-lib.Storage.Chrome.prototype.addObserver = function(callback) {
+libStorageChrome.prototype.addObserver = function(callback) {
   this.observers_.push(callback);
 };
 
@@ -47,7 +47,7 @@ lib.Storage.Chrome.prototype.addObserver = function(callback) {
  *     registered callback.
  * @override
  */
-lib.Storage.Chrome.prototype.removeObserver = function(callback) {
+libStorageChrome.prototype.removeObserver = function(callback) {
   const i = this.observers_.indexOf(callback);
   if (i != -1) {
     this.observers_.splice(i, 1);
@@ -59,7 +59,7 @@ lib.Storage.Chrome.prototype.removeObserver = function(callback) {
  *
  * @override
  */
-lib.Storage.Chrome.prototype.clear = async function() {
+libStorageChrome.prototype.clear = async function() {
   return new Promise((resolve) => {
     this.storage_.clear(resolve);
   });
@@ -71,7 +71,7 @@ lib.Storage.Chrome.prototype.clear = async function() {
  * @param {string} key The key to look up.
  * @override
  */
-lib.Storage.Chrome.prototype.getItem = async function(key) {
+libStorageChrome.prototype.getItem = async function(key) {
   return this.getItems([key]).then((items) => items[key]);
 };
 
@@ -81,7 +81,7 @@ lib.Storage.Chrome.prototype.getItem = async function(key) {
  * @param {?Array<string>} keys The keys to look up.  Pass null for all keys.
  * @override
  */
-lib.Storage.Chrome.prototype.getItems = async function(keys) {
+libStorageChrome.prototype.getItems = async function(keys) {
   return new Promise((resolve) => {
     this.storage_.get(keys, resolve);
   });
@@ -95,7 +95,7 @@ lib.Storage.Chrome.prototype.getItems = async function(keys) {
  *     with JSON is acceptable.
  * @override
  */
-lib.Storage.Chrome.prototype.setItem = async function(key, value) {
+libStorageChrome.prototype.setItem = async function(key, value) {
   return new Promise((resolve) => {
     const onComplete = () => {
       const err = lib.f.lastError();
@@ -124,7 +124,7 @@ lib.Storage.Chrome.prototype.setItem = async function(key, value) {
  * @param {!Object} obj A map of key/values to set in storage.
  * @override
  */
-lib.Storage.Chrome.prototype.setItems = async function(obj) {
+libStorageChrome.prototype.setItems = async function(obj) {
   return new Promise((resolve) => {
     this.storage_.set(obj, resolve);
   });
@@ -136,7 +136,7 @@ lib.Storage.Chrome.prototype.setItems = async function(obj) {
  * @param {string} key The key to be removed.
  * @override
  */
-lib.Storage.Chrome.prototype.removeItem = async function(key) {
+libStorageChrome.prototype.removeItem = async function(key) {
   return this.removeItems([key]);
 };
 
@@ -146,7 +146,7 @@ lib.Storage.Chrome.prototype.removeItem = async function(key) {
  * @param {!Array<string>} keys The keys to be removed.
  * @override
  */
-lib.Storage.Chrome.prototype.removeItems = async function(keys) {
+libStorageChrome.prototype.removeItems = async function(keys) {
   return new Promise((resolve) => {
     this.storage_.remove(keys, resolve);
   });

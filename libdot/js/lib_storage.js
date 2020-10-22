@@ -2,15 +2,13 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
  * Namespace for implementations of persistent, possibly cloud-backed
  * storage.
  *
  * @interface
  */
-lib.Storage = function() {};
+export function libStorage() {}
 
 /**
  * Register a function to observe storage changes.
@@ -18,7 +16,7 @@ lib.Storage = function() {};
  * @param {function(!Object<string, !StorageChange>)} callback The function to
  *     invoke when the storage changes.
  */
-lib.Storage.prototype.addObserver = function(callback) {};
+libStorage.prototype.addObserver = function(callback) {};
 
 /**
  * Unregister a change observer.
@@ -26,12 +24,12 @@ lib.Storage.prototype.addObserver = function(callback) {};
  * @param {function(!Object<string, !StorageChange>)} callback A previously
  *     registered callback.
  */
-lib.Storage.prototype.removeObserver = function(callback) {};
+libStorage.prototype.removeObserver = function(callback) {};
 
 /**
  * Delete everything in this storage.
  */
-lib.Storage.prototype.clear = async function() {};
+libStorage.prototype.clear = async function() {};
 
 /**
  * Return the current value of a storage item.
@@ -39,7 +37,7 @@ lib.Storage.prototype.clear = async function() {};
  * @param {string} key The key to look up.
  * @return {!Promise<*>} A promise resolving to the requested item.
  */
-lib.Storage.prototype.getItem = async function(key) {};
+libStorage.prototype.getItem = async function(key) {};
 
 /**
  * Fetch the values of multiple storage items.
@@ -48,7 +46,7 @@ lib.Storage.prototype.getItem = async function(key) {};
  * @return {!Promise<!Object<string, *>>} A promise resolving to the requested
  *     items.
  */
-lib.Storage.prototype.getItems = async function(keys) {};
+libStorage.prototype.getItems = async function(keys) {};
 
 /**
  * Set a value in storage.
@@ -60,7 +58,7 @@ lib.Storage.prototype.getItems = async function(keys) {};
  * @param {*} value The value to be stored.  Anything that can be serialized
  *     with JSON is acceptable.
  */
-lib.Storage.prototype.setItem = async function(key, value) {};
+libStorage.prototype.setItem = async function(key, value) {};
 
 /**
  * Set multiple values in storage.
@@ -70,21 +68,21 @@ lib.Storage.prototype.setItem = async function(key, value) {};
  *
  * @param {!Object} obj A map of key/values to set in storage.
  */
-lib.Storage.prototype.setItems = async function(obj) {};
+libStorage.prototype.setItems = async function(obj) {};
 
 /**
  * Remove an item from storage.
  *
  * @param {string} key The key to be removed.
  */
-lib.Storage.prototype.removeItem = async function(key) {};
+libStorage.prototype.removeItem = async function(key) {};
 
 /**
  * Remove multiple items from storage.
  *
  * @param {!Array<string>} keys The keys to be removed.
  */
-lib.Storage.prototype.removeItems = async function(keys) {};
+libStorage.prototype.removeItems = async function(keys) {};
 
 /**
  * Create the set of changes between two states.
@@ -97,7 +95,7 @@ lib.Storage.prototype.removeItems = async function(keys) {};
  * @param {!Object<string, *>} newStorage The new storage state.
  * @return {!Object<string, {oldValue: ?, newValue: ?}>} The changes.
  */
-lib.Storage.generateStorageChanges = function(oldStorage, newStorage) {
+libStorage.generateStorageChanges = function(oldStorage, newStorage) {
   const changes = {};
 
   // See what's changed.

@@ -8,6 +8,8 @@
  * Verify color parsing logic.
  */
 
+import * as lib from '../index.js';
+
 describe('lib_color_tests.js', () => {
 
 it('rgbToX11', () => {

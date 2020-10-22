@@ -2,21 +2,18 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
  * @fileoverview Wrappers over the browser i18n helpers.
  *
  * Arguably some of these functions should be l10n, but oh well.
  */
 
-/** @const */
-lib.i18n = {};
+import * as lib from '../index.js';
 
 /**
  * Convenience shortcut to the browser i18n object.
  */
-lib.i18n.browser_ =
+const browser_ =
     globalThis.browser?.i18n ? browser.i18n :
     globalThis.chrome?.i18n ? chrome.i18n :
     null;
@@ -26,9 +23,9 @@ lib.i18n.browser_ =
  *
  * @return {boolean} True if browser.i18n or chrome.i18n exists.
  */
-lib.i18n.browserSupported = function() {
-  return lib.i18n.browser_ !== null;
-};
+export function browserSupported() {
+  return browser_ !== null;
+}
 
 /**
  * Get the list of accepted UI languages.
@@ -38,10 +35,10 @@ lib.i18n.browserSupported = function() {
  * @return {!Promise<!Array<string>>} Promise resolving to the list of locale
  *     names.
  */
-lib.i18n.getAcceptLanguages = function() {
-  if (lib.i18n.browser_) {
+export function getAcceptLanguages() {
+  if (browser_) {
     return new Promise((resolve) => {
-      lib.i18n.browser_.getAcceptLanguages((languages) => {
+      browser_.getAcceptLanguages((languages) => {
         // Chrome might be in a bad state and not return any languages.  If we
         // pass this up to the caller who isn't expecting undefined, they'll
         // probably crash.  Fallback to the default language that we expect all
@@ -59,7 +56,7 @@ lib.i18n.getAcceptLanguages = function() {
     const languages = navigator.languages || [navigator.language];
     return Promise.resolve(languages);
   }
-};
+}
 
 /**
  * Get a message by name, optionally replacing arguments too.
@@ -71,18 +68,18 @@ lib.i18n.getAcceptLanguages = function() {
  * @param {string=} fallback Translation if the message wasn't found.
  * @return {string} The translated message.
  */
-lib.i18n.getMessage = function(msgname, substitutions = [], fallback = '') {
+export function getMessage(msgname, substitutions = [], fallback = '') {
   // First let the native browser APIs handle everything for us.
-  if (lib.i18n.browser_) {
-    const message = lib.i18n.browser_.getMessage(msgname, substitutions);
+  if (browser_) {
+    const message = browser_.getMessage(msgname, substitutions);
     if (message) {
       return message;
     }
   }
 
   // Do our best to get something reasonable.
-  return lib.i18n.replaceReferences(fallback, substitutions);
-};
+  return replaceReferences(fallback, substitutions);
+}
 
 /**
  * Replace $1...$n references with the elements of the args array.
@@ -95,7 +92,7 @@ lib.i18n.getMessage = function(msgname, substitutions = [], fallback = '') {
  *     or single value.
  * @return {string} The message with replacements expanded.
  */
-lib.i18n.replaceReferences = function(msg, args = []) {
+export function replaceReferences(msg, args = []) {
   // The Chrome API allows a single substitution as a string rather than array.
   if (args === null) {
     args = [];
@@ -107,7 +104,7 @@ lib.i18n.replaceReferences = function(msg, args = []) {
   return msg.replace(/\$(\d+)/g, (m, index) => {
     return index <= args.length ? args[index - 1] : '';
   });
-};
+}
 
 /**
  * This function aims to copy the chrome.i18n mapping from language to which
@@ -118,7 +115,7 @@ lib.i18n.replaceReferences = function(msg, args = []) {
  * @param {string} language language from navigator.languages.
  * @return {!Array<string>} priority list of locales for translation.
  */
-lib.i18n.resolveLanguage = function(language) {
+export function resolveLanguage(language) {
   const [lang, region] = language.toLowerCase().split(/[-_]/, 2);
 
   // Map es-RR other than es-ES to es-419 (Chrome's Latin American
@@ -163,4 +160,4 @@ lib.i18n.resolveLanguage = function(language) {
   } else {
     return [lang];
   }
-};
+}

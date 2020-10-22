@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import * as lib from '../index.js';
 
 /**
  * window.localStorage based class with an async interface that is
@@ -12,7 +12,7 @@
  * @implements {lib.Storage}
  * @constructor
  */
-lib.Storage.Local = function(storage = undefined) {
+export function libStorageLocal(storage = undefined) {
   this.observers_ = [];
   /** @type {!Storage} */
   this.storage_ = storage ? storage : lib.notNull(globalThis.localStorage);
@@ -20,7 +20,7 @@ lib.Storage.Local = function(storage = undefined) {
   globalThis.addEventListener(
       'storage',
       /** @type {function(!Event)} */ (this.onStorage_.bind(this)));
-};
+}
 
 /**
  * Returns parsed JSON, or original value if JSON.parse fails.
@@ -28,7 +28,7 @@ lib.Storage.Local = function(storage = undefined) {
  * @param {?string} jsonString The string to parse.
  * @return {*}
  */
-lib.Storage.Local.prototype.parseJson_ = function(jsonString) {
+libStorageLocal.prototype.parseJson_ = function(jsonString) {
   if (jsonString !== null) {
     try {
       return JSON.parse(jsonString);
@@ -44,7 +44,7 @@ lib.Storage.Local.prototype.parseJson_ = function(jsonString) {
  *
  * @param {!StorageEvent} e The setting that has changed.
  */
-lib.Storage.Local.prototype.onStorage_ = function(e) {
+libStorageLocal.prototype.onStorage_ = function(e) {
   if (e.storageArea != this.storage_) {
     return;
   }
@@ -67,7 +67,7 @@ lib.Storage.Local.prototype.onStorage_ = function(e) {
  *     changes.
  * @override
  */
-lib.Storage.Local.prototype.addObserver = function(callback) {
+libStorageLocal.prototype.addObserver = function(callback) {
   this.observers_.push(callback);
 };
 
@@ -77,7 +77,7 @@ lib.Storage.Local.prototype.addObserver = function(callback) {
  * @param {function(!Object)} callback A previously registered callback.
  * @override
  */
-lib.Storage.Local.prototype.removeObserver = function(callback) {
+libStorageLocal.prototype.removeObserver = function(callback) {
   const i = this.observers_.indexOf(callback);
   if (i != -1) {
     this.observers_.splice(i, 1);
@@ -89,7 +89,7 @@ lib.Storage.Local.prototype.removeObserver = function(callback) {
  *
  * @override
  */
-lib.Storage.Local.prototype.clear = async function() {
+libStorageLocal.prototype.clear = async function() {
   this.storage_.clear();
 
   // Force deferment for the standard API.
@@ -102,7 +102,7 @@ lib.Storage.Local.prototype.clear = async function() {
  * @param {string} key The key to look up.
  * @override
  */
-lib.Storage.Local.prototype.getItem = async function(key) {
+libStorageLocal.prototype.getItem = async function(key) {
   return this.getItems([key]).then((items) => items[key]);
 };
 
@@ -112,7 +112,7 @@ lib.Storage.Local.prototype.getItem = async function(key) {
  * @param {?Array<string>} keys The keys to look up.  Pass null for all keys.
  * @override
  */
-lib.Storage.Local.prototype.getItems = async function(keys) {
+libStorageLocal.prototype.getItems = async function(keys) {
   const rv = {};
   if (!keys) {
     keys = [];
@@ -142,7 +142,7 @@ lib.Storage.Local.prototype.getItems = async function(keys) {
  *     with JSON is acceptable.
  * @override
  */
-lib.Storage.Local.prototype.setItem = async function(key, value) {
+libStorageLocal.prototype.setItem = async function(key, value) {
   return this.setItems({[key]: value});
 };
 
@@ -152,7 +152,7 @@ lib.Storage.Local.prototype.setItem = async function(key, value) {
  * @param {!Object} obj A map of key/values to set in storage.
  * @override
  */
-lib.Storage.Local.prototype.setItems = async function(obj) {
+libStorageLocal.prototype.setItems = async function(obj) {
   for (const key in obj) {
     this.storage_.setItem(key, JSON.stringify(obj[key]));
   }
@@ -167,7 +167,7 @@ lib.Storage.Local.prototype.setItems = async function(obj) {
  * @param {string} key The key to be removed.
  * @override
  */
-lib.Storage.Local.prototype.removeItem = async function(key) {
+libStorageLocal.prototype.removeItem = async function(key) {
   return this.removeItems([key]);
 };
 
@@ -177,7 +177,7 @@ lib.Storage.Local.prototype.removeItem = async function(key) {
  * @param {!Array<string>} keys The keys to be removed.
  * @override
  */
-lib.Storage.Local.prototype.removeItems = async function(keys) {
+libStorageLocal.prototype.removeItems = async function(keys) {
   for (let i = 0; i < keys.length; i++) {
     this.storage_.removeItem(keys[i]);
   }

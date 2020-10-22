@@ -2,14 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
- * @fileoverview Color utilities.
+ * @fileoverview Helper functions for HTML/CSS/X11 colors.
  */
 
-/** @const */
-lib.colors = {};
+import * as lib from '../index.js';
 
 /**
  * First, some canned regular expressions we're going to use in this file.
@@ -33,7 +30,7 @@ lib.colors = {};
  *
  * Instead, we stoop to this .replace() trick.
  */
-lib.colors.re_ = {
+const re_ = {
   // CSS hex color, #RGB or RGBA.
   hex16: /^#([a-f0-9])([a-f0-9])([a-f0-9])([a-f0-9])?$/i,
 
@@ -98,19 +95,19 @@ lib.colors.re_ = {
  * @return {?string} The X11 color value or null if the value could not be
  *     converted.
  */
-lib.colors.rgbToX11 = function(value) {
+export function rgbToX11(value) {
   function scale(v) {
     v = (Math.min(v, 255) * 257).toString(16);
     return lib.f.zpad(v, 4);
   }
 
-  const ary = value.match(lib.colors.re_.rgbx);
+  const ary = value.match(re_.rgbx);
   if (!ary) {
     return null;
   }
 
   return 'rgb:' + scale(ary[1]) + '/' + scale(ary[2]) + '/' + scale(ary[3]);
-};
+}
 
 /**
  * Convert a legacy X11 color value into an CSS rgb(...) color value.
@@ -128,7 +125,7 @@ lib.colors.rgbToX11 = function(value) {
  * @return {?string} The CSS color value or null if the value could not be
  *     converted.
  */
-lib.colors.x11HexToCSS = function(v) {
+export function x11HexToCSS(v) {
   if (!v.startsWith('#')) {
     return null;
   }
@@ -158,8 +155,8 @@ lib.colors.x11HexToCSS = function(v) {
            size == 1 ? v << 4 :    // 8 bit
            v >> (4 * (size - 2));  // 24 or 32 bit
   }
-  return lib.colors.arrayToRGBA([r, g, b].map(norm16));
-};
+  return arrayToRGBA([r, g, b].map(norm16));
+}
 
 /**
  * Convert an X11 color value into an CSS rgb(...) color value.
@@ -172,7 +169,7 @@ lib.colors.x11HexToCSS = function(v) {
  * @return {?string} The CSS color value or null if the value could not be
  *     converted.
  */
-lib.colors.x11ToCSS = function(v) {
+export function x11ToCSS(v) {
   function scale(v) {
     // Pad out values with less than four digits.  This padding (probably)
     // matches xterm.  It's difficult to say for sure since xterm seems to
@@ -204,19 +201,19 @@ lib.colors.x11ToCSS = function(v) {
     return Math.round(parseInt(v, 16) / 257);
   }
 
-  const ary = v.match(lib.colors.re_.x11rgb);
+  const ary = v.match(re_.x11rgb);
   if (!ary) {
     // Handle the legacy format.
     if (v.startsWith('#')) {
-      return lib.colors.x11HexToCSS(v);
+      return x11HexToCSS(v);
     } else {
-      return lib.colors.nameToRGB(v);
+      return nameToRGB(v);
     }
   }
 
   ary.splice(0, 1);
-  return lib.colors.arrayToRGBA(ary.map(scale));
-};
+  return arrayToRGBA(ary.map(scale));
+}
 
 /**
  * Converts one or more CSS '#RRGGBB' or '#RRGGBBAA' color values into their
@@ -228,9 +225,8 @@ lib.colors.x11ToCSS = function(v) {
  * @param {string} hex A single RGB or RGBA value to convert.
  * @return {?string} The converted value.
  */
-lib.colors.hexToRGB = function(hex) {
-  const hex16 = lib.colors.re_.hex16;
-  const hex24 = lib.colors.re_.hex24;
+export function hexToRGB(hex) {
+  const {hex16, hex24} = re_;
 
   if (hex16.test(hex)) {
     // Convert from RGB to RRGGBB and from RGBA to RRGGBBAA.
@@ -246,7 +242,7 @@ lib.colors.hexToRGB = function(hex) {
   return ary[4] === undefined || val(3) === 255
       ? `rgb(${val(0)}, ${val(1)}, ${val(2)})`
       : `rgba(${val(0)}, ${val(1)}, ${val(2)}, ${val(3) / 255})`;
-};
+}
 
 /**
  * Converts one or more CSS rgb(...) or rgba(...) forms into their '#RRGGBB' or
@@ -258,8 +254,8 @@ lib.colors.hexToRGB = function(hex) {
  * @param {string} rgb A single rgb(...) or rgba(...) value to convert.
  * @return {?string} The converted value.
  */
-lib.colors.rgbToHex = function(rgb) {
-  const ary = lib.colors.crackRGB(rgb);
+export function rgbToHex(rgb) {
+  const ary = crackRGB(rgb);
   if (!ary) {
     return null;
   }
@@ -274,7 +270,7 @@ lib.colors.rgbToHex = function(rgb) {
     const alpha = Math.round(255 * parseFloat(ary[3])).toString(16);
     return `${hex}${lib.f.zpad(alpha, 2)}`;
   }
-};
+}
 
 /**
  * Split an hsl/hsla color into an array of its components.
@@ -285,15 +281,15 @@ lib.colors.rgbToHex = function(rgb) {
  * @param {string} color The HSL/HSLA CSS color spec.
  * @return {?Array<string>} The HSL/HSLA values split out.
  */
-lib.colors.crackHSL = function(color) {
+export function crackHSL(color) {
   if (color.startsWith('hsla')) {
-    const ary = color.match(lib.colors.re_.hsla);
+    const ary = color.match(re_.hsla);
     if (ary) {
       ary.shift();
       return Array.from(ary);
     }
   } else {
-    const ary = color.match(lib.colors.re_.hsl);
+    const ary = color.match(re_.hsl);
     if (ary) {
       ary.shift();
       ary.push('1');
@@ -303,7 +299,7 @@ lib.colors.crackHSL = function(color) {
 
   console.error(`Couldn't crack: ${color}`);
   return null;
-};
+}
 
 /**
  * Converts hslx array to rgba array.
@@ -316,7 +312,7 @@ lib.colors.crackHSL = function(color) {
  * @param {?Array<string|number>} hslx The HSL or HSLA elements to convert.
  * @return {!Array<number>} The RGBA values.
  */
-lib.colors.hslxArrayToRgbaArray = function(hslx) {
+export function hslxArrayToRgbaArray(hslx) {
   const hue = parseInt(hslx[0], 10) / 60;
   const sat = parseInt(hslx[1], 10) / 100;
   const light = parseInt(hslx[2], 10) / 100;
@@ -351,7 +347,7 @@ lib.colors.hslxArrayToRgbaArray = function(hslx) {
     255 * hueToRgb(t1, t2, hue - 2),
     hslx[3] !== undefined ? +hslx[3] : 1,
   ];
-};
+}
 
 /**
  * Converts a hsvx array to a hsla array. The hsvx array is an array of [hue
@@ -366,7 +362,7 @@ lib.colors.hslxArrayToRgbaArray = function(hslx) {
  * @param {?Array<string|number>} hsvx The hsv or hsva array.
  * @return {!Array<number>} The hsla array.
  */
-lib.colors.hsvxArrayToHslaArray = function(hsvx) {
+export function hsvxArrayToHslaArray(hsvx) {
   const clamp = (x) => lib.f.clamp(x, 0, 100);
   const [hue, saturation, value] = hsvx.map(parseFloat);
   const hslLightness = clamp(value * (100 - saturation / 2) / 100);
@@ -381,7 +377,7 @@ lib.colors.hsvxArrayToHslaArray = function(hsvx) {
       hslLightness,
       hsvx.length === 4 ? +hsvx[3] : 1,
   ];
-};
+}
 
 /**
  * Converts a hslx array to a hsva array. The hsva array is an array of [hue
@@ -392,7 +388,7 @@ lib.colors.hsvxArrayToHslaArray = function(hsvx) {
  * @param {?Array<string|number>} hslx The hsl or hsla array.
  * @return {!Array<number>} The hsva array.
  */
-lib.colors.hslxArrayToHsvaArray = function(hslx) {
+export function hslxArrayToHsvaArray(hslx) {
   const clamp = (x) => lib.f.clamp(x, 0, 100);
   const [hue, saturation, lightness] = hslx.map(parseFloat);
   const hsvValue = clamp(
@@ -402,7 +398,7 @@ lib.colors.hslxArrayToHsvaArray = function(hslx) {
     hsvSaturation = clamp(200 * (1 - lightness / hsvValue));
   }
   return [hue, hsvSaturation, hsvValue, hslx.length === 4 ? +hslx[3] : 1];
-};
+}
 
 /**
  * Converts one or more CSS hsl(...) or hsla(...) forms into their rgb(...) or
@@ -414,18 +410,18 @@ lib.colors.hslxArrayToHsvaArray = function(hslx) {
  * @param {string} hsl A single hsl(...) or hsla(...) value to convert.
  * @return {?string} The converted value.
  */
-lib.colors.hslToRGB = function(hsl) {
-  const ary = lib.colors.crackHSL(hsl);
+export function hslToRGB(hsl) {
+  const ary = crackHSL(hsl);
   if (!ary) {
     return null;
   }
 
-  const [r, g, b, a] = lib.colors.hslxArrayToRgbaArray(ary);
+  const [r, g, b, a] = hslxArrayToRgbaArray(ary);
 
   const rgb = [r, g, b].map(Math.round).join(', ');
 
   return a === 1 ? `rgb(${rgb})` : `rgba(${rgb}, ${a})`;
-};
+}
 
 /**
  * Converts rgbx array to hsla array.
@@ -438,7 +434,7 @@ lib.colors.hslToRGB = function(hsl) {
  * @param {?Array<string|number>} rgbx The RGB or RGBA elements to convert.
  * @return {!Array<number>} The HSLA values.
  */
-lib.colors.rgbxArrayToHslaArray = function(rgbx) {
+export function rgbxArrayToHslaArray(rgbx) {
   const r = parseInt(rgbx[0], 10) / 255;
   const g = parseInt(rgbx[1], 10) / 255;
   const b = parseInt(rgbx[2], 10) / 255;
@@ -470,7 +466,7 @@ lib.colors.rgbxArrayToHslaArray = function(rgbx) {
 
   return [h, 100 * s, 100 * l, rgbx[3] !== undefined ? +rgbx[3] : 1];
   /* eslint-enable id-denylist */
-};
+}
 
 /**
  * Converts one or more CSS rgb(...) or rgba(...) forms into their hsl(...) or
@@ -482,22 +478,22 @@ lib.colors.rgbxArrayToHslaArray = function(rgbx) {
  * @param {string} rgb A single rgb(...) or rgba(...) value to convert.
  * @return {?string} The converted value.
  */
-lib.colors.rgbToHsl = function(rgb) {
-  const ary = lib.colors.crackRGB(rgb);
+export function rgbToHsl(rgb) {
+  const ary = crackRGB(rgb);
   if (!ary) {
     return null;
   }
 
   /* eslint-disable id-denylist */
   // eslint-disable-next-line prefer-const
-  let [h, s, l, a] = lib.colors.rgbxArrayToHslaArray(ary);
+  let [h, s, l, a] = rgbxArrayToHslaArray(ary);
   h = Math.round(h);
   s = Math.round(s);
   l = Math.round(l);
 
   return a === 1 ? `hsl(${h}, ${s}%, ${l}%)` : `hsla(${h}, ${s}%, ${l}%, ${a})`;
   /* eslint-enable id-denylist */
-};
+}
 
 /**
  * Take any valid CSS color definition and turn it into an rgb or rgba value.
@@ -505,21 +501,21 @@ lib.colors.rgbToHsl = function(rgb) {
  * @param {string} def The CSS color spec to normalize.
  * @return {?string} The converted value.
  */
-lib.colors.normalizeCSS = function(def) {
+export function normalizeCSS(def) {
   if (def.startsWith('#')) {
-    return lib.colors.hexToRGB(def);
+    return hexToRGB(def);
   }
 
-  if (lib.colors.re_.rgbx.test(def)) {
+  if (re_.rgbx.test(def)) {
     return def;
   }
 
-  if (lib.colors.re_.hslx.test(def)) {
-    return lib.colors.hslToRGB(def);
+  if (re_.hslx.test(def)) {
+    return hslToRGB(def);
   }
 
-  return lib.colors.nameToRGB(def);
-};
+  return nameToRGB(def);
+}
 
 /**
  * Take any valid CSS color definition and turn it into an hsl or hsla value.
@@ -527,17 +523,17 @@ lib.colors.normalizeCSS = function(def) {
  * @param {string} def The CSS color spec to normalize.
  * @return {?string} The converted value.
  */
-lib.colors.normalizeCSSToHSL = function(def) {
-  if (lib.colors.re_.hslx.test(def)) {
+export function normalizeCSSToHSL(def) {
+  if (re_.hslx.test(def)) {
     return def;
   }
 
-  const rgb = lib.colors.normalizeCSS(def);
+  const rgb = normalizeCSS(def);
   if (!rgb) {
     return rgb;
   }
-  return lib.colors.rgbToHsl(rgb);
-};
+  return rgbToHsl(rgb);
+}
 
 /**
  * Convert a 3 or 4 element array into an rgb(...) or rgba(...) string.
@@ -545,12 +541,12 @@ lib.colors.normalizeCSSToHSL = function(def) {
  * @param {?Array<string|number>} ary The RGB or RGBA elements to convert.
  * @return {string} The normalized CSS color spec.
  */
-lib.colors.arrayToRGBA = function(ary) {
+export function arrayToRGBA(ary) {
   if (ary.length == 3) {
     return `rgb(${ary[0]}, ${ary[1]}, ${ary[2]})`;
   }
   return `rgba(${ary[0]}, ${ary[1]}, ${ary[2]}, ${ary[3]})`;
-};
+}
 
 /**
  * Convert a 3 or 4 element array into an hsla(...) string.
@@ -558,11 +554,11 @@ lib.colors.arrayToRGBA = function(ary) {
  * @param {?Array<string|number>} ary The HSL or HSLA elements to convert.
  * @return {string} The normalized CSS color spec.
  */
-lib.colors.arrayToHSLA = function(ary) {
+export function arrayToHSLA(ary) {
   const alpha = (ary.length > 3) ? ary[3] : 1;
   return `hsla(${Math.round(ary[0])}, ${Math.round(ary[1])}%, ` +
       `${Math.round(ary[2])}%, ${alpha})`;
-};
+}
 
 /**
  * Overwrite the alpha channel of an rgb/rgba color.
@@ -571,11 +567,11 @@ lib.colors.arrayToHSLA = function(ary) {
  * @param {number} alpha The alpha channel.
  * @return {string} The normalized CSS color spec with updated alpha channel.
  */
-lib.colors.setAlpha = function(rgb, alpha) {
-  const ary = lib.colors.crackRGB(rgb);
+export function setAlpha(rgb, alpha) {
+  const ary = crackRGB(rgb);
   ary[3] = alpha.toString();
-  return lib.colors.arrayToRGBA(ary);
-};
+  return arrayToRGBA(ary);
+}
 
 /**
  * Mix a percentage of a tint color into a base color.
@@ -585,9 +581,9 @@ lib.colors.setAlpha = function(rgb, alpha) {
  * @param  {number} percent The percentage of the tinting.
  * @return {string} The new tinted CSS color spec.
  */
-lib.colors.mix = function(base, tint, percent) {
-  const ary1 = lib.colors.crackRGB(base);
-  const ary2 = lib.colors.crackRGB(tint);
+export function mix(base, tint, percent) {
+  const ary1 = crackRGB(base);
+  const ary2 = crackRGB(tint);
 
   for (let i = 0; i < 4; ++i) {
     const basecol = parseInt(ary1[i], 10);
@@ -596,8 +592,8 @@ lib.colors.mix = function(base, tint, percent) {
     ary1[i] = Math.round(base + diff * percent).toString();
   }
 
-  return lib.colors.arrayToRGBA(ary1);
-};
+  return arrayToRGBA(ary1);
+}
 
 /**
  * Split an rgb/rgba color into an array of its components.
@@ -608,15 +604,15 @@ lib.colors.mix = function(base, tint, percent) {
  * @param {string} color The RGB/RGBA CSS color spec.
  * @return {?Array<string>} The RGB/RGBA values split out.
  */
-lib.colors.crackRGB = function(color) {
+export function crackRGB(color) {
   if (color.startsWith('rgba')) {
-    const ary = color.match(lib.colors.re_.rgba);
+    const ary = color.match(re_.rgba);
     if (ary) {
       ary.shift();
       return Array.from(ary);
     }
   } else {
-    const ary = color.match(lib.colors.re_.rgb);
+    const ary = color.match(re_.rgb);
     if (ary) {
       ary.shift();
       ary.push('1');
@@ -626,7 +622,7 @@ lib.colors.crackRGB = function(color) {
 
   console.error('Couldn\'t crack: ' + color);
   return null;
-};
+}
 
 /**
  * Convert an X11 color name into a CSS rgb(...) value.
@@ -640,23 +636,23 @@ lib.colors.crackRGB = function(color) {
  * @param {string} name The color name to convert.
  * @return {?string} The corresponding CSS rgb(...) value.
  */
-lib.colors.nameToRGB = function(name) {
-  if (name in lib.colors.colorNames) {
-    return lib.colors.colorNames[name];
+export function nameToRGB(name) {
+  if (name in colorNames) {
+    return colorNames[name];
   }
 
   name = name.toLowerCase();
-  if (name in lib.colors.colorNames) {
-    return lib.colors.colorNames[name];
+  if (name in colorNames) {
+    return colorNames[name];
   }
 
   name = name.replace(/\s+/g, '');
-  if (name in lib.colors.colorNames) {
-    return lib.colors.colorNames[name];
+  if (name in colorNames) {
+    return colorNames[name];
   }
 
   return null;
-};
+}
 
 /**
  * Calculate the relative luminance as per
@@ -667,7 +663,7 @@ lib.colors.nameToRGB = function(name) {
  * @param {number} b The value (>=0 and <= 255) of the rgb component.
  * @return {number} The relative luminance.
  */
-lib.colors.luminance = function(r, g, b) {
+export function luminance(r, g, b) {
   const [rr, gg, bb] = [r, g, b].map((value) => {
     value /= 255;
     if (value <= 0.03928) {
@@ -678,7 +674,7 @@ lib.colors.luminance = function(r, g, b) {
   });
 
   return 0.2126 * rr + 0.7152 * gg + 0.0722 * bb;
-};
+}
 
 /**
  * Calculate the contrast ratio of two relative luminance values as per
@@ -688,16 +684,16 @@ lib.colors.luminance = function(r, g, b) {
  * @param {number} l2 Relative luminance value.
  * @return {number} The contrast ratio.
  */
-lib.colors.contrastRatio = function(l1, l2) {
+export function contrastRatio(l1, l2) {
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
-};
+}
 
 /**
  * The stock color palette.
  *
  * @type {!Array<string>}
  */
-lib.colors.stockPalette = [
+export const stockPalette = [
      // The "ANSI 16"...
     '#000000', '#CC0000', '#4E9A06', '#C4A000',
     '#3465A4', '#75507B', '#06989A', '#D3D7CF',
@@ -752,12 +748,12 @@ lib.colors.stockPalette = [
     '#444444', '#4E4E4E', '#585858', '#626262', '#6C6C6C', '#767676',
     '#808080', '#8A8A8A', '#949494', '#9E9E9E', '#A8A8A8', '#B2B2B2',
     '#BCBCBC', '#C6C6C6', '#D0D0D0', '#DADADA', '#E4E4E4', '#EEEEEE',
-   ].map(lib.colors.hexToRGB);
+   ].map(hexToRGB);
 
 /**
  * Named colors according to the stock X11 rgb.txt file.
  */
-lib.colors.colorNames = {
+export const colorNames = {
   'aliceblue': 'rgb(240, 248, 255)',
   'antiquewhite': 'rgb(250, 235, 215)',
   'antiquewhite1': 'rgb(255, 239, 219)',
