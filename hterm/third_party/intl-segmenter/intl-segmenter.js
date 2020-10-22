@@ -10,13 +10,7 @@
 //    * granularity: 'grapheme' does not understand combining characters
 //    * granularity: 'sentence' does not understand decimals
 
-(function(global) {
-  if ('Intl' in global && 'Segmenter' in global.Intl) {
-    return;
-  }
-
-  global.Intl = global.Intl || {};
-
+export const Segmenter = (function() {
   const GRANULARITIES = ['grapheme', 'word', 'sentence', 'line'];
 
   // TODO: Implement https://www.unicode.org/reports/tr29/
@@ -78,11 +72,11 @@
 
   function segment(locale, granularity, string) {
     const breaks = [];
-    if ('v8BreakIterator' in global.Intl) {
+    if ('v8BreakIterator' in Intl) {
       if (granularity === 'grapheme') {
         granularity = 'character';
       }
-      const vbi = new global.Intl.v8BreakIterator(locale, {type: granularity});
+      const vbi = new Intl.v8BreakIterator(locale, {type: granularity});
       vbi.adoptText(string);
       let last = 0;
       let pos = vbi.next();
@@ -218,7 +212,7 @@
     }
   }
 
-  global.Intl.Segmenter = class Segmenter {
+  return class Segmenter {
     constructor(locale, {localeMatcher, granularity = 'grapheme'} = {}) {
       this._locale = Array.isArray(locale)
         ? locale.map((s) => String(s)) : String(locale || navigator.language);
@@ -231,7 +225,8 @@
         string, segment(this._locale, this._granularity, string));
     }
   };
-}(typeof globalThis !== 'undefined' ? globalThis :
-  typeof window !== 'undefined' ? window :
-  typeof global !== 'undefined' ? global :
-  {}));
+}());
+
+if (Intl.Segmenter === undefined) {
+  Intl.Segmenter = Segmenter;
+}

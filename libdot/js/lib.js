@@ -2,9 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
-const lib = {};
+const assert_ = globalThis.chai?.assert ?? function(cond) {};
 
 /**
  * Verify |condition| is truthy else throw Error.
@@ -18,14 +16,7 @@ const lib = {};
  * @param {boolean} condition A condition to check.
  * @closurePrimitive {asserts.truthy}
  */
-lib.assert = function(condition) {
-  if (globalThis.chai) {
-    lib.assert = globalThis.chai.assert;
-  } else {
-    lib.assert = function(condition) {};
-  }
-  lib.assert(condition);
-};
+export const assert = assert_;
 
 /**
  * Verify |value| is not null and return |value| if so, else throw Error.
@@ -36,10 +27,10 @@ lib.assert = function(condition) {
  * @return {T} A non-null |value|.
  * @closurePrimitive {asserts.truthy}
  */
-lib.notNull = function(value) {
-  lib.assert(value !== null);
+export function notNull(value) {
+  assert(value !== null);
   return value;
-};
+}
 
 /**
  * Verify |value| is not undefined and return |value| if so, else throw Error.
@@ -50,7 +41,7 @@ lib.notNull = function(value) {
  * @return {T} A non-undefined |value|.
  * @closurePrimitive {asserts.truthy}
  */
-lib.notUndefined = function(value) {
-  lib.assert(value !== undefined);
+export function notUndefined(value) {
+  assert(value !== undefined);
   return value;
-};
+}

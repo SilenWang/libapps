@@ -2,12 +2,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
  * Namespace for implementations of persistent, possibly cloud-backed storage.
  */
-lib.Storage = {};
+export function libStorage() {}
 
 /**
  * Create the set of changes between two states.
@@ -20,7 +18,7 @@ lib.Storage = {};
  * @param {!Object<string, *>} newStorage The new storage state.
  * @return {!Object<string, {oldValue: ?, newValue: ?}>} The changes.
  */
-lib.Storage.generateStorageChanges = function(oldStorage, newStorage) {
+libStorage.generateStorageChanges = function(oldStorage, newStorage) {
   const changes = {};
 
   // See what's changed.

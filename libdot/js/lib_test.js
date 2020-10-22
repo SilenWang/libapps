@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+'use strict';
+
 /**
  * @fileoverview Test framework setup when run inside the browser.
  */
@@ -24,6 +26,13 @@ let earlyError = null;
 globalThis.onerror = function(...args) {
   earlyError = Array.from(args);
 };
+
+/* For debugging purposes. */
+let lib;
+// This is eval is ugly, but closure-compiler doesn't support import() yet, and
+// it's here only for live debugging.  So hide it.
+// eslint-disable-next-line no-eval
+eval(`import('../index.js').then((m) => { lib = m; });`);
 
 /** Run the test framework once everything is finished. */
 globalThis.onload = function() {

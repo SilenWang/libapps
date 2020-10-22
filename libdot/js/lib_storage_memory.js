@@ -2,7 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+
+import * as lib from '../index.js';
 
 /**
  * In-memory storage class with an async interface that is interchangeable with
@@ -11,10 +12,10 @@
  * @constructor
  * @implements {libdot.Storage}
  */
-lib.Storage.Memory = function() {
+export function libStorageMemory() {
   this.observers_ = [];
   this.storage_ = {};
-};
+}
 
 /**
  * Register a function to observe storage changes.
@@ -23,7 +24,7 @@ lib.Storage.Memory = function() {
  *     changes.
  * @override
  */
-lib.Storage.Memory.prototype.addObserver = function(callback) {
+libStorageMemory.prototype.addObserver = function(callback) {
   this.observers_.push(callback);
 };
 
@@ -33,7 +34,7 @@ lib.Storage.Memory.prototype.addObserver = function(callback) {
  * @param {function(!Object)} callback A previously registered callback.
  * @override
  */
-lib.Storage.Memory.prototype.removeObserver = function(callback) {
+libStorageMemory.prototype.removeObserver = function(callback) {
   const i = this.observers_.indexOf(callback);
   if (i != -1) {
     this.observers_.splice(i, 1);
@@ -45,7 +46,7 @@ lib.Storage.Memory.prototype.removeObserver = function(callback) {
  *
  * @param {!Object<string, *>} newStorage
  */
-lib.Storage.Memory.prototype.update_ = async function(newStorage) {
+libStorageMemory.prototype.update_ = async function(newStorage) {
   const changes = lib.Storage.generateStorageChanges(this.storage_, newStorage);
   this.storage_ = newStorage;
 
@@ -63,7 +64,7 @@ lib.Storage.Memory.prototype.update_ = async function(newStorage) {
  *
  * @override
  */
-lib.Storage.Memory.prototype.clear = async function() {
+libStorageMemory.prototype.clear = async function() {
   return this.update_({});
 };
 
@@ -73,7 +74,7 @@ lib.Storage.Memory.prototype.clear = async function() {
  * @param {string} key The key to look up.
  * @override
  */
-lib.Storage.Memory.prototype.getItem = async function(key) {
+libStorageMemory.prototype.getItem = async function(key) {
   return this.getItems([key]).then((items) => items[key]);
 };
 
@@ -83,7 +84,7 @@ lib.Storage.Memory.prototype.getItem = async function(key) {
  * @param {?Array<string>} keys The keys to look up.  Pass null for all keys.
  * @override
  */
-lib.Storage.Memory.prototype.getItems = async function(keys) {
+libStorageMemory.prototype.getItems = async function(keys) {
   const rv = {};
   if (!keys) {
     keys = Object.keys(this.storage_);
@@ -109,7 +110,7 @@ lib.Storage.Memory.prototype.getItems = async function(keys) {
  *     with JSON is acceptable.
  * @override
  */
-lib.Storage.Memory.prototype.setItem = async function(key, value) {
+libStorageMemory.prototype.setItem = async function(key, value) {
   return this.setItems({[key]: value});
 };
 
@@ -119,7 +120,7 @@ lib.Storage.Memory.prototype.setItem = async function(key, value) {
  * @param {!Object} obj A map of key/values to set in storage.
  * @override
  */
-lib.Storage.Memory.prototype.setItems = async function(obj) {
+libStorageMemory.prototype.setItems = async function(obj) {
   const newStorage = Object.assign({}, this.storage_);
   for (const key in obj) {
     // Normalize through JSON to mimic Local/Chrome backends.
@@ -134,7 +135,7 @@ lib.Storage.Memory.prototype.setItems = async function(obj) {
  * @param {string} key The key to be removed.
  * @override
  */
-lib.Storage.Memory.prototype.removeItem = async function(key) {
+libStorageMemory.prototype.removeItem = async function(key) {
   return this.removeItems([key]);
 };
 
@@ -144,7 +145,7 @@ lib.Storage.Memory.prototype.removeItem = async function(key) {
  * @param {!Array<string>} keys The keys to be removed.
  * @override
  */
-lib.Storage.Memory.prototype.removeItems = async function(keys) {
+libStorageMemory.prototype.removeItems = async function(keys) {
   const newStorage = Object.assign({}, this.storage_);
   keys.forEach((key) => delete newStorage[key]);
   return this.update_(newStorage);

@@ -55,6 +55,9 @@ def main(argv):
     else:
         opts.dist_files = [x.resolve() for x in opts.dist_files]
 
+    # Build libdot release first.
+    libdot.npm.run(["run", "build:dev"], cwd=libdot.DIR)
+
     opts.output.mkdir(parents=True, exist_ok=True)
     for concat_file in opts.dist_files:
         libdot.concat.concat(

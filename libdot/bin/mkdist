@@ -6,7 +6,6 @@
 """Build the library deliverables."""
 
 import argparse
-from pathlib import Path
 import sys
 
 import libdot
@@ -18,26 +17,15 @@ def get_parser():
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument(
-        "-o",
-        "--output",
-        type=Path,
-        default=libdot.DIR / "dist" / "js",
-        help="Output directory. (default: %(default)s)",
-    )
     return parser
 
 
 def main(argv):
     """The main func!"""
     parser = get_parser()
-    opts = parser.parse_args(argv)
+    parser.parse_args(argv)
 
-    # TODO(vapier): Move more logic out of package.json here, maybe?
-    opts.output.mkdir(parents=True, exist_ok=True)
-    libdot.concat.concat(
-        libdot.DIR / "concat" / "libdot.concat", opts.output / "libdot.js"
-    )
+    libdot.npm.run(["run", "build"], cwd=libdot.DIR)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import * as lib from '../index.js';
 
 /**
  * Storage implementation using chrome.terminalPrivate.
@@ -17,7 +17,7 @@
  * @constructor
  * @implements {libdot.Storage}
  */
-lib.Storage.TerminalPrivate = function(
+export function libStorageTerminalPrivate(
     prefPath = 'crostini.terminal_settings',
     storage = chrome.terminalPrivate) {
   /**
@@ -56,14 +56,14 @@ lib.Storage.TerminalPrivate = function(
 
   this.storage_.onPrefChanged.addListener(
       this.onPrefChanged_.bind(this));
-};
+}
 
 /**
  * Load the settings into our local cache.
  *
  * @return {!Promise<void>} Resolves when settings have been loaded.
  */
-lib.Storage.TerminalPrivate.prototype.initCache_ = function() {
+libStorageTerminalPrivate.prototype.initCache_ = function() {
   return new Promise((resolve) => {
     // NB: This doesn't return Promise.resolve so we're guaranteed to have the
     // initCache_ call always return deferred execution.
@@ -91,7 +91,7 @@ lib.Storage.TerminalPrivate.prototype.initCache_ = function() {
  * @param {!Object<string, *>} prefs
  * @private
  */
-lib.Storage.TerminalPrivate.prototype.onPrefChanged_ = function(prefs) {
+libStorageTerminalPrivate.prototype.onPrefChanged_ = function(prefs) {
   const pref = /** @type {?Object<string, *>} */(prefs[this.prefPath_]);
   if (!pref || typeof pref !== 'object') {
     return;
@@ -115,7 +115,7 @@ lib.Storage.TerminalPrivate.prototype.onPrefChanged_ = function(prefs) {
  * @return {!Promise<void>} Resolves once the pref is set.
  * @private
  */
-lib.Storage.TerminalPrivate.prototype.setPref_ = function() {
+libStorageTerminalPrivate.prototype.setPref_ = function() {
   lib.assert(this.prefsLoaded_);
 
   return new Promise((resolve) => {
@@ -147,7 +147,7 @@ lib.Storage.TerminalPrivate.prototype.setPref_ = function() {
  *     changes.
  * @override
  */
-lib.Storage.TerminalPrivate.prototype.addObserver = function(callback) {
+libStorageTerminalPrivate.prototype.addObserver = function(callback) {
   this.observers_.push(callback);
 };
 
@@ -157,7 +157,7 @@ lib.Storage.TerminalPrivate.prototype.addObserver = function(callback) {
  * @param {function(!Object)} callback A previously registered callback.
  * @override
  */
-lib.Storage.TerminalPrivate.prototype.removeObserver = function(callback) {
+libStorageTerminalPrivate.prototype.removeObserver = function(callback) {
   const i = this.observers_.indexOf(callback);
   if (i !== -1) {
     this.observers_.splice(i, 1);
@@ -169,7 +169,7 @@ lib.Storage.TerminalPrivate.prototype.removeObserver = function(callback) {
  *
  * @param {!Object<string, *>} newStorage
  */
-lib.Storage.TerminalPrivate.prototype.update_ = async function(newStorage) {
+libStorageTerminalPrivate.prototype.update_ = async function(newStorage) {
   const changes = lib.Storage.generateStorageChanges(
       this.prefValue_, newStorage);
   this.prefValue_ = newStorage;
@@ -187,7 +187,7 @@ lib.Storage.TerminalPrivate.prototype.update_ = async function(newStorage) {
  *
  * @override
  */
-lib.Storage.TerminalPrivate.prototype.clear = async function() {
+libStorageTerminalPrivate.prototype.clear = async function() {
   await this.initCache_();
   return this.update_({});
 };
@@ -198,7 +198,7 @@ lib.Storage.TerminalPrivate.prototype.clear = async function() {
  * @param {string} key The key to look up.
  * @override
  */
-lib.Storage.TerminalPrivate.prototype.getItem = async function(key) {
+libStorageTerminalPrivate.prototype.getItem = async function(key) {
   await this.initCache_();
   return this.prefValue_[key];
 };
@@ -209,7 +209,7 @@ lib.Storage.TerminalPrivate.prototype.getItem = async function(key) {
  * @param {?Array<string>} keys The keys to look up.  Pass null for all keys.
  * @override
  */
-lib.Storage.TerminalPrivate.prototype.getItems = async function(keys) {
+libStorageTerminalPrivate.prototype.getItems = async function(keys) {
   await this.initCache_();
 
   const rv = {};
@@ -234,7 +234,7 @@ lib.Storage.TerminalPrivate.prototype.getItems = async function(keys) {
  *     with JSON is acceptable.
  * @override
  */
-lib.Storage.TerminalPrivate.prototype.setItem = async function(key, value) {
+libStorageTerminalPrivate.prototype.setItem = async function(key, value) {
   return this.setItems({[key]: value});
 };
 
@@ -244,7 +244,7 @@ lib.Storage.TerminalPrivate.prototype.setItem = async function(key, value) {
  * @param {!Object} obj A map of key/values to set in storage.
  * @override
  */
-lib.Storage.TerminalPrivate.prototype.setItems = async function(obj) {
+libStorageTerminalPrivate.prototype.setItems = async function(obj) {
   await this.initCache_();
   return this.update_(Object.assign({}, this.prefValue_, obj));
 };
@@ -255,7 +255,7 @@ lib.Storage.TerminalPrivate.prototype.setItems = async function(obj) {
  * @param {string} key The key to be removed.
  * @override
  */
-lib.Storage.TerminalPrivate.prototype.removeItem = async function(key) {
+libStorageTerminalPrivate.prototype.removeItem = async function(key) {
   return this.removeItems([key]);
 };
 
@@ -265,7 +265,7 @@ lib.Storage.TerminalPrivate.prototype.removeItem = async function(key) {
  * @param {!Array<string>} keys The keys to be removed.
  * @override
  */
-lib.Storage.TerminalPrivate.prototype.removeItems = async function(keys) {
+libStorageTerminalPrivate.prototype.removeItems = async function(keys) {
   await this.initCache_();
   const newStorage = Object.assign({}, this.prefValue_);
   keys.forEach((key) => delete newStorage[key]);

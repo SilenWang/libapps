@@ -2,14 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
  * @fileoverview Grab bag of utility functions.
  */
-
-/** @const */
-lib.f = {};
 
 /**
  * Replace variable references in a string.
@@ -28,7 +23,7 @@ lib.f = {};
  * @param {!Object<string, string>} vars Variables to substitute in.
  * @return {string} String with references substituted.
  */
-lib.f.replaceVars = function(str, vars) {
+export function replaceVars(str, vars) {
   return str.replace(/%([a-z]*)\(([^)]+)\)/gi, function(match, fn, varname) {
       if (typeof vars[varname] == 'undefined') {
         throw new Error(`Unknown variable: ${varname}`);
@@ -36,22 +31,22 @@ lib.f.replaceVars = function(str, vars) {
 
       let rv = vars[varname];
 
-      if (fn in lib.f.replaceVars.functions) {
-        rv = lib.f.replaceVars.functions[fn](rv);
+      if (fn in replaceVars.functions) {
+        rv = replaceVars.functions[fn](rv);
       } else if (fn) {
         throw new Error(`Unknown escape function: ${fn}`);
       }
 
       return rv;
     });
-};
+}
 
 /**
  * Functions that can be used with replaceVars.
  *
- * Clients can add to this list to extend lib.f.replaceVars().
+ * Clients can add to this list to extend replaceVars().
  */
-lib.f.replaceVars.functions = {
+replaceVars.functions = {
   encodeURI: encodeURI,
   encodeURIComponent: encodeURIComponent,
   escapeHTML: function(str) {
@@ -73,8 +68,8 @@ lib.f.replaceVars.functions = {
  * @param {string} path Relative path
  * @return {string} Fully qualified URI.
  */
-lib.f.getURL = function(path) {
-  if (lib.f.getURL.chromeSupported()) {
+export function getURL(path) {
+  if (getURL.chromeSupported()) {
     return chrome.runtime.getURL(path);
   }
 
@@ -84,14 +79,14 @@ lib.f.getURL = function(path) {
   }
 
   return path;
-};
+}
 
 /**
  * Determine whether the runtime is Chrome (or equiv).
  *
  * @return {boolean} True if chrome.runtime.getURL is supported.
  */
-lib.f.getURL.chromeSupported = function() {
+getURL.chromeSupported = function() {
   return !!(globalThis.chrome?.runtime?.getURL);
 };
 
@@ -103,7 +98,7 @@ lib.f.getURL.chromeSupported = function() {
  * @param {number} max The maximum acceptable value.
  * @return {number} The clamped value.
  */
-lib.f.clamp = function(v, min, max) {
+export function clamp(v, min, max) {
   if (v < min) {
     return min;
   }
@@ -111,7 +106,7 @@ lib.f.clamp = function(v, min, max) {
     return max;
   }
   return v;
-};
+}
 
 /**
  * Left pad a number to a given length with leading zeros.
@@ -120,9 +115,9 @@ lib.f.clamp = function(v, min, max) {
  * @param {number} length The desired length.
  * @return {string} The padded number as a string.
  */
-lib.f.zpad = function(number, length) {
+export function zpad(number, length) {
   return String(number).padStart(length, '0');
-};
+}
 
 /**
  * Find the longest common prefix of a bunch of strings.
@@ -177,7 +172,7 @@ lib.f.longestCommonPrefix = function(elements, start = 0) {
  * @param {number=} count How many frames to return.
  * @return {!Array<string>} The stack frames.
  */
-lib.f.getStack = function(ignoreFrames = 0, count = undefined) {
+export function getStack(ignoreFrames = 0, count = undefined) {
   const stackArray = (new Error()).stack.split('\n');
 
   // Always ignore the Error() object and getStack call itself.
@@ -189,7 +184,7 @@ lib.f.getStack = function(ignoreFrames = 0, count = undefined) {
   if (count === undefined) {
     count = max;
   } else {
-    count = lib.f.clamp(count, 0, max);
+    count = clamp(count, 0, max);
   }
 
   // Remove the leading spaces and "at" from each line:
@@ -200,7 +195,7 @@ lib.f.getStack = function(ignoreFrames = 0, count = undefined) {
   }
 
   return stackObject;
-};
+}
 
 /**
  * Divides the two numbers and floors the results, unless the remainder is less
@@ -213,7 +208,7 @@ lib.f.getStack = function(ignoreFrames = 0, count = undefined) {
  * @param {number} denominator
  * @return {number}
  */
-lib.f.smartFloorDivide = function(numerator, denominator) {
+export function smartFloorDivide(numerator, denominator) {
   const val = numerator / denominator;
   const ceiling = Math.ceil(val);
   if (ceiling - val < .0001) {
@@ -221,7 +216,7 @@ lib.f.smartFloorDivide = function(numerator, denominator) {
   } else {
     return Math.floor(val);
   }
-};
+}
 
 /**
  * Get a random integer in a range (inclusive).
@@ -230,9 +225,9 @@ lib.f.smartFloorDivide = function(numerator, denominator) {
  * @param {number} max The highest integer in the range.
  * @return {number} A random number between min & max.
  */
-lib.f.randomInt = function(min, max) {
+export function randomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
-};
+}
 
 /**
  * Get the current OS.
@@ -240,7 +235,7 @@ lib.f.randomInt = function(min, max) {
  * @return {!Promise<string>} A promise that resolves to a constant in
  *     runtime.PlatformOs.
  */
-lib.f.getOs = function() {
+export function getOs() {
   // Try the brower extensions API.
   if (globalThis.browser?.runtime?.getPlatformInfo) {
     return browser.runtime.getPlatformInfo().then((info) => info.os);
@@ -277,14 +272,14 @@ lib.f.getOs = function() {
 
   // Still here?  No idea.
   return Promise.reject(null);
-};
+}
 
 /**
  * Get the current Chrome milestone version.
  *
  * @return {number} The milestone number if we're running on Chrome, else NaN.
  */
-lib.f.getChromeMilestone = function() {
+export function getChromeMilestone() {
   if (globalThis.navigator?.userAgent) {
     const ary = navigator.userAgent.match(/\sChrome\/(\d+)/);
     if (ary) {
@@ -294,7 +289,7 @@ lib.f.getChromeMilestone = function() {
 
   // Returning NaN will make all number comparisons fail.
   return NaN;
-};
+}
 
 /**
  * Return the lastError string in the browser.
@@ -305,7 +300,7 @@ lib.f.getChromeMilestone = function() {
  * @param {?string=} defaultMsg The default message if no error is found.
  * @return {?string} The last error message from the browser.
  */
-lib.f.lastError = function(defaultMsg = null) {
+export function lastError(defaultMsg = null) {
   let lastError;
   if (globalThis.browser?.runtime) {
     lastError = browser.runtime.lastError;
@@ -318,7 +313,7 @@ lib.f.lastError = function(defaultMsg = null) {
   } else {
     return defaultMsg;
   }
-};
+}
 
 /**
  * Just like window.open, but enforce noopener.
@@ -332,7 +327,7 @@ lib.f.lastError = function(defaultMsg = null) {
  * @param {string=} features The window features to enable.
  * @return {?Window} The newly opened window.
  */
-lib.f.openWindow = function(url, name = undefined, features = undefined) {
+export function openWindow(url, name = undefined, features = undefined) {
   // If this context doesn't have an open function, fallback to extension APIs.
   // For example, the background extension service worker.
   if (globalThis.open === undefined) {
@@ -371,4 +366,4 @@ lib.f.openWindow = function(url, name = undefined, features = undefined) {
   }
 
   return win;
-};
+}

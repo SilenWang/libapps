@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import * as lib from '../index.js';
 
 /**
  * MessageManager class handles internationalized strings.
@@ -23,7 +23,7 @@
  * @constructor
  * @implements {libdot.MessageManager}
  */
-lib.MessageManager = function(languages, useCrlf = false) {
+export function MessageManager(languages, useCrlf = false) {
   /**
    * @private {!Array<string>}
    * @const
@@ -53,10 +53,10 @@ lib.MessageManager = function(languages, useCrlf = false) {
    * @const
    */
   this.messages_ = {};
-};
+}
 
 /** @override */
-lib.MessageManager.prototype.addMessages = function(defs) {
+MessageManager.prototype.addMessages = function(defs) {
   for (const key in defs) {
     const def = defs[key];
 
@@ -75,7 +75,7 @@ lib.MessageManager.prototype.addMessages = function(defs) {
 };
 
 /** @override */
-lib.MessageManager.prototype.findAndLoadMessages = async function(pattern) {
+MessageManager.prototype.findAndLoadMessages = async function(pattern) {
   if (lib.i18n.browserSupported()) {
     return;
   }
@@ -94,7 +94,7 @@ lib.MessageManager.prototype.findAndLoadMessages = async function(pattern) {
 };
 
 /** @override */
-lib.MessageManager.prototype.loadMessages = function(url) {
+MessageManager.prototype.loadMessages = function(url) {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.onload = () => {
@@ -115,7 +115,7 @@ lib.MessageManager.prototype.loadMessages = function(url) {
 };
 
 /** @override */
-lib.MessageManager.prototype.get = function(msgname, args, fallback) {
+MessageManager.prototype.get = function(msgname, args, fallback) {
   // First try the integrated browser getMessage.  We prefer that over any
   // registered messages as only the browser supports translations.
   let message = lib.i18n.getMessage(msgname, args);
@@ -137,7 +137,7 @@ lib.MessageManager.prototype.get = function(msgname, args, fallback) {
 };
 
 /** @override */
-lib.MessageManager.prototype.processI18nAttributes = function(node) {
+MessageManager.prototype.processI18nAttributes = function(node) {
   const nodes = node.querySelectorAll('[i18n]');
 
   for (let i = 0; i < nodes.length; i++) {
@@ -146,7 +146,7 @@ lib.MessageManager.prototype.processI18nAttributes = function(node) {
 };
 
 /** @override */
-lib.MessageManager.prototype.processI18nAttribute = function(node) {
+MessageManager.prototype.processI18nAttribute = function(node) {
   // Convert the "lower-and-dashes" attribute names into
   // "UPPER_AND_UNDER" style.
   const thunk = (str) => str.replace(/-/g, '_').toUpperCase();

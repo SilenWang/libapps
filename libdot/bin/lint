@@ -15,6 +15,10 @@ from typing import List
 import libdot
 
 
+# Path to generated deps file that libdot uses.
+DEPS_FILE = libdot.DIR / "dist" / "libdot_deps.js"
+
+
 # All checks except strictMissingRequire.
 DEFAULT_CLOSURE_ARGS = ("--jscomp_error=*", "--jscomp_off=strictMissingRequire")
 
@@ -155,6 +159,12 @@ def _get_default_paths(basedir: Path) -> List[Path]:
     )
 
     return [os.path.relpath(x) for x in most_files + js_files]
+
+
+def _mkdeps(_opts):
+    """Build the deps we might use when linting."""
+    if not DEPS_FILE.exists():
+        libdot.npm.run(["run", "build:deps"], cwd=libdot.DIR)
 
 
 def get_parser():
@@ -355,5 +365,10 @@ if __name__ == "__main__":
             sys.argv[1:],
             basedir=libdot.DIR,
             get_default_paths=_get_default_paths,
+            mkdeps=_mkdeps,
+            closure_args=(
+                DEFAULT_CLOSURE_ARGS
+                + (DEPS_FILE.relative_to(libdot.DIR), "index.js")
+            ),
         )
     )

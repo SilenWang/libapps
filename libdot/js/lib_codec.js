@@ -2,11 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
-/** @const */
-lib.codec = {};
-
 /**
  * Join an array of code units to a string.
  *
@@ -20,7 +15,7 @@ lib.codec = {};
  *     the string.
  * @return {string} A UTF-16 encoded string.
  */
-lib.codec.codeUnitArrayToString = function(array) {
+export function codeUnitArrayToString(array) {
   // String concat is faster than Array.join.
   //
   // String.fromCharCode.apply is faster than this if called less frequently
@@ -32,7 +27,7 @@ lib.codec.codeUnitArrayToString = function(array) {
     ret += String.fromCharCode(array[i]);
   }
   return ret;
-};
+}
 
 /**
  * Create an array of code units from a UTF-16 encoded string.
@@ -42,11 +37,10 @@ lib.codec.codeUnitArrayToString = function(array) {
  *     new Uint8Array is created.
  * @return {!ArrayBufferView} The array of code units.
  */
-lib.codec.stringToCodeUnitArray = function(
-    str, ret = new Uint8Array(str.length)) {
+export function stringToCodeUnitArray(str, ret = new Uint8Array(str.length)) {
   // Indexing string directly is faster than Array.map.
   for (let i = 0; i < str.length; ++i) {
     ret[i] = str.charCodeAt(i);
   }
   return ret;
-};
+}
