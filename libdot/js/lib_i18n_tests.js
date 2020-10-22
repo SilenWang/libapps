@@ -2,11 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
  * @fileoverview i18n functions test suite.
  */
+
+import * as lib from './index.js';
 
 describe('lib_i18n_tests.js', () => {
 

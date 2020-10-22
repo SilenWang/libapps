@@ -2,11 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
  * @fileoverview Unit tests for lib_polyfill.js.
  */
+
+import * as lib from './index.js';
+import * as polyfill from './lib_polyfill.js';
 
 describe('lib_polyfill_tests.js', () => {
   /**
@@ -46,7 +47,7 @@ it('Blob.arrayBuffer', async () => {
   }
 
   // Force bind in our polyfill & test it.
-  blob.arrayBuffer = lib.polyfill.BlobArrayBuffer.bind(blob);
+  blob.arrayBuffer = polyfill.BlobArrayBuffer.bind(blob);
   ret = await blob.arrayBuffer();
   assert.deepStrictEqual(exp, new Uint8Array(ret));
 });
@@ -64,7 +65,7 @@ it('Blob.text', async () => {
   }
 
   // Force bind in our polyfill & test it.
-  blob.text = lib.polyfill.BlobText.bind(blob);
+  blob.text = polyfill.BlobText.bind(blob);
   ret = await blob.text();
   assert.deepStrictEqual(exp, ret);
 });

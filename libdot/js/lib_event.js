@@ -2,8 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
  * An event is a JavaScript function with addListener and removeListener
  * properties.
@@ -17,7 +15,7 @@
  * @return {function(...*)} A function that, when called, invokes all callbacks
  *     with whatever arguments it was passed.
  */
-lib.Event = function() {
+export function libEvent() {
   const ep = function(...args) {
     ep.observers.forEach((callback) => callback.apply(null, args));
   };
@@ -45,4 +43,4 @@ lib.Event = function() {
   ep.observers = [];
 
   return ep;
-};
+}

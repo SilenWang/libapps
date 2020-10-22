@@ -2,11 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
  * @fileoverview Message manager test suite.
  */
+
+import * as lib from './index.js';
 
 describe('lib_message_manager_tests.js', () => {
 

@@ -2,10 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
-const lib = {};
-
 /**
  * List of functions that need to be invoked during library initialization.
  *
@@ -13,7 +9,7 @@ const lib = {};
  * Element 0 is a short string describing the owner of the init routine, useful
  * for debugging.  Element 1 is the callback function.
  */
-lib.initCallbacks_ = [];
+const initCallbacks_ = [];
 
 /**
  * Register an initialization function.
@@ -26,9 +22,9 @@ lib.initCallbacks_ = [];
  *     debugging.
  * @param {function()} callback The initialization function to register.
  */
-lib.registerInit = function(name, callback) {
-  lib.initCallbacks_.push([name, callback]);
-};
+export function registerInit(name, callback) {
+  initCallbacks_.push([name, callback]);
+}
 
 /**
  * Initialize the library.
@@ -43,8 +39,8 @@ lib.registerInit = function(name, callback) {
  *     related log messages to.
  * @return {!Promise<void>} Promise that resolves once all inits finish.
  */
-lib.init = async function(logFunction = undefined) {
-  const ary = lib.initCallbacks_;
+export async function init(logFunction = undefined) {
+  const ary = initCallbacks_;
   while (ary.length) {
     const [name, init] = ary.shift();
     if (logFunction) {
@@ -55,8 +51,9 @@ lib.init = async function(logFunction = undefined) {
       await ret;
     }
   }
-};
+}
 
+const assert_ = globalThis.chai ? globalThis.chai.assert : function(cond) {};
 /**
  * Verify |condition| is truthy else throw Error.
  *
@@ -69,14 +66,7 @@ lib.init = async function(logFunction = undefined) {
  * @param {boolean} condition A condition to check.
  * @closurePrimitive {asserts.truthy}
  */
-lib.assert = function(condition) {
-  if (window.chai) {
-    lib.assert = window.chai.assert;
-  } else {
-    lib.assert = function(condition) {};
-  }
-  lib.assert(condition);
-};
+export const assert = assert_;
 
 /**
  * Verify |value| is not null and return |value| if so, else throw Error.
@@ -87,10 +77,10 @@ lib.assert = function(condition) {
  * @return {T} A non-null |value|.
  * @closurePrimitive {asserts.truthy}
  */
-lib.notNull = function(value) {
-  lib.assert(value !== null);
+export function notNull(value) {
+  assert(value !== null);
   return value;
-};
+}
 
 /**
  * Verify |value| is not undefined and return |value| if so, else throw Error.
@@ -101,7 +91,7 @@ lib.notNull = function(value) {
  * @return {T} A non-undefined |value|.
  * @closurePrimitive {asserts.truthy}
  */
-lib.notUndefined = function(value) {
-  lib.assert(value !== undefined);
+export function notUndefined(value) {
+  assert(value !== undefined);
   return value;
-};
+}

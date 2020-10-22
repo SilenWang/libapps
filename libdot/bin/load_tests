@@ -15,7 +15,13 @@ import libdot
 
 
 # Path to our html test page.
-TEST_PAGE = os.path.join(libdot.DIR, "html", "lib_test.html")
+TEST_PAGE = (libdot.DIR / 'html' / 'lib_test.html').relative_to(
+    libdot.LIBAPPS_DIR)
+
+
+def _mkdeps(_opts):
+    """Build the required deps for the test suite."""
+    libdot.npm.run(['run', 'build:deps'], cwd=libdot.DIR)
 
 
 def get_parser():
@@ -62,7 +68,7 @@ def get_parser():
     return parser
 
 
-def test_runner_main(argv, path, serve=False, mkdeps=False):
+def test_runner_main(argv, path, serve=False, mkdeps=None):
     """Open the test page at |path|.
 
     Args:
@@ -165,7 +171,7 @@ def test_runner_main(argv, path, serve=False, mkdeps=False):
 
 def main(argv):
     """The main func!"""
-    return test_runner_main(argv, f"file://{TEST_PAGE}")
+    return test_runner_main(argv, TEST_PAGE, serve=True, mkdeps=_mkdeps)
 
 
 if __name__ == "__main__":

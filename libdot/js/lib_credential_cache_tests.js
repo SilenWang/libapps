@@ -2,11 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
  * @fileoverview Test suite for the session-local, encrypted cache.
  */
+
+import * as lib from './index.js';
 
 describe('lib_credential_cache_tests.js', () => {
 
