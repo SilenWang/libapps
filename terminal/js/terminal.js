@@ -110,7 +110,8 @@ terminal.addBindings = function(term) {
  * @return {!hterm.Terminal} The new hterm.Terminal instance.
  */
 terminal.init = function(element, launchInfo) {
-  const term = new hterm.Terminal();
+  const term = new hterm.Terminal(
+      {storage: new lib.Storage.TerminalPrivate()});
 
   term.decorate(element);
   term.installKeyboard();
