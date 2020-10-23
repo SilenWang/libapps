@@ -112,7 +112,8 @@ terminal.addBindings = function(term) {
  */
 terminal.init = function(element) {
   const params = new URLSearchParams(document.location.search);
-  const term = new hterm.Terminal();
+  const term = new hterm.Terminal(
+      {storage: new lib.Storage.TerminalPrivate()});
 
   term.decorate(element);
   const runTerminal = function() {

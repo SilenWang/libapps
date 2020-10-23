@@ -85,14 +85,6 @@ lib.registerInit(
         }
       }
 
-      if (!hterm.defaultStorage) {
-        if (window.chrome && chrome.storage && chrome.storage.sync) {
-          hterm.defaultStorage = new lib.Storage.Chrome(chrome.storage.sync);
-        } else {
-          hterm.defaultStorage = new lib.Storage.Local();
-        }
-      }
-
       // The chrome.tabs API is not supported in packaged apps, and detecting if
       // you're a packaged app is a little awkward.
       let isPackagedApp = false;

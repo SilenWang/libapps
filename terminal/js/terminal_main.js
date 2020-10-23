@@ -20,10 +20,6 @@ window.addEventListener('DOMContentLoaded', () => {
   chrome.tabs.getCurrent(
       (tab) => { chrome.tabs.update(tab.id, {autoDiscardable: false}); });
 
-  lib.registerInit('terminal-private-storage', () => {
-    hterm.defaultStorage = new lib.Storage.TerminalPrivate();
-  });
-
   // Load i18n messages.
   lib.registerInit('messages', async () => {
     // Load hterm.messageManager from /_locales/<lang>/messages.json.

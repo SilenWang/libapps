@@ -18,9 +18,13 @@ window.addEventListener('DOMContentLoaded', (event) => {
 
   function setupPreferences() {
     const manifest = chrome.runtime.getManifest();
+    const isCrosh = location.href.startsWith('chrome-untrusted://');
+    const storage = isCrosh ?
+        new lib.Storage.TerminalPrivate() :
+        new lib.Storage.Chrome(chrome.storage.sync);
 
     // Create a local hterm instance so people can see their changes live.
-    const term = new hterm.Terminal();
+    const term = new hterm.Terminal({storage});
     term.onTerminalReady = function() {
         nassh.loadWebFonts(term.getDocument());
         const io = term.io.push();
@@ -43,7 +47,7 @@ window.addEventListener('DOMContentLoaded', (event) => {
     // Useful for console debugging.
     window.term_ = term;
 
-    const prefsEditor = new nassh.PreferencesEditor();
+    const prefsEditor = new nassh.PreferencesEditor(storage);
 
     let a = document.querySelector('#backup');
     a.download = nassh.msg('PREF_BACKUP_FILENAME');
@@ -110,10 +114,12 @@ window.addEventListener('DOMContentLoaded', (event) => {
 /**
  * Class for editing hterm profiles.
  *
+ * @param {!lib.Storage} storage Where to store preferences.
  * @param {string=} profileId Profile name to read settings from.
  * @constructor
  */
-nassh.PreferencesEditor = function(profileId = 'default') {
+nassh.PreferencesEditor = function(storage, profileId = 'default') {
+  this.storage_ = storage;
   this.selectProfile(profileId);
 };
 
@@ -206,7 +212,7 @@ nassh.PreferencesEditor.debounce = function(input, callback, timeout = 500) {
 nassh.PreferencesEditor.prototype.selectProfile = function(profileId) {
   window.term_.setProfile(profileId);
   const prefsEditor = this;
-  const prefs = new hterm.PreferenceManager(profileId);
+  const prefs = new hterm.PreferenceManager(profileId, this.storage_);
   this.prefs_ = prefs;
   prefs.readStorage(function() {
       prefs.notifyAll();

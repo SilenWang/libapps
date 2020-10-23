@@ -10,11 +10,12 @@
  * This is currently just an ordered list of known connection profiles.
  *
  * @param {string} profileId
+ * @param {!lib.Storage} storage Where to store preferences.
  * @extends {lib.PreferenceManager}
  * @constructor
  */
-hterm.PreferenceManager = function(profileId) {
-  lib.PreferenceManager.call(this, hterm.defaultStorage,
+hterm.PreferenceManager = function(profileId, storage) {
+  lib.PreferenceManager.call(this, storage,
                              hterm.PreferenceManager.prefix_ + profileId);
   Object.entries(hterm.PreferenceManager.defaultPreferences).forEach(
       ([key, entry]) => {

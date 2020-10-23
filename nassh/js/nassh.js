@@ -40,9 +40,6 @@ lib.registerInit(
 nassh.setupForWebApp = function() {
   // Modifications if running as a web app.
   if (location.href.startsWith('chrome-untrusted://')) {
-    lib.registerInit('terminal-private-storage', () => {
-      hterm.defaultStorage = new lib.Storage.TerminalPrivate();
-    });
     lib.registerInit('messages', nassh.loadMessages);
     // Polyfill chrome.runtime.getManifest since it is not available when
     // We require name, version, and icons.
@@ -148,7 +145,8 @@ nassh.exportPreferences = function(onComplete) {
     hterm.PreferenceManager.listProfiles((profiles) => {
       profiles.forEach((profile) => {
         rv.hterm[profile] = null;
-        const prefs = new hterm.PreferenceManager(profile);
+        const prefs = new hterm.PreferenceManager(
+            profile, nasshPrefs.storage);
         prefs.readStorage(onReadStorage.bind(null, profile, prefs));
         pendingReads++;
       });
@@ -191,7 +189,8 @@ nassh.importPreferences = function(prefsObject, onComplete) {
   const nasshPrefs = new nassh.PreferenceManager();
   nasshPrefs.importFromJson(prefsObject.nassh, () => {
     for (const terminalProfile in prefsObject.hterm) {
-      const prefs = new hterm.PreferenceManager(terminalProfile);
+      const prefs = new hterm.PreferenceManager(
+          terminalProfile, nasshPrefs.storage);
       prefs.readStorage(onReadStorage.bind(null, terminalProfile, prefs));
       pendingReads++;
     }
