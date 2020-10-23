@@ -156,7 +156,7 @@ nassh.exportPreferences = function(onComplete) {
       if (profiles.length == 0) {
         onComplete(rv);
       }
-    });
+    }, nasshPrefs.storage);
   });
 };
 
