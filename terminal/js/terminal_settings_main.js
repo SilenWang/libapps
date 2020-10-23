@@ -26,11 +26,9 @@ window.webFontPromises = new Map(
 );
 
 window.addEventListener('DOMContentLoaded', (event) => {
-  if (chrome.terminalPrivate) {
-    lib.registerInit('terminal-private-storage', () => {
-      hterm.defaultStorage = new lib.Storage.TerminalPrivate();
-    });
-  }
+  // Allow for easy local development.
+  const storage = chrome.terminalPrivate ? new lib.Storage.TerminalPrivate() :
+      new lib.Storage.Local();
 
   // Load i18n messages.
   lib.registerInit('messages', async () => {
@@ -44,7 +42,7 @@ window.addEventListener('DOMContentLoaded', (event) => {
   });
   lib.init().then(() => {
     window.PreferenceManager = hterm.PreferenceManager;
-    window.preferenceManager = new window.PreferenceManager();
+    window.preferenceManager = new window.PreferenceManager(storage);
     definePrefs(window.preferenceManager);
     window.preferenceManager.readStorage(() => {
       normalizePrefsInPlace(window.preferenceManager);

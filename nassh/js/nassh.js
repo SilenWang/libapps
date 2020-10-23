@@ -167,7 +167,8 @@ nassh.exportPreferences = function(onComplete) {
     hterm.PreferenceManager.listProfiles(nasshPrefs.storage, (profiles) => {
       profiles.forEach((profile) => {
         rv.hterm[profile] = null;
-        const prefs = new hterm.PreferenceManager(profile);
+        const prefs = new hterm.PreferenceManager(
+            nasshPrefs.storage, profile);
         prefs.readStorage(onReadStorage.bind(null, profile, prefs));
         pendingReads++;
       });
@@ -210,7 +211,8 @@ nassh.importPreferences = function(prefsObject, onComplete) {
   const nasshPrefs = new nassh.PreferenceManager();
   nasshPrefs.importFromJson(prefsObject.nassh, () => {
     for (const terminalProfile in prefsObject.hterm) {
-      const prefs = new hterm.PreferenceManager(terminalProfile);
+      const prefs = new hterm.PreferenceManager(
+          nasshPrefs.storage, terminalProfile);
       prefs.readStorage(onReadStorage.bind(null, terminalProfile, prefs));
       pendingReads++;
     }
