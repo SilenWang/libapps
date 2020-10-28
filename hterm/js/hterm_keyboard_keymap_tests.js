@@ -2,13 +2,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
  * @fileoverview KeyMap test suite.
  *
  * Tests that key events are dispatched correctly.
  */
+
+import * as hterm from './index.js';
+import {KeyMap} from './hterm_keyboard_keymap.js';
 
 describe('hterm_keyboard_keymap_tests.js', () => {
 
@@ -25,7 +26,7 @@ describe('hterm_keyboard_keymap_tests.js', () => {
       passCtrlTab: false,
     };
     this.keyboard = /** @type {!hterm.Keyboard} */ ({terminal: this.terminal});
-    this.keyMap = new hterm.Keyboard.KeyMap(this.keyboard);
+    this.keyMap = new KeyMap(this.keyboard);
   });
 
   /**

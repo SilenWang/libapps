@@ -2,17 +2,15 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
  * Utility class used to add publish/subscribe/unsubscribe functionality to
  * an existing object.
  *
  * @constructor
  */
-hterm.PubSub = function() {
+export function PubSub() {
   this.observers_ = {};
-};
+}
 
 /**
  * Add publish, subscribe, and unsubscribe methods to an existing object.
@@ -22,10 +20,10 @@ hterm.PubSub = function() {
  *
  * @param {!Object} obj The object to add this behavior to.
  */
-hterm.PubSub.addBehavior = function(obj) {
-  const pubsub = new hterm.PubSub();
-  for (const m in hterm.PubSub.prototype) {
-    obj[m] = hterm.PubSub.prototype[m].bind(pubsub);
+PubSub.addBehavior = function(obj) {
+  const pubsub = new PubSub();
+  for (const m in PubSub.prototype) {
+    obj[m] = PubSub.prototype[m].bind(pubsub);
   }
 };
 
@@ -35,7 +33,7 @@ hterm.PubSub.addBehavior = function(obj) {
  * @param {string} subject The subject to subscribe to.
  * @param {function(...)} callback The function to invoke for notifications.
  */
-hterm.PubSub.prototype.subscribe = function(subject, callback) {
+PubSub.prototype.subscribe = function(subject, callback) {
   if (!(subject in this.observers_)) {
     this.observers_[subject] = [];
   }
@@ -50,7 +48,7 @@ hterm.PubSub.prototype.subscribe = function(subject, callback) {
  * @param {function(...)} callback A callback previously registered via
  *     subscribe().
  */
-hterm.PubSub.prototype.unsubscribe = function(subject, callback) {
+PubSub.prototype.unsubscribe = function(subject, callback) {
   const list = this.observers_[subject];
   if (!list) {
     throw new Error(`Invalid subject: ${subject}`);
@@ -75,8 +73,7 @@ hterm.PubSub.prototype.unsubscribe = function(subject, callback) {
  * @param {function(!Object)=} lastCallback An optional function to call
  *     after all subscribers have been notified.
  */
-hterm.PubSub.prototype.publish = function(
-    subject, e, lastCallback = undefined) {
+PubSub.prototype.publish = function(subject, e, lastCallback = undefined) {
   function notifyList(i) {
     // Set this timeout before invoking the callback, so we don't have to
     // concern ourselves with exceptions.

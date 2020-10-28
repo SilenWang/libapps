@@ -61,6 +61,7 @@ def mkdeps(rollup=True):
     if rollup:
         # Build libdot release first.
         libdot.npm.run(["run", "build:dev"], cwd=libdot.DIR)
+        libdot.npm.run(["run", "build:dev"], cwd=libdot.LIBAPPS_DIR / "hterm")
     libdot.concat.concat(
         nassh.DIR / "concat" / "nassh_deps.concat",
         nassh.DIR / "js" / "nassh_deps.concat.js",

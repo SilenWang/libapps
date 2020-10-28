@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import * as hterm from './index.js';
 
 describe('hterm_scrollport_tests.js', () => {
 

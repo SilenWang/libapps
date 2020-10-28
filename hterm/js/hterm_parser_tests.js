@@ -2,11 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
  * @fileoverview hterm.Parser unit tests.
  */
+
+import * as hterm from './index.js';
+import {Parser} from './hterm_parser.js';
 
 describe('hterm_parser_tests.js', () => {
 
@@ -18,7 +19,7 @@ describe('hterm_parser_tests.js', () => {
  */
 const negKeySeq = function(input, pattern) {
   try {
-    const p = new hterm.Parser();
+    const p = new Parser();
     p.reset(input);
     p.parseKeySequence();
   } catch (ex) {
@@ -31,7 +32,7 @@ const negKeySeq = function(input, pattern) {
 };
 
 it('sequence-identifiers', () => {
-  const p = new hterm.Parser();
+  const p = new Parser();
 
   const checkResult = function(input, output) {
     p.reset(input);
@@ -53,7 +54,7 @@ it('sequence-identifiers', () => {
 });
 
 it('modifiers', () => {
-  const p = new hterm.Parser();
+  const p = new Parser();
 
   const checkResult = function(input, shift, ctrl, alt, meta) {
     p.reset(input);
@@ -108,7 +109,7 @@ it('modifiers', () => {
 });
 
 it('keycodes', () => {
-  const p = new hterm.Parser();
+  const p = new Parser();
 
   const checkResult = function(input, target, shift, ctrl, alt, meta) {
     p.reset(input);
@@ -142,7 +143,7 @@ it('keycodes', () => {
 });
 
 it('actions', () => {
-  const p = new hterm.Parser();
+  const p = new Parser();
 
   const checkResult = function(input, output) {
     p.reset(input);

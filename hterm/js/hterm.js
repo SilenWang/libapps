@@ -2,13 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
- * @fileoverview Declares the hterm.* namespace and some basic shared utilities
- * that are too small to deserve dedicated files.
+ * @fileoverview Basic shared utilities that are too small to deserve
+ * dedicated files.
  */
-const hterm = {};
+
+import {resources} from '../dist/deps.js';
 
 /**
  * The type of window hosting hterm.
@@ -16,7 +15,7 @@ const hterm = {};
  * This is set as part of hterm.init().  The value is invalid until
  * initialization completes.
  */
-hterm.windowType = null;
+export let windowType = null;
 
 /**
  * The OS we're running under.
@@ -26,17 +25,17 @@ hterm.windowType = null;
  * This is set as part of hterm.init().  The value is invalid until
  * initialization completes.
  */
-hterm.os = null;
+export let os = null;
 
 /**
  * Text shown in a desktop notification for the terminal
  * bell.  \u226a is a unicode EIGHTH NOTE, %(title) will
  * be replaced by the terminal title.
  */
-hterm.desktopNotificationTitle = '\u266A %(title) \u266A';
+const desktopNotificationTitle = '\u266A %(title) \u266A';
 
 /** @type {?lib.MessageManager} */
-hterm.messageManager = null;
+export let messageManager = null;
 
 lib.registerInit(
     'hterm',
@@ -51,21 +50,21 @@ lib.registerInit(
       function initMessageManager() {
         return lib.i18n.getAcceptLanguages()
           .then((languages) => {
-            if (!hterm.messageManager) {
-              hterm.messageManager = new lib.MessageManager(languages);
+            if (!messageManager) {
+              messageManager = new lib.MessageManager(languages);
             }
           })
           .then(() => {
             // If OS detection fails, then we'll still set the value to
             // something.  The OS logic in hterm tends to be best effort
             // anyways.
-            const initOs = (os) => { hterm.os = os; };
+            const initOs = (foundOs) => { os = foundOs; };
             return lib.f.getOs().then(initOs).catch(initOs);
           });
       }
 
       function onWindow(window) {
-        hterm.windowType = window.type;
+        windowType = window.type;
         return initMessageManager();
       }
 
@@ -80,7 +79,7 @@ lib.registerInit(
           // TODO(rginda): This is where we end up for a v1 app's background
           // page. Maybe windowType = 'none' would be more appropriate, or
           // something.
-          hterm.windowType = 'normal';
+          windowType = 'normal';
           return initMessageManager();
         }
       }
@@ -127,7 +126,7 @@ hterm.sanitizeHtml = function(html) {
  * @param {string} str The string data to copy out.
  * @return {!Promise<void>}
  */
-hterm.copySelectionToClipboard = function(document, str) {
+export function copySelectionToClipboard(document, str) {
   // Request permission if need be.
   const requestPermission = () => {
     // Use the Permissions API if available.
@@ -229,7 +228,7 @@ hterm.copySelectionToClipboard = function(document, str) {
 
   // Kick it all off!
   return requestPermission().then(writeClipboard);
-};
+}
 
 /**
  * Return a formatted message in the current locale.
@@ -239,9 +238,9 @@ hterm.copySelectionToClipboard = function(document, str) {
  * @param {string=} string The default message text.
  * @return {string} The localized message.
  */
-hterm.msg = function(name, args = [], string = '') {
-  return hterm.messageManager.get('HTERM_' + name, args, string);
-};
+export function msg(name, args = [], string = '') {
+  return messageManager.get('HTERM_' + name, args, string);
+}
 
 /**
  * Create a new notification.
@@ -252,7 +251,7 @@ hterm.msg = function(name, args = [], string = '') {
  *     body The message body (main text).
  * @return {!Notification}
  */
-hterm.notify = function(params) {
+export function notify(params) {
   const def = (curr, fallback) => curr !== undefined ? curr : fallback;
   if (params === undefined || params === null) {
     params = {};
@@ -262,14 +261,14 @@ hterm.notify = function(params) {
   // directly in case it was stuffed with excess junk.
   const options = {
       'body': params.body,
-      'icon': def(params.icon, lib.resource.getDataUrl('hterm/images/icon-96')),
+      'icon': def(params.icon, resources.image.icon['96']),
   };
 
   let title = def(params.title, window.document.title);
   if (!title) {
     title = 'hterm';
   }
-  title = lib.f.replaceVars(hterm.desktopNotificationTitle, {'title': title});
+  title = lib.f.replaceVars(desktopNotificationTitle, {'title': title});
 
   const n = new Notification(title, options);
   n.onclick = function() {
@@ -277,14 +276,14 @@ hterm.notify = function(params) {
     n.close();
   };
   return n;
-};
+}
 
 /**
  * Launches url in a new tab.
  *
  * @param {string} url URL to launch in a new tab.
  */
-hterm.openUrl = function(url) {
+export function openUrl(url) {
   if (window.chrome && chrome.browser && chrome.browser.openTab) {
     // For Chrome v2 apps, we need to use this API to properly open windows.
     chrome.browser.openTab({'url': url});
@@ -292,14 +291,14 @@ hterm.openUrl = function(url) {
     const win = lib.f.openWindow(url, '_blank');
     win.focus();
   }
-};
+}
 
 /**
  * Tracks size of the terminal.
  *
  * Instances of this class have public read/write members for width and height.
  */
-hterm.Size = class {
+export class Size {
   /**
    * @param {number} width The width of this record.
    * @param {number} height The height of this record.
@@ -361,7 +360,7 @@ hterm.Size = class {
   toString() {
     return `[hterm.Size: ${this.width}, ${this.height}]`;
   }
-};
+}
 
 /**
  * Constructor for a hterm.RowCol record.
@@ -376,7 +375,7 @@ hterm.Size = class {
  * first.
  *
  */
-hterm.RowCol = class {
+export class RowCol {
   /**
    * @param {number} row The row of this record.
    * @param {number} column The column of this record.
@@ -446,4 +445,4 @@ hterm.RowCol = class {
   toString() {
     return `[hterm.RowCol: ${this.row}, ${this.column}, ${this.overflow}]`;
   }
-};
+}

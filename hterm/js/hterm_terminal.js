@@ -2,7 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import * as hterm from './index.js';
+import {FindBar} from './hterm_find_bar.js';
 
 /**
  * Constructor for the Terminal class.
@@ -30,7 +31,7 @@
  * @constructor
  * @implements {hterm.RowProvider}
  */
-hterm.Terminal = function({profileId, storage} = {}) {
+export function Terminal({profileId, storage} = {}) {
   // Set to true once terminal is initialized and onTerminalReady() is called.
   this.ready_ = false;
 
@@ -92,7 +93,7 @@ hterm.Terminal = function({profileId, storage} = {}) {
   this.cursorNode_ = null;
 
   // The current cursor shape of the terminal.
-  this.cursorShape_ = hterm.Terminal.cursorShape.BLOCK;
+  this.cursorShape_ = Terminal.cursorShape.BLOCK;
 
   // Cursor blink on/off cycle in ms, overwritten by prefs once they're loaded.
   this.cursorBlinkCycle_ = [100, 100];
@@ -198,8 +199,8 @@ hterm.Terminal = function({profileId, storage} = {}) {
                   function() { this.onTerminalReady(); }.bind(this));
 
   /** @const */
-  this.findBar = new hterm.FindBar(this);
-};
+  this.findBar = new FindBar(this);
+}
 
 /**
  * Default Profile ID.
@@ -211,7 +212,7 @@ hterm.Terminal.DEFAULT_PROFILE_ID = 'default';
 /**
  * Possible cursor shapes.
  */
-hterm.Terminal.cursorShape = {
+Terminal.cursorShape = {
   BLOCK: 'BLOCK',
   BEAM: 'BEAM',
   UNDERLINE: 'UNDERLINE',
@@ -224,12 +225,12 @@ hterm.Terminal.cursorShape = {
  * The terminal initialization is asynchronous, and shouldn't be used before
  * this method is called.
  */
-hterm.Terminal.prototype.onTerminalReady = function() { };
+Terminal.prototype.onTerminalReady = function() { };
 
 /**
  * Default tab with of 8 to match xterm.
  */
-hterm.Terminal.prototype.tabWidth = 8;
+Terminal.prototype.tabWidth = 8;
 
 /**
  * Select a preference profile.
@@ -242,8 +243,7 @@ hterm.Terminal.prototype.tabWidth = 8;
  * @param {function()=} callback Optional callback to invoke when the
  *     profile transition is complete.
  */
-hterm.Terminal.prototype.setProfile = function(
-    profileId, callback = undefined) {
+Terminal.prototype.setProfile = function(profileId, callback = undefined) {
   profileId = profileId.replace(/\//g, '');
   if (this.profileId_ === profileId) {
     if (callback) {
@@ -327,15 +327,15 @@ hterm.Terminal.prototype.setProfile = function(
     },
 
     'audible-bell-sound': (v) => {
-      const ary = v.match(/^lib-resource:(\S+)/);
+      const ary = v.match(/^hterm-resource:(\S+)/);
       if (ary) {
         const name = ary[1];
-        if (lib.resource.get(name) === undefined) {
+        if (hterm.resources.audio.hasOwnProperty(name)) {
           console.warn(`Invalid resource name '${name}'`);
           this.prefs_.reset('audible-bell-sound');
           return;
         }
-        this.bellAudio_.setAttribute('src', lib.resource.getDataUrl(name));
+        this.bellAudio_.setAttribute('src', hterm.resources.audio[name]);
       } else {
         this.bellAudio_.setAttribute('src', v);
       }
@@ -736,7 +736,7 @@ hterm.Terminal.prototype.setProfile = function(
  *
  * @return {!hterm.PreferenceManager}
  */
-hterm.Terminal.prototype.getPrefs = function() {
+Terminal.prototype.getPrefs = function() {
   return lib.notNull(this.prefs_);
 };
 
@@ -745,7 +745,7 @@ hterm.Terminal.prototype.getPrefs = function() {
  *
  * @param {boolean} state The value to set.
  */
-hterm.Terminal.prototype.setBracketedPaste = function(state) {
+Terminal.prototype.setBracketedPaste = function(state) {
   this.options_.bracketedPaste = state;
 };
 
@@ -758,7 +758,7 @@ hterm.Terminal.prototype.setBracketedPaste = function(state) {
  * @param {string=} color The color to set.  If not defined, we reset to the
  *     saved user preference.
  */
-hterm.Terminal.prototype.setCursorColor = function(color) {
+Terminal.prototype.setCursorColor = function(color) {
   if (color === undefined) {
     color = this.prefs_.getString('cursor-color');
   }
@@ -771,7 +771,7 @@ hterm.Terminal.prototype.setCursorColor = function(color) {
  *
  * @return {string}
  */
-hterm.Terminal.prototype.getCursorColor = function() {
+Terminal.prototype.getCursorColor = function() {
   return this.getCssVar('cursor-color');
 };
 
@@ -780,7 +780,7 @@ hterm.Terminal.prototype.getCursorColor = function() {
  *
  * @param {boolean} state The value to set.
  */
-hterm.Terminal.prototype.setSelectionEnabled = function(state) {
+Terminal.prototype.setSelectionEnabled = function(state) {
   this.enableMouseDragScroll = state;
 };
 
@@ -793,7 +793,7 @@ hterm.Terminal.prototype.setSelectionEnabled = function(state) {
  * @param {string=} cssUrl The image to set as a css url.  If not defined, we
  *     reset to the saved user preference.
  */
-hterm.Terminal.prototype.setBackgroundImage = function(cssUrl) {
+Terminal.prototype.setBackgroundImage = function(cssUrl) {
   if (cssUrl === undefined) {
     cssUrl = this.prefs_.getString('background-image');
   }
@@ -809,7 +809,7 @@ hterm.Terminal.prototype.setBackgroundImage = function(cssUrl) {
  * @param {string=} color The color to set.  If not defined, we reset to the
  *     saved user preference.
  */
-hterm.Terminal.prototype.setBackgroundColor = function(color) {
+Terminal.prototype.setBackgroundColor = function(color) {
   if (color === undefined) {
     color = this.prefs_.getString('background-color');
   }
@@ -826,7 +826,7 @@ hterm.Terminal.prototype.setBackgroundColor = function(color) {
  *
  * @return {?string}
  */
-hterm.Terminal.prototype.getBackgroundColor = function() {
+Terminal.prototype.getBackgroundColor = function() {
   return this.backgroundColor_;
 };
 
@@ -839,7 +839,7 @@ hterm.Terminal.prototype.getBackgroundColor = function() {
  * @param {string=} color The color to set.  If not defined, we reset to the
  *     saved user preference.
  */
-hterm.Terminal.prototype.setForegroundColor = function(color) {
+Terminal.prototype.setForegroundColor = function(color) {
   if (color === undefined) {
     color = this.prefs_.getString('foreground-color');
   }
@@ -856,7 +856,7 @@ hterm.Terminal.prototype.setForegroundColor = function(color) {
  *
  * @return {?string}
  */
-hterm.Terminal.prototype.getForegroundColor = function() {
+Terminal.prototype.getForegroundColor = function() {
   return this.foregroundColor_;
 };
 
@@ -865,7 +865,7 @@ hterm.Terminal.prototype.getForegroundColor = function() {
  *
  * @return {boolean}
  */
-hterm.Terminal.prototype.isPrimaryScreen = function() {
+Terminal.prototype.isPrimaryScreen = function() {
   return this.screen_ == this.primaryScreen_;
 };
 
@@ -875,14 +875,14 @@ hterm.Terminal.prototype.isPrimaryScreen = function() {
  * This will prevent the browser from seeing any keystrokes sent to the
  * terminal.
  */
-hterm.Terminal.prototype.installKeyboard = function() {
+Terminal.prototype.installKeyboard = function() {
   this.keyboard.installKeyboard(this.scrollPort_.getDocument().body);
 };
 
 /**
  * Uninstall the keyboard handler for this terminal.
  */
-hterm.Terminal.prototype.uninstallKeyboard = function() {
+Terminal.prototype.uninstallKeyboard = function() {
   this.keyboard.installKeyboard(null);
 };
 
@@ -895,8 +895,7 @@ hterm.Terminal.prototype.uninstallKeyboard = function() {
  * @param {string|number} value The value to assign to the variable.
  * @param {string=} prefix The variable namespace/prefix to use.
  */
-hterm.Terminal.prototype.setCssVar = function(name, value,
-                                              prefix = '--hterm-') {
+Terminal.prototype.setCssVar = function(name, value, prefix = '--hterm-') {
   this.document_.documentElement.style.setProperty(
       `${prefix}${name}`, value.toString());
 };
@@ -908,7 +907,7 @@ hterm.Terminal.prototype.setCssVar = function(name, value,
  * @param {string} name The variable to set.
  * @param {?string} rgb The rgb value to assign to the variable.
  */
-hterm.Terminal.prototype.setRgbColorCssVar = function(name, rgb) {
+Terminal.prototype.setRgbColorCssVar = function(name, rgb) {
   const ary = rgb ? lib.colors.crackRGB(rgb) : null;
   if (ary) {
     this.setCssVar(name, ary.slice(0, 3).join(','));
@@ -921,7 +920,7 @@ hterm.Terminal.prototype.setRgbColorCssVar = function(name, rgb) {
  * @param {number} i The index into the 256 color palette to set.
  * @param {?string} rgb The rgb value to assign to the variable.
  */
-hterm.Terminal.prototype.setColorPalette = function(i, rgb) {
+Terminal.prototype.setColorPalette = function(i, rgb) {
   if (i >= 0 && i < 256 && rgb != null && rgb != this.getColorPalette[i]) {
     this.setRgbColorCssVar(`color-${i}`, rgb);
     this.screen_.textAttributes.colorPaletteOverrides[i] = rgb;
@@ -934,7 +933,7 @@ hterm.Terminal.prototype.setColorPalette = function(i, rgb) {
  * @param {number} i Color palette index.
  * @return {string} rgb color.
  */
-hterm.Terminal.prototype.getColorPalette = function(i) {
+Terminal.prototype.getColorPalette = function(i) {
   return this.screen_.textAttributes.colorPaletteOverrides[i] ||
       this.colorPaletteOverrides_.get(i) ||
       lib.colors.stockPalette[i];
@@ -945,7 +944,7 @@ hterm.Terminal.prototype.getColorPalette = function(i) {
  *
  * @param {number} i Color to reset
  */
-hterm.Terminal.prototype.resetColor = function(i) {
+Terminal.prototype.resetColor = function(i) {
   this.setColorPalette(
       i, this.colorPaletteOverrides_.get(i) || lib.colors.stockPalette[i]);
   delete this.screen_.textAttributes.colorPaletteOverrides[i];
@@ -954,7 +953,7 @@ hterm.Terminal.prototype.resetColor = function(i) {
 /**
  * Reset the current screen color palette to the default state.
  */
-hterm.Terminal.prototype.resetColorPalette = function() {
+Terminal.prototype.resetColorPalette = function() {
   this.screen_.textAttributes.colorPaletteOverrides.forEach(
       (c, i) => this.resetColor(i));
 };
@@ -968,7 +967,7 @@ hterm.Terminal.prototype.resetColorPalette = function() {
  * @param {string=} prefix The variable namespace/prefix to use.
  * @return {string} The current setting for this variable.
  */
-hterm.Terminal.prototype.getCssVar = function(name, prefix = '--hterm-') {
+Terminal.prototype.getCssVar = function(name, prefix = '--hterm-') {
   return this.document_.documentElement.style.getPropertyValue(
       `${prefix}${name}`);
 };
@@ -976,14 +975,14 @@ hterm.Terminal.prototype.getCssVar = function(name, prefix = '--hterm-') {
 /**
  * @return {!hterm.ScrollPort}
  */
-hterm.Terminal.prototype.getScrollPort = function() {
+Terminal.prototype.getScrollPort = function() {
   return this.scrollPort_;
 };
 
 /**
  * Update CSS character size variables to match the scrollport.
  */
-hterm.Terminal.prototype.updateCssCharsize_ = function() {
+Terminal.prototype.updateCssCharsize_ = function() {
   this.setCssVar('charsize-width', this.scrollPort_.characterSize.width + 'px');
   this.setCssVar('charsize-height',
                  this.scrollPort_.characterSize.height + 'px');
@@ -998,7 +997,7 @@ hterm.Terminal.prototype.updateCssCharsize_ = function() {
  *
  * @param {number} px The desired font size, in pixels.
  */
-hterm.Terminal.prototype.setFontSize = function(px) {
+Terminal.prototype.setFontSize = function(px) {
   if (px <= 0) {
     px = this.prefs_.getNumber('font-size');
   }
@@ -1013,7 +1012,7 @@ hterm.Terminal.prototype.setFontSize = function(px) {
  *
  * @return {number}
  */
-hterm.Terminal.prototype.getFontSize = function() {
+Terminal.prototype.getFontSize = function() {
   return this.scrollPort_.getFontSize();
 };
 
@@ -1022,14 +1021,14 @@ hterm.Terminal.prototype.getFontSize = function() {
  *
  * @return {string}
  */
-hterm.Terminal.prototype.getFontFamily = function() {
+Terminal.prototype.getFontFamily = function() {
   return this.scrollPort_.getFontFamily();
 };
 
 /**
  * Set the CSS "font-family" for this terminal.
  */
-hterm.Terminal.prototype.syncFontFamily = function() {
+Terminal.prototype.syncFontFamily = function() {
   this.scrollPort_.setFontFamily(this.prefs_.getString('font-family'),
                                  this.prefs_.getString('font-smoothing'));
   this.updateCssCharsize_();
@@ -1040,7 +1039,7 @@ hterm.Terminal.prototype.syncFontFamily = function() {
  * Set this.mousePasteButton based on the mouse-paste-button pref,
  * autodetecting if necessary.
  */
-hterm.Terminal.prototype.syncMousePasteButton = function() {
+Terminal.prototype.syncMousePasteButton = function() {
   const button = this.prefs_.get('mouse-paste-button');
   if (typeof button == 'number') {
     this.mousePasteButton = button;
@@ -1058,7 +1057,7 @@ hterm.Terminal.prototype.syncMousePasteButton = function() {
  * Enable or disable bold based on the enable-bold pref, autodetecting if
  * necessary.
  */
-hterm.Terminal.prototype.syncBoldSafeState = function() {
+Terminal.prototype.syncBoldSafeState = function() {
   const enableBold = this.prefs_.get('enable-bold');
   if (enableBold !== null) {
     this.primaryScreen_.textAttributes.enableBold = enableBold;
@@ -1085,7 +1084,7 @@ hterm.Terminal.prototype.syncBoldSafeState = function() {
  *
  * @param {boolean=} state Whether to enable support for blinking text.
  */
-hterm.Terminal.prototype.setTextBlink = function(state) {
+Terminal.prototype.setTextBlink = function(state) {
   if (state === undefined) {
     state = this.prefs_.getBoolean('enable-blink');
   }
@@ -1095,7 +1094,7 @@ hterm.Terminal.prototype.setTextBlink = function(state) {
 /**
  * Set the mouse cursor style based on the current terminal mode.
  */
-hterm.Terminal.prototype.syncMouseStyle = function() {
+Terminal.prototype.syncMouseStyle = function() {
   this.setCssVar('mouse-cursor-style',
                  this.vt.mouseReport == this.vt.MOUSE_REPORT_DISABLED ?
                      'var(--hterm-mouse-cursor-text)' :
@@ -1107,7 +1106,7 @@ hterm.Terminal.prototype.syncMouseStyle = function() {
  *
  * @return {!hterm.RowCol} The RowCol object representing the current position.
  */
-hterm.Terminal.prototype.saveCursor = function() {
+Terminal.prototype.saveCursor = function() {
   return this.screen_.cursorPosition.clone();
 };
 
@@ -1116,7 +1115,7 @@ hterm.Terminal.prototype.saveCursor = function() {
  *
  * @return {!hterm.TextAttributes}
  */
-hterm.Terminal.prototype.getTextAttributes = function() {
+Terminal.prototype.getTextAttributes = function() {
   return this.screen_.textAttributes;
 };
 
@@ -1125,7 +1124,7 @@ hterm.Terminal.prototype.getTextAttributes = function() {
  *
  * @param {!hterm.TextAttributes} textAttributes The attributes to set.
  */
-hterm.Terminal.prototype.setTextAttributes = function(textAttributes) {
+Terminal.prototype.setTextAttributes = function(textAttributes) {
   this.screen_.textAttributes = textAttributes;
 };
 
@@ -1134,7 +1133,7 @@ hterm.Terminal.prototype.setTextAttributes = function(textAttributes) {
  *
  * @param {string} title The title to set.
  */
-hterm.Terminal.prototype.setWindowTitle = function(title) {
+Terminal.prototype.setWindowTitle = function(title) {
   window.document.title = title;
 };
 
@@ -1151,7 +1150,7 @@ hterm.Terminal.prototype.setWindowName = function(name) {};
  *
  * @param {!hterm.RowCol} cursor The position to restore.
  */
-hterm.Terminal.prototype.restoreCursor = function(cursor) {
+Terminal.prototype.restoreCursor = function(cursor) {
   const row = lib.f.clamp(cursor.row, 0, this.screenSize.height - 1);
   const column = lib.f.clamp(cursor.column, 0, this.screenSize.width - 1);
   this.screen_.setCursorPosition(row, column);
@@ -1164,7 +1163,7 @@ hterm.Terminal.prototype.restoreCursor = function(cursor) {
 /**
  * Clear the cursor's overflow flag.
  */
-hterm.Terminal.prototype.clearCursorOverflow = function() {
+Terminal.prototype.clearCursorOverflow = function() {
   this.screen_.cursorPosition.overflow = false;
 };
 
@@ -1176,7 +1175,7 @@ hterm.Terminal.prototype.clearCursorOverflow = function() {
  * @param {boolean=} both If true, update both screens, else only update the
  *     current screen.
  */
-hterm.Terminal.prototype.saveCursorAndState = function(both) {
+Terminal.prototype.saveCursorAndState = function(both) {
   if (both) {
     this.primaryScreen_.saveCursorAndState(this.vt);
     this.alternateScreen_.saveCursorAndState(this.vt);
@@ -1193,7 +1192,7 @@ hterm.Terminal.prototype.saveCursorAndState = function(both) {
  * @param {boolean=} both If true, update both screens, else only update the
  *     current screen.
  */
-hterm.Terminal.prototype.restoreCursorAndState = function(both) {
+Terminal.prototype.restoreCursorAndState = function(both) {
   if (both) {
     this.primaryScreen_.restoreCursorAndState(this.vt);
     this.alternateScreen_.restoreCursorAndState(this.vt);
@@ -1207,7 +1206,7 @@ hterm.Terminal.prototype.restoreCursorAndState = function(both) {
  *
  * @param {string} shape The shape to set.
  */
-hterm.Terminal.prototype.setCursorShape = function(shape) {
+Terminal.prototype.setCursorShape = function(shape) {
   this.cursorShape_ = shape;
   this.restyleCursor_();
 };
@@ -1217,7 +1216,7 @@ hterm.Terminal.prototype.setCursorShape = function(shape) {
  *
  * @return {string}
  */
-hterm.Terminal.prototype.getCursorShape = function() {
+Terminal.prototype.getCursorShape = function() {
   return this.cursorShape_;
 };
 
@@ -1235,7 +1234,7 @@ hterm.Terminal.prototype.setLineHeightPaddingSize = function(size) {
  *
  * @param {number} size
  */
-hterm.Terminal.prototype.setScreenPaddingSize = function(size) {
+Terminal.prototype.setScreenPaddingSize = function(size) {
   this.setCssVar('screen-padding-size', `${size}px`);
   this.scrollPort_.setScreenPaddingSize(size);
 };
@@ -1245,7 +1244,7 @@ hterm.Terminal.prototype.setScreenPaddingSize = function(size) {
  *
  * @param {number} size
  */
-hterm.Terminal.prototype.setScreenBorderSize = function(size) {
+Terminal.prototype.setScreenBorderSize = function(size) {
   this.div_.style.borderWidth = `${size}px`;
   this.screenBorderSize_ = size;
   this.scrollPort_.resize();
@@ -1256,7 +1255,7 @@ hterm.Terminal.prototype.setScreenBorderSize = function(size) {
  *
  * @param {?number} columnCount
  */
-hterm.Terminal.prototype.setWidth = function(columnCount) {
+Terminal.prototype.setWidth = function(columnCount) {
   if (columnCount == null) {
     this.div_.style.width = '100%';
     return;
@@ -1278,7 +1277,7 @@ hterm.Terminal.prototype.setWidth = function(columnCount) {
  *
  * @param {?number} rowCount The height in rows.
  */
-hterm.Terminal.prototype.setHeight = function(rowCount) {
+Terminal.prototype.setHeight = function(rowCount) {
   if (rowCount == null) {
     this.div_.style.height = '100%';
     return;
@@ -1297,7 +1296,7 @@ hterm.Terminal.prototype.setHeight = function(rowCount) {
  * @param {number} columnCount The number of columns.
  * @param {number} rowCount The number of rows.
  */
-hterm.Terminal.prototype.realizeSize_ = function(columnCount, rowCount) {
+Terminal.prototype.realizeSize_ = function(columnCount, rowCount) {
   let notify = false;
 
   if (columnCount != this.screenSize.width) {
@@ -1329,7 +1328,7 @@ hterm.Terminal.prototype.realizeSize_ = function(columnCount, rowCount) {
  *
  * @param {number} columnCount The number of columns.
  */
-hterm.Terminal.prototype.realizeWidth_ = function(columnCount) {
+Terminal.prototype.realizeWidth_ = function(columnCount) {
   if (columnCount <= 0) {
     throw new Error('Attempt to realize bad width: ' + columnCount);
   }
@@ -1373,7 +1372,7 @@ hterm.Terminal.prototype.realizeWidth_ = function(columnCount) {
  *
  * @param {number} rowCount The number of rows.
  */
-hterm.Terminal.prototype.realizeHeight_ = function(rowCount) {
+Terminal.prototype.realizeHeight_ = function(rowCount) {
   if (rowCount <= 0) {
     throw new Error('Attempt to realize bad height: ' + rowCount);
   }
@@ -1435,14 +1434,14 @@ hterm.Terminal.prototype.realizeHeight_ = function(rowCount) {
 /**
  * Scroll the terminal to the top of the scrollback buffer.
  */
-hterm.Terminal.prototype.scrollHome = function() {
+Terminal.prototype.scrollHome = function() {
   this.scrollPort_.scrollRowToTop(0);
 };
 
 /**
  * Scroll the terminal to the end.
  */
-hterm.Terminal.prototype.scrollEnd = function() {
+Terminal.prototype.scrollEnd = function() {
   this.scrollPort_.scrollRowToBottom(this.getRowCount());
 };
 
@@ -1450,7 +1449,7 @@ hterm.Terminal.prototype.scrollEnd = function() {
  * Scroll the terminal one page up (minus one line) relative to the current
  * position.
  */
-hterm.Terminal.prototype.scrollPageUp = function() {
+Terminal.prototype.scrollPageUp = function() {
   this.scrollPort_.scrollPageUp();
 };
 
@@ -1458,14 +1457,14 @@ hterm.Terminal.prototype.scrollPageUp = function() {
  * Scroll the terminal one page down (minus one line) relative to the current
  * position.
  */
-hterm.Terminal.prototype.scrollPageDown = function() {
+Terminal.prototype.scrollPageDown = function() {
   this.scrollPort_.scrollPageDown();
 };
 
 /**
  * Scroll the terminal one line up relative to the current position.
  */
-hterm.Terminal.prototype.scrollLineUp = function() {
+Terminal.prototype.scrollLineUp = function() {
   const i = this.scrollPort_.getTopRowIndex();
   this.scrollPort_.scrollRowToTop(i - 1);
 };
@@ -1473,7 +1472,7 @@ hterm.Terminal.prototype.scrollLineUp = function() {
 /**
  * Scroll the terminal one line down relative to the current position.
  */
-hterm.Terminal.prototype.scrollLineDown = function() {
+Terminal.prototype.scrollLineDown = function() {
   const i = this.scrollPort_.getTopRowIndex();
   this.scrollPort_.scrollRowToTop(i + 1);
 };
@@ -1481,7 +1480,7 @@ hterm.Terminal.prototype.scrollLineDown = function() {
 /**
  * Clear primary screen, secondary screen, and the scrollback buffer.
  */
-hterm.Terminal.prototype.wipeContents = function() {
+Terminal.prototype.wipeContents = function() {
   this.clearHome(this.primaryScreen_);
   this.clearHome(this.alternateScreen_);
 
@@ -1491,7 +1490,7 @@ hterm.Terminal.prototype.wipeContents = function() {
 /**
  * Clear scrollback buffer.
  */
-hterm.Terminal.prototype.clearScrollback = function() {
+Terminal.prototype.clearScrollback = function() {
   // Move to the end of the buffer in case the screen was scrolled back.
   // We're going to throw it away which would leave the display invalid.
   this.scrollEnd();
@@ -1514,7 +1513,7 @@ hterm.Terminal.prototype.clearScrollback = function() {
  * Perform a full reset to the default values listed in
  * https://vt100.net/docs/vt510-rm/RIS.html
  */
-hterm.Terminal.prototype.reset = function() {
+Terminal.prototype.reset = function() {
   this.vt.reset();
 
   this.clearAllTabStops();
@@ -1547,7 +1546,7 @@ hterm.Terminal.prototype.reset = function() {
  * Perform a soft reset to the default values listed in
  * http://www.vt100.net/docs/vt510-rm/DECSTR#T5-9
  */
-hterm.Terminal.prototype.softReset = function() {
+Terminal.prototype.softReset = function() {
   this.vt.reset();
 
   // Reset terminal options to their default values.
@@ -1579,7 +1578,7 @@ hterm.Terminal.prototype.softReset = function() {
  * Move the cursor forward to the next tab stop, or to the last column
  * if no more tab stops are set.
  */
-hterm.Terminal.prototype.forwardTabStop = function() {
+Terminal.prototype.forwardTabStop = function() {
   const column = this.screen_.cursorPosition.column;
 
   for (let i = 0; i < this.tabStops_.length; i++) {
@@ -1599,7 +1598,7 @@ hterm.Terminal.prototype.forwardTabStop = function() {
  * Move the cursor backward to the previous tab stop, or to the first column
  * if no previous tab stops are set.
  */
-hterm.Terminal.prototype.backwardTabStop = function() {
+Terminal.prototype.backwardTabStop = function() {
   const column = this.screen_.cursorPosition.column;
 
   for (let i = this.tabStops_.length - 1; i >= 0; i--) {
@@ -1617,7 +1616,7 @@ hterm.Terminal.prototype.backwardTabStop = function() {
  *
  * @param {number} column Zero based column.
  */
-hterm.Terminal.prototype.setTabStop = function(column) {
+Terminal.prototype.setTabStop = function(column) {
   for (let i = this.tabStops_.length - 1; i >= 0; i--) {
     if (this.tabStops_[i] == column) {
       return;
@@ -1637,7 +1636,7 @@ hterm.Terminal.prototype.setTabStop = function(column) {
  *
  * No effect if there is no tab stop at the current cursor position.
  */
-hterm.Terminal.prototype.clearTabStopAtCursor = function() {
+Terminal.prototype.clearTabStopAtCursor = function() {
   const column = this.screen_.cursorPosition.column;
 
   const i = this.tabStops_.indexOf(column);
@@ -1651,7 +1650,7 @@ hterm.Terminal.prototype.clearTabStopAtCursor = function() {
 /**
  * Clear all tab stops.
  */
-hterm.Terminal.prototype.clearAllTabStops = function() {
+Terminal.prototype.clearAllTabStops = function() {
   this.tabStops_.length = 0;
   this.defaultTabStops = false;
 };
@@ -1669,7 +1668,7 @@ hterm.Terminal.prototype.clearAllTabStops = function() {
  * @param {number=} start Optional starting zero based starting column,
  *     useful for filling out missing tab stops when the terminal is resized.
  */
-hterm.Terminal.prototype.setDefaultTabStops = function(start = 0) {
+Terminal.prototype.setDefaultTabStops = function(start = 0) {
   const w = this.tabWidth;
   // Round start up to a default tab stop.
   start = start - 1 - ((start - 1) % w) + w;
@@ -1687,7 +1686,7 @@ hterm.Terminal.prototype.setDefaultTabStops = function(start = 0) {
  *
  * @param {string} str Sequence of characters to interpret or pass through.
  */
-hterm.Terminal.prototype.interpret = function(str) {
+Terminal.prototype.interpret = function(str) {
   this.scheduleSyncCursorPosition_();
   this.vt.interpret(str);
 };
@@ -1697,7 +1696,7 @@ hterm.Terminal.prototype.interpret = function(str) {
  *
  * @param {!Element} div The div to use as the terminal display.
  */
-hterm.Terminal.prototype.decorate = function(div) {
+Terminal.prototype.decorate = function(div) {
   const charset = div.ownerDocument.characterSet.toLowerCase();
   if (charset != 'utf-8') {
     console.warn(`Document encoding should be set to utf-8, not "${charset}";` +
@@ -1720,7 +1719,7 @@ hterm.Terminal.prototype.decorate = function(div) {
  *
  * @private
  */
-hterm.Terminal.prototype.setupScrollPort_ = function() {
+Terminal.prototype.setupScrollPort_ = function() {
   this.scrollPort_.setBackgroundImage(
       this.prefs_.getString('background-image'));
   this.scrollPort_.setBackgroundSize(this.prefs_.getString('background-size'));
@@ -1919,21 +1918,21 @@ transition: opacity, background-color 100ms linear;`;
  *
  * @return {!Document}
  */
-hterm.Terminal.prototype.getDocument = function() {
+Terminal.prototype.getDocument = function() {
   return this.document_;
 };
 
 /**
  * Focus the terminal.
  */
-hterm.Terminal.prototype.focus = function() {
+Terminal.prototype.focus = function() {
   this.scrollPort_.focus();
 };
 
 /**
  * Unfocus the terminal.
  */
-hterm.Terminal.prototype.blur = function() {
+Terminal.prototype.blur = function() {
   this.scrollPort_.blur();
 };
 
@@ -1952,7 +1951,7 @@ hterm.Terminal.prototype.blur = function() {
  * @return {!Element} The 'x-row' element containing for the requested row.
  * @override
  */
-hterm.Terminal.prototype.getRowNode = function(index) {
+Terminal.prototype.getRowNode = function(index) {
   if (index < this.scrollbackRows_.length) {
     return this.scrollbackRows_[index];
   }
@@ -1976,7 +1975,7 @@ hterm.Terminal.prototype.getRowNode = function(index) {
  * @return {string} A single string containing the text value of the range of
  *     rows.  Lines will be newline delimited, with no trailing newline.
  */
-hterm.Terminal.prototype.getRowsText = function(start, end) {
+Terminal.prototype.getRowsText = function(start, end) {
   const ary = [];
   for (let i = start; i < end; i++) {
     const node = this.getRowNode(i);
@@ -2001,7 +2000,7 @@ hterm.Terminal.prototype.getRowsText = function(start, end) {
  *     always have the largest indices.
  * @return {string} A string containing the text value of the selected row.
  */
-hterm.Terminal.prototype.getRowText = function(index) {
+Terminal.prototype.getRowText = function(index) {
   const node = this.getRowNode(index);
   return node.textContent;
 };
@@ -2016,7 +2015,7 @@ hterm.Terminal.prototype.getRowText = function(index) {
  * @return {number} The number of rows in this terminal.
  * @override
  */
-hterm.Terminal.prototype.getRowCount = function() {
+Terminal.prototype.getRowCount = function() {
   return this.scrollbackRows_.length + this.screen_.rowsArray.length;
 };
 
@@ -2036,7 +2035,7 @@ hterm.Terminal.prototype.getRowCount = function() {
  *
  * @param {number} count The number of rows to created.
  */
-hterm.Terminal.prototype.appendRows_ = function(count) {
+Terminal.prototype.appendRows_ = function(count) {
   let cursorRow = this.screen_.rowsArray.length;
   const offset = this.scrollbackRows_.length + cursorRow;
   for (let i = 0; i < count; i++) {
@@ -2070,7 +2069,7 @@ hterm.Terminal.prototype.appendRows_ = function(count) {
  *
  * The cursor will be positioned at column 0.
  */
-hterm.Terminal.prototype.insertRow_ = function() {
+Terminal.prototype.insertRow_ = function() {
   const row = this.document_.createElement('x-row');
   row.appendChild(this.document_.createTextNode(''));
 
@@ -2102,7 +2101,7 @@ hterm.Terminal.prototype.insertRow_ = function() {
  * @param {number} count The number of rows to move.
  * @param {number} toIndex The destination index.
  */
-hterm.Terminal.prototype.moveRows_ = function(fromIndex, count, toIndex) {
+Terminal.prototype.moveRows_ = function(fromIndex, count, toIndex) {
   const ary = this.screen_.removeRows(fromIndex, count);
   this.screen_.insertRows(toIndex, ary);
 
@@ -2131,7 +2130,7 @@ hterm.Terminal.prototype.moveRows_ = function(fromIndex, count, toIndex) {
  * @param {number} end The end index.
  * @param {!hterm.Screen=} screen The screen to renumber.
  */
-hterm.Terminal.prototype.renumberRows_ = function(
+Terminal.prototype.renumberRows_ = function(
     start, end, screen = undefined) {
   if (!screen) {
     screen = this.screen_;
@@ -2155,7 +2154,7 @@ hterm.Terminal.prototype.renumberRows_ = function(
  *
  * @param {string} str The string to print.
  */
-hterm.Terminal.prototype.print = function(str) {
+Terminal.prototype.print = function(str) {
   this.scheduleSyncCursorPosition_();
 
   // Basic accessibility output for the screen reader.
@@ -2237,7 +2236,7 @@ hterm.Terminal.prototype.print = function(str) {
  * @param {?number} scrollBottom The zero-based bottom of the scroll region,
  *     inclusive.
  */
-hterm.Terminal.prototype.setVTScrollRegion = function(scrollTop, scrollBottom) {
+Terminal.prototype.setVTScrollRegion = function(scrollTop, scrollBottom) {
   this.vtScrollTop_ = scrollTop;
   this.vtScrollBottom_ = scrollBottom;
   if (scrollBottom == this.screenSize.height - 1) {
@@ -2257,7 +2256,7 @@ hterm.Terminal.prototype.setVTScrollRegion = function(scrollTop, scrollBottom) {
  *
  * @return {number} The topmost row in the terminal's scroll region.
  */
-hterm.Terminal.prototype.getVTScrollTop = function() {
+Terminal.prototype.getVTScrollTop = function() {
   if (this.vtScrollTop_ != null) {
     return this.vtScrollTop_;
   }
@@ -2274,7 +2273,7 @@ hterm.Terminal.prototype.getVTScrollTop = function() {
  *
  * @return {number} The bottom most row in the terminal's scroll region.
  */
-hterm.Terminal.prototype.getVTScrollBottom = function() {
+Terminal.prototype.getVTScrollBottom = function() {
   if (this.vtScrollBottom_ != null) {
     return this.vtScrollBottom_;
   }
@@ -2294,7 +2293,7 @@ hterm.Terminal.prototype.getVTScrollBottom = function() {
  * @param {boolean=} dueToOverflow Whether the newline is due to wraparound of
  *     the terminal.
  */
-hterm.Terminal.prototype.newLine = function(dueToOverflow = false) {
+Terminal.prototype.newLine = function(dueToOverflow = false) {
   if (!dueToOverflow) {
     this.accessibilityReader_.newLine();
   }
@@ -2324,7 +2323,7 @@ hterm.Terminal.prototype.newLine = function(dueToOverflow = false) {
 /**
  * Like newLine(), except maintain the cursor column.
  */
-hterm.Terminal.prototype.lineFeed = function() {
+Terminal.prototype.lineFeed = function() {
   const column = this.screen_.cursorPosition.column;
   this.newLine();
   this.setCursorColumn(column);
@@ -2333,7 +2332,7 @@ hterm.Terminal.prototype.lineFeed = function() {
 /**
  * If autoCarriageReturn is set then newLine(), else lineFeed().
  */
-hterm.Terminal.prototype.formFeed = function() {
+Terminal.prototype.formFeed = function() {
   if (this.options_.autoCarriageReturn) {
     this.newLine();
   } else {
@@ -2346,7 +2345,7 @@ hterm.Terminal.prototype.formFeed = function() {
  *
  * The cursor column is not changed.
  */
-hterm.Terminal.prototype.reverseLineFeed = function() {
+Terminal.prototype.reverseLineFeed = function() {
   const scrollTop = this.getVTScrollTop();
   const currentRow = this.screen_.cursorPosition.row;
 
@@ -2365,7 +2364,7 @@ hterm.Terminal.prototype.reverseLineFeed = function() {
  * with a space) if there are no characters at or beyond the current cursor
  * position.
  */
-hterm.Terminal.prototype.eraseToLeft = function() {
+Terminal.prototype.eraseToLeft = function() {
   const cursor = this.saveCursor();
   this.setCursorColumn(0);
   const count = cursor.column + 1;
@@ -2392,7 +2391,7 @@ hterm.Terminal.prototype.eraseToLeft = function() {
  *
  * @param {number=} count The number of characters to erase.
  */
-hterm.Terminal.prototype.eraseToRight = function(count = undefined) {
+Terminal.prototype.eraseToRight = function(count = undefined) {
   if (this.screen_.cursorPosition.overflow) {
     return;
   }
@@ -2425,7 +2424,7 @@ hterm.Terminal.prototype.eraseToRight = function(count = undefined) {
  *
  * The cursor position is unchanged.
  */
-hterm.Terminal.prototype.eraseLine = function() {
+Terminal.prototype.eraseLine = function() {
   const cursor = this.saveCursor();
   this.screen_.clearCursorRow();
   this.restoreCursor(cursor);
@@ -2438,7 +2437,7 @@ hterm.Terminal.prototype.eraseLine = function() {
  *
  * The cursor position is unchanged.
  */
-hterm.Terminal.prototype.eraseAbove = function() {
+Terminal.prototype.eraseAbove = function() {
   const cursor = this.saveCursor();
 
   this.eraseToLeft();
@@ -2458,7 +2457,7 @@ hterm.Terminal.prototype.eraseAbove = function() {
  *
  * The cursor position is unchanged.
  */
-hterm.Terminal.prototype.eraseBelow = function() {
+Terminal.prototype.eraseBelow = function() {
   const cursor = this.saveCursor();
 
   this.eraseToRight();
@@ -2480,7 +2479,7 @@ hterm.Terminal.prototype.eraseBelow = function() {
  *
  * @param {string} ch The character to use for the fill.
  */
-hterm.Terminal.prototype.fill = function(ch) {
+Terminal.prototype.fill = function(ch) {
   const cursor = this.saveCursor();
 
   this.setAbsoluteCursorPosition(0, 0);
@@ -2503,7 +2502,7 @@ hterm.Terminal.prototype.fill = function(ch) {
  * @param {!hterm.Screen=} screen Optional screen to operate on.  Defaults
  *     to the current screen.
  */
-hterm.Terminal.prototype.clearHome = function(screen = undefined) {
+Terminal.prototype.clearHome = function(screen = undefined) {
   if (!screen) {
     screen = this.screen_;
   }
@@ -2533,7 +2532,7 @@ hterm.Terminal.prototype.clearHome = function(screen = undefined) {
  * @param {!hterm.Screen=} screen Optional screen to operate on.  Defaults
  *     to the current screen.
  */
-hterm.Terminal.prototype.clear = function(screen = undefined) {
+Terminal.prototype.clear = function(screen = undefined) {
   if (!screen) {
     screen = this.screen_;
   }
@@ -2550,7 +2549,7 @@ hterm.Terminal.prototype.clear = function(screen = undefined) {
  *
  * @param {number} count The number of lines to insert.
  */
-hterm.Terminal.prototype.insertLines = function(count) {
+Terminal.prototype.insertLines = function(count) {
   const cursorRow = this.screen_.cursorPosition.row;
 
   const bottom = this.getVTScrollBottom();
@@ -2577,7 +2576,7 @@ hterm.Terminal.prototype.insertLines = function(count) {
  *
  * @param {number} count The number of lines to delete.
  */
-hterm.Terminal.prototype.deleteLines = function(count) {
+Terminal.prototype.deleteLines = function(count) {
   const cursor = this.saveCursor();
 
   const top = cursor.row;
@@ -2607,7 +2606,7 @@ hterm.Terminal.prototype.deleteLines = function(count) {
  *
  * @param {number} count The number of spaces to insert.
  */
-hterm.Terminal.prototype.insertSpace = function(count) {
+Terminal.prototype.insertSpace = function(count) {
   const cursor = this.saveCursor();
 
   const ws = ' '.repeat(count || 1);
@@ -2626,7 +2625,7 @@ hterm.Terminal.prototype.insertSpace = function(count) {
  *
  * @param {number} count The number of characters to delete.
  */
-hterm.Terminal.prototype.deleteChars = function(count) {
+Terminal.prototype.deleteChars = function(count) {
   const deleted = this.screen_.deleteChars(count);
   if (deleted && !this.screen_.textAttributes.isDefault()) {
     const cursor = this.saveCursor();
@@ -2653,7 +2652,7 @@ hterm.Terminal.prototype.deleteChars = function(count) {
  *
  * @param {number} count The number of rows to scroll.
  */
-hterm.Terminal.prototype.vtScrollUp = function(count) {
+Terminal.prototype.vtScrollUp = function(count) {
   const cursor = this.saveCursor();
 
   this.setAbsoluteCursorRow(this.getVTScrollTop());
@@ -2675,7 +2674,7 @@ hterm.Terminal.prototype.vtScrollUp = function(count) {
  *
  * @param {number} count The number of rows to scroll.
  */
-hterm.Terminal.prototype.vtScrollDown = function(count) {
+Terminal.prototype.vtScrollDown = function(count) {
   const cursor = this.saveCursor();
 
   this.setAbsoluteCursorPosition(this.getVTScrollTop(), 0);
@@ -2695,7 +2694,7 @@ hterm.Terminal.prototype.vtScrollDown = function(count) {
  *
  * @param {boolean} enabled Whether to enable accessibility-friendly features.
  */
-hterm.Terminal.prototype.setAccessibilityEnabled = function(enabled) {
+Terminal.prototype.setAccessibilityEnabled = function(enabled) {
   this.accessibilityReader_.setAccessibilityEnabled(enabled);
 };
 
@@ -2708,7 +2707,7 @@ hterm.Terminal.prototype.setAccessibilityEnabled = function(enabled) {
  * @param {number} row The new zero-based cursor row.
  * @param {number} column The new zero-based cursor column.
  */
-hterm.Terminal.prototype.setCursorPosition = function(row, column) {
+Terminal.prototype.setCursorPosition = function(row, column) {
   if (this.options_.originMode) {
     this.setRelativeCursorPosition(row, column);
   } else {
@@ -2722,7 +2721,7 @@ hterm.Terminal.prototype.setCursorPosition = function(row, column) {
  * @param {number} row
  * @param {number} column
  */
-hterm.Terminal.prototype.setRelativeCursorPosition = function(row, column) {
+Terminal.prototype.setRelativeCursorPosition = function(row, column) {
   const scrollTop = this.getVTScrollTop();
   row = lib.f.clamp(row + scrollTop, scrollTop, this.getVTScrollBottom());
   column = lib.f.clamp(column, 0, this.screenSize.width - 1);
@@ -2735,7 +2734,7 @@ hterm.Terminal.prototype.setRelativeCursorPosition = function(row, column) {
  * @param {number} row
  * @param {number} column
  */
-hterm.Terminal.prototype.setAbsoluteCursorPosition = function(row, column) {
+Terminal.prototype.setAbsoluteCursorPosition = function(row, column) {
   row = lib.f.clamp(row, 0, this.screenSize.height - 1);
   column = lib.f.clamp(column, 0, this.screenSize.width - 1);
   this.screen_.setCursorPosition(row, column);
@@ -2746,7 +2745,7 @@ hterm.Terminal.prototype.setAbsoluteCursorPosition = function(row, column) {
  *
  * @param {number} column The new zero-based cursor column.
  */
-hterm.Terminal.prototype.setCursorColumn = function(column) {
+Terminal.prototype.setCursorColumn = function(column) {
   this.setAbsoluteCursorPosition(this.screen_.cursorPosition.row, column);
 };
 
@@ -2755,7 +2754,7 @@ hterm.Terminal.prototype.setCursorColumn = function(column) {
  *
  * @return {number} The zero-based cursor column.
  */
-hterm.Terminal.prototype.getCursorColumn = function() {
+Terminal.prototype.getCursorColumn = function() {
   return this.screen_.cursorPosition.column;
 };
 
@@ -2767,7 +2766,7 @@ hterm.Terminal.prototype.getCursorColumn = function() {
  *
  * @param {number} row The new cursor row.
  */
-hterm.Terminal.prototype.setAbsoluteCursorRow = function(row) {
+Terminal.prototype.setAbsoluteCursorRow = function(row) {
   this.setAbsoluteCursorPosition(row, this.screen_.cursorPosition.column);
 };
 
@@ -2776,7 +2775,7 @@ hterm.Terminal.prototype.setAbsoluteCursorRow = function(row) {
  *
  * @return {number} The zero-based cursor row.
  */
-hterm.Terminal.prototype.getCursorRow = function() {
+Terminal.prototype.getCursorRow = function() {
   return this.screen_.cursorPosition.row;
 };
 
@@ -2786,7 +2785,7 @@ hterm.Terminal.prototype.getCursorRow = function() {
  * The redraw will happen asynchronously, soon after the call stack winds down.
  * Multiple calls will be coalesced into a single redraw.
  */
-hterm.Terminal.prototype.scheduleRedraw_ = function() {
+Terminal.prototype.scheduleRedraw_ = function() {
   if (this.timeouts_.redraw) {
     return;
   }
@@ -2806,7 +2805,7 @@ hterm.Terminal.prototype.scheduleRedraw_ = function() {
  * This affects the scrollbar position of the ScrollPort, and has nothing to
  * do with the VT scroll commands.
  */
-hterm.Terminal.prototype.scheduleScrollDown_ = function() {
+Terminal.prototype.scheduleScrollDown_ = function() {
   if (this.timeouts_.scrollDown) {
     return;
   }
@@ -2822,7 +2821,7 @@ hterm.Terminal.prototype.scheduleScrollDown_ = function() {
  *
  * @param {number} count The number of rows to move the cursor.
  */
-hterm.Terminal.prototype.cursorUp = function(count) {
+Terminal.prototype.cursorUp = function(count) {
   this.cursorDown(-(count || 1));
 };
 
@@ -2831,7 +2830,7 @@ hterm.Terminal.prototype.cursorUp = function(count) {
  *
  * @param {number} count The number of rows to move the cursor.
  */
-hterm.Terminal.prototype.cursorDown = function(count) {
+Terminal.prototype.cursorDown = function(count) {
   count = count || 1;
   const minHeight = (this.options_.originMode ? this.getVTScrollTop() : 0);
   const maxHeight = (this.options_.originMode ? this.getVTScrollBottom() :
@@ -2850,7 +2849,7 @@ hterm.Terminal.prototype.cursorDown = function(count) {
  *
  * @param {number} count The number of columns to move the cursor.
  */
-hterm.Terminal.prototype.cursorLeft = function(count) {
+Terminal.prototype.cursorLeft = function(count) {
   count = count || 1;
 
   if (count < 1) {
@@ -2895,7 +2894,7 @@ hterm.Terminal.prototype.cursorLeft = function(count) {
  *
  * @param {number} count The number of columns to move the cursor.
  */
-hterm.Terminal.prototype.cursorRight = function(count) {
+Terminal.prototype.cursorRight = function(count) {
   count = count || 1;
 
   if (count < 1) {
@@ -2918,7 +2917,7 @@ hterm.Terminal.prototype.cursorRight = function(count) {
  *
  * @param {boolean} state The state to set.
  */
-hterm.Terminal.prototype.setReverseVideo = function(state) {
+Terminal.prototype.setReverseVideo = function(state) {
   this.options_.reverseVideo = state;
   if (state) {
     this.setRgbColorCssVar('foreground-color', this.backgroundColor_);
@@ -2934,7 +2933,7 @@ hterm.Terminal.prototype.setReverseVideo = function(state) {
  *
  * This will not play the bell audio more than once per second.
  */
-hterm.Terminal.prototype.ringBell = function() {
+Terminal.prototype.ringBell = function() {
   this.cursorNode_.style.backgroundColor = 'rgb(var(--hterm-foreground-color))';
 
   setTimeout(() => this.restyleCursor_(), 200);
@@ -2972,7 +2971,7 @@ hterm.Terminal.prototype.ringBell = function() {
  *
  * @param {boolean} state True to set origin mode, false to unset.
  */
-hterm.Terminal.prototype.setOriginMode = function(state) {
+Terminal.prototype.setOriginMode = function(state) {
   this.options_.originMode = state;
   this.setCursorPosition(0, 0);
 };
@@ -2988,7 +2987,7 @@ hterm.Terminal.prototype.setOriginMode = function(state) {
  *
  * @param {boolean} state True to set insert mode, false to unset.
  */
-hterm.Terminal.prototype.setInsertMode = function(state) {
+Terminal.prototype.setInsertMode = function(state) {
   this.options_.insertMode = state;
 };
 
@@ -3001,7 +3000,7 @@ hterm.Terminal.prototype.setInsertMode = function(state) {
  *
  * @param {boolean} state The state to set.
  */
-hterm.Terminal.prototype.setAutoCarriageReturn = function(state) {
+Terminal.prototype.setAutoCarriageReturn = function(state) {
   this.options_.autoCarriageReturn = state;
 };
 
@@ -3016,7 +3015,7 @@ hterm.Terminal.prototype.setAutoCarriageReturn = function(state) {
  *
  * @param {boolean} state True to set wraparound mode, false to unset.
  */
-hterm.Terminal.prototype.setWraparound = function(state) {
+Terminal.prototype.setWraparound = function(state) {
   this.options_.wraparound = state;
 };
 
@@ -3031,7 +3030,7 @@ hterm.Terminal.prototype.setWraparound = function(state) {
  *
  * @param {boolean} state True to set reverse-wraparound mode, false to unset.
  */
-hterm.Terminal.prototype.setReverseWraparound = function(state) {
+Terminal.prototype.setReverseWraparound = function(state) {
   this.options_.reverseWraparound = state;
 };
 
@@ -3049,7 +3048,7 @@ hterm.Terminal.prototype.setReverseWraparound = function(state) {
  *
  * @param {boolean} state True to set alternate mode, false to unset.
  */
-hterm.Terminal.prototype.setAlternateMode = function(state) {
+Terminal.prototype.setAlternateMode = function(state) {
   if (state == (this.screen_ == this.alternateScreen_)) {
     return;
   }
@@ -3103,7 +3102,7 @@ hterm.Terminal.prototype.setAlternateMode = function(state) {
  *
  * @param {boolean} state True to set cursor-blink mode, false to unset.
  */
-hterm.Terminal.prototype.setCursorBlink = function(state) {
+Terminal.prototype.setCursorBlink = function(state) {
   this.options_.cursorBlink = state;
 
   if (!state && this.timeouts_.cursorBlink) {
@@ -3125,7 +3124,7 @@ hterm.Terminal.prototype.setCursorBlink = function(state) {
  *
  * @param {boolean} state True to set cursor-visible mode, false to unset.
  */
-hterm.Terminal.prototype.setCursorVisible = function(state) {
+Terminal.prototype.setCursorVisible = function(state) {
   this.options_.cursorVisible = state;
 
   if (!state) {
@@ -3162,7 +3161,7 @@ hterm.Terminal.prototype.setCursorVisible = function(state) {
  * blinking.  This could be when the user is typing in things, or when they're
  * moving around with the arrow keys.
  */
-hterm.Terminal.prototype.pauseCursorBlink_ = function() {
+Terminal.prototype.pauseCursorBlink_ = function() {
   if (!this.options_.cursorBlink) {
     return;
   }
@@ -3187,7 +3186,7 @@ hterm.Terminal.prototype.pauseCursorBlink_ = function() {
  *
  * @return {boolean} True if the cursor is onscreen and synced.
  */
-hterm.Terminal.prototype.syncCursorPosition_ = function() {
+Terminal.prototype.syncCursorPosition_ = function() {
   const topRowIndex = this.scrollPort_.getTopRowIndex();
   const bottomRowIndex = this.scrollPort_.getBottomRowIndex(topRowIndex);
   const cursorRowIndex = this.scrollbackRows_.length +
@@ -3252,24 +3251,24 @@ hterm.Terminal.prototype.syncCursorPosition_ = function() {
  * Adjusts the style of this.cursorNode_ according to the current cursor shape
  * and character cell dimensions.
  */
-hterm.Terminal.prototype.restyleCursor_ = function() {
+Terminal.prototype.restyleCursor_ = function() {
   let shape = this.cursorShape_;
 
   if (this.cursorNode_.getAttribute('focus') == 'false') {
     // Always show a block cursor when unfocused.
-    shape = hterm.Terminal.cursorShape.BLOCK;
+    shape = Terminal.cursorShape.BLOCK;
   }
 
   const style = this.cursorNode_.style;
 
   switch (shape) {
-    case hterm.Terminal.cursorShape.BEAM:
+    case Terminal.cursorShape.BEAM:
       style.backgroundColor = 'transparent';
       style.borderBottomStyle = '';
       style.borderLeftStyle = 'solid';
       break;
 
-    case hterm.Terminal.cursorShape.UNDERLINE:
+    case Terminal.cursorShape.UNDERLINE:
       style.backgroundColor = 'transparent';
       style.borderBottomStyle = 'solid';
       style.borderLeftStyle = '';
@@ -3290,7 +3289,7 @@ hterm.Terminal.prototype.restyleCursor_ = function() {
  * Multiple calls will be coalesced into a single sync. This should be called
  * prior to the cursor actually changing position.
  */
-hterm.Terminal.prototype.scheduleSyncCursorPosition_ = function() {
+Terminal.prototype.scheduleSyncCursorPosition_ = function() {
   if (this.timeouts_.syncCursor) {
     return;
   }
@@ -3319,7 +3318,7 @@ hterm.Terminal.prototype.scheduleSyncCursorPosition_ = function() {
  * @param {string|!Node} msg The message to display.
  * @param {?number=} timeout How long to time to wait before hiding.
  */
-hterm.Terminal.prototype.showOverlay = function(msg, timeout = 1500) {
+Terminal.prototype.showOverlay = function(msg, timeout = 1500) {
   if (!this.ready_ || !this.notifications_) {
     return;
   }
@@ -3332,7 +3331,7 @@ hterm.Terminal.prototype.showOverlay = function(msg, timeout = 1500) {
  *
  * @see hterm.NotificationCenter.hide
  */
-hterm.Terminal.prototype.hideOverlay = function() {
+Terminal.prototype.hideOverlay = function() {
   this.notifications_.hide();
 };
 
@@ -3348,7 +3347,7 @@ hterm.Terminal.prototype.hideOverlay = function() {
  *     value is always null. Otherwise, this function uses legacy pasting and
  *     returns a boolean indicating whether it is successful.
  */
-hterm.Terminal.prototype.paste = function() {
+Terminal.prototype.paste = function() {
   if (!this.alwaysUseLegacyPasting &&
       navigator.clipboard && navigator.clipboard.readText) {
     navigator.clipboard.readText().then((data) => this.onPasteData_(data));
@@ -3372,14 +3371,17 @@ hterm.Terminal.prototype.paste = function() {
  *
  * @param {string} str The string to copy.
  */
-hterm.Terminal.prototype.copyStringToClipboard = function(str) {
+Terminal.prototype.copyStringToClipboard = function(str) {
   if (this.prefs_.get('enable-clipboard-notice')) {
     if (!this.clipboardNotice_) {
       this.clipboardNotice_ = this.document_.createElement('div');
       this.clipboardNotice_.style.textAlign = 'center';
-      const copyImage = lib.resource.getData('hterm/images/copy');
-      this.clipboardNotice_.innerHTML = hterm.sanitizeHtml(
-          `${copyImage}<div>${hterm.msg('NOTIFY_COPY')}</div>`);
+      const img = this.document_.createElement('img');
+      img.src = hterm.resources.image.copy;
+      this.clipboardNotice_.appendChild(img);
+      const msg = this.document_.createElement('div');
+      msg.innerText = hterm.msg('NOTIFY_COPY');
+      this.clipboardNotice_.appendChild(msg);
     }
     setTimeout(() => this.showOverlay(this.clipboardNotice_, 500), 200);
   }
@@ -3419,7 +3421,7 @@ hterm.Terminal.prototype.copyStringToClipboard = function(str) {
  * @param {function()=} onLoad Callback when loading finishes.
  * @param {function(!Event)=} onError Callback when loading fails.
  */
-hterm.Terminal.prototype.displayImage = function(options, onLoad, onError) {
+Terminal.prototype.displayImage = function(options, onLoad, onError) {
   // Make sure we're actually given a resource to display.
   if (options.uri === undefined && options.buffer === undefined &&
       options.blob === undefined) {
@@ -3635,7 +3637,7 @@ hterm.Terminal.prototype.displayImage = function(options, onLoad, onError) {
  *
  * @return {string|null}
  */
-hterm.Terminal.prototype.getSelectionText = function() {
+Terminal.prototype.getSelectionText = function() {
   const selection = this.scrollPort_.selection;
   selection.sync();
 
@@ -3699,7 +3701,7 @@ hterm.Terminal.prototype.getSelectionText = function() {
  * Copy the current selection to the system clipboard, then clear it after a
  * short delay.
  */
-hterm.Terminal.prototype.copySelectionToClipboard = function() {
+Terminal.prototype.copySelectionToClipboard = function() {
   const text = this.getSelectionText();
   if (text != null) {
     this.copyStringToClipboard(text);
@@ -3709,7 +3711,7 @@ hterm.Terminal.prototype.copySelectionToClipboard = function() {
 /**
  * Show overlay with current terminal size.
  */
-hterm.Terminal.prototype.overlaySize = function() {
+Terminal.prototype.overlaySize = function() {
   if (this.prefs_.get('enable-resize-status')) {
     this.showOverlay(`${this.screenSize.width} × ${this.screenSize.height}`);
   }
@@ -3720,7 +3722,7 @@ hterm.Terminal.prototype.overlaySize = function() {
  *
  * @param {string} string The VT string representing the keystroke, in UTF-16.
  */
-hterm.Terminal.prototype.onVTKeystroke = function(string) {
+Terminal.prototype.onVTKeystroke = function(string) {
   if (this.scrollOnKeystroke_) {
     this.scrollPort_.scrollRowToBottom(this.getRowCount());
   }
@@ -3733,7 +3735,7 @@ hterm.Terminal.prototype.onVTKeystroke = function(string) {
 /**
  * Open the selected url.
  */
-hterm.Terminal.prototype.openSelectedUrl_ = function() {
+Terminal.prototype.openSelectedUrl_ = function() {
   let str = this.getSelectionText();
 
   // If there is no selection, try and expand wherever they clicked.
@@ -3774,7 +3776,7 @@ hterm.Terminal.prototype.openSelectedUrl_ = function() {
  *
  * @param {?boolean=} v Whether to enable automatic hiding.
  */
-hterm.Terminal.prototype.setAutomaticMouseHiding = function(v = null) {
+Terminal.prototype.setAutomaticMouseHiding = function(v = null) {
   // Since Chrome OS & macOS do this by default everywhere, we don't need to.
   // Linux & Windows seem to leave this to specific applications to manage.
   if (v === null) {
@@ -3792,7 +3794,7 @@ hterm.Terminal.prototype.setAutomaticMouseHiding = function(v = null) {
  *
  * @param {!KeyboardEvent} e The keyboard event that triggered us.
  */
-hterm.Terminal.prototype.onKeyboardActivity_ = function(e) {
+Terminal.prototype.onKeyboardActivity_ = function(e) {
   // When the user starts typing, hide the mouse cursor.
   if (this.mouseHideWhileTyping_ && !this.mouseHideDelay_) {
     this.setCssVar('mouse-cursor-style', 'none');
@@ -3808,7 +3810,7 @@ hterm.Terminal.prototype.onKeyboardActivity_ = function(e) {
  *
  * @param {!MouseEvent} e The mouse event to handle.
  */
-hterm.Terminal.prototype.onMouse_ = function(e) {
+Terminal.prototype.onMouse_ = function(e) {
   if (e.processedByTerminalHandler_) {
     // We register our event handlers on the document, as well as the cursor
     // and the scroll blocker.  Mouse events that occur on the cursor or
@@ -4019,14 +4021,14 @@ hterm.Terminal.prototype.onMouse_ = function(e) {
  *
  * @param {!MouseEvent} e The mouse event to handle.
  */
-hterm.Terminal.prototype.onMouse = function(e) { };
+Terminal.prototype.onMouse = function(e) { };
 
 /**
  * React when focus changes.
  *
  * @param {boolean} focused True if focused, false otherwise.
  */
-hterm.Terminal.prototype.onFocusChange_ = function(focused) {
+Terminal.prototype.onFocusChange_ = function(focused) {
   this.cursorNode_.setAttribute('focus', focused);
   this.restyleCursor_();
 
@@ -4042,7 +4044,7 @@ hterm.Terminal.prototype.onFocusChange_ = function(focused) {
 /**
  * React when the ScrollPort is scrolled.
  */
-hterm.Terminal.prototype.onScroll_ = function() {
+Terminal.prototype.onScroll_ = function() {
   this.scheduleSyncCursorPosition_();
 };
 
@@ -4051,7 +4053,7 @@ hterm.Terminal.prototype.onScroll_ = function() {
  *
  * @param {{text: string}} e The text of the paste event to handle.
  */
-hterm.Terminal.prototype.onPaste_ = function(e) {
+Terminal.prototype.onPaste_ = function(e) {
   this.onPasteData_(e.text);
 };
 
@@ -4060,7 +4062,7 @@ hterm.Terminal.prototype.onPaste_ = function(e) {
  *
  * @param {string} data The pasted data.
  */
-hterm.Terminal.prototype.onPasteData_ = function(data) {
+Terminal.prototype.onPasteData_ = function(data) {
   data = data.replace(/\n/mg, '\r');
   if (this.options_.bracketedPaste) {
     // We strip out most escape sequences as they can cause issues (like
@@ -4080,7 +4082,7 @@ hterm.Terminal.prototype.onPasteData_ = function(data) {
  *
  * @param {!Event} e The DOM copy event.
  */
-hterm.Terminal.prototype.onCopy_ = function(e) {
+Terminal.prototype.onCopy_ = function(e) {
   if (!this.useDefaultWindowCopy) {
     e.preventDefault();
     setTimeout(this.copySelectionToClipboard.bind(this), 0);
@@ -4095,7 +4097,7 @@ hterm.Terminal.prototype.onCopy_ = function(e) {
  * realizeHeight, so that it can be executed synchronously in the case of a
  * programmatic width change.
  */
-hterm.Terminal.prototype.onResize_ = function() {
+Terminal.prototype.onResize_ = function() {
   const columnCount = Math.floor(this.scrollPort_.getScreenWidth() /
                                  this.scrollPort_.characterSize.width) || 0;
   const rowCount = lib.f.smartFloorDivide(
@@ -4135,7 +4137,7 @@ hterm.Terminal.prototype.onResize_ = function() {
 /**
  * Service the cursor blink timeout.
  */
-hterm.Terminal.prototype.onCursorBlink_ = function() {
+Terminal.prototype.onCursorBlink_ = function() {
   if (!this.options_.cursorBlink) {
     delete this.timeouts_.cursorBlink;
     return;
@@ -4164,7 +4166,7 @@ hterm.Terminal.prototype.onCursorBlink_ = function() {
  *
  * @param {boolean} state True to set scrollbar-visible mode, false to unset.
  */
-hterm.Terminal.prototype.setScrollbarVisible = function(state) {
+Terminal.prototype.setScrollbarVisible = function(state) {
   this.scrollPort_.setScrollbarVisible(state);
 };
 
@@ -4176,14 +4178,14 @@ hterm.Terminal.prototype.setScrollbarVisible = function(state) {
  *
  * @param {number} multiplier The multiplier to set.
  */
-hterm.Terminal.prototype.setScrollWheelMoveMultipler = function(multiplier) {
+Terminal.prototype.setScrollWheelMoveMultipler = function(multiplier) {
   this.scrollPort_.setScrollWheelMoveMultipler(multiplier);
 };
 
 /**
  * Close all web notifications created by terminal bells.
  */
-hterm.Terminal.prototype.closeBellNotifications_ = function() {
+Terminal.prototype.closeBellNotifications_ = function() {
   this.bellNotificationList_.forEach(function(n) {
       n.close();
     });
@@ -4193,7 +4195,7 @@ hterm.Terminal.prototype.closeBellNotifications_ = function() {
 /**
  * Syncs the cursor position when the scrollport gains focus.
  */
-hterm.Terminal.prototype.onScrollportFocus_ = function() {
+Terminal.prototype.onScrollportFocus_ = function() {
   // If the cursor is offscreen we set selection to the last row on the screen.
   const topRowIndex = this.scrollPort_.getTopRowIndex();
   const bottomRowIndex = this.scrollPort_.getBottomRowIndex(topRowIndex);
@@ -4206,13 +4208,13 @@ hterm.Terminal.prototype.onScrollportFocus_ = function() {
 /**
  * Clients can override this if they want to provide an options page.
  */
-hterm.Terminal.prototype.onOpenOptionsPage = function() {};
+Terminal.prototype.onOpenOptionsPage = function() {};
 
 
 /**
  * Called when user selects to open the options page.
  */
-hterm.Terminal.prototype.onOpenOptionsPage_ = function() {
+Terminal.prototype.onOpenOptionsPage_ = function() {
   this.onOpenOptionsPage();
 };
 

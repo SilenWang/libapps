@@ -221,15 +221,13 @@ CommandInstance.prototype.run = function() {
     if (this.manifest_.name.match(/\((dev|tot)\)/) ||
         this.manifest_.version_name === 'ToT') {
       // If we're a development version, show hterm details.
-      const htermDate = lib.resource.getData('hterm/concat/date');
-      const htermVer = lib.resource.getData('hterm/changelog/version');
-      const htermRev = lib.resource.getData('hterm/git/HEAD');
       const htermAgeMinutes =
-          Math.round((new Date().getTime() - new Date(htermDate).getTime()) /
-                     1000 / 60);
+          Math.round((new Date().getTime() -
+                     new Date(hterm.releaseDate).getTime()) / 1000 / 60);
 
-      this.io.println(`[dev] hterm v${htermVer} (git ${htermRev})`);
-      this.io.println(`[dev] built on ${htermDate} ` +
+      this.io.println(
+          `[dev] hterm v${hterm.version} (git ${hterm.revision})`);
+      this.io.println(`[dev] released on ${hterm.releaseDate} ` +
                       `(${htermAgeMinutes} minutes ago)`);
     }
   };

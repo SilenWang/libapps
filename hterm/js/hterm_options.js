@@ -2,8 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
  * @fileoverview This file implements the hterm.Options class,
  * which stores current operating conditions for the terminal.  This object is
@@ -25,7 +23,7 @@
  * @param {!hterm.Options=} copy Optional instance to copy.
  * @constructor
  */
-hterm.Options = function(copy = undefined) {
+export function Options(copy = undefined) {
   // All attributes in this class are public to allow easy access by the
   // terminal.
 
@@ -38,4 +36,4 @@ hterm.Options = function(copy = undefined) {
   this.insertMode = copy ? copy.insertMode : false;
   this.reverseVideo = copy ? copy.reverseVideo : false;
   this.bracketedPaste = copy ? copy.bracketedPaste : false;
-};
+}

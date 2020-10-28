@@ -2,11 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
  * @fileoverview Unit tests for the hterm.Screen class.
  */
+
+import * as hterm from './index.js';
 
 describe('hterm_screen_tests.js', () => {
 

@@ -15,7 +15,8 @@ import libdot  # pylint: disable=wrong-import-order
 JS_DIR = hterm.DIR / "js"
 
 # Path to generated deps file that hterm uses for libdot/etc...
-DEPS_FILE = os.path.join(hterm.DIR, "dist", "js", "hterm_deps.js")
+DEPS_FILE = hterm.DIR / 'dist' / 'deps.js'
+LIBDOT_FILE = libdot.DIR / 'dist' / 'libdot.js'
 
 
 def _get_default_paths(basedir):
@@ -36,8 +37,10 @@ def _get_default_paths(basedir):
 
 def mkdeps(_opts):
     """Build the deps we might use when linting."""
-    if not os.path.exists(DEPS_FILE):
-        libdot.run([os.path.join(hterm.BIN_DIR, "mkdist")])
+    if not DEPS_FILE.exists():
+        libdot.npm.run(["run", "build:deps"], cwd=hterm.DIR)
+    if not LIBDOT_FILE.exists():
+        libdot.npm.run(["run", "build:dev"], cwd=libdot.DIR)
 
 
 def main(argv):
@@ -45,7 +48,8 @@ def main(argv):
     closure_args = list(libdot.lint.DEFAULT_CLOSURE_ARGS) + [
         # TODO(vapier): We want to turn this on at some point.
         "--jscomp_off=strictMissingProperties",
-        os.path.relpath(DEPS_FILE),
+        LIBDOT_FILE,
+        DEPS_FILE.relative_to(hterm.DIR),
     ]
     return libdot.lint.main(
         argv,
