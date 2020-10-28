@@ -2,8 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
  * @fileoverview This class represents a single terminal screen full of text.
  *
@@ -34,6 +32,8 @@
  * hterm.ScrollPort.
  */
 
+import * as hterm from '../index.js';
+
 /**
  * Create a new screen instance.
  *
@@ -45,7 +45,7 @@
  *    0 if not provided.
  * @constructor
  */
-hterm.Screen = function(columnCount = 0) {
+export function Screen(columnCount = 0) {
   /**
    * Public, read-only access to the rows in this screen.
    *
@@ -64,7 +64,7 @@ hterm.Screen = function(columnCount = 0) {
 
   // Saved state used by DECSC and related settings.  This is only for saving
   // and restoring specific state, not for the current/active state.
-  this.cursorState_ = new hterm.Screen.CursorState(this);
+  this.cursorState_ = new CursorState(this);
 
   // The node containing the row that the cursor is positioned on.
   this.cursorRowNode_ = null;
@@ -82,7 +82,7 @@ hterm.Screen = function(columnCount = 0) {
   this.wordBreakMatchRight = null;
   /** @type {?string} */
   this.wordBreakMatchMiddle = null;
-};
+}
 
 /**
  * Return the screen size as an hterm.Size object.
@@ -90,7 +90,7 @@ hterm.Screen = function(columnCount = 0) {
  * @return {!hterm.Size} hterm.Size object representing the current number
  *     of rows and columns in this screen.
  */
-hterm.Screen.prototype.getSize = function() {
+Screen.prototype.getSize = function() {
   return new hterm.Size(this.columnCount_, this.rowsArray.length);
 };
 
@@ -99,7 +99,7 @@ hterm.Screen.prototype.getSize = function() {
  *
  * @return {number} The number of rows in this screen.
  */
-hterm.Screen.prototype.getHeight = function() {
+Screen.prototype.getHeight = function() {
   return this.rowsArray.length;
 };
 
@@ -108,7 +108,7 @@ hterm.Screen.prototype.getHeight = function() {
  *
  * @return {number} The number of columns in this screen.
  */
-hterm.Screen.prototype.getWidth = function() {
+Screen.prototype.getWidth = function() {
   return this.columnCount_;
 };
 
@@ -117,7 +117,7 @@ hterm.Screen.prototype.getWidth = function() {
  *
  * @param {number} count The maximum number of columns per row.
  */
-hterm.Screen.prototype.setColumnCount = function(count) {
+Screen.prototype.setColumnCount = function(count) {
   this.columnCount_ = count;
 
   if (this.cursorPosition.column >= count) {
@@ -130,7 +130,7 @@ hterm.Screen.prototype.setColumnCount = function(count) {
  *
  * @return {!Element} The first row in this screen.
  */
-hterm.Screen.prototype.shiftRow = function() {
+Screen.prototype.shiftRow = function() {
   return this.shiftRows(1)[0];
 };
 
@@ -140,7 +140,7 @@ hterm.Screen.prototype.shiftRow = function() {
  * @param {number} count The number of rows to remove.
  * @return {!Array<!Element>} The selected rows.
  */
-hterm.Screen.prototype.shiftRows = function(count) {
+Screen.prototype.shiftRows = function(count) {
   return this.rowsArray.splice(0, count);
 };
 
@@ -149,7 +149,7 @@ hterm.Screen.prototype.shiftRows = function(count) {
  *
  * @param {!Element} row The row to insert.
  */
-hterm.Screen.prototype.unshiftRow = function(row) {
+Screen.prototype.unshiftRow = function(row) {
   this.rowsArray.splice(0, 0, row);
 };
 
@@ -158,7 +158,7 @@ hterm.Screen.prototype.unshiftRow = function(row) {
  *
  * @param {!Array<!Element>} rows The rows to insert.
  */
-hterm.Screen.prototype.unshiftRows = function(rows) {
+Screen.prototype.unshiftRows = function(rows) {
   this.rowsArray.unshift.apply(this.rowsArray, rows);
 };
 
@@ -167,7 +167,7 @@ hterm.Screen.prototype.unshiftRows = function(rows) {
  *
  * @return {!Element} The last row in this screen.
  */
-hterm.Screen.prototype.popRow = function() {
+Screen.prototype.popRow = function() {
   return this.popRows(1)[0];
 };
 
@@ -177,7 +177,7 @@ hterm.Screen.prototype.popRow = function() {
  * @param {number} count The number of rows to remove.
  * @return {!Array<!Element>} The selected rows.
  */
-hterm.Screen.prototype.popRows = function(count) {
+Screen.prototype.popRows = function(count) {
   return this.rowsArray.splice(this.rowsArray.length - count, count);
 };
 
@@ -186,7 +186,7 @@ hterm.Screen.prototype.popRows = function(count) {
  *
  * @param {!Element} row The row to insert.
  */
-hterm.Screen.prototype.pushRow = function(row) {
+Screen.prototype.pushRow = function(row) {
   this.rowsArray.push(row);
 };
 
@@ -195,7 +195,7 @@ hterm.Screen.prototype.pushRow = function(row) {
  *
  * @param {!Array<!Element>} rows The rows to insert.
  */
-hterm.Screen.prototype.pushRows = function(rows) {
+Screen.prototype.pushRows = function(rows) {
   rows.push.apply(this.rowsArray, rows);
 };
 
@@ -205,7 +205,7 @@ hterm.Screen.prototype.pushRows = function(rows) {
  * @param {number} index The index to insert the row.
  * @param {!Element} row The row to insert.
  */
-hterm.Screen.prototype.insertRow = function(index, row) {
+Screen.prototype.insertRow = function(index, row) {
   this.rowsArray.splice(index, 0, row);
 };
 
@@ -215,7 +215,7 @@ hterm.Screen.prototype.insertRow = function(index, row) {
  * @param {number} index The index to insert the rows.
  * @param {!Array<!Element>} rows The rows to insert.
  */
-hterm.Screen.prototype.insertRows = function(index, rows) {
+Screen.prototype.insertRows = function(index, rows) {
   for (let i = 0; i < rows.length; i++) {
     this.rowsArray.splice(index + i, 0, rows[i]);
   }
@@ -227,7 +227,7 @@ hterm.Screen.prototype.insertRows = function(index, rows) {
  * @param {number} index The index of the row to remove.
  * @return {!Element} The selected row.
  */
-hterm.Screen.prototype.removeRow = function(index) {
+Screen.prototype.removeRow = function(index) {
   return this.rowsArray.splice(index, 1)[0];
 };
 
@@ -238,7 +238,7 @@ hterm.Screen.prototype.removeRow = function(index) {
  * @param {number} count The number of rows to remove.
  * @return {!Array<!Element>} The selected rows.
  */
-hterm.Screen.prototype.removeRows = function(index, count) {
+Screen.prototype.removeRows = function(index, count) {
   return this.rowsArray.splice(index, count);
 };
 
@@ -251,7 +251,7 @@ hterm.Screen.prototype.removeRows = function(index, count) {
  * Attempting to insert or overwrite text while the cursor position is invalid
  * will raise an obscure exception.
  */
-hterm.Screen.prototype.invalidateCursorPosition = function() {
+Screen.prototype.invalidateCursorPosition = function() {
   this.cursorPosition.move(0, 0);
   this.cursorRowNode_ = null;
   this.cursorNode_ = null;
@@ -261,7 +261,7 @@ hterm.Screen.prototype.invalidateCursorPosition = function() {
 /**
  * Clear the contents of the cursor row.
  */
-hterm.Screen.prototype.clearCursorRow = function() {
+Screen.prototype.clearCursorRow = function() {
   this.cursorRowNode_.innerText = '';
   this.cursorRowNode_.removeAttribute('line-overflow');
   this.cursorOffset_ = 0;
@@ -301,7 +301,7 @@ hterm.Screen.prototype.clearCursorRow = function() {
  * line overflow, unless it is preceded by a repositioning of the cursor
  * to a non-overflow state.
  */
-hterm.Screen.prototype.commitLineOverflow = function() {
+Screen.prototype.commitLineOverflow = function() {
   this.cursorRowNode_.setAttribute('line-overflow', true);
 };
 
@@ -311,7 +311,7 @@ hterm.Screen.prototype.commitLineOverflow = function() {
  * @param {number} row The zero based row.
  * @param {number} column The zero based column.
  */
-hterm.Screen.prototype.setCursorPosition = function(row, column) {
+Screen.prototype.setCursorPosition = function(row, column) {
   if (!this.rowsArray.length) {
     console.warn('Attempt to set cursor position on empty screen.');
     return;
@@ -376,7 +376,7 @@ hterm.Screen.prototype.setCursorPosition = function(row, column) {
  *
  * @param {!Selection} selection
  */
-hterm.Screen.prototype.syncSelectionCaret = function(selection) {
+Screen.prototype.syncSelectionCaret = function(selection) {
   try {
     selection.collapse(this.cursorNode_, this.cursorOffset_);
   } catch (firefoxIgnoredException) {
@@ -401,7 +401,7 @@ hterm.Screen.prototype.syncSelectionCaret = function(selection) {
  * @param {number} offset The offset into the node where the split should
  *     occur.
  */
-hterm.Screen.prototype.splitNode_ = function(node, offset) {
+Screen.prototype.splitNode_ = function(node, offset) {
   const afterNode = node.cloneNode(false);
 
   const textContent = node.textContent;
@@ -419,7 +419,7 @@ hterm.Screen.prototype.splitNode_ = function(node, offset) {
 /**
  * Ensure that text is clipped and the cursor is clamped to the column count.
  */
-hterm.Screen.prototype.maybeClipCurrentRow = function() {
+Screen.prototype.maybeClipCurrentRow = function() {
   let width = hterm.TextAttributes.nodeWidth(lib.notNull(this.cursorRowNode_));
 
   if (width <= this.columnCount_) {
@@ -480,7 +480,7 @@ hterm.Screen.prototype.maybeClipCurrentRow = function() {
  *     be calculated on demand if need be.  Passing in a cached value helps
  *     speed up processing as this is a hot codepath.
  */
-hterm.Screen.prototype.insertString = function(str, wcwidth = undefined) {
+Screen.prototype.insertString = function(str, wcwidth = undefined) {
   let cursorNode = this.cursorNode_;
   let cursorNodeText = cursorNode.textContent;
 
@@ -625,7 +625,7 @@ hterm.Screen.prototype.insertString = function(str, wcwidth = undefined) {
  *     be calculated on demand if need be.  Passing in a cached value helps
  *     speed up processing as this is a hot codepath.
  */
-hterm.Screen.prototype.overwriteString = function(str, wcwidth = undefined) {
+Screen.prototype.overwriteString = function(str, wcwidth = undefined) {
   const maxLength = this.columnCount_ - this.cursorPosition.column;
   if (!maxLength) {
     return;
@@ -658,7 +658,7 @@ hterm.Screen.prototype.overwriteString = function(str, wcwidth = undefined) {
  *     clamped to the column width minus the cursor column.
  * @return {number} The column width of the characters actually deleted.
  */
-hterm.Screen.prototype.deleteChars = function(count) {
+Screen.prototype.deleteChars = function(count) {
   let node = this.cursorNode_;
   let offset = this.cursorOffset_;
 
@@ -741,7 +741,7 @@ hterm.Screen.prototype.deleteChars = function(count) {
  * @param {!Node} row X-ROW to begin search for first row of line.
  * @return {!Node} The X-ROW that is at the beginning of the line.
  */
-hterm.Screen.prototype.getLineStartRow_ = function(row) {
+Screen.prototype.getLineStartRow_ = function(row) {
   while (row.previousSibling &&
          row.previousSibling.hasAttribute('line-overflow')) {
     row = row.previousSibling;
@@ -756,7 +756,7 @@ hterm.Screen.prototype.getLineStartRow_ = function(row) {
  * @param {!Node} row First X-ROW of line.
  * @return {string} Text content of line.
  */
-hterm.Screen.prototype.getLineText_ = function(row) {
+Screen.prototype.getLineText_ = function(row) {
   let rowText = '';
   let rowOrNull = row;
   while (rowOrNull) {
@@ -776,7 +776,7 @@ hterm.Screen.prototype.getLineText_ = function(row) {
  * @param {!Node} node Node to get X-ROW ancestor for.
  * @return {?Node} X-ROW ancestor of node, or null if not found.
  */
-hterm.Screen.prototype.getXRowAncestor_ = function(node) {
+Screen.prototype.getXRowAncestor_ = function(node) {
   let nodeOrNull = node;
   while (nodeOrNull) {
     if (nodeOrNull.nodeName === 'X-ROW') {
@@ -796,7 +796,7 @@ hterm.Screen.prototype.getXRowAncestor_ = function(node) {
  * @param {number} offset Offset into node.
  * @return {number} Position within line of character at offset within node.
  */
-hterm.Screen.prototype.getPositionWithOverflow_ = function(row, node, offset) {
+Screen.prototype.getPositionWithOverflow_ = function(row, node, offset) {
   if (!node) {
     return -1;
   }
@@ -825,7 +825,7 @@ hterm.Screen.prototype.getPositionWithOverflow_ = function(row, node, offset) {
  * @param {number} offset Offset within node to get position for.
  * @return {number} Position within row of character at offset within node.
  */
-hterm.Screen.prototype.getPositionWithinRow_ = function(row, node, offset) {
+Screen.prototype.getPositionWithinRow_ = function(row, node, offset) {
   if (node.parentNode != row) {
     // If we traversed to the top node, then there's nothing to find here.
     if (node.parentNode == null) {
@@ -854,7 +854,7 @@ hterm.Screen.prototype.getPositionWithinRow_ = function(row, node, offset) {
  * @param {number} position Position within line to retrieve node and offset.
  * @return {?Array} Two element array containing node and offset respectively.
  */
-hterm.Screen.prototype.getNodeAndOffsetWithOverflow_ = function(row, position) {
+Screen.prototype.getNodeAndOffsetWithOverflow_ = function(row, position) {
   while (row && position > hterm.TextAttributes.nodeWidth(row)) {
     if (row.hasAttribute('line-overflow') && row.nextSibling) {
       position -= hterm.TextAttributes.nodeWidth(row);
@@ -874,7 +874,7 @@ hterm.Screen.prototype.getNodeAndOffsetWithOverflow_ = function(row, position) {
  * @param {number} position Position within row to retrieve node and offset.
  * @return {?Array} Two element array containing node and offset respectively.
  */
-hterm.Screen.prototype.getNodeAndOffsetWithinRow_ = function(row, position) {
+Screen.prototype.getNodeAndOffsetWithinRow_ = function(row, position) {
   for (let i = 0; i < row.childNodes.length; i++) {
     const node = row.childNodes[i];
     const nodeTextWidth = hterm.TextAttributes.nodeWidth(node);
@@ -900,7 +900,7 @@ hterm.Screen.prototype.getNodeAndOffsetWithinRow_ = function(row, position) {
  * @param {number} end End position of range within line.
  * @param {!Range} range Range to modify.
  */
-hterm.Screen.prototype.setRange_ = function(row, start, end, range) {
+Screen.prototype.setRange_ = function(row, start, end, range) {
   const startNodeAndOffset = this.getNodeAndOffsetWithOverflow_(row, start);
   if (startNodeAndOffset == null) {
     return;
@@ -921,7 +921,7 @@ hterm.Screen.prototype.setRange_ = function(row, start, end, range) {
  * @param {string} rightMatch right word break match.
  * @param {string} insideMatch inside word break match.
  */
-hterm.Screen.prototype.expandSelectionWithWordBreakMatches_ =
+Screen.prototype.expandSelectionWithWordBreakMatches_ =
     function(selection, leftMatch, rightMatch, insideMatch) {
   if (!selection) {
     return;
@@ -983,7 +983,7 @@ hterm.Screen.prototype.expandSelectionWithWordBreakMatches_ =
  *
  * @param {?Selection} selection Selection to expand.
  */
-hterm.Screen.prototype.expandSelection = function(selection) {
+Screen.prototype.expandSelection = function(selection) {
   this.expandSelectionWithWordBreakMatches_(
       selection,
       lib.notNull(this.wordBreakMatchLeft),
@@ -996,7 +996,7 @@ hterm.Screen.prototype.expandSelection = function(selection) {
  *
  * @param {?Selection} selection Selection to expand.
  */
-hterm.Screen.prototype.expandSelectionForUrl = function(selection) {
+Screen.prototype.expandSelectionForUrl = function(selection) {
   this.expandSelectionWithWordBreakMatches_(
       selection,
       '[^\\s[\\](){}<>"\'^!@#$%&*,;:`\u{2018}\u{201c}\u{2039}\u{ab}]',
@@ -1009,7 +1009,7 @@ hterm.Screen.prototype.expandSelectionForUrl = function(selection) {
  *
  * @param {!hterm.VT} vt The VT object to read graphic codeset details from.
  */
-hterm.Screen.prototype.saveCursorAndState = function(vt) {
+Screen.prototype.saveCursorAndState = function(vt) {
   this.cursorState_.save(vt);
 };
 
@@ -1018,7 +1018,7 @@ hterm.Screen.prototype.saveCursorAndState = function(vt) {
  *
  * @param {!hterm.VT} vt The VT object to write graphic codeset details to.
  */
-hterm.Screen.prototype.restoreCursorAndState = function(vt) {
+Screen.prototype.restoreCursorAndState = function(vt) {
   this.cursorState_.restore(vt);
 };
 
@@ -1040,19 +1040,19 @@ hterm.Screen.prototype.restoreCursorAndState = function(vt) {
  * @param {!hterm.Screen} screen The screen this cursor is tied to.
  * @constructor
  */
-hterm.Screen.CursorState = function(screen) {
+function CursorState(screen) {
   this.screen_ = screen;
   this.cursor = null;
   this.textAttributes = null;
   this.GL = this.GR = this.G0 = this.G1 = this.G2 = this.G3 = null;
-};
+}
 
 /**
  * Save all the cursor state.
  *
  * @param {!hterm.VT} vt The VT object to read graphic codeset details from.
  */
-hterm.Screen.CursorState.prototype.save = function(vt) {
+CursorState.prototype.save = function(vt) {
   this.cursor = vt.terminal.saveCursor();
 
   this.textAttributes = this.screen_.textAttributes.clone();
@@ -1071,7 +1071,7 @@ hterm.Screen.CursorState.prototype.save = function(vt) {
  *
  * @param {!hterm.VT} vt The VT object to write graphic codeset details to.
  */
-hterm.Screen.CursorState.prototype.restore = function(vt) {
+CursorState.prototype.restore = function(vt) {
   vt.terminal.restoreCursor(this.cursor);
 
   // Cursor restore includes char attributes (bold/etc...), but does not change

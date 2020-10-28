@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import * as hterm from '../index.js';
 
 /**
  * Input/Output interface used by commands to communicate with the terminal.
@@ -26,7 +26,7 @@
  * @param {!hterm.Terminal} terminal
  * @constructor
  */
-hterm.Terminal.IO = function(terminal) {
+export function IO(terminal) {
   this.terminal_ = terminal;
 
   // The IO object to restore on IO.pop().
@@ -37,7 +37,7 @@ hterm.Terminal.IO = function(terminal) {
 
   // Decoder to maintain UTF-8 decode state.
   this.textDecoder_ = new TextDecoder();
-};
+}
 
 /**
  * Show the terminal overlay.
@@ -46,7 +46,7 @@ hterm.Terminal.IO = function(terminal) {
  * @param {string|!Node} message The message to display.
  * @param {?number=} timeout How long to time to wait before hiding.
  */
-hterm.Terminal.IO.prototype.showOverlay = function(
+IO.prototype.showOverlay = function(
     message, timeout = undefined) {
   this.terminal_.showOverlay(message, timeout);
 };
@@ -56,7 +56,7 @@ hterm.Terminal.IO.prototype.showOverlay = function(
  *
  * @see hterm.NotificationCenter.hide
  */
-hterm.Terminal.IO.prototype.hideOverlay = function() {
+IO.prototype.hideOverlay = function() {
   this.terminal_.hideOverlay();
 };
 
@@ -71,7 +71,7 @@ hterm.Terminal.IO.prototype.hideOverlay = function() {
  * @param {!Object=} options Optional frame options.  Not implemented.
  * @return {!hterm.Frame}
  */
-hterm.Terminal.IO.prototype.createFrame = function(url, options = undefined) {
+IO.prototype.createFrame = function(url, options = undefined) {
   return new hterm.Frame(this.terminal_, url, options);
 };
 
@@ -80,7 +80,7 @@ hterm.Terminal.IO.prototype.createFrame = function(url, options = undefined) {
  *
  * @param {string} profileName The name of the preference profile to activate.
  */
-hterm.Terminal.IO.prototype.setTerminalProfile = function(profileName) {
+IO.prototype.setTerminalProfile = function(profileName) {
   this.terminal_.setProfile(profileName);
 };
 
@@ -93,7 +93,7 @@ hterm.Terminal.IO.prototype.setTerminalProfile = function(profileName) {
  *
  * @return {!hterm.Terminal.IO} The new foreground IO instance.
  */
-hterm.Terminal.IO.prototype.push = function() {
+IO.prototype.push = function() {
   const io = new this.constructor(this.terminal_);
 
   io.columnCount = this.columnCount;
@@ -110,7 +110,7 @@ hterm.Terminal.IO.prototype.push = function() {
  *
  * We'll flush out any queued data.
  */
-hterm.Terminal.IO.prototype.pop = function() {
+IO.prototype.pop = function() {
   this.terminal_.io = this.previousIO_;
   this.previousIO_.flush();
 };
@@ -121,7 +121,7 @@ hterm.Terminal.IO.prototype.pop = function() {
  * If we're not the active IO, the connected process might still be writing
  * data to us, but we won't be displaying it.  Flush any buffered data now.
  */
-hterm.Terminal.IO.prototype.flush = function() {
+IO.prototype.flush = function() {
   if (this.buffered_) {
     this.terminal_.interpret(this.buffered_);
     this.buffered_ = '';
@@ -135,7 +135,7 @@ hterm.Terminal.IO.prototype.flush = function() {
  *
  * @param {string} string The data to send.
  */
-hterm.Terminal.IO.prototype.sendString = function(string) {
+IO.prototype.sendString = function(string) {
   // Override this.
   console.log('Unhandled sendString: ' + string);
 };
@@ -147,7 +147,7 @@ hterm.Terminal.IO.prototype.sendString = function(string) {
  *
  * @param {string} string The VT key sequence.
  */
-hterm.Terminal.IO.prototype.onVTKeystroke = function(string) {
+IO.prototype.onVTKeystroke = function(string) {
   // Override this.
   console.log('Unobserverd VT keystroke: ' + JSON.stringify(string));
 };
@@ -158,7 +158,7 @@ hterm.Terminal.IO.prototype.onVTKeystroke = function(string) {
  * @param {number} width The new terminal width.
  * @param {number} height The new terminal height.
  */
-hterm.Terminal.IO.prototype.onTerminalResize_ = function(width, height) {
+IO.prototype.onTerminalResize_ = function(width, height) {
   // eslint-disable-next-line consistent-this
   let obj = this;
   while (obj) {
@@ -178,7 +178,7 @@ hterm.Terminal.IO.prototype.onTerminalResize_ = function(width, height) {
  * @param {string|number} width The new terminal width.
  * @param {string|number} height The new terminal height.
  */
-hterm.Terminal.IO.prototype.onTerminalResize = function(width, height) {
+IO.prototype.onTerminalResize = function(width, height) {
   // Override this.
 };
 
@@ -187,7 +187,7 @@ hterm.Terminal.IO.prototype.onTerminalResize = function(width, height) {
  *
  * @param {!ArrayBuffer|!Array<number>} buffer The UTF-8 data to print.
  */
-hterm.Terminal.IO.prototype.writeUTF8 = function(buffer) {
+IO.prototype.writeUTF8 = function(buffer) {
   // Handle array buffers & typed arrays by normalizing into a typed array.
   const u8 = new Uint8Array(buffer);
   const string = this.textDecoder_.decode(u8, {stream: true});
@@ -199,7 +199,7 @@ hterm.Terminal.IO.prototype.writeUTF8 = function(buffer) {
  *
  * @param {!ArrayBuffer|!Array<number>} buffer The UTF-8 data to print.
  */
-hterm.Terminal.IO.prototype.writelnUTF8 = function(buffer) {
+IO.prototype.writelnUTF8 = function(buffer) {
   this.writeUTF8(buffer);
   // We need to use writeUTF8 to make sure we flush the decoder state.
   this.writeUTF8([0x0d, 0x0a]);
@@ -210,8 +210,8 @@ hterm.Terminal.IO.prototype.writelnUTF8 = function(buffer) {
  *
  * @param {string} string The string to print.
  */
-hterm.Terminal.IO.prototype.print =
-hterm.Terminal.IO.prototype.writeUTF16 = function(string) {
+IO.prototype.print =
+IO.prototype.writeUTF16 = function(string) {
   // If another process has the foreground IO, buffer new data sent to this IO
   // (since it's in the background).  When we're made the foreground IO again,
   // we'll flush everything.
@@ -228,7 +228,7 @@ hterm.Terminal.IO.prototype.writeUTF16 = function(string) {
  *
  * @param {string} string The string to print.
  */
-hterm.Terminal.IO.prototype.println =
-hterm.Terminal.IO.prototype.writelnUTF16 = function(string) {
+IO.prototype.println =
+IO.prototype.writelnUTF16 = function(string) {
   this.print(string + '\r\n');
 };

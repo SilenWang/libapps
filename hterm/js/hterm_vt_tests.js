@@ -10,8 +10,11 @@
  * the terminal to verify that everyone did the right thing.
  */
 
+import * as hterm from '../index.js';
 import {MockNotification} from './hterm_mock_notification.js';
 import {MockTerminalMouseEvent} from './hterm_mock_terminal_mouseevent.js';
+import {ParseState} from './hterm_vt.js';
+import {DefaultMaps} from './hterm_vt_character_map.js';
 
 describe('hterm_vt_tests.js', () => {
 
@@ -1113,7 +1116,7 @@ it('mode-bits', function() {
  * Check parseInt behavior.
  */
 it('parsestate-parseint', function() {
-  const parserState = new hterm.VT.ParseState();
+  const parserState = new ParseState();
 
   // Check default arg handling.
   assert.equal(0, parserState.parseInt(''));
@@ -1135,7 +1138,7 @@ it('parsestate-parseint', function() {
  * Check iarg handling.
  */
 it('parsestate-iarg', function() {
-  const parserState = new hterm.VT.ParseState();
+  const parserState = new ParseState();
 
   // Check unset args.
   assert.equal(0, parserState.iarg(10));
@@ -1155,7 +1158,7 @@ it('parsestate-iarg', function() {
  * Check handling of subargs.
  */
 it('parsestate-subargs', function() {
-  const parserState = new hterm.VT.ParseState();
+  const parserState = new ParseState();
 
   // Check initial/null state.
   assert.isTrue(!parserState.argHasSubargs(0));
@@ -1171,7 +1174,7 @@ it('parsestate-subargs', function() {
  * Check handling of extended ISO 8613-6 colors.
  */
 it('sgr-extended-colors-parser', function() {
-  const parserState = new hterm.VT.ParseState();
+  const parserState = new ParseState();
   const ta = this.terminal.getTextAttributes();
 
   [
@@ -1917,12 +1920,9 @@ it('OSC-10-11-12', function() {
 it('OSC-52', function(done) {
     // Mock this out since we can't document.execCommand from the
     // test harness.
-    const old_cCSTC = hterm.copySelectionToClipboard;
-    hterm.copySelectionToClipboard = function(document, str) {
-      hterm.copySelectionToClipboard = old_cCSTC;
+    this.terminal.copyStringToClipboard = function(str) {
       assert.equal(str, 'copypasta!');
       done();
-      return Promise.resolve();
     };
 
     this.terminal.interpret('\x1b]52;c;Y29weXBhc3RhIQ==\x07');
@@ -1934,11 +1934,8 @@ it('OSC-52', function(done) {
 it('OSC-52-invalid', function() {
   // Mock this out since we can't document.execCommand from the
   // test harness.
-  const old_cCSTC = hterm.copySelectionToClipboard;
-  hterm.copySelectionToClipboard = function(document, str) {
-    hterm.copySelectionToClipboard = old_cCSTC;
+  this.terminal.copyStringToClipboard = function(str) {
     assert.fail();
-    return Promise.resolve();
   };
 
   this.terminal.interpret('\x1b]52;c;!@#$%^&*\x07hello');
@@ -1953,12 +1950,9 @@ it('OSC-52-invalid', function() {
 it('OSC-52-big', function(done) {
     // Mock this out since we can't document.execCommand from the
     // test harness.
-    const old_cCSTC = hterm.copySelectionToClipboard;
-    hterm.copySelectionToClipboard = function(document, str) {
-      hterm.copySelectionToClipboard = old_cCSTC;
+    this.terminal.copyStringToClipboard = function(str) {
       assert.equal(str, expect);
       done();
-      return Promise.resolve();
     };
 
     let expect = '';
@@ -2363,9 +2357,9 @@ it('character-maps', function() {
 
     // Loop through all the maps.
     let map, gl;
-    for (map in hterm.VT.CharacterMaps.DefaultMaps) {
+    for (map in DefaultMaps) {
       // If this map doesn't do any translations, skip it.
-      gl = hterm.VT.CharacterMaps.DefaultMaps[map].GL;
+      gl = DefaultMaps[map].GL;
       if (!gl) {
         continue;
       }
@@ -2400,7 +2394,7 @@ it('docs', function() {
     for (let i = 0x20; i < 0x7f; ++i) {
       line += String.fromCharCode(i);
     }
-    const graphicsLine = hterm.VT.CharacterMaps.DefaultMaps['0'].GL(line);
+    const graphicsLine = DefaultMaps['0'].GL(line);
 
     this.terminal.setWidth(line.length);
 

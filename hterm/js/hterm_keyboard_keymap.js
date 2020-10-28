@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import * as hterm from '../index.js';
 
 /**
  * @typedef {{
@@ -60,12 +60,12 @@ hterm.Keyboard.KeyDefAction;
  * @param {!hterm.Keyboard} keyboard
  * @constructor
  */
-hterm.Keyboard.KeyMap = function(keyboard) {
+export function KeyMap(keyboard) {
   this.keyboard = keyboard;
   /** @type {!Object<number, !hterm.Keyboard.KeyDef>} */
   this.keyDefs = {};
   this.reset();
-};
+}
 
 /**
  * Add a single key definition.
@@ -103,7 +103,7 @@ hterm.Keyboard.KeyMap = function(keyboard) {
  * @param {number} keyCode The KeyboardEvent.keyCode to match against.
  * @param {!hterm.Keyboard.KeyDef} def The actions this key triggers.
  */
-hterm.Keyboard.KeyMap.prototype.addKeyDef = function(keyCode, def) {
+KeyMap.prototype.addKeyDef = function(keyCode, def) {
   if (keyCode in this.keyDefs) {
     console.warn('Duplicate keyCode: ' + keyCode);
   }
@@ -114,7 +114,7 @@ hterm.Keyboard.KeyMap.prototype.addKeyDef = function(keyCode, def) {
 /**
  * Set up the default state for this keymap.
  */
-hterm.Keyboard.KeyMap.prototype.reset = function() {
+KeyMap.prototype.reset = function() {
   this.keyDefs = {};
 
   const CANCEL = hterm.Keyboard.KeyActions.CANCEL;
@@ -510,7 +510,7 @@ hterm.Keyboard.KeyMap.prototype.reset = function() {
  * @param {!KeyboardEvent} e The event to process.
  * @return {symbol|string} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onKeyInsert_ = function(e) {
+KeyMap.prototype.onKeyInsert_ = function(e) {
   if (this.keyboard.shiftInsertPaste && e.shiftKey) {
     return hterm.Keyboard.KeyActions.PASS;
   }
@@ -524,7 +524,7 @@ hterm.Keyboard.KeyMap.prototype.onKeyInsert_ = function(e) {
  * @param {!KeyboardEvent} e The event to process.
  * @return {symbol|string} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onKeyHome_ = function(e) {
+KeyMap.prototype.onKeyHome_ = function(e) {
   if (this.keyboard.homeKeysScroll === e.shiftKey) {
     if ((e.altKey || e.ctrlKey || e.shiftKey) ||
         !this.keyboard.applicationCursor) {
@@ -544,7 +544,7 @@ hterm.Keyboard.KeyMap.prototype.onKeyHome_ = function(e) {
  * @param {!KeyboardEvent} e The event to process.
  * @return {symbol|string} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onKeyEnd_ = function(e) {
+KeyMap.prototype.onKeyEnd_ = function(e) {
   if (this.keyboard.homeKeysScroll === e.shiftKey) {
     if ((e.altKey || e.ctrlKey || e.shiftKey) ||
         !this.keyboard.applicationCursor) {
@@ -564,7 +564,7 @@ hterm.Keyboard.KeyMap.prototype.onKeyEnd_ = function(e) {
  * @param {!KeyboardEvent} e The event to process.
  * @return {symbol|string} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onKeyPageUp_ = function(e) {
+KeyMap.prototype.onKeyPageUp_ = function(e) {
   if (this.keyboard.pageKeysScroll === e.shiftKey) {
     return '\x1b[5~';
   }
@@ -584,7 +584,7 @@ hterm.Keyboard.KeyMap.prototype.onKeyPageUp_ = function(e) {
  * @param {!KeyboardEvent} e The event to process.
  * @return {symbol|string} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onKeyDel_ = function(e) {
+KeyMap.prototype.onKeyDel_ = function(e) {
   if (this.keyboard.altBackspaceIsMetaBackspace &&
       this.keyboard.altKeyPressed && !e.altKey) {
     return '\x1b\x7f';
@@ -598,7 +598,7 @@ hterm.Keyboard.KeyMap.prototype.onKeyDel_ = function(e) {
  * @param {!KeyboardEvent} e The event to process.
  * @return {symbol|string} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onKeyPageDown_ = function(e) {
+KeyMap.prototype.onKeyPageDown_ = function(e) {
   if (this.keyboard.pageKeysScroll === e.shiftKey) {
     return '\x1b[6~';
   }
@@ -613,7 +613,7 @@ hterm.Keyboard.KeyMap.prototype.onKeyPageDown_ = function(e) {
  * @param {!KeyboardEvent} e The event to process.
  * @return {symbol|string} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onKeyArrowUp_ = function(e) {
+KeyMap.prototype.onKeyArrowUp_ = function(e) {
   if (!this.keyboard.applicationCursor && e.shiftKey) {
     this.keyboard.terminal.scrollLineUp();
     return hterm.Keyboard.KeyActions.CANCEL;
@@ -629,7 +629,7 @@ hterm.Keyboard.KeyMap.prototype.onKeyArrowUp_ = function(e) {
  * @param {!KeyboardEvent} e The event to process.
  * @return {symbol|string} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onKeyArrowDown_ = function(e) {
+KeyMap.prototype.onKeyArrowDown_ = function(e) {
   if (!this.keyboard.applicationCursor && e.shiftKey) {
     this.keyboard.terminal.scrollLineDown();
     return hterm.Keyboard.KeyActions.CANCEL;
@@ -645,7 +645,7 @@ hterm.Keyboard.KeyMap.prototype.onKeyArrowDown_ = function(e) {
  * @param {!KeyboardEvent} e The event to process.
  * @return {symbol|string} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onClear_ = function(e) {
+KeyMap.prototype.onClear_ = function(e) {
   this.keyboard.terminal.wipeContents();
   return hterm.Keyboard.KeyActions.CANCEL;
 };
@@ -660,7 +660,7 @@ hterm.Keyboard.KeyMap.prototype.onClear_ = function(e) {
  * @param {!KeyboardEvent} e The event to process.
  * @return {symbol|string} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onF11_ = function(e) {
+KeyMap.prototype.onF11_ = function(e) {
   if (hterm.windowType !== 'popup' && hterm.windowType !== 'app' &&
       !e.shiftKey) {
     return hterm.Keyboard.KeyActions.PASS;
@@ -680,7 +680,7 @@ hterm.Keyboard.KeyMap.prototype.onF11_ = function(e) {
  * @param {!hterm.Keyboard.KeyDef} keyDef Key definition.
  * @return {symbol|string} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onCtrlNum_ = function(e, keyDef) {
+KeyMap.prototype.onCtrlNum_ = function(e, keyDef) {
   // Compute a control character for a given character.
   function ctl(ch) { return String.fromCharCode(ch.charCodeAt(0) - 64); }
 
@@ -708,7 +708,7 @@ hterm.Keyboard.KeyMap.prototype.onCtrlNum_ = function(e, keyDef) {
  * @param {!KeyboardEvent} e The event to process.
  * @return {symbol|string} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onAltNum_ = function(e) {
+KeyMap.prototype.onAltNum_ = function(e) {
   if (this.keyboard.terminal.passAltNumber && !e.shiftKey) {
     return hterm.Keyboard.KeyActions.PASS;
   }
@@ -722,7 +722,7 @@ hterm.Keyboard.KeyMap.prototype.onAltNum_ = function(e) {
  * @param {!KeyboardEvent} e The event to process.
  * @return {symbol|string} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onMetaNum_ = function(e) {
+KeyMap.prototype.onMetaNum_ = function(e) {
   if (this.keyboard.terminal.passMetaNumber && !e.shiftKey) {
     return hterm.Keyboard.KeyActions.PASS;
   }
@@ -736,7 +736,7 @@ hterm.Keyboard.KeyMap.prototype.onMetaNum_ = function(e) {
  * @param {!KeyboardEvent} e The event to process.
  * @return {symbol|string} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onCtrlTab_ = function(e) {
+KeyMap.prototype.onCtrlTab_ = function(e) {
   if (this.keyboard.terminal.passCtrlTab) {
     return hterm.Keyboard.KeyActions.PASS;
   }
@@ -750,7 +750,7 @@ hterm.Keyboard.KeyMap.prototype.onCtrlTab_ = function(e) {
  * @param {!KeyboardEvent} e The event to process.
  * @return {symbol|string} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onCtrlW_ = function(e) {
+KeyMap.prototype.onCtrlW_ = function(e) {
   if (this.keyboard.terminal.passCtrlW) {
     return hterm.Keyboard.KeyActions.PASS;
   }
@@ -764,7 +764,7 @@ hterm.Keyboard.KeyMap.prototype.onCtrlW_ = function(e) {
  * @param {!KeyboardEvent} e The event to process.
  * @return {symbol|string} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onCtrlT_ = function(e) {
+KeyMap.prototype.onCtrlT_ = function(e) {
   if (this.keyboard.terminal.passCtrlT) {
     return hterm.Keyboard.KeyActions.PASS;
   }
@@ -779,7 +779,7 @@ hterm.Keyboard.KeyMap.prototype.onCtrlT_ = function(e) {
  * @param {!KeyboardEvent} e The event to process.
  * @return {symbol} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onCtrlShiftA_ = function(e) {
+KeyMap.prototype.onCtrlShiftA_ = function(e) {
   this.keyboard.terminal.getScrollPort().selectAll();
   return hterm.Keyboard.KeyActions.CANCEL;
 };
@@ -790,7 +790,7 @@ hterm.Keyboard.KeyMap.prototype.onCtrlShiftA_ = function(e) {
  * @param {!KeyboardEvent} e The event to process.
  * @return {symbol} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onCtrlShiftF_ = function(e) {
+KeyMap.prototype.onCtrlShiftF_ = function(e) {
   this.keyboard.terminal.findBar.display();
   return hterm.Keyboard.KeyActions.CANCEL;
 };
@@ -801,7 +801,7 @@ hterm.Keyboard.KeyMap.prototype.onCtrlShiftF_ = function(e) {
  * @param {!KeyboardEvent} e The event to process.
  * @return {symbol|string} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onCtrlC_ = function(e) {
+KeyMap.prototype.onCtrlC_ = function(e) {
   const selection = this.keyboard.terminal.getDocument().getSelection();
 
   if (!selection.isCollapsed) {
@@ -837,7 +837,7 @@ hterm.Keyboard.KeyMap.prototype.onCtrlC_ = function(e) {
  * @param {!KeyboardEvent} e The event to process.
  * @return {symbol|string} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onCtrlN_ = function(e) {
+KeyMap.prototype.onCtrlN_ = function(e) {
   if (this.keyboard.terminal.passCtrlN) {
     return hterm.Keyboard.KeyActions.PASS;
   }
@@ -863,7 +863,7 @@ hterm.Keyboard.KeyMap.prototype.onCtrlN_ = function(e) {
  * @param {!KeyboardEvent} e The event to process.
  * @return {symbol|string} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onCtrlV_ = function(e) {
+KeyMap.prototype.onCtrlV_ = function(e) {
   if ((!e.shiftKey && this.keyboard.ctrlVPaste) ||
       (e.shiftKey && !this.keyboard.ctrlVPaste)) {
     // We try to do the pasting ourselves as not all browsers/OSs bind Ctrl+V to
@@ -886,7 +886,7 @@ hterm.Keyboard.KeyMap.prototype.onCtrlV_ = function(e) {
  * @param {!KeyboardEvent} e The event to process.
  * @return {symbol} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onMetaN_ = function(e) {
+KeyMap.prototype.onMetaN_ = function(e) {
   if (e.shiftKey) {
     lib.f.openWindow(globalThis.location.href, '',
                      'chrome=no,close=yes,resize=yes,scrollbars=yes,' +
@@ -913,7 +913,7 @@ hterm.Keyboard.KeyMap.prototype.onMetaN_ = function(e) {
  * @param {!hterm.Keyboard.KeyDef} keyDef Key definition.
  * @return {symbol|string} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onMetaC_ = function(e, keyDef) {
+KeyMap.prototype.onMetaC_ = function(e, keyDef) {
   const document = this.keyboard.terminal.getDocument();
   if (e.shiftKey || document.getSelection().isCollapsed) {
     // If the shift key is being held, or there is no document selection, send
@@ -938,7 +938,7 @@ hterm.Keyboard.KeyMap.prototype.onMetaC_ = function(e, keyDef) {
  * @param {!KeyboardEvent} e The event to process.
  * @return {symbol|string} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onMetaV_ = function(e) {
+KeyMap.prototype.onMetaV_ = function(e) {
   if (e.shiftKey) {
     return hterm.Keyboard.KeyActions.PASS;
   }
@@ -955,7 +955,7 @@ hterm.Keyboard.KeyMap.prototype.onMetaV_ = function(e) {
  * @param {!hterm.Keyboard.KeyDef} keyDef Key definition.
  * @return {symbol|string} Key action or sequence.
  */
-hterm.Keyboard.KeyMap.prototype.onZoom_ = function(e, keyDef) {
+KeyMap.prototype.onZoom_ = function(e, keyDef) {
   if (this.keyboard.ctrlPlusMinusZeroZoom === e.shiftKey) {
     // If ctrl-PMZ controls zoom and the shift key is pressed, or
     // ctrl-shift-PMZ controls zoom and this shift key is not pressed,

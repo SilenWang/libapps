@@ -2,7 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import * as hterm from '../index.js';
+import {KeyPattern} from './hterm_keyboard_keypattern.js';
+import {Parser} from './hterm_parser.js';
 
 /**
  * @typedef {{
@@ -41,17 +43,17 @@ hterm.Keyboard.KeyBinding;
  *
  * @constructor
  */
-hterm.Keyboard.Bindings = function() {
+export function Bindings() {
   /** @private {!Object<number, !Array<!hterm.Keyboard.KeyBinding>>} */
   this.bindings_ = {};
-};
+}
 
 /**
  * Default bindings for each OS.
  *
  * @type {!Object<string, !Object<string, string>>}
  */
-hterm.Keyboard.Bindings.OsDefaults = {
+Bindings.OsDefaults = {
   'android': {
   },
   'cros': {
@@ -77,7 +79,7 @@ hterm.Keyboard.Bindings.OsDefaults = {
 /**
  * Remove all bindings.
  */
-hterm.Keyboard.Bindings.prototype.clear = function() {
+Bindings.prototype.clear = function() {
   this.bindings_ = {};
 };
 
@@ -90,7 +92,7 @@ hterm.Keyboard.Bindings.prototype.clear = function() {
  * @param {!hterm.Keyboard.KeyPattern} keyPattern
  * @param {!hterm.Keyboard.KeyBindingAction} action
  */
-hterm.Keyboard.Bindings.prototype.addBinding_ = function(keyPattern, action) {
+Bindings.prototype.addBinding_ = function(keyPattern, action) {
   let binding = null;
   const list = this.bindings_[keyPattern.keyCode];
   if (list) {
@@ -113,8 +115,7 @@ hterm.Keyboard.Bindings.prototype.addBinding_ = function(keyPattern, action) {
       this.bindings_[keyPattern.keyCode].push(binding);
 
       list.sort(function(a, b) {
-        return hterm.Keyboard.KeyPattern.sortCompare(
-            a.keyPattern, b.keyPattern);
+        return KeyPattern.sortCompare(a.keyPattern, b.keyPattern);
       });
     }
   }
@@ -145,7 +146,7 @@ hterm.Keyboard.Bindings.prototype.addBinding_ = function(keyPattern, action) {
  * @param {string|!hterm.Keyboard.KeyPattern} key
  * @param {!hterm.Keyboard.KeyBindingAction} action
  */
-hterm.Keyboard.Bindings.prototype.addBinding = function(key, action) {
+Bindings.prototype.addBinding = function(key, action) {
   // If we're given a hterm.Keyboard.KeyPattern object, pass it down.
   if (typeof key != 'string') {
     this.addBinding_(key, action);
@@ -153,7 +154,7 @@ hterm.Keyboard.Bindings.prototype.addBinding = function(key, action) {
   }
 
   // Here we treat key as a string.
-  const p = new hterm.Parser();
+  const p = new Parser();
 
   p.reset(key);
   let sequence;
@@ -186,7 +187,7 @@ hterm.Keyboard.Bindings.prototype.addBinding = function(key, action) {
     return;
   }
 
-  this.addBinding_(new hterm.Keyboard.KeyPattern(sequence), action);
+  this.addBinding_(new KeyPattern(sequence), action);
 };
 
 /**
@@ -207,10 +208,9 @@ hterm.Keyboard.Bindings.prototype.addBinding = function(key, action) {
  * @param {boolean=} addOsDefaults If true, OS defaults are added first to
  *     ensure user defined mappings take precedence.
  */
-hterm.Keyboard.Bindings.prototype.addBindings = function(
-    map, addOsDefaults = false) {
+Bindings.prototype.addBindings = function(map, addOsDefaults = false) {
   if (addOsDefaults) {
-    this.addBindings(hterm.Keyboard.Bindings.OsDefaults[hterm.os] || {});
+    this.addBindings(Bindings.OsDefaults[hterm.os] || {});
   }
   for (const key in map) {
     this.addBinding(key, map[key]);
@@ -227,7 +227,7 @@ hterm.Keyboard.Bindings.prototype.addBindings = function(
  *     hterm.Keyboard.KeyPattern.modifiers.
  * @return {?hterm.Keyboard.KeyBinding} The keyboard binding for this key.
  */
-hterm.Keyboard.Bindings.prototype.getBinding = function(keyDown) {
+Bindings.prototype.getBinding = function(keyDown) {
   const list = this.bindings_[keyDown.keyCode];
   if (!list) {
     return null;

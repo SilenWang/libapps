@@ -6,6 +6,9 @@
  * @fileoverview hterm.FindBar unit tests.
  */
 
+import * as hterm from '../index.js';
+import {FindBar} from './hterm_find_bar.js';
+
 describe('hterm_find_bar_tests.js', () => {
 
 /**
@@ -298,7 +301,7 @@ it('finds-index-of', function() {
     [5, 4],
     [6, 4],
   ].forEach(([n, expected]) => {
-    assert.equal(hterm.FindBar.indexOf(arr, n), expected);
+    assert.equal(FindBar.indexOf(arr, n), expected);
   });
 });
 

@@ -2,8 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
  * AccessibilityReader responsible for rendering command output for AT.
  *
@@ -18,7 +16,7 @@
  *     added.
  * @constructor
  */
-hterm.AccessibilityReader = function(div) {
+export function AccessibilityReader(div) {
   this.document_ = div.ownerDocument;
 
   // The live region element to add text to.
@@ -78,7 +76,7 @@ hterm.AccessibilityReader = function(div) {
 
   // True if a keypress has been performed since the last cursor change.
   this.hasUserGesture = false;
-};
+}
 
 /**
  * Delay in ms to use for merging strings to output.
@@ -90,14 +88,14 @@ hterm.AccessibilityReader = function(div) {
  * @const
  * @type {number}
  */
-hterm.AccessibilityReader.DELAY = 50;
+AccessibilityReader.DELAY = 50;
 
 /**
  * Enable accessibility-friendly features that have a performance impact.
  *
  * @param {boolean} enabled Whether to enable accessibility-friendly features.
  */
-hterm.AccessibilityReader.prototype.setAccessibilityEnabled =
+AccessibilityReader.prototype.setAccessibilityEnabled =
     function(enabled) {
   if (!enabled) {
     this.clear();
@@ -112,7 +110,7 @@ hterm.AccessibilityReader.prototype.setAccessibilityEnabled =
  *
  * @param {!Document} doc The document where the <x-screen> resides.
  */
-hterm.AccessibilityReader.prototype.decorate = function(doc) {
+AccessibilityReader.prototype.decorate = function(doc) {
   const handlers = ['keydown', 'keypress', 'keyup', 'textInput'];
   handlers.forEach((handler) => {
     doc.addEventListener(handler, () => { this.hasUserGesture = true; });
@@ -131,7 +129,7 @@ hterm.AccessibilityReader.prototype.decorate = function(doc) {
  * @param {number} cursorColumn The index of the column that the cursor is
  *     currently on.
  */
-hterm.AccessibilityReader.prototype.beforeCursorChange =
+AccessibilityReader.prototype.beforeCursorChange =
     function(cursorRowString, cursorRow, cursorColumn) {
   // If accessibility is enabled we don't announce selection changes as these
   // can have a performance impact.
@@ -166,7 +164,7 @@ hterm.AccessibilityReader.prototype.beforeCursorChange =
  * @param {number} cursorColumn The index of the column that the cursor is
  *     currently on.
  */
-hterm.AccessibilityReader.prototype.afterCursorChange =
+AccessibilityReader.prototype.afterCursorChange =
     function(cursorRowString, cursorRow, cursorColumn) {
   // This can happen if clear() is called midway through a cursor change.
   if (!this.cursorIsChanging_) {
@@ -194,7 +192,7 @@ hterm.AccessibilityReader.prototype.afterCursorChange =
  *
  * @param {string} str The string to announce using a live region.
  */
-hterm.AccessibilityReader.prototype.announce = function(str) {
+AccessibilityReader.prototype.announce = function(str) {
   if (!this.accessibilityEnabled) {
     return;
   }
@@ -240,7 +238,7 @@ hterm.AccessibilityReader.prototype.announce = function(str) {
   // related strings.
   if (this.queue_.length == 1) {
     this.nextReadTimer_ = setTimeout(this.addToLiveRegion_.bind(this),
-                                     hterm.AccessibilityReader.DELAY);
+                                     AccessibilityReader.DELAY);
   } else {
     throw new Error(
         'Expected only one item in queue_ or nextReadTimer_ to be running.');
@@ -252,7 +250,7 @@ hterm.AccessibilityReader.prototype.announce = function(str) {
  *
  * @param {string} str The string to announce using a live region.
  */
-hterm.AccessibilityReader.prototype.assertiveAnnounce = function(str) {
+AccessibilityReader.prototype.assertiveAnnounce = function(str) {
   if (this.hasUserGesture && str == ' ') {
     str = hterm.msg('SPACE_CHARACTER', [], 'Space');
   }
@@ -273,14 +271,14 @@ hterm.AccessibilityReader.prototype.assertiveAnnounce = function(str) {
 /**
  * Add a newline to the text that will be announced to the live region.
  */
-hterm.AccessibilityReader.prototype.newLine = function() {
+AccessibilityReader.prototype.newLine = function() {
   this.announce('\n');
 };
 
 /**
  * Clear the live region and any in-flight announcements.
  */
-hterm.AccessibilityReader.prototype.clear = function() {
+AccessibilityReader.prototype.clear = function() {
   this.liveElement_.innerText = '';
   this.assertiveLiveElement_.innerText = '';
   clearTimeout(this.nextReadTimer_);
@@ -315,7 +313,7 @@ hterm.AccessibilityReader.prototype.clear = function() {
  *     currently on.
  * @return {boolean} Whether anything was announced.
  */
-hterm.AccessibilityReader.prototype.announceAction_ =
+AccessibilityReader.prototype.announceAction_ =
     function(cursorRowString, cursorRow, cursorColumn) {
   // If the cursor changes rows, we don't announce anything at present.
   if (this.lastCursorRow_ != cursorRow) {
@@ -403,7 +401,7 @@ hterm.AccessibilityReader.prototype.announceAction_ =
  * Add text from queue_ to the live region.
  *
  */
-hterm.AccessibilityReader.prototype.addToLiveRegion_ = function() {
+AccessibilityReader.prototype.addToLiveRegion_ = function() {
   this.nextReadTimer_ = null;
 
   let str = this.queue_.join('\n').trim();

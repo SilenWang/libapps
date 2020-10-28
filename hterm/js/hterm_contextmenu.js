@@ -2,8 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
  * @fileoverview Context menu handling.
  */
@@ -13,7 +11,7 @@
  *
  * @constructor
  */
-hterm.ContextMenu = function() {
+export function ContextMenu() {
   // The document that contains this context menu.
   this.document_ = null;
   // The generated context menu (i.e. HTML elements).
@@ -21,22 +19,22 @@ hterm.ContextMenu = function() {
   // The structured menu (i.e. JS objects).
   /** @type {!Array<!hterm.ContextMenu.Item>} */
   this.menu_ = [];
-};
+}
 
 /** @typedef {{name:(string|symbol), action:function(!Event)}} */
-hterm.ContextMenu.Item;
+ContextMenu.Item;
 
 /**
  * Constant to add a separator to the context menu.
  */
-hterm.ContextMenu.SEPARATOR = Symbol('-');
+ContextMenu.SEPARATOR = Symbol('-');
 
 /**
  * Bind context menu to a specific document element.
  *
  * @param {!Document} document The document to use when creating elements.
  */
-hterm.ContextMenu.prototype.setDocument = function(document) {
+ContextMenu.prototype.setDocument = function(document) {
   if (this.element_) {
     this.element_.remove();
     this.element_ = null;
@@ -49,7 +47,7 @@ hterm.ContextMenu.prototype.setDocument = function(document) {
 /**
  * Regenerate the HTML elements based on internal menu state.
  */
-hterm.ContextMenu.prototype.regenerate_ = function() {
+ContextMenu.prototype.regenerate_ = function() {
   if (!this.element_) {
     this.element_ = this.document_.createElement('menu');
     this.element_.id = 'hterm:context-menu';
@@ -64,7 +62,7 @@ hterm.ContextMenu.prototype.regenerate_ = function() {
 
   this.menu_.forEach(({name, action}) => {
     const menuitem = this.document_.createElement('menuitem');
-    if (name === hterm.ContextMenu.SEPARATOR) {
+    if (name === ContextMenu.SEPARATOR) {
       menuitem.innerHTML = hterm.sanitizeHtml('<hr>');
       menuitem.className = 'separator';
     } else {
@@ -90,7 +88,7 @@ hterm.ContextMenu.prototype.regenerate_ = function() {
  *
  * @param {!Array<!hterm.ContextMenu.Item>} items The menu entries.
  */
-hterm.ContextMenu.prototype.setItems = function(items) {
+ContextMenu.prototype.setItems = function(items) {
   this.menu_ = items;
   this.regenerate_();
 };
@@ -106,7 +104,7 @@ hterm.ContextMenu.prototype.setItems = function(items) {
  * @param {!hterm.Terminal=} terminal The terminal object to get style info
  *     from.
  */
-hterm.ContextMenu.prototype.show = function(e, terminal) {
+ContextMenu.prototype.show = function(e, terminal) {
   // If there are no menu entries, then don't try to show anything.
   if (this.menu_.length == 0) {
     return;
@@ -140,7 +138,7 @@ hterm.ContextMenu.prototype.show = function(e, terminal) {
 /**
  * Hide the context menu.
  */
-hterm.ContextMenu.prototype.hide = function() {
+ContextMenu.prototype.hide = function() {
   if (!this.element_) {
     return;
   }

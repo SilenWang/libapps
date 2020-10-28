@@ -2,8 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
  * Character map object.
  *
@@ -16,7 +14,7 @@
  * @param {?Object} glmap The GL mapping from input to output characters.
  * @constructor
  */
-hterm.VT.CharacterMap = function(description, glmap) {
+export function CharacterMap(description, glmap) {
   /**
    * Short description for this character set, useful for debugging.
    */
@@ -33,7 +31,7 @@ hterm.VT.CharacterMap = function(description, glmap) {
 
   // Now sync the internal state as needed.
   this.sync_();
-};
+}
 
 /**
  * Internal helper for resyncing internal state.
@@ -43,7 +41,7 @@ hterm.VT.CharacterMap = function(description, glmap) {
  * @param {!Object=} glmap Additional mappings to overlay on top of the
  *     base mapping.
  */
-hterm.VT.CharacterMap.prototype.sync_ = function(glmap = undefined) {
+CharacterMap.prototype.sync_ = function(glmap = undefined) {
   // If there are no maps, then reset the state back.
   if (!this.glmapBase_ && !glmap) {
     this.GL = null;
@@ -72,7 +70,7 @@ hterm.VT.CharacterMap.prototype.sync_ = function(glmap = undefined) {
  *
  * Specifically, any calls to setOverrides will be discarded.
  */
-hterm.VT.CharacterMap.prototype.reset = function() {
+CharacterMap.prototype.reset = function() {
   // If we haven't been given a custom mapping, then there's nothing to reset.
   if (this.glmap_ !== this.glmapBase_) {
     this.sync_();
@@ -88,7 +86,7 @@ hterm.VT.CharacterMap.prototype.reset = function() {
  *
  * @param {!Object} glmap The custom map to override existing mappings.
  */
-hterm.VT.CharacterMap.prototype.setOverrides = function(glmap) {
+CharacterMap.prototype.setOverrides = function(glmap) {
   this.sync_(glmap);
 };
 
@@ -97,8 +95,8 @@ hterm.VT.CharacterMap.prototype.setOverrides = function(glmap) {
  *
  * @return {!hterm.VT.CharacterMap} A new hterm.VT.CharacterMap instance.
  */
-hterm.VT.CharacterMap.prototype.clone = function() {
-  const map = new hterm.VT.CharacterMap(this.description, this.glmapBase_);
+CharacterMap.prototype.clone = function() {
+  const map = new CharacterMap(this.description, this.glmapBase_);
   if (this.glmap_ !== this.glmapBase_) {
     map.setOverrides(this.glmap_);
   }
@@ -110,13 +108,13 @@ hterm.VT.CharacterMap.prototype.clone = function() {
  *
  * @constructor
  */
-hterm.VT.CharacterMaps = function() {
-  this.maps_ = hterm.VT.CharacterMaps.DefaultMaps;
+export function CharacterMaps() {
+  this.maps_ = DefaultMaps;
 
   // Always keep an unmodified reference to the map.
   // This allows us to easily reset back to the original state.
   this.mapsBase_ = this.maps_;
-};
+}
 
 /**
  * Look up a previously registered map.
@@ -125,7 +123,7 @@ hterm.VT.CharacterMaps = function() {
  * @return {!hterm.VT.CharacterMap|undefined} The map, if it's been registered
  *     or undefined.
  */
-hterm.VT.CharacterMaps.prototype.getMap = function(name) {
+CharacterMaps.prototype.getMap = function(name) {
   if (this.maps_.hasOwnProperty(name)) {
     return this.maps_[name];
   } else {
@@ -141,7 +139,7 @@ hterm.VT.CharacterMaps.prototype.getMap = function(name) {
  * @param {string} name The name of the map.
  * @param {!hterm.VT.CharacterMap} map The map to register.
  */
-hterm.VT.CharacterMaps.prototype.addMap = function(name, map) {
+CharacterMaps.prototype.addMap = function(name, map) {
   if (this.maps_ === this.mapsBase_) {
     this.maps_ = Object.assign({}, this.mapsBase_);
   }
@@ -151,9 +149,9 @@ hterm.VT.CharacterMaps.prototype.addMap = function(name, map) {
 /**
  * Reset the table and all its maps back to original state.
  */
-hterm.VT.CharacterMaps.prototype.reset = function() {
-  if (this.maps_ !== hterm.VT.CharacterMaps.DefaultMaps) {
-    this.maps_ = hterm.VT.CharacterMaps.DefaultMaps;
+CharacterMaps.prototype.reset = function() {
+  if (this.maps_ !== DefaultMaps) {
+    this.maps_ = DefaultMaps;
   }
 };
 
@@ -162,7 +160,7 @@ hterm.VT.CharacterMaps.prototype.reset = function() {
  *
  * @param {!Object} maps A set of hterm.VT.CharacterMap objects.
  */
-hterm.VT.CharacterMaps.prototype.setOverrides = function(maps) {
+CharacterMaps.prototype.setOverrides = function(maps) {
   if (this.maps_ === this.mapsBase_) {
     this.maps_ = Object.assign({}, this.mapsBase_);
   }
@@ -173,21 +171,23 @@ hterm.VT.CharacterMaps.prototype.setOverrides = function(maps) {
       this.maps_[name] = map.clone();
       this.maps_[name].setOverrides(maps[name]);
     } else {
-      this.addMap(name, new hterm.VT.CharacterMap('user ' + name, maps[name]));
+      this.addMap(name, new CharacterMap(`user ${name}`, maps[name]));
     }
   }
 };
 
 /**
  * The default set of supported character maps.
+ *
+ * These are exported for testing purposes.
  */
-hterm.VT.CharacterMaps.DefaultMaps = {};
+export const DefaultMaps = {};
 
 /**
  * VT100 Graphic character map.
  * http://vt100.net/docs/vt220-rm/table2-4.html
  */
-hterm.VT.CharacterMaps.DefaultMaps['0'] = new hterm.VT.CharacterMap(
+DefaultMaps['0'] = new CharacterMap(
     'graphic', {
       '\x60':'\u25c6',  // ` -> diamond
       '\x61':'\u2592',  // a -> grey-box
@@ -226,7 +226,7 @@ hterm.VT.CharacterMaps.DefaultMaps['0'] = new hterm.VT.CharacterMap(
  * British character map.
  * http://vt100.net/docs/vt220-rm/table2-5.html
  */
-hterm.VT.CharacterMaps.DefaultMaps['A'] = new hterm.VT.CharacterMap(
+DefaultMaps['A'] = new CharacterMap(
     'british', {
       '\x23': '\u00a3',  // # -> british-pound
     });
@@ -234,14 +234,14 @@ hterm.VT.CharacterMaps.DefaultMaps['A'] = new hterm.VT.CharacterMap(
 /**
  * US ASCII map, no changes.
  */
-hterm.VT.CharacterMaps.DefaultMaps['B'] = new hterm.VT.CharacterMap(
+DefaultMaps['B'] = new CharacterMap(
     'us', null);
 
 /**
  * Dutch character map.
  * http://vt100.net/docs/vt220-rm/table2-6.html
  */
-hterm.VT.CharacterMaps.DefaultMaps['4'] = new hterm.VT.CharacterMap(
+DefaultMaps['4'] = new CharacterMap(
     'dutch', {
       '\x23': '\u00a3',  // # -> british-pound
 
@@ -261,8 +261,8 @@ hterm.VT.CharacterMaps.DefaultMaps['4'] = new hterm.VT.CharacterMap(
  * Finnish character map.
  * http://vt100.net/docs/vt220-rm/table2-7.html
  */
-hterm.VT.CharacterMaps.DefaultMaps['C'] =
-hterm.VT.CharacterMaps.DefaultMaps['5'] = new hterm.VT.CharacterMap(
+DefaultMaps['C'] =
+DefaultMaps['5'] = new CharacterMap(
     'finnish', {
       '\x5b': '\u00c4',  // [ -> 'A' umlaut
       '\x5c': '\u00d6',  // \ -> 'O' umlaut
@@ -281,7 +281,7 @@ hterm.VT.CharacterMaps.DefaultMaps['5'] = new hterm.VT.CharacterMap(
  * French character map.
  * http://vt100.net/docs/vt220-rm/table2-8.html
  */
-hterm.VT.CharacterMaps.DefaultMaps['R'] = new hterm.VT.CharacterMap(
+DefaultMaps['R'] = new CharacterMap(
     'french', {
       '\x23': '\u00a3',  // # -> british-pound
 
@@ -301,7 +301,7 @@ hterm.VT.CharacterMaps.DefaultMaps['R'] = new hterm.VT.CharacterMap(
  * French Canadian character map.
  * http://vt100.net/docs/vt220-rm/table2-9.html
  */
-hterm.VT.CharacterMaps.DefaultMaps['Q'] = new hterm.VT.CharacterMap(
+DefaultMaps['Q'] = new CharacterMap(
     'french canadian', {
       '\x40': '\u00e0',  // @ -> 'a' grave
 
@@ -322,7 +322,7 @@ hterm.VT.CharacterMaps.DefaultMaps['Q'] = new hterm.VT.CharacterMap(
  * German character map.
  * http://vt100.net/docs/vt220-rm/table2-10.html
  */
-hterm.VT.CharacterMaps.DefaultMaps['K'] = new hterm.VT.CharacterMap(
+DefaultMaps['K'] = new CharacterMap(
     'german', {
       '\x40': '\u00a7',  // @ -> section symbol (double s)
 
@@ -340,7 +340,7 @@ hterm.VT.CharacterMaps.DefaultMaps['K'] = new hterm.VT.CharacterMap(
  * Italian character map.
  * http://vt100.net/docs/vt220-rm/table2-11.html
  */
-hterm.VT.CharacterMaps.DefaultMaps['Y'] = new hterm.VT.CharacterMap(
+DefaultMaps['Y'] = new CharacterMap(
     'italian', {
       '\x23': '\u00a3',  // # -> british-pound
 
@@ -362,8 +362,8 @@ hterm.VT.CharacterMaps.DefaultMaps['Y'] = new hterm.VT.CharacterMap(
  * Norwegian/Danish character map.
  * http://vt100.net/docs/vt220-rm/table2-12.html
  */
-hterm.VT.CharacterMaps.DefaultMaps['E'] =
-hterm.VT.CharacterMaps.DefaultMaps['6'] = new hterm.VT.CharacterMap(
+DefaultMaps['E'] =
+DefaultMaps['6'] = new CharacterMap(
     'norwegian/danish', {
       '\x40': '\u00c4',  // @ -> 'A' umlaut
 
@@ -384,7 +384,7 @@ hterm.VT.CharacterMaps.DefaultMaps['6'] = new hterm.VT.CharacterMap(
  * Spanish character map.
  * http://vt100.net/docs/vt220-rm/table2-13.html
  */
-hterm.VT.CharacterMaps.DefaultMaps['Z'] = new hterm.VT.CharacterMap(
+DefaultMaps['Z'] = new CharacterMap(
     'spanish', {
       '\x23': '\u00a3',  // # -> british-pound
 
@@ -403,8 +403,8 @@ hterm.VT.CharacterMaps.DefaultMaps['Z'] = new hterm.VT.CharacterMap(
  * Swedish character map.
  * http://vt100.net/docs/vt220-rm/table2-14.html
  */
-hterm.VT.CharacterMaps.DefaultMaps['7'] =
-hterm.VT.CharacterMaps.DefaultMaps['H'] = new hterm.VT.CharacterMap(
+DefaultMaps['7'] =
+DefaultMaps['H'] = new CharacterMap(
     'swedish', {
       '\x40': '\u00c9',  // @ -> 'E' acute
 
@@ -425,7 +425,7 @@ hterm.VT.CharacterMaps.DefaultMaps['H'] = new hterm.VT.CharacterMap(
  * Swiss character map.
  * http://vt100.net/docs/vt220-rm/table2-15.html
  */
-hterm.VT.CharacterMaps.DefaultMaps['='] = new hterm.VT.CharacterMap(
+DefaultMaps['='] = new CharacterMap(
     'swiss', {
       '\x23': '\u00f9',  // # -> 'u' grave
 

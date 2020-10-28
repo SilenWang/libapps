@@ -6,13 +6,16 @@
  * @fileoverview Unit tests for hterm.VT.CharacterMap and friends.
  */
 
+import * as hterm from '../index.js';
+import {CharacterMap, DefaultMaps} from './hterm_vt_character_map.js';
+
 describe('hterm_vt_character_map_tests.js', () => {
 
 /**
  * Verify null maps work.
  */
 it('null-map', () => {
-  const map = new hterm.VT.CharacterMap('foo', null);
+  const map = new CharacterMap('foo', null);
 
   assert.equal(map.description, 'foo');
   assert.isNull(map.GL);
@@ -22,7 +25,7 @@ it('null-map', () => {
  * Verify empty maps work.
  */
 it('empty-map', () => {
-  const map = new hterm.VT.CharacterMap('foo bar', {});
+  const map = new CharacterMap('foo bar', {});
 
   assert.equal(map.description, 'foo bar');
   assert.equal(typeof map.GL, 'function');
@@ -32,7 +35,7 @@ it('empty-map', () => {
  * Verify GL map works.
  */
 it('gl-translate', () => {
-  const map = new hterm.VT.CharacterMap('test', {'a': 'b'});
+  const map = new CharacterMap('test', {'a': 'b'});
 
   assert.equal(map.GL('a'), 'b');
   assert.equal(map.GL('b'), 'b');
@@ -43,7 +46,7 @@ it('gl-translate', () => {
  * Verify handling of overrides.
  */
 it('overrides', () => {
-  const map = new hterm.VT.CharacterMap('test', {'a': 'A', 'b': 'B'});
+  const map = new CharacterMap('test', {'a': 'A', 'b': 'B'});
 
   // Verify things start off correctly.
   assert.equal(map.GL('a'), 'A');
@@ -70,7 +73,7 @@ it('overrides', () => {
  * Verify handling of resets.
  */
 it('resets', () => {
-  const map = new hterm.VT.CharacterMap('test', {'a': 'A', 'b': 'B'});
+  const map = new CharacterMap('test', {'a': 'A', 'b': 'B'});
 
   // Verify things start off correctly.
   assert.equal(map.GL('a'), 'A');
@@ -97,7 +100,7 @@ it('resets', () => {
  * Verify map clones work.
  */
 it('clone', () => {
-  const map = new hterm.VT.CharacterMap('test', {'a': 'A', 'b': 'B'});
+  const map = new CharacterMap('test', {'a': 'A', 'b': 'B'});
   const dup = map.clone();
 
   // Make sure the dupe behaves the same, but isn't the same.
@@ -120,12 +123,12 @@ it('basic', () => {
 
   // The default mapping should pass through to the default table.
   assert.strictEqual(maps.maps_, maps.mapsBase_);
-  assert.strictEqual(maps.maps_, hterm.VT.CharacterMaps.DefaultMaps);
+  assert.strictEqual(maps.maps_, DefaultMaps);
 
   // Reset works.
   maps.reset();
   assert.strictEqual(maps.maps_, maps.mapsBase_);
-  assert.strictEqual(maps.maps_, hterm.VT.CharacterMaps.DefaultMaps);
+  assert.strictEqual(maps.maps_, DefaultMaps);
 });
 
 /**
@@ -136,7 +139,7 @@ it('getMap', () => {
 
   assert.isUndefined(maps.getMap('X'));
   assert.isDefined(maps.getMap('0'));
-  assert.strictEqual(maps.getMap('0'), hterm.VT.CharacterMaps.DefaultMaps['0']);
+  assert.strictEqual(maps.getMap('0'), DefaultMaps['0']);
 });
 
 /**
@@ -144,22 +147,22 @@ it('getMap', () => {
  */
 it('new-map', () => {
   const maps = new hterm.VT.CharacterMaps();
-  const map = new hterm.VT.CharacterMap('test', {});
+  const map = new CharacterMap('test', {});
 
   // Add a new map to the table.
   assert.isUndefined(maps.getMap('X'));
   maps.addMap('X', map);
   assert.strictEqual(maps.getMap('X'), map);
-  assert.isUndefined(hterm.VT.CharacterMaps.DefaultMaps['X']);
+  assert.isUndefined(DefaultMaps['X']);
 
   // The mapping table should be updated now.
   assert.notStrictEqual(maps.maps_, maps.mapsBase_);
-  assert.notStrictEqual(maps.maps_, hterm.VT.CharacterMaps.DefaultMaps);
+  assert.notStrictEqual(maps.maps_, DefaultMaps);
 
   // Reset works.
   maps.reset();
   assert.strictEqual(maps.maps_, maps.mapsBase_);
-  assert.strictEqual(maps.maps_, hterm.VT.CharacterMaps.DefaultMaps);
+  assert.strictEqual(maps.maps_, DefaultMaps);
 });
 
 /**
@@ -167,22 +170,22 @@ it('new-map', () => {
  */
 it('update-map', () => {
   const maps = new hterm.VT.CharacterMaps();
-  const map = new hterm.VT.CharacterMap('test', {});
+  const map = new CharacterMap('test', {});
 
   // Update a mapping in the table.
   assert.isDefined(maps.getMap('0'));
   maps.addMap('0', map);
   assert.strictEqual(maps.getMap('0'), map);
-  assert.notStrictEqual(hterm.VT.CharacterMaps.DefaultMaps['0'], map);
+  assert.notStrictEqual(DefaultMaps['0'], map);
 
   // The mapping table should be updated now.
   assert.notStrictEqual(maps.maps_, maps.mapsBase_);
-  assert.notStrictEqual(maps.maps_, hterm.VT.CharacterMaps.DefaultMaps);
+  assert.notStrictEqual(maps.maps_, DefaultMaps);
 
   // Reset works.
   maps.reset();
   assert.strictEqual(maps.maps_, maps.mapsBase_);
-  assert.strictEqual(maps.maps_, hterm.VT.CharacterMaps.DefaultMaps);
+  assert.strictEqual(maps.maps_, DefaultMaps);
 });
 
 /**
@@ -224,12 +227,11 @@ it('overrides', () => {
   assert.equal(map.GL('\x60'), '\u25c6');
 
   // Now verify the default maps are correctly.
-  assert.isUndefined(hterm.VT.CharacterMaps.DefaultMaps['U']);
-  assert.isUndefined(hterm.VT.CharacterMaps.DefaultMaps['V']);
-  assert.isUndefined(hterm.VT.CharacterMaps.DefaultMaps['X']);
-  assert.isDefined(hterm.VT.CharacterMaps.DefaultMaps['0']);
-  assert.notStrictEqual(
-      hterm.VT.CharacterMaps.DefaultMaps['0'], maps.getMap('0'));
+  assert.isUndefined(DefaultMaps['U']);
+  assert.isUndefined(DefaultMaps['V']);
+  assert.isUndefined(DefaultMaps['X']);
+  assert.isDefined(DefaultMaps['0']);
+  assert.notStrictEqual(DefaultMaps['0'], maps.getMap('0'));
 
   // Now reset the things back.
   maps.reset();
@@ -237,7 +239,7 @@ it('overrides', () => {
   assert.isUndefined(maps.getMap('V'));
   assert.isUndefined(maps.getMap('X'));
   assert.isDefined(maps.getMap('0'));
-  assert.strictEqual(hterm.VT.CharacterMaps.DefaultMaps['0'], maps.getMap('0'));
+  assert.strictEqual(DefaultMaps['0'], maps.getMap('0'));
 });
 
 });

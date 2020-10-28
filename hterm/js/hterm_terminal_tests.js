@@ -6,6 +6,7 @@
  * @fileoverview hterm.Terminal unit tests.
  */
 
+import * as hterm from '../index.js';
 import {MockNotification} from './hterm_mock_notification.js';
 import {MockTerminalMouseEvent} from './hterm_mock_terminal_mouseevent.js';
 

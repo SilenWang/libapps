@@ -2,14 +2,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import {identifiers} from './hterm_parser_identifiers.js';
 
 /**
  * Parses the key definition syntax used for user keyboard customizations.
  *
  * @constructor
  */
-hterm.Parser = function() {
+export function Parser() {
   /**
    * @type {string} The source string.
    */
@@ -24,18 +24,18 @@ hterm.Parser = function() {
    * @type {?string} The character at the current position.
    */
   this.ch = null;
-};
+}
 
 /**
  * @param {string} message
  * @return {!Error}
  */
-hterm.Parser.prototype.error = function(message) {
+Parser.prototype.error = function(message) {
   return new Error('Parse error at ' + this.pos + ': ' + message);
 };
 
 /** @return {boolean} */
-hterm.Parser.prototype.isComplete = function() {
+Parser.prototype.isComplete = function() {
   return this.pos == this.source.length;
 };
 
@@ -43,7 +43,7 @@ hterm.Parser.prototype.isComplete = function() {
  * @param {string} source
  * @param {number=} pos
  */
-hterm.Parser.prototype.reset = function(source, pos = 0) {
+Parser.prototype.reset = function(source, pos = 0) {
   this.source = source;
   this.pos = pos;
   this.ch = source.substr(0, 1);
@@ -75,13 +75,13 @@ hterm.Parser.prototype.reset = function(source, pos = 0) {
  * @return {!hterm.Keyboard.KeyDown} An object with shift, ctrl, alt, meta,
  *     keyCode properties.
  */
-hterm.Parser.prototype.parseKeySequence = function() {
+Parser.prototype.parseKeySequence = function() {
   const rv = {
     keyCode: null,
   };
 
-  for (const k in hterm.Parser.identifiers.modifierKeys) {
-    rv[hterm.Parser.identifiers.modifierKeys[k]] = false;
+  for (const k in identifiers.modifierKeys) {
+    rv[identifiers.modifierKeys[k]] = false;
   }
 
   while (this.pos < this.source.length) {
@@ -93,17 +93,17 @@ hterm.Parser.prototype.parseKeySequence = function() {
 
     } else if (token.type == 'identifier') {
       const ucValue = token.value.toUpperCase();
-      if (ucValue in hterm.Parser.identifiers.modifierKeys &&
-          hterm.Parser.identifiers.modifierKeys.hasOwnProperty(ucValue)) {
-        const mod = hterm.Parser.identifiers.modifierKeys[ucValue];
+      if (ucValue in identifiers.modifierKeys &&
+          identifiers.modifierKeys.hasOwnProperty(ucValue)) {
+        const mod = identifiers.modifierKeys[ucValue];
         if (rv[mod] && rv[mod] != '*') {
           throw this.error('Duplicate modifier: ' + token.value);
         }
         rv[mod] = true;
 
-      } else if (ucValue in hterm.Parser.identifiers.keyCodes &&
-                 hterm.Parser.identifiers.keyCodes.hasOwnProperty(ucValue)) {
-        rv.keyCode = hterm.Parser.identifiers.keyCodes[ucValue];
+      } else if (ucValue in identifiers.keyCodes &&
+                 identifiers.keyCodes.hasOwnProperty(ucValue)) {
+        rv.keyCode = identifiers.keyCodes[ucValue];
 
       } else {
         throw this.error('Unknown key: ' + token.value);
@@ -111,8 +111,8 @@ hterm.Parser.prototype.parseKeySequence = function() {
 
     } else if (token.type == 'symbol') {
       if (token.value == '*') {
-        for (const id in hterm.Parser.identifiers.modifierKeys) {
-          const p = hterm.Parser.identifiers.modifierKeys[id];
+        for (const id in identifiers.modifierKeys) {
+          const p = identifiers.modifierKeys[id];
           if (!rv[p]) {
             rv[p] = '*';
           }
@@ -145,7 +145,7 @@ hterm.Parser.prototype.parseKeySequence = function() {
 };
 
 /** @return {string} */
-hterm.Parser.prototype.parseKeyAction = function() {
+Parser.prototype.parseKeyAction = function() {
   this.skipSpace();
 
   const token = this.parseToken();
@@ -155,9 +155,9 @@ hterm.Parser.prototype.parseKeyAction = function() {
   }
 
   if (token.type == 'identifier') {
-    if (token.value in hterm.Parser.identifiers.actions &&
-        hterm.Parser.identifiers.actions.hasOwnProperty(token.value)) {
-      return hterm.Parser.identifiers.actions[token.value];
+    if (token.value in identifiers.actions &&
+        identifiers.actions.hasOwnProperty(token.value)) {
+      return identifiers.actions[token.value];
     }
 
     throw this.error('Unknown key action: ' + token.value);
@@ -168,22 +168,22 @@ hterm.Parser.prototype.parseKeyAction = function() {
 };
 
 /** @return {boolean} */
-hterm.Parser.prototype.peekString = function() {
+Parser.prototype.peekString = function() {
   return this.ch == '\'' || this.ch == '"';
 };
 
 /** @return {boolean} */
-hterm.Parser.prototype.peekIdentifier = function() {
+Parser.prototype.peekIdentifier = function() {
   return !!this.ch.match(/[a-z_]/i);
 };
 
 /** @return {boolean} */
-hterm.Parser.prototype.peekInteger = function() {
+Parser.prototype.peekInteger = function() {
   return !!this.ch.match(/[0-9]/);
 };
 
 /** @return {!Object} */
-hterm.Parser.prototype.parseToken = function() {
+Parser.prototype.parseToken = function() {
   if (this.ch == '*') {
     const rv = {type: 'symbol', value: this.ch};
     this.advance(1);
@@ -206,7 +206,7 @@ hterm.Parser.prototype.parseToken = function() {
 };
 
 /** @return {string} */
-hterm.Parser.prototype.parseIdentifier = function() {
+Parser.prototype.parseIdentifier = function() {
   if (!this.peekIdentifier()) {
     throw this.error('Expected identifier');
   }
@@ -215,7 +215,7 @@ hterm.Parser.prototype.parseIdentifier = function() {
 };
 
 /** @return {number} */
-hterm.Parser.prototype.parseInteger = function() {
+Parser.prototype.parseInteger = function() {
   if (this.ch == '0' && this.pos < this.source.length - 1 &&
       this.source.substr(this.pos + 1, 1) == 'x') {
     /* eslint-disable radix */
@@ -235,7 +235,7 @@ hterm.Parser.prototype.parseInteger = function() {
  *
  * @return {string}
  */
-hterm.Parser.prototype.parseString = function() {
+Parser.prototype.parseString = function() {
   let result = '';
 
   const quote = this.ch;
@@ -285,7 +285,7 @@ hterm.Parser.prototype.parseString = function() {
  *
  * @return {string}
  */
-hterm.Parser.prototype.parseEscape = function() {
+Parser.prototype.parseEscape = function() {
   const map = {
     '"': '"',
     '\'': '\'',
@@ -329,7 +329,7 @@ hterm.Parser.prototype.parseEscape = function() {
  *   include the "global" RegExp flag.
  * @return {string}
  */
-hterm.Parser.prototype.parsePattern = function(pattern) {
+Parser.prototype.parsePattern = function(pattern) {
   if (!pattern.global) {
     throw this.error('Internal error: Span patterns must be global');
   }
@@ -353,7 +353,7 @@ hterm.Parser.prototype.parsePattern = function(pattern) {
  *
  * @param {number} count
  */
-hterm.Parser.prototype.advance = function(count) {
+Parser.prototype.advance = function(count) {
   this.pos += count;
   this.ch = this.source.substr(this.pos, 1);
 };
@@ -363,7 +363,7 @@ hterm.Parser.prototype.advance = function(count) {
  *   terminate on.
  * @return {void}
  */
-hterm.Parser.prototype.skipSpace = function(expect = undefined) {
+Parser.prototype.skipSpace = function(expect = undefined) {
   if (!/\s/.test(this.ch)) {
     return;
   }

@@ -61,6 +61,8 @@
  * ignored.
  */
 
+import * as hterm from '../index.js';
+
 describe('hterm_vt_canned_tests.js', () => {
 
 before(function() {
@@ -90,8 +92,6 @@ beforeEach(function(done) {
   this.terminal.vt.allowColumnWidthChanges_ = true;
 
   this.terminal.decorate(div);
-  this.terminal.setWidth(this.visibleColumnCount);
-  this.terminal.setHeight(this.visibleRowCount);
   this.terminal.onTerminalReady = () => {
     // The canned tests want access to graphics charsets, so make sure the
     // encoding is not utf-8 (as we might default to).

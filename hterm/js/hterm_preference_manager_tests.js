@@ -6,6 +6,8 @@
  * @fileoverview Preference manager tests.
  */
 
+import * as hterm from '../index.js';
+
 /**
  * The main body of translations.
  */

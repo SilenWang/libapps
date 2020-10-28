@@ -2,12 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import {KeyActions} from './hterm_keyboard_keyactions.js';
 
 /**
  * Collections of identifier for hterm.Parser.
  */
-hterm.Parser.identifiers = {};
+export const identifiers = {};
 
 /**
  * Modifier key names used when defining key sequences.
@@ -17,7 +17,7 @@ hterm.Parser.identifiers = {};
  *
  * Note: Names here cannot overlap with hterm.Parser.identifiers.keyCodes.
  */
-hterm.Parser.identifiers.modifierKeys = {
+identifiers.modifierKeys = {
   SHIFT: 'shift',
   CTRL: 'ctrl',
   // Common alias.
@@ -43,7 +43,7 @@ hterm.Parser.identifiers.modifierKeys = {
  *
  * Note: Names here cannot overlap with hterm.Parser.identifiers.modifierKeys.
  */
-hterm.Parser.identifiers.keyCodes = {
+identifiers.keyCodes = {
   // Top row.
   ESCAPE: 27,
   ESC: 27,
@@ -184,21 +184,21 @@ hterm.Parser.identifiers.keyCodes = {
 /**
  * Identifiers for use in key actions.
  */
-hterm.Parser.identifiers.actions = {
+identifiers.actions = {
   /**
    * Prevent the browser and operating system from handling the event.
    */
-  CANCEL: hterm.Keyboard.KeyActions.CANCEL,
+  CANCEL: KeyActions.CANCEL,
 
   /**
    * Wait for a "keypress" event, send the keypress charCode to the host.
    */
-  DEFAULT: hterm.Keyboard.KeyActions.DEFAULT,
+  DEFAULT: KeyActions.DEFAULT,
 
   /**
    * Let the browser or operating system handle the key.
    */
-  PASS: hterm.Keyboard.KeyActions.PASS,
+  PASS: KeyActions.PASS,
 
   /**
    * Scroll the terminal one line up.
@@ -208,7 +208,7 @@ hterm.Parser.identifiers.actions = {
    */
   scrollLineUp: function(terminal) {
     terminal.scrollLineUp();
-    return hterm.Keyboard.KeyActions.CANCEL;
+    return KeyActions.CANCEL;
   },
 
   /**
@@ -219,7 +219,7 @@ hterm.Parser.identifiers.actions = {
    */
   scrollLineDown: function(terminal) {
     terminal.scrollLineDown();
-    return hterm.Keyboard.KeyActions.CANCEL;
+    return KeyActions.CANCEL;
   },
 
   /**
@@ -230,7 +230,7 @@ hterm.Parser.identifiers.actions = {
    */
   scrollPageUp: function(terminal) {
     terminal.scrollPageUp();
-    return hterm.Keyboard.KeyActions.CANCEL;
+    return KeyActions.CANCEL;
   },
 
   /**
@@ -241,7 +241,7 @@ hterm.Parser.identifiers.actions = {
    */
   scrollPageDown: function(terminal) {
     terminal.scrollPageDown();
-    return hterm.Keyboard.KeyActions.CANCEL;
+    return KeyActions.CANCEL;
   },
 
   /**
@@ -252,7 +252,7 @@ hterm.Parser.identifiers.actions = {
    */
   scrollToTop: function(terminal) {
     terminal.scrollHome();
-    return hterm.Keyboard.KeyActions.CANCEL;
+    return KeyActions.CANCEL;
   },
 
   /**
@@ -263,7 +263,7 @@ hterm.Parser.identifiers.actions = {
    */
   scrollToBottom: function(terminal) {
     terminal.scrollEnd();
-    return hterm.Keyboard.KeyActions.CANCEL;
+    return KeyActions.CANCEL;
   },
 
   /**
@@ -285,7 +285,7 @@ hterm.Parser.identifiers.actions = {
    */
   clearScreen: function(terminal) {
     terminal.clearHome();
-    return hterm.Keyboard.KeyActions.CANCEL;
+    return KeyActions.CANCEL;
   },
 
   /**
@@ -296,7 +296,7 @@ hterm.Parser.identifiers.actions = {
    */
   clearScrollback: function(terminal) {
     terminal.clearScrollback();
-    return hterm.Keyboard.KeyActions.CANCEL;
+    return KeyActions.CANCEL;
   },
 
   /**
@@ -307,7 +307,7 @@ hterm.Parser.identifiers.actions = {
    */
   clearTerminal: function(terminal) {
     terminal.wipeContents();
-    return hterm.Keyboard.KeyActions.CANCEL;
+    return KeyActions.CANCEL;
   },
 
   /**
@@ -318,7 +318,7 @@ hterm.Parser.identifiers.actions = {
    */
   fullReset: function(terminal) {
     terminal.reset();
-    return hterm.Keyboard.KeyActions.CANCEL;
+    return KeyActions.CANCEL;
   },
 
   /**
@@ -329,6 +329,6 @@ hterm.Parser.identifiers.actions = {
    */
   softReset: function(terminal) {
     terminal.softReset();
-    return hterm.Keyboard.KeyActions.CANCEL;
+    return KeyActions.CANCEL;
   },
 };

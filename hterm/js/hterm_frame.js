@@ -2,8 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
  * First draft of the interface between the terminal and a third party dialog.
  *
@@ -22,7 +20,7 @@
  * @param {!Object=} options Optional options for the frame.  Not implemented.
  * @constructor
  */
-hterm.Frame = function(terminal, url, options = {}) {
+export function Frame(terminal, url, options = {}) {
   this.terminal_ = terminal;
   this.div_ = terminal.div_;
   this.url = url;
@@ -30,14 +28,14 @@ hterm.Frame = function(terminal, url, options = {}) {
   this.iframe_ = null;
   this.container_ = null;
   this.messageChannel_ = null;
-};
+}
 
 /**
  * Handle messages from the iframe.
  *
  * @param {!MessageEvent} e The message to process.
  */
-hterm.Frame.prototype.onMessage_ = function(e) {
+Frame.prototype.onMessage_ = function(e) {
   switch (e.data.name) {
     case 'ipc-init-ok':
       // We get this response after we send them ipc-init and they finish.
@@ -63,12 +61,12 @@ hterm.Frame.prototype.onMessage_ = function(e) {
  * It doesn't support multiple listeners, but I'm not sure that would make sense
  * here.  It's probably better to speak directly to our parents.
  */
-hterm.Frame.prototype.onMessage = function() {};
+Frame.prototype.onMessage = function() {};
 
 /**
  * Handle iframe onLoad event.
  */
-hterm.Frame.prototype.onLoad_ = function() {
+Frame.prototype.onLoad_ = function() {
   this.messageChannel_ = new MessageChannel();
   this.messageChannel_.port1.onmessage = this.onMessage_.bind(this);
   this.messageChannel_.port1.start();
@@ -80,12 +78,12 @@ hterm.Frame.prototype.onLoad_ = function() {
 /**
  * Clients may override this.
  */
-hterm.Frame.prototype.onLoad = function() {};
+Frame.prototype.onLoad = function() {};
 
 /**
  * Sends the terminal-info message to the iframe.
  */
-hterm.Frame.prototype.sendTerminalInfo_ = function() {
+Frame.prototype.sendTerminalInfo_ = function() {
   lib.i18n.getAcceptLanguages().then((languages) => {
     this.postMessage('terminal-info', [{
       acceptLanguages: languages,
@@ -102,14 +100,14 @@ hterm.Frame.prototype.sendTerminalInfo_ = function() {
 /**
  * User clicked the close button on the frame decoration.
  */
-hterm.Frame.prototype.onCloseClicked_ = function() {
+Frame.prototype.onCloseClicked_ = function() {
   this.close();
 };
 
 /**
  * Close this frame.
  */
-hterm.Frame.prototype.close = function() {
+Frame.prototype.close = function() {
   if (!this.container_ || !this.container_.parentNode) {
     return;
   }
@@ -122,7 +120,7 @@ hterm.Frame.prototype.close = function() {
 /**
  * Clients may override this.
  */
-hterm.Frame.prototype.onClose = function() {};
+Frame.prototype.onClose = function() {};
 
 /**
  * Send a message to the iframe.
@@ -130,7 +128,7 @@ hterm.Frame.prototype.onClose = function() {};
  * @param {string} name The message name.
  * @param {!Array=} argv The message arguments.
  */
-hterm.Frame.prototype.postMessage = function(name, argv) {
+Frame.prototype.postMessage = function(name, argv) {
   if (!this.messageChannel_) {
     throw new Error('Message channel is not set up.');
   }
@@ -143,7 +141,7 @@ hterm.Frame.prototype.postMessage = function(name, argv) {
  *
  * The iframe src is not loaded until this method is called.
  */
-hterm.Frame.prototype.show = function() {
+Frame.prototype.show = function() {
   if (this.container_ && this.container_.parentNode) {
     console.error('Frame already visible');
     return;

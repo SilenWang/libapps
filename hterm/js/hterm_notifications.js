@@ -2,8 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
  * @fileoverview A UI for managing user notifications.  It's a distinct UI space
  *     from the terminal itself to help users clearly distinguish between remote
@@ -13,7 +11,7 @@
 /**
  * Class that controls everything about the notification center.
  */
-hterm.NotificationCenter = class {
+export class NotificationCenter {
   /**
    * @param {!Element} parent The node that we will display inside.
    * @param {?hterm.AccessibilityReader=} reader Helper for reading content.
@@ -126,4 +124,4 @@ hterm.NotificationCenter = class {
     // don't want to leave laying around.
     this.container_.textContent = '';
   }
-};
+}

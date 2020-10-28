@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import * as hterm from '../index.js';
 
 /**
  * Constructor for TextAttribute objects.
@@ -18,7 +18,7 @@
  * @param {!Document=} document The parent document to use when creating
  *     new DOM containers.
  */
-hterm.TextAttributes = function(document) {
+export function TextAttributes(document) {
   this.document_ = document;
   // These variables contain the source of the color as either:
   // SRC_DEFAULT  (use context default)
@@ -71,7 +71,7 @@ hterm.TextAttributes = function(document) {
    * @type {!Array<string>}
    */
   this.colorPaletteOverrides = [];
-};
+}
 
 /**
  * If false, we ignore the bold attribute.
@@ -79,31 +79,31 @@ hterm.TextAttributes = function(document) {
  * This is used for fonts that have a bold version that is a different size
  * than the normal weight version.
  */
-hterm.TextAttributes.prototype.enableBold = true;
+TextAttributes.prototype.enableBold = true;
 
 /**
  * If true, use bright colors (if available) for bold text.
  *
  * This setting is independent of the enableBold setting.
  */
-hterm.TextAttributes.prototype.enableBoldAsBright = true;
+TextAttributes.prototype.enableBoldAsBright = true;
 
 /**
  * A sentinel constant meaning "whatever the default color is in this context".
  */
-hterm.TextAttributes.prototype.DEFAULT_COLOR = Symbol('DEFAULT_COLOR');
+TextAttributes.prototype.DEFAULT_COLOR = Symbol('DEFAULT_COLOR');
 
 /**
  * A constant string used to specify that source color is context default.
  */
-hterm.TextAttributes.prototype.SRC_DEFAULT = Symbol('SRC_DEFAULT');
+TextAttributes.prototype.SRC_DEFAULT = Symbol('SRC_DEFAULT');
 
 /**
  * The document object which should own the DOM nodes created by this instance.
  *
  * @param {!Document} document The parent document.
  */
-hterm.TextAttributes.prototype.setDocument = function(document) {
+TextAttributes.prototype.setDocument = function(document) {
   this.document_ = document;
 };
 
@@ -112,7 +112,7 @@ hterm.TextAttributes.prototype.setDocument = function(document) {
  *
  * @return {!hterm.TextAttributes} A deep copy of this object.
  */
-hterm.TextAttributes.prototype.clone = function() {
+TextAttributes.prototype.clone = function() {
   const rv = new hterm.TextAttributes();
 
   for (const key in this) {
@@ -129,7 +129,7 @@ hterm.TextAttributes.prototype.clone = function() {
  * This does not affect the palette.  Use terminal.resetColorPalette() for
  * that.  It also doesn't affect the tile data, it's not meant to.
  */
-hterm.TextAttributes.prototype.reset = function() {
+TextAttributes.prototype.reset = function() {
   this.foregroundSource = this.SRC_DEFAULT;
   this.backgroundSource = this.SRC_DEFAULT;
   this.underlineSource = this.SRC_DEFAULT;
@@ -155,7 +155,7 @@ hterm.TextAttributes.prototype.reset = function() {
  *
  * @return {boolean} True if the current attributes describe unstyled text.
  */
-hterm.TextAttributes.prototype.isDefault = function() {
+TextAttributes.prototype.isDefault = function() {
   return (this.foregroundSource == this.SRC_DEFAULT &&
           this.backgroundSource == this.SRC_DEFAULT &&
           !this.bold &&
@@ -187,7 +187,7 @@ hterm.TextAttributes.prototype.isDefault = function() {
  * @return {!Node} An HTML span or text nodes styled to match the current
  *     attributes.
  */
-hterm.TextAttributes.prototype.createContainer = function(textContent = '') {
+TextAttributes.prototype.createContainer = function(textContent = '') {
   if (this.isDefault()) {
     // Only attach attributes where we need an explicit default for the
     // matchContainer logic below.
@@ -289,7 +289,7 @@ hterm.TextAttributes.prototype.createContainer = function(textContent = '') {
  * @return {boolean} True if the provided container has the same style as
  *     this attributes instance.
  */
-hterm.TextAttributes.prototype.matchesContainer = function(obj) {
+TextAttributes.prototype.matchesContainer = function(obj) {
   if (typeof obj == 'string' || obj.nodeType == Node.TEXT_NODE) {
     return this.isDefault();
   }
@@ -322,7 +322,7 @@ hterm.TextAttributes.prototype.matchesContainer = function(obj) {
  * Updates foreground and background properties based on current indices and
  * other state.
  */
-hterm.TextAttributes.prototype.syncColors = function() {
+TextAttributes.prototype.syncColors = function() {
   function getBrightIndex(i) {
     if (i < 8) {
       // If the color is from the lower half of the ANSI 16, add 8.

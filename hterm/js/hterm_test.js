@@ -27,6 +27,13 @@ globalThis.onerror = function(...args) {
   earlyError = Array.from(args);
 };
 
+/* For debugging purposes. */
+let hterm;
+// This is eval is ugly, but closure-compiler doesn't support import() yet, and
+// it's here only for live debugging.  So hide it.
+// eslint-disable-next-line no-eval
+eval(`import('../js/index.js').then((m) => { hterm = m; });`);
+
 /** Run the test framework once everything is finished. */
 globalThis.onload = function() {
   mocha.run();

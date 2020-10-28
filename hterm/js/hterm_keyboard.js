@@ -2,7 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import {Bindings} from './hterm_keyboard_bindings.js';
+import {KeyMap} from './hterm_keyboard_keymap.js';
+import {KeyActions} from './hterm_keyboard_keyactions.js';
 
 /**
  * Keyboard handler.
@@ -16,7 +18,7 @@
  *     keyboard.
  * @constructor
  */
-hterm.Keyboard = function(terminal) {
+export function Keyboard(terminal) {
   // The parent vt interpreter.
   this.terminal = terminal;
 
@@ -36,9 +38,9 @@ hterm.Keyboard = function(terminal) {
   /**
    * The current key map.
    */
-  this.keyMap = new hterm.Keyboard.KeyMap(this);
+  this.keyMap = new KeyMap(this);
 
-  this.bindings = new hterm.Keyboard.Bindings();
+  this.bindings = new Bindings();
 
   /**
    * none: Disable the AltGr emulation.
@@ -170,66 +172,12 @@ hterm.Keyboard = function(terminal) {
    * nulled out.
    */
   this.previousAltSendsWhat_ = null;
-};
+}
 
-/**
- * Special handling for keyCodes in a keyboard layout.
- *
- * @enum {symbol}
- * @const
- */
-hterm.Keyboard.KeyActions = {
-  /**
-   * Call preventDefault and stopPropagation for this key event and nothing
-   * else.
-   */
-  CANCEL: Symbol('CANCEL'),
-
-  /**
-   * This performs the default terminal action for the key.  If used in the
-   * 'normal' action and the the keystroke represents a printable key, the
-   * character will be sent to the host.  If used in one of the modifier
-   * actions, the terminal will perform the normal action after (possibly)
-   * altering it.
-   *
-   *  - If the normal sequence starts with CSI, the sequence will be adjusted
-   *    to include the modifier parameter as described in [XTERM] in the final
-   *    table of the "PC-Style Function Keys" section.
-   *
-   *  - If the control key is down and the key represents a printable character,
-   *    and the uppercase version of the unshifted keycap is between
-   *    64 (ASCII '@') and 95 (ASCII '_'), then the uppercase version of the
-   *    unshifted keycap minus 64 is sent.  This makes '^@' send '\x00' and
-   *    '^_' send '\x1f'.  (Note that one higher that 0x1f is 0x20, which is
-   *    the first printable ASCII value.)
-   *
-   *  - If the alt key is down and the key represents a printable character then
-   *    the value of the character is shifted up by 128.
-   *
-   *  - If meta is down and configured to send an escape, '\x1b' will be sent
-   *    before the normal action is performed.
-   */
-  DEFAULT: Symbol('DEFAULT'),
-
-  /**
-   * Causes the terminal to opt out of handling the key event, instead letting
-   * the browser deal with it.
-   */
-  PASS: Symbol('PASS'),
-
-  /**
-   * Insert the first or second character of the keyCap, based on e.shiftKey.
-   * The key will be handled in onKeyDown, and e.preventDefault() will be
-   * called.
-   *
-   * It is useful for a modified key action, where it essentially strips the
-   * modifier while preventing the browser from reacting to the key.
-   */
-  STRIP: Symbol('STRIP'),
-};
+Keyboard.KeyActions = KeyActions;
 
 /** @typedef {string|!hterm.Keyboard.KeyActions} */
-hterm.Keyboard.KeyAction;
+Keyboard.KeyAction;
 
 /**
  * Capture keyboard events sent to the associated element.
@@ -242,7 +190,7 @@ hterm.Keyboard.KeyAction;
  * @param {?Element} element The element whose events should be captured, or
  *     null to disable the keyboard.
  */
-hterm.Keyboard.prototype.installKeyboard = function(element) {
+Keyboard.prototype.installKeyboard = function(element) {
   if (element == this.keyboardElement_) {
     return;
   }
@@ -268,7 +216,7 @@ hterm.Keyboard.prototype.installKeyboard = function(element) {
  *
  * This will allow the browser to process key events normally.
  */
-hterm.Keyboard.prototype.uninstallKeyboard = function() {
+Keyboard.prototype.uninstallKeyboard = function() {
   this.installKeyboard(null);
 };
 
@@ -280,7 +228,7 @@ hterm.Keyboard.prototype.uninstallKeyboard = function() {
  *
  * @param {!InputEvent} e The event to process.
  */
-hterm.Keyboard.prototype.onTextInput_ = function(e) {
+Keyboard.prototype.onTextInput_ = function(e) {
   if (!e.data) {
     return;
   }
@@ -297,7 +245,7 @@ hterm.Keyboard.prototype.onTextInput_ = function(e) {
  *
  * @param {!KeyboardEvent} e The event to process.
  */
-hterm.Keyboard.prototype.onKeyPress_ = function(e) {
+Keyboard.prototype.onKeyPress_ = function(e) {
   // FF doesn't set keyCode reliably in keypress events.  Stick to the which
   // field here until we can move to keydown entirely.
   const key = String.fromCharCode(e.which).toLowerCase();
@@ -347,7 +295,7 @@ hterm.Keyboard.prototype.onKeyPress_ = function(e) {
  *
  * @param {!FocusEvent} e The event to process.
  */
-hterm.Keyboard.prototype.onFocusOut_ = function(e) {
+Keyboard.prototype.onFocusOut_ = function(e) {
   this.altKeyPressed = 0;
 };
 
@@ -356,7 +304,7 @@ hterm.Keyboard.prototype.onFocusOut_ = function(e) {
  *
  * @param {!KeyboardEvent} e The event to process.
  */
-hterm.Keyboard.prototype.onKeyUp_ = function(e) {
+Keyboard.prototype.onKeyUp_ = function(e) {
   if (e.keyCode == 18) {
     this.altKeyPressed = this.altKeyPressed & ~(1 << (e.location - 1));
   }
@@ -367,7 +315,7 @@ hterm.Keyboard.prototype.onKeyUp_ = function(e) {
  *
  * @param {!KeyboardEvent} e The event to process.
  */
-hterm.Keyboard.prototype.onKeyDown_ = function(e) {
+Keyboard.prototype.onKeyDown_ = function(e) {
   if (e.keyCode == 18) {
     this.altKeyPressed = this.altKeyPressed | (1 << (e.location - 1));
   }
@@ -413,10 +361,10 @@ hterm.Keyboard.prototype.onKeyDown_ = function(e) {
   // Note that we use the triple-equals ('===') operator to test equality for
   // these constants, in order to distinguish usage of the constant from usage
   // of a literal string that happens to contain the same bytes.
-  const CANCEL = hterm.Keyboard.KeyActions.CANCEL;
-  const DEFAULT = hterm.Keyboard.KeyActions.DEFAULT;
-  const PASS = hterm.Keyboard.KeyActions.PASS;
-  const STRIP = hterm.Keyboard.KeyActions.STRIP;
+  const CANCEL = KeyActions.CANCEL;
+  const DEFAULT = KeyActions.DEFAULT;
+  const PASS = KeyActions.PASS;
+  const STRIP = KeyActions.STRIP;
 
   let control = e.ctrlKey;
   let shift = e.shiftKey;

@@ -2,8 +2,9 @@
   "name": "hterm",
   "version": "1.92.1",
   "description": "A reasonably correct & fast terminal emulator.",
-  "main": "js/hterm_all.js",
-  "unpkg": "js/hterm_all.min.js",
+  "module": "index.js",
+  "type": "module",
+  "unpkg": "js/hterm.js",
   "repository": {
     "type": "git",
     "url": "https://chromium.googlesource.com/apps/libapps.git"
@@ -13,10 +14,8 @@
   "files": [
     "docs",
     "html/hterm.html",
-    "js/hterm_all.js",
-    "js/hterm_all.min.js",
-    "js/hterm_all.min.js.map",
-    "README.md"
+    "dist/hterm.js",
+    "dist/hterm.js.map"
   ],
   "bugs": {
     "url": "https://hterm.org/x/newbug",
@@ -24,15 +23,25 @@
   },
   "homepage": "https://chromium.googlesource.com/apps/libapps/+/HEAD/hterm",
   "scripts": {
-    "prepare": "./bin/mkdist -o js concat/hterm_all.concat && cd js && terser hterm_all.js --compress --mangle --output hterm_all.min.js --source-map url=hterm_all.min.js.map,includeSources",
+    "build": "cross-env NODE_ENV=production rollup -c -m",
+    "build:deps": "cross-env LIBAPPS_DEPS_ONLY= rollup -c",
+    "build:dev": "rollup -c",
+    "prepare": "npm run build",
+    "pretest": "npm run build:deps",
     "test": "./bin/load_tests"
   },
   "devDependencies": {
     "chai": "~4",
+    "cross-env": "~7",
     "eslint": "~8",
     "mocha": "~10",
     "mocha-headless-chrome": "~4",
+    "rollup": "~2",
+    "rollup-plugin-git-info": "~1",
+    "rollup-plugin-terser": "~7",
     "terser": "~5"
   },
-  "dependencies": {}
+  "dependencies": {
+    "libdot": ">=7"
+  }
 }

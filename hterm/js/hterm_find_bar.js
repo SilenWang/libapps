@@ -2,11 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
  * @fileoverview Find bar handling.
  */
+
+import * as hterm from '../index.js';
 
 /**
  * Manage the find bar.
@@ -14,7 +14,7 @@
  * @param {!hterm.Terminal} terminal
  * @constructor
  */
-hterm.FindBar = function(terminal) {
+export function FindBar(terminal) {
   /**
    * @private {!hterm.Terminal}
    * @const
@@ -187,25 +187,24 @@ hterm.FindBar = function(terminal) {
    * @private {boolean}
    */
   this.selectedResultKnown_ = true;
-};
+}
 
 /** @typedef {{findRow: ?Element, rowResult: !Array<!hterm.FindBar.Result>}} */
-hterm.FindBar.RowResult;
+FindBar.RowResult;
 
 /** @typedef {{index: number, highlighter: ?Element}} */
-hterm.FindBar.Result;
+FindBar.Result;
 
 /**
  * Add find bar to the terminal.
  *
  * @param {!Document} document
  */
-hterm.FindBar.prototype.decorate = function(document) {
+FindBar.prototype.decorate = function(document) {
   this.findBar_ = document.createElement('div');
   this.findBar_.id = 'hterm:find-bar';
   this.findBar_.setAttribute('aria-hidden', 'true');
-  this.findBar_.innerHTML = hterm.sanitizeHtml(
-      lib.resource.getText('hterm/html/find_bar'));
+  this.findBar_.innerHTML = hterm.sanitizeHtml(hterm.resources.html.find_bar);
 
   this.input_ = this.findBar_.querySelector('input');
   this.upArrowButton_ = this.findBar_.querySelector('#hterm\\:find-bar-up');
@@ -214,12 +213,12 @@ hterm.FindBar.prototype.decorate = function(document) {
   this.counterLabel_ = this.findBar_.querySelector('#hterm\\:find-bar-count');
 
   // Add aria-label and svg icons.
-  this.upArrowButton_.innerHTML = hterm.sanitizeHtml(
-      lib.resource.getText('hterm/images/keyboard_arrow_up'));
-  this.downArrowButton_.innerHTML = hterm.sanitizeHtml(
-      lib.resource.getText('hterm/images/keyboard_arrow_down'));
-  this.closeButton_.innerHTML = hterm.sanitizeHtml(
-      lib.resource.getText('hterm/images/close'));
+  this.upArrowButton_.src = hterm.sanitizeHtml(
+      hterm.resources.image.keyboard_arrow_up);
+  this.downArrowButton_.src = hterm.sanitizeHtml(
+      hterm.resources.image.keyboard_arrow_down);
+  this.closeButton_.src = hterm.sanitizeHtml(
+      hterm.resources.image.close);
 
   this.upArrowButton_.setAttribute('aria-label', hterm.msg('BUTTON_PREVIOUS'));
   this.downArrowButton_.setAttribute('aria-label', hterm.msg('BUTTON_NEXT'));
@@ -243,7 +242,7 @@ hterm.FindBar.prototype.decorate = function(document) {
   this.resultScreen_ = document.createElement('div');
   this.resultScreen_.id = 'hterm:find-result-screen';
   this.resultScreen_.innerHTML = hterm.sanitizeHtml(
-      lib.resource.getText('hterm/html/find_screen'));
+      hterm.resources.html.find_screen);
   this.resultScreen_.style.display = 'none';
   document.body.appendChild(this.resultScreen_);
 };
@@ -251,7 +250,7 @@ hterm.FindBar.prototype.decorate = function(document) {
 /**
  * Display find bar.
  */
-hterm.FindBar.prototype.display = function() {
+FindBar.prototype.display = function() {
   this.scrollPort_.subscribe('scroll', this.onScroll_);
 
   this.findBar_.classList.add('enabled');
@@ -267,7 +266,7 @@ hterm.FindBar.prototype.display = function() {
 /**
  * Close find bar.
  */
-hterm.FindBar.prototype.close = function() {
+FindBar.prototype.close = function() {
   // Clear all results of findbar.
   this.resultScreen_.style.display = 'none';
 
@@ -286,7 +285,7 @@ hterm.FindBar.prototype.close = function() {
 /**
  * Clears any pending find batch.
  */
-hterm.FindBar.prototype.stopSearch = function() {
+FindBar.prototype.stopSearch = function() {
   if (this.pendingFind_ !== null) {
     clearTimeout(this.pendingFind_);
     this.pendingFind_ = null;
@@ -297,7 +296,7 @@ hterm.FindBar.prototype.stopSearch = function() {
 /**
  * Enable batch-wise searching when search text changes.
  */
-hterm.FindBar.prototype.syncResults_ = function() {
+FindBar.prototype.syncResults_ = function() {
   this.batchRow_ = 0;
   this.batchNum_ = 0;
   this.results_ = {};
@@ -341,7 +340,7 @@ hterm.FindBar.prototype.syncResults_ = function() {
  * @param {boolean=} update True if row should be updated.
  * @return {boolean} True if there is a match.
  */
-hterm.FindBar.prototype.findInRow_ = function(rowNum, update = false) {
+FindBar.prototype.findInRow_ = function(rowNum, update = false) {
   if (!this.searchText_) {
     return false;
   }
@@ -388,7 +387,7 @@ hterm.FindBar.prototype.findInRow_ = function(rowNum, update = false) {
 /**
  * @param {!Event} event The event triggered on input in find bar.
  */
-hterm.FindBar.prototype.onInput_ = function(event) {
+FindBar.prototype.onInput_ = function(event) {
   this.searchText_ = event.target.value.toLowerCase();
 
   // If a batch is already pending, reset it.
@@ -399,21 +398,21 @@ hterm.FindBar.prototype.onInput_ = function(event) {
 /**
  * @param {!Event} event The event triggered on key press in find bar.
  */
-hterm.FindBar.prototype.onKeyPressed_ = function(event) {
+FindBar.prototype.onKeyPressed_ = function(event) {
   event.stopPropagation();
 };
 
 /**
  * @param {!Event} event The event triggered on text input in find bar.
  */
-hterm.FindBar.prototype.onInputText_ = function(event) {
+FindBar.prototype.onInputText_ = function(event) {
   event.stopPropagation();
 };
 
 /**
  * @param {!Event} event The event triggered on keydown in find bar.
  */
-hterm.FindBar.prototype.onKeyDown_ = function(event) {
+FindBar.prototype.onKeyDown_ = function(event) {
   if (event.metaKey || event.altKey) {
     event.stopPropagation();
     return;
@@ -451,7 +450,7 @@ hterm.FindBar.prototype.onKeyDown_ = function(event) {
  * @param {string=} color The color to set.  If not defined, we reset to the
  *     saved user preference.
  */
-hterm.FindBar.prototype.setFindResultColor = function(color) {
+FindBar.prototype.setFindResultColor = function(color) {
   if (color === undefined) {
     color = this.terminal_.getPrefs().getString('find-result-color');
   }
@@ -465,7 +464,7 @@ hterm.FindBar.prototype.setFindResultColor = function(color) {
  * @param {string=} color The color to set.  If not defined, we reset to the
  *     saved user preference.
  */
-hterm.FindBar.prototype.setFindResultSelectedColor =
+FindBar.prototype.setFindResultSelectedColor =
     function(color = undefined) {
   if (color === undefined) {
     color = this.terminal_.getPrefs().getString('find-result-selected-color');
@@ -482,14 +481,14 @@ hterm.FindBar.prototype.setFindResultSelectedColor =
  * @param {number} batchNum
  * @param {function()} callback
  */
-hterm.FindBar.prototype.setBatchCallbackForTest = function(batchNum, callback) {
+FindBar.prototype.setBatchCallbackForTest = function(batchNum, callback) {
   this.batchCallbacksForTest_[batchNum] = callback;
 };
 
 /**
  * Redraws the results of findbar on find result screen.
  */
-hterm.FindBar.prototype.redraw_ = function() {
+FindBar.prototype.redraw_ = function() {
   const topRowIndex = this.scrollPort_.getTopRowIndex();
   const bottomRowIndex = this.scrollPort_.getBottomRowIndex(topRowIndex);
 
@@ -516,7 +515,7 @@ hterm.FindBar.prototype.redraw_ = function() {
  * @param {number} rowNum
  * @return {!Element}
  */
-hterm.FindBar.prototype.fetchRowNode_ = function(rowNum) {
+FindBar.prototype.fetchRowNode_ = function(rowNum) {
   // Process row if batch hasn't yet got to it.
   if (rowNum >= this.batchRow_) {
     this.findInRow_(rowNum);
@@ -550,7 +549,7 @@ hterm.FindBar.prototype.fetchRowNode_ = function(rowNum) {
  * The sync will happen asynchronously, soon after the call stack winds down.
  * Multiple calls will be coalesced into a single sync.
  */
-hterm.FindBar.prototype.scheduleRedraw_ = function() {
+FindBar.prototype.scheduleRedraw_ = function() {
   if (this.pendingRedraw_) {
     return;
   }
@@ -565,7 +564,7 @@ hterm.FindBar.prototype.scheduleRedraw_ = function() {
  * @param {number} batchNum
  * @private
  */
-hterm.FindBar.prototype.runBatchCallbackForTest_ = function(batchNum) {
+FindBar.prototype.runBatchCallbackForTest_ = function(batchNum) {
   const callback = this.batchCallbacksForTest_[batchNum];
   if (callback) {
     callback();
@@ -576,7 +575,7 @@ hterm.FindBar.prototype.runBatchCallbackForTest_ = function(batchNum) {
 /**
  * Update the counterLabel for findbar.
  */
-hterm.FindBar.prototype.updateCounterLabel_ = function() {
+FindBar.prototype.updateCounterLabel_ = function() {
   // Reset the counterLabel if no results are present.
   if (this.resultCount_ === 0) {
     this.selectedRowNum_ = 0;
@@ -604,7 +603,7 @@ hterm.FindBar.prototype.updateCounterLabel_ = function() {
  * @param {number} value
  * @return {number}
  */
-hterm.FindBar.indexOf = function(arr, value) {
+FindBar.indexOf = function(arr, value) {
   let index = -1;
   let low = 0;
   let high = arr.length - 1;
@@ -629,7 +628,7 @@ hterm.FindBar.indexOf = function(arr, value) {
  *     direction
  * @return {boolean}
  */
-hterm.FindBar.prototype.canUseMatchingRowsIndex_ = function(step) {
+FindBar.prototype.canUseMatchingRowsIndex_ = function(step) {
   // We can use the matchingRowsIndex_ index to find next via binary search
   // if either all batches are done, or if selectedRowNum_ is within the index.
   const topRowIndex = this.scrollPort_.getTopRowIndex();
@@ -654,7 +653,7 @@ hterm.FindBar.prototype.canUseMatchingRowsIndex_ = function(step) {
  * @param {number} step 1 to find next in down direction, -1 to find next in up
  *     direction.
  */
-hterm.FindBar.prototype.selectNext_ = function(step) {
+FindBar.prototype.selectNext_ = function(step) {
   // Increment/decrement i by s modulo len.
   const circularStep = (i, s, len) => (i + s + len) % len;
   const stepOnce = (prev, next) => step > 0 ? prev : next;
@@ -670,7 +669,7 @@ hterm.FindBar.prototype.selectNext_ = function(step) {
     const current = this.selectedRowNum_;
 
     if (this.canUseMatchingRowsIndex_(step)) {
-      let i = hterm.FindBar.indexOf(index, current);
+      let i = FindBar.indexOf(index, current);
       if (!this.selectedResultKnown_ && step < 0) {
         i++;
       }
@@ -716,7 +715,7 @@ hterm.FindBar.prototype.selectNext_ = function(step) {
 /**
  * Select the next match.
  */
-hterm.FindBar.prototype.onNext_ = function() {
+FindBar.prototype.onNext_ = function() {
   if (!this.downArrowButton_.classList.contains('enabled')) {
     return;
   }
@@ -726,7 +725,7 @@ hterm.FindBar.prototype.onNext_ = function() {
 /**
  * Select the previous match.
  */
-hterm.FindBar.prototype.onPrevious_ = function() {
+FindBar.prototype.onPrevious_ = function() {
   if (!this.upArrowButton_.classList.contains('enabled')) {
     return;
   }
@@ -736,7 +735,7 @@ hterm.FindBar.prototype.onPrevious_ = function() {
 /**
  * Scroll the terminal up/down depending upon the row of selected result.
  */
-hterm.FindBar.prototype.scrollToResult_ = function() {
+FindBar.prototype.scrollToResult_ = function() {
   const topRowIndex = this.scrollPort_.getTopRowIndex();
   const bottomRowIndex = this.scrollPort_.getBottomRowIndex(topRowIndex);
 
@@ -749,7 +748,7 @@ hterm.FindBar.prototype.scrollToResult_ = function() {
 /**
  * Sets CSS to highlight selected result.
  */
-hterm.FindBar.prototype.highlightSelectedResult_ = function() {
+FindBar.prototype.highlightSelectedResult_ = function() {
   // Remove selected result.
   if (this.selectedResult_) {
     this.selectedResult_.classList.remove('selected');
@@ -774,7 +773,7 @@ hterm.FindBar.prototype.highlightSelectedResult_ = function() {
  *
  * @param {number} rowNum
  */
-hterm.FindBar.prototype.scheduleNotifyChanges = function(rowNum) {
+FindBar.prototype.scheduleNotifyChanges = function(rowNum) {
   if (!this.isVisible) {
     return;
   }
@@ -791,7 +790,7 @@ hterm.FindBar.prototype.scheduleNotifyChanges = function(rowNum) {
 /**
  * Change results of all changed rows.
  */
-hterm.FindBar.prototype.notifyChanges_ = function() {
+FindBar.prototype.notifyChanges_ = function() {
   this.changedRows_.forEach((rowNum) => {
     rowNum += this.scrollPort_.getTopRowIndex();
     const prev = this.results_[rowNum];
@@ -805,7 +804,7 @@ hterm.FindBar.prototype.notifyChanges_ = function() {
 
     // Update the index if the changed row needs to be added or removed.
     if (!!prev !== found) {
-      const i = hterm.FindBar.indexOf(this.matchingRowsIndex_, rowNum);
+      const i = FindBar.indexOf(this.matchingRowsIndex_, rowNum);
       if (found) {
         this.matchingRowsIndex_.splice(i + 1, 0, rowNum);
       } else {

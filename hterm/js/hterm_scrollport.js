@@ -2,8 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
  * The RowProvider should return rows rooted by the custom tag name 'x-row'.
  * This ensures that we can quickly assign the correct display height
@@ -11,22 +9,22 @@
  *
  * @interface
  */
-hterm.RowProvider = function() {};
+class RowProvider {
+  /**
+   * @abstract
+   * @return {number} The current number of rows.
+   */
+  getRowCount() {}
 
-/**
- * @abstract
- * @return {number} The current number of rows.
- */
-hterm.RowProvider.prototype.getRowCount = function() {};
-
-/**
- * Get specified row.
- *
- * @abstract
- * @param {number} index The index of the row.
- * @return {!Element}
- */
-hterm.RowProvider.prototype.getRowNode = function(index) {};
+  /**
+   * Get specified row.
+   *
+   * @abstract
+   * @param {number} index The index of the row.
+   * @return {!Element}
+   */
+  getRowNode(index) {}
+}
 
 /**
  * A 'viewport' view of fixed-height rows with support for selection and
@@ -50,7 +48,7 @@ hterm.RowProvider.prototype.getRowNode = function(index) {};
  * @constructor
  * @extends {hterm.PubSub}
  */
-hterm.ScrollPort = function(rowProvider) {
+export function ScrollPort(rowProvider) {
   hterm.PubSub.addBehavior(this);
 
   this.rowProvider_ = rowProvider;
@@ -137,7 +135,7 @@ hterm.ScrollPort = function(rowProvider) {
   this.ariaHiddenSelectionRows_ = [];
 
   this.DEBUG_ = false;
-};
+}
 
 /**
  * Default width for scrollbar used when the system such as CrOS pretends that
@@ -145,7 +143,7 @@ hterm.ScrollPort = function(rowProvider) {
  *
  * @const {number}
  */
-hterm.ScrollPort.DEFAULT_SCROLLBAR_WIDTH = 12;
+ScrollPort.DEFAULT_SCROLLBAR_WIDTH = 12;
 
 /**
  * Proxy for the native selection object which understands how to walk up the
@@ -154,7 +152,7 @@ hterm.ScrollPort.DEFAULT_SCROLLBAR_WIDTH = 12;
  * @param {!hterm.ScrollPort} scrollPort The parent hterm.ScrollPort instance.
  * @constructor
  */
-hterm.ScrollPort.Selection = function(scrollPort) {
+ScrollPort.Selection = function(scrollPort) {
   this.scrollPort_ = scrollPort;
 
   /**
@@ -275,7 +273,7 @@ hterm.ScrollPort.Selection = function(scrollPort) {
  * @param {!Array<!Node>} childAry
  * @return {?Node} Returns null if none of the children are found.
  */
-hterm.ScrollPort.Selection.prototype.findFirstChild = function(
+ScrollPort.Selection.prototype.findFirstChild = function(
     parent, childAry) {
   let node = parent.firstChild;
 
@@ -305,7 +303,7 @@ hterm.ScrollPort.Selection.prototype.findFirstChild = function(
  * @param {!MouseEvent} e
  * @private
  */
-hterm.ScrollPort.Selection.prototype.autoScrollOnMouseMove_ = function(e) {
+ScrollPort.Selection.prototype.autoScrollOnMouseMove_ = function(e) {
   // If mouse is in top half of screen, then direction is up, else down.
   const screenHeight = this.scrollPort_.lastScreenHeight_;
   this.autoScrollDirection_ = (e.pageY * 2) < screenHeight ? -1 : 1;
@@ -328,7 +326,7 @@ hterm.ScrollPort.Selection.prototype.autoScrollOnMouseMove_ = function(e) {
  *
  * @param {boolean} enabled
  */
-hterm.ScrollPort.Selection.prototype.setAutoScrollEnabled = function(enabled) {
+ScrollPort.Selection.prototype.setAutoScrollEnabled = function(enabled) {
   this.autoScrollEnabled_ = enabled;
   const doc = this.scrollPort_.getDocument();
   if (enabled) {
@@ -344,7 +342,7 @@ hterm.ScrollPort.Selection.prototype.setAutoScrollEnabled = function(enabled) {
  *
  * @private
  */
-hterm.ScrollPort.Selection.prototype.autoScroll_ = function() {
+ScrollPort.Selection.prototype.autoScroll_ = function() {
   this.autoScrollDelta_ *= 1.2;
   const delta = Math.floor(this.autoScrollDelta_) * this.autoScrollDirection_;
   this.scrollPort_.scrollRowToTop(this.scrollPort_.getTopRowIndex() + delta);
@@ -355,7 +353,7 @@ hterm.ScrollPort.Selection.prototype.autoScroll_ = function() {
  *
  * @private
  */
-hterm.ScrollPort.Selection.prototype.startAutoScroll_ = function() {
+ScrollPort.Selection.prototype.startAutoScroll_ = function() {
   if (this.autoScrollEnabled_ && this.autoScrollInterval_ === null) {
     this.autoScrollInterval_ = setInterval(this.autoScroll_.bind(this), 200);
   }
@@ -366,7 +364,7 @@ hterm.ScrollPort.Selection.prototype.startAutoScroll_ = function() {
  *
  * @private
  */
-hterm.ScrollPort.Selection.prototype.stopAutoScroll_ = function() {
+ScrollPort.Selection.prototype.stopAutoScroll_ = function() {
   clearInterval(this.autoScrollInterval_);
   this.autoScrollInterval_ = null;
   this.autoScrollDelta_ = 1;
@@ -378,7 +376,7 @@ hterm.ScrollPort.Selection.prototype.stopAutoScroll_ = function() {
  * This is a one-way synchronization, the DOM selection is copied to this
  * object, not the other way around.
  */
-hterm.ScrollPort.Selection.prototype.sync = function() {
+ScrollPort.Selection.prototype.sync = function() {
   // The dom selection object has no way to tell which nodes come first in
   // the document, so we have to figure that out.
   //
@@ -526,7 +524,7 @@ hterm.ScrollPort.Selection.prototype.sync = function() {
  * @param {!Element} div
  * @param {function()=} callback
  */
-hterm.ScrollPort.prototype.decorate = function(div, callback) {
+ScrollPort.prototype.decorate = function(div, callback) {
   this.div_ = div;
 
   this.iframe_ = div.ownerDocument.createElement('iframe');
@@ -561,7 +559,7 @@ hterm.ScrollPort.prototype.decorate = function(div, callback) {
  *
  * @private
  */
-hterm.ScrollPort.prototype.paintIframeContents_ = function() {
+ScrollPort.prototype.paintIframeContents_ = function() {
   this.iframe_.contentWindow.addEventListener('resize',
                                               this.onResize_.bind(this));
 
@@ -841,7 +839,7 @@ hterm.ScrollPort.prototype.paintIframeContents_ = function() {
  * @param {!hterm.AccessibilityReader} accessibilityReader for announcing page
  *     scroll updates.
  */
-hterm.ScrollPort.prototype.setAccessibilityReader =
+ScrollPort.prototype.setAccessibilityReader =
     function(accessibilityReader) {
   this.accessibilityReader_ = accessibilityReader;
 };
@@ -850,7 +848,7 @@ hterm.ScrollPort.prototype.setAccessibilityReader =
  * Scroll the terminal one page up (minus one line) relative to the current
  * position.
  */
-hterm.ScrollPort.prototype.scrollPageUp = function() {
+ScrollPort.prototype.scrollPageUp = function() {
   if (this.getTopRowIndex() == 0) {
     return;
   }
@@ -865,7 +863,7 @@ hterm.ScrollPort.prototype.scrollPageUp = function() {
  * Scroll the terminal one page down (minus one line) relative to the current
  * position.
  */
-hterm.ScrollPort.prototype.scrollPageDown = function() {
+ScrollPort.prototype.scrollPageDown = function() {
   if (this.isScrolledEnd) {
     return;
   }
@@ -884,7 +882,7 @@ hterm.ScrollPort.prototype.scrollPageDown = function() {
  * @param {string=} smoothing Optional value for '-webkit-font-smoothing'.
  *     Defaults to an empty string if not specified.
  */
-hterm.ScrollPort.prototype.setFontFamily = function(
+ScrollPort.prototype.setFontFamily = function(
     fontFamily, smoothing = '') {
   this.screen_.style.fontFamily = fontFamily;
   this.screen_.style.webkitFontSmoothing = smoothing;
@@ -893,7 +891,7 @@ hterm.ScrollPort.prototype.setFontFamily = function(
 };
 
 /** @return {string} */
-hterm.ScrollPort.prototype.getFontFamily = function() {
+ScrollPort.prototype.getFontFamily = function() {
   return this.screen_.style.fontFamily;
 };
 
@@ -905,7 +903,7 @@ hterm.ScrollPort.prototype.getFontFamily = function() {
  *
  * @param {?string} url
  */
-hterm.ScrollPort.prototype.setUserCssUrl = function(url) {
+ScrollPort.prototype.setUserCssUrl = function(url) {
   if (url) {
     this.userCssLink_.setAttribute('href', url);
 
@@ -918,12 +916,12 @@ hterm.ScrollPort.prototype.setUserCssUrl = function(url) {
 };
 
 /** @param {string} text */
-hterm.ScrollPort.prototype.setUserCssText = function(text) {
+ScrollPort.prototype.setUserCssText = function(text) {
   this.userCssText_.textContent = text;
 };
 
 /** Focus. */
-hterm.ScrollPort.prototype.focus = function() {
+ScrollPort.prototype.focus = function() {
   this.iframe_.focus();
   this.screen_.focus();
   this.publish('focus');
@@ -932,44 +930,44 @@ hterm.ScrollPort.prototype.focus = function() {
 /**
  * Unfocus the scrollport.
  */
-hterm.ScrollPort.prototype.blur = function() {
+ScrollPort.prototype.blur = function() {
   this.screen_.blur();
 };
 
 /** @param {string} image */
-hterm.ScrollPort.prototype.setBackgroundImage = function(image) {
+ScrollPort.prototype.setBackgroundImage = function(image) {
   this.screen_.style.backgroundImage = image;
 };
 
 /** @param {string} size */
-hterm.ScrollPort.prototype.setBackgroundSize = function(size) {
+ScrollPort.prototype.setBackgroundSize = function(size) {
   this.screen_.style.backgroundSize = size;
 };
 
 /** @param {string} position */
-hterm.ScrollPort.prototype.setBackgroundPosition = function(position) {
+ScrollPort.prototype.setBackgroundPosition = function(position) {
   this.screen_.style.backgroundPosition = position;
 };
 
 /** @param {number} size */
-hterm.ScrollPort.prototype.setScreenPaddingSize = function(size) {
+ScrollPort.prototype.setScreenPaddingSize = function(size) {
   this.screenPaddingSize = size;
   this.resize();
 };
 
 /** @param {number} size */
-hterm.ScrollPort.prototype.setLineHeightPaddingSize = function(size) {
+ScrollPort.prototype.setLineHeightPaddingSize = function(size) {
   this.lineHeightPaddingSize = size;
   this.syncCharacterSize();
 };
 
 /** @param {boolean} ctrlVPaste */
-hterm.ScrollPort.prototype.setCtrlVPaste = function(ctrlVPaste) {
+ScrollPort.prototype.setCtrlVPaste = function(ctrlVPaste) {
   this.ctrlVPaste = ctrlVPaste;
 };
 
 /** @param {boolean} pasteOnDrop */
-hterm.ScrollPort.prototype.setPasteOnDrop = function(pasteOnDrop) {
+ScrollPort.prototype.setPasteOnDrop = function(pasteOnDrop) {
   this.pasteOnDrop = pasteOnDrop;
 };
 
@@ -980,7 +978,7 @@ hterm.ScrollPort.prototype.setPasteOnDrop = function(pasteOnDrop) {
  *
  * @return {{height: number, width: number}}
  */
-hterm.ScrollPort.prototype.getScreenSize = function() {
+ScrollPort.prototype.getScreenSize = function() {
   const size = this.screen_.getBoundingClientRect();
   const rightPadding = Math.max(
       this.screenPaddingSize, this.currentScrollbarWidthPx);
@@ -997,7 +995,7 @@ hterm.ScrollPort.prototype.getScreenSize = function() {
  *
  * @return {number}
  */
-hterm.ScrollPort.prototype.getScreenWidth = function() {
+ScrollPort.prototype.getScreenWidth = function() {
   return this.getScreenSize().width;
 };
 
@@ -1006,7 +1004,7 @@ hterm.ScrollPort.prototype.getScreenWidth = function() {
  *
  * @return {number}
  */
-hterm.ScrollPort.prototype.getScreenHeight = function() {
+ScrollPort.prototype.getScreenHeight = function() {
   return this.getScreenSize().height;
 };
 
@@ -1015,7 +1013,7 @@ hterm.ScrollPort.prototype.getScreenHeight = function() {
  *
  * @return {number}
  */
-hterm.ScrollPort.prototype.getScrollbarX = function() {
+ScrollPort.prototype.getScrollbarX = function() {
   return this.screen_.getBoundingClientRect().width -
          this.currentScrollbarWidthPx;
 };
@@ -1025,7 +1023,7 @@ hterm.ScrollPort.prototype.getScrollbarX = function() {
  *
  * @return {!Document}
  */
-hterm.ScrollPort.prototype.getDocument = function() {
+ScrollPort.prototype.getDocument = function() {
   return this.document_;
 };
 
@@ -1034,14 +1032,14 @@ hterm.ScrollPort.prototype.getDocument = function() {
  *
  * @return {?Element}
  */
-hterm.ScrollPort.prototype.getScreenNode = function() {
+ScrollPort.prototype.getScreenNode = function() {
   return this.screen_;
 };
 
 /**
  * Clear out any cached rowNodes.
  */
-hterm.ScrollPort.prototype.resetCache = function() {
+ScrollPort.prototype.resetCache = function() {
   this.currentRowNodeCache_ = null;
   this.previousRowNodeCache_ = {};
 };
@@ -1054,7 +1052,7 @@ hterm.ScrollPort.prototype.resetCache = function() {
  * @param {!hterm.RowProvider} rowProvider An object capable of providing the
  *     rows in this hterm.ScrollPort.
  */
-hterm.ScrollPort.prototype.setRowProvider = function(rowProvider) {
+ScrollPort.prototype.setRowProvider = function(rowProvider) {
   this.resetCache();
   this.rowProvider_ = rowProvider;
   this.scheduleRedraw();
@@ -1073,7 +1071,7 @@ hterm.ScrollPort.prototype.setRowProvider = function(rowProvider) {
  * in cases where the scrollport has been scrolled, or when the row count has
  * changed.
  */
-hterm.ScrollPort.prototype.invalidate = function() {
+ScrollPort.prototype.invalidate = function() {
   let node = this.topFold_.nextSibling;
   while (node != this.bottomFold_) {
     const nextSibling = node.nextSibling;
@@ -1091,7 +1089,7 @@ hterm.ScrollPort.prototype.invalidate = function() {
 /**
  * Schedule invalidate.
  */
-hterm.ScrollPort.prototype.scheduleInvalidate = function() {
+ScrollPort.prototype.scheduleInvalidate = function() {
   if (this.timeouts_.invalidate) {
     return;
   }
@@ -1107,7 +1105,7 @@ hterm.ScrollPort.prototype.scheduleInvalidate = function() {
  *
  * @param {number} px
  */
-hterm.ScrollPort.prototype.setFontSize = function(px) {
+ScrollPort.prototype.setFontSize = function(px) {
   this.screen_.style.fontSize = px + 'px';
   this.syncCharacterSize();
 };
@@ -1117,7 +1115,7 @@ hterm.ScrollPort.prototype.setFontSize = function(px) {
  *
  * @return {number}
  */
-hterm.ScrollPort.prototype.getFontSize = function() {
+ScrollPort.prototype.getFontSize = function() {
   return parseInt(this.screen_.style.fontSize, 10);
 };
 
@@ -1128,7 +1126,7 @@ hterm.ScrollPort.prototype.getFontSize = function() {
  *     omitted.
  * @return {!hterm.Size} A new hterm.Size object.
  */
-hterm.ScrollPort.prototype.measureCharacterSize = function(weight = '') {
+ScrollPort.prototype.measureCharacterSize = function(weight = '') {
   let ruler = this.ruler_;
   if (!ruler) {
     ruler = this.ruler_ = this.document_.createElement('canvas');
@@ -1151,7 +1149,7 @@ hterm.ScrollPort.prototype.measureCharacterSize = function(weight = '') {
  * This will re-measure the current character size and adjust the height
  * of an x-row to match.
  */
-hterm.ScrollPort.prototype.syncCharacterSize = function() {
+ScrollPort.prototype.syncCharacterSize = function() {
   this.characterSize = this.measureCharacterSize();
 
   this.resize();
@@ -1161,7 +1159,7 @@ hterm.ScrollPort.prototype.syncCharacterSize = function() {
  * Reset dimensions and visible row count to account for a change in the
  * dimensions of the 'x-screen'.
  */
-hterm.ScrollPort.prototype.resize = function() {
+ScrollPort.prototype.resize = function() {
   this.syncScrollbarWidth_();
   this.syncScrollHeight();
   this.syncRowNodesDimensions_();
@@ -1174,7 +1172,7 @@ hterm.ScrollPort.prototype.resize = function() {
 /**
  * Announce text content on the current screen for the screen reader.
  */
-hterm.ScrollPort.prototype.assertiveAnnounce_ = function() {
+ScrollPort.prototype.assertiveAnnounce_ = function() {
   if (!this.accessibilityReader_) {
     return;
   }
@@ -1201,7 +1199,7 @@ hterm.ScrollPort.prototype.assertiveAnnounce_ = function() {
 /**
  * Set the position and size of the row nodes element.
  */
-hterm.ScrollPort.prototype.syncRowNodesDimensions_ = function() {
+ScrollPort.prototype.syncRowNodesDimensions_ = function() {
   const screenSize = this.getScreenSize();
 
   this.lastScreenWidth_ = screenSize.width;
@@ -1246,7 +1244,7 @@ hterm.ScrollPort.prototype.syncRowNodesDimensions_ = function() {
  *
  * @private
  */
-hterm.ScrollPort.prototype.syncScrollbarWidth_ = function() {
+ScrollPort.prototype.syncScrollbarWidth_ = function() {
   const width = this.screen_.getBoundingClientRect().width -
                 this.screen_.clientWidth;
   if (width > 0) {
@@ -1257,7 +1255,7 @@ hterm.ScrollPort.prototype.syncScrollbarWidth_ = function() {
 /**
  * Resize the scroll area to appear as though it contains every row.
  */
-hterm.ScrollPort.prototype.syncScrollHeight = function() {
+ScrollPort.prototype.syncScrollHeight = function() {
   this.lastRowCount_ = this.rowProvider_.getRowCount();
   this.scrollArea_.style.height = (this.characterSize.height *
                                    this.lastRowCount_ +
@@ -1273,7 +1271,7 @@ hterm.ScrollPort.prototype.syncScrollHeight = function() {
  * If this method is called multiple times before the redraw has a chance to
  * run only one redraw occurs.
  */
-hterm.ScrollPort.prototype.scheduleRedraw = function() {
+ScrollPort.prototype.scheduleRedraw = function() {
   if (this.timeouts_.redraw) {
     return;
   }
@@ -1290,7 +1288,7 @@ hterm.ScrollPort.prototype.scheduleRedraw = function() {
  * If the viewport is at the top or bottom row of output, these buttons will
  * be made transparent and clicking them shouldn't scroll any further.
  */
-hterm.ScrollPort.prototype.updateScrollButtonState_ = function() {
+ScrollPort.prototype.updateScrollButtonState_ = function() {
   const setButton = (button, disabled) => {
     button.setAttribute('aria-disabled', disabled ? 'true' : 'false');
     button.style.opacity = disabled ? 0.5 : 1;
@@ -1309,7 +1307,7 @@ hterm.ScrollPort.prototype.updateScrollButtonState_ = function() {
  * We even stash the selection start/end outside of the visible area if
  * they are not supposed to be visible in the hterm.ScrollPort.
  */
-hterm.ScrollPort.prototype.redraw_ = function() {
+ScrollPort.prototype.redraw_ = function() {
   this.resetSelectBags_();
   this.selection.sync();
 
@@ -1351,7 +1349,7 @@ hterm.ScrollPort.prototype.redraw_ = function() {
  *
  * @param {number} topRowIndex
  */
-hterm.ScrollPort.prototype.drawTopFold_ = function(topRowIndex) {
+ScrollPort.prototype.drawTopFold_ = function(topRowIndex) {
   if (!this.selection.startRow ||
       this.selection.startRow.rowIndex >= topRowIndex) {
     // Selection is entirely below the top fold, just make sure the fold is
@@ -1404,7 +1402,7 @@ hterm.ScrollPort.prototype.drawTopFold_ = function(topRowIndex) {
  *
  * @param {number} bottomRowIndex
  */
-hterm.ScrollPort.prototype.drawBottomFold_ = function(bottomRowIndex) {
+ScrollPort.prototype.drawBottomFold_ = function(bottomRowIndex) {
   if (!this.selection.endRow ||
       this.selection.endRow.rowIndex <= bottomRowIndex) {
     // Selection is entirely above the bottom fold, just make sure the fold is
@@ -1459,8 +1457,7 @@ hterm.ScrollPort.prototype.drawBottomFold_ = function(bottomRowIndex) {
  * @param {number} topRowIndex
  * @param {number} bottomRowIndex
  */
-hterm.ScrollPort.prototype.drawVisibleRows_ = function(
-    topRowIndex, bottomRowIndex) {
+ScrollPort.prototype.drawVisibleRows_ = function(topRowIndex, bottomRowIndex) {
   // Keep removing nodes, starting with currentNode, until we encounter
   // targetNode.  Throws on failure.
   const removeUntilNode = (currentNode, targetNode) => {
@@ -1574,7 +1571,7 @@ hterm.ScrollPort.prototype.drawVisibleRows_ = function(
  * @param {number} topRowIndex Index of top row on screen.
  * @param {number} bottomRowIndex Index of bottom row on screen.
  */
-hterm.ScrollPort.prototype.ariaHideOffscreenSelectionRows_ = function(
+ScrollPort.prototype.ariaHideOffscreenSelectionRows_ = function(
     topRowIndex, bottomRowIndex) {
   // Reset previously hidden selection rows.
   const hiddenRows = this.ariaHiddenSelectionRows_;
@@ -1600,7 +1597,7 @@ hterm.ScrollPort.prototype.ariaHideOffscreenSelectionRows_ = function(
  * when that text is otherwise off screen.  They are filled out in the
  * onCopy_ event.
  */
-hterm.ScrollPort.prototype.resetSelectBags_ = function() {
+ScrollPort.prototype.resetSelectBags_ = function() {
   if (this.topSelectBag_.parentNode) {
     this.topSelectBag_.textContent = '';
     this.topSelectBag_.remove();
@@ -1619,7 +1616,7 @@ hterm.ScrollPort.prototype.resetSelectBags_ = function() {
  *
  * @param {!Node} rowNode
  */
-hterm.ScrollPort.prototype.cacheRowNode_ = function(rowNode) {
+ScrollPort.prototype.cacheRowNode_ = function(rowNode) {
   this.currentRowNodeCache_[rowNode.rowIndex] = rowNode;
 };
 
@@ -1634,7 +1631,7 @@ hterm.ScrollPort.prototype.cacheRowNode_ = function(rowNode) {
  * @param {number} rowIndex
  * @return {!Node}
  */
-hterm.ScrollPort.prototype.fetchRowNode_ = function(rowIndex) {
+ScrollPort.prototype.fetchRowNode_ = function(rowIndex) {
   let node;
 
   if (this.previousRowNodeCache_ && rowIndex in this.previousRowNodeCache_) {
@@ -1653,7 +1650,7 @@ hterm.ScrollPort.prototype.fetchRowNode_ = function(rowIndex) {
 /**
  * Select all rows in the terminal including scrollback.
  */
-hterm.ScrollPort.prototype.selectAll = function() {
+ScrollPort.prototype.selectAll = function() {
   let firstRow;
 
   if (this.topFold_.nextSibling.rowIndex != 0) {
@@ -1699,7 +1696,7 @@ hterm.ScrollPort.prototype.selectAll = function() {
  *
  * @return {number}
  */
-hterm.ScrollPort.prototype.getScrollMax_ = function() {
+ScrollPort.prototype.getScrollMax_ = function() {
   return this.scrollArea_.getBoundingClientRect().height +
          this.visibleRowTopMargin + this.visibleRowBottomMargin -
          this.screen_.getBoundingClientRect().height;
@@ -1710,7 +1707,7 @@ hterm.ScrollPort.prototype.getScrollMax_ = function() {
  *
  * @param {number} rowIndex Index of the target row.
  */
-hterm.ScrollPort.prototype.scrollRowToTop = function(rowIndex) {
+ScrollPort.prototype.scrollRowToTop = function(rowIndex) {
   // Other scrollRowTo* functions and scrollLineUp could pass rowIndex < 0.
   if (rowIndex < 0) {
     rowIndex = 0;
@@ -1742,7 +1739,7 @@ hterm.ScrollPort.prototype.scrollRowToTop = function(rowIndex) {
  *
  * @param {number} rowIndex Index of the target row.
  */
-hterm.ScrollPort.prototype.scrollRowToBottom = function(rowIndex) {
+ScrollPort.prototype.scrollRowToBottom = function(rowIndex) {
   this.scrollRowToTop(rowIndex - this.visibleRowCount);
 };
 
@@ -1751,7 +1748,7 @@ hterm.ScrollPort.prototype.scrollRowToBottom = function(rowIndex) {
  *
  * @param {number} rowIndex Index of the target row.
  */
-hterm.ScrollPort.prototype.scrollRowToMiddle = function(rowIndex) {
+ScrollPort.prototype.scrollRowToMiddle = function(rowIndex) {
   this.scrollRowToTop(rowIndex - Math.floor(this.visibleRowCount / 2));
 };
 
@@ -1763,7 +1760,7 @@ hterm.ScrollPort.prototype.scrollRowToMiddle = function(rowIndex) {
  *
  * @return {number}
  */
-hterm.ScrollPort.prototype.getTopRowIndex = function() {
+ScrollPort.prototype.getTopRowIndex = function() {
   return Math.round(this.screen_.scrollTop / this.characterSize.height);
 };
 
@@ -1776,7 +1773,7 @@ hterm.ScrollPort.prototype.getTopRowIndex = function() {
  * @param {number} topRowIndex
  * @return {number}
  */
-hterm.ScrollPort.prototype.getBottomRowIndex = function(topRowIndex) {
+ScrollPort.prototype.getBottomRowIndex = function(topRowIndex) {
   return topRowIndex + this.visibleRowCount - 1;
 };
 
@@ -1788,7 +1785,7 @@ hterm.ScrollPort.prototype.getBottomRowIndex = function(topRowIndex) {
  *
  * @param {!Event} e
  */
-hterm.ScrollPort.prototype.onScroll_ = function(e) {
+ScrollPort.prototype.onScroll_ = function(e) {
   const screenSize = this.getScreenSize();
   if (screenSize.width != this.lastScreenWidth_ ||
       screenSize.height != this.lastScreenHeight_) {
@@ -1813,7 +1810,7 @@ hterm.ScrollPort.prototype.onScroll_ = function(e) {
  *
  * @param {!WheelEvent} e
  */
-hterm.ScrollPort.prototype.onScrollWheel = function(e) {};
+ScrollPort.prototype.onScrollWheel = function(e) {};
 
 /**
  * Handler for scroll-wheel events.
@@ -1825,7 +1822,7 @@ hterm.ScrollPort.prototype.onScrollWheel = function(e) {};
  *
  * @param {!WheelEvent} e
  */
-hterm.ScrollPort.prototype.onScrollWheel_ = function(e) {
+ScrollPort.prototype.onScrollWheel_ = function(e) {
   this.onScrollWheel(e);
 
   if (e.defaultPrevented) {
@@ -1869,7 +1866,7 @@ hterm.ScrollPort.prototype.onScrollWheel_ = function(e) {
  * @param {!WheelEvent} e The mouse wheel event to process.
  * @return {{x:number, y:number}} The x & y of how far (in pixels) to scroll.
  */
-hterm.ScrollPort.prototype.scrollWheelDelta = function(e) {
+ScrollPort.prototype.scrollWheelDelta = function(e) {
   const delta = {x: 0, y: 0};
 
   switch (e.deltaMode) {
@@ -1905,14 +1902,14 @@ hterm.ScrollPort.prototype.scrollWheelDelta = function(e) {
  *
  * @param {!TouchEvent} e
  */
-hterm.ScrollPort.prototype.onTouch = function(e) {};
+ScrollPort.prototype.onTouch = function(e) {};
 
 /**
  * Handler for touch events.
  *
  * @param {!TouchEvent} e
  */
-hterm.ScrollPort.prototype.onTouch_ = function(e) {
+ScrollPort.prototype.onTouch_ = function(e) {
   this.onTouch(e);
 
   if (e.defaultPrevented) {
@@ -2002,7 +1999,7 @@ hterm.ScrollPort.prototype.onTouch_ = function(e) {
  *
  * @param {!FocusEvent} e
  */
-hterm.ScrollPort.prototype.onResize_ = function(e) {
+ScrollPort.prototype.onResize_ = function(e) {
   // Re-measure, since onResize also happens for browser zoom changes.
   this.syncCharacterSize();
 };
@@ -2015,7 +2012,7 @@ hterm.ScrollPort.prototype.onResize_ = function(e) {
  *
  * @param {!ClipboardEvent} e
  */
-hterm.ScrollPort.prototype.onCopy = function(e) { };
+ScrollPort.prototype.onCopy = function(e) { };
 
 /**
  * Handler for copy-to-clipboard events.
@@ -2027,7 +2024,7 @@ hterm.ScrollPort.prototype.onCopy = function(e) { };
  *
  * @param {!ClipboardEvent} e
  */
-hterm.ScrollPort.prototype.onCopy_ = function(e) {
+ScrollPort.prototype.onCopy_ = function(e) {
   this.onCopy(e);
 
   if (e.defaultPrevented) {
@@ -2088,7 +2085,7 @@ hterm.ScrollPort.prototype.onCopy_ = function(e) {
  *
  * @param {!KeyboardEvent} e
  */
-hterm.ScrollPort.prototype.onBodyKeyDown_ = function(e) {
+ScrollPort.prototype.onBodyKeyDown_ = function(e) {
   if (!this.ctrlVPaste) {
     return;
   }
@@ -2105,7 +2102,7 @@ hterm.ScrollPort.prototype.onBodyKeyDown_ = function(e) {
  *
  * @param {!ClipboardEvent} e
  */
-hterm.ScrollPort.prototype.onPaste_ = function(e) {
+ScrollPort.prototype.onPaste_ = function(e) {
   this.pasteTarget_.focus();
 
   setTimeout(() => {
@@ -2121,7 +2118,7 @@ hterm.ScrollPort.prototype.onPaste_ = function(e) {
  *
  * @param {!Event} e
  */
-hterm.ScrollPort.prototype.handlePasteTargetTextInput_ = function(e) {
+ScrollPort.prototype.handlePasteTargetTextInput_ = function(e) {
   e.stopPropagation();
 };
 
@@ -2135,7 +2132,7 @@ hterm.ScrollPort.prototype.handlePasteTargetTextInput_ = function(e) {
  *
  * @param {!DragEvent} e The drag event that fired us.
  */
-hterm.ScrollPort.prototype.onDragAndDrop_ = function(e) {
+ScrollPort.prototype.onDragAndDrop_ = function(e) {
   if (!this.pasteOnDrop) {
     return;
   }
@@ -2175,7 +2172,7 @@ hterm.ScrollPort.prototype.onDragAndDrop_ = function(e) {
  *
  * @param {boolean} state
  */
-hterm.ScrollPort.prototype.setScrollbarVisible = function(state) {
+ScrollPort.prototype.setScrollbarVisible = function(state) {
   if (state) {
     this.screen_.style.overflowY = 'scroll';
     this.currentScrollbarWidthPx = hterm.ScrollPort.DEFAULT_SCROLLBAR_WIDTH;
@@ -2192,6 +2189,6 @@ hterm.ScrollPort.prototype.setScrollbarVisible = function(state) {
  *
  * @param {number} multiplier
  */
-hterm.ScrollPort.prototype.setScrollWheelMoveMultipler = function(multiplier) {
+ScrollPort.prototype.setScrollWheelMoveMultipler = function(multiplier) {
   this.scrollWheelMultiplier_ = multiplier;
 };

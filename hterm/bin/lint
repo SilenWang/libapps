@@ -16,6 +16,7 @@ JS_DIR = hterm.DIR / "js"
 
 # Path to generated deps file that hterm uses for libdot/etc...
 LIBDOT_DEPS_FILE = libdot.DIR / "dist" / "deps.js"
+DEPS_FILE = hterm.DIR / "dist" / "hterm_deps.js"
 
 
 def _get_default_paths(basedir):
@@ -39,8 +40,10 @@ def _get_default_paths(basedir):
 
 def mkdeps(_opts):
     """Build the deps we might use when linting."""
-    if not os.path.exists(LIBDOT_DEPS_FILE):
-        libdot.run([os.path.join(hterm.BIN_DIR, "mkdist")])
+    if not LIBDOT_DEPS_FILE.exists():
+        libdot.npm.run(["run", "build:deps"], cwd=libdot.DIR)
+    if not DEPS_FILE.exists():
+        libdot.npm.run(["run", "build:deps"], cwd=hterm.DIR)
 
 
 def main(argv):
@@ -59,6 +62,7 @@ def main(argv):
             "--jscomp_off=strictMissingProperties",
         ]
         + [os.path.relpath(x) for x in libdot_files]
+        + [DEPS_FILE]
     )
     return libdot.lint.main(
         argv,

@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import * as hterm from '../index.js';
 
 /**
  * Constructor for the VT escape sequence interpreter.
@@ -18,7 +18,7 @@
  * @param {!hterm.Terminal} terminal Terminal to use with the interpreter.
  * @constructor
  */
-hterm.VT = function(terminal) {
+export function VT(terminal) {
   /**
    * The display terminal object associated with this virtual terminal.
    */
@@ -34,7 +34,7 @@ hterm.VT = function(terminal) {
   // Parse state left over from the last parse.  You should use the parseState
   // instance passed into your parse routine, rather than reading
   // this.parseState_ directly.
-  this.parseState_ = new hterm.VT.ParseState(this.parseUnknown_);
+  this.parseState_ = new ParseState(this.parseUnknown_);
 
   // Any "leading modifiers" for the escape sequence, such as '?', ' ', or the
   // other modifiers handled in this.parseCSI_.
@@ -137,48 +137,48 @@ hterm.VT = function(terminal) {
   // control character.
   this.cc1Pattern_ = null;
   this.updateEncodingState_();
-};
+}
 
 /**
  * No mouse events.
  */
-hterm.VT.prototype.MOUSE_REPORT_DISABLED = 0;
+VT.prototype.MOUSE_REPORT_DISABLED = 0;
 
 /**
  * DECSET mode 9.
  *
  * Report mouse down events only.
  */
-hterm.VT.prototype.MOUSE_REPORT_PRESS = 1;
+VT.prototype.MOUSE_REPORT_PRESS = 1;
 
 /**
  * DECSET mode 1000.
  *
  * Report mouse down/up events only.
  */
-hterm.VT.prototype.MOUSE_REPORT_CLICK = 2;
+VT.prototype.MOUSE_REPORT_CLICK = 2;
 
 /**
  * DECSET mode 1002.
  *
  * Report mouse down/up and movement while a button is down.
  */
-hterm.VT.prototype.MOUSE_REPORT_DRAG = 3;
+VT.prototype.MOUSE_REPORT_DRAG = 3;
 
 /**
  * DEC mode for X10 coorindates (the default).
  */
-hterm.VT.prototype.MOUSE_COORDINATES_X10 = 0;
+VT.prototype.MOUSE_COORDINATES_X10 = 0;
 
 /**
  * DEC mode 1005 for UTF-8 coorindates.
  */
-hterm.VT.prototype.MOUSE_COORDINATES_UTF8 = 1;
+VT.prototype.MOUSE_COORDINATES_UTF8 = 1;
 
 /**
  * DEC mode 1006 for SGR coorindates.
  */
-hterm.VT.prototype.MOUSE_COORDINATES_SGR = 2;
+VT.prototype.MOUSE_COORDINATES_SGR = 2;
 
 /**
  * ParseState constructor.
@@ -191,7 +191,7 @@ hterm.VT.prototype.MOUSE_COORDINATES_SGR = 2;
  * @param {?string=} buf Optional string to use as the current buffer.
  * @constructor
  */
-hterm.VT.ParseState = function(defaultFunction, buf = null) {
+export function ParseState(defaultFunction, buf = null) {
   this.defaultFunction = defaultFunction;
   this.buf = buf;
   this.pos = 0;
@@ -201,14 +201,14 @@ hterm.VT.ParseState = function(defaultFunction, buf = null) {
   // e.g. All CSI sequences are integer arguments separated by semi-colons,
   // so subarguments are further colon separated.
   this.subargs = null;
-};
+}
 
 /**
  * Reset the parser function, buffer, and position.
  *
  * @param {string=} buf Optional string to use as the current buffer.
  */
-hterm.VT.ParseState.prototype.reset = function(buf = '') {
+ParseState.prototype.reset = function(buf = '') {
   this.resetParseFunction();
   this.resetBuf(buf);
   this.resetArguments();
@@ -217,7 +217,7 @@ hterm.VT.ParseState.prototype.reset = function(buf = '') {
 /**
  * Reset the parser function only.
  */
-hterm.VT.ParseState.prototype.resetParseFunction = function() {
+ParseState.prototype.resetParseFunction = function() {
   this.func = this.defaultFunction;
 };
 
@@ -226,7 +226,7 @@ hterm.VT.ParseState.prototype.resetParseFunction = function() {
  *
  * @param {?string=} buf Optional new value for buf, defaults to null.
  */
-hterm.VT.ParseState.prototype.resetBuf = function(buf = null) {
+ParseState.prototype.resetBuf = function(buf = null) {
   this.buf = buf;
   this.pos = 0;
 };
@@ -241,7 +241,7 @@ hterm.VT.ParseState.prototype.resetBuf = function(buf = null) {
  *
  * @param {string=} arg_zero Optional initial value for args[0].
  */
-hterm.VT.ParseState.prototype.resetArguments = function(arg_zero = undefined) {
+ParseState.prototype.resetArguments = function(arg_zero = undefined) {
   this.args.length = 0;
   if (arg_zero !== undefined) {
     this.args[0] = arg_zero;
@@ -261,7 +261,7 @@ hterm.VT.ParseState.prototype.resetArguments = function(arg_zero = undefined) {
  * @param {number=} defaultValue Default value if argstr is empty.
  * @return {number} The parsed value.
  */
-hterm.VT.ParseState.prototype.parseInt = function(argstr, defaultValue) {
+ParseState.prototype.parseInt = function(argstr, defaultValue) {
   if (defaultValue === undefined) {
     defaultValue = 0;
   }
@@ -281,7 +281,7 @@ hterm.VT.ParseState.prototype.parseInt = function(argstr, defaultValue) {
  * @param {number=} defaultValue Default value if the argument is empty.
  * @return {number} The parsed value.
  */
-hterm.VT.ParseState.prototype.iarg = function(argnum, defaultValue) {
+ParseState.prototype.iarg = function(argnum, defaultValue) {
   return this.parseInt(this.args[argnum], defaultValue);
 };
 
@@ -291,7 +291,7 @@ hterm.VT.ParseState.prototype.iarg = function(argnum, defaultValue) {
  * @param {number} argnum The argument number to check.
  * @return {boolean} Whether the argument has subarguments.
  */
-hterm.VT.ParseState.prototype.argHasSubargs = function(argnum) {
+ParseState.prototype.argHasSubargs = function(argnum) {
   return !!(this.subargs && this.subargs[argnum]);
 };
 
@@ -300,7 +300,7 @@ hterm.VT.ParseState.prototype.argHasSubargs = function(argnum) {
  *
  * @param {number} argnum The argument number that has subarguments.
  */
-hterm.VT.ParseState.prototype.argSetSubargs = function(argnum) {
+ParseState.prototype.argSetSubargs = function(argnum) {
   if (this.subargs === null) {
     this.subargs = {};
   }
@@ -312,7 +312,7 @@ hterm.VT.ParseState.prototype.argSetSubargs = function(argnum) {
  *
  * @param {number} count The number of bytes to advance.
  */
-hterm.VT.ParseState.prototype.advance = function(count) {
+ParseState.prototype.advance = function(count) {
   this.pos += count;
 };
 
@@ -322,7 +322,7 @@ hterm.VT.ParseState.prototype.advance = function(count) {
  *
  * @return {string} The remaining portion of the buffer.
  */
-hterm.VT.ParseState.prototype.peekRemainingBuf = function() {
+ParseState.prototype.peekRemainingBuf = function() {
   return this.buf.substr(this.pos);
 };
 
@@ -332,7 +332,7 @@ hterm.VT.ParseState.prototype.peekRemainingBuf = function() {
  *
  * @return {string} The next character in the buffer.
  */
-hterm.VT.ParseState.prototype.peekChar = function() {
+ParseState.prototype.peekChar = function() {
   return this.buf.substr(this.pos, 1);
 };
 
@@ -342,7 +342,7 @@ hterm.VT.ParseState.prototype.peekChar = function() {
  *
  * @return {string} The next character in the buffer.
  */
-hterm.VT.ParseState.prototype.consumeChar = function() {
+ParseState.prototype.consumeChar = function() {
   return this.buf.substr(this.pos++, 1);
 };
 
@@ -352,7 +352,7 @@ hterm.VT.ParseState.prototype.consumeChar = function() {
  * @return {boolean} Whether the buffer is empty, or the position is past the
  *     end.
  */
-hterm.VT.ParseState.prototype.isComplete = function() {
+ParseState.prototype.isComplete = function() {
   return this.buf == null || this.buf.length <= this.pos;
 };
 
@@ -366,7 +366,7 @@ hterm.VT.prototype.resetParseState = function() {
 /**
  * Reset the VT back to baseline state.
  */
-hterm.VT.prototype.reset = function() {
+VT.prototype.reset = function() {
   this.G0 = this.G1 = this.G2 = this.G3 =
       this.characterMaps.getMap('B');
 
@@ -385,7 +385,7 @@ hterm.VT.prototype.reset = function() {
  *
  * @param {!MouseEvent} e
  */
-hterm.VT.prototype.onTerminalMouse_ = function(e) {
+VT.prototype.onTerminalMouse_ = function(e) {
   // Short circuit a few events to avoid unnecessary processing.
   if (this.mouseReport == this.MOUSE_REPORT_DISABLED) {
     return;
@@ -549,7 +549,7 @@ hterm.VT.prototype.onTerminalMouse_ = function(e) {
  *
  * @param {string} buf The buffer to interpret.
  */
-hterm.VT.prototype.interpret = function(buf) {
+VT.prototype.interpret = function(buf) {
   this.parseState_.resetBuf(buf);
 
   while (!this.parseState_.isComplete()) {
@@ -571,7 +571,7 @@ hterm.VT.prototype.interpret = function(buf) {
  *
  * @param {string} encoding The name of the encoding to set.
  */
-hterm.VT.prototype.setEncoding = function(encoding) {
+VT.prototype.setEncoding = function(encoding) {
   switch (encoding) {
     default:
       console.warn('Invalid value for "terminal-encoding": ' + encoding);
@@ -596,10 +596,10 @@ hterm.VT.prototype.setEncoding = function(encoding) {
 /**
  * Refresh internal state when the encoding changes.
  */
-hterm.VT.prototype.updateEncodingState_ = function() {
+VT.prototype.updateEncodingState_ = function() {
   // If we're in UTF8 mode, don't suport 8-bit escape sequences as we'll never
   // see those -- everything should be UTF8!
-  const cc1 = Object.keys(hterm.VT.CC1)
+  const cc1 = Object.keys(VT.CC1)
       .filter((e) => !this.codingSystemUtf8_ || e.charCodeAt() < 0x80)
       .map((e) => '\\x' + lib.f.zpad(e.charCodeAt().toString(16), 2))
       .join('');
@@ -615,7 +615,7 @@ hterm.VT.prototype.updateEncodingState_ = function() {
  *
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.prototype.parseUnknown_ = function(parseState) {
+VT.prototype.parseUnknown_ = function(parseState) {
   const print = (str) => {
     if (!this.codingSystemUtf8_ && this[this.GL].GL) {
       str = this[this.GL].GL(str);
@@ -654,7 +654,7 @@ hterm.VT.prototype.parseUnknown_ = function(parseState) {
  *
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.prototype.parseCSI_ = function(parseState) {
+VT.prototype.parseCSI_ = function(parseState) {
   const ch = parseState.peekChar();
   const args = parseState.args;
 
@@ -869,7 +869,7 @@ hterm.VT.prototype.parseTmuxControlModeData_ = function(parseState) {
  * @return {boolean} If true, parsing is ongoing or complete.  If false, we've
  *     exceeded the max string sequence.
  */
-hterm.VT.prototype.parseUntilStringTerminator_ = function(parseState) {
+VT.prototype.parseUntilStringTerminator_ = function(parseState) {
   let buf = parseState.peekRemainingBuf();
   const args = parseState.args;
   // Since we might modify parse state buffer locally, if we want to advance
@@ -952,7 +952,7 @@ hterm.VT.prototype.parseUntilStringTerminator_ = function(parseState) {
  * @param {string} code
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.prototype.dispatch = function(type, code, parseState) {
+VT.prototype.dispatch = function(type, code, parseState) {
   const handler = hterm.VT[type][code];
   if (!handler) {
     if (this.warnUnimplemented) {
@@ -961,7 +961,7 @@ hterm.VT.prototype.dispatch = function(type, code, parseState) {
     return;
   }
 
-  if (handler == hterm.VT.ignore) {
+  if (handler == VT.ignore) {
     if (this.warnUnimplemented) {
       console.warn(`Ignored ${type} code: ${JSON.stringify(code)}`);
     }
@@ -1002,7 +1002,7 @@ hterm.VT.prototype.dispatch = function(type, code, parseState) {
  * @param {string} code
  * @param {boolean} state
  */
-hterm.VT.prototype.setANSIMode = function(code, state) {
+VT.prototype.setANSIMode = function(code, state) {
   if (code == 4) {  // Insert Mode (IRM)
     this.terminal.setInsertMode(state);
   } else if (code == 20) {  // Automatic Newline (LNM)
@@ -1020,7 +1020,7 @@ hterm.VT.prototype.setANSIMode = function(code, state) {
  * @param {string} code
  * @param {boolean} state
  */
-hterm.VT.prototype.setDECMode = function(code, state) {
+VT.prototype.setDECMode = function(code, state) {
   switch (parseInt(code, 10)) {
     case 1:  // DECCKM
       this.terminal.keyboard.applicationCursor = state;
@@ -1176,7 +1176,7 @@ hterm.VT.prototype.setDECMode = function(code, state) {
  * Function shared by control characters and escape sequences that are
  * ignored.
  */
-hterm.VT.ignore = function() {};
+VT.ignore = function() {};
 
 /**
  * Collection of control characters expressed in a single byte.
@@ -1189,19 +1189,19 @@ hterm.VT.ignore = function() {};
  * Codes.  It's only used in this source file and not defined in any of the
  * referenced documents.
  */
-hterm.VT.CC1 = {};
+VT.CC1 = {};
 
 /**
  * Collection of two-byte and three-byte sequences starting with ESC.
  */
-hterm.VT.ESC = {};
+VT.ESC = {};
 
 /**
  * Collection of CSI (Control Sequence Introducer) sequences.
  *
  * These sequences begin with 'ESC [', and may take zero or more arguments.
  */
-hterm.VT.CSI = {};
+VT.CSI = {};
 
 /**
  * Collection of DCS (Device Control String) sequences.
@@ -1218,21 +1218,21 @@ hterm.VT.DCS = {};
  * These sequences begin with 'ESC ]', followed by a function number and a
  * string terminated by either ST or BEL.
  */
-hterm.VT.OSC = {};
+VT.OSC = {};
 
 /**
  * Collection of VT52 sequences.
  *
  * When in VT52 mode, other sequences are disabled.
  */
-hterm.VT.VT52 = {};
+VT.VT52 = {};
 
 /**
  * Null (NUL).
  *
  * Silently ignored.
  */
-hterm.VT.CC1['\x00'] = hterm.VT.ignore;
+VT.CC1['\x00'] = VT.ignore;
 
 /**
  * Enquiry (ENQ).
@@ -1242,14 +1242,14 @@ hterm.VT.CC1['\x00'] = hterm.VT.ignore;
  * The default answerback message in xterm is an empty string, so we just
  * ignore this.
  */
-hterm.VT.CC1['\x05'] = hterm.VT.ignore;
+VT.CC1['\x05'] = VT.ignore;
 
 /**
  * Ring Bell (BEL).
  *
  * @this {!hterm.VT}
  */
-hterm.VT.CC1['\x07'] = function() {
+VT.CC1['\x07'] = function() {
   this.terminal.ringBell();
 };
 
@@ -1261,7 +1261,7 @@ hterm.VT.CC1['\x07'] = function() {
  *
  * @this {!hterm.VT}
  */
-hterm.VT.CC1['\x08'] = function() {
+VT.CC1['\x08'] = function() {
   this.terminal.cursorLeft(1);
 };
 
@@ -1273,7 +1273,7 @@ hterm.VT.CC1['\x08'] = function() {
  *
  * @this {!hterm.VT}
  */
-hterm.VT.CC1['\x09'] = function() {
+VT.CC1['\x09'] = function() {
   this.terminal.forwardTabStop();
 };
 
@@ -1285,7 +1285,7 @@ hterm.VT.CC1['\x09'] = function() {
  *
  * @this {!hterm.VT}
  */
-hterm.VT.CC1['\x0a'] = function() {
+VT.CC1['\x0a'] = function() {
   this.terminal.formFeed();
 };
 
@@ -1294,14 +1294,14 @@ hterm.VT.CC1['\x0a'] = function() {
  *
  * Interpreted as LF.
  */
-hterm.VT.CC1['\x0b'] = hterm.VT.CC1['\x0a'];
+VT.CC1['\x0b'] = VT.CC1['\x0a'];
 
 /**
  * Form Feed (FF).
  *
  * Interpreted as LF.
  */
-hterm.VT.CC1['\x0c'] = hterm.VT.CC1['\x0a'];
+VT.CC1['\x0c'] = VT.CC1['\x0a'];
 
 /**
  * Carriage Return (CR).
@@ -1310,7 +1310,7 @@ hterm.VT.CC1['\x0c'] = hterm.VT.CC1['\x0a'];
  *
  * @this {!hterm.VT}
  */
-hterm.VT.CC1['\x0d'] = function() {
+VT.CC1['\x0d'] = function() {
   this.terminal.setCursorColumn(0);
 };
 
@@ -1320,7 +1320,7 @@ hterm.VT.CC1['\x0d'] = function() {
  * @this {!hterm.VT}
  * Invoke G1 character set in GL.
  */
-hterm.VT.CC1['\x0e'] = function() {
+VT.CC1['\x0e'] = function() {
   this.GL = 'G1';
 };
 
@@ -1331,7 +1331,7 @@ hterm.VT.CC1['\x0e'] = function() {
  *
  * @this {!hterm.VT}
  */
-hterm.VT.CC1['\x0f'] = function() {
+VT.CC1['\x0f'] = function() {
   this.GL = 'G0';
 };
 
@@ -1342,7 +1342,7 @@ hterm.VT.CC1['\x0f'] = function() {
  *
  * TODO(rginda): Implement?
  */
-hterm.VT.CC1['\x11'] = hterm.VT.ignore;
+VT.CC1['\x11'] = VT.ignore;
 
 /**
  * Transmit Off (XOFF).
@@ -1351,7 +1351,7 @@ hterm.VT.CC1['\x11'] = hterm.VT.ignore;
  *
  * TODO(rginda): Implement?
  */
-hterm.VT.CC1['\x13'] = hterm.VT.ignore;
+VT.CC1['\x13'] = VT.ignore;
 
 /**
  * Cancel (CAN).
@@ -1364,7 +1364,7 @@ hterm.VT.CC1['\x13'] = hterm.VT.ignore;
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CC1['\x18'] = function(parseState) {
+VT.CC1['\x18'] = function(parseState) {
   // If we've shifted in the G1 character set, shift it back out to
   // the default character set.
   if (this.GL == 'G1') {
@@ -1379,7 +1379,7 @@ hterm.VT.CC1['\x18'] = function(parseState) {
  *
  * Interpreted as CAN.
  */
-hterm.VT.CC1['\x1a'] = hterm.VT.CC1['\x18'];
+VT.CC1['\x1a'] = VT.CC1['\x18'];
 
 /**
  * Escape (ESC).
@@ -1387,7 +1387,7 @@ hterm.VT.CC1['\x1a'] = hterm.VT.CC1['\x18'];
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CC1['\x1b'] = function(parseState) {
+VT.CC1['\x1b'] = function(parseState) {
   function parseESC(parseState) {
     const ch = parseState.consumeChar();
 
@@ -1408,7 +1408,7 @@ hterm.VT.CC1['\x1b'] = function(parseState) {
 /**
  * Delete (DEL).
  */
-hterm.VT.CC1['\x7f'] = hterm.VT.ignore;
+VT.CC1['\x7f'] = VT.ignore;
 
 // 8 bit control characters and their two byte equivalents, below...
 
@@ -1419,8 +1419,8 @@ hterm.VT.CC1['\x7f'] = hterm.VT.ignore;
  *
  * @this {!hterm.VT}
  */
-hterm.VT.CC1['\x84'] =
-hterm.VT.ESC['D'] = function() {
+VT.CC1['\x84'] =
+VT.ESC['D'] = function() {
   this.terminal.lineFeed();
 };
 
@@ -1431,8 +1431,8 @@ hterm.VT.ESC['D'] = function() {
  *
  * @this {!hterm.VT}
  */
-hterm.VT.CC1['\x85'] =
-hterm.VT.ESC['E'] = function() {
+VT.CC1['\x85'] =
+VT.ESC['E'] = function() {
   this.terminal.setCursorColumn(0);
   this.terminal.cursorDown(1);
 };
@@ -1442,8 +1442,8 @@ hterm.VT.ESC['E'] = function() {
  *
  * @this {!hterm.VT}
  */
-hterm.VT.CC1['\x88'] =
-hterm.VT.ESC['H'] = function() {
+VT.CC1['\x88'] =
+VT.ESC['H'] = function() {
   this.terminal.setTabStop(this.terminal.getCursorColumn());
 };
 
@@ -1454,8 +1454,8 @@ hterm.VT.ESC['H'] = function() {
  *
  * @this {!hterm.VT}
  */
-hterm.VT.CC1['\x8d'] =
-hterm.VT.ESC['M'] = function() {
+VT.CC1['\x8d'] =
+VT.ESC['M'] = function() {
   this.terminal.reverseLineFeed();
 };
 
@@ -1466,8 +1466,8 @@ hterm.VT.ESC['M'] = function() {
  *
  * Not currently implemented.
  */
-hterm.VT.CC1['\x8e'] =
-hterm.VT.ESC['N'] = hterm.VT.ignore;
+VT.CC1['\x8e'] =
+VT.ESC['N'] = VT.ignore;
 
 /**
  * Single Shift 3 (SS3).
@@ -1476,8 +1476,8 @@ hterm.VT.ESC['N'] = hterm.VT.ignore;
  *
  * Not currently implemented.
  */
-hterm.VT.CC1['\x8f'] =
-hterm.VT.ESC['O'] = hterm.VT.ignore;
+VT.CC1['\x8f'] =
+VT.ESC['O'] = VT.ignore;
 
 /**
  * Device Control String (DCS).
@@ -1489,8 +1489,8 @@ hterm.VT.ESC['O'] = hterm.VT.ignore;
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CC1['\x90'] =
-hterm.VT.ESC['P'] = function(parseState) {
+VT.CC1['\x90'] =
+VT.ESC['P'] = function(parseState) {
   parseState.resetArguments();
   this.leadingModifier_ = '';
   this.trailingModifier_ = '';
@@ -1502,24 +1502,24 @@ hterm.VT.ESC['P'] = function(parseState) {
  *
  * Will not implement.
  */
-hterm.VT.CC1['\x96'] =
-hterm.VT.ESC['V'] = hterm.VT.ignore;
+VT.CC1['\x96'] =
+VT.ESC['V'] = VT.ignore;
 
 /**
  * End of Guarded Area (EPA).
  *
  * Will not implement.
  */
-hterm.VT.CC1['\x97'] =
-hterm.VT.ESC['W'] = hterm.VT.ignore;
+VT.CC1['\x97'] =
+VT.ESC['W'] = VT.ignore;
 
 /**
  * Start of String (SOS).
  *
  * Will not implement.
  */
-hterm.VT.CC1['\x98'] =
-hterm.VT.ESC['X'] = hterm.VT.ignore;
+VT.CC1['\x98'] =
+VT.ESC['X'] = VT.ignore;
 
 /**
  * Single Character Introducer (SCI, also DECID).
@@ -1528,8 +1528,8 @@ hterm.VT.ESC['X'] = hterm.VT.ignore;
  *
  * @this {!hterm.VT}
  */
-hterm.VT.CC1['\x9a'] =
-hterm.VT.ESC['Z'] = function() {
+VT.CC1['\x9a'] =
+VT.ESC['Z'] = function() {
   this.terminal.io.sendString('\x1b[?1;2c');
 };
 
@@ -1541,8 +1541,8 @@ hterm.VT.ESC['Z'] = function() {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CC1['\x9b'] =
-hterm.VT.ESC['['] = function(parseState) {
+VT.CC1['\x9b'] =
+VT.ESC['['] = function(parseState) {
   parseState.resetArguments();
   this.leadingModifier_ = '';
   this.trailingModifier_ = '';
@@ -1557,8 +1557,8 @@ hterm.VT.ESC['['] = function(parseState) {
  * We don't directly handle it here, as it's only used to terminate other
  * sequences.  See the 'parseUntilStringTerminator_' method.
  */
-hterm.VT.CC1['\x9c'] =
-hterm.VT.ESC['\\'] = hterm.VT.ignore;
+VT.CC1['\x9c'] =
+VT.ESC['\\'] = VT.ignore;
 
 /**
  * Operating System Command (OSC).
@@ -1568,8 +1568,8 @@ hterm.VT.ESC['\\'] = hterm.VT.ignore;
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CC1['\x9d'] =
-hterm.VT.ESC[']'] = function(parseState) {
+VT.CC1['\x9d'] =
+VT.ESC[']'] = function(parseState) {
   parseState.resetArguments();
 
   /**
@@ -1612,8 +1612,8 @@ hterm.VT.ESC[']'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CC1['\x9e'] =
-hterm.VT.ESC['^'] = function(parseState) {
+VT.CC1['\x9e'] =
+VT.ESC['^'] = function(parseState) {
   parseState.resetArguments();
   parseState.func = this.parseUntilStringTerminator_;
 };
@@ -1626,8 +1626,8 @@ hterm.VT.ESC['^'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CC1['\x9f'] =
-hterm.VT.ESC['_'] = function(parseState) {
+VT.CC1['\x9f'] =
+VT.ESC['_'] = function(parseState) {
   parseState.resetArguments();
   parseState.func = this.parseUntilStringTerminator_;
 };
@@ -1648,7 +1648,7 @@ hterm.VT.ESC['_'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.ESC['\x20'] = function(parseState) {
+VT.ESC['\x20'] = function(parseState) {
   parseState.func = function(parseState) {
     const ch = parseState.consumeChar();
     if (this.warnUnimplemented) {
@@ -1664,7 +1664,7 @@ hterm.VT.ESC['\x20'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.ESC['#'] = function(parseState) {
+VT.ESC['#'] = function(parseState) {
   parseState.func = function(parseState) {
     const ch = parseState.consumeChar();
     if (ch == '8') {
@@ -1683,7 +1683,7 @@ hterm.VT.ESC['#'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.ESC['%'] = function(parseState) {
+VT.ESC['%'] = function(parseState) {
   parseState.func = function(parseState) {
     let ch = parseState.consumeChar();
 
@@ -1755,13 +1755,13 @@ hterm.VT.ESC['%'] = function(parseState) {
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  * @param {string} code
  */
-hterm.VT.ESC['('] =
-hterm.VT.ESC[')'] =
-hterm.VT.ESC['*'] =
-hterm.VT.ESC['+'] =
-hterm.VT.ESC['-'] =
-hterm.VT.ESC['.'] =
-hterm.VT.ESC['/'] = function(parseState, code) {
+VT.ESC['('] =
+VT.ESC[')'] =
+VT.ESC['*'] =
+VT.ESC['+'] =
+VT.ESC['-'] =
+VT.ESC['.'] =
+VT.ESC['/'] = function(parseState, code) {
   parseState.func = function(parseState) {
     if (parseState.peekChar() === '\x1b') {
       // Invalid SCS sequence, treat this ESC as a new sequence starting.
@@ -1793,14 +1793,14 @@ hterm.VT.ESC['/'] = function(parseState, code) {
  *
  * VT420 and up.  Not currently implemented.
  */
-hterm.VT.ESC['6'] = hterm.VT.ignore;
+VT.ESC['6'] = VT.ignore;
 
 /**
  * Save Cursor (DECSC).
  *
  * @this {!hterm.VT}
  */
-hterm.VT.ESC['7'] = function() {
+VT.ESC['7'] = function() {
   this.terminal.saveCursorAndState();
 };
 
@@ -1809,7 +1809,7 @@ hterm.VT.ESC['7'] = function() {
  *
  * @this {!hterm.VT}
  */
-hterm.VT.ESC['8'] = function() {
+VT.ESC['8'] = function() {
   this.terminal.restoreCursorAndState();
 };
 
@@ -1818,14 +1818,14 @@ hterm.VT.ESC['8'] = function() {
  *
  * VT210 and up.  Not currently implemented.
  */
-hterm.VT.ESC['9'] = hterm.VT.ignore;
+VT.ESC['9'] = VT.ignore;
 
 /**
  * Application keypad (DECKPAM).
  *
  * @this {!hterm.VT}
  */
-hterm.VT.ESC['='] = function() {
+VT.ESC['='] = function() {
   this.terminal.keyboard.applicationKeypad = true;
 };
 
@@ -1834,7 +1834,7 @@ hterm.VT.ESC['='] = function() {
  *
  * @this {!hterm.VT}
  */
-hterm.VT.ESC['>'] = function() {
+VT.ESC['>'] = function() {
   this.terminal.keyboard.applicationKeypad = false;
 };
 
@@ -1846,14 +1846,14 @@ hterm.VT.ESC['>'] = function() {
  * This is only recognized by xterm when the hpLowerleftBugCompat resource is
  * set.
  */
-hterm.VT.ESC['F'] = hterm.VT.ignore;
+VT.ESC['F'] = VT.ignore;
 
 /**
  * Full Reset (RIS).
  *
  * @this {!hterm.VT}
  */
-hterm.VT.ESC['c'] = function() {
+VT.ESC['c'] = function() {
   this.terminal.reset();
 };
 
@@ -1889,8 +1889,8 @@ hterm.VT.ESC['k'] = function(parseState) {
  *
  * Will not implement.
  */
-hterm.VT.ESC['l'] =
-hterm.VT.ESC['m'] = hterm.VT.ignore;
+VT.ESC['l'] =
+VT.ESC['m'] = VT.ignore;
 
 /**
  * Lock Shift 2 (LS2)
@@ -1899,7 +1899,7 @@ hterm.VT.ESC['m'] = hterm.VT.ignore;
  *
  * @this {!hterm.VT}
  */
-hterm.VT.ESC['n'] = function() {
+VT.ESC['n'] = function() {
   this.GL = 'G2';
 };
 
@@ -1910,7 +1910,7 @@ hterm.VT.ESC['n'] = function() {
  *
  * @this {!hterm.VT}
  */
-hterm.VT.ESC['o'] = function() {
+VT.ESC['o'] = function() {
   this.GL = 'G3';
 };
 
@@ -1921,7 +1921,7 @@ hterm.VT.ESC['o'] = function() {
  *
  * @this {!hterm.VT}
  */
-hterm.VT.ESC['|'] = function() {
+VT.ESC['|'] = function() {
   this.GR = 'G3';
 };
 
@@ -1932,7 +1932,7 @@ hterm.VT.ESC['|'] = function() {
  *
  * @this {!hterm.VT}
  */
-hterm.VT.ESC['}'] = function() {
+VT.ESC['}'] = function() {
   this.GR = 'G2';
 };
 
@@ -1943,7 +1943,7 @@ hterm.VT.ESC['}'] = function() {
  *
  * @this {!hterm.VT}
  */
-hterm.VT.ESC['~'] = function() {
+VT.ESC['~'] = function() {
   this.GR = 'G1';
 };
 
@@ -1968,14 +1968,14 @@ hterm.VT.DCS['p'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.OSC['0'] = function(parseState) {
+VT.OSC['0'] = function(parseState) {
   this.terminal.setWindowTitle(parseState.args[0]);
 };
 
 /**
  * Change window title.
  */
-hterm.VT.OSC['2'] = hterm.VT.OSC['0'];
+VT.OSC['2'] = VT.OSC['0'];
 
 /**
  * Set/read color palette.
@@ -1983,7 +1983,7 @@ hterm.VT.OSC['2'] = hterm.VT.OSC['0'];
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.OSC['4'] = function(parseState) {
+VT.OSC['4'] = function(parseState) {
   // Args come in as a single 'index1;rgb1 ... ;indexN;rgbN' string.
   // We split on the semicolon and iterate through the pairs.
   const args = parseState.args[0].split(';');
@@ -2035,7 +2035,7 @@ hterm.VT.OSC['4'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.OSC['8'] = function(parseState) {
+VT.OSC['8'] = function(parseState) {
   const args = parseState.args[0].split(';');
   let id = null;
   let uri = null;
@@ -2077,7 +2077,7 @@ hterm.VT.OSC['8'] = function(parseState) {
  *
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.OSC['9'] = function(parseState) {
+VT.OSC['9'] = function(parseState) {
   // This just dumps the entire string as the message.
   hterm.notify({'body': parseState.args[0]});
 };
@@ -2088,7 +2088,7 @@ hterm.VT.OSC['9'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.OSC['10'] = function(parseState) {
+VT.OSC['10'] = function(parseState) {
   // Args come in as a single string, but extra args will chain to the following
   // OSC sequences.
   const args = parseState.args[0].split(';');
@@ -2113,7 +2113,7 @@ hterm.VT.OSC['10'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.OSC['11'] = function(parseState) {
+VT.OSC['11'] = function(parseState) {
   // Args come in as a single string, but extra args will chain to the following
   // OSC sequences.
   const args = parseState.args[0].split(';');
@@ -2138,7 +2138,7 @@ hterm.VT.OSC['11'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.OSC['12'] = function(parseState) {
+VT.OSC['12'] = function(parseState) {
   // Args come in as a single string, but extra args will chain to the following
   // OSC sequences.
   const args = parseState.args[0].split(';');
@@ -2177,7 +2177,7 @@ hterm.VT.OSC['12'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.OSC['50'] = function(parseState) {
+VT.OSC['50'] = function(parseState) {
   const args = parseState.args[0].match(/CursorShape=(.)/i);
   if (!args) {
     console.warn('Could not parse OSC 50 args: ' + parseState.args[0]);
@@ -2208,7 +2208,7 @@ hterm.VT.OSC['50'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.OSC['52'] = function(parseState) {
+VT.OSC['52'] = function(parseState) {
   if (!this.enableClipboardWrite) {
     return;
   }
@@ -2242,7 +2242,7 @@ hterm.VT.OSC['52'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.OSC['104'] = function(parseState) {
+VT.OSC['104'] = function(parseState) {
   // If there are no args, we reset the entire palette.
   if (!parseState.args[0]) {
     this.terminal.resetColorPalette();
@@ -2261,7 +2261,7 @@ hterm.VT.OSC['104'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.OSC['110'] = function(parseState) {
+VT.OSC['110'] = function(parseState) {
   this.terminal.setForegroundColor();
 };
 
@@ -2271,7 +2271,7 @@ hterm.VT.OSC['110'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.OSC['111'] = function(parseState) {
+VT.OSC['111'] = function(parseState) {
   this.terminal.setBackgroundColor();
 };
 
@@ -2281,7 +2281,7 @@ hterm.VT.OSC['111'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.OSC['112'] = function(parseState) {
+VT.OSC['112'] = function(parseState) {
   this.terminal.setCursorColor();
 };
 
@@ -2293,7 +2293,7 @@ hterm.VT.OSC['112'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.OSC['1337'] = function(parseState) {
+VT.OSC['1337'] = function(parseState) {
   // Args come in as a set of key value pairs followed by data.
   // File=name=<base64>;size=123;inline=1:<base64 data>
   const args = parseState.args[0].match(/^File=([^:]*):([\s\S]*)$/m);
@@ -2390,7 +2390,7 @@ hterm.VT.OSC['1337'] = function(parseState) {
  *
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.OSC['777'] = function(parseState) {
+VT.OSC['777'] = function(parseState) {
   let ary;
   const urxvtMod = parseState.args[0].split(';', 1)[0];
 
@@ -2421,7 +2421,7 @@ hterm.VT.OSC['777'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['@'] = function(parseState) {
+VT.CSI['@'] = function(parseState) {
   this.terminal.insertSpace(parseState.iarg(0, 1));
 };
 
@@ -2431,7 +2431,7 @@ hterm.VT.CSI['@'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['A'] = function(parseState) {
+VT.CSI['A'] = function(parseState) {
   this.terminal.cursorUp(parseState.iarg(0, 1));
 };
 
@@ -2441,7 +2441,7 @@ hterm.VT.CSI['A'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['B'] = function(parseState) {
+VT.CSI['B'] = function(parseState) {
   this.terminal.cursorDown(parseState.iarg(0, 1));
 };
 
@@ -2451,7 +2451,7 @@ hterm.VT.CSI['B'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['C'] = function(parseState) {
+VT.CSI['C'] = function(parseState) {
   this.terminal.cursorRight(parseState.iarg(0, 1));
 };
 
@@ -2461,7 +2461,7 @@ hterm.VT.CSI['C'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['D'] = function(parseState) {
+VT.CSI['D'] = function(parseState) {
   this.terminal.cursorLeft(parseState.iarg(0, 1));
 };
 
@@ -2474,7 +2474,7 @@ hterm.VT.CSI['D'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['E'] = function(parseState) {
+VT.CSI['E'] = function(parseState) {
   this.terminal.cursorDown(parseState.iarg(0, 1));
   this.terminal.setCursorColumn(0);
 };
@@ -2488,7 +2488,7 @@ hterm.VT.CSI['E'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['F'] = function(parseState) {
+VT.CSI['F'] = function(parseState) {
   this.terminal.cursorUp(parseState.iarg(0, 1));
   this.terminal.setCursorColumn(0);
 };
@@ -2501,7 +2501,7 @@ hterm.VT.CSI['F'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['G'] = function(parseState) {
+VT.CSI['G'] = function(parseState) {
   this.terminal.setCursorColumn(parseState.iarg(0, 1) - 1);
 };
 
@@ -2511,7 +2511,7 @@ hterm.VT.CSI['G'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['H'] = function(parseState) {
+VT.CSI['H'] = function(parseState) {
   this.terminal.setCursorPosition(parseState.iarg(0, 1) - 1,
                                   parseState.iarg(1, 1) - 1);
 };
@@ -2522,7 +2522,7 @@ hterm.VT.CSI['H'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['I'] = function(parseState) {
+VT.CSI['I'] = function(parseState) {
   let count = parseState.iarg(0, 1);
   count = lib.f.clamp(count, 1, this.terminal.screenSize.width);
   for (let i = 0; i < count; i++) {
@@ -2536,8 +2536,8 @@ hterm.VT.CSI['I'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['J'] =
-hterm.VT.CSI['?J'] = function(parseState) {
+VT.CSI['J'] =
+VT.CSI['?J'] = function(parseState) {
   const arg = parseState.args[0];
 
   if (!arg || arg == 0) {
@@ -2559,8 +2559,8 @@ hterm.VT.CSI['?J'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['K'] =
-hterm.VT.CSI['?K'] = function(parseState) {
+VT.CSI['K'] =
+VT.CSI['?K'] = function(parseState) {
   const arg = parseState.args[0];
 
   if (!arg || arg == 0) {
@@ -2578,7 +2578,7 @@ hterm.VT.CSI['?K'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['L'] = function(parseState) {
+VT.CSI['L'] = function(parseState) {
   this.terminal.insertLines(parseState.iarg(0, 1));
 };
 
@@ -2588,7 +2588,7 @@ hterm.VT.CSI['L'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['M'] = function(parseState) {
+VT.CSI['M'] = function(parseState) {
   this.terminal.deleteLines(parseState.iarg(0, 1));
 };
 
@@ -2600,7 +2600,7 @@ hterm.VT.CSI['M'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['P'] = function(parseState) {
+VT.CSI['P'] = function(parseState) {
   this.terminal.deleteChars(parseState.iarg(0, 1));
 };
 
@@ -2610,7 +2610,7 @@ hterm.VT.CSI['P'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['S'] = function(parseState) {
+VT.CSI['S'] = function(parseState) {
   this.terminal.vtScrollUp(parseState.iarg(0, 1));
 };
 
@@ -2621,7 +2621,7 @@ hterm.VT.CSI['S'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['T'] = function(parseState) {
+VT.CSI['T'] = function(parseState) {
   if (parseState.args.length <= 1) {
     this.terminal.vtScrollDown(parseState.iarg(0, 1));
   }
@@ -2644,7 +2644,7 @@ hterm.VT.CSI['T'] = function(parseState) {
  *
  * Will not implement.
  */
-hterm.VT.CSI['>T'] = hterm.VT.ignore;
+VT.CSI['>T'] = VT.ignore;
 
 /**
  * Erase Characters (ECH).
@@ -2652,7 +2652,7 @@ hterm.VT.CSI['>T'] = hterm.VT.ignore;
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['X'] = function(parseState) {
+VT.CSI['X'] = function(parseState) {
   this.terminal.eraseToRight(parseState.iarg(0, 1));
 };
 
@@ -2662,7 +2662,7 @@ hterm.VT.CSI['X'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['Z'] = function(parseState) {
+VT.CSI['Z'] = function(parseState) {
   let count = parseState.iarg(0, 1);
   count = lib.f.clamp(count, 1, this.terminal.screenSize.width);
   for (let i = 0; i < count; i++) {
@@ -2675,7 +2675,7 @@ hterm.VT.CSI['Z'] = function(parseState) {
  *
  * Same as Cursor Horizontal Absolute (CHA).
  */
-hterm.VT.CSI['`'] = hterm.VT.CSI['G'];
+VT.CSI['`'] = hterm.VT.CSI['G'];
 
 /**
  * Character Position Relative (HPR).
@@ -2683,7 +2683,7 @@ hterm.VT.CSI['`'] = hterm.VT.CSI['G'];
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['a'] = function(parseState) {
+VT.CSI['a'] = function(parseState) {
   this.terminal.setCursorColumn(this.terminal.getCursorColumn() +
                                 parseState.iarg(0, 1));
 };
@@ -2693,7 +2693,7 @@ hterm.VT.CSI['a'] = function(parseState) {
  *
  * Not currently implemented.
  */
-hterm.VT.CSI['b'] = hterm.VT.ignore;
+VT.CSI['b'] = VT.ignore;
 
 /**
  * Send Device Attributes (Primary DA).
@@ -2705,7 +2705,7 @@ hterm.VT.CSI['b'] = hterm.VT.ignore;
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['c'] = function(parseState) {
+VT.CSI['c'] = function(parseState) {
   if (!parseState.args[0] || parseState.args[0] == 0) {
     this.terminal.io.sendString('\x1b[?1;2c');
   }
@@ -2721,7 +2721,7 @@ hterm.VT.CSI['c'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['>c'] = function(parseState) {
+VT.CSI['>c'] = function(parseState) {
   this.terminal.io.sendString('\x1b[>0;256;0c');
 };
 
@@ -2731,7 +2731,7 @@ hterm.VT.CSI['>c'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['d'] = function(parseState) {
+VT.CSI['d'] = function(parseState) {
   this.terminal.setAbsoluteCursorRow(parseState.iarg(0, 1) - 1);
 };
 
@@ -2740,7 +2740,7 @@ hterm.VT.CSI['d'] = function(parseState) {
  *
  * Same as Cursor Position (CUP).
  */
-hterm.VT.CSI['f'] = hterm.VT.CSI['H'];
+VT.CSI['f'] = hterm.VT.CSI['H'];
 
 /**
  * Tab Clear (TBC).
@@ -2748,7 +2748,7 @@ hterm.VT.CSI['f'] = hterm.VT.CSI['H'];
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['g'] = function(parseState) {
+VT.CSI['g'] = function(parseState) {
   if (!parseState.args[0] || parseState.args[0] == 0) {
     // Clear tab stop at cursor.
     this.terminal.clearTabStopAtCursor();
@@ -2764,7 +2764,7 @@ hterm.VT.CSI['g'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['h'] = function(parseState) {
+VT.CSI['h'] = function(parseState) {
   for (let i = 0; i < parseState.args.length; i++) {
     this.setANSIMode(parseState.args[i], true);
   }
@@ -2776,7 +2776,7 @@ hterm.VT.CSI['h'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['?h'] = function(parseState) {
+VT.CSI['?h'] = function(parseState) {
   for (let i = 0; i < parseState.args.length; i++) {
     this.setDECMode(parseState.args[i], true);
   }
@@ -2788,8 +2788,8 @@ hterm.VT.CSI['?h'] = function(parseState) {
  *
  * These commands control the printer.  Will not implement.
  */
-hterm.VT.CSI['i'] =
-hterm.VT.CSI['?i'] = hterm.VT.ignore;
+VT.CSI['i'] =
+VT.CSI['?i'] = VT.ignore;
 
 /**
  * Reset Mode (RM).
@@ -2797,7 +2797,7 @@ hterm.VT.CSI['?i'] = hterm.VT.ignore;
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['l'] = function(parseState) {
+VT.CSI['l'] = function(parseState) {
   for (let i = 0; i < parseState.args.length; i++) {
     this.setANSIMode(parseState.args[i], false);
   }
@@ -2809,7 +2809,7 @@ hterm.VT.CSI['l'] = function(parseState) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
-hterm.VT.CSI['?l'] = function(parseState) {
+VT.CSI['?l'] = function(parseState) {
   for (let i = 0; i < parseState.args.length; i++) {
     this.setDECMode(parseState.args[i], false);
   }
@@ -2829,7 +2829,7 @@ hterm.VT.CSI['?l'] = function(parseState) {
  *     (i.e. how many were processed), and the color member is the color that
  *     was successfully processed, or undefined if not.
  */
-hterm.VT.prototype.parseSgrExtendedColors = function(parseState, i, attrs) {
+VT.prototype.parseSgrExtendedColors = function(parseState, i, attrs) {
   let ary;
   let usedSubargs;
 
@@ -2985,7 +2985,7 @@ hterm.VT.prototype.parseSgrExtendedColors = function(parseState, i, attrs) {
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState
  */
-hterm.VT.CSI['m'] = function(parseState) {
+VT.CSI['m'] = function(parseState) {
   const attrs = this.terminal.getTextAttributes();
 
   if (!parseState.args.length) {
@@ -3106,14 +3106,14 @@ hterm.VT.CSI['m'] = function(parseState) {
 };
 
 // SGR calls can handle subargs.
-hterm.VT.CSI['m'].supportsSubargs = true;
+VT.CSI['m'].supportsSubargs = true;
 
 /**
  * Set xterm-specific keyboard modes.
  *
  * Will not implement.
  */
-hterm.VT.CSI['>m'] = hterm.VT.ignore;
+VT.CSI['>m'] = VT.ignore;
 
 /**
  * Device Status Report (DSR, DEC Specific).
@@ -3124,7 +3124,7 @@ hterm.VT.CSI['>m'] = hterm.VT.ignore;
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState
  */
-hterm.VT.CSI['n'] = function(parseState) {
+VT.CSI['n'] = function(parseState) {
   if (parseState.args[0] == 5) {
     this.terminal.io.sendString('\x1b0n');
   } else if (parseState.args[0] == 6) {
@@ -3139,7 +3139,7 @@ hterm.VT.CSI['n'] = function(parseState) {
  *
  * Will not implement.
  */
-hterm.VT.CSI['>n'] = hterm.VT.ignore;
+VT.CSI['>n'] = VT.ignore;
 
 /**
  * Device Status Report (DSR, DEC Specific).
@@ -3157,7 +3157,7 @@ hterm.VT.CSI['>n'] = hterm.VT.ignore;
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState
  */
-hterm.VT.CSI['?n'] = function(parseState) {
+VT.CSI['?n'] = function(parseState) {
   if (parseState.args[0] == 6) {
     const row = this.terminal.getCursorRow() + 1;
     const col = this.terminal.getCursorColumn() + 1;
@@ -3186,14 +3186,14 @@ hterm.VT.CSI['?n'] = function(parseState) {
  *
  * Not currently implemented.
  */
-hterm.VT.CSI['>p'] = hterm.VT.ignore;
+VT.CSI['>p'] = VT.ignore;
 
 /**
  * Soft terminal reset (DECSTR).
  *
  * @this {!hterm.VT}
  */
-hterm.VT.CSI['!p'] = function() {
+VT.CSI['!p'] = function() {
   this.terminal.softReset();
 };
 
@@ -3202,15 +3202,15 @@ hterm.VT.CSI['!p'] = function() {
  *
  * Not currently implemented.
  */
-hterm.VT.CSI['$p'] = hterm.VT.ignore;
-hterm.VT.CSI['?$p'] = hterm.VT.ignore;
+VT.CSI['$p'] = VT.ignore;
+VT.CSI['?$p'] = VT.ignore;
 
 /**
  * Set conformance level (DECSCL).
  *
  * Not currently implemented.
  */
-hterm.VT.CSI['"p'] = hterm.VT.ignore;
+VT.CSI['"p'] = VT.ignore;
 
 /**
  * Load LEDs (DECLL).
@@ -3218,7 +3218,7 @@ hterm.VT.CSI['"p'] = hterm.VT.ignore;
  * Not currently implemented.  Could be implemented as virtual LEDs overlaying
  * the terminal if anyone cares.
  */
-hterm.VT.CSI['q'] = hterm.VT.ignore;
+VT.CSI['q'] = VT.ignore;
 
 /**
  * Set cursor style (DECSCUSR, VT520).
@@ -3226,7 +3226,7 @@ hterm.VT.CSI['q'] = hterm.VT.ignore;
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState
  */
-hterm.VT.CSI[' q'] = function(parseState) {
+VT.CSI[' q'] = function(parseState) {
   const arg = parseState.args[0];
 
   if (arg == 0 || arg == 1) {
@@ -3257,7 +3257,7 @@ hterm.VT.CSI[' q'] = function(parseState) {
  *
  * Will not implement.
  */
-hterm.VT.CSI['"q'] = hterm.VT.ignore;
+VT.CSI['"q'] = VT.ignore;
 
 /**
  * Set Scrolling Region (DECSTBM).
@@ -3265,7 +3265,7 @@ hterm.VT.CSI['"q'] = hterm.VT.ignore;
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState
  */
-hterm.VT.CSI['r'] = function(parseState) {
+VT.CSI['r'] = function(parseState) {
   const args = parseState.args;
   const top = args[0] ? parseInt(args[0], 10) : 0;
   const bottom =
@@ -3284,21 +3284,21 @@ hterm.VT.CSI['r'] = function(parseState) {
  *
  * Will not implement.
  */
-hterm.VT.CSI['?r'] = hterm.VT.ignore;
+VT.CSI['?r'] = VT.ignore;
 
 /**
  * Change Attributes in Rectangular Area (DECCARA)
  *
  * Will not implement.
  */
-hterm.VT.CSI['$r'] = hterm.VT.ignore;
+VT.CSI['$r'] = VT.ignore;
 
 /**
  * Save cursor (ANSI.SYS)
  *
  * @this {!hterm.VT}
  */
-hterm.VT.CSI['s'] = function() {
+VT.CSI['s'] = function() {
   this.terminal.saveCursorAndState();
 };
 
@@ -3307,42 +3307,42 @@ hterm.VT.CSI['s'] = function() {
  *
  * Will not implement.
  */
-hterm.VT.CSI['?s'] = hterm.VT.ignore;
+VT.CSI['?s'] = VT.ignore;
 
 /**
  * Window manipulation (from dtterm, as well as extensions).
  *
  * Will not implement.
  */
-hterm.VT.CSI['t'] = hterm.VT.ignore;
+VT.CSI['t'] = VT.ignore;
 
 /**
  * Reverse Attributes in Rectangular Area (DECRARA).
  *
  * Will not implement.
  */
-hterm.VT.CSI['$t'] = hterm.VT.ignore;
+VT.CSI['$t'] = VT.ignore;
 
 /**
  * Set one or more features of the title modes.
  *
  * Will not implement.
  */
-hterm.VT.CSI['>t'] = hterm.VT.ignore;
+VT.CSI['>t'] = VT.ignore;
 
 /**
  * Set warning-bell volume (DECSWBV, VT520).
  *
  * Will not implement.
  */
-hterm.VT.CSI[' t'] = hterm.VT.ignore;
+VT.CSI[' t'] = VT.ignore;
 
 /**
  * Restore cursor (ANSI.SYS).
  *
  * @this {!hterm.VT}
  */
-hterm.VT.CSI['u'] = function() {
+VT.CSI['u'] = function() {
   this.terminal.restoreCursorAndState();
 };
 
@@ -3351,42 +3351,42 @@ hterm.VT.CSI['u'] = function() {
  *
  * Will not implement.
  */
-hterm.VT.CSI[' u'] = hterm.VT.ignore;
+VT.CSI[' u'] = VT.ignore;
 
 /**
  * Copy Rectangular Area (DECCRA, VT400 and up).
  *
  * Will not implement.
  */
-hterm.VT.CSI['$v'] = hterm.VT.ignore;
+VT.CSI['$v'] = VT.ignore;
 
 /**
  * Enable Filter Rectangle (DECEFR).
  *
  * Will not implement.
  */
-hterm.VT.CSI['\'w'] = hterm.VT.ignore;
+VT.CSI['\'w'] = VT.ignore;
 
 /**
  * Request Terminal Parameters (DECREQTPARM).
  *
  * Not currently implemented.
  */
-hterm.VT.CSI['x'] = hterm.VT.ignore;
+VT.CSI['x'] = VT.ignore;
 
 /**
  * Select Attribute Change Extent (DECSACE).
  *
  * Will not implement.
  */
-hterm.VT.CSI['*x'] = hterm.VT.ignore;
+VT.CSI['*x'] = VT.ignore;
 
 /**
  * Fill Rectangular Area (DECFRA), VT420 and up.
  *
  * Will not implement.
  */
-hterm.VT.CSI['$x'] = hterm.VT.ignore;
+VT.CSI['$x'] = VT.ignore;
 
 /**
  * vt_tiledata (as used by NAOhack and UnNetHack)
@@ -3397,7 +3397,7 @@ hterm.VT.CSI['$x'] = hterm.VT.ignore;
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState
  */
-hterm.VT.CSI['z'] = function(parseState) {
+VT.CSI['z'] = function(parseState) {
   if (parseState.args.length < 1) {
     return;
   }
@@ -3419,39 +3419,39 @@ hterm.VT.CSI['z'] = function(parseState) {
  *
  * Not currently implemented.
  */
-hterm.VT.CSI['\'z'] = hterm.VT.ignore;
+VT.CSI['\'z'] = VT.ignore;
 
 /**
  * Erase Rectangular Area (DECERA), VT400 and up.
  *
  * Will not implement.
  */
-hterm.VT.CSI['$z'] = hterm.VT.ignore;
+VT.CSI['$z'] = VT.ignore;
 
 /**
  * Select Locator Events (DECSLE).
  *
  * Not currently implemented.
  */
-hterm.VT.CSI['\'{'] = hterm.VT.ignore;
+VT.CSI['\'{'] = VT.ignore;
 
 /**
  * Request Locator Position (DECRQLP).
  *
  * Not currently implemented.
  */
-hterm.VT.CSI['\'|'] = hterm.VT.ignore;
+VT.CSI['\'|'] = VT.ignore;
 
 /**
  * Insert Columns (DECIC), VT420 and up.
  *
  * Will not implement.
  */
-hterm.VT.CSI['\'}'] = hterm.VT.ignore;
+VT.CSI['\'}'] = VT.ignore;
 
 /**
  * Delete P s Columns (DECDC), VT420 and up.
  *
  * Will not implement.
  */
-hterm.VT.CSI['\'~'] = hterm.VT.ignore;
+VT.CSI['\'~'] = VT.ignore;
