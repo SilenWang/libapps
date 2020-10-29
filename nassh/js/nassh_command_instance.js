@@ -14,6 +14,7 @@ import {gcseRefreshCert, getGnubbyExtension} from './nassh_google.js';
 import {Corp as RelayCorp} from './nassh_relay_corp.js';
 import {Corpv4 as RelayCorpv4} from './nassh_relay_corpv4.js';
 import {Sshfe as RelaySshfe} from './nassh_relay_sshfe.js';
+import {fsp} from './nassh_sftp_fsp.js';
 import {StreamSet} from './nassh_stream_set.js';
 import {SftpStream} from './nassh_stream_sftp.js';
 import {SshAgentStream} from './nassh_stream_sshagent.js';
@@ -1600,8 +1601,8 @@ nassh.CommandInstance.prototype.exit = function(code, noReconnect) {
   this.removePlugin_();
 
   if (this.isMount) {
-    if (nassh.sftp.fsp.sftpInstances[this.mountOptions.fileSystemId]) {
-      delete nassh.sftp.fsp.sftpInstances[this.mountOptions.fileSystemId];
+    if (fsp.sftpInstances[this.mountOptions.fileSystemId]) {
+      delete fsp.sftpInstances[this.mountOptions.fileSystemId];
     }
     if (this.argv_.onExit) {
       this.argv_.onExit(code);
@@ -1903,7 +1904,7 @@ nassh.CommandInstance.prototype.onSftpInitialised = function(callback) {
     chrome.fileSystemProvider.mount(this.mountOptions);
 
     // Add this instance to list of SFTP instances.
-    nassh.sftp.fsp.sftpInstances[this.mountOptions.fileSystemId] = {
+    fsp.sftpInstances[this.mountOptions.fileSystemId] = {
       sftpClient: lib.notNull(this.sftpClient),
       exit: this.exit.bind(this),
     };
