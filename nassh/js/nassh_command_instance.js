@@ -13,6 +13,8 @@ import {Agent} from './nassh_agent.js';
 import {setDefaultBackend} from './nassh_buffer.js';
 import {Cli as nasftpCli} from './nasftp_cli.js';
 import {gcseRefreshCert, getGnubbyExtension} from './nassh_google.js';
+import {LocalPreferenceManager,
+        PreferenceManager} from './nassh_preference_manager.js';
 import {Corp as RelayCorp} from './nassh_relay_corp.js';
 import {Corpv4 as RelayCorpv4} from './nassh_relay_corpv4.js';
 import {Sshfe as RelaySshfe} from './nassh_relay_sshfe.js';
@@ -98,8 +100,8 @@ export CommandInstance({io, ...argv}) {
   this.profileId_ = null;
 
   // Root preference managers.
-  this.prefs_ = new nassh.PreferenceManager();
-  this.localPrefs_ = new nassh.LocalPreferenceManager();
+  this.prefs_ = new PreferenceManager();
+  this.localPrefs_ = new LocalPreferenceManager();
 
   // Prevent us from reporting an exit twice.
   this.exited_ = false;
@@ -417,8 +419,8 @@ CommandInstance.prototype.connectToArgString = function(argstr) {
  * Common phases that we run before making an actual connection.
  *
  * @param {string} profileID Terminal preference profile name.
- * @param {function(!nassh.PreferenceManager)} callback Callback when the prefs
- *     have finished loading.
+ * @param {function(!PreferenceManager)} callback Callback when the prefs have
+ *     finished loading.
  */
 CommandInstance.prototype.commonProfileSetup_ = function(profileID, callback) {
   const onReadStorage = () => {

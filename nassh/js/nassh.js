@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import {PreferenceManager} from './nassh_preference_manager.js';
 
 /**
  * Non-null if nassh is running as an extension.
@@ -149,7 +149,7 @@ export function exportPreferences(onComplete) {
   rv.magic = 'nassh-prefs';
   rv.version = 1;
 
-  const nasshPrefs = new nassh.PreferenceManager();
+  const nasshPrefs = new PreferenceManager();
   nasshPrefs.readStorage(function() {
     // Export all the connection settings.
     rv.nassh = nasshPrefs.exportAsJson();
@@ -200,7 +200,7 @@ export function importPreferences(prefsObject, onComplete) {
     throw new Error('Bad version, expected 1, got: ' + prefsObject.version);
   }
 
-  const nasshPrefs = new nassh.PreferenceManager();
+  const nasshPrefs = new PreferenceManager();
   nasshPrefs.importFromJson(prefsObject.nassh, () => {
     for (const terminalProfile in prefsObject.hterm) {
       const prefs = new hterm.PreferenceManager(
