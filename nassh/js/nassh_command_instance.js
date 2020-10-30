@@ -39,7 +39,7 @@ import * as WasshSyscallHandler from '../wassh/js/syscall_handler.js';
  * @param {!Object} argv The argument object passed in from the Terminal.
  * @constructor
  */
-nassh.CommandInstance = function({io, ...argv}) {
+export CommandInstance({io, ...argv}) {
   // Command arguments.
   this.argv_ = argv;
 
@@ -105,7 +105,7 @@ nassh.CommandInstance = function({io, ...argv}) {
 
   // Buffer for data coming from the terminal.
   this.inputBuffer_ = new InputBuffer();
-};
+}
 
 /**
  * The name of this command used in messages to the user.
@@ -113,30 +113,30 @@ nassh.CommandInstance = function({io, ...argv}) {
  * Perhaps this will also be used by the user to invoke this command if we
  * build a command line shell.
  */
-nassh.CommandInstance.prototype.commandName = 'nassh';
+CommandInstance.prototype.commandName = 'nassh';
 
 /**
  * Static run method invoked by the terminal.
  *
  * @param {!Object} argv
- * @return {!nassh.CommandInstance}
+ * @return {!CommandInstance}
  */
-nassh.CommandInstance.run = function(argv) {
-  return new nassh.CommandInstance(argv);
+CommandInstance.run = function(argv) {
+  return new CommandInstance(argv);
 };
 
 /**
  * When the command exit is from nassh instead of ssh_client.  The ssh module
  * can only ever exit with positive values, so negative values are reserved.
  */
-nassh.CommandInstance.EXIT_INTERNAL_ERROR = -1;
+const EXIT_INTERNAL_ERROR = -1;
 
 /**
  * Start the nassh command.
  *
- * Instance run method invoked by the nassh.CommandInstance ctor.
+ * Instance run method invoked by the CommandInstance ctor.
  */
-nassh.CommandInstance.prototype.run = function() {
+CommandInstance.prototype.run = function() {
   // Useful for console debugging.
   window.nassh_ = this;
 
@@ -284,7 +284,7 @@ nassh.CommandInstance.prototype.run = function() {
  *
  * @param {string} argstr The connection ArgString.
  */
-nassh.CommandInstance.prototype.reconnect = function(argstr) {
+CommandInstance.prototype.reconnect = function(argstr) {
   // Terminal reset.
   if (!this.resetTerminal()) {
     this.io.print('\x1b[!p');
@@ -303,7 +303,7 @@ nassh.CommandInstance.prototype.reconnect = function(argstr) {
 /**
  * Event for when the window dimensions change.
  */
-nassh.CommandInstance.prototype.updateWindowDimensions_ = function() {
+CommandInstance.prototype.updateWindowDimensions_ = function() {
   if (!this.profileId_) {
     // We haven't connected yet, so nothing to save.
     return;
@@ -333,7 +333,7 @@ nassh.CommandInstance.prototype.updateWindowDimensions_ = function() {
 };
 
 /** Prompt for destination */
-nassh.CommandInstance.prototype.promptForDestination_ = function() {
+CommandInstance.prototype.promptForDestination_ = function() {
   const connectDialog = this.io.createFrame(
       lib.f.getURL('/html/nassh_connect_dialog.html'), null);
 
@@ -385,7 +385,7 @@ nassh.CommandInstance.prototype.promptForDestination_ = function() {
 };
 
 /** @param {string} argstr */
-nassh.CommandInstance.prototype.connectToArgString = function(argstr) {
+CommandInstance.prototype.connectToArgString = function(argstr) {
   const isMount = (this.storage.getItem('nassh.isMount') == 'true');
   const isSftp = (this.storage.getItem('nassh.isSftp') == 'true');
   this.storage.removeItem('nassh.isMount');
@@ -419,16 +419,14 @@ nassh.CommandInstance.prototype.connectToArgString = function(argstr) {
  * @param {function(!nassh.PreferenceManager)} callback Callback when the prefs
  *     have finished loading.
  */
-nassh.CommandInstance.prototype.commonProfileSetup_ = function(
-    profileID, callback) {
-
+CommandInstance.prototype.commonProfileSetup_ = function(profileID, callback) {
   const onReadStorage = () => {
     let prefs;
     try {
       prefs = this.prefs_.getProfile(profileID);
     } catch (e) {
       this.io.println(nassh.msg('GET_PROFILE_ERROR', [profileID, e]));
-      this.exit(nassh.CommandInstance.EXIT_INTERNAL_ERROR, true);
+      this.exit(EXIT_INTERNAL_ERROR, true);
       return;
     }
 
@@ -453,7 +451,7 @@ nassh.CommandInstance.prototype.commonProfileSetup_ = function(
  * @param {!Object} prefs
  * @return {!Object}
  */
-nassh.CommandInstance.prototype.prefsToConnectParams_ = function(prefs) {
+CommandInstance.prototype.prefsToConnectParams_ = function(prefs) {
   return {
     username: prefs.get('username'),
     hostname: prefs.get('hostname'),
@@ -471,7 +469,7 @@ nassh.CommandInstance.prototype.prefsToConnectParams_ = function(prefs) {
  *
  * @param {string} profileID Terminal preference profile name.
  */
-nassh.CommandInstance.prototype.mountProfile = function(profileID) {
+CommandInstance.prototype.mountProfile = function(profileID) {
   const port = chrome.runtime.connect({name: 'mount'});
 
   // The main event loop -- process messages from the bg page.
@@ -482,7 +480,7 @@ nassh.CommandInstance.prototype.mountProfile = function(profileID) {
     if (error) {
       io.println(message);
       io.pop();
-      this.exit(nassh.CommandInstance.EXIT_INTERNAL_ERROR, true);
+      this.exit(EXIT_INTERNAL_ERROR, true);
       port.disconnect();
       return;
     }
@@ -591,7 +589,7 @@ nassh.CommandInstance.prototype.mountProfile = function(profileID) {
  *
  * @param {string} profileID Terminal preference profile name.
  */
-nassh.CommandInstance.prototype.sftpConnectToProfile = function(profileID) {
+CommandInstance.prototype.sftpConnectToProfile = function(profileID) {
   const onStartup = (prefs) => {
     this.isSftp = true;
     this.sftpClient = new sftpClient();
@@ -607,7 +605,7 @@ nassh.CommandInstance.prototype.sftpConnectToProfile = function(profileID) {
  *
  * @param {string} profileID Terminal preference profile name.
  */
-nassh.CommandInstance.prototype.connectToProfile = function(profileID) {
+CommandInstance.prototype.connectToProfile = function(profileID) {
   const onStartup = (prefs) => {
     this.connectTo(this.prefsToConnectParams_(prefs));
   };
@@ -634,8 +632,7 @@ nassh.CommandInstance.prototype.connectToProfile = function(profileID) {
  * @return {?Object} Returns null if we couldn't parse the destination.
  *     An object if we were able to parse out the connect settings.
  */
-nassh.CommandInstance.parseURI = function(uri, stripSchema = true,
-                                          decodeComponents = false) {
+export function parseURI(uri, stripSchema = true, decodeComponents = false) {
   let schema;
   if (stripSchema) {
     schema = uri.split(':', 1)[0];
@@ -743,7 +740,7 @@ nassh.CommandInstance.parseURI = function(uri, stripSchema = true,
     schema: schema,
     uri: uri,
   }, params);
-};
+}
 
 /**
  * Parse the destination string.
@@ -756,7 +753,7 @@ nassh.CommandInstance.parseURI = function(uri, stripSchema = true,
  * @return {?Object} Returns null if we couldn't parse the destination.
  *     An object if we were able to parse out the connect settings.
  */
-nassh.CommandInstance.parseDestination = function(destination) {
+export function parseDestination(destination) {
   let stripSchema = false;
   let decodeComponents = false;
 
@@ -775,8 +772,7 @@ nassh.CommandInstance.parseDestination = function(destination) {
     decodeComponents = true;
   }
 
-  const rv = nassh.CommandInstance.parseURI(destination, stripSchema,
-                                            decodeComponents);
+  const rv = parseURI(destination, stripSchema, decodeComponents);
   if (rv === null) {
     return rv;
   }
@@ -797,23 +793,23 @@ nassh.CommandInstance.parseDestination = function(destination) {
   // If the fingerprint is set, maybe add it to the known keys list.
 
   return rv;
-};
+}
 
 /**
  * Initiate a connection to a remote host given a destination string.
  *
  * @param {string} destination A string of the form username@host[:port].
  */
-nassh.CommandInstance.prototype.connectToDestination = function(destination) {
+CommandInstance.prototype.connectToDestination = function(destination) {
   if (destination == 'crosh') {
     this.terminalLocation.href = 'crosh.html';
     return;
   }
 
-  const rv = nassh.CommandInstance.parseDestination(destination);
+  const rv = parseDestination(destination);
   if (rv === null) {
     this.io.println(nassh.msg('BAD_DESTINATION', [destination]));
-    this.exit(nassh.CommandInstance.EXIT_INTERNAL_ERROR, true);
+    this.exit(EXIT_INTERNAL_ERROR, true);
     return;
   }
   if (rv.schema === 'sftp') {
@@ -833,11 +829,11 @@ nassh.CommandInstance.prototype.connectToDestination = function(destination) {
  *
  * @param {string} destination A string of the form username@host[:port].
  */
-nassh.CommandInstance.prototype.mountDestination = function(destination) {
+CommandInstance.prototype.mountDestination = function(destination) {
   // This code path should currently be unreachable.  If that ever changes,
   // we can look at merging with the mountProfile code.
   this.io.println('Not implemented; please file a bug.');
-  this.exit(nassh.CommandInstance.EXIT_INTERNAL_ERROR, true);
+  this.exit(EXIT_INTERNAL_ERROR, true);
 };
 
 /**
@@ -850,7 +846,7 @@ nassh.CommandInstance.prototype.mountDestination = function(destination) {
  * @param {string} argstr The full ssh command line.
  * @return {!Object} The various components.
  */
-nassh.CommandInstance.splitCommandLine = function(argstr) {
+export function splitCommandLine(argstr) {
   let args = argstr || '';
   let command = '';
 
@@ -887,19 +883,18 @@ nassh.CommandInstance.splitCommandLine = function(argstr) {
     args: ary,
     command: command,
   };
-};
+}
 
 /**
  * Initiate a SFTP connection to a remote host.
  *
  * @param {string} destination A string of the form username@host[:port].
  */
-nassh.CommandInstance.prototype.sftpConnectToDestination = function(
-    destination) {
-  const rv = nassh.CommandInstance.parseDestination(destination);
+CommandInstance.prototype.sftpConnectToDestination = function(destination) {
+  const rv = parseDestination(destination);
   if (rv === null) {
     this.io.println(nassh.msg('BAD_DESTINATION', [destination]));
-    this.exit(nassh.CommandInstance.EXIT_INTERNAL_ERROR, true);
+    this.exit(EXIT_INTERNAL_ERROR, true);
     return;
   }
 
@@ -921,7 +916,7 @@ nassh.CommandInstance.prototype.sftpConnectToDestination = function(
  * @param {function(!Object, !Object): !Promise<void>=} finalize Call this
  *     instead of the normal connectToFinalize_.
  */
-nassh.CommandInstance.prototype.connectTo = async function(params, finalize) {
+CommandInstance.prototype.connectTo = async function(params, finalize) {
   if (params.hostname == '>crosh') {
     // TODO: This should be done better.
     const template = 'crosh.html?profile=%encodeURIComponent(terminalProfile)';
@@ -971,20 +966,19 @@ nassh.CommandInstance.prototype.connectTo = async function(params, finalize) {
   // First tokenize the options into an object we can work with more easily.
   let /** @type {!Object<string, string>} */ options = {};
   try {
-    options = nassh.CommandInstance.tokenizeOptions(params.nasshOptions);
+    options = tokenizeOptions(params.nasshOptions);
   } catch (e) {
     this.io.println(nassh.msg('NASSH_OPTIONS_ERROR', [e]));
-    this.exit(nassh.CommandInstance.EXIT_INTERNAL_ERROR, true);
+    this.exit(EXIT_INTERNAL_ERROR, true);
     return;
   }
 
   let /** @type {!Object<string, string>} */ userOptions = {};
   try {
-    userOptions = nassh.CommandInstance.tokenizeOptions(
-        params.nasshUserOptions);
+    userOptions = tokenizeOptions(params.nasshUserOptions);
   } catch (e) {
     this.io.println(nassh.msg('NASSH_OPTIONS_ERROR', [e]));
-    this.exit(nassh.CommandInstance.EXIT_INTERNAL_ERROR, true);
+    this.exit(EXIT_INTERNAL_ERROR, true);
     return;
   }
 
@@ -1002,13 +996,11 @@ nassh.CommandInstance.prototype.connectTo = async function(params, finalize) {
   });
 
   // Finally post process the combined result.
-  options = nassh.CommandInstance.postProcessOptions(
-      options, params.hostname, params.username);
+  options = postProcessOptions(options, params.hostname, params.username);
 
   // Merge ssh options from the ssh:// URI that we believe are safe.
   params.userSshArgs = [];
-  const userSshOptionsList = nassh.CommandInstance.splitCommandLine(
-      params.nasshUserSshOptions).args;
+  const userSshOptionsList = splitCommandLine(params.nasshUserSshOptions).args;
   const safeSshOptions = new Set([
     '-4', '-6', '-a', '-A', '-C', '-q', '-Q', '-v', '-V',
   ]);
@@ -1116,7 +1108,7 @@ nassh.CommandInstance.prototype.connectTo = async function(params, finalize) {
       this.storage.setItem('nassh.isSftp', this.isSftp);
 
       if (!this.relay_.redirect()) {
-        this.exit(nassh.CommandInstance.EXIT_INTERNAL_ERROR, true);
+        this.exit(EXIT_INTERNAL_ERROR, true);
       }
       return;
     }
@@ -1124,7 +1116,7 @@ nassh.CommandInstance.prototype.connectTo = async function(params, finalize) {
     // Unknown proxy mode.
     this.io.println(nassh.msg('NASSH_OPTIONS_ERROR',
                               [`--proxy-mode=${options['--proxy-mode']}`]));
-    this.exit(nassh.CommandInstance.EXIT_INTERNAL_ERROR, true);
+    this.exit(EXIT_INTERNAL_ERROR, true);
     return;
   }
 
@@ -1150,8 +1142,7 @@ nassh.CommandInstance.prototype.connectTo = async function(params, finalize) {
  *    prefsToConnectParams_ helper.
  * @param {!Object} options The nassh specific options.
  */
-nassh.CommandInstance.prototype.connectToFinalize_ = async function(
-    params, options) {
+CommandInstance.prototype.connectToFinalize_ = async function(params, options) {
   // Make sure the selected ssh-client version is somewhat valid.
   if (options['--ssh-client-version']) {
     this.sshClientVersion_ = options['--ssh-client-version'];
@@ -1228,7 +1219,7 @@ nassh.CommandInstance.prototype.connectToFinalize_ = async function(
 
   // Finally, we append the custom command line the user has constructed.
   // This matches native `ssh` behavior and makes our lives simpler.
-  const extraArgs = nassh.CommandInstance.splitCommandLine(params.argstr);
+  const extraArgs = splitCommandLine(params.argstr);
   if (extraArgs.args) {
     argv.arguments = argv.arguments.concat(extraArgs.args);
   }
@@ -1274,7 +1265,7 @@ nassh.CommandInstance.prototype.connectToFinalize_ = async function(
  * @param {string=} optionString The set of --long options to parse.
  * @return {!Object<string, string>} A map of --option to its value.
  */
-nassh.CommandInstance.tokenizeOptions = function(optionString = '') {
+export function tokenizeOptions(optionString = '') {
   const rv = {};
 
   // If it's empty, return right away else the regex split below will create
@@ -1308,7 +1299,7 @@ nassh.CommandInstance.tokenizeOptions = function(optionString = '') {
   }
 
   return rv;
-};
+}
 
 /**
  * Expand & process nassh options.
@@ -1318,8 +1309,7 @@ nassh.CommandInstance.tokenizeOptions = function(optionString = '') {
  * @param {string} username The ssh username we're using.
  * @return {!Object<string, *>} A map of --option to its value.
  */
-nassh.CommandInstance.postProcessOptions = function(
-    options, hostname, username) {
+export function postProcessOptions(options, hostname, username) {
   let rv = Object.assign(options);
 
   // Handle various named "configs" we have.
@@ -1391,7 +1381,7 @@ nassh.CommandInstance.postProcessOptions = function(
   }
 
   return rv;
-};
+}
 
 /**
  * Dispatch a "message" to one of a collection of message handlers.
@@ -1400,8 +1390,7 @@ nassh.CommandInstance.postProcessOptions = function(
  * @param {!Object} handlers
  * @param {!Object} msg
  */
-nassh.CommandInstance.prototype.dispatchMessage_ = function(
-    desc, handlers, msg) {
+CommandInstance.prototype.dispatchMessage_ = function(desc, handlers, msg) {
   if (msg.name in handlers) {
     handlers[msg.name].apply(this, msg.argv);
   } else {
@@ -1415,7 +1404,7 @@ nassh.CommandInstance.prototype.dispatchMessage_ = function(
  * @return {!Promise<void>}
  * @suppress {checkTypes} module$__$wasi_js_bindings$js naming confusion.
  */
-nassh.CommandInstance.prototype.initWasmPlugin_ =
+CommandInstance.prototype.initWasmPlugin_ =
     async function(argv, environ) {
   const executable = `../../plugin/${this.sshClientVersion_}/ssh.wasm`;
   const settings = {executable, argv, environ};
@@ -1429,7 +1418,7 @@ nassh.CommandInstance.prototype.initWasmPlugin_ =
 };
 
 /** @param {function()} onComplete */
-nassh.CommandInstance.prototype.initNaclPlugin_ = function(onComplete) {
+CommandInstance.prototype.initNaclPlugin_ = function(onComplete) {
   const onPluginLoaded = () => {
     this.io.println(nassh.msg('PLUGIN_LOADING_COMPLETE'));
     onComplete();
@@ -1457,7 +1446,7 @@ nassh.CommandInstance.prototype.initNaclPlugin_ = function(onComplete) {
   const errorHandler = (ev) => {
     this.io.println(nassh.msg('PLUGIN_LOADING_FAILED'));
     console.error('loading plugin failed', ev);
-    this.exit(nassh.CommandInstance.EXIT_INTERNAL_ERROR, false);
+    this.exit(EXIT_INTERNAL_ERROR, false);
   };
   this.plugin_.addEventListener('crash', errorHandler);
   this.plugin_.addEventListener('error', errorHandler);
@@ -1473,7 +1462,7 @@ nassh.CommandInstance.prototype.initNaclPlugin_ = function(onComplete) {
  * @param {function()} onComplete
  * @return {!Promise<void>}
  */
-nassh.CommandInstance.prototype.initPlugin_ = async function(argv, onComplete) {
+CommandInstance.prototype.initPlugin_ = async function(argv, onComplete) {
   if (this.sshClientVersion_.startsWith('pnacl')) {
     return this.initNaclPlugin_(onComplete);
   } else {
@@ -1485,7 +1474,7 @@ nassh.CommandInstance.prototype.initPlugin_ = async function(argv, onComplete) {
 /**
  * Remove the plugin from the runtime.
  */
-nassh.CommandInstance.prototype.removePlugin_ = function() {
+CommandInstance.prototype.removePlugin_ = function() {
   if (this.plugin_) {
     this.plugin_.remove();
     this.plugin_ = null;
@@ -1497,7 +1486,7 @@ nassh.CommandInstance.prototype.removePlugin_ = function() {
  *
  * @param {string} data The input from the terminal.
  */
-nassh.CommandInstance.prototype.onVTKeystroke_ = function(data) {
+CommandInstance.prototype.onVTKeystroke_ = function(data) {
   this.inputBuffer_.write(data);
 };
 
@@ -1512,7 +1501,7 @@ nassh.CommandInstance.prototype.onVTKeystroke_ = function(data) {
  * @return {!Object} The newly created stream.
  * @suppress {missingProperties} https://github.com/google/closure-compiler/issues/946
  */
-nassh.CommandInstance.prototype.createTtyStream = function(
+CommandInstance.prototype.createTtyStream = function(
     fd, allowRead, allowWrite, onOpen) {
   const arg = {
     fd: fd,
@@ -1546,7 +1535,7 @@ nassh.CommandInstance.prototype.createTtyStream = function(
  * @param {string} name The name of the message to send.
  * @param {!Array} args The message arguments.
  */
-nassh.CommandInstance.prototype.sendToPlugin_ = function(name, args) {
+CommandInstance.prototype.sendToPlugin_ = function(name, args) {
   try {
     this.plugin_.postMessage({name: name, arguments: args});
   } catch (e) {
@@ -1564,7 +1553,7 @@ nassh.CommandInstance.prototype.sendToPlugin_ = function(name, args) {
  *
  * @param {string} string The string to send.
  */
-nassh.CommandInstance.prototype.sendString_ = function(string) {
+CommandInstance.prototype.sendString_ = function(string) {
   this.inputBuffer_.write(string);
 };
 
@@ -1574,7 +1563,7 @@ nassh.CommandInstance.prototype.sendString_ = function(string) {
  * @param {string|number} width The new terminal width.
  * @param {string|number} height The new terminal height.
  */
-nassh.CommandInstance.prototype.onTerminalResize_ = function(width, height) {
+CommandInstance.prototype.onTerminalResize_ = function(width, height) {
   this.sendToPlugin_('onResize', [Number(width), Number(height)]);
 };
 
@@ -1584,7 +1573,7 @@ nassh.CommandInstance.prototype.onTerminalResize_ = function(width, height) {
  * @param {number} code Exit code, 0 for success.
  * @param {boolean} noReconnect
  */
-nassh.CommandInstance.prototype.exit = function(code, noReconnect) {
+CommandInstance.prototype.exit = function(code, noReconnect) {
   if (this.exited_) {
     return;
   }
@@ -1656,7 +1645,7 @@ nassh.CommandInstance.prototype.exit = function(code, noReconnect) {
  * @param {!Event} e Before unload event.
  * @return {string|undefined} Message to display.
  */
-nassh.CommandInstance.prototype.onBeforeUnload_ = function(e) {
+CommandInstance.prototype.onBeforeUnload_ = function(e) {
   if (hterm.windowType == 'popup') {
     return;
   }
@@ -1675,7 +1664,7 @@ nassh.CommandInstance.prototype.onBeforeUnload_ = function(e) {
  *
  * @param {!Object} e
  */
-nassh.CommandInstance.prototype.onPluginMessage_ = function(e) {
+CommandInstance.prototype.onPluginMessage_ = function(e) {
   // TODO: We should adjust all our callees to avoid this.
   e.data.argv = e.data.arguments;
   this.dispatchMessage_('plugin', this.onPlugin_, e.data);
@@ -1686,7 +1675,7 @@ nassh.CommandInstance.prototype.onPluginMessage_ = function(e) {
  *
  * @suppress {lintChecks} Allow non-primitive prototype property.
  */
-nassh.CommandInstance.prototype.onConnectDialog_ = {};
+CommandInstance.prototype.onConnectDialog_ = {};
 
 /**
  * Sent from the dialog when the user chooses to switch to mosh.
@@ -1705,11 +1694,11 @@ nassh.CommandInstance.prototype.onConnectDialog_.mosh = function(
 /**
  * Sent from the dialog when the user chooses to mount a profile.
  *
- * @this {nassh.CommandInstance}
+ * @this {CommandInstance}
  * @param {!hterm.Frame} dialogFrame
  * @param {string} profileID Terminal preference profile name.
  */
-nassh.CommandInstance.prototype.onConnectDialog_.mountProfile = function(
+CommandInstance.prototype.onConnectDialog_.mountProfile = function(
     dialogFrame, profileID) {
   dialogFrame.close();
 
@@ -1719,11 +1708,11 @@ nassh.CommandInstance.prototype.onConnectDialog_.mountProfile = function(
 /**
  * Sent from the dialog when the user chooses to connect to a profile via sftp.
  *
- * @this {nassh.CommandInstance}
+ * @this {CommandInstance}
  * @param {!hterm.Frame} dialogFrame
  * @param {string} profileID Terminal preference profile name.
  */
-nassh.CommandInstance.prototype.onConnectDialog_.sftpConnectToProfile =
+CommandInstance.prototype.onConnectDialog_.sftpConnectToProfile =
     function(dialogFrame, profileID) {
   dialogFrame.close();
 
@@ -1733,11 +1722,11 @@ nassh.CommandInstance.prototype.onConnectDialog_.sftpConnectToProfile =
 /**
  * Sent from the dialog when the user chooses to connect to a profile.
  *
- * @this {nassh.CommandInstance}
+ * @this {CommandInstance}
  * @param {!hterm.Frame} dialogFrame
  * @param {string} profileID Terminal preference profile name.
  */
-nassh.CommandInstance.prototype.onConnectDialog_.connectToProfile = function(
+CommandInstance.prototype.onConnectDialog_.connectToProfile = function(
     dialogFrame, profileID) {
   dialogFrame.close();
 
@@ -1749,24 +1738,24 @@ nassh.CommandInstance.prototype.onConnectDialog_.connectToProfile = function(
  *
  * @suppress {lintChecks} Allow non-primitive prototype property.
  */
-nassh.CommandInstance.prototype.onPlugin_ = {};
+CommandInstance.prototype.onPlugin_ = {};
 
 /**
  * Log a message from the plugin.
  *
  * @param {string} str Message to log to the console.
  */
-nassh.CommandInstance.prototype.onPlugin_.printLog = function(str) {
+CommandInstance.prototype.onPlugin_.printLog = function(str) {
   console.log('plugin log: ' + str);
 };
 
 /**
  * Plugin has exited.
  *
- * @this {nassh.CommandInstance}
+ * @this {CommandInstance}
  * @param {number} code Exit code, 0 for success.
  */
-nassh.CommandInstance.prototype.onPlugin_.exit = function(code) {
+CommandInstance.prototype.onPlugin_.exit = function(code) {
   console.log('plugin exit: ' + code);
   this.onPluginExit(code);
   this.exit(code, /* noReconnect= */ false);
@@ -1780,12 +1769,12 @@ nassh.CommandInstance.prototype.onPlugin_.exit = function(code) {
  *
  * In the future, the plugin may handle its own files.
  *
- * @this {nassh.CommandInstance}
+ * @this {CommandInstance}
  * @param {number} fd The integer to associate with this request.
  * @param {string} path The path to the file to open.
  * @param {number} mode The mode to open the path.
  */
-nassh.CommandInstance.prototype.onPlugin_.openFile = function(fd, path, mode) {
+CommandInstance.prototype.onPlugin_.openFile = function(fd, path, mode) {
   let isAtty;
   const onOpen = (success) => {
     this.sendToPlugin_('onOpenFile', [fd, success, isAtty]);
@@ -1815,13 +1804,12 @@ nassh.CommandInstance.prototype.onPlugin_.openFile = function(fd, path, mode) {
 };
 
 /**
- * @this {nassh.CommandInstance}
+ * @this {CommandInstance}
  * @param {number} fd
  * @param {string} host
  * @param {number} port
  */
-nassh.CommandInstance.prototype.onPlugin_.openSocket = function(
-    fd, host, port) {
+CommandInstance.prototype.onPlugin_.openSocket = function(fd, host, port) {
   let stream = null;
 
   /**
@@ -1869,11 +1857,11 @@ nassh.CommandInstance.prototype.onPlugin_.openSocket = function(
  *
  * This is used to write to HTML5 Filesystem files.
  *
- * @this {nassh.CommandInstance}
+ * @this {CommandInstance}
  * @param {number} fd The file handle to write to.
  * @param {!ArrayBuffer} data The content to write.
  */
-nassh.CommandInstance.prototype.onPlugin_.write = function(fd, data) {
+CommandInstance.prototype.onPlugin_.write = function(fd, data) {
   const stream = this.streams_.getStreamByFd(fd);
 
   if (!stream) {
@@ -1898,7 +1886,7 @@ nassh.CommandInstance.prototype.onPlugin_.write = function(fd, data) {
  *
  * @param {function()=} callback Callback when initialization finishes.
  */
-nassh.CommandInstance.prototype.onSftpInitialised = function(callback) {
+CommandInstance.prototype.onSftpInitialised = function(callback) {
   if (this.isMount) {
     this.mountOptions['persistent'] = false;
 
@@ -1926,11 +1914,11 @@ nassh.CommandInstance.prototype.onSftpInitialised = function(callback) {
 /**
  * Plugin wants to read from a fd.
  *
- * @this {nassh.CommandInstance}
+ * @this {CommandInstance}
  * @param {number} fd The file handle to read from.
  * @param {number} size How many bytes to read.
  */
-nassh.CommandInstance.prototype.onPlugin_.read = function(fd, size) {
+CommandInstance.prototype.onPlugin_.read = function(fd, size) {
   const stream = this.streams_.getStreamByFd(fd);
 
   if (!stream) {
@@ -1946,10 +1934,10 @@ nassh.CommandInstance.prototype.onPlugin_.read = function(fd, size) {
 /**
  * Plugin wants to close a file descriptor.
  *
- * @this {nassh.CommandInstance}
+ * @this {CommandInstance}
  * @param {number} fd The file handle to close.
  */
-nassh.CommandInstance.prototype.onPlugin_.close = function(fd) {
+CommandInstance.prototype.onPlugin_.close = function(fd) {
   const stream = this.streams_.getStreamByFd(fd);
 
   if (!stream) {
