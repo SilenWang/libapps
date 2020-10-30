@@ -907,7 +907,7 @@ nassh.CommandInstance.prototype.sftpConnectToDestination = function(
   this.terminalLocation.hash = destination;
 
   this.isSftp = true;
-  this.sftpClient = new nassh.sftp.Client();
+  this.sftpClient = new sftpClient();
 
   this.connectTo(rv);
 };

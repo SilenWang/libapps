@@ -2,6 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import {Packet} from './nassh_sftp_packet.js';
+import {
+  AttrsPacket, DataPacket, DiskFreePacket, ExtendedReplyPacket, HandlePacket,
+  NamePacket, OpenFlags, RequestPackets, ResponsePackets, setFileAttrs,
+  StatusCodes, StatusPacket, UnknownPacket,
+} from './nassh_sftp_packet_types.js';
 import {StatusError} from './nassh_sftp_status.js';
 
 /**
@@ -143,7 +149,7 @@ Client.prototype.parseBuffer_ = function() {
   this.pendingMessageSize_ = null;
 
   // Create packet containing the buffer.
-  const packet = new nassh.sftp.Packet(data);
+  const packet = new Packet(data);
 
   // onPacket handler will return true if valid, else false.
   return this.onPacket(packet);
@@ -155,15 +161,14 @@ Client.prototype.parseBuffer_ = function() {
  * request id, it will be returned with the callback. Finding and executing
  * a callback will return true, else will return false if an error occurred.
  *
- * @param {!nassh.sftp.Packet} packet
+ * @param {!Packet} packet
  * @return {boolean}
  */
 Client.prototype.onPacket = function(packet) {
   const packetType = packet.getUint8();
 
   // Obtain the response packet's constructor and create it.
-  const ResponseType = nassh.sftp.packets.ResponsePackets[packetType]
-      || nassh.sftp.packets.UnknownPacket;
+  const ResponseType = ResponsePackets[packetType] || UnknownPacket;
   const responsePacket = new ResponseType(packet);
 
   // get request id and execute the callback (if found)
@@ -203,10 +208,9 @@ Client.prototype.sendToPlugin_ = function(name, args) {
  * Sends a SFTP request and awaits the response.
  *
  * @param {number|string} type SFTP packet type of outgoing request.
- * @param {!nassh.sftp.Packet} data The body of the request (not including
- *    length, type and requestId)
- * @return {!Promise<!nassh.sftp.Packet>} A Promise that resolves with the
- *     response packet
+ * @param {!Packet} data The body of the request (not including length, type
+ *    and requestId).
+ * @return {!Promise<!Packet>} A Promise that resolves with the response packet.
  */
 Client.prototype.sendRequest_ = function(type, data) {
   if (!this.isInitialised) {
@@ -216,10 +220,10 @@ Client.prototype.sendRequest_ = function(type, data) {
 
   // First construct the packet type portion of the packet header.
   const requestId = this.requestId_++;
-  const packetType = new nassh.sftp.Packet();
+  const packetType = new Packet();
   if (typeof type == 'string') {
     // Handle extended packets.
-    packetType.setUint8(nassh.sftp.packets.RequestPackets.EXTENDED);
+    packetType.setUint8(RequestPackets.EXTENDED);
     packetType.setUint32(requestId);
     packetType.setString(type);
   } else {
@@ -231,7 +235,7 @@ Client.prototype.sendRequest_ = function(type, data) {
   // Now create a packet with the total length, followed by the packet type,
   // followed by the payload.  A bit backwards.
   const length = data.getLength() + packetType.getLength();
-  const packet = new nassh.sftp.Packet(length + 4);
+  const packet = new Packet(length + 4);
   packet.setUint32(length);
   packet.setData(packetType.toByteArray());
   packet.setData(data.toByteArray());
@@ -245,15 +249,15 @@ Client.prototype.sendRequest_ = function(type, data) {
 /**
  * Checks to see whether the response packet is of the expected type or not.
  *
- * @param {!nassh.sftp.Packet} responsePacket
- * @param {function(new:nassh.sftp.Packet,
- *     !nassh.sftp.Packet)} expectedPacketType Type of expected packet.
+ * @param {!Packet} responsePacket
+ * @param {function(new:Packet, !Packet)} expectedPacketType Type of expected
+ *     packet.
  * @param {string} requestType
- * @return {!nassh.sftp.Packet}
+ * @return {!Packet}
  */
 Client.prototype.isExpectedResponse_ = function(
     responsePacket, expectedPacketType, requestType) {
-  if (responsePacket instanceof nassh.sftp.packets.StatusPacket) {
+  if (responsePacket instanceof StatusPacket) {
     throw new StatusError(responsePacket, requestType);
   }
 
@@ -268,17 +272,17 @@ Client.prototype.isExpectedResponse_ = function(
 /**
  * Checks to see whether the response packet was a successful status packet.
  *
- * @param {!nassh.sftp.Packet} responsePacket
+ * @param {!Packet} responsePacket
  * @param {string} requestType
- * @return {!nassh.sftp.Packet}
+ * @return {!Packet}
  */
 Client.prototype.isSuccessResponse_ = function(responsePacket, requestType) {
-  if (!(responsePacket instanceof nassh.sftp.packets.StatusPacket)) {
+  if (!(responsePacket instanceof StatusPacket)) {
         throw new TypeError('Received unexpected response to '
                             + requestType + ' packet: ' + responsePacket);
   }
 
-  if (responsePacket.code != nassh.sftp.packets.StatusCodes.OK) {
+  if (responsePacket.code != StatusCodes.OK) {
     throw new StatusError(responsePacket, requestType);
   }
 
@@ -288,13 +292,13 @@ Client.prototype.isSuccessResponse_ = function(responsePacket, requestType) {
 /**
  * Checks to see whether the response packet was a name packet.
  *
- * @param {!nassh.sftp.Packet} responsePacket
+ * @param {!Packet} responsePacket
  * @param {string} requestType
- * @return {!nassh.sftp.Packet}
+ * @return {!Packet}
  */
 Client.prototype.isNameResponse_ = function(responsePacket, requestType) {
-  if (responsePacket instanceof nassh.sftp.packets.StatusPacket) {
-    if (responsePacket.code != nassh.sftp.packets.StatusCodes.EOF) {
+  if (responsePacket instanceof StatusPacket) {
+    if (responsePacket.code != StatusCodes.EOF) {
       throw new StatusError(responsePacket, requestType);
     }
 
@@ -302,7 +306,7 @@ Client.prototype.isNameResponse_ = function(responsePacket, requestType) {
     return responsePacket;
   }
 
-  if (!(responsePacket instanceof nassh.sftp.packets.NamePacket)) {
+  if (!(responsePacket instanceof NamePacket)) {
     throw new TypeError('Received unexpected response to '
                         + requestType + ' packet: ' + responsePacket);
   }
@@ -316,9 +320,9 @@ Client.prototype.isNameResponse_ = function(responsePacket, requestType) {
  * @return {!Promise<void>} Resolves when initialization is finished.
  */
 Client.prototype.init = async function() {
-  const packet = new nassh.sftp.Packet();
+  const packet = new Packet();
   packet.setUint32(5); // length, 5 bytes for type and version fields
-  packet.setUint8(nassh.sftp.packets.RequestPackets.INIT);
+  packet.setUint8(RequestPackets.INIT);
   packet.setUint32(this.protocolClientVersion);
 
   // Get through the initial init handshake.
@@ -360,13 +364,12 @@ Client.prototype.init = async function() {
  *     remote file attributes, or rejects (usually with a StatusError).
  */
 Client.prototype.fileStatus = function(path) {
-  const packet = new nassh.sftp.Packet();
+  const packet = new Packet();
   packet.setUtf8String(this.basePath_ + path);
 
-  return this.sendRequest_(nassh.sftp.packets.RequestPackets.STAT, packet)
+  return this.sendRequest_(RequestPackets.STAT, packet)
       .then((response) => {
-        return this.isExpectedResponse_(
-            response, nassh.sftp.packets.AttrsPacket, 'STAT');
+        return this.isExpectedResponse_(response, AttrsPacket, 'STAT');
       })
       .then((response) => response.attrs);
 };
@@ -379,13 +382,12 @@ Client.prototype.fileStatus = function(path) {
  *     remote file attributes, or rejects (usually with a StatusError).
  */
 Client.prototype.linkStatus = function(path) {
-  const packet = new nassh.sftp.Packet();
+  const packet = new Packet();
   packet.setUtf8String(this.basePath_ + path);
 
-  return this.sendRequest_(nassh.sftp.packets.RequestPackets.LSTAT, packet)
+  return this.sendRequest_(RequestPackets.LSTAT, packet)
       .then((response) => {
-        return this.isExpectedResponse_(
-              response, nassh.sftp.packets.AttrsPacket, 'LSTAT');
+        return this.isExpectedResponse_(response, AttrsPacket, 'LSTAT');
       })
       .then((response) => response.attrs);
 };
@@ -398,13 +400,12 @@ Client.prototype.linkStatus = function(path) {
  *     remote file attributes, or rejects (usually with a StatusError).
  */
 Client.prototype.fileHandleStatus = function(handle) {
-  const packet = new nassh.sftp.Packet();
+  const packet = new Packet();
   packet.setString(handle);
 
-  return this.sendRequest_(nassh.sftp.packets.RequestPackets.FSTAT, packet)
+  return this.sendRequest_(RequestPackets.FSTAT, packet)
       .then((response) => {
-        return this.isExpectedResponse_(
-            response, nassh.sftp.packets.AttrsPacket, 'FSTAT');
+        return this.isExpectedResponse_(response, AttrsPacket, 'FSTAT');
       })
       .then((response) => response.attrs);
 };
@@ -414,16 +415,16 @@ Client.prototype.fileHandleStatus = function(handle) {
  *
  * @param {string} path The path of the remote file
  * @param {!nassh.sftp.FileAttrs} attrs The file attributes to set (see the
- *     structure nassh.sftp.packets.getFileAttrs sets up)
- * @return {!Promise<!nassh.sftp.packets.AttrsPacket>} A Promise that resolves
- *     with the remote file attributes, or rejects (usually with a StatusError).
+ *     structure getFileAttrs sets up).
+ * @return {!Promise<!AttrsPacket>} A Promise that resolves with the remote
+ *     file attributes, or rejects (usually with a StatusError).
  */
 Client.prototype.setFileStatus = function(path, attrs) {
-  const packet = new nassh.sftp.Packet();
+  const packet = new Packet();
   packet.setUtf8String(this.basePath_ + path);
-  nassh.sftp.packets.setFileAttrs(packet, attrs);
+  setFileAttrs(packet, attrs);
 
-  return this.sendRequest_(nassh.sftp.packets.RequestPackets.SETSTAT, packet)
+  return this.sendRequest_(RequestPackets.SETSTAT, packet)
     .then((response) => this.isSuccessResponse_(response, 'SETSTAT'));
 };
 
@@ -432,16 +433,16 @@ Client.prototype.setFileStatus = function(path, attrs) {
  *
  * @param {string} handle The open file handle
  * @param {!nassh.sftp.FileAttrs} attrs The file attributes to set (see the
- *     structure nassh.sftp.packets.getFileAttrs sets up)
- * @return {!Promise<!nassh.sftp.packets.AttrsPacket>} A Promise that resolves
- *     with the remote file attributes, or rejects (usually with a StatusError).
+ *     structure getFileAttrs sets up).
+ * @return {!Promise<!AttrsPacket>} A Promise that resolves with the remote
+ *     file attributes, or rejects (usually with a StatusError).
  */
 Client.prototype.setFileHandleStatus = function(handle, attrs) {
-  const packet = new nassh.sftp.Packet();
+  const packet = new Packet();
   packet.setString(handle);
-  nassh.sftp.packets.setFileAttrs(packet, attrs);
+  setFileAttrs(packet, attrs);
 
-  return this.sendRequest_(nassh.sftp.packets.RequestPackets.FSETSTAT, packet)
+  return this.sendRequest_(RequestPackets.FSETSTAT, packet)
     .then((response) => this.isSuccessResponse_(response, 'FSETSTAT'));
 };
 
@@ -453,13 +454,12 @@ Client.prototype.setFileHandleStatus = function(handle, attrs) {
  *    directory handle, or rejects (usually with a StatusError)
  */
 Client.prototype.openDirectory = function(path) {
-  const packet = new nassh.sftp.Packet();
+  const packet = new Packet();
   packet.setUtf8String(this.basePath_ + path);
 
-  return this.sendRequest_(nassh.sftp.packets.RequestPackets.OPENDIR, packet)
+  return this.sendRequest_(RequestPackets.OPENDIR, packet)
       .then((response) => {
-        return this.isExpectedResponse_(
-            response, nassh.sftp.packets.HandlePacket, 'OPENDIR');
+        return this.isExpectedResponse_(response, HandlePacket, 'OPENDIR');
       })
       .then((response) => response.handle);
 };
@@ -468,15 +468,14 @@ Client.prototype.openDirectory = function(path) {
  * Reads the contents of a remote directory.
  *
  * @param {string} handle The handle of the remote directory
- * @return {!Promise<!nassh.sftp.packets.NamePacket>} A Promise that resolves
- *     with the remote directory contents, or rejects (usually with a
- *     StatusError).
+ * @return {!Promise<!NamePacket>} A Promise that resolves with the remote
+ *     directory contents, or rejects (usually with a StatusError).
  */
 Client.prototype.readDirectory = function(handle) {
-  const packet = new nassh.sftp.Packet();
+  const packet = new Packet();
   packet.setString(handle);
 
-  return this.sendRequest_(nassh.sftp.packets.RequestPackets.READDIR, packet)
+  return this.sendRequest_(RequestPackets.READDIR, packet)
     .then((response) => this.isNameResponse_(response, 'READDIR'));
 };
 
@@ -502,8 +501,8 @@ Client.prototype.scanDirectory = function(handle, filter) {
     return this.readDirectory(handle)
       .then((response) => {
         // If EOF, return all the directory entries.
-        if (response instanceof nassh.sftp.packets.StatusPacket &&
-            response.code == nassh.sftp.packets.StatusCodes.EOF) {
+        if (response instanceof StatusPacket &&
+            response.code == StatusCodes.EOF) {
           return entries;
         }
 
@@ -547,16 +546,16 @@ Client.prototype.scanDirectory = function(handle, filter) {
  *
  * @param {string} path The path of the remote directory
  * @param {boolean=} recursive
- * @return {!Promise<!nassh.sftp.packets.StatusPacket>} A Promise that resolves
- *     or rejects with a StatusError.
+ * @return {!Promise<!StatusPacket>} A Promise that resolves or rejects with a
+ *     StatusError.
  */
 Client.prototype.removeDirectory = function(path, recursive = false) {
   // Low level directory remove packet.  Only works if the dir is already empty.
   const rmdir = (path) => {
-    const packet = new nassh.sftp.Packet();
+    const packet = new Packet();
     packet.setUtf8String(this.basePath_ + path);
 
-    return this.sendRequest_(nassh.sftp.packets.RequestPackets.RMDIR, packet)
+    return this.sendRequest_(RequestPackets.RMDIR, packet)
       .then((response) => this.isSuccessResponse_(response, 'RMDIR'));
   };
 
@@ -606,15 +605,14 @@ Client.prototype.removeDirectory = function(path, recursive = false) {
  *     remote file handle, or rejects (usually with a StatusError).
  */
 Client.prototype.openFile = function(path, pflags) {
-  const packet = new nassh.sftp.Packet();
+  const packet = new Packet();
   packet.setUtf8String(this.basePath_ + path);
   packet.setUint32(pflags); // open flags
   packet.setUint32(0); // default attr values
 
-  return this.sendRequest_(nassh.sftp.packets.RequestPackets.OPEN, packet)
+  return this.sendRequest_(RequestPackets.OPEN, packet)
       .then((response) => {
-        return this.isExpectedResponse_(
-              response, nassh.sftp.packets.HandlePacket, 'OPEN');
+        return this.isExpectedResponse_(response, HandlePacket, 'OPEN');
       })
       .then((response) => response.handle);
 };
@@ -632,21 +630,21 @@ Client.prototype.openFile = function(path, pflags) {
  *    file data, or rejects (usually with a StatusError)
  */
 Client.prototype.readChunk = function(handle, offset, len) {
-  const packet = new nassh.sftp.Packet();
+  const packet = new Packet();
   packet.setString(handle);
   packet.setUint64(offset); // offset
   packet.setUint32(len); // max bytes per packet
 
-  return this.sendRequest_(nassh.sftp.packets.RequestPackets.READ, packet)
+  return this.sendRequest_(RequestPackets.READ, packet)
     .then((response) => {
-      if (response instanceof nassh.sftp.packets.StatusPacket) {
-        if (response.code != nassh.sftp.packets.StatusCodes.EOF) {
+      if (response instanceof StatusPacket) {
+        if (response.code != StatusCodes.EOF) {
           throw new StatusError(response, 'READ');
         }
         return ''; // EOF, return empty data string
       }
 
-      if (!(response instanceof nassh.sftp.packets.DataPacket)) {
+      if (!(response instanceof DataPacket)) {
         throw new TypeError('Received unexpected response to READ packet: '
                             + response);
       }
@@ -750,7 +748,7 @@ Client.prototype.readChunks = function(
  */
 Client.prototype.readFile = function(
     path, callback, offset = 0, length = undefined) {
-  return this.openFile(path, nassh.sftp.packets.OpenFlags.READ)
+  return this.openFile(path, OpenFlags.READ)
     .then((handle) => {
       return this.readChunks(handle, callback, offset, length)
         .finally(() => this.closeFile(handle));
@@ -761,14 +759,14 @@ Client.prototype.readFile = function(
  * Closes a remote file handle.
  *
  * @param {string} handle The handle of the remote file
- * @return {!Promise<!nassh.sftp.packets.StatusPacket>} A Promise that resolves
- *     or rejects with a StatusError.
+ * @return {!Promise<!StatusPacket>} A Promise that resolves or rejects with a
+ *     StatusError.
  */
 Client.prototype.closeFile = function(handle) {
-  const packet = new nassh.sftp.Packet();
+  const packet = new Packet();
   packet.setString(handle);
 
-  return this.sendRequest_(nassh.sftp.packets.RequestPackets.CLOSE, packet)
+  return this.sendRequest_(RequestPackets.CLOSE, packet)
     .then((response) => this.isSuccessResponse_(response, 'CLOSE'));
 };
 
@@ -783,12 +781,12 @@ Client.prototype.closeFile = function(handle) {
  * @param {number=} length How many bytes to copy.
  * @param {number=} readOffset Offset into the read handle.
  * @param {number=} writeOffset Offset into the write handle.
- * @return {!Promise<!nassh.sftp.packets.StatusPacket>} A Promise that resolves
- *     or rejects with a StatusError.
+ * @return {!Promise<!StatusPacket>} A Promise that resolves or rejects with a
+ *     StatusError.
  */
 Client.prototype.copyData = function(
     readHandle, writeHandle, length = 0, readOffset = 0, writeOffset = 0) {
-  const packet = new nassh.sftp.Packet();
+  const packet = new Packet();
   packet.setString(readHandle);
   packet.setUint64(readOffset);
   packet.setUint64(length);
@@ -803,14 +801,14 @@ Client.prototype.copyData = function(
  * Removes a remote file.
  *
  * @param {string} path The handle of the remote file
- * @return {!Promise<!nassh.sftp.packets.StatusPacket>} A Promise that resolves
- *     or rejects with a StatusError.
+ * @return {!Promise<!StatusPacket>} A Promise that resolves or rejects with a
+ *     StatusError.
  */
 Client.prototype.removeFile = function(path) {
-  const packet = new nassh.sftp.Packet();
+  const packet = new Packet();
   packet.setUtf8String(this.basePath_ + path);
 
-  return this.sendRequest_(nassh.sftp.packets.RequestPackets.REMOVE, packet)
+  return this.sendRequest_(RequestPackets.REMOVE, packet)
     .then((response) => this.isSuccessResponse_(response, 'REMOVE'));
 };
 
@@ -854,17 +852,17 @@ Client.prototype.queryLimits = function() {
  *
  * @param {string} sourcePath The source path of the remote file
  * @param {string} targetPath The target path of the remote file
- * @return {!Promise<!nassh.sftp.packets.StatusPacket>} A Promise that resolves
- *     or rejects with a StatusError.
+ * @return {!Promise<!StatusPacket>} A Promise that resolves or rejects with a
+ *     StatusError.
  */
 Client.prototype.renameFile = function(sourcePath, targetPath) {
-  const packet = new nassh.sftp.Packet();
+  const packet = new Packet();
 
   let type;
   if (this.protocolServerExtensions['posix-rename@openssh.com'] == '1') {
     type = 'posix-rename@openssh.com';
   } else {
-    type = nassh.sftp.packets.RequestPackets.RENAME;
+    type = RequestPackets.RENAME;
   }
   packet.setUtf8String(this.basePath_ + sourcePath);
   packet.setUtf8String(this.basePath_ + targetPath);
@@ -882,20 +880,20 @@ Client.prototype.renameFile = function(sourcePath, targetPath) {
  * @param {string} handle The handle of the remote file
  * @param {number} offset The offset to start writing from
  * @param {!Uint8Array} data The data to write
- * @return {!Promise<!nassh.sftp.packets.StatusPacket>} A Promise that resolves
- *     or rejects with a StatusError.
+ * @return {!Promise<!StatusPacket>} A Promise that resolves or rejects with a
+ *     StatusError.
  */
 Client.prototype.writeChunk = function(handle, offset, data) {
   // Accept any typed array form.
   data = new Uint8Array(data);
 
-  const packet = new nassh.sftp.Packet();
+  const packet = new Packet();
   packet.setString(handle);
   packet.setUint64(offset);
   packet.setUint32(data.length);
   packet.setData(data);
 
-  return this.sendRequest_(nassh.sftp.packets.RequestPackets.WRITE, packet)
+  return this.sendRequest_(RequestPackets.WRITE, packet)
     .then((response) => this.isSuccessResponse_(response, 'WRITE'));
 };
 
@@ -903,15 +901,15 @@ Client.prototype.writeChunk = function(handle, offset, data) {
  * Creates a new remote directory.
  *
  * @param {string} path The path of the remote directory
- * @return {!Promise<!nassh.sftp.packets.StatusPacket>} A Promise that resolves
- *     with the remote handle, or rejects (usually with a StatusError).
+ * @return {!Promise<!StatusPacket>} A Promise that resolves with the remote
+ *     handle, or rejects (usually with a StatusError).
  */
 Client.prototype.makeDirectory = function(path) {
-  const packet = new nassh.sftp.Packet();
+  const packet = new Packet();
   packet.setUtf8String(this.basePath_ + path);
   packet.setUint32(0); // flags, 0b0000, no modified attributes
 
-  return this.sendRequest_(nassh.sftp.packets.RequestPackets.MKDIR, packet)
+  return this.sendRequest_(RequestPackets.MKDIR, packet)
     .then((response) => this.isSuccessResponse_(response, 'MKDIR'));
 };
 
@@ -919,14 +917,14 @@ Client.prototype.makeDirectory = function(path) {
  * Canonicalize a path.
  *
  * @param {string} path The path to canonicalize.
- * @return {!Promise<!nassh.sftp.packets.StatusPacket>} A Promise that resolves
- *     with the remote path, or rejects (usually with a StatusError).
+ * @return {!Promise<!StatusPacket>} A Promise that resolves with the remote
+ *     path, or rejects (usually with a StatusError).
  */
 Client.prototype.realPath = function(path) {
-  const packet = new nassh.sftp.Packet();
+  const packet = new Packet();
   packet.setUtf8String(this.basePath_ + path);
 
-  return this.sendRequest_(nassh.sftp.packets.RequestPackets.REALPATH, packet)
+  return this.sendRequest_(RequestPackets.REALPATH, packet)
     .then((response) => this.isNameResponse_(response, 'REALPATH'));
 };
 
@@ -934,14 +932,14 @@ Client.prototype.realPath = function(path) {
  * Read a symlink.
  *
  * @param {string} path The symlink to read.
- * @return {!Promise<!nassh.sftp.packets.NamePacket>} A Promise that resolves
- *     with the remote path, or rejects (usually with a StatusError).
+ * @return {!Promise<!NamePacket>} A Promise that resolves with the remote path,
+ *     or rejects (usually with a StatusError).
  */
 Client.prototype.readLink = function(path) {
-  const packet = new nassh.sftp.Packet();
+  const packet = new Packet();
   packet.setUtf8String(this.basePath_ + path);
 
-  return this.sendRequest_(nassh.sftp.packets.RequestPackets.READLINK, packet)
+  return this.sendRequest_(RequestPackets.READLINK, packet)
     .then((response) => this.isNameResponse_(response, 'READLINK'));
 };
 
@@ -953,15 +951,15 @@ Client.prototype.readLink = function(path) {
  *
  * @param {string} target The target of the symlink.
  * @param {string} path The symlink to create.
- * @return {!Promise<!nassh.sftp.packets.StatusPacket>} A Promise that resolves
- *     with the remote path, or rejects (usually with a StatusError).
+ * @return {!Promise<!StatusPacket>} A Promise that resolves with the remote
+ *     path, or rejects (usually with a StatusError).
  */
 Client.prototype.symLink = function(target, path) {
-  const packet = new nassh.sftp.Packet();
+  const packet = new Packet();
   packet.setUtf8String(target);
   packet.setUtf8String(this.basePath_ + path);
 
-  return this.sendRequest_(nassh.sftp.packets.RequestPackets.SYMLINK, packet)
+  return this.sendRequest_(RequestPackets.SYMLINK, packet)
     .then((response) => this.isSuccessResponse_(response, 'SYMLINK'));
 };
 
@@ -972,18 +970,18 @@ Client.prototype.symLink = function(target, path) {
  *
  * @param {string} oldpath The existing path to link to.
  * @param {string} newpath The new path to create.
- * @return {!Promise<!nassh.sftp.packets.StatusPacket>} A Promise that resolves
- *     or rejects with a StatusError.
+ * @return {!Promise<!StatusPacket>} A Promise that resolves or rejects with a
+ *     StatusError.
  */
 Client.prototype.hardLink = function(oldpath, newpath) {
   if (this.protocolServerExtensions['hardlink@openssh.com'] != '1') {
     throw new StatusError({
-      'code': nassh.sftp.packets.StatusCodes.OP_UNSUPPORTED,
+      'code': StatusCodes.OP_UNSUPPORTED,
       'message': 'hardlink@openssh.com not supported',
     }, 'HARDLINK');
   }
 
-  const packet = new nassh.sftp.Packet();
+  const packet = new Packet();
   packet.setUtf8String(this.basePath_ + oldpath);
   packet.setUtf8String(this.basePath_ + newpath);
 
@@ -997,26 +995,25 @@ Client.prototype.hardLink = function(oldpath, newpath) {
  * This requires the statvfs@openssh.com extension.
  *
  * @param {string} path The path to stat the underlying filesystem.
- * @return {!Promise<!nassh.sftp.packets.StatusPacket>} A Promise that resolves
- *     or rejects with a StatusError.
+ * @return {!Promise<!StatusPacket>} A Promise that resolves or rejects with a
+ *     StatusError.
  */
 Client.prototype.statvfs = function(path) {
   if (this.protocolServerExtensions['statvfs@openssh.com'] != '2') {
     throw new StatusError({
-      'code': nassh.sftp.packets.StatusCodes.OP_UNSUPPORTED,
+      'code': StatusCodes.OP_UNSUPPORTED,
       'message': 'statvfs@openssh.com not supported',
     }, 'STATVFS');
   }
 
-  const packet = new nassh.sftp.Packet();
+  const packet = new Packet();
   packet.setUtf8String(this.basePath_ + path);
 
   return this.sendRequest_('statvfs@openssh.com', packet)
     .then((response) => {
-      return this.isExpectedResponse_(
-          response, nassh.sftp.packets.ExtendedReplyPacket, 'STATVFS');
+      return this.isExpectedResponse_(response, ExtendedReplyPacket, 'STATVFS');
     })
-    .then((response) => new nassh.sftp.packets.DiskFreePacket(response));
+    .then((response) => new DiskFreePacket(response));
 };
 
 /**
@@ -1025,18 +1022,18 @@ Client.prototype.statvfs = function(path) {
  * This requires the fsync@openssh.com extension.
  *
  * @param {string} handle The handle of the remote file.
- * @return {!Promise<!nassh.sftp.packets.StatusPacket>} A Promise that resolves
- *     or rejects with a StatusError.
+ * @return {!Promise<!StatusPacket>} A Promise that resolves or rejects with a
+ *     StatusError.
  */
 Client.prototype.fsync = function(handle) {
   if (this.protocolServerExtensions['fsync@openssh.com'] != '1') {
     throw new StatusError({
-      'code': nassh.sftp.packets.StatusCodes.OP_UNSUPPORTED,
+      'code': StatusCodes.OP_UNSUPPORTED,
       'message': 'fsync@openssh.com not supported',
     }, 'FSYNC');
   }
 
-  const packet = new nassh.sftp.Packet();
+  const packet = new Packet();
   packet.setString(handle);
 
   return this.sendRequest_('fsync@openssh.com', packet)
