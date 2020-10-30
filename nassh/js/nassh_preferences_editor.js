@@ -2,12 +2,15 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import {exportPreferences, importPreferences, loadWebFonts, localize,
+        sendFeedback, setupForWebApp} from './nassh.js';
+
 /**
  * CSP means that we can't kick off the initialization from the html file,
  * so we do it like this instead.
  */
 window.addEventListener('DOMContentLoaded', (event) => {
-  nassh.setupForWebApp();
+  setupForWebApp();
 
   // Support multiple settings subpages.
   document.querySelectorAll('.navigation > .menu > li > a').forEach((ele) => {
@@ -24,11 +27,11 @@ window.addEventListener('DOMContentLoaded', (event) => {
     // Create a local hterm instance so people can see their changes live.
     const term = new hterm.Terminal({storage});
     term.onTerminalReady = function() {
-        nassh.loadWebFonts(term.getDocument());
+        loadWebFonts(term.getDocument());
         const io = term.io.push();
         io.onVTKeystroke = io.print;
         io.sendString = io.print;
-        io.println('# ' + nassh.msg('WELCOME_VERSION',
+        io.println('# ' + localize('WELCOME_VERSION',
                                     [manifest.name, manifest.version]));
         io.print('$ ./configure && make && make install');
         term.setCursorVisible(true);
@@ -36,9 +39,9 @@ window.addEventListener('DOMContentLoaded', (event) => {
     term.decorate(lib.notNull(document.querySelector('#terminal')));
     term.installKeyboard();
     term.contextMenu.setItems([
-      {name: nassh.msg('TERMINAL_CLEAR_MENU_LABEL'),
+      {name: localize('TERMINAL_CLEAR_MENU_LABEL'),
        action: function() { term.wipeContents(); }},
-      {name: nassh.msg('TERMINAL_RESET_MENU_LABEL'),
+      {name: localize('TERMINAL_RESET_MENU_LABEL'),
        action: function() { term.reset(); }},
     ]);
 
@@ -51,7 +54,7 @@ window.addEventListener('DOMContentLoaded', (event) => {
     const prefsEditor = new PreferencesEditor(storage, profileId);
 
     let a = document.querySelector('#backup');
-    a.download = nassh.msg('PREF_BACKUP_FILENAME');
+    a.download = localize('PREF_BACKUP_FILENAME');
     a.onclick = prefsEditor.onBackupClick.bind(prefsEditor);
     prefsEditor.updateBackupLink();
 
@@ -87,7 +90,7 @@ window.addEventListener('DOMContentLoaded', (event) => {
     const profile = lib.notNull(document.getElementById('profile'));
     profile.oninput = function() {
         PreferencesEditor.debounce(profile, function(input) {
-            prefsEditor.notify(nassh.msg('LOADING_LABEL'), 500);
+            prefsEditor.notify(localize('LOADING_LABEL'), 500);
             if (input.value.length) {
               prefsEditor.selectProfile(input.value);
             }
@@ -227,7 +230,7 @@ PreferencesEditor.prototype.selectProfile = function(profileId) {
  * @param {?Event} e
  */
 PreferencesEditor.prototype.onFeedbackClick = function(e) {
-  nassh.sendFeedback();
+  sendFeedback();
 
   e.preventDefault();
 };
@@ -280,7 +283,7 @@ PreferencesEditor.prototype.onRestoreClick = function(e) {
 
     input.files[0].text().then((result) => {
       const obj = /** @type {!Object} */ (JSON.parse(result));
-      nassh.importPreferences(obj, document.location.reload);
+      importPreferences(obj, document.location.reload);
     });
   };
 
@@ -289,7 +292,7 @@ PreferencesEditor.prototype.onRestoreClick = function(e) {
 
 /** @param {function()=} onComplete */
 PreferencesEditor.prototype.updateBackupLink = function(onComplete) {
-  nassh.exportPreferences(function(value) {
+  exportPreferences(function(value) {
     const a = document.querySelector('#backup');
     a.href = `data:text/json,${encodeURIComponent(JSON.stringify(value))}`;
     if (onComplete) {
@@ -368,7 +371,7 @@ PreferencesEditor.prototype.save = function(input) {
       try {
         value = JSON.parse(value);
       } catch (err) {
-        this.notify(nassh.msg('JSON_PARSE_ERROR', [key, err]), 5000);
+        this.notify(localize('JSON_PARSE_ERROR', [key, err]), 5000);
         value = prefs.get(key);
       }
       prefs.set(key, value);
@@ -829,7 +832,7 @@ PreferencesEditor.prototype.resetAll = function() {
   for (let i = 0; i < settings.length; ++i) {
     this.sync(settings[i]);
   }
-  this.notify(nassh.msg('PREFERENCES_RESET'));
+  this.notify(localize('PREFERENCES_RESET'));
 };
 
 /**

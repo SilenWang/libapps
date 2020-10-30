@@ -6,6 +6,7 @@
  * @fileoverview A remote API for external apps/extensions.
  */
 
+import {exportPreferences, getFileSystem, importPreferences} from './nassh.js';
 import {CommandInstance} from './nassh_command_instance.js';
 import {Client as sftpClient} from './nassh_sftp_client.js';
 import {fsp, onUnmountRequested} from './nassh_sftp_fsp.js';
@@ -384,7 +385,7 @@ function(request, sender, sendResponse) {
     lib.assert(typeof request.prefs == 'object');
     prefs = request.prefs;
   }
-  nassh.importPreferences(prefs, () => {
+  importPreferences(prefs, () => {
     sendResponse({error: false, message: 'prefsImport'});
   });
 });
@@ -404,7 +405,7 @@ function(request, sender, sendResponse) {
     return;
   }
 
-  nassh.exportPreferences((prefs) => {
+  exportPreferences((prefs) => {
     if (request.asJson) {
       prefs = JSON.stringify(prefs);
     }
@@ -751,7 +752,7 @@ lib.registerInit('external api', () => {
   }));
 
   // Get handle on FileSystem, cleanup files, and register listener.
-  return nassh.getFileSystem().then((fileSystem) => {
+  return getFileSystem().then((fileSystem) => {
     fileSystem_ = fileSystem;
     return new Promise((deleteDone) => {
       // Remove existing contents of '/external/' before registering listener.

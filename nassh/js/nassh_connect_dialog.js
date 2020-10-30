@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import {getFileSystem, loadWebFonts, openOptionsPage, registerProtocolHandler,
+        runtimeSendMessage, sendFeedback} from './nassh.js';
 import {ColumnList} from './nassh_column_list.js';
 
 /**
@@ -82,7 +84,7 @@ ConnectDialog.onWindowMessage = function(e) {
 
   window.removeEventListener('message', ConnectDialog.onWindowMessage);
 
-  nassh.setupForWebApp();
+  setupForWebApp();
   lib.init().then(() => {
     window.dialog_ = new ConnectDialog(e.data.argv[0].messagePort);
     nassh.loadWebFonts(document);
@@ -119,7 +121,7 @@ ConnectDialog.prototype.onPreferencesReady_ = function() {
   // The shortcut list will eventually do this async, but we want it now...
   this.setCurrentProfileRecord(this.profileList_[profileIndex]);
 
-  nassh.getFileSystem().then(this.onFileSystemFound_.bind(this));
+  getFileSystem().then(this.onFileSystemFound_.bind(this));
 };
 
 /**
@@ -472,7 +474,7 @@ ConnectDialog.prototype.startup_ = function(message, proto) {
   this.save();
 
   // Since the user has initiated this connection, register the protocol.
-  nassh.registerProtocolHandler(proto);
+  registerProtocolHandler(proto);
 
   this.localPrefs_.set(
       'connectDialog/lastProfileId', this.currentProfileRecord_.id);
@@ -502,7 +504,7 @@ ConnectDialog.prototype.mount = function() {
  * Unmount the SFTP connection.
  */
 ConnectDialog.prototype.unmount = function() {
-  nassh.runtimeSendMessage({
+  runtimeSendMessage({
     command: 'unmount', fileSystemId: this.currentProfileRecord_.id,
   })
     .then(({error, message}) => {
@@ -1167,13 +1169,13 @@ ConnectDialog.prototype.onDeleteClick_ = function(e) {
  * Someone clicked on the options button.
  */
 ConnectDialog.prototype.onOptionsClick_ = function() {
-  nassh.openOptionsPage();
+  openOptionsPage();
 };
 
 /**
  * Someone clicked on the feedback button.
  */
-ConnectDialog.prototype.onFeedbackClick_ = nassh.sendFeedback;
+ConnectDialog.prototype.onFeedbackClick_ = sendFeedback;
 
 /**
  * KeyUp on the form element.

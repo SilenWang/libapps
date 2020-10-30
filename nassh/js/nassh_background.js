@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import {browserAction, importPreferences, runtimeSendMessage} from './nassh.js';
 import {App} from './nassh_app.js';
 import {addListeners as externalAddListeners} from './nassh_external_api.js';
 
@@ -20,8 +21,8 @@ externalAddListeners();
 
 // Used to watch for launch events that occur before we're ready to handle
 // them.  We'll clean this up below during init.
-if (nassh.browserAction) {
-  nassh.browserAction.onClicked.addListener(onLaunched);
+if (browserAction) {
+  browserAction.onClicked.addListener(onLaunched);
 }
 
 /**
@@ -45,8 +46,8 @@ lib.init(console.log.bind(console)).then(() => {
   app.installFsp();
 
   // If we're running as an extension, finish setup.
-  if (nassh.browserAction) {
-    nassh.browserAction.onClicked.removeListener(onLaunched);
+  if (browserAction) {
+    browserAction.onClicked.removeListener(onLaunched);
     app.installBrowserAction();
   }
 
@@ -95,10 +96,10 @@ chrome.runtime.onInstalled.addListener((details) => {
      */
     const migrate = (srcId, onError = () => {}) => {
       console.log(`Trying to sync prefs from ${srcId}`);
-      nassh.runtimeSendMessage(srcId, {command: 'prefsExport'})
+      runtimeSendMessage(srcId, {command: 'prefsExport'})
         .then((response) => {
           const {prefs} = response;
-          nassh.importPreferences(prefs);
+          importPreferences(prefs);
         })
         .catch(onError);
     };

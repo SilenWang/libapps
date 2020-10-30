@@ -6,6 +6,8 @@
  * @fileoverview Misc logic for Google-specific integration.
  */
 
+import {localize, runtimeSendMessage} from './nassh.js';
+
 /**
  * The default extension id for talking to the gnubby.
  *
@@ -49,7 +51,7 @@ function findGnubbyExtension() {
 
   // Ping the extension to see if it's installed/enabled/alive.
   const check = (id) => {
-    return nassh.runtimeSendMessage(id, {'type': 'HELLO'}).then((result) => {
+    return runtimeSendMessage(id, {'type': 'HELLO'}).then((result) => {
       // If the probe worked, return the id, else return nothing so we can
       // clear out all the pending promises.
       if (result !== undefined && result['rc'] == 0) {
@@ -97,7 +99,7 @@ function findGcseExtension() {
   const devId = 'oncenbbimcccjedkmajnncfllmbnmbnp';
 
   // Ping the dev extension to see if it's installed/enabled/alive.
-  nassh.runtimeSendMessage(devId, {'action': 'hello'}).then((result) => {
+  runtimeSendMessage(devId, {'action': 'hello'}).then((result) => {
     // If the probe worked, return the id, else return nothing so we can
     // clear out all the pending promises.  We don't check the value of the
     // status field as it will be "error" which is confusing -- while the
@@ -119,26 +121,26 @@ function findGcseExtension() {
  * @return {!Promise<void>} Resolve once things are in sync.
  */
 export function gcseRefreshCert(io) {
-  io.print(nassh.msg('SSH_CERT_CHECK_START'));
-  return nassh.runtimeSendMessage(defaultGcseExtension,
-                                  {'action': 'certificate_expiry'})
+  io.print(localize('SSH_CERT_CHECK_START'));
+  return runtimeSendMessage(defaultGcseExtension,
+                            {'action': 'certificate_expiry'})
     .then((result) => {
       if (result.status === 'OK') {
         // Refresh the certificate if it expires in the next hour.
         const now = new Date().getTime() / 1000;
         const hoursLeft = Math.floor((result.expires - now) / 60 / 60);
-        io.println(nassh.msg('SSH_CERT_CHECK_RESULT', [hoursLeft]));
+        io.println(localize('SSH_CERT_CHECK_RESULT', [hoursLeft]));
         if (hoursLeft < 1) {
-          io.showOverlay(nassh.msg('SSH_CERT_CHECK_REFRESH'));
-          return nassh.runtimeSendMessage(
+          io.showOverlay(localize('SSH_CERT_CHECK_REFRESH'));
+          return runtimeSendMessage(
               defaultGcseExtension,
               {action: 'request_certificate', wait: true});
         }
       } else {
-        io.println(nassh.msg('SSH_CERT_CHECK_ERROR', [result.error]));
+        io.println(localize('SSH_CERT_CHECK_ERROR', [result.error]));
       }
     })
-    .catch((result) => io.println(nassh.msg('SSH_CERT_CHECK_ERROR', [result])));
+    .catch((result) => io.println(localize('SSH_CERT_CHECK_ERROR', [result])));
 }
 
 /**
