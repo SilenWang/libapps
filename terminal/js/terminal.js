@@ -31,6 +31,7 @@ terminal.Command = function(argv) {
   // We pass this ID to chrome to use for startup text which is sent before the
   // vsh process is created and we receive an ID from openTerminalProcess.
   this.id_ = Math.random().toString().substring(2);
+  this.idReady_ = false;
   argv.args.push(`--startup_id=${this.id_}`);
   this.isFirstOutput = false;
 };
@@ -231,6 +232,7 @@ terminal.Command.prototype.run = function() {
 
     window.onbeforeunload = this.onBeforeUnload_.bind(this);
     this.id_ = id;
+    this.idReady_ = true;
     this.isFirstOutput_ = true;
 
     // Setup initial window size.
@@ -265,15 +267,19 @@ terminal.Command.prototype.onBeforeUnload_ = function(e) {
  * @param {string} string The string to send.
  */
 terminal.Command.prototype.sendString_ = function(string) {
-  chrome.terminalPrivate.sendInput(this.id_, string);
+  if (this.idReady_) {
+    chrome.terminalPrivate.sendInput(this.id_, string);
+  }
 };
 
 /**
  * Closes the terminal and exits the command.
  */
 terminal.Command.prototype.close_ = function() {
-  chrome.terminalPrivate.closeTerminalProcess(this.id_);
-  this.id_ = null;
+  if (this.idReady_) {
+    chrome.terminalPrivate.closeTerminalProcess(this.id_);
+    this.id_ = null;
+  }
 };
 
 /**
@@ -283,12 +289,14 @@ terminal.Command.prototype.close_ = function() {
  * @param {string|number} height The new terminal height.
  */
 terminal.Command.prototype.onTerminalResize_ = function(width, height) {
-  chrome.terminalPrivate.onTerminalResize(
-      this.id_, Number(width), Number(height), function(success) {
-        if (!success) {
-          console.warn('terminalPrivate.onTerminalResize failed');
-        }
-      });
+  if (this.idReady_) {
+    chrome.terminalPrivate.onTerminalResize(
+        this.id_, Number(width), Number(height), function(success) {
+          if (!success) {
+            console.warn('terminalPrivate.onTerminalResize failed');
+          }
+        });
+  }
 };
 
 /**
