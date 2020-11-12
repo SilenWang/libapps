@@ -210,19 +210,95 @@ export function loadPowerlineWebFonts(document) {
   document.head.appendChild(style);
 }
 
-/**
- * Set up a title cache handler, which sets the document title to the cached
- * value immediately if it exists, and set up a mutation observer to update the
- * cached value to the *first* new document title.
- */
-export function setUpTitleCacheHandler() {
-  const cacheTitle = window.localStorage.getItem('cachedTitle');
-  if (cacheTitle !== null) {
-    document.title = cacheTitle;
+export class ActiveTerminalTracker {
+  constructor() {
+    this.tab;
+    this.parentTerminal;
+    this.active_;
+    this.terminalId_;
+
+    this.ready = new Promise((resolve) => {
+      chrome.tabs.getCurrent((tab) => {
+        this.tab = tab;
+        this.parentTerminal = this.getWindowActiveTerminal();
+        this.active_ = this.tab.active;
+        chrome.tabs.onActivated.addListener((e) => this.onTabActivated_(e));
+        window.addEventListener('unload', () => {
+          if (this.getWindowActiveTerminal()?.tab_id === this.tab.id) {
+            window.localStorage.removeItem(this.getKey_());
+          }
+        })
+        resolve(this);
+      });
+    });
   }
+
+  setTerminalId(terminal_id) {
+    this.terminalId_ = terminal_id;
+    this.maybeUpdateWindowActiveTerminal();
+  }
+
+  onTabActivated_({tabId, windowId}) {
+    if (windowId === this.tab.windowId) {
+      this.active_ = tabId === this.tab.id;
+      this.maybeUpdateWindowActiveTerminal();
+    }
+  }
+
+  getKey_() {
+    return `windowActiveTerminal-${this.tab.windowId}`;
+  }
+
+  getWindowActiveTerminal() {
+    const data = window.localStorage.getItem(this.getKey_());
+    if (data) {
+      return JSON.parse(data);
+    }
+    return null;
+  }
+
+  maybeUpdateWindowActiveTerminal() {
+    if (this.terminalId_ && this.active_) {
+      const data = {tab_id: this.tab.id, terminal_id: this.terminalId_, title: document.title};
+      window.localStorage.setItem(this.getKey_(), JSON.stringify(data));
+    }
+  }
+}
+
+let activeTerminalTracker = null;
+
+export function getActiveTerminalTracker() {
+  if (!activeTerminalTracker) {
+    activeTerminalTracker = new ActiveTerminalTracker();
+  }
+  return activeTerminalTracker;
+}
+
+/**
+ * Set up a title handler, which sets a proper document title before the
+ * terminal is ready, and caches title for other terminals to use.
+ */
+export async function setUpTitleHandler() {
+  const tracker = await getActiveTerminalTracker().ready;
+
+  console.log(tracker)
+  if (tracker.parentTerminal) {
+    document.title = tracker.parentTerminal.title;
+  } else {
+    const title = window.localStorage.getItem('cachedNoParentTitle');
+    if (title !== null) {
+      document.title = title;
+    }
+  }
+
+  let firstTitle = true;
   (new MutationObserver(function(mutations, observer) {
-    observer.disconnect();
-    window.localStorage.setItem('cachedTitle', mutations[0].target.textContent);
+    if (firstTitle && !tracker.parentTerminal) {
+      window.localStorage.setItem('cachedNoParentTitle',
+          mutations[0].target.textContent);
+    }
+    firstTitle = false;
+    activeTerminalTracker.maybeUpdateWindowActiveTerminal();
   })).observe(document.querySelector('title'), {childList: true});
 }
 

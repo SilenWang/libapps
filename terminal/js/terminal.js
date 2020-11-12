@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import {definePrefs, loadPowerlineWebFonts, loadWebFont, normalizeCSSFontFamily}
+import {definePrefs, getActiveTerminalTracker, loadPowerlineWebFonts, loadWebFont, normalizeCSSFontFamily}
     from './terminal_common.js';
 
 export const terminal = {};
@@ -17,14 +17,11 @@ window.preferenceManager;
  * The Terminal command uses the terminalPrivate extension API to create and
  * use the vmshell process on a Chrome OS machine.
  *
- * @param {{
-     commandName: string,
- *   args: !Array<string>,
- * }} argv The argument object passed in from the Terminal.
+ * @param {{args: !Array<string>}} argv The argument object passed in from the
+ *     Terminal.
  * @constructor
  */
 terminal.Command = function(argv) {
-  this.commandName = argv.commandName;
   this.argv_ = argv;
   this.io = null;
   this.keyboard_ = null;
@@ -221,15 +218,19 @@ terminal.Command.prototype.run = function() {
       this.onProcessOutput_.bind(this));
   document.body.onunload = this.close_.bind(this);
 
+  const activeTerminalTracker = getActiveTerminalTracker();
+
   const pidInit = (id) => {
     if (id === undefined) {
       this.io.println(
-          `Launching ${this.commandName} failed: ${lib.f.lastError('')}`);
+          `Launching vmshell failed: ${lib.f.lastError('')}`);
       this.exit(1);
       return;
     }
 
-    window.onbeforeunload = this.onBeforeUnload_.bind(this);
+    activeTerminalTracker.setTerminalId(id);
+
+    window.addEventListener('beforeunload', (e) => this.onBeforeUnload_(e));
     this.id_ = id;
     this.isFirstOutput_ = true;
 
@@ -239,14 +240,14 @@ terminal.Command.prototype.run = function() {
         this.io.terminal_.screenSize.height);
   };
 
-  // TODO(crbug.com/1056049): Remove openTerminalProcess once chrome supports
-  // openVmshellProcess on all releases.
-  if (chrome.terminalPrivate.openVmshellProcess) {
-    chrome.terminalPrivate.openVmshellProcess(this.argv_.args, pidInit);
-  } else {
-    chrome.terminalPrivate.openTerminalProcess(
-        this.commandName, this.argv_.args, pidInit);
-  }
+  activeTerminalTracker.ready.then(() => {
+    const args = [...this.argv_.args];
+    if (activeTerminalTracker.parentTerminal) {
+      args.push(`--parent_terminal=` +
+          `${activeTerminalTracker.parentTerminal.terminal_id}`);
+    }
+    chrome.terminalPrivate.openVmshellProcess(args, pidInit);
+  })
 };
 
 /**
@@ -256,7 +257,7 @@ terminal.Command.prototype.run = function() {
  */
 terminal.Command.prototype.onBeforeUnload_ = function(e) {
   // Set e.returnValue to any string for chrome to display a warning.
-  e.returnValue = '';
+  //e.returnValue = '';
 };
 
 /**
