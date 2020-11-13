@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aa9b3e6_de0c91a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-11-13T23:05:59Z",
+      "side": 1,
+      "message": "i was calling the new legacy branch \"chrome-app\".  happy to bikeshed and use a diff name if people prefer since nothing has merged yet.",
+      "revId": "c1b56cd77d309ccd59cff3a28229476f81e5744a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
