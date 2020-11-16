@@ -179,8 +179,8 @@ GSC.prototype.ping = async function() {
  *     } keyBlobToReader Maps SSH identities to the readers and applets they
  *     have been retrieved from for later use by signRequest.
  * @param {string} reader The name of the reader to connect to.
- * @return {!Promise<!Array<!Identity>>} A Promise resolving to a list of SSH
- *     identities.
+ * @return {!Promise<!Array<!nassh.agent.Identity>>} A Promise resolving to a
+ *     list of SSH identities.
  */
 GSC.prototype.requestReaderIdentities_ =
     async function(keyBlobToReader, reader) {
@@ -237,9 +237,9 @@ GSC.prototype.requestReaderIdentities_ =
  * readers. Blocked devices will also be skipped. The backend remembers which
  * key blobs were obtained from which reader.
  *
- * @return {!Promise<!Array<!Identity>>} A Promise resolving to a list of SSH
- *     identities; a rejecting Promise if the connected readers could not be
- *     listed or some other error occurred.
+ * @return {!Promise<!Array<!nassh.agent.Identity>>} A Promise
+ *     resolving to a list of SSH identities; a rejecting Promise if the
+ *     connected readers could not be listed or some other error occurred.
  * @override
  */
 GSC.prototype.requestIdentities = async function() {

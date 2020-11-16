@@ -13,7 +13,7 @@
  * current window.
  *
  * @param {string} fsId The filesystem mount id.
- * @param {!nassh.External.MountInfo} info The mount information.
+ * @param {!nassh.external.MountInfo} info The mount information.
  * @constructor
  */
 export function ConfigDialog(fsId, info) {

@@ -7,39 +7,6 @@
 nassh.sftp = {};
 
 /**
- * @typedef {{
- *     flags: number,
- *     size: (number|undefined),
- *     uid: (number|undefined),
- *     gid: (number|undefined),
- *     permissions: (number|undefined),
- *     isCharacterDevice: (boolean|undefined),
- *     isDirectory: (boolean|undefined),
- *     isBlockDevice: (boolean|undefined),
- *     isRegularFile: (boolean|undefined),
- *     isFifo: (boolean|undefined),
- *     isLink: (boolean|undefined),
- *     isSocket: (boolean|undefined),
- *     lastAccessed: (number|undefined),
- *     lastModified: (number|undefined),
- *     extendedCount: (number|undefined),
- *     extensions: (!Array<{type: string, data: string}>|undefined),
- * }}
- */
-nassh.sftp.FileAttrs;
-
-/**
- * @typedef {{
- *     filename: string,
- *     longFilename: string,
- * }}
- */
-nassh.sftp.File;
-
-/** @typedef {string} */
-nassh.sftp.FileHandle;
-
-/**
  * A SFTP Client that manages the sending and receiving of SFTP packets.
  *
  * @param {string=} basePath The base directory for client requests.

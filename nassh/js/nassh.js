@@ -6,8 +6,11 @@
 
 /**
  * Namespace for the whole nassh project.
+ *
+ * This hacky style is to make closure-compiler happy with our externs.
+ * It'll be deleted once we migrate to ES6 modules everywhere.
  */
-const nassh = {};
+globalThis.nassh = globalThis.nassh || {};
 
 /**
  * Non-null if nassh is running as an extension.
@@ -414,14 +417,11 @@ nassh.osc8Link = function(url, text = url) {
 };
 
 /**
- * @typedef {{
+ * @type {!Array<{
  *     name: string,
  *     isWebFont: boolean,
- * }}
+ * }>}
  */
-nassh.Font;
-
-/** @type {!Array<!nassh.Font>} */
 nassh.FONTS = [
   {name: 'Noto Sans Mono', isWebFont: false},
   {name: 'Cousine', isWebFont: true},

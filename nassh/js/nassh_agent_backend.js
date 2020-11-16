@@ -57,9 +57,9 @@ Backend.prototype.ping = function() {
  * Called when the client sends an AGENTC_REQUEST_IDENTITIES request.
  *
  * @see https://tools.ietf.org/id/draft-miller-ssh-agent-00.html#rfc.section.4.4
- * @return {!Promise<!Array<!Identity>>} A promise resolving to an array of SSH
- *     identities; a rejecting promise with an error message if the request
- *     could not be handled.
+ * @return {!Promise<!Array<!nassh.agent.Identity>>} A promise resolving to an
+ *     array of SSH identities; a rejecting promise with an error message if the
+ *     request could not be handled.
  */
 Backend.prototype.requestIdentities = function() {
   return Promise.reject(Backend.ERR_NOT_IMPLEMENTED);

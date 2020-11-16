@@ -186,20 +186,12 @@ export function writeMessage(type, ...args) {
 }
 
 /**
- * An SSH identity (public key), containing the wire encoding of the public key
- * and a UTF-8 encoded human-readable comment.
- *
- * @see https://tools.ietf.org/id/draft-miller-ssh-agent-00.html#rfc.section.4.4
- * @typedef {{keyBlob: !Uint8Array, comment: !Uint8Array}}
- */
-export let Identity;
-
-/**
  * Write an AGENT_IDENTITIES_ANSWER response.
  *
  * @see https://tools.ietf.org/id/draft-miller-ssh-agent-00.html#rfc.section.4.4
- * @param {!Array<!Identity>} identities An array of SSH identities.
- * @return {!Message}
+ * @param {!Array<!nassh.agent.Identity>} identities An array of SSH
+ *     identities.
+ * @return {!nassh.agent.Message}
  */
 writers[MessageNumbers.AGENT_IDENTITIES_ANSWER] = function(identities) {
   const message = new Message(MessageNumbers.AGENT_IDENTITIES_ANSWER);
