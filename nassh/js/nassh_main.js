@@ -14,13 +14,13 @@
  * @return {!Promise} A promise resolving once the window opens.
  */
 const openNewWindow = function(url) {
-  const msg = {
+  const msg = /** @type {!nassh.external.NewWindowSettings} */ ({
     command: 'nassh',
     width: window.innerWidth,
     height: window.innerHeight,
     url: url,
     window: true,
-  };
+  });
   return nassh.runtimeSendMessage(msg).then((response) => {
     if (response && response.error) {
       throw new Error(`request failed: ${response.message}`);

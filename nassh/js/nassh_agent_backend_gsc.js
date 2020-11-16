@@ -178,7 +178,7 @@ nassh.agent.backends.GSC.prototype.ping = async function() {
  *     } keyBlobToReader Maps SSH identities to the readers and applets they
  *     have been retrieved from for later use by signRequest.
  * @param {string} reader The name of the reader to connect to.
- * @return {!Promise<!Array<!nassh.agent.messages.Identity>>} A Promise
+ * @return {!Promise<!Array<!nassh.agent.Identity>>} A Promise
  *     resolving to a list of SSH identities.
  */
 nassh.agent.backends.GSC.prototype.requestReaderIdentities_ =
@@ -236,7 +236,7 @@ nassh.agent.backends.GSC.prototype.requestReaderIdentities_ =
  * readers. Blocked devices will also be skipped. The backend remembers which
  * key blobs were obtained from which reader.
  *
- * @return {!Promise<!Array<!nassh.agent.messages.Identity>>} A Promise
+ * @return {!Promise<!Array<!nassh.agent.Identity>>} A Promise
  *     resolving to a list of SSH identities; a rejecting Promise if the
  *     connected readers could not be listed or some other error occurred.
  * @override

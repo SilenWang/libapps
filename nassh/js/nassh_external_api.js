@@ -128,6 +128,8 @@ function(request, sender, sendResponse) {
 
 /**
  * Container for holding mount information.
+ *
+ * @implements {nassh.external.MountInfo}
  */
 nassh.External.MountInfo = class {
   /**
@@ -182,7 +184,7 @@ nassh.External.MountInfo = class {
   /**
    * Update configurable mount settings.
    *
-   * @param {!nassh.External.MountInfo} info The settings to update from.
+   * @param {!nassh.external.MountInfo} info The settings to update from.
    * @param {!nassh.sftp.Client} client The mount client to update.
    */
   static toClient(info, client) {
@@ -246,7 +248,7 @@ nassh.External.COMMANDS.set('setMountInfo',
 /**
  * Set information in an existing mount.
  *
- * @param {{fileSystemId:string, info:!nassh.External.MountInfo}} request
+ * @param {{fileSystemId:string, info:!nassh.external.MountInfo}} request
  *     Request to find and update the mount.
  * @param {!MessageSender} sender chrome.runtime.MessageSender
  * @param {function(!Object=)} sendResponse called to send response.
@@ -270,19 +272,10 @@ function(request, sender, sendResponse) {
 });
 
 /**
- * @typedef {{
- *     url: string,
- *     width: (number|undefined),
- *     height: (number|undefined),
- * }}
- */
-nassh.External.NewWindowSettings;
-
-/**
  * Opens a new window.
  *
  * @param {!Object} response The response to send back to the caller.
- * @param {!nassh.External.NewWindowSettings} request Customize the new window
+ * @param {!nassh.external.NewWindowSettings} request Customize the new window
  *     behavior.
  * @param {!MessageSender} sender chrome.runtime.MessageSender.
  * @param {function(!Object=)} sendResponse called to send response.
@@ -311,7 +304,7 @@ nassh.External.COMMANDS.set('crosh',
 /**
  * Opens a new crosh window.
  *
- * @param {!nassh.External.NewWindowSettings} request Customize the new window
+ * @param {!nassh.external.NewWindowSettings} request Customize the new window
  *     behavior.
  * @param {!MessageSender} sender chrome.runtime.MessageSender.
  * @param {function(!Object=)} sendResponse called to send response.
@@ -321,9 +314,9 @@ function(request, sender, sendResponse) {
     delete request.url;
   }
 
-  request = /** @type {!nassh.External.NewWindowSettings} */ (Object.assign({
-    url: lib.f.getURL('/html/crosh.html'),
-  }, request));
+  if (request.url === undefined) {
+    request.url = lib.f.getURL('/html/crosh.html');
+  }
 
   nassh.External.newWindow_(
       {error: false, message: 'openCrosh'},
@@ -334,7 +327,7 @@ nassh.External.COMMANDS.set('nassh',
 /**
  * Opens a new nassh window.
  *
- * @param {!nassh.External.NewWindowSettings} request Customize the new window
+ * @param {!nassh.external.NewWindowSettings} request Customize the new window
  *     behavior.
  * @param {!MessageSender} sender chrome.runtime.MessageSender.
  * @param {function(!Object=)} sendResponse called to send response.
@@ -344,9 +337,9 @@ function(request, sender, sendResponse) {
     delete request.url;
   }
 
-  request = /** @type {!nassh.External.NewWindowSettings} */ (Object.assign({
-    url: lib.f.getURL('/html/nassh.html'),
-  }, request));
+  if (request.url === undefined) {
+    request.url = lib.f.getURL('/html/nassh.html');
+  }
 
   nassh.External.newWindow_(
       {error: false, message: 'openNassh'},
