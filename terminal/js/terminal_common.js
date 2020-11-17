@@ -211,19 +211,146 @@ export function loadPowerlineWebFonts(document) {
 }
 
 /**
- * Set up a title cache handler, which sets the document title to the cached
- * value immediately if it exists, and set up a mutation observer to update the
- * cached value to the *first* new document title.
+ * @typedef {{
+ *            tabId: number,
+ *            terminalId: string,
+ *            title: string,
+ * }}
  */
-export function setUpTitleCacheHandler() {
-  const cacheTitle = window.localStorage.getItem('cachedTitle');
-  if (cacheTitle !== null) {
-    document.title = cacheTitle;
+let ActiveTerminalInfo;
+
+// We should make this a static property of ActiveTerminalTracker, but the
+// linter does not support it.
+let activeTerminalTrackerInstancePromise_;
+
+// TODO(lxj): we should use sharedWorker for this once it is ready for
+// chrome-untrusted://.
+export class ActiveTerminalTracker {
+  /**
+   * Gets the ActiveTerminalTracker singleton. Creates the singleton if it does
+   * not exist.
+   *
+   * @return {!Promise<!ActiveTerminalTracker>}
+   */
+  static async get() {
+    if (!activeTerminalTrackerInstancePromise_) {
+      activeTerminalTrackerInstancePromise_ = new Promise((resolve) => {
+        chrome.tabs.getCurrent(
+            (tab) => resolve(new ActiveTerminalTracker(tab)));
+      });
+    }
+
+    return activeTerminalTrackerInstancePromise_;
   }
-  (new MutationObserver(function(mutations, observer) {
-    observer.disconnect();
-    window.localStorage.setItem('cachedTitle', mutations[0].target.textContent);
-  })).observe(document.querySelector('title'), {childList: true});
+
+  static resetInstancePromiseForTesting() {
+    activeTerminalTrackerInstancePromise_ = undefined;
+  }
+
+  constructor(tab) {
+    /** @public {!Tab} */
+    this.tab = tab;
+    /** @public {?ActiveTerminalInfo} */
+    this.parentTerminal = this.getWindowActiveTerminal();
+    /** @public {boolean} */
+    this.active_ = this.tab.active;
+
+    /** @public {?string} */
+    this.terminalId_;
+
+    chrome.tabs.onActivated.addListener((e) => this.onTabActivated_(e));
+    window.addEventListener('unload', () => this.onUnload_());
+  }
+
+  get terminalId() {
+    return this.terminalId_;
+  }
+
+  set terminalId(terminalId) {
+    console.log('haha');
+    this.terminalId_ = terminalId;
+    this.maybeUpdateWindowActiveTerminal();
+  }
+
+  get key() {
+    return ActiveTerminalTracker.getKey(this.tab.windowId);
+  }
+
+  static getKey(windowId) {
+    return `windowActiveTerminal-${windowId}`;
+  }
+
+  getWindowActiveTerminal() {
+    const data = window.localStorage.getItem(this.key);
+    if (data) {
+      return JSON.parse(data);
+    }
+    return null;
+  }
+
+  maybeUpdateWindowActiveTerminal() {
+    if (this.terminalId_ && this.active_) {
+      window.localStorage.setItem(
+          this.key,
+          JSON.stringify({
+            tabId: this.tab.id,
+            terminalId: this.terminalId_,
+            title: document.title,
+          }));
+    }
+  }
+
+  onTabActivated_({tabId, windowId}) {
+    if (windowId === this.tab.windowId) {
+      this.active_ = tabId === this.tab.id;
+      this.maybeUpdateWindowActiveTerminal();
+    }
+  }
+
+  onUnload_() {
+    // The clean-up logic will not be run if `unload` event is not fired
+    // (e.g. the user logs out without closing the window), in which case,
+    // we will have some rubbish left in localStorage. This is not likely to
+    // become a problem, and we will solve this when we migrate to
+    // sharedWorker.
+    const activeTerminal = this.getWindowActiveTerminal();
+    if (!!activeTerminal && activeTerminal.tabId === this.tab.id) {
+      window.localStorage.removeItem(this.key);
+    }
+  }
+
+}
+
+/**
+ * Set up a title handler, which sets a proper document title before the
+ * terminal is ready, and caches title for other terminals to use.
+ *
+ * @return {!Promise<function()>} return a function to stop the handler. This is
+ *     mainly for testing.
+ */
+export async function setUpTitleHandler() {
+  const tracker = await ActiveTerminalTracker.get();
+
+  if (tracker.parentTerminal) {
+    document.title = tracker.parentTerminal.title;
+  } else {
+    const title = window.localStorage.getItem('cachedInitialTitle');
+    if (title !== null) {
+      document.title = title;
+    }
+  }
+
+  let isFirstTitle = true;
+  const observer = new MutationObserver(function(mutations, observer) {
+    if (isFirstTitle && !tracker.parentTerminal) {
+      window.localStorage.setItem('cachedInitialTitle',
+          mutations[0].target.textContent);
+    }
+    isFirstTitle = false;
+    tracker.maybeUpdateWindowActiveTerminal();
+  });
+  observer.observe(document.querySelector('title'), {childList: true});
+  return () => observer.disconnect();
 }
 
 /**
