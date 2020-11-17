@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0aa20e9_2ff30741",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-11-17T23:12:00Z",
+      "side": 1,
+      "message": "not sure if there\u0027s any code in crosh/terminal you want to purge in the process here",
+      "revId": "89b509e40331019d9de07d4367828f2edae09398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
