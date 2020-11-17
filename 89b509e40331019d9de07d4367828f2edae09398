@@ -16,6 +16,24 @@
       "message": "not sure if there\u0027s any code in crosh/terminal you want to purge in the process here",
       "revId": "89b509e40331019d9de07d4367828f2edae09398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8e91a3c_e0374e97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-11-17T23:49:30Z",
+      "side": 1,
+      "message": "Jason, feel free to send a CL to clean up any code we have in terminal which can now be purged.",
+      "parentUuid": "c0aa20e9_2ff30741",
+      "revId": "89b509e40331019d9de07d4367828f2edae09398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
