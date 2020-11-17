@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff1d33a6_69903f67",
+        "filename": "nassh/js/nassh_relay.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1254497
+      },
+      "writtenOn": "2020-11-17T08:46:03Z",
+      "side": 1,
+      "message": "A minor naming preference for loadState(), as in the Save/Load verb pair in gaming, as opposed to the Backup/Restore verb pair in data protection.",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 9
+      },
+      "revId": "abe0a5e23100c676b27bf86467e62c3d97f661b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
