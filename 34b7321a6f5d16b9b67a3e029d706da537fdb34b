@@ -22,6 +22,30 @@
       },
       "revId": "34b7321a6f5d16b9b67a3e029d706da537fdb34b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcfde948_64a7bfa6",
+        "filename": "nassh/doc/app-to-ext-migration.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-11-17T04:25:00Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "62e0ff9d_a1414ecb",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 11
+      },
+      "revId": "34b7321a6f5d16b9b67a3e029d706da537fdb34b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
