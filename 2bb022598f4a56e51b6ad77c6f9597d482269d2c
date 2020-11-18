@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c74d2aa7_003d1172",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-11-18T02:26:55Z",
+      "side": 1,
+      "message": "I actually did that, but there was a problem with some test code and the linter. So ActiveTerminalTracker.get() is an async function, to allow test code to wait for pidInit, I need to make it async too. But then the linter is not happy about it because return type of pidInit is a Promise instead of void. I think the current way is the simplest solution to make everyone happy.",
+      "parentUuid": "cff4f89c_22f51725",
+      "revId": "2bb022598f4a56e51b6ad77c6f9597d482269d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b23f3175_0a5e8460",
@@ -31,6 +49,30 @@
       "writtenOn": "2020-11-17T09:11:40Z",
       "side": 1,
       "message": "optional:\nit seems more natural to me to use\n\n  !args.some((arg) \u003d\u003e arg.startsWith(\u0027--cwd\u003d\u0027))",
+      "range": {
+        "startLine": 246,
+        "startChar": 10,
+        "endLine": 246,
+        "endChar": 55
+      },
+      "revId": "2bb022598f4a56e51b6ad77c6f9597d482269d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ede3419f_3f00c146",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-11-18T02:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b23f3175_0a5e8460",
       "range": {
         "startLine": 246,
         "startChar": 10,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48c6cad7_83fae63e",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-11-18T02:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68081a1d_d935cee2",
+      "range": {
+        "startLine": 232,
+        "startChar": 3,
+        "endLine": 232,
+        "endChar": 13
+      },
+      "revId": "2bb022598f4a56e51b6ad77c6f9597d482269d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cc45052_be0ee193",
@@ -77,6 +143,24 @@
       "writtenOn": "2020-11-17T09:11:40Z",
       "side": 1,
       "message": "Could this go in its own file?",
+      "revId": "2bb022598f4a56e51b6ad77c6f9597d482269d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbc24d7d_6a1c16b8",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-11-18T02:26:55Z",
+      "side": 1,
+      "message": "Done. Moved and renamed as dicussed.",
+      "parentUuid": "2cc45052_be0ee193",
       "revId": "2bb022598f4a56e51b6ad77c6f9597d482269d2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
