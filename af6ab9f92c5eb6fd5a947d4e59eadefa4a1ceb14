@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eed40a2_3434d787",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-11-18T03:23:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1af0cf3_03464a84",
+      "revId": "af6ab9f92c5eb6fd5a947d4e59eadefa4a1ceb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19c4e081_37f701c0",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0dfb806_713d4d94",
+        "filename": "terminal/js/terminal_active_tracker.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-11-18T03:23:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19c4e081_37f701c0",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "af6ab9f92c5eb6fd5a947d4e59eadefa4a1ceb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b77f742_45d94c80",
@@ -54,6 +96,24 @@
       "writtenOn": "2020-11-18T02:43:00Z",
       "side": 1,
       "message": "Add jsdoc for the constructor and maybe all functions, or at least those that are not obvious what params and return are.",
+      "revId": "af6ab9f92c5eb6fd5a947d4e59eadefa4a1ceb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed2986a5_e401e60e",
+        "filename": "terminal/js/terminal_active_tracker.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-11-18T03:23:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b77f742_45d94c80",
       "revId": "af6ab9f92c5eb6fd5a947d4e59eadefa4a1ceb14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
