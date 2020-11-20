@@ -34,6 +34,24 @@
       "parentUuid": "1ee89fd4_74bacabf",
       "revId": "6cf3cfee2fead923bbb1f305401c2a95671f1eaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae50920a_e741f37e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-11-20T11:24:02Z",
+      "side": 1,
+      "message": "It is not great to have this extra state and checking everywhere.\n\nCan we ignore the calls on the server side?",
+      "parentUuid": "d67b32c5_bb2973d3",
+      "revId": "6cf3cfee2fead923bbb1f305401c2a95671f1eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
