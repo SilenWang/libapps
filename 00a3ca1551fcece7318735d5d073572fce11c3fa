@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd317330_750d3c13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-11-23T05:20:24Z",
+      "side": 1,
+      "message": "PTAL. Patch 1 is the original CL. The fix is in the later patches. I have manually tested it by entering \"exit\" in terminal, and the new version does not introduce the incorrect prompt anymore.",
+      "revId": "00a3ca1551fcece7318735d5d073572fce11c3fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
