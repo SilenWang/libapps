@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "933bacc8_f8c2a405",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-11-23T04:37:25Z",
+      "side": 1,
+      "message": "Can you explain why this was not the culprit for the tast failures?\n\nOr if this has changed from the original CL, please abandon this CL, and recreate it by first doing a pure revert, then pushing a new patchset with the diffs.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 60
+      },
+      "revId": "47fd678120c591efa93fe4edee6589b6dc820c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1578e1e_d3e83795",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-11-23T04:37:25Z",
+      "side": 1,
+      "message": "Can",
+      "revId": "47fd678120c591efa93fe4edee6589b6dc820c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
