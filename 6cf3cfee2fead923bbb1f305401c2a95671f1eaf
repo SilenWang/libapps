@@ -70,6 +70,24 @@
       "parentUuid": "ae50920a_e741f37e",
       "revId": "6cf3cfee2fead923bbb1f305401c2a95671f1eaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306dc126_eb2e04b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-11-25T00:00:26Z",
+      "side": 1,
+      "message": "Is something logging errors?  Could it detect that there is no problem?",
+      "parentUuid": "32775fb8_c276363b",
+      "revId": "6cf3cfee2fead923bbb1f305401c2a95671f1eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
