@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cd3ef7b_f128745f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-11-25T04:29:27Z",
+      "side": 1,
+      "message": "we scope commits to make it easier to group/scan\n\n nassh: FAQ: move shelf interaction details here",
+      "revId": "a20b63c8e6eec9b6cf8243069e48bcd390f99322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39156405_4c7c5e89",
+        "filename": "nassh/doc/FAQ.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-11-25T04:29:27Z",
+      "side": 1,
+      "message": "\"Chrome OS\"",
+      "range": {
+        "startLine": 981,
+        "startChar": 13,
+        "endLine": 981,
+        "endChar": 21
+      },
+      "revId": "a20b63c8e6eec9b6cf8243069e48bcd390f99322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb469204_d4976aab",
+        "filename": "nassh/doc/FAQ.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-11-25T04:29:27Z",
+      "side": 1,
+      "message": "period at the end",
+      "revId": "a20b63c8e6eec9b6cf8243069e48bcd390f99322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "401e830a_68eceb33",
+        "filename": "nassh/doc/app-to-ext-migration.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-11-25T04:29:27Z",
+      "side": 1,
+      "message": "\"FAQ\", and move the period outside the link",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 12
+      },
+      "revId": "a20b63c8e6eec9b6cf8243069e48bcd390f99322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

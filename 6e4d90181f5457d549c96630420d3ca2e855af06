@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0e36da5_3a11fc81",
+        "filename": "nassh/doc/app-to-ext-migration.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-11-25T04:29:27Z",
+      "side": 0,
+      "message": "saying \"See the FAQ\" isn\u0027t a whole lot of detail.  not everyone knows what \"the shelf\" is, or what \"shelf interaction\" means.  it\u0027d help to at least keep this introductory sentence, and expand the text slightly like you did in the FAQ.\n\n ### Shelf/Taskbar/Dock Interaction",
+      "revId": "6e4d90181f5457d549c96630420d3ca2e855af06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
