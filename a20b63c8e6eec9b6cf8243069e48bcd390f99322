@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23bd18b2_0db3cd8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1163735
+      },
+      "writtenOn": "2020-11-25T14:41:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cd3ef7b_f128745f",
+      "revId": "a20b63c8e6eec9b6cf8243069e48bcd390f99322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39156405_4c7c5e89",
@@ -31,6 +49,30 @@
       "writtenOn": "2020-11-25T04:29:27Z",
       "side": 1,
       "message": "\"Chrome OS\"",
+      "range": {
+        "startLine": 981,
+        "startChar": 13,
+        "endLine": 981,
+        "endChar": 21
+      },
+      "revId": "a20b63c8e6eec9b6cf8243069e48bcd390f99322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0469503d_89912636",
+        "filename": "nassh/doc/FAQ.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1163735
+      },
+      "writtenOn": "2020-11-25T14:41:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39156405_4c7c5e89",
       "range": {
         "startLine": 981,
         "startChar": 13,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00cc1c3f_647acf1d",
+        "filename": "nassh/doc/FAQ.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1163735
+      },
+      "writtenOn": "2020-11-25T14:41:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb469204_d4976aab",
+      "revId": "a20b63c8e6eec9b6cf8243069e48bcd390f99322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "401e830a_68eceb33",
@@ -71,6 +131,30 @@
       "writtenOn": "2020-11-25T04:29:27Z",
       "side": 1,
       "message": "\"FAQ\", and move the period outside the link",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 12
+      },
+      "revId": "a20b63c8e6eec9b6cf8243069e48bcd390f99322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c00c2f_0f3b272c",
+        "filename": "nassh/doc/app-to-ext-migration.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1163735
+      },
+      "writtenOn": "2020-11-25T14:41:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "401e830a_68eceb33",
       "range": {
         "startLine": 99,
         "startChar": 9,
