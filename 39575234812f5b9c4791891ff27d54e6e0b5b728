@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "264346ee_2d9409ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-11-25T22:28:06Z",
+      "side": 1,
+      "message": "this reviews V+1 from most users, but keeps it for the admins in case we need override due to kokoro breakage.  this should reduce the space considerably as we allow pretty much anyone to V+1 :).\n\nreally this is to help with new people who aren\u0027t familiar with our code review flow and are unsure whether they should be setting V+1 themselves.  that\u0027s happen twice in the last month.",
+      "revId": "39575234812f5b9c4791891ff27d54e6e0b5b728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
