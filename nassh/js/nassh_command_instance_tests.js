@@ -135,6 +135,9 @@ describe('parseURI', () => {
     ['u@h%6eg', {'username': 'u', 'hostname': 'h%6eg'}],
     ['u@h:1%302', null],
 
+    // Bad hostnames.
+    ['u@>croash', null],
+
     // Fingerprints.
     ['u;fingerprint=foo@h',
      {'username': 'u', 'hostname': 'h', 'fingerprint': 'foo'}],
