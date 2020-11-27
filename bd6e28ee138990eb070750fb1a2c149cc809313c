@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "568526a1_6da0d84b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-11-27T00:23:25Z",
+      "side": 1,
+      "message": "Hi Joel, PTAL. I am probably going to wait until Monday to land this, just to be extra careful.",
+      "revId": "bd6e28ee138990eb070750fb1a2c149cc809313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
