@@ -417,8 +417,8 @@ it('display-img-disabled', function() {
   this.terminal.allowImagesInline = false;
 
   this.terminal.displayImage({uri: ''});
-  const text = this.terminal.getRowsText(0, 1);
-  assert.equal('Inline Images Disabled', text);
+  const notification = this.terminal.notifications_.container_;
+  assert.equal('Inline Images Disabled', notification.textContent);
 });
 
 /**
@@ -429,9 +429,11 @@ it('display-img-prompt', function() {
 
   // Search for the block & allow buttons.
   this.terminal.displayImage({uri: ''});
-  const text = this.terminal.getRowsText(0, 1);
-  assert.include(text.toLowerCase(), 'block');
-  assert.include(text.toLowerCase(), 'allow');
+  const notification = this.terminal.notifications_.container_;
+  const block = notification.querySelector('input[value="block"]');
+  assert.isNotNull(block);
+  const allow = notification.querySelector('input[value="always allow"]');
+  assert.isNotNull(allow);
 });
 
 /**
