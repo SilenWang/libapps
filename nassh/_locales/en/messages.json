@@ -613,6 +613,10 @@
 		"description": "Label text shown for the 'use-default-window-copy' preference.",
 		"message": "Let the browser handle text copying"
 	},
+	"HTERM_NAME_PREF_WINDOW_CLOSE_BEHAVIOR": {
+		"description": "Label text shown for the 'window-close-behavior' preference. The user controls the behavior when they try to close the window.",
+		"message": "Window close behavior"
+	},
 	"HTERM_NAME_PREF_WORD_BREAK_MATCH_LEFT": {
 		"description": "Label text shown for the 'word-break-match-left' preference. When automatically expanding the user's selection, this controls when to stop expanding the selection to the left of content. This will be used when double clicking text and deciding how much text to the left of he cursor to automatically select.",
 		"message": "Automatic selection halting (to the left)"
@@ -928,6 +932,10 @@
 	"HTERM_PREF_USE_DEFAULT_WINDOW_COPY": {
 		"description": "Help text shown for the 'use-default-window-copy' preference. 'newlines' refer to the line endings that are created when pressing the enter key and break up strings into new lines; see https://en.wikipedia.org/wiki/Newline for details. Everything here, including 'newlines', should be translated accordingly.",
 		"message": "Whether to use the default browser/OS's copy behavior.\n\nAllow the browser/OS to handle the copy event directly which might improve compatibility with some systems (where copying doesn't work at all), but makes the text selection less robust.\n\nFor example, long lines that were automatically line wrapped will be copied with the newlines still in them."
+	},
+	"HTERM_PREF_WINDOW_CLOSE_BEHAVIOR": {
+		"description": "Help text shown for the 'window-close-behavior' preference. 'AUTO-CONFIRM', 'ALWAYS-CONFIRM', and 'ALWAYS-CLOSE' should not be translated as they are literal option values.",
+		"message": "How to handle requests to close the window.\n\nChoices are:\nAUTO-CONFIRM: Confirm only if a command is active.\nALWAYS-CONFIRM: Always confirm regardless of command state.\nALWAYS-CLOSE: Always close regardless of command state."
 	},
 	"HTERM_PREF_WORD_BREAK_MATCH_LEFT": {
 		"description": "Help text shown for the 'word-break-match-left' preference. When automatically expanding the user's selection, this controls when to stop expanding the selection to the left of content. This will be used when double clicking text and deciding how much text to the left of he cursor to automatically select. 'Regular expression' and 'character class' are computing terms referring to the syntax used by the preference. The quote style may be changed as needed.",

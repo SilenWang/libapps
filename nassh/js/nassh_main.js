@@ -31,6 +31,39 @@ const openNewWindow = function(url) {
 };
 
 /**
+ * Callback when user tries to close the window.
+ *
+ * Having to define this ourselves is a bit wonky because of hterm's command
+ * design lacks support for reuse, so nassh has its own handling of exit
+ * behavior.  Would take a redesign of these to improve.
+ * See https://crbug.com/729789 for more details.
+ *
+ * @param {!hterm.Terminal} terminal The active terminal.
+ * @param {?Event} e The closing event.
+ * @param {string} mode The user's preference.
+ * @return {boolean|undefined}
+ */
+function onBeforeUnload(terminal, e, mode) {
+  switch (mode) {
+    case 'ALWAYS-CONFIRM':
+      return true;
+
+    case 'AUTO-CONFIRM':
+      if (terminal.command && !terminal.command.exited_) {
+        return true;
+      }
+      // fallthrough
+
+    case 'ALWAYS-CLOSE':
+      if (e) {
+        delete e.returnValue;
+      }
+      // Fall to the end to return explicit undefined.
+      break;
+  }
+}
+
+/**
  * CSP means that we can't kick off the initialization from the html file,
  * so we do it like this instead.
  */
@@ -67,6 +100,7 @@ window.addEventListener('DOMContentLoaded', (event) => {
     terminal.alwaysUseLegacyPasting = true;
     terminal.decorate(lib.notNull(document.querySelector('#terminal')));
     const runNassh = function() {
+      terminal.onBeforeUnload = onBeforeUnload.bind(this, terminal);
       terminal.onOpenOptionsPage = nassh.openOptionsPage;
       terminal.setCursorPosition(0, 0);
       terminal.setCursorVisible(true);

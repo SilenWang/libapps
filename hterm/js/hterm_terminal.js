@@ -32,6 +32,9 @@ hterm.Terminal = function({profileId} = {}) {
   // Set to true once terminal is initialized and onTerminalReady() is called.
   this.ready_ = false;
 
+  /** @type {?Object} The active command we're running. */
+  this.command = null;
+
   this.profileId_ = null;
 
   /** @type {?hterm.PreferenceManager} */
@@ -843,6 +846,7 @@ hterm.Terminal.prototype.runCommandClass = function(
         io: this.io.push(),
         environment: environment,
         onExit: (code) => {
+          this.command = null;
           this.io.pop();
           this.uninstallKeyboard();
           this.div_.dispatchEvent(new CustomEvent('terminal-closing'));
@@ -1725,6 +1729,8 @@ hterm.Terminal.prototype.setupScrollPort_ = function() {
 
   this.document_.body.oncontextmenu = function() { return false; };
   this.contextMenu.setDocument(this.document_);
+
+  this.document_.body.onbeforeunload = this.onBeforeUnload_.bind(this);
 
   const onMouse = this.onMouse_.bind(this);
   const screenNode = this.scrollPort_.getScreenNode();
@@ -3793,6 +3799,49 @@ hterm.Terminal.prototype.openSelectedUrl_ = function() {
   }
 
   hterm.openUrl(str);
+};
+
+/**
+ * Command hook for the onbeforeunload event.
+ *
+ * We need to have it be null-or-function because the return value is very
+ * finicky in browsers -- if it returns anything, then a prompt is shown.
+ *
+ * @type {?function(?Event, string): (boolean|undefined)}
+ */
+hterm.Terminal.prototype.onBeforeUnload = null;
+
+/**
+ * Handle window close events.
+ *
+ * @param {?Event} e The closing event.
+ * @return {boolean|undefined}
+ */
+hterm.Terminal.prototype.onBeforeUnload_ = function(e) {
+  const mode = this.prefs_.getString('window-close-behavior');
+
+  // If it's been hooked, hand off total responsibility to it.
+  if (this.onBeforeUnload) {
+    return this.onBeforeUnload(e, mode);
+  }
+
+  switch (mode) {
+    case 'ALWAYS-CONFIRM':
+      // The browser should display UI for us.
+      return true;
+
+    case 'AUTO-CONFIRM':
+      // See if the command is still active.
+      if (this.command) {
+        return true;
+      }
+      // fallthrough.
+
+    case 'ALWAYS-CLOSE':
+      // This signals the browser we want to let the window close.
+      delete e.returnValue;
+      // Fall to the end to return explicit undefined.
+  }
 };
 
 /**

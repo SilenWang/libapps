@@ -239,6 +239,18 @@ hterm.PreferenceManager.defaultPreferences = {
       `Whether to close the window when the command finishes executing.`,
   ),
 
+  'window-close-behavior': hterm.PreferenceManager.definePref_(
+      'Window close behavior',
+      hterm.PreferenceManager.Categories.Miscellaneous,
+      'AUTO-CONFIRM', ['AUTO-CONFIRM', 'ALWAYS-CONFIRM', 'ALWAYS-CLOSE'],
+      `How to handle requests to close the window.\n` +
+      `\n` +
+      `Choices are:\n` +
+      `AUTO-CONFIRM: Confirm only if a command is active.\n` +
+      `ALWAYS-CONFIRM: Always confirm regardless of command state.\n` +
+      `ALWAYS-CLOSE: Always close regardless of command state.`,
+  ),
+
   'cursor-blink': hterm.PreferenceManager.definePref_(
       'Cursor blink',
       hterm.PreferenceManager.Categories.Appearance,
