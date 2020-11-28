@@ -16,6 +16,23 @@
       "message": "do we need to tweak Terminal defaults here ?  i think it already behaves like the new default of \"AUTO-CONFIRM\", but i don\u0027t know if the two prompts will fight each other.",
       "revId": "f9898b49524d63826a91c859a933802265a6b69e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c01b1736_65473f22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-11-28T21:48:00Z",
+      "side": 1,
+      "message": "Jason, would this cause issues with what we currently have in terminal? Maybe we can land this and then delete the code at\n\nhttps://chromium.googlesource.com/apps/libapps/+/master/terminal/js/terminal.js#257",
+      "revId": "f9898b49524d63826a91c859a933802265a6b69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
