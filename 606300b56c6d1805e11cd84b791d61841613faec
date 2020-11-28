@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed40e5af_94fcbcc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-11-28T07:26:42Z",
+      "side": 1,
+      "message": "not sure if there are any prompts in Terminal that would benefit.  i don\u0027t think it does anything like this (or the next CL).",
+      "revId": "606300b56c6d1805e11cd84b791d61841613faec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
