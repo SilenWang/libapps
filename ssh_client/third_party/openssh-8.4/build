@@ -79,6 +79,9 @@ def src_configure(metadata):
         '--without-stackprotect',
         '--without-hardening',
 
+        # We provide this API ourselves.
+        'ac_cv_func_readpassphrase=yes',
+
         # Disable inet funcs we don't rely upon.
         'ac_cv_func_inet_aton=no',
         'ac_cv_func_inet_ntoa=no',
