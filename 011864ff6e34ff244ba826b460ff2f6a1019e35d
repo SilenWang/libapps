@@ -67,6 +67,24 @@
       "message": "We should probably add\ninput.type \u003d \u0027password\u0027;\nhere or the PIN will be visible while typing.",
       "revId": "011864ff6e34ff244ba826b460ff2f6a1019e35d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73402a2c_9a5985f7",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-11-30T19:16:40Z",
+      "side": 1,
+      "message": "err, yeah, thanks.  i misread the code and thought it was printing output as it went.\n\nonce crrev.com/c/2564559 lands, i\u0027ll rebase on that as i can add a button to toggle input visibility.",
+      "parentUuid": "6955d687_1bd80d63",
+      "revId": "011864ff6e34ff244ba826b460ff2f6a1019e35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
