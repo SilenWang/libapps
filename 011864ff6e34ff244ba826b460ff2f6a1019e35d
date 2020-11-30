@@ -33,6 +33,40 @@
       "message": "the API isn\u0027t great atm.  i\u0027m implementing a few different privileged prompts and am hoping to take a second look at a bunch of working ones to see what can be unified into a better interface.",
       "revId": "011864ff6e34ff244ba826b460ff2f6a1019e35d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d25fb47_62ef1e84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2020-11-30T06:30:57Z",
+      "side": 1,
+      "message": "I just tried out the change and left one rather important comment.",
+      "revId": "011864ff6e34ff244ba826b460ff2f6a1019e35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6955d687_1bd80d63",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2020-11-30T06:30:57Z",
+      "side": 1,
+      "message": "We should probably add\ninput.type \u003d \u0027password\u0027;\nhere or the PIN will be visible while typing.",
+      "revId": "011864ff6e34ff244ba826b460ff2f6a1019e35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
