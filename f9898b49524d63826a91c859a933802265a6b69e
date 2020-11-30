@@ -33,6 +33,47 @@
       "message": "Jason, would this cause issues with what we currently have in terminal? Maybe we can land this and then delete the code at\n\nhttps://chromium.googlesource.com/apps/libapps/+/master/terminal/js/terminal.js#257",
       "revId": "f9898b49524d63826a91c859a933802265a6b69e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5ec9aad_5e537946",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-11-30T03:56:32Z",
+      "side": 1,
+      "message": "yes, I think we should land this and delete the onbeforeunload code in terminal, and the default behavior for terminal will still be the same.\n\nI think the easiest way to do this is that @vapier applies the patch below and Joel and I will review the whole CL.\n\n```\ndiff --git a/terminal/js/terminal.js b/terminal/js/terminal.js\nindex a9349468..8bed8d93 100644\n--- a/terminal/js/terminal.js\n+++ b/terminal/js/terminal.js\n@@ -229,7 +229,6 @@ terminal.Command.prototype.run \u003d function() {\n       return;\n     }\n\n-    window.onbeforeunload \u003d this.onBeforeUnload_.bind(this);\n     this.id_ \u003d id;\n     this.isFirstOutput_ \u003d true;\n\n@@ -249,16 +248,6 @@ terminal.Command.prototype.run \u003d function() {\n   }\n };\n\n-/**\n- * Registers with window.onbeforeunload and runs when page is unloading.\n- *\n- * @param {?Event} e Before unload event.\n- */\n-terminal.Command.prototype.onBeforeUnload_ \u003d function(e) {\n-  // Set e.returnValue to any string for chrome to display a warning.\n-  e.returnValue \u003d \u0027\u0027;\n-};\n-\n /**\n  * Send a string to the terminal process.\n  *\n@@ -298,7 +287,6 @@ terminal.Command.prototype.onTerminalResize_ \u003d function(width, height) {\n  */\n terminal.Command.prototype.exit \u003d function(code) {\n   this.close_();\n-  window.onbeforeunload \u003d null;\n\n   if (code \u003d\u003d 0) {\n     this.io.pop();\n```",
+      "parentUuid": "c01b1736_65473f22",
+      "revId": "f9898b49524d63826a91c859a933802265a6b69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "474f90b3_056db5fa",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1733,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-11-30T03:56:32Z",
+      "side": 1,
+      "message": "I think it is better to use `addEventListener`?",
+      "range": {
+        "startLine": 1733,
+        "startChar": 0,
+        "endLine": 1733,
+        "endChar": 71
+      },
+      "revId": "f9898b49524d63826a91c859a933802265a6b69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
