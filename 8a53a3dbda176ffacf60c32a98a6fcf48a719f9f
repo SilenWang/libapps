@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6917951b_d25822eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-11-30T23:38:43Z",
+      "side": 1,
+      "message": "i tweaked the code to only enable for nacl builds.  i have another commit locally for enabling this in wasm builds, but i\u0027m not ready to merge that.",
+      "revId": "8a53a3dbda176ffacf60c32a98a6fcf48a719f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
