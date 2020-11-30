@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f38e48b_d96ccd8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392386
+      },
+      "writtenOn": "2020-11-30T21:01:41Z",
+      "side": 1,
+      "message": "As far as I can tell it looks good. I have limited C++ experience but everything in this commit looked straightforward. ",
+      "revId": "06b2b8fc6df10b4a7f8dc5860bc0a812b602d152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
