@@ -34,6 +34,24 @@
       "parentUuid": "4cb8ef9e_1ae29831",
       "revId": "88a19490f48024b5589819e7d4c1e96c97e8ae4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0832ab87_0be570fb",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2020-12-01T06:48:44Z",
+      "side": 1,
+      "message": "I would say the PIN is usually numeric, but doesn\u0027t have to be.\n\nMy main reason for proposing monospace for this particular input field is that without it the bullets of the hidden password are very tightly packed and the input \"jumps\" when using the visibility toggle. But of course we weren\u0027t even showing bullets previously, so maybe this just isn\u0027t that important.",
+      "parentUuid": "368d0899_ca2c50f4",
+      "revId": "88a19490f48024b5589819e7d4c1e96c97e8ae4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
