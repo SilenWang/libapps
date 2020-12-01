@@ -52,6 +52,24 @@
       "parentUuid": "368d0899_ca2c50f4",
       "revId": "88a19490f48024b5589819e7d4c1e96c97e8ae4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2fe8067_f39f5e21",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-12-01T07:41:00Z",
+      "side": 1,
+      "message": "i expect the number of people toggling these fields will be pretty low, and not at any continuous rate. I get the point you\u0027re making in terms of UI polish, but I think it\u0027s fine to leave it on the table if the text is more human readable when displayed.\n\nat some point I\u0027d like to see if we can switch everything to something like material design web components and then we don\u0027t have to debate these things at all :).",
+      "parentUuid": "0832ab87_0be570fb",
+      "revId": "88a19490f48024b5589819e7d4c1e96c97e8ae4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
