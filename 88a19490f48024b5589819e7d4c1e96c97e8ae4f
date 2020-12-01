@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb8ef9e_1ae29831",
+        "filename": "nassh/js/nassh_agent.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1218789
+      },
+      "writtenOn": "2020-12-01T05:58:14Z",
+      "side": 1,
+      "message": "input could use a monospace font (maybe the same as the terminal uses?) to make reading visible passwords easier and to have the password take the same horizontal space no matter whether it is shown or not.",
+      "revId": "88a19490f48024b5589819e7d4c1e96c97e8ae4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
