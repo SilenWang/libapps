@@ -16,6 +16,24 @@
       "message": "Rather than do this, we can wait until openVmShellProcess() completes and pitInit() runs before binding sendString_(), onTerminalResize_() and close_().\n\nIn other words, move lines 219-224 to here.",
       "revId": "2aa67a2239a306e139f2759b7ea434a183b15cca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e013449d_f7e238a4",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-12-02T22:35:09Z",
+      "side": 1,
+      "message": "Yeah, I think this is better. Thanks!",
+      "parentUuid": "bd3f8e83_9c49850a",
+      "revId": "2aa67a2239a306e139f2759b7ea434a183b15cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
