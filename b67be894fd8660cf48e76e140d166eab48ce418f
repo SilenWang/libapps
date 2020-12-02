@@ -16,6 +16,24 @@
       "message": "Can we remove this guard?  I don\u0027t think it is needed.",
       "revId": "b67be894fd8660cf48e76e140d166eab48ce418f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d01c7293_79357531",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2020-12-02T22:48:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d883a70_c9f6afa5",
+      "revId": "b67be894fd8660cf48e76e140d166eab48ce418f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
