@@ -34,6 +34,24 @@
       "parentUuid": "f69aa318_f1e4eaff",
       "revId": "7204daf7e79c0150a71a5d13674ae8cf4d2adc83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69ec65df_8c72c2c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-12-26T08:00:20Z",
+      "side": 1,
+      "message": "Did you try this out? This one is SelectAllTerminal. At least that is what I saw when I\u0027ve tried it. It keeps the screen in its current position but it sticks first and last rows beyond the folds and sets them as the start/end of the selection.\n\nhttps://chromium.googlesource.com/apps/libapps/+/master/hterm/js/hterm_scrollport.js#1482",
+      "parentUuid": "59abe05c_9d916f2a",
+      "revId": "7204daf7e79c0150a71a5d13674ae8cf4d2adc83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
