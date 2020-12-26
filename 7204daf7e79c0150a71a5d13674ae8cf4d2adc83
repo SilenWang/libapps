@@ -70,6 +70,24 @@
       "parentUuid": "69ec65df_8c72c2c3",
       "revId": "7204daf7e79c0150a71a5d13674ae8cf4d2adc83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2397c682_d3d2d977",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-12-26T21:00:22Z",
+      "side": 1,
+      "message": "Updated the new binding return a function rather than doing the selection immediately.  This delay allows users to override the binding as per CL description.\n\nselectAll() was always selecting all terminal text including scrollback, so I\u0027ve fixed the doc comment.  I think this is the behavior that users want and expect. If we get feedback from users that they want some way to select just current screen, I can modify, but users can already do that quite easily using the mouse.",
+      "parentUuid": "2db25ff1_1623a560",
+      "revId": "7204daf7e79c0150a71a5d13674ae8cf4d2adc83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
