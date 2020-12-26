@@ -161,8 +161,16 @@ hterm.ScrollPort.Selection = function(scrollPort) {
    *
    * If only one row is selected then startRow == endRow.  If there is no
    * selection or the selection is collapsed then startRow == null.
+   *
+   * @type {?Node}
    */
   this.startRow = null;
+
+  /** @type {?Node} */
+  this.startNode = null;
+
+  /** @type {?number} */
+  this.startOffset = null;
 
   /**
    * The row containing the end of the selection.
@@ -173,8 +181,30 @@ hterm.ScrollPort.Selection = function(scrollPort) {
    *
    * If only one row is selected then startRow == endRow.  If there is no
    * selection or the selection is collapsed then startRow == null.
+   *
+   * @type {?Node}
    */
   this.endRow = null;
+
+  /** @type {?Node} */
+  this.endNode = null;
+
+  /** @type {?number} */
+  this.endOffset = null;
+
+  /**
+   * Row with selection focus, either this.startRow or this.endRow.
+   *
+   * @private {?Node}
+   */
+  this.focusRow_ = null;
+
+  /**
+   * True if selection has anchor before focus.
+   *
+   * @private {boolean}
+   */
+  this.anchorFirst_ = true;
 
   /**
    * True if startRow != endRow.
@@ -185,6 +215,29 @@ hterm.ScrollPort.Selection = function(scrollPort) {
    * True if the selection is just a point rather than a range.
    */
   this.isCollapsed = null;
+
+  /**
+   * ID of interval running this.autoScroll_(). Cleared on 'mouseup'.
+   *
+   * @private {?number}
+   */
+  this.autoScrollInterval_ = null;
+
+  /**
+   * True when 'mousedown' event is received for button 0 until 'mouseup' is
+   * received for button 0.
+   *
+   * @private {number}
+   */
+  this.autoScrollEnabled_ = false;
+
+  /**
+   * Number of rows to scroll at a time, auto scroll starts by scrolling 5 rows
+   * per second, but accelerates up to .
+   *
+   * @private {number}
+   */
+  this.autoScrollDelta_ = 1;
 };
 
 /**
@@ -218,6 +271,49 @@ hterm.ScrollPort.Selection.prototype.findFirstChild = function(
 };
 
 /**
+ * Enable auto scrolling. True while left mouse button is down.
+ *
+ * @param {boolean} enabled
+ */
+hterm.ScrollPort.Selection.prototype.setAutoScrollEnabled = function(enabled) {
+  this.autoScrollEnabled_ = enabled;
+  if (!enabled) {
+    this.stopAutoScroll();    
+  }
+};
+
+/**
+ * Called if a selection is changed and the mouse is down and has moved above or
+ * below rows.
+ *
+ * @private
+ */
+hterm.ScrollPort.Selection.prototype.startAutoScroll_ = function() {
+  if (!this.autoScrollEnabled_ || this.autoScrollInterval_ !== null) {
+    return;
+  }
+
+  this.autoScrollInterval_ = setInterval((e) => {
+    // Accelerate scroll by 20% more rows than last time.
+    this.autoScrollDelta_ *= 1.2;
+    let delta = Math.floor(this.autoScrollDelta_);
+    if (!this.anchorFirst_) {
+      delta = -delta;
+    }
+    this.scrollPort_.scrollRowToTop(this.scrollPort_.getTopRowIndex() + delta);
+  }, 200);
+};
+
+/**
+ * Stop auto scrolling called on 'mouseup' or if mouse moves back into rows.
+ */
+hterm.ScrollPort.Selection.prototype.stopAutoScroll = function() {
+  clearInterval(this.autoScrollInterval_);
+  this.autoScrollInterval_ = null;
+  this.autoScrollDelta_ = 1;
+};
+
+/**
  * Synchronize this object with the current DOM selection.
  *
  * This is a one-way synchronization, the DOM selection is copied to this
@@ -229,22 +325,34 @@ hterm.ScrollPort.Selection.prototype.sync = function() {
   //
   // This function is used when we detect that the "anchor" node is first.
   const anchorFirst = () => {
+    this.anchorFirst_ = true;
     this.startRow = anchorRow;
     this.startNode = selection.anchorNode;
     this.startOffset = selection.anchorOffset;
-    this.endRow = this.focusRow;
+    this.endRow = this.focusRow_;
     this.endNode = selection.focusNode;
     this.endOffset = selection.focusOffset;
+    // Clear bottom fold to make auto scroll down work if needed.
+    const bottomFold = this.scrollPort_.bottomFold_;
+    while (bottomFold.nextSibling) {
+      bottomFold.nextSibling.remove();
+    }
   };
 
   // This function is used when we detect that the "focus" node is first.
   const focusFirst = () => {
-    this.startRow = this.focusRow;
+    this.anchorFirst_ = false;
+    this.startRow = this.focusRow_;
     this.startNode = selection.focusNode;
     this.startOffset = selection.focusOffset;
     this.endRow = anchorRow;
     this.endNode = selection.anchorNode;
     this.endOffset = selection.anchorOffset;
+    // Clear top fold to make auto scroll up work if needed.
+    const topFold = this.scrollPort_.topFold_;
+    while (topFold.previousSibling) {
+      topFold.previousSibling.remove();
+    }
   };
 
   const selection = this.scrollPort_.getDocument().getSelection();
@@ -282,16 +390,19 @@ hterm.ScrollPort.Selection.prototype.sync = function() {
   while (focusRow && focusRow.nodeName != 'X-ROW') {
     focusRow = focusRow.parentNode;
   }
-  // Update this.focusRow if selection ends on a valid row, else keep last
+  // Update this.focusRow_ if selection ends on a valid row, else keep last
   // valid row value if focus has moved off rows (e.g. into padding).
   if (focusRow) {
-    this.focusRow = focusRow;
+    this.focusRow_ = focusRow;
+    this.stopAutoScroll();
+  } else {
+    this.startAutoScroll_();
   }
 
-  if (anchorRow.rowIndex < this.focusRow.rowIndex) {
+  if (anchorRow.rowIndex < this.focusRow_.rowIndex) {
     anchorFirst();
 
-  } else if (anchorRow.rowIndex > this.focusRow.rowIndex) {
+  } else if (anchorRow.rowIndex > this.focusRow_.rowIndex) {
     focusFirst();
 
   } else if (selection.focusNode == selection.anchorNode) {
@@ -318,7 +429,7 @@ hterm.ScrollPort.Selection.prototype.sync = function() {
     }
   }
 
-  this.isMultiline = anchorRow.rowIndex != this.focusRow.rowIndex;
+  this.isMultiline = anchorRow.rowIndex != this.focusRow_.rowIndex;
 };
 
 /**
