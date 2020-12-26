@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3698514_d68330a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-12-26T09:14:24Z",
+      "side": 1,
+      "message": "nice.  i\u0027ll have to experiment with it a bit to see how the UI performs.  you seemed to handle the common edge cases, but i want to see it in action.  i hate ones that zoom too fast, or never zoom enough.  personally i prefer ones that treat the edge as a rubberband of sorts (further you move it, the faster it gets), but that\u0027d be hard to do well when people frequently have it maximized/fullscreen.",
+      "revId": "d6e5319aa37dfb4d9ad448aef2109dc3545efccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58241754_2ffc70b0",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-12-26T09:14:24Z",
+      "side": 1,
+      "message": "i know you\u0027re just documenting the reality of what this has already been doing so i won\u0027t push, but would be good to clarify the units.  cells ?  codepoints ?  something else ?",
+      "revId": "d6e5319aa37dfb4d9ad448aef2109dc3545efccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a183fb9d_9e83254a",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-12-26T09:14:24Z",
+      "side": 1,
+      "message": "up to what ?  speed of light ?",
+      "revId": "d6e5319aa37dfb4d9ad448aef2109dc3545efccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d5d59b_29768fbe",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 3875,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-12-26T09:14:24Z",
+      "side": 1,
+      "message": "should put /* left button */ comment here, or /* primary button */ i guess to be precise",
+      "revId": "d6e5319aa37dfb4d9ad448aef2109dc3545efccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
