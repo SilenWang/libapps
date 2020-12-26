@@ -1505,12 +1505,17 @@ hterm.ScrollPort.prototype.selectAll = function() {
     lastRow = this.fetchRowNode_(lastRowIndex);
     this.rowNodes_.appendChild(lastRow);
   } else {
-    lastRow = this.bottomFold_.previousSibling.rowIndex;
+    lastRow = this.bottomFold_.previousSibling;
   }
 
+  let focusNode = lastRow;
+  while (focusNode.lastChild) {
+    focusNode = focusNode.lastChild;
+  }
+  
   const selection = this.document_.getSelection();
   selection.collapse(firstRow, 0);
-  selection.extend(lastRow, lastRow.childNodes.length);
+  selection.extend(focusNode, focusNode.length || 0);
 
   this.selection.sync();
 };
