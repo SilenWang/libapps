@@ -52,6 +52,24 @@
       "parentUuid": "59abe05c_9d916f2a",
       "revId": "7204daf7e79c0150a71a5d13674ae8cf4d2adc83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2db25ff1_1623a560",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-12-26T08:58:17Z",
+      "side": 1,
+      "message": "i did not try it out ... i was just thinking based on what the APIs were defined as.  ScrollPort.selectAll is currently defined as selecting everything in the viewport (per its API comment).  due to the overlapping names with screen/scrollport/viewport, i\u0027ve been trying to have things be qualified/consistent when possible to avoid making mistakes in the future when i don\u0027t look too closely at code.\n\nif we want selectAll to support selection into the scrollback, probably best that we make that into an optional argument (\"includeScrollback\" maybe?) so the default aligns with the class intention.",
+      "parentUuid": "69ec65df_8c72c2c3",
+      "revId": "7204daf7e79c0150a71a5d13674ae8cf4d2adc83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

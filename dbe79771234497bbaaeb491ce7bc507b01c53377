@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9022a03b_94728c4e",
+        "filename": "hterm/js/hterm_scrollport_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-12-26T08:58:17Z",
+      "side": 0,
+      "message": "indent needs tweaking (and below)",
+      "revId": "dbe79771234497bbaaeb491ce7bc507b01c53377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
