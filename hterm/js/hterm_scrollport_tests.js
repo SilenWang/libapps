@@ -280,6 +280,206 @@ it('scroll-selection-moves-off-rows', function() {
 });
 
 /**
+ * Test redraw_() handles selection rows and folds.
+ */
+it('redraw-with-selection', function() {
+  const doc = this.scrollPort.getDocument();
+  const s = doc.getSelection();
+
+  // Select 4 rows 2 pages in.
+  const start = this.visibleRowCount * 2;
+  const startRow = this.rowProvider.getRowNode(start);
+  const end = start + 4;
+  const endRow = this.rowProvider.getRowNode(end);
+  this.scrollPort.scrollRowToTop(start);
+  this.scrollPort.redraw_();
+  s.collapse(startRow.firstChild, 0);
+  s.extend(endRow.firstChild, 0);
+  this.scrollPort.redraw_();
+  assert.isNull(this.scrollPort.topFold_.previousSibling);
+  assert.isNull(this.scrollPort.bottomFold_.nextSibling);
+
+  // Start and end in bottom fold.
+  this.scrollPort.scrollRowToTop(0);
+  this.scrollPort.redraw_();
+  assert.isNull(this.scrollPort.topFold_.previousSibling);
+  assert.equal(startRow, this.scrollPort.bottomFold_.nextSibling);
+  assert.equal(endRow, startRow.nextSibling);
+  assert.isNull(endRow.nextSibling);
+
+  // Start on screen, end in bottom fold.
+  this.scrollPort.scrollRowToTop(start - this.visibleRowCount + 2);
+  this.scrollPort.redraw_();
+  assert.isNull(this.scrollPort.topFold_.previousSibling);
+  assert.equal(endRow, this.scrollPort.bottomFold_.nextSibling);
+  assert.isNull(endRow.nextSibling);
+
+  // Start and end in screen.
+  this.scrollPort.scrollRowToTop(start);
+  this.scrollPort.redraw_();
+  assert.isNull(this.scrollPort.topFold_.previousSibling);
+  assert.isNull(this.scrollPort.bottomFold_.nextSibling);
+
+  // Start in top fold, end on screen.
+  this.scrollPort.scrollRowToTop(end);
+  this.scrollPort.redraw_();
+  assert.equal(startRow, this.scrollPort.topFold_.previousSibling);
+  assert.isNull(startRow.previousSibling);
+  assert.isNull(this.scrollPort.bottomFold_.nextSibling);
+
+  // Start and end in top fold.
+  this.scrollPort.scrollRowToTop(end + this.visibleRowCount);
+  this.scrollPort.redraw_();
+  assert.equal(endRow, this.scrollPort.topFold_.previousSibling);
+  assert.equal(startRow, endRow.previousSibling);
+  assert.isNull(this.scrollPort.bottomFold_.nextSibling);
+
+  // Start in top fold, end in bottom fold.
+  const endFar = start + this.visibleRowCount + 4;
+  const endFarRow = this.rowProvider.getRowNode(endFar);
+  this.scrollPort.scrollRowToTop(start + this.visibleRowCount);
+  this.scrollPort.redraw_();
+  s.extend(endFarRow.firstChild, 0);
+  this.scrollPort.selection.sync();
+  this.scrollPort.scrollRowToTop(start + 2);
+  this.scrollPort.redraw_();
+  assert.equal(startRow, this.scrollPort.topFold_.previousSibling);
+  assert.isNull(startRow.previousSibling);
+  assert.equal(endFarRow, this.scrollPort.bottomFold_.nextSibling);
+  assert.isNull(endFarRow.nextSibling);
+});
+
+/**
+ * Test sync clears the non-anchor fold rows so they don't become the selection
+ * focus for auto scroll.
+ */
+it('auto-scroll-sync-clears-non-anchor-fold', function() {
+  const doc = this.scrollPort.getDocument();
+  const s = doc.getSelection();
+
+  // Select 4 rows 2 pages in.
+  const start = this.visibleRowCount * 2;
+  const startRow = this.rowProvider.getRowNode(start);
+  const end = start + 4;
+  const endRow = this.rowProvider.getRowNode(end);
+  const resetSelectionScrollTo = (scrollTo) => {
+    this.scrollPort.scrollRowToTop(start);
+    this.scrollPort.redraw_();
+    s.collapse(startRow.firstChild, 0);
+    s.extend(endRow.firstChild, 0);
+    this.scrollPort.selection.sync();
+    this.scrollPort.scrollRowToTop(scrollTo);
+    this.scrollPort.redraw_();
+  };
+
+  // Scroll to top
+  resetSelectionScrollTo(0);
+  assert.equal(startRow, this.scrollPort.bottomFold_.nextSibling);
+  // Selecting 4 to 2 (up direction) should do nothing.
+  s.collapse(this.rowProvider.getRowNode(4), 0);
+  s.extend(this.rowProvider.getRowNode(2), 0);
+  this.scrollPort.selection.sync();
+  assert.equal(startRow, this.scrollPort.bottomFold_.nextSibling);
+  // Selecting 2 to 4 (down direction) should clear bottom fold.
+  s.collapse(this.rowProvider.getRowNode(2), 0);
+  s.extend(this.rowProvider.getRowNode(4), 0);
+  this.scrollPort.selection.sync();
+  assert.isNull(this.scrollPort.bottomFold_.nextSibling);
+
+  // Scroll 3 pages in.
+  const top = this.visibleRowCount * 3;
+  resetSelectionScrollTo(top);
+  assert.equal(endRow, this.scrollPort.topFold_.previousSibling);
+  // Selecting top+2 to top+4 (down direction) should do nothing.
+  s.collapse(this.rowProvider.getRowNode(top + 2), 0);
+  s.extend(this.rowProvider.getRowNode(top + 4), 0);
+  this.scrollPort.selection.sync();
+  assert.equal(endRow, this.scrollPort.topFold_.previousSibling);
+  // Selecting top+4 to top+2 (up direction) should clear bottom fold.
+  s.collapse(this.rowProvider.getRowNode(top + 4), 0);
+  s.extend(this.rowProvider.getRowNode(top + 2), 0);
+  this.scrollPort.selection.sync();
+  assert.isNull(this.scrollPort.topFold_.previousSibling);
+});
+
+/**
+ * Test auto scroll starts and stops correctly.
+ */
+it('auto-scroll-start-stop', function() {
+  const doc = this.scrollPort.getDocument();
+  const s = doc.getSelection();
+  this.scrollPort.redraw_();
+
+  // Select from row 10 to row 12, should not start auto scroll.
+  const row10 = this.rowProvider.getRowNode(10);
+  const row12 = this.rowProvider.getRowNode(12);
+  s.collapse(row10.firstChild, 0);
+  s.extend(row12.firstChild, 0);
+  this.scrollPort.selection.setAutoScrollEnabled(true);
+  this.scrollPort.selection.sync();
+  assert.isNull(this.scrollPort.selection.autoScrollInterval_);
+
+  // Select down to bottom fold, should start auto scroll.
+  s.extend(this.scrollPort.bottomFold_, 0);
+  this.scrollPort.selection.sync();
+  assert.isNotNull(this.scrollPort.selection.autoScrollInterval_);
+
+  // Auto scroll should stop if it becomes disabled from mouseup.
+  this.scrollPort.selection.stopAutoScroll();
+  assert.isNull(this.scrollPort.selection.autoScrollInterval_);
+  this.scrollPort.selection.setAutoScrollEnabled(false);
+  this.scrollPort.selection.sync();
+  assert.isNull(this.scrollPort.selection.autoScrollInterval_);
+
+  // Auto scroll should stop if the mouse moves back to a row.
+  this.scrollPort.selection.setAutoScrollEnabled(true);
+  this.scrollPort.selection.sync();
+  assert.isNotNull(this.scrollPort.selection.autoScrollInterval_);
+  s.extend(row12.firstChild, 0);
+  this.scrollPort.selection.sync();
+  assert.isNull(this.scrollPort.selection.autoScrollInterval_);
+});
+
+/**
+ * Test the auto scroll delta acceleration.
+ */
+it('auto-scroll-delta', function() {
+  const doc = this.scrollPort.getDocument();
+  const s = doc.getSelection();
+  this.scrollPort.redraw_();
+
+  // Select from row 10 to row 12.
+  const row10 = this.rowProvider.getRowNode(10);
+  const row12 = this.rowProvider.getRowNode(12);
+  s.collapse(row10.firstChild, 0);
+  s.extend(row12.firstChild, 0);
+  this.scrollPort.selection.sync();
+
+  // Delta should increase each time it is called.
+  assert.equal(1, this.scrollPort.selection.autoScrollDelta_);
+  assert.equal(0, this.scrollPort.getTopRowIndex());
+  this.scrollPort.selection.autoScroll_();
+  assert.equal(1.2, this.scrollPort.selection.autoScrollDelta_);
+  assert.equal(1, this.scrollPort.getTopRowIndex());
+  this.scrollPort.selection.autoScrollDelta_ = 10;
+  this.scrollPort.selection.autoScroll_();
+  assert.equal(12, this.scrollPort.selection.autoScrollDelta_);
+  assert.equal(13, this.scrollPort.getTopRowIndex());
+
+  // Delta should be reset on stop.
+  this.scrollPort.selection.stopAutoScroll();
+  assert.equal(1, this.scrollPort.selection.autoScrollDelta_);
+
+  // Scroll should move up if selection is up.
+  const row8 = this.rowProvider.getRowNode(8);
+  s.extend(row8.firstChild, 0);
+  this.scrollPort.selection.sync();
+  this.scrollPort.selection.autoScroll_();
+  assert.equal(1.2, this.scrollPort.selection.autoScrollDelta_);
+  assert.equal(12, this.scrollPort.getTopRowIndex());
+});
+
+/**
  * Test the select-all function.
  */
 it('select-all', function() {
