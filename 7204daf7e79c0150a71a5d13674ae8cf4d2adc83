@@ -16,6 +16,24 @@
       "message": "What do you think about adding this support for Ctrl+Shift+A to select all? I think it works well, and people who don\u0027t like this can always override the mapping for Ctrl+Shift+A to be Ctrl+A, or whatever.\n\nI saw that we had a selectAll() function, which just needed some small fixes.\n\nSee https://groups.google.com/a/chromium.org/g/chromium-hterm/c/dgVoTX3hvOM",
       "revId": "7204daf7e79c0150a71a5d13674ae8cf4d2adc83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59abe05c_9d916f2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-12-26T07:47:02Z",
+      "side": 1,
+      "message": "i\u0027m good with having Ctrl+Shift+A default to \"select all text\".  we can see how users take to it.\n\ni\u0027m not seeing how people could rebind it though.  in order to do that, you\u0027d need to define an action specifically.  see hterm_parser_identifiers.js.\n\nthinking a bit more, this is \"select all visible text\".  seems people also want a variant of \"select all text including scrollback\".  should we support that ?\n\nwhat if the actions were SelectAllScreen (what you have here) \u0026 SelectAllTerminal (would include the screen \u0026 scrollback), and Ctrl+Shift+A defaulted to the latter ?  looking at gnome-terminal, its \"Select All\" is the latter.  (i picked those names to align with the current actions we\u0027ve defined for clearing content.)\n\ni thought about maybe having a SelectAll which starts with SelectAllScreen when you invoke it once, and then going to SelectAllTerminal when you invoke it twice, but seems like it might be a little complicated to detect/implement ?  could always leave that as a \"maybe later\" feature.",
+      "parentUuid": "f69aa318_f1e4eaff",
+      "revId": "7204daf7e79c0150a71a5d13674ae8cf4d2adc83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
