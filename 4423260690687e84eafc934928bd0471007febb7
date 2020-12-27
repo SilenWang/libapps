@@ -16,6 +16,24 @@
       "message": "i\u0027m not following here.  if the user puts \u0027Ctrl+Shift+A\u0027 in the keybindings, it should override this func, so you don\u0027t need to return a function for it ...",
       "revId": "4423260690687e84eafc934928bd0471007febb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f35b61a_7f9585d3",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-12-27T05:01:35Z",
+      "side": 1,
+      "message": "What you describe would be a good way to change things, but it is not how it works right now.\n\nWhen we first look up the default action [1], the action function is invoked [2]. If we want to allow the user keybinding to override [3], we must return a function from the action.  I remember this for onCtrlN_() since I wanted to have terminal be able to override this using keybinding and call a private extension function.\n\nhttps://chromium.googlesource.com/apps/libapps/+/master/hterm/js/hterm_keyboard.js\n[1] line 487\n[2] line 427\n[3] line 505",
+      "parentUuid": "44a41e09_f0b1bdb1",
+      "revId": "4423260690687e84eafc934928bd0471007febb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
