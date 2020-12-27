@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "644f3723_8f3b9279",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-12-27T05:03:03Z",
+      "side": 1,
+      "message": "I also prefer rubberband, but it is a little more complicated, and when I tried this accelerating approach it seemed to work ok.  Usually you either want to scroll just a few rows and you want it to be slow and accurate, or you want to scroll right to the top or bottom and want it to be fast and just get there. This approach does a little bit of both.\n\nI hadn\u0027t thought about fullscreen, but that is also another consideration.",
+      "parentUuid": "e3698514_d68330a6",
+      "revId": "d6e5319aa37dfb4d9ad448aef2109dc3545efccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "58241754_2ffc70b0",
         "filename": "hterm/js/hterm_scrollport.js",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-26T09:14:24Z",
       "side": 1,
       "message": "i know you\u0027re just documenting the reality of what this has already been doing so i won\u0027t push, but would be good to clarify the units.  cells ?  codepoints ?  something else ?",
+      "revId": "d6e5319aa37dfb4d9ad448aef2109dc3545efccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1a14072_3daf5894",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-12-27T05:03:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58241754_2ffc70b0",
       "revId": "d6e5319aa37dfb4d9ad448aef2109dc3545efccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6604c010_8a1fa55f",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-12-27T05:03:03Z",
+      "side": 1,
+      "message": "to infinity and beyond",
+      "parentUuid": "a183fb9d_9e83254a",
+      "revId": "d6e5319aa37dfb4d9ad448aef2109dc3545efccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2d5d59b_29768fbe",
@@ -65,6 +119,24 @@
       "writtenOn": "2020-12-26T09:14:24Z",
       "side": 1,
       "message": "should put /* left button */ comment here, or /* primary button */ i guess to be precise",
+      "revId": "d6e5319aa37dfb4d9ad448aef2109dc3545efccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "872573f1_e9b2287d",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 3875,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-12-27T05:03:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2d5d59b_29768fbe",
       "revId": "d6e5319aa37dfb4d9ad448aef2109dc3545efccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
