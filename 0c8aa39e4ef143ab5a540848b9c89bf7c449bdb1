@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0b6b916_12c041a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-12-27T19:47:30Z",
+      "side": 1,
+      "message": "there\u0027s a bug in here (although i\u0027m not sure this change introduced it):\n\n* \n\nthere\u0027s an edge case i think we should handle before we land:\n\n* fill screen with output (like `seq 300`)\n* use auto scroll to go to start of buffer\n* while still holding mouse down, try to scroll back down and it won\u0027t\n* can workaround by using mouse wheel\n\n",
+      "revId": "0c8aa39e4ef143ab5a540848b9c89bf7c449bdb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0d7003e_fb59ffa2",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-12-27T19:47:30Z",
+      "side": 1,
+      "message": "indent should be aligned with (",
+      "revId": "0c8aa39e4ef143ab5a540848b9c89bf7c449bdb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "485817e6_cb0542e8",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-12-27T19:47:30Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "0c8aa39e4ef143ab5a540848b9c89bf7c449bdb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b012331b_4288de1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-12-27T19:47:30Z",
+      "side": 1,
+      "message": "overall looks good.  the current behavior is a little janky as it speeds up.  can we make it a little smoother without too much more code ?  something like this hack.\n\ni set the cap to 150ms as that feels a little slow to me, but i think my defaults for reaction times are a bit faster than normal, so if i pick something slower, should be an ok default for most people ? :P\n\n--- a/hterm/js/hterm_scrollport.js\n+++ b/hterm/js/hterm_scrollport.js\n@@ -239,6 +239,7 @@ hterm.ScrollPort.Selection \u003d function(scrollPort) {\n    * @private {?number}\n    */\n   this.autoScrollInterval_ \u003d null;\n+  this.autoScrollDelay_ \u003d 200;\n \n   /**\n    * True when \u0027mousedown\u0027 event is received for button 0 until \u0027mouseup\u0027 is\n@@ -305,12 +306,19 @@ hterm.ScrollPort.Selection.prototype.setAutoScrollEnabled \u003d function(enabled) {\n  * @private\n  */\n hterm.ScrollPort.Selection.prototype.autoScroll_ \u003d function() {\n-  this.autoScrollDelta_ *\u003d 1.2;\n+  this.autoScrollDelta_ *\u003d 1.1;\n   let delta \u003d Math.floor(this.autoScrollDelta_);\n   if (!this.anchorFirst_) {\n     delta \u003d -delta;\n   }\n   this.scrollPort_.scrollRowToTop(this.scrollPort_.getTopRowIndex() + delta);\n+\n+  if (this.autoScrollDelay_ \u003e 150) {\n+    clearInterval(this.autoScrollInterval_);\n+    this.autoScrollInterval_ \u003d null;\n+    this.autoScrollDelay_ -\u003d 5;\n+    this.startAutoScroll_();\n+  }\n };\n \n /**\n@@ -321,7 +329,7 @@ hterm.ScrollPort.Selection.prototype.autoScroll_ \u003d function() {\n  */\n hterm.ScrollPort.Selection.prototype.startAutoScroll_ \u003d function() {\n   if (this.autoScrollEnabled_ \u0026\u0026 this.autoScrollInterval_ \u003d\u003d\u003d null) {\n-    this.autoScrollInterval_ \u003d setInterval(this.autoScroll_.bind(this), 200);\n+    this.autoScrollInterval_ \u003d setInterval(this.autoScroll_.bind(this), this.autoScrollDelay_);\n   }\n };\n \n@@ -332,6 +340,7 @@ hterm.ScrollPort.Selection.prototype.stopAutoScroll \u003d function() {\n   clearInterval(this.autoScrollInterval_);\n   this.autoScrollInterval_ \u003d null;\n   this.autoScrollDelta_ \u003d 1;\n+  this.autoScrollDelay_ \u003d 200;\n };\n \n /**",
+      "parentUuid": "644f3723_8f3b9279",
+      "revId": "d6e5319aa37dfb4d9ad448aef2109dc3545efccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "58241754_2ffc70b0",
         "filename": "hterm/js/hterm_scrollport.js",
         "patchSetId": 2
