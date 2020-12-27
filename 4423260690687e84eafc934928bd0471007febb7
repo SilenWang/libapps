@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44a41e09_f0b1bdb1",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-12-27T02:09:08Z",
+      "side": 1,
+      "message": "i\u0027m not following here.  if the user puts \u0027Ctrl+Shift+A\u0027 in the keybindings, it should override this func, so you don\u0027t need to return a function for it ...",
+      "revId": "4423260690687e84eafc934928bd0471007febb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
