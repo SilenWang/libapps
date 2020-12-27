@@ -34,6 +34,24 @@
       "parentUuid": "44a41e09_f0b1bdb1",
       "revId": "4423260690687e84eafc934928bd0471007febb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b7d394f_fc23fbd0",
+        "filename": "hterm/js/hterm_keyboard_keymap.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-12-27T18:59:12Z",
+      "side": 1,
+      "message": "hmm, yes, this is not intended.  the default keymap in hterm.Keyboard.KeyMap.prototype.reset should never override bindings added later.  any keybinding in this state is bad.\n\nif you can\u0027t get to it soon, can you file a bug for it ?  i wasn\u0027t aware of this behavior.",
+      "parentUuid": "8f35b61a_7f9585d3",
+      "revId": "4423260690687e84eafc934928bd0471007febb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
