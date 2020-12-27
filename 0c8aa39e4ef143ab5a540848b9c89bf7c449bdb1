@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "119ef50f_62a46782",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-12-27T19:55:03Z",
+      "side": 1,
+      "message": "oops, posted incomplete comments.\n\ni can get it to crash/misbehave a little reliably by variants on that scroll up then down mode.\n\n* output `seq 300`\n* scroll up one full page (but not to top)\n* stop scrolling and then try to scroll back down\n* wiggle the mouse above/below the auto-scroll trigger area at the bottom\n* sometimes it\u0027ll get confused and start scrolling up or down or loop around\n* sometimes it\u0027ll trigger a crash:\n\nAn unexpected error occurred, please check the JavaScript console for more details.\nError: Failed to execute \u0027insertBefore\u0027 on \u0027Node\u0027: The node before which the new node is to be inserted is not a child of this node.\n    at hterm.ScrollPort.drawBottomFold_ (chrome-extension://algkcnfjnajfhgimadimbjhmpaeohhln/js/nassh_deps.concat.js:13468:22)\n    at hterm.ScrollPort.redraw_ (chrome-extension://algkcnfjnajfhgimadimbjhmpaeohhln/js/nassh_deps.concat.js:13369:8)\n    at hterm.ScrollPort.onScroll_ (chrome-extension://algkcnfjnajfhgimadimbjhmpaeohhln/js/nassh_deps.concat.js:13849:8)",
+      "parentUuid": "c0b6b916_12c041a2",
+      "revId": "0c8aa39e4ef143ab5a540848b9c89bf7c449bdb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a0d7003e_fb59ffa2",
         "filename": "hterm/js/hterm_scrollport.js",
         "patchSetId": 5
