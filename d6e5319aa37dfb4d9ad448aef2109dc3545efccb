@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4624881_5123b0bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2020-12-30T03:55:53Z",
+      "side": 1,
+      "message": "I patched that in, and I\u0027m not seeing any real difference.\n\nI\u0027m happy to change the interval to be 150 rather than 200 (or anything else), but I\u0027d rather not have the interval change dynamically.\n\nAlso happy to change the acceleration from 1.2 to be 1.1 or anything else.\n\nDoes it work for you to change both of those, but not do the dynamic interval?",
+      "parentUuid": "b012331b_4288de1d",
+      "revId": "d6e5319aa37dfb4d9ad448aef2109dc3545efccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "58241754_2ffc70b0",
