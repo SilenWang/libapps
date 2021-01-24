@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f687e0e4_42d161b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463926
+      },
+      "writtenOn": "2021-01-24T20:45:38Z",
+      "side": 1,
+      "message": "Hi Mike,\nThis patch/change is for https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1166616\nCan you please review?\nThanks, Lester\n",
+      "revId": "d9ff2194382e88944c0049481ee31cd48d01896d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
