@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a713b99f_3cffc888",
+        "filename": "hterm/etc/osc52.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-01-25T05:45:56Z",
+      "side": 0,
+      "message": "this was prob written when the doc didn\u0027t have easy anchor links, but it does now.  so this should be updated too to:\n\nhttps://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h3-Operating-System-Commands\n\nthen people can easily click the link",
+      "revId": "6e4d90181f5457d549c96630420d3ca2e855af06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

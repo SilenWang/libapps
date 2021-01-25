@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "118a443f_0c0ff608",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-01-25T05:45:56Z",
+      "side": 1,
+      "message": "this would be something like:\n\n hterm: osc52.sh: fix xterm reference",
+      "revId": "d9ff2194382e88944c0049481ee31cd48d01896d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "745f69f7_cc53669a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-01-25T05:45:56Z",
+      "side": 1,
+      "message": "add a line above here:\n\n Bug: https://crbug.com/1166616",
+      "revId": "d9ff2194382e88944c0049481ee31cd48d01896d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f687e0e4_42d161b3",
