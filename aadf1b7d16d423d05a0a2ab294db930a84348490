@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a7c3cdd_f1b4023c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463926
+      },
+      "writtenOn": "2021-01-31T11:41:22Z",
+      "side": 1,
+      "message": "Hi Mike, I uploaded Patchset 2, addressing your feedback (thanks). -Lester",
+      "revId": "aadf1b7d16d423d05a0a2ab294db930a84348490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

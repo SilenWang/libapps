@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c03b76ce_ffde0684",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1463926
+      },
+      "writtenOn": "2021-01-31T11:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "118a443f_0c0ff608",
+      "revId": "d9ff2194382e88944c0049481ee31cd48d01896d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "745f69f7_cc53669a",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-01-25T05:45:56Z",
       "side": 1,
       "message": "add a line above here:\n\n Bug: https://crbug.com/1166616",
+      "revId": "d9ff2194382e88944c0049481ee31cd48d01896d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16590c86_ceb68be3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1463926
+      },
+      "writtenOn": "2021-01-31T11:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "745f69f7_cc53669a",
       "revId": "d9ff2194382e88944c0049481ee31cd48d01896d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
