@@ -47,6 +47,30 @@
       },
       "revId": "7d4fdf4b2ca55b47ab85ef496b252a8e96b30dd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "139a2542_ec45cb58",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-02-15T12:19:15Z",
+      "side": 1,
+      "message": "if it fails for the bot, it should fail for you, and it\u0027ll fail for other devs\n\ncheck out nassh/externs/google-smart-card-client-library.js.",
+      "parentUuid": "9591a524_551103ba",
+      "range": {
+        "startLine": 1181,
+        "startChar": 47,
+        "endLine": 1181,
+        "endChar": 47
+      },
+      "revId": "7d4fdf4b2ca55b47ab85ef496b252a8e96b30dd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
