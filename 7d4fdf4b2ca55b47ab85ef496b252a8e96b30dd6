@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ee4a5b7_2bb9b8a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2021-02-15T14:49:20Z",
+      "side": 1,
+      "message": "Can this change cause potential functional regressions, in case some other application starts talking to the card in the middle of SCardTransmit calls made by nassh?\n\nMany applications use SCardBeginTransaction() to temporarily request exclusive access while they\u0027re sending a series of commands.",
+      "revId": "7d4fdf4b2ca55b47ab85ef496b252a8e96b30dd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ce2b3ce_eb6ccb81",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2021-02-15T14:49:20Z",
+      "side": 1,
+      "message": "nit: This comment needs to be updated.",
+      "range": {
+        "startLine": 1161,
+        "startChar": 12,
+        "endLine": 1161,
+        "endChar": 21
+      },
+      "revId": "7d4fdf4b2ca55b47ab85ef496b252a8e96b30dd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4529e241_44d06dd4",
