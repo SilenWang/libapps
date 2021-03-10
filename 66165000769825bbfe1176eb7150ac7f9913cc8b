@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c8b9ffa_714fd884",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-03-10T07:04:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb675742_59984846",
+      "range": {
+        "startLine": 255,
+        "startChar": 54,
+        "endLine": 255,
+        "endChar": 56
+      },
+      "revId": "66165000769825bbfe1176eb7150ac7f9913cc8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76ef97a3_c1859a68",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-03-10T07:04:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14d955dc_213bc2c6",
+      "range": {
+        "startLine": 255,
+        "startChar": 17,
+        "endLine": 255,
+        "endChar": 32
+      },
+      "revId": "66165000769825bbfe1176eb7150ac7f9913cc8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c9f4f21_6eff1ffc",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-03-10T05:35:44Z",
       "side": 1,
       "message": "hmm, we are running the active tracker for crosh. To make it safer, can you either 1) not construct the tracker here for crosh (using chrome.tabs.getCurrent() directly) or 2) in TerminalActiveTracker ctor, do nothing if it is crosh?\n\nI just checked and chrome-untrusted:// finally supports shared worker. I will remove all this clutter when I port the active tracker to shared worker.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "66165000769825bbfe1176eb7150ac7f9913cc8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a93beb19_e008e624",
+        "filename": "terminal/js/terminal_main.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-03-10T07:04:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c9f4f21_6eff1ffc",
       "range": {
         "startLine": 26,
         "startChar": 0,
