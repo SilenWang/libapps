@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1bb5862_45635a15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-03-10T04:45:48Z",
+      "side": 1,
+      "message": "It seems that pylint is more strict now, or something has changed?",
+      "revId": "3bcd65a4231e1a18c232ab09dcda2ca50de695aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
