@@ -29,7 +29,7 @@ terminal.Command = function(argv) {
   this.io = null;
   this.keyboard_ = null;
   // We pass this ID to chrome to use for startup text which is sent before the
-  // vsh process is created and we receive an ID from openTerminalProcess.
+  // vsh process is created and we receive an ID from openVmShellProcess.
   this.id_ = Math.random().toString().substring(2);
   argv.args.push(`--startup_id=${this.id_}`);
   this.isFirstOutput = false;
@@ -99,6 +99,15 @@ terminal.addBindings = function(term) {
     terminal.openOptionsPage();
     return hterm.Keyboard.KeyActions.CANCEL;
   });
+};
+
+/**
+ * Returns true if this is running as chrome-untrusted://crosh.
+ *
+ * @return {boolean}
+ */
+terminal.isCrosh = function() {
+  return location.href.startsWith('chrome-untrusted://crosh');
 };
 
 /**
@@ -240,6 +249,12 @@ terminal.Command.prototype.run = function() {
 
     activeTerminalTracker.terminalId = id;
   };
+
+  if (terminal.isCrosh()) {
+    chrome.terminalPrivate.openTerminalProcess(
+        'crosh', this.argv_.args, (id) => pidInit(id, {}));
+    return;
+  }
 
   TerminalActiveTracker.get().then((tracker) => {
     const args = [...this.argv_.args];

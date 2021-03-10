@@ -10,9 +10,14 @@ import {terminal} from './terminal.js';
 import {TerminalActiveTracker} from './terminal_active_tracker.js';
 import {setUpTitleHandler} from './terminal_common.js';
 
+// Set fixed 'crosh' title, or dynamically set title for terminal.
 // This must be called before we initialize the terminal to ensure capturing the
 // first title that hterm sets.
-setUpTitleHandler();
+if (terminal.isCrosh()) {
+  document.title = 'crosh';
+} else {
+  setUpTitleHandler();
+}
 
 window.addEventListener('DOMContentLoaded', () => {
   // TODO(crbug.com/999028): Make sure system web apps are not discarded as
