@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb675742_59984846",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-03-10T05:35:44Z",
+      "side": 1,
+      "message": "My preference is to make it explicit that we are not using the tracker. Let\u0027s pass undefined here and check the param in `pidInit()`?",
+      "range": {
+        "startLine": 255,
+        "startChar": 54,
+        "endLine": 255,
+        "endChar": 56
+      },
+      "revId": "66165000769825bbfe1176eb7150ac7f9913cc8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14d955dc_213bc2c6",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-03-10T05:35:44Z",
+      "side": 1,
+      "message": "It seems that terminal_private_api.cc ignores arguments for crosh. Let\u0027s just sent a empty array here?",
+      "range": {
+        "startLine": 255,
+        "startChar": 17,
+        "endLine": 255,
+        "endChar": 32
+      },
+      "revId": "66165000769825bbfe1176eb7150ac7f9913cc8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c9f4f21_6eff1ffc",
+        "filename": "terminal/js/terminal_main.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-03-10T05:35:44Z",
+      "side": 1,
+      "message": "hmm, we are running the active tracker for crosh. To make it safer, can you either 1) not construct the tracker here for crosh (using chrome.tabs.getCurrent() directly) or 2) in TerminalActiveTracker ctor, do nothing if it is crosh?\n\nI just checked and chrome-untrusted:// finally supports shared worker. I will remove all this clutter when I port the active tracker to shared worker.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "66165000769825bbfe1176eb7150ac7f9913cc8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
