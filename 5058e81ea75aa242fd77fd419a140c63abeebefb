@@ -16,6 +16,23 @@
       "message": "Don\u0027t you need to update the unittest?\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/libdot/js/lib_i18n_tests.js;l\u003d53;drc\u003d189c52dc3e301d19ce2318f3ddca251bdd2acedd",
       "revId": "5058e81ea75aa242fd77fd419a140c63abeebefb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e617c6b3_fb31b4cb",
+        "filename": "libdot/js/lib_i18n.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-04-18T00:49:53Z",
+      "side": 1,
+      "message": "this logic turns en_GB on for all en locales which is incorrect",
+      "revId": "5058e81ea75aa242fd77fd419a140c63abeebefb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
