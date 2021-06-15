@@ -69,6 +69,24 @@
       "parentUuid": "0c61ba43_92aad74e",
       "revId": "4c2a7a387658f1eed5970e1f7be09fa58c19d51a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbfe428a_e1fc3476",
+        "filename": "nassh/doc/app-to-ext-migration.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-06-15T18:02:50Z",
+      "side": 1,
+      "message": "code quotes is typically what i\u0027ve used elsewhere to make it a bit more clear",
+      "parentUuid": "2c616a08_48377d5f",
+      "revId": "4c2a7a387658f1eed5970e1f7be09fa58c19d51a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
