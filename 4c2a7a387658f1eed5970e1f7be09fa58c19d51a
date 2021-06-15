@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de72187a_12d768d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-06-15T02:08:01Z",
+      "side": 1,
+      "message": "please add \"nassh:\" prefix",
+      "revId": "4c2a7a387658f1eed5970e1f7be09fa58c19d51a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c61ba43_92aad74e",
+        "filename": "nassh/doc/app-to-ext-migration.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-06-15T02:08:01Z",
+      "side": 1,
+      "message": "this doesn\u0027t work unfortunately.  i\u0027m pretty sure Chrome itself doesn\u0027t allow the linking, but you can verify:\nhttps://chromium.googlesource.com/apps/libapps/+/4c2a7a387658f1eed5970e1f7be09fa58c19d51a/nassh/doc/app-to-ext-migration.md#uri-bookmark-changes\n\nthe link is broken",
+      "revId": "4c2a7a387658f1eed5970e1f7be09fa58c19d51a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
