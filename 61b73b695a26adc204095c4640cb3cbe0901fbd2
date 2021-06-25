@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb7e5016_3437663e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-06-25T16:09:35Z",
+      "side": 1,
+      "message": "this seems to work for me instead:\n\n  let ruler \u003d this.ruler_;\n  if (!ruler) {\n    ruler \u003d this.ruler_ \u003d this.document_.createElement(\u0027canvas\u0027);\n  }\n  const context \u003d ruler.getContext(\u00272d\u0027);\n  context.font \u003d `${this.getFontSize()}px ${this.getFontFamily()}`;\n  const metrics \u003d context.measureText(\u0027\\u{2588}\u0027);\n  return new hterm.Size(\n      metrics.width,\n      metrics.fontBoundingBoxAscent + metrics.fontBoundingBoxDescent);",
+      "parentUuid": "a91a9ef6_4b7c6208",
+      "revId": "61b73b695a26adc204095c4640cb3cbe0901fbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4be357c9_5d73a6b0",
         "filename": "hterm/js/hterm_scrollport.js",
         "patchSetId": 1
