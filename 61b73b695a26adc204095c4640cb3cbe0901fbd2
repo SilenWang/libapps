@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd354147_45e4d6c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1418716
+      },
+      "writtenOn": "2021-06-25T09:07:57Z",
+      "side": 1,
+      "message": "Hi! My name is Saagar, and I work alongside Theodore on iSH (https://ish.app) in our free time. We use hterm in our app to render the terminal inside a WebKit view on iOS. I recently did some profiling of our app\u0027s startup time and noticed that hterm seemed to perform quite poorly in WebKit because it was calling getBoundingClientRect repeatedly in measureCharacterSize (as it set up the default profile), which appears to cause expensive layout invalidation. To get around this, I wrote a patch to use the canvas-based measureText API instead, which improves startup time by about an order of magnitude in my testing. We are considering shipping this in iSH but would like to see if the upstream repo might find it useful to include as well. Would you mind taking a look at this patch? It is pretty much lifted straight from our fork, so if you have other directions you\u0027d like to take this in I\u0027d be happy to hear about those too.",
+      "revId": "61b73b695a26adc204095c4640cb3cbe0901fbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
