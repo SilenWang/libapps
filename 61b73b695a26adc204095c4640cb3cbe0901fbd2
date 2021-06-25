@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "13081638_24f26dd5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1418716
+      },
+      "writtenOn": "2021-06-25T21:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8982078d_c0d07d20",
+      "revId": "61b73b695a26adc204095c4640cb3cbe0901fbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bd354147_45e4d6c6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -88,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6638951_51710e3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1418716
+      },
+      "writtenOn": "2021-06-25T21:55:28Z",
+      "side": 1,
+      "message": "Oops, sorry about that, I think the font property wasn\u0027t set in certain cases that I happened to miss. Your version seem to work, so I pushed a new patch based on it. The only change I made was to include the weight parameter in the font string, which I had forgotten to use earlier.",
+      "parentUuid": "bb7e5016_3437663e",
+      "revId": "61b73b695a26adc204095c4640cb3cbe0901fbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4be357c9_5d73a6b0",
@@ -101,6 +137,24 @@
       "writtenOn": "2021-06-25T12:10:02Z",
       "side": 1,
       "message": "let-\u003econst",
+      "revId": "61b73b695a26adc204095c4640cb3cbe0901fbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b818355_b70ba88e",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1418716
+      },
+      "writtenOn": "2021-06-25T21:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4be357c9_5d73a6b0",
       "revId": "61b73b695a26adc204095c4640cb3cbe0901fbd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e44a2728_517d8e7a",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1418716
+      },
+      "writtenOn": "2021-06-25T21:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "807b84fd_877efb3a",
+      "revId": "61b73b695a26adc204095c4640cb3cbe0901fbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab8387e9_09a158b9",
@@ -135,6 +207,24 @@
       "writtenOn": "2021-06-25T12:10:02Z",
       "side": 1,
       "message": "line is too long, and you can return it directly below (so no need for `size` at all)",
+      "revId": "61b73b695a26adc204095c4640cb3cbe0901fbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cfea154_3f6efc8f",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1418716
+      },
+      "writtenOn": "2021-06-25T21:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab8387e9_09a158b9",
       "revId": "61b73b695a26adc204095c4640cb3cbe0901fbd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
