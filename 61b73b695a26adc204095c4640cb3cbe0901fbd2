@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a91a9ef6_4b7c6208",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-06-25T12:16:13Z",
+      "side": 1,
+      "message": "unfortunately it doesn\u0027t work well.  the line height calculation is incorrect.\n\nplease compare the old \u0026 new ways and make sure they\u0027re comparable.  i\u0027m guessing you need to restore the numberOfLines logic or something.",
+      "parentUuid": "f3acf495_1177c2a7",
+      "revId": "61b73b695a26adc204095c4640cb3cbe0901fbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4be357c9_5d73a6b0",
         "filename": "hterm/js/hterm_scrollport.js",
         "patchSetId": 1
