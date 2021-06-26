@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8843ee57_d51262a2",
+        "filename": "hterm/js/hterm_scrollport.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-06-26T14:23:11Z",
+      "side": 1,
+      "message": "hanging indent is 4 space",
+      "revId": "2a800f72261c3a86e4f44af8c10cc0d258f698bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
