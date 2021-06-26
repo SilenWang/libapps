@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ebd20c56_70cc481e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1418716
+      },
+      "writtenOn": "2021-06-26T23:56:18Z",
+      "side": 1,
+      "message": "Ok, that makes sense. Since actualBoundingBoxAscent seems to have strictly better support than fontBoundingBoxAscent, I’ll switch to it unconditionally because the fallback will never be used.",
+      "parentUuid": "00c2789c_bdcdb890",
+      "revId": "33f09372e7bd2dabbc15b04625666ea4244b78a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8ba5a3b1_181b0eae",
         "filename": "hterm/js/hterm_scrollport.js",
         "patchSetId": 2
