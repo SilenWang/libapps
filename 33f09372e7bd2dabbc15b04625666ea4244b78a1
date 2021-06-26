@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ccdac102_2f7d354b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1418716
+      },
+      "writtenOn": "2021-06-26T01:47:00Z",
+      "side": 1,
+      "message": "Hmm, is this a browser compatibility thing? I think Firefox might not support this API. There\u0027s actualBoundingBoxAscent/actualBoundingBoxDescent with better support, but they provide slightly less accurate measurements: would it be OK to fall back on those when necessary?",
+      "revId": "33f09372e7bd2dabbc15b04625666ea4244b78a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8ba5a3b1_181b0eae",
         "filename": "hterm/js/hterm_scrollport.js",
         "patchSetId": 2
