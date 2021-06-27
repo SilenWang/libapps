@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "167ac6dc_d6ac2edd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1418716
+      },
+      "writtenOn": "2021-06-27T00:07:18Z",
+      "side": 1,
+      "message": "I guess closure disagrees, so the fallback is there again.",
+      "revId": "ead376e04f5c55aaf47e0ea0d5b9530008c7ab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
