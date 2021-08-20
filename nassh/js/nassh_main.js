@@ -117,3 +117,5 @@ window.addEventListener('DOMContentLoaded', (event) => {
   nassh.disableTabDiscarding();
   lib.init(console.log.bind(console)).then(execNaSSH);
 });
+
+nassh.setupForWebApp();
