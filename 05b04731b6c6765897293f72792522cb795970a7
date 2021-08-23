@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93cc8a94_14d4a4a2",
+        "filename": "nassh/js/nassh_preference_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-08-23T07:29:14Z",
+      "side": 1,
+      "message": "So I think for this to work we have to make sure that some other code call nassh.setForWebApp() first to set up hterm.defaultStorage right? And since there are multiple entry points (e.g. the main page, the preference page, the connection dialog...), we have to make sure that we don\u0027t miss a single one.\n\nIs there a better / more reliable solution to this?",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 28
+      },
+      "revId": "05b04731b6c6765897293f72792522cb795970a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
