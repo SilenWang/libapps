@@ -22,6 +22,30 @@
       },
       "revId": "05b04731b6c6765897293f72792522cb795970a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89cdb6d3_4dc9d78a",
+        "filename": "nassh/js/nassh_preference_manager.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-08-24T01:42:57Z",
+      "side": 1,
+      "message": "That is correct that all entry points need to call nassh.setupForWebApp().\n\nI don\u0027t think there is a better way to do this though.",
+      "parentUuid": "93cc8a94_14d4a4a2",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 28
+      },
+      "revId": "05b04731b6c6765897293f72792522cb795970a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
