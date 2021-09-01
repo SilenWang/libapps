@@ -14,6 +14,7 @@ import logging
 import logging.handlers
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import time
@@ -398,6 +399,41 @@ def fetch(uri, output, b64=False):
 
     os.rename(tmpfile, output)
 
+
+def download_tarball(tar: str, base_uri: Path, download_dir: Path,
+        tar_root_dir: str, latest_hash: str):
+    """Download & update our copy of a tarball.
+
+    Args:
+      tar: tarball filename.
+      base_uri: Will download {base_uri}/{tar}.
+      download_dir: Local directory to save and extract tarball to.
+      tar_root_dir: Root directory of tarball where .hash file is written.
+      latest_hash: Latest hash of tarball. Download and extract is not done
+          if tar_root_dir/.hash already exists and matches.
+    """
+    hash_file = download_dir / tar_root_dir / '.hash'
+    old_hash = None
+    try:
+        old_hash = hash_file.read_text(encoding='utf-8').strip()
+    except FileNotFoundError:
+        pass
+
+    # In case of an upgrade, nuke existing dir.
+    if old_hash != latest_hash:
+        shutil.rmtree(download_dir / tar_root_dir, ignore_errors=True)
+
+    if not hash_file.exists():
+        # Download & unpack the archive.
+        uri = '/'.join((base_uri, tar))
+        output = download_dir / tar
+        print('fetch', uri, output)
+        fetch(uri, output)
+        unpack(output, cwd=download_dir, files=[tar_root_dir])
+        unlink(output)
+
+        # Mark the hash of this checkout.
+        hash_file.write_text(latest_hash, encoding='utf-8')
 
 def node_and_npm_setup():
     """Download our copies of node & npm to our tree and updates env ($PATH)."""
