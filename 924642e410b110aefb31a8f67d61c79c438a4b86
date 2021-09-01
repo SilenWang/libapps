@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98a24f4d_d2ed3930",
+        "filename": "nassh/bin/plugin",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-01T13:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e51c29bb_cd6a4fc4",
+      "range": {
+        "startLine": 47,
+        "startChar": 14,
+        "endLine": 47,
+        "endChar": 40
+      },
+      "revId": "924642e410b110aefb31a8f67d61c79c438a4b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09619ca9_e89d6ee4",
@@ -180,6 +204,30 @@
       "side": 1,
       "message": "I found you the third one libdot/bin/node :)\nIt does not look too hard to refactor this. But if you still don\u0027t want to do it now, mabye leave a TODO note.",
       "parentUuid": "a54781fe_298eead0",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "924642e410b110aefb31a8f67d61c79c438a4b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "667511c8_f44d9469",
+        "filename": "nassh/bin/plugin",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-01T13:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4798d544_941795d1",
       "range": {
         "startLine": 30,
         "startChar": 0,
