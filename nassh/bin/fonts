@@ -21,7 +21,6 @@ FONTS_HASH = 'd6dc5eaf459abd058cd3aef1e25963fde893f9d87f5f55f340431697ce4b3506'
 
 # Bucket maintained by us.
 FONTS_GS_FRAGMENT = 'chromeos-localmirror/secureshell/distfiles'
-FONTS_GS_URI = f'gs://{FONTS_GS_FRAGMENT}'
 FONTS_BASE_URI = f'https://storage.googleapis.com/{FONTS_GS_FRAGMENT}'
 
 # The nassh fonts path.
