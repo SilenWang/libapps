@@ -22,6 +22,30 @@
       },
       "revId": "e3798442969569de6f524648127ea82c5958a646",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03b21c80_963e9322",
+        "filename": "nassh/bin/fonts",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-01T05:02:04Z",
+      "side": 0,
+      "message": "Thanks so much for checking on that.  I just thought I got this wrong when I originally wrote this file for having an unused var.  Turns out earlier-me was ok, but right-now me is getting things wrong.",
+      "parentUuid": "265b7e26_f1be1945",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 42
+      },
+      "revId": "e3798442969569de6f524648127ea82c5958a646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

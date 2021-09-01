@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c14825a_4b68bc59",
+        "filename": "nassh/bin/plugin",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-01T05:02:04Z",
+      "side": 1,
+      "message": "yes\n\nIt works fine to do:\n\n wget https://commondatastorage.googleapis.com/chromeos-localmirror/secureshell/releases/0.41.tar.xz",
+      "parentUuid": "9dc3e4a8_9a02833d",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 72
+      },
+      "revId": "924642e410b110aefb31a8f67d61c79c438a4b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74b3bf8b_2136817e",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b494d209_32bae543",
+        "filename": "nassh/bin/plugin",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-01T05:02:04Z",
+      "side": 1,
+      "message": "vapier is the person who creates these files. I think we would need to wait and talk to him before changing something like that.",
+      "parentUuid": "74b3bf8b_2136817e",
+      "range": {
+        "startLine": 47,
+        "startChar": 14,
+        "endLine": 47,
+        "endChar": 40
+      },
+      "revId": "924642e410b110aefb31a8f67d61c79c438a4b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09619ca9_e89d6ee4",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-09-01T03:21:51Z",
       "side": 1,
       "message": "it seems that this is copied and modified from `fonts_update()`. Can we extract the common logic to a util function (maybe put in `nassh.py`)?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "924642e410b110aefb31a8f67d61c79c438a4b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a54781fe_298eead0",
+        "filename": "nassh/bin/plugin",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-01T05:02:04Z",
+      "side": 1,
+      "message": "Not right now.  I go by the rule of 3.  Once I have the third thing which is copying, I will try to refactor.",
+      "parentUuid": "09619ca9_e89d6ee4",
       "range": {
         "startLine": 30,
         "startChar": 0,
