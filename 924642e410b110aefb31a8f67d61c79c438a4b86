@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74b3bf8b_2136817e",
+        "filename": "nassh/bin/plugin",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-09-01T03:27:20Z",
+      "side": 1,
+      "message": "it is a bit weird that we call the file `0.41.tar.xz`. Should we add some prefix (e.g. \u0027nassh_plugin\u0027)?",
+      "range": {
+        "startLine": 47,
+        "startChar": 14,
+        "endLine": 47,
+        "endChar": 40
+      },
+      "revId": "924642e410b110aefb31a8f67d61c79c438a4b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09619ca9_e89d6ee4",
         "filename": "nassh/bin/plugin",
         "patchSetId": 1
