@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e51c29bb_cd6a4fc4",
+        "filename": "nassh/bin/plugin",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-09-01T05:52:49Z",
+      "side": 1,
+      "message": "ok. It might worth putting a todo note somewhere.",
+      "parentUuid": "b494d209_32bae543",
+      "range": {
+        "startLine": 47,
+        "startChar": 14,
+        "endLine": 47,
+        "endChar": 40
+      },
+      "revId": "924642e410b110aefb31a8f67d61c79c438a4b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09619ca9_e89d6ee4",
         "filename": "nassh/bin/plugin",
         "patchSetId": 1
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Not right now.  I go by the rule of 3.  Once I have the third thing which is copying, I will try to refactor.",
       "parentUuid": "09619ca9_e89d6ee4",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "924642e410b110aefb31a8f67d61c79c438a4b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4798d544_941795d1",
+        "filename": "nassh/bin/plugin",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-09-01T05:52:49Z",
+      "side": 1,
+      "message": "I found you the third one libdot/bin/node :)\nIt does not look too hard to refactor this. But if you still don\u0027t want to do it now, mabye leave a TODO note.",
+      "parentUuid": "a54781fe_298eead0",
       "range": {
         "startLine": 30,
         "startChar": 0,
