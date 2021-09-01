@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "265b7e26_f1be1945",
+        "filename": "nassh/bin/fonts",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-09-01T03:21:51Z",
+      "side": 0,
+      "message": "why removing this? It seems to be used in src/third_party/libapps/nassh/bin/fonts_create_bundle",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 42
+      },
+      "revId": "e3798442969569de6f524648127ea82c5958a646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

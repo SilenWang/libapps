@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc3e4a8_9a02833d",
+        "filename": "nassh/bin/plugin",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-09-01T03:21:51Z",
+      "side": 1,
+      "message": "is this public accessible?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 72
+      },
+      "revId": "924642e410b110aefb31a8f67d61c79c438a4b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09619ca9_e89d6ee4",
+        "filename": "nassh/bin/plugin",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-09-01T03:21:51Z",
+      "side": 1,
+      "message": "it seems that this is copied and modified from `fonts_update()`. Can we extract the common logic to a util function (maybe put in `nassh.py`)?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "924642e410b110aefb31a8f67d61c79c438a4b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
