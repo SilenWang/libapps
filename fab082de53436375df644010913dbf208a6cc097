@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "097abda6_ff290e19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-01T05:03:21Z",
+      "side": 1,
+      "message": "This CL should only be submitted after\nhttps://chromium-review.googlesource.com/c/chromiumos/overlays/chromiumos-overlay/+/3134900\n\nOtherwise cros build will break since it will fail to validate the plugin download since the Manifest doesn\u0027t contain it.",
+      "revId": "fab082de53436375df644010913dbf208a6cc097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
