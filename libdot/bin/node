@@ -38,12 +38,12 @@ NODE_MODULES_BASE_URI = (
     f'https://storage.googleapis.com/{NODE_MODULES_GS_FRAGMENT}')
 
 # The node_modules & node/npm paths.
-NODE_MODULES_DIR = libdot.LIBAPPS_DIR / 'node_modules'
-NODE_BIN_DIR = NODE_MODULES_DIR / '.bin'
+NODE_MODULES_DIR = 'node_modules'
+NODE_BIN_DIR = libdot.LIBAPPS_DIR / NODE_MODULES_DIR / '.bin'
 NODE = NODE_BIN_DIR / 'node'
 NPM = NODE_BIN_DIR / 'npm'
 # Use a dotdir as npm expects to manage everything under node_modules/.
-NODE_DIR = NODE_MODULES_DIR / '.node'
+NODE_DIR = libdot.LIBAPPS_DIR / NODE_MODULES_DIR / '.node'
 
 
 def run(cmd, **kwargs):
@@ -111,28 +111,9 @@ def update():
 
 def modules_update():
     """Download & update our copy of node_modules."""
-    hash_file = NODE_MODULES_DIR / '.hash'
-    old_hash = None
-    try:
-        old_hash = hash_file.read_text(encoding='utf-8').strip()
-    except FileNotFoundError:
-        pass
-
-    # In case of an upgrade, nuke existing dir.
-    if old_hash != NODE_MODULES_HASH:
-        shutil.rmtree(NODE_MODULES_DIR, ignore_errors=True)
-
-    if not hash_file.exists():
-        # Download & unpack the archive.
-        tar = f'node_modules-{NODE_MODULES_HASH}.tar.xz'
-        uri = '/'.join((NODE_MODULES_BASE_URI, tar))
-        output = libdot.LIBAPPS_DIR / tar
-        libdot.fetch(uri, output)
-        libdot.unpack(output, cwd=libdot.LIBAPPS_DIR)
-        libdot.unlink(output)
-
-        # Mark the hash of this checkout.
-        hash_file.write_text(NODE_MODULES_HASH, encoding='utf-8')
+    libdot.download_tarball(f'node_modules-{NODE_MODULES_HASH}.tar.xz',
+            NODE_MODULES_BASE_URI, libdot.LIBAPPS_DIR, NODE_MODULES_DIR,
+            NODE_MODULES_HASH)
 
 
 def main(argv):
