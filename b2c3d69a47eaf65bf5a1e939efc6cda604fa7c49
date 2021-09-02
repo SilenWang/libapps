@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a2c3cb5_9a6ebe2a",
+        "filename": "libdot/bin/libdot.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-02T03:48:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fb08c33_c4766f4e",
+      "range": {
+        "startLine": 403,
+        "startChar": 41,
+        "endLine": 403,
+        "endChar": 45
+      },
+      "revId": "b2c3d69a47eaf65bf5a1e939efc6cda604fa7c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ccf5b4d_57474fca",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-02T02:33:37Z",
       "side": 1,
       "message": "This also defines the root directory that we extract from the tar file (at line 432 you pass it as `files`). I would write this in the comment.",
+      "range": {
+        "startLine": 411,
+        "startChar": 6,
+        "endLine": 411,
+        "endChar": 18
+      },
+      "revId": "b2c3d69a47eaf65bf5a1e939efc6cda604fa7c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ce0c6b7_8177d21e",
+        "filename": "libdot/bin/libdot.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-02T03:48:07Z",
+      "side": 1,
+      "message": "Changed params to only need \u0027tar_dir: Path\u0027 and I can use tar_dir.parent for download dir, and tar_dir.name for extracting.",
+      "parentUuid": "9ccf5b4d_57474fca",
       "range": {
         "startLine": 411,
         "startChar": 6,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0df9c56_038b6786",
+        "filename": "libdot/bin/libdot.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-02T03:48:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d798abf_cfef7eb8",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 30
+      },
+      "revId": "b2c3d69a47eaf65bf5a1e939efc6cda604fa7c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55bc43f1_21cb87a4",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-09-02T02:33:37Z",
       "side": 1,
       "message": "remove this",
+      "range": {
+        "startLine": 430,
+        "startChar": 0,
+        "endLine": 430,
+        "endChar": 35
+      },
+      "revId": "b2c3d69a47eaf65bf5a1e939efc6cda604fa7c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99290755_7d6555b0",
+        "filename": "libdot/bin/libdot.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-02T03:48:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55bc43f1_21cb87a4",
       "range": {
         "startLine": 430,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54698b45_96cd2bf0",
+        "filename": "libdot/bin/libdot.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-02T03:48:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1779aff_c180983e",
+      "range": {
+        "startLine": 436,
+        "startChar": 58,
+        "endLine": 436,
+        "endChar": 59
+      },
+      "revId": "b2c3d69a47eaf65bf5a1e939efc6cda604fa7c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e61d74f5_d1b0061a",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-09-02T02:38:58Z",
       "side": 1,
       "message": "this is used in other places and I think it might break stuff : https://osscs.corp.google.com/search?q\u003dNODE_MODULES_DIR\u0026sq\u003d\u0026ss\u003dchromiumos%2Fchromiumos%2Fcodesearch:src%2Fthird_party%2Flibapps%2F\n\nlet\u0027s make a new variable like `NODE_MODULES_DIR_NAME`?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 33
+      },
+      "revId": "b2c3d69a47eaf65bf5a1e939efc6cda604fa7c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "080a2e7f_181b52ab",
+        "filename": "libdot/bin/node",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-02T03:48:07Z",
+      "side": 1,
+      "message": "Now using NODE_MODULES_DIR as Path.",
+      "parentUuid": "e61d74f5_d1b0061a",
       "range": {
         "startLine": 41,
         "startChar": 0,
