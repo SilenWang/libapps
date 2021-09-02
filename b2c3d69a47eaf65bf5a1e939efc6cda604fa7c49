@@ -114,6 +114,29 @@
       },
       "revId": "b2c3d69a47eaf65bf5a1e939efc6cda604fa7c49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e61d74f5_d1b0061a",
+        "filename": "libdot/bin/node",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-09-02T02:38:58Z",
+      "side": 1,
+      "message": "this is used in other places and I think it might break stuff : https://osscs.corp.google.com/search?q\u003dNODE_MODULES_DIR\u0026sq\u003d\u0026ss\u003dchromiumos%2Fchromiumos%2Fcodesearch:src%2Fthird_party%2Flibapps%2F\n\nlet\u0027s make a new variable like `NODE_MODULES_DIR_NAME`?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 33
+      },
+      "revId": "b2c3d69a47eaf65bf5a1e939efc6cda604fa7c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
