@@ -46,6 +46,30 @@
       },
       "revId": "0a1a01ed16b1f12772819bee77f1be36eb12d8b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec3e2357_9ac78b1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-09T07:00:07Z",
+      "side": 1,
+      "message": "Reason added.  Global disable is the best for me.\n\nI don\u0027t find any of the duplicate-code errors helpful, and I don\u0027t think we should try to refactor the relevant code.  But you are welcome to check and send CLs for any refactorings.",
+      "parentUuid": "9e305ace_7a1de988",
+      "range": {
+        "startLine": 7,
+        "startChar": 35,
+        "endLine": 9,
+        "endChar": 1
+      },
+      "revId": "0a1a01ed16b1f12772819bee77f1be36eb12d8b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
