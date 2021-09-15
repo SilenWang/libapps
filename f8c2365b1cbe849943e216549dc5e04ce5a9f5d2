@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a696fa4e_f3a8e63f",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-09-15T05:03:11Z",
+      "side": 1,
+      "message": "nit: I think using \"nassh\" here is more accurate, since this also handle the case where we load nassh into Terminal instead of loading the extension.",
+      "range": {
+        "startLine": 32,
+        "startChar": 13,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "f8c2365b1cbe849943e216549dc5e04ce5a9f5d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae010b18_047f8e34",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-09-15T05:03:11Z",
+      "side": 1,
+      "message": "popup or normal\n\nSecure Shell in a tab has the \"normal\" type",
+      "range": {
+        "startLine": 38,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "f8c2365b1cbe849943e216549dc5e04ce5a9f5d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
