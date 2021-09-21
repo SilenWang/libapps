@@ -65,6 +65,12 @@ If you don't know what this is for, then just ignore it.
 
 Whether to try to auto-resume broken relay connections.
 
+## `--relay-mode=<js-redirect|direct>`
+
+Authentication mode to use for relay. Default is `js-redirct`, set to `direct`
+to use relay `method=direct`.
+For more details, see the [Relay Protocol] document.
+
 ## `--ssh-agent=<backend ID>,<backend ID>,...`
 
 A comma-separated list of IDs of backends to use with the builtin JS SSH agent.
