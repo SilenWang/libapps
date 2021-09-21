@@ -906,7 +906,7 @@ nassh.CommandInstance.prototype.sftpConnectToDestination = function(
  * @param {function(!Object, !Object)=} finalize Call this instead of the
  *     normal connectToFinalize_.
  */
-nassh.CommandInstance.prototype.connectTo = function(params, finalize) {
+nassh.CommandInstance.prototype.connectTo = async function(params, finalize) {
   if (params.hostname == '>crosh') {
     // TODO: This should be done better.
     const template = 'crosh.html?profile=%encodeURIComponent(terminalProfile)';
@@ -1064,14 +1064,15 @@ nassh.CommandInstance.prototype.connectTo = function(params, finalize) {
     this.relay_.init();
   } else if (options['--proxy-mode'] == 'corp-relay@google.com' ||
              options['--proxy-mode'] == 'corp-relay-v4@google.com') {
-    if (options['--proxy-mode'] == 'corp-relay@google.com') {
-      this.relay_ = new nassh.relay.Corp(this.io, options,
-                                          this.terminalLocation,
-                                          this.storage);
+    if (nassh.isWebApp()) {
+      this.relay_ = new nassh.relay.CorpDirect(
+          this.io, options, this.terminalLocation, this.storage);
+    } else if (options['--proxy-mode'] == 'corp-relay@google.com') {
+      this.relay_ = new nassh.relay.Corp(
+          this.io, options, this.terminalLocation, this.storage);
     } else {
-      this.relay_ = new nassh.relay.Corpv4(this.io, options,
-                                           this.terminalLocation,
-                                           this.storage);
+      this.relay_ = new nassh.relay.Corpv4(
+          this.io, options, this.terminalLocation, this.storage);
     }
 
     this.io.println(nassh.msg(
@@ -1080,7 +1081,7 @@ nassh.CommandInstance.prototype.connectTo = function(params, finalize) {
 
     if (params.relayState !== undefined) {
       this.relay_.loadState(params.relayState);
-    } else if (!this.relay_.init()) {
+    } else if (!await this.relay_.init()) {
       // A false return value means we have to redirect to complete
       // initialization.  Bail out of the connect for now.  We'll resume it
       // when the relay is done with its redirect.
