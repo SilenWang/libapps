@@ -32,6 +32,7 @@ PATCHES = (
     '%(p)s-icon.patch',
     '%(p)s-hterm-runcommandclass.patch',
     '%(p)s-hterm-storage.patch',
+    '%(p)s-mosh-update.patch',
 )
 
 

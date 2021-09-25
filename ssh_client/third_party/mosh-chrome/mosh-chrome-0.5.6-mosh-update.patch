@@ -1,0 +1,17 @@
+Switch to upstream mosh repo directly.  The next commit after the 1.3.2 release
+was to add OSC-52 support which is pretty useful, so switch to that too.
+
+--- a/WORKSPACE
++++ b/WORKSPACE
+@@ -88,8 +88,9 @@ new_http_archive(
+ 
+ new_git_repository(
+     name = "mosh",
+-    remote = "https://github.com/rpwoodbu/mosh.git",
+-    commit = "cf73e1f8799b01ad1ed9731c6b3d239b68509222", # tag = "mosh-1.3.2"
++    remote = "https://github.com/mobile-shell/mosh",
++    # mosh-1.3.2 + OSC-52 support.
++    commit = "4b240ac033db29de4349a4fe9658ff13b54f5960",
+     build_file = "external_builds/BUILD.mosh",
+ )
+ 
