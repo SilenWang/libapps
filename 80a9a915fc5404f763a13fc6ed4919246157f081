@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8923a91_2dbf2ee6",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-25T05:13:49Z",
+      "side": 0,
+      "message": "what happened to this logic ?  the commit message doesn\u0027t explain why this is safe to drop.",
+      "revId": "80a9a915fc5404f763a13fc6ed4919246157f081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24acc550_51acea7d",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-25T05:13:49Z",
+      "side": 0,
+      "message": "broken indentation",
+      "revId": "80a9a915fc5404f763a13fc6ed4919246157f081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
