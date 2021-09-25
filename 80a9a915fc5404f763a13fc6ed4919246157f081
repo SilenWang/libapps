@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46aa5dec_050f6c08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-25T05:19:09Z",
+      "side": 1,
+      "message": "err, this is indiscriminately clobbering local builds.  i just had my local plugin/ wiped out.\n\ni\u0027m pretty sure it\u0027s also breaking the kokoro builds now ... kokoro builds everything (ssh_client), then runs the nassh dist, but this plugin logic wipes out the work kokoro just did.",
+      "revId": "80a9a915fc5404f763a13fc6ed4919246157f081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d51a80a9_163a5289",
+        "filename": "nassh/bin/fonts",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-25T05:19:09Z",
+      "side": 1,
+      "message": "bad indent style.  all the args should be wrapped, or this should be indented to the (.",
+      "revId": "80a9a915fc5404f763a13fc6ed4919246157f081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04a11533_d19e8c5c",
+        "filename": "nassh/bin/plugin",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-25T05:19:09Z",
+      "side": 1,
+      "message": "not fonts ...",
+      "revId": "80a9a915fc5404f763a13fc6ed4919246157f081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dbb0aa3_82027e8b",
+        "filename": "nassh/bin/plugin",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-25T05:19:09Z",
+      "side": 1,
+      "message": "bad style around the \u003d",
+      "revId": "80a9a915fc5404f763a13fc6ed4919246157f081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ff7ca14_d89e8b7f",
+        "filename": "nassh/bin/plugin",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-25T05:19:09Z",
+      "side": 1,
+      "message": "bad indentation",
+      "revId": "80a9a915fc5404f763a13fc6ed4919246157f081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
