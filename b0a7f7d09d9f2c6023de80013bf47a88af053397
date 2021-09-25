@@ -1,0 +1,180 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a77a6411_9ea8dd94",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-25T05:00:50Z",
+      "side": 1,
+      "message": "this is a very ambiguous name.  what is a web app ?  is a PWA a web app ?  i would think so, but that\u0027s not what this func is testing.\n\ngive it a name that directly corresponds to what it\u0027s doing ... trying to tip-toe around \"i\u0027m the Terminal\" is making the code confusing.",
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16458b33_ab79b757",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-25T05:00:50Z",
+      "side": 1,
+      "message": "we shouldn\u0027t be using this to make relay decisions.  this should be a nassh command line option.  if you want to control defaults (js-redirect vs direct), then nassh.CommandInstance.postProcessOptions would be the place to check this.\n\nmaybe --relay-protocol\u003dv2-direct would do it.",
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37ab48cd_a0e7c7df",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-25T05:00:50Z",
+      "side": 1,
+      "message": "i don\u0027t think this should be a sep class.  the only thing diff is the cookie/login flow.  it\u0027s not a different protocol, so there is no corresponding --proxy-mode name or sep nassh_stream module.",
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8024c63b_1515a0e8",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-25T05:00:50Z",
+      "side": 1,
+      "message": "this is missing the ext\u003d argument",
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "223784ac_8b34c904",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-25T05:00:50Z",
+      "side": 1,
+      "message": "it\u0027s the XSSI countermeasure.  i\u0027d write:\n\n // Skip the XSSI countermeasure.",
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "827841c8_11e4fd22",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-25T05:00:50Z",
+      "side": 1,
+      "message": "instead of searching, do:\n\n      // Skip the XSSI countermeasure.\n      if (!result.startsWith(\")]}\u0027\\n\")) {\n        throw Error(`Unknown response: ${result}`);\n      }\n\n      // Pull out the challenge from the response.\n      const obj \u003d JSON.parse(result.slice(5));",
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e03fd5f0_6b5c18df",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-25T05:00:50Z",
+      "side": 1,
+      "message": "there should be short comment examples to help readers understand what\u0027s going on",
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c95b7f4_30be348b",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-25T05:00:50Z",
+      "side": 1,
+      "message": "use template strings (and below)",
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a0fe5e1_878fb4cb",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-25T05:00:50Z",
+      "side": 1,
+      "message": "instead of hardcoding https \u0026 wss, this should be checking this.useSecure and picking based on that",
+      "range": {
+        "startLine": 95,
+        "startChar": 32,
+        "endLine": 95,
+        "endChar": 35
+      },
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a66b955b_8cb96e1e",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-25T05:00:50Z",
+      "side": 1,
+      "message": "i had tried this before but couldn\u0027t get it working.  does fetch+no-cors work differently when running in SWA vs an extension ?\n\ni thought there was a b/ open about it, but i can\u0027t find it now.",
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
