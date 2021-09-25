@@ -1,4 +1,4 @@
-Update libssh to 0.9.5 release.  This includes all the patches in the fork
+Update libssh to 0.9.6 release.  This includes all the patches in the fork
 except for raising the banner size to 8k.  It was only increased to 255.
 
 --- a/WORKSPACE
@@ -12,9 +12,9 @@ except for raising the banner size to 8k.  It was only increased to 255.
      name = "libssh",
 -    remote = "https://github.com/rpwoodbu/libssh.git",
 -    commit = "cdd4f3e3efb8758a53ebf34ac7b34d74d217158d", # branch = "mosh-chrome-patches"
-+    url = "https://www.libssh.org/files/0.9/libssh-0.9.5.tar.xz",
-+    sha256 = "acffef2da98e761fc1fd9c4fddde0f3af60ab44c4f5af05cd1b2d60a3fa08718",
-+    strip_prefix = "libssh-0.9.5",
++    url = "https://www.libssh.org/files/0.9/libssh-0.9.6.tar.xz",
++    sha256 = "86bcf885bd9b80466fe0e05453c58b877df61afa8ba947a58c356d7f0fab829b",
++    strip_prefix = "libssh-0.9.6",
      build_file = "external_builds/BUILD.libssh",
  )
  
