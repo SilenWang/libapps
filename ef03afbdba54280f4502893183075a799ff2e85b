@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2992364d_faee042f",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-27T02:47:34Z",
+      "side": 1,
+      "message": "since you\u0027re here, can you fix it to a template string ?",
+      "revId": "ef03afbdba54280f4502893183075a799ff2e85b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
