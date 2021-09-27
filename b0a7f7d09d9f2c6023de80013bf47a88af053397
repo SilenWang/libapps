@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f3225eb_fadc2b70",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-27T06:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a77a6411_9ea8dd94",
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16458b33_ab79b757",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c2eb55b_4f1df9ea",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-27T06:48:55Z",
+      "side": 1,
+      "message": "Moved into nassh.CommandInstance.postProcessOptions().",
+      "parentUuid": "16458b33_ab79b757",
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37ab48cd_a0e7c7df",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-09-25T05:00:50Z",
       "side": 1,
       "message": "i don\u0027t think this should be a sep class.  the only thing diff is the cookie/login flow.  it\u0027s not a different protocol, so there is no corresponding --proxy-mode name or sep nassh_stream module.",
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea44807d_662cb183",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-27T06:48:55Z",
+      "side": 1,
+      "message": "I\u0027ve moved this logic inside nassh.relay.Corp and it can be used by Corp and Corpv4.",
+      "parentUuid": "37ab48cd_a0e7c7df",
       "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7eaf94f_0d339bbf",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-27T06:48:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "72d6713a_f97bf0c8",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 23,
+        "endChar": 3
+      },
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8024c63b_1515a0e8",
@@ -92,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "502c1a4d_804f104d",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-27T06:48:55Z",
+      "side": 1,
+      "message": "Direct does not use ext\u003d",
+      "parentUuid": "8024c63b_1515a0e8",
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "223784ac_8b34c904",
@@ -105,6 +201,24 @@
       "writtenOn": "2021-09-25T05:00:50Z",
       "side": 1,
       "message": "it\u0027s the XSSI countermeasure.  i\u0027d write:\n\n // Skip the XSSI countermeasure.",
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13e332a4_34ec9a3f",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-27T06:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "223784ac_8b34c904",
       "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -144,6 +258,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "330ef358_d6ebed20",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-27T06:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3f0b48b_cd75d4d1",
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e03fd5f0_6b5c18df",
@@ -161,6 +293,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf17bb0c_90a6dff5",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-27T06:48:55Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean.  This code is basically copied from https://source.chromium.org/chromiumos/_/chromium/apps/libapps/+/4709c48ec39809ea93a91ef5bd4ed06d12995fb0:nassh/js/nassh_google_relay_html.js;l\u003d55;drc\u003de4209bdefd854e8475e8a2b8529ed68b8fb9324c",
+      "parentUuid": "e03fd5f0_6b5c18df",
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c95b7f4_30be348b",
@@ -174,6 +324,24 @@
       "writtenOn": "2021-09-25T05:00:50Z",
       "side": 1,
       "message": "use template strings (and below)",
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac5d07a4_fb14289b",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-27T06:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c95b7f4_30be348b",
       "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -201,6 +369,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e6e19e7_07cf75be",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-27T06:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a0fe5e1_878fb4cb",
+      "range": {
+        "startLine": 95,
+        "startChar": 32,
+        "endLine": 95,
+        "endChar": 35
+      },
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a66b955b_8cb96e1e",
@@ -218,6 +410,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "522f8f34_c451895a",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-27T06:48:55Z",
+      "side": 1,
+      "message": "This also works in an extension.  @kthorrez from uberproxy team provided help about what steps were needed.",
+      "parentUuid": "a66b955b_8cb96e1e",
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d827c026_f247a3f8",
@@ -231,6 +441,30 @@
       "writtenOn": "2021-09-27T04:01:35Z",
       "side": 1,
       "message": "will",
+      "range": {
+        "startLine": 103,
+        "startChar": 55,
+        "endLine": 103,
+        "endChar": 58
+      },
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a144a226_7133e694",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-27T06:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d827c026_f247a3f8",
       "range": {
         "startLine": 103,
         "startChar": 55,
@@ -264,6 +498,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8379f189_95cd9407",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-27T06:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e6274f1_241983a4",
+      "range": {
+        "startLine": 118,
+        "startChar": 13,
+        "endLine": 118,
+        "endChar": 23
+      },
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a85051e3_979b5bc1",
@@ -277,6 +535,30 @@
       "writtenOn": "2021-09-27T04:01:35Z",
       "side": 1,
       "message": "I remember that there is a discussion about SWA cannot use some closed event, so we have to do polling? Maybe put a comment about that here?",
+      "range": {
+        "startLine": 137,
+        "startChar": 12,
+        "endLine": 137,
+        "endChar": 16
+      },
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "851e6496_aba8479e",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-27T06:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a85051e3_979b5bc1",
       "range": {
         "startLine": 137,
         "startChar": 12,
