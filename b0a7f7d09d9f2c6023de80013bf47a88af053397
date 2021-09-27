@@ -54,6 +54,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72d6713a_f97bf0c8",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-09-27T04:01:35Z",
+      "side": 1,
+      "message": "maybe explicitly return false here? When init() returns false, the caller will call redirect(), and this class does not support redirect.",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 23,
+        "endChar": 3
+      },
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8024c63b_1515a0e8",
         "filename": "nassh/js/nassh_relay_corp_direct.js",
         "patchSetId": 3
@@ -99,6 +122,24 @@
       "writtenOn": "2021-09-25T05:00:50Z",
       "side": 1,
       "message": "instead of searching, do:\n\n      // Skip the XSSI countermeasure.\n      if (!result.startsWith(\")]}\u0027\\n\")) {\n        throw Error(`Unknown response: ${result}`);\n      }\n\n      // Pull out the challenge from the response.\n      const obj \u003d JSON.parse(result.slice(5));",
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f0b48b_cd75d4d1",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-09-27T04:01:35Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "827841c8_11e4fd22",
       "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -173,6 +214,75 @@
       "writtenOn": "2021-09-25T05:00:50Z",
       "side": 1,
       "message": "i had tried this before but couldn\u0027t get it working.  does fetch+no-cors work differently when running in SWA vs an extension ?\n\ni thought there was a b/ open about it, but i can\u0027t find it now.",
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d827c026_f247a3f8",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-09-27T04:01:35Z",
+      "side": 1,
+      "message": "will",
+      "range": {
+        "startLine": 103,
+        "startChar": 55,
+        "endLine": 103,
+        "endChar": 58
+      },
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e6274f1_241983a4",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-09-27T04:01:35Z",
+      "side": 1,
+      "message": "queryEndpoint?",
+      "range": {
+        "startLine": 118,
+        "startChar": 13,
+        "endLine": 118,
+        "endChar": 23
+      },
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a85051e3_979b5bc1",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-09-27T04:01:35Z",
+      "side": 1,
+      "message": "I remember that there is a discussion about SWA cannot use some closed event, so we have to do polling? Maybe put a comment about that here?",
+      "range": {
+        "startLine": 137,
+        "startChar": 12,
+        "endLine": 137,
+        "endChar": 16
+      },
       "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
