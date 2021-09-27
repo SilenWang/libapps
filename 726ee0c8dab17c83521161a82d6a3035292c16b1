@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d7ffd1_4b3de545",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-27T02:43:04Z",
+      "side": 1,
+      "message": "thanks, this seems like a good trade-off until we can automate other parts better",
+      "revId": "726ee0c8dab17c83521161a82d6a3035292c16b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
