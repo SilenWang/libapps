@@ -174,7 +174,7 @@ it('RelayCorpv4WS basic', (done) => {
 
   // Start the connection.
   let openCallbackRet;
-  stream.asyncOpen({}, (result) => {
+  stream.asyncOpen({relay: {relayServerSocket: ''}}, (result) => {
     openCallbackRet = result;
   });
 

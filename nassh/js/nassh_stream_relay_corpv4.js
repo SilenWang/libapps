@@ -193,7 +193,7 @@ nassh.Stream.RelayCorpv4WS.constructor = nassh.Stream.RelayCorpv4WS;
 nassh.Stream.RelayCorpv4WS.prototype.asyncOpen =
     function(settings, onComplete) {
   this.io_ = settings.io;
-  this.relay_ = settings.relay;
+  this.relay_ = settings.relay.relayServerSocket;
   this.resume_ = settings.resume;
   this.host_ = settings.host;
   this.port_ = settings.port;
@@ -215,7 +215,7 @@ nassh.Stream.RelayCorpv4WS.prototype.maxDataWriteLength = 16 * 1024;
  * URI to establish a new connection to the ssh server via the relay.
  */
 nassh.Stream.RelayCorpv4WS.prototype.connectTemplate_ =
-    `%(relay)/v4/connect` +
+    `%(relay)v4/connect` +
     `?host=%encodeURIComponent(host)` +
     `&port=%encodeURIComponent(port)`;
 
@@ -246,7 +246,7 @@ nassh.Stream.RelayCorpv4WS.prototype.connect_ = function() {
  * URI to reconnect to an existing session.
  */
 nassh.Stream.RelayCorpv4WS.prototype.reconnectTemplate_ =
-    `%(relay)/v4/reconnect` +
+    `%(relay)v4/reconnect` +
     `?sid=%encodeURIComponent(sid)` +
     `&ack=%(ack)`;
 
