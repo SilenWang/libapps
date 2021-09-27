@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06099c00_7ed24db8",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-27T04:00:30Z",
+      "side": 0,
+      "message": "Yes, I only noticed that after writing this response.  I\u0027ve checked again, and I don\u0027t see any other call to nassh.msg() using lower or dash.",
+      "parentUuid": "0d4333a4_deec64ee",
+      "revId": "80a9a915fc5404f763a13fc6ed4919246157f081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24acc550_51acea7d",
