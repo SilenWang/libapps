@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "355503fb_d7cf1933",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-27T01:18:56Z",
+      "side": 0,
+      "message": "For the record, all callers in this class which were changed to use nassh.msg() are already using names which are UPPER_WITH_UNDERSCORE rather than lower-with-dash, so this logic is not required.",
+      "parentUuid": "c8923a91_2dbf2ee6",
+      "revId": "80a9a915fc5404f763a13fc6ed4919246157f081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24acc550_51acea7d",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-09-25T05:13:49Z",
       "side": 0,
       "message": "broken indentation",
+      "revId": "80a9a915fc5404f763a13fc6ed4919246157f081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "179b8754_ecf51b90",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-27T01:18:56Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "24acc550_51acea7d",
       "revId": "80a9a915fc5404f763a13fc6ed4919246157f081",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
