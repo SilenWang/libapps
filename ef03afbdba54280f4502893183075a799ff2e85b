@@ -16,6 +16,42 @@
       "message": "since you\u0027re here, can you fix it to a template string ?",
       "revId": "ef03afbdba54280f4502893183075a799ff2e85b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d89c98_1f45737a",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-27T03:04:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2992364d_faee042f",
+      "revId": "ef03afbdba54280f4502893183075a799ff2e85b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8155bbcc_13ddeb89",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-27T03:04:03Z",
+      "side": 1,
+      "message": "Done, also ensured names passed to nassh.msg() are fully uppercase.",
+      "parentUuid": "2992364d_faee042f",
+      "revId": "ef03afbdba54280f4502893183075a799ff2e85b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
