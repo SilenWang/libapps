@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "025a5011_b8ed0214",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1338,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-27T23:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13bdb42a_659c22a9",
+      "revId": "be484057977328e7dc06f0665776ed1c3112e0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02de16f4_c4b2fef1",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-09-27T07:16:50Z",
       "side": 1,
       "message": "does the API just not exist ?  seems like we should use methods available, and fallback to CPU burning only when necessary.",
+      "revId": "be484057977328e7dc06f0665776ed1c3112e0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10fbd374_217e007f",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-27T23:42:00Z",
+      "side": 1,
+      "message": "The chrome.windows API has chrome.windows.onRemove(w \u003d\u003e ...), but it is only available for extensions (which Terminal is not).\n\nAnother option is to use uberproxy method\u003dsendmessage which calls sendMessage before it closes, but this too only works for extensions.\n\nYet another option is that you can allow the popup to keep the handle on window.opener, and it can invoke some function as it is closing, but lib.f.openWindow() explicitly removes the window.opener (for good reason).\n\nI came to the conclusion that I was happy to live with checking a window property every 200ms (now changed to 500ms) while the dialog is being shown (which should hardly ever happen).  I\u0027m happy to go with 500ms or even 1s since the delay between closing the popup and having SSH connect is not going to be noticable in the context of enter-username, enter-pwd, enter-or-click-button, touch-gnubby, delay, connect, touch-gnubby-again.",
+      "parentUuid": "02de16f4_c4b2fef1",
       "revId": "be484057977328e7dc06f0665776ed1c3112e0b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
