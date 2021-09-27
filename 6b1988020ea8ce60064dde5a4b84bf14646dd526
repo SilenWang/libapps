@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63317bd2_48dccab6",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-27T07:09:45Z",
+      "side": 1,
+      "message": "i considered this a fix -- passing in the relay object for the stream class to pull out any public fields it wants makes the code a lot harder to follow.  we\u0027re already passing in an opaque |settings| object which is hard enough to follow.  i had a hell of a time tracing the code to convince myself certain fields/APIs were/weren\u0027t in use.\n\nso we should go the opposite direction -- expand the fields we care about directly into |settings| and avoid passing the |relay| object in.",
+      "revId": "6b1988020ea8ce60064dde5a4b84bf14646dd526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
