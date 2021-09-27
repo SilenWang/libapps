@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d4333a4_deec64ee",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-27T03:56:35Z",
+      "side": 0,
+      "message": "i think you noted in https://crrev.com/c/3184980 that at least the uppercase part is incorrect ... we have callers that are still lowercase.\n\ni don\u0027t know offhand about the dashes.  it could be other things we\u0027ve shifted around (like using more l10n attrs) has made it unnecessary now.",
+      "parentUuid": "355503fb_d7cf1933",
+      "revId": "80a9a915fc5404f763a13fc6ed4919246157f081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24acc550_51acea7d",
