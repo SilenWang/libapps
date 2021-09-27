@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "831ccf3d_ff3a63f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-27T07:16:50Z",
+      "side": 1,
+      "message": "you\u0027ll need to update the docs with the new option, and update the relay API to note that we support direct now",
+      "revId": "be484057977328e7dc06f0665776ed1c3112e0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13bdb42a_659c22a9",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1338,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-27T07:16:50Z",
+      "side": 1,
+      "message": "please leave a short comment here",
+      "revId": "be484057977328e7dc06f0665776ed1c3112e0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02de16f4_c4b2fef1",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-27T07:16:50Z",
+      "side": 1,
+      "message": "does the API just not exist ?  seems like we should use methods available, and fallback to CPU burning only when necessary.",
+      "revId": "be484057977328e7dc06f0665776ed1c3112e0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

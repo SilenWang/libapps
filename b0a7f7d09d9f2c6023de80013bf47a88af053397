@@ -313,6 +313,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad2b0354_8dccd29f",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-27T07:16:50Z",
+      "side": 1,
+      "message": "whenever you do ad-hoc data/string parsing, it helps to leave a comment above the code to show what the data looks like.\n\npointing at existing bad code doesn\u0027t help make your case ;).  if anything, it makes me ask why we\u0027re duplicating parsing logic :).  fixing that right now is probably pretty difficult, so it\u0027d be OK to leave a TODO comment in here like \"Unify with xxx\".  if we can convert more code to classes \u0026 ES6 modules, it would actually be feasible to cleanly fix that.",
+      "parentUuid": "bf17bb0c_90a6dff5",
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c95b7f4_30be348b",
         "filename": "nassh/js/nassh_relay_corp_direct.js",
         "patchSetId": 3
