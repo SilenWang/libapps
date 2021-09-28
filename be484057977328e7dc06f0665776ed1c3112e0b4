@@ -140,6 +140,24 @@
       "parentUuid": "1bb429dd_86ebc3f3",
       "revId": "be484057977328e7dc06f0665776ed1c3112e0b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b23da120_c23b6ef6",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-28T06:16:10Z",
+      "side": 1,
+      "message": "Created a bug now and added TODO.  The crash is isolated to terminal.\n\nI enabled the chrome.windows API at https://source.chromium.org/chromium/chromium/src/+/main:chrome/common/extensions/api/_api_features.json;l\u003d974-980;drc\u003d8ea7d29e73bcbb1b3652d01ce052e162b2804031\n\nThe existing calls in nassh and crosh (getCurrent(), update()) work ok without an extension-id, but onRemove has some code which DCHECKs at:\nhttps://source.chromium.org/chromium/chromium/src/+/main:extensions/browser/event_router.cc;l\u003d883-885;drc\u003d11b217db3f388050e6db1a5c4e83d63ad02f16d2",
+      "parentUuid": "d1ab5d3b_d315a62b",
+      "revId": "be484057977328e7dc06f0665776ed1c3112e0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
