@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19ede232_77dd3d7a",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-28T03:52:06Z",
+      "side": 1,
+      "message": "Yes, I suspect that we could remove the --relay-protocol option.  It looks like it is always \u0027v2\u0027 and can never change.  But that can be a separate CL.",
+      "parentUuid": "a7b1ac72_f994e02d",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 5
+      },
+      "revId": "28d4a50109d708a990dd1a99633d971af162bdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "300f3427_033b62a3",
