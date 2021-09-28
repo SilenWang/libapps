@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "748685e1_80eec0fe",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-09-28T03:15:54Z",
+      "side": 1,
+      "message": "nit: I think this is not accurate. If you have a valid ticket, then the proxy will allow you through. The master cookie is for getting the ticket if you don\u0027t already have one.\n\nI would change this to \"a valid SSO ticket. If the ticket is invalid\"",
+      "range": {
+        "startLine": 224,
+        "startChar": 61,
+        "endLine": 225,
+        "endChar": 53
+      },
+      "revId": "2efa9db69e4eccc0f8a739cdc3fde048084451e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
