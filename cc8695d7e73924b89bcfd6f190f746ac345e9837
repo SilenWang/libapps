@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac20340a_00a69431",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-09-28T02:03:13Z",
+      "side": 1,
+      "message": "should we also change the callers in this file and nassh_external_api.js to await on this function?",
+      "range": {
+        "startLine": 909,
+        "startChar": 44,
+        "endLine": 909,
+        "endChar": 49
+      },
+      "revId": "cc8695d7e73924b89bcfd6f190f746ac345e9837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2080b49b_5ae3666e",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-09-28T02:03:13Z",
+      "side": 1,
+      "message": "also await this?",
+      "range": {
+        "startLine": 1064,
+        "startChar": 0,
+        "endLine": 1064,
+        "endChar": 23
+      },
+      "revId": "cc8695d7e73924b89bcfd6f190f746ac345e9837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
