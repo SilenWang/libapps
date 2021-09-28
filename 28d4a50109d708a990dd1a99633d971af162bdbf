@@ -22,6 +22,30 @@
       },
       "revId": "28d4a50109d708a990dd1a99633d971af162bdbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c173e6c_3b9a95cc",
+        "filename": "nassh/js/nassh_stream_relay_corp.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-28T01:10:05Z",
+      "side": 1,
+      "message": "I guess this could go for all the stream classes.  I think a change like that could be in a separate CL if it is worth doing.",
+      "parentUuid": "300f3427_033b62a3",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 53
+      },
+      "revId": "28d4a50109d708a990dd1a99633d971af162bdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
