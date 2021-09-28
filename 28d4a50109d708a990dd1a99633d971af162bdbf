@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b593c4e_f173202d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-09-28T01:52:21Z",
+      "side": 1,
+      "message": "It looks correct to me, but you probably should do some testing to make sure that it does work.",
+      "revId": "28d4a50109d708a990dd1a99633d971af162bdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7b1ac72_f994e02d",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-09-28T01:52:21Z",
+      "side": 1,
+      "message": "the v4 version unconditionally set this. But I guess it should not be a problem because by default `this.relayProtocl` does equal `v2`.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 5
+      },
+      "revId": "28d4a50109d708a990dd1a99633d971af162bdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "300f3427_033b62a3",
@@ -38,6 +78,30 @@
       "side": 1,
       "message": "I guess this could go for all the stream classes.  I think a change like that could be in a separate CL if it is worth doing.",
       "parentUuid": "300f3427_033b62a3",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 53
+      },
+      "revId": "28d4a50109d708a990dd1a99633d971af162bdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f16f03f0_f46612ed",
+        "filename": "nassh/js/nassh_stream_relay_corp.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-09-28T01:52:21Z",
+      "side": 1,
+      "message": "I think an yet better solution is to change nassh.StreamSet.prototype.openStream() so that caller can pass in a closure to open the stream class and do connection (instead of passing in a stream class and an opaque settings argument). And by doing this, the stream class can have a proper argument list instead of the opaque settings argument.\n\nThe current way seems to make things much more complex than they should be.",
+      "parentUuid": "8c173e6c_3b9a95cc",
       "range": {
         "startLine": 64,
         "startChar": 0,
