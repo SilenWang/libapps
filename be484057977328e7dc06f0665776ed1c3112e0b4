@@ -86,6 +86,24 @@
       "parentUuid": "02de16f4_c4b2fef1",
       "revId": "be484057977328e7dc06f0665776ed1c3112e0b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89bbb598_bfa40d0b",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-28T03:04:02Z",
+      "side": 1,
+      "message": "i mean we should use the APIs if they\u0027re available.  it\u0027s easy to check if a method exists on an object before falling back to polling.  that way the extension performs optimally, and we degrade only when there are no APIs available.\n\nthis might be a good case for the js-redirect method ... it could redirect to a page that sends an event ... but i\u0027m fine landing w/poll for now in the non-extension case.",
+      "parentUuid": "10fbd374_217e007f",
+      "revId": "be484057977328e7dc06f0665776ed1c3112e0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
