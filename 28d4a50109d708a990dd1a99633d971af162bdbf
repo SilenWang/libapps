@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "086b0d81_9c7c0700",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-28T02:03:34Z",
+      "side": 1,
+      "message": "i\u0027m sure there\u0027s more improvements we can shake out, but keeping it reduced/scoped is good when this code can be picky",
+      "revId": "28d4a50109d708a990dd1a99633d971af162bdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7b1ac72_f994e02d",
