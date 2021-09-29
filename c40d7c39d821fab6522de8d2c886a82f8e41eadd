@@ -316,6 +316,30 @@
       },
       "revId": "c40d7c39d821fab6522de8d2c886a82f8e41eadd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f642e29d_1d95876f",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-29T03:50:01Z",
+      "side": 1,
+      "message": "that UI looks great, thanks",
+      "parentUuid": "be742b2b_38673cca",
+      "range": {
+        "startLine": 283,
+        "startChar": 9,
+        "endLine": 283,
+        "endChar": 20
+      },
+      "revId": "c40d7c39d821fab6522de8d2c886a82f8e41eadd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
