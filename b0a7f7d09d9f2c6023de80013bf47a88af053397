@@ -329,6 +329,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c41c9e1f_8918975a",
+        "filename": "nassh/js/nassh_relay_corp_direct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-09-29T00:45:35Z",
+      "side": 1,
+      "message": "I\u0027ve added an example.  I don\u0027t think it is worth trying to refactor and unify the code.  The only common thing is splitting on colon to get host and port.",
+      "parentUuid": "ad2b0354_8dccd29f",
+      "revId": "b0a7f7d09d9f2c6023de80013bf47a88af053397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c95b7f4_30be348b",
