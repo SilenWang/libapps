@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bee01641_94737620",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-29T02:23:39Z",
+      "side": 1,
+      "message": "the exact hosts are not part of the protocol.  so you\u0027ll want to generalize this to like \"a login server\".",
+      "range": {
+        "startLine": 148,
+        "startChar": 12,
+        "endLine": 148,
+        "endChar": 33
+      },
+      "revId": "c40d7c39d821fab6522de8d2c886a82f8e41eadd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c5f2cab_1865ef98",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-29T02:23:39Z",
+      "side": 1,
+      "message": "\"the login server\"",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 22
+      },
+      "revId": "c40d7c39d821fab6522de8d2c886a82f8e41eadd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b14b01c8_308a660b",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-29T02:23:39Z",
+      "side": 1,
+      "message": "you\u0027ll want to update options.md too",
+      "range": {
+        "startLine": 164,
+        "startChar": 29,
+        "endLine": 164,
+        "endChar": 49
+      },
+      "revId": "c40d7c39d821fab6522de8d2c886a82f8e41eadd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80bbd916_7784ea4a",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-29T02:23:39Z",
+      "side": 1,
+      "message": "\"Chrome\"",
+      "range": {
+        "startLine": 166,
+        "startChar": 27,
+        "endLine": 166,
+        "endChar": 33
+      },
+      "revId": "c40d7c39d821fab6522de8d2c886a82f8e41eadd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27888135_d728212e",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-29T02:23:39Z",
+      "side": 1,
+      "message": "drop the 1/2/3.  those tend to fall out of date easily when code changes and we end up having to go back through unrelated comments.",
+      "revId": "c40d7c39d821fab6522de8d2c886a82f8e41eadd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ab8bfa0_f258a6b0",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-29T02:23:39Z",
+      "side": 1,
+      "message": "don\u0027t want exact hostnames in here",
+      "range": {
+        "startLine": 225,
+        "startChar": 53,
+        "endLine": 225,
+        "endChar": 70
+      },
+      "revId": "c40d7c39d821fab6522de8d2c886a82f8e41eadd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4489fadc_aa6a6c3b",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-09-29T02:23:39Z",
+      "side": 1,
+      "message": "features seem to be under documented.  is titlebar the omnibox/URL field ?  i think we want to retain that so we aren\u0027t training people to enter their creds into any random popup window.",
+      "range": {
+        "startLine": 283,
+        "startChar": 9,
+        "endLine": 283,
+        "endChar": 20
+      },
+      "revId": "c40d7c39d821fab6522de8d2c886a82f8e41eadd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
