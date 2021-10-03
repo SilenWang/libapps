@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54779a50_51fd77f9",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-03T22:32:35Z",
+      "side": 1,
+      "message": "Can we add a return type for this function so that it matches connectToFinalize_()?  Does it work to do something like:\n\n @param {(function(!Object, !Object):!Promise\u003cvoid\u003e)\u003d}",
+      "range": {
+        "startLine": 906,
+        "startChar": 0,
+        "endLine": 907,
+        "endChar": 33
+      },
+      "revId": "937d4242d0264daa937ba2d9e41a0aa4807e1e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "822c8bb6_7284271a",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-03T22:32:35Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this whole statement.  I get easily confused with promises and exactly how everything works.\n\nI think that returning a promise inside a finally doesn\u0027t really make sense or do anything.\n\nCould this code be:\n\n  // Attempt to refresh certificates if need be.\n  if (options[\u0027cert-refresh\u0027]) {\n    try {\n      await nassh.goog.gcse.refresh(this.io);\n    } catch (e) {\n      // log the error?\n    }\n  }\n  // Even if refreshing went horribly, attempt the connection anyways.\n  if finalize) {\n      return finalize(params, options);\n  } else {\n      return this.connectToFinalize_(params, options);\n  }",
+      "range": {
+        "startLine": 1109,
+        "startChar": 0,
+        "endLine": 1119,
+        "endChar": 5
+      },
+      "revId": "937d4242d0264daa937ba2d9e41a0aa4807e1e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6d039e_d973cc66",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-03T22:32:35Z",
+      "side": 1,
+      "message": "Add:\n @return {!Promise\u003cvoid\u003e}",
+      "revId": "937d4242d0264daa937ba2d9e41a0aa4807e1e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6879af6_5620225c",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-03T22:32:35Z",
+      "side": 1,
+      "message": "given that you don\u0027t use reject, you could leave it out:\n  (resolve) \u003d\u003e { ...",
+      "range": {
+        "startLine": 364,
+        "startChar": 29,
+        "endLine": 364,
+        "endChar": 37
+      },
+      "revId": "937d4242d0264daa937ba2d9e41a0aa4807e1e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
