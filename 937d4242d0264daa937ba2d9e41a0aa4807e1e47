@@ -66,6 +66,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8714586c_90702e71",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-03T22:45:25Z",
+      "side": 1,
+      "message": "Optional, use await and try/catch:\n\n    if (this.isSftp) {\n      try {\n        await this.sftpClient.initConnection(this.plugin_);\n        this.onSftpInitialised(params.sftpCallback);\n      } catch (msg) {\n        this.io.println(nassh.msg(\u0027NASFTP_ERROR_MESSAGE\u0027, [msg]));\n        this.exit(nassh.CommandInstance.EXIT_INTERNAL_ERROR, true);\n      }\n    }",
+      "range": {
+        "startLine": 1242,
+        "startChar": 0,
+        "endLine": 1251,
+        "endChar": 5
+      },
+      "revId": "937d4242d0264daa937ba2d9e41a0aa4807e1e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6879af6_5620225c",
         "filename": "nassh/js/nassh_sftp_client.js",
         "patchSetId": 2
@@ -77,6 +100,30 @@
       "writtenOn": "2021-10-03T22:32:35Z",
       "side": 1,
       "message": "given that you don\u0027t use reject, you could leave it out:\n  (resolve) \u003d\u003e { ...",
+      "range": {
+        "startLine": 364,
+        "startChar": 29,
+        "endLine": 364,
+        "endChar": 37
+      },
+      "revId": "937d4242d0264daa937ba2d9e41a0aa4807e1e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1290a3e_17e3996d",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-03T22:45:25Z",
+      "side": 1,
+      "message": "oh, I see it gets used in next CL.",
+      "parentUuid": "a6879af6_5620225c",
       "range": {
         "startLine": 364,
         "startChar": 29,
