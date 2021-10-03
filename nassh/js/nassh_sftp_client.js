@@ -370,20 +370,20 @@ nassh.sftp.Client.prototype.init = async function() {
         return;
       }
 
-      // See if the server is OpenSSH.  Checking for this particular protocol
-      // extension isn't an exact match, but should be good enough for now.
-      if (this.protocolServerExtensions['fstatvfs@openssh.com'] == '2') {
-        // See the comments for this class constant for details.
-        this.readChunkSize = 64 * 1024;
-        this.writeChunkSize = 255 * 1024;
-      }
-
       this.isInitialised = true;
 
       resolve();
     };
 
     this.sendToPlugin_('onRead', [0, packet.toArrayBuffer()]);
+  }).then(() => this.queryLimits()).then((limits) => {
+    // See the comments for this class constant for details.
+    if (limits.maxReadLength) {
+      this.readChunkSize = limits.maxReadLength;
+    }
+    if (limits.maxWriteLength) {
+      this.writeChunkSize = limits.maxWriteLength;
+    }
   });
 };
 
@@ -861,6 +861,39 @@ nassh.sftp.Client.prototype.removeFile = function(path) {
     .then((response) => this.isSuccessResponse_(response, 'REMOVE'));
 };
 
+/**
+ * Retrieves server limits for the connection.
+ *
+ * @return {!Promise<!nassh.sftp.packets.LimitsPacket>} A Promise that resolves
+ *     with the server limits, or rejects (usually with a
+ *     nassh.sftp.StatusError).
+ */
+nassh.sftp.Client.prototype.queryLimits = function() {
+  if (this.protocolServerExtensions['limits@openssh.com'] !== '1') {
+    // If the extension is not supported, try and guess if it's OpenSSH.  We
+    // probably want to drop this one day (like when OpenSSH 8.5 from Mar 2021
+    // is widely deployed).  Let's say keep it until Mar 2025?
+    if (this.protocolServerExtensions['fstatvfs@openssh.com'] == '2') {
+      // See if the server is OpenSSH.  Checking for this particular protocol
+      // extension isn't an exact match, but should be good enough for now.
+      return Promise.resolve({
+        maxReadLength: 64 * 1024,
+        maxWriteLength: 255 * 1024,
+      });
+    }
+
+    // The caller can figure it out.
+    return Promise.resolve();
+  }
+
+  const packet = new nassh.sftp.Packet();
+  return this.sendRequest_('limits@openssh.com', packet)
+    .then((response) => {
+      return this.isExpectedResponse_(
+          response, nassh.sftp.packets.ExtendedReplyPacket, 'LIMITS');
+    })
+    .then((response) => new nassh.sftp.packets.LimitsPacket(response));
+};
 
 /**
  * Renames the path name of a remote file.
