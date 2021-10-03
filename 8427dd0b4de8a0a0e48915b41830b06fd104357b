@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be90eb80_c8edc749",
+        "filename": "nassh/js/nassh_sftp_client.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-03T22:50:33Z",
+      "side": 1,
+      "message": "This is ok, but I often find it easier to read code using await.  Could it be like:\n\n  await new Promise((resolve, reject) \u003d\u003e {\n    this.pendingRequests_[\u0027init\u0027] \u003d (packet) \u003d\u003e {\n      console.log(\u0027init: SFTP\u0027);\n      this.protocolServerVersion \u003d packet.version;\n      this.protocolServerExtensions \u003d packet.extensions;\n\n      // Make sure the version matches what we support.\n      if (this.protocolServerVersion !\u003d this.protocolClientVersion) {\n        reject(`SFTPv${this.protocolServerVersion} not supported`);\n        return;\n      }\n\n      this.isInitialised \u003d true;\n\n      resolve();\n    };\n\n    this.sendToPlugin_(\u0027onRead\u0027, [0, packet.toArrayBuffer()]);\n  });\n\n  const limits \u003d await this.queryLimits();\n  // See the comments for this class constant for details.\n  if (limits.maxReadLength) {\n    this.readChunkSize \u003d limits.maxReadLength;\n  }\n  if (limits.maxWriteLength) {\n    this.writeChunkSize \u003d limits.maxWriteLength;\n  }",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 390,
+        "endChar": 5
+      },
+      "revId": "8427dd0b4de8a0a0e48915b41830b06fd104357b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
