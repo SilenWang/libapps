@@ -1112,9 +1112,9 @@ nassh.CommandInstance.prototype.connectTo = async function(params, finalize) {
   // Even if refreshing went horribly, attempt the connection anyways.
   refresh.finally(() => {
     if (finalize) {
-      finalize(params, options);
+      return finalize(params, options);
     } else {
-      this.connectToFinalize_(params, options);
+      return this.connectToFinalize_(params, options);
     }
   });
 };
@@ -1128,7 +1128,8 @@ nassh.CommandInstance.prototype.connectTo = async function(params, finalize) {
  *    prefsToConnectParams_ helper.
  * @param {!Object} options The nassh specific options.
  */
-nassh.CommandInstance.prototype.connectToFinalize_ = function(params, options) {
+nassh.CommandInstance.prototype.connectToFinalize_ = async function(
+    params, options) {
   // Make sure the selected ssh-client version is somewhat valid.
   if (options['--ssh-client-version']) {
     this.sshClientVersion_ = options['--ssh-client-version'];
@@ -1231,7 +1232,7 @@ nassh.CommandInstance.prototype.connectToFinalize_ = function(params, options) {
         backendIDs, this.io.terminal_, forwardAgent);
   }
 
-  this.initPlugin_(() => {
+  this.initPlugin_(async () => {
     this.terminalWindow.addEventListener('beforeunload', this.onBeforeUnload_);
 
     this.io.println(nassh.msg('CONNECTING',
@@ -1239,9 +1240,14 @@ nassh.CommandInstance.prototype.connectToFinalize_ = function(params, options) {
 
     this.sendToPlugin_('startSession', [argv]);
     if (this.isSftp) {
-      this.sftpClient.initConnection(this.plugin_);
-      this.sftpClient.onInit = this.onSftpInitialised.bind(
-          this, params.sftpCallback);
+      return this.sftpClient.initConnection(this.plugin_)
+        .then(() => {
+          this.onSftpInitialised(params.sftpCallback);
+        })
+        .catch((msg) => {
+          this.io.println(nassh.msg('NASFTP_ERROR_MESSAGE', [msg]));
+          this.exit(nassh.CommandInstance.EXIT_INTERNAL_ERROR, true);
+        });
     }
   });
 };
