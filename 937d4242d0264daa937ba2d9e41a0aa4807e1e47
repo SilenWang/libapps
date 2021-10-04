@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d2e1ccd_a2af9eaf",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-04T10:33:40Z",
+      "side": 1,
+      "message": "I also think the code works fine as-is, so I\u0027m happy to submit as-is if that is what you want.\n\nI would at least change to remove the return statements from the finally:\n\n  refresh.finally(() \u003d\u003e {\n    if (finalize) {\n      finalize(params, options);\n    } else {\n      this.connectToFinalize_(params, options);\n    }\n  });",
+      "parentUuid": "6b4d0008_70702320",
+      "range": {
+        "startLine": 1109,
+        "startChar": 0,
+        "endLine": 1119,
+        "endChar": 5
+      },
+      "revId": "937d4242d0264daa937ba2d9e41a0aa4807e1e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d6d039e_d973cc66",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 2
