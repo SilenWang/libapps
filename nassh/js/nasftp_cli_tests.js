@@ -451,8 +451,8 @@ describe('nasftp-complete-input', () => {
     ['asdf -', {arg: 'asdf', matches: []}],
 
     // Stop completing.
-    ['ls -- -', {arg: 'ls -- -', matches: []}],
-    ['ls -- ', {arg: 'ls -- ', matches: []}],
+    ['ls -- -', {arg: '-', matches: [], skip: 0}],
+    ['ls -- ', {arg: '', matches: [], skip: 0}],
 
     // Complete known commands.
     ['hel', {arg: 'hel', matches: ['help']}],
@@ -468,9 +468,60 @@ describe('nasftp-complete-input', () => {
   for (let i = 0; i < data.length; ++i) {
     const [input, exp] = data[i];
     it(input, async function() {
+      this.client.openDirectory.return = (path) => {
+        return 'handle';
+      };
+      this.client.scanDirectory.return = (handle, callback) => {
+        assert.equal('handle', handle);
+        return [];
+      };
+      this.client.closeFile.return = (handle) => {
+        assert.equal('handle', handle);
+      };
+
       const result = await this.cli.completeInputBuffer_(input);
       assert.deepStrictEqual(result, exp);
     });
+  }
+});
+
+/**
+ * Check remote path completion.
+ */
+it('nasftp-complete-remote-paths', async function() {
+  this.client.openDirectory.return = (path) => {
+    return 'handle';
+  };
+  this.client.scanDirectory.return = (handle, callback) => {
+    assert.equal('handle', handle);
+    return entries.filter(callback);
+  };
+  this.client.closeFile.return = (handle) => {
+    assert.equal('handle', handle);
+  };
+
+  const entries = [
+    {filename: '.', isDirectory: true},
+    {filename: '..', isDirectory: true},
+    {filename: '.git', isDirectory: true},
+    {filename: '.vimrc', isDirectory: false},
+    {filename: 'boot', isDirectory: true},
+    {filename: 'etc', isDirectory: true},
+    {filename: 'fsck', isDirectory: false},
+    {filename: 'proc', isDirectory: true},
+    {filename: 'sys', isDirectory: true},
+  ];
+
+  const tests = [
+    ['/', ['/boot/', '/etc/', '/fsck', '/proc/', '/sys/']],
+    ['/b', ['boot/']],
+    ['.', ['./', '../', '.git/', '.vimrc']],
+    ['../.', ['./', '../', '.git/', '.vimrc']],
+  ];
+  for (let i = 0; i < tests.length; ++i) {
+    const [arg, exp] = tests[i];
+    const result = await this.cli.completeRemotePath_(arg);
+    assert.deepStrictEqual(result.matches, exp);
   }
 });
 
