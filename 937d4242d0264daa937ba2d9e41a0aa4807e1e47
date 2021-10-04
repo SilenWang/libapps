@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "323b092e_ce7eefdd",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-04T08:46:17Z",
+      "side": 1,
+      "message": "they\u0027re waiting on your response to the open comment",
+      "parentUuid": "51aba25a_8d2c62f8",
+      "range": {
+        "startLine": 906,
+        "startChar": 0,
+        "endLine": 907,
+        "endChar": 33
+      },
+      "revId": "937d4242d0264daa937ba2d9e41a0aa4807e1e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "822c8bb6_7284271a",
