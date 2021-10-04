@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccfb8c70_5304c2db",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-04T05:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54779a50_51fd77f9",
+      "range": {
+        "startLine": 906,
+        "startChar": 0,
+        "endLine": 907,
+        "endChar": 33
+      },
+      "revId": "937d4242d0264daa937ba2d9e41a0aa4807e1e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "822c8bb6_7284271a",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-03T22:32:35Z",
       "side": 1,
       "message": "I\u0027m not sure about this whole statement.  I get easily confused with promises and exactly how everything works.\n\nI think that returning a promise inside a finally doesn\u0027t really make sense or do anything.\n\nCould this code be:\n\n  // Attempt to refresh certificates if need be.\n  if (options[\u0027cert-refresh\u0027]) {\n    try {\n      await nassh.goog.gcse.refresh(this.io);\n    } catch (e) {\n      // log the error?\n    }\n  }\n  // Even if refreshing went horribly, attempt the connection anyways.\n  if finalize) {\n      return finalize(params, options);\n  } else {\n      return this.connectToFinalize_(params, options);\n  }",
+      "range": {
+        "startLine": 1109,
+        "startChar": 0,
+        "endLine": 1119,
+        "endChar": 5
+      },
+      "revId": "937d4242d0264daa937ba2d9e41a0aa4807e1e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b4d0008_70702320",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-04T05:06:58Z",
+      "side": 1,
+      "message": "i\u0027m pretty sure the code as-is works.  you\u0027re right that a finally() doesn\u0027t return a value, but it should settle any promises it returns before moving on to the next phase.  that\u0027s the only thing i was going for.\n\n const sleep \u003d (delay) \u003d\u003e new Promise((resolve) \u003d\u003e setTimeout(resolve, delay));\n // This logs after 5 seconds.\n sleep(1000).then(() \u003d\u003e console.log(\u0027slept\u0027));\n // This logs after 5 seconds.\n Promise.resolve()\n   .finally(() \u003d\u003e sleep(5000))\n   .then(() \u003d\u003e console.log(\u0027finally slept\u0027))\n\nthat said, in this particular case, the promise/return isn\u0027t really even necessary since we aren\u0027t returning refresh.finally(...) from this func.  i was trying to chain them together so the fact connectToFinalize_ returns a promise isn\u0027t (as?) confusing.  maybe i failed at that.\n\ni could do `return refresh.finally(...)`, and add a comment about the return inside the finally being about chaining the settlement rather than actually passing back any values.",
+      "parentUuid": "822c8bb6_7284271a",
       "range": {
         "startLine": 1109,
         "startChar": 0,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae4a5561_5f555d9b",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-04T05:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d6d039e_d973cc66",
+      "revId": "937d4242d0264daa937ba2d9e41a0aa4807e1e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8714586c_90702e71",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-10-03T22:45:25Z",
       "side": 1,
       "message": "Optional, use await and try/catch:\n\n    if (this.isSftp) {\n      try {\n        await this.sftpClient.initConnection(this.plugin_);\n        this.onSftpInitialised(params.sftpCallback);\n      } catch (msg) {\n        this.io.println(nassh.msg(\u0027NASFTP_ERROR_MESSAGE\u0027, [msg]));\n        this.exit(nassh.CommandInstance.EXIT_INTERNAL_ERROR, true);\n      }\n    }",
+      "range": {
+        "startLine": 1242,
+        "startChar": 0,
+        "endLine": 1251,
+        "endChar": 5
+      },
+      "revId": "937d4242d0264daa937ba2d9e41a0aa4807e1e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7affcca4_452d260e",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-04T05:06:58Z",
+      "side": 1,
+      "message": "i wrote that originally.  i reworked to this to try and signal the catch intent covering only the 2nd call, but that\u0027s not really how it works, so might as well go with the more straightforward version.",
+      "parentUuid": "8714586c_90702e71",
       "range": {
         "startLine": 1242,
         "startChar": 0,
