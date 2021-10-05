@@ -5,11 +5,17 @@
 import {definePrefs, loadPowerlineWebFonts, loadWebFont, normalizeCSSFontFamily}
     from './terminal_common.js';
 import {TerminalActiveTracker} from './terminal_active_tracker.js';
+import {TmuxControllerDriver, runTmuxClientWindow, TMUX_CHANNEL_URL_PARAM_NAME}
+    from './terminal_tmux.js';
 
 export const terminal = {};
 
 /** @type {!lib.PreferenceManager} */
 window.preferenceManager;
+
+// FIXME
+window.enableTmuxIntegration = true;
+
 
 /**
  * The Terminal command.
@@ -28,6 +34,7 @@ terminal.Command = function(argv) {
   this.argv_ = argv;
   this.io = null;
   this.keyboard_ = null;
+  this.tmuxControllerDriver_ = null;
   // We pass this ID to chrome to use for startup text which is sent before the
   // vsh process is created and we receive an ID from openVmShellProcess.
   this.id_ = Math.random().toString().substring(2);
@@ -130,10 +137,16 @@ terminal.init = function(element) {
     terminal.addBindings(term);
     term.setCursorPosition(0, 0);
     term.setCursorVisible(true);
-    term.runCommandClass(
-        terminal.Command, 'vmshell', params.getAll('args[]'));
 
-    term.command.keyboard_ = term.keyboard;
+    if (window.enableTmuxIntegration &&
+        params.has(TMUX_CHANNEL_URL_PARAM_NAME)) {
+      runTmuxClientWindow(term,
+          /** @type {string} */(params.get(TMUX_CHANNEL_URL_PARAM_NAME)));
+    } else {
+      term.runCommandClass(
+          terminal.Command, 'vmshell', params.getAll('args[]'));
+      term.command.keyboard_ = term.keyboard;
+    }
   };
   term.onTerminalReady = function() {
     const prefs = term.getPrefs();
@@ -216,6 +229,12 @@ terminal.Command.prototype.onProcessOutput_ = function(id, type, text) {
 terminal.Command.prototype.run = function() {
   this.io = this.argv_.io.push();
 
+  // TODO(1252271): use a chrome flag to control this.
+  if (window.enableTmuxIntegration) {
+    this.tmuxControllerDriver_ = new TmuxControllerDriver(this.io);
+    this.tmuxControllerDriver_.installHtermTmuxParser();
+  }
+
   if (!chrome.terminalPrivate) {
     this.io.println(
         'Launching terminal failed: chrome.terminalPrivate not found');
@@ -234,7 +253,8 @@ terminal.Command.prototype.run = function() {
       return;
     }
 
-    window.onbeforeunload = this.onBeforeUnload_.bind(this);
+    // FIXME
+    // window.onbeforeunload = this.onBeforeUnload_.bind(this);
     this.id_ = id;
     this.isFirstOutput_ = true;
 
