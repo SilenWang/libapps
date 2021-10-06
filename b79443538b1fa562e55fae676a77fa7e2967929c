@@ -70,6 +70,30 @@
       },
       "revId": "b79443538b1fa562e55fae676a77fa7e2967929c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55e64088_029375d2",
+        "filename": "nassh/js/nasftp_cli.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-06T09:44:15Z",
+      "side": 1,
+      "message": "oh i see.  i\u0027m not super keen on that as it feels like a moving target ... refactoring code would require remembering to pull out the old call and move it to the first use.  skip_ is ugly, but at least this way i don\u0027t have to worry about the body of code.",
+      "parentUuid": "d8d55304_a46af27a",
+      "range": {
+        "startLine": 708,
+        "startChar": 0,
+        "endLine": 709,
+        "endChar": 39
+      },
+      "revId": "b79443538b1fa562e55fae676a77fa7e2967929c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
