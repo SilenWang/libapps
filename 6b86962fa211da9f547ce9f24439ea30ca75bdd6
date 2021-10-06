@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7e9871c_4964a688",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-06T01:22:19Z",
+      "side": 1,
+      "message": "terminal: ...",
+      "revId": "6b86962fa211da9f547ce9f24439ea30ca75bdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "374a8ac2_dde8b1bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-06T01:22:19Z",
+      "side": 1,
+      "message": "Emil, could you review tmux.js first?",
+      "revId": "6b86962fa211da9f547ce9f24439ea30ca75bdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45115bc2_3e620afc",
+        "filename": "terminal/bin/lint",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-06T01:22:19Z",
+      "side": 1,
+      "message": "The filter on \u0027terminal*\u0027 was to exclude nassh_deps.concat.js and nassh_deps.rollup.js.  Does it work for you to run multiple times:\n\n terminal/bin/lint \u0026\u0026 terminal/bin/load_tests\n \nYou could rename tmux.js to terminal_tmux.js",
+      "revId": "6b86962fa211da9f547ce9f24439ea30ca75bdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
