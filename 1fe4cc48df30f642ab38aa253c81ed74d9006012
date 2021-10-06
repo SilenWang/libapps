@@ -16,6 +16,24 @@
       "message": "Is it possible to add a unittest for this?",
       "revId": "1fe4cc48df30f642ab38aa253c81ed74d9006012",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6169f090_46cdb2e8",
+        "filename": "nassh/js/nasftp_cli.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-06T09:42:12Z",
+      "side": 1,
+      "message": "hmm, actually i can because i specifically implemented SFTP mocks a while ago.  i guess going extra sometimes pays off :x.",
+      "parentUuid": "e2083cd4_6f38398b",
+      "revId": "1fe4cc48df30f642ab38aa253c81ed74d9006012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
