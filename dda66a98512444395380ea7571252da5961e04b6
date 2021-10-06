@@ -34,6 +34,24 @@
       "parentUuid": "48d078f5_b8a926df",
       "revId": "dda66a98512444395380ea7571252da5961e04b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90f006de_dbc6a8ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-06T06:49:16Z",
+      "side": 1,
+      "message": "I just looked at that bug.  I\u0027m not sure what the best fix is for it.  The default profile should not use a localized value internally, but since we are displaying the word \u0027default\u0027, we should localize it for display.\n\nMy CL does not go any way to fix that bug, but it also doesn\u0027t make it worse.",
+      "parentUuid": "0d96ad68_59f614e5",
+      "revId": "dda66a98512444395380ea7571252da5961e04b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
