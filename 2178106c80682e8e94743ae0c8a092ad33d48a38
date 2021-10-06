@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4680d00e_83b56db4",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-06T00:05:24Z",
+      "side": 1,
+      "message": "@vapier: should I just remove this since it is not used here? But maybe we should match the signature here?: https://osscs.corp.google.com/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/nassh/js/nassh_external_api.js;l\u003d626?q\u003dnassh_external_api",
+      "range": {
+        "startLine": 854,
+        "startChar": 13,
+        "endLine": 854,
+        "endChar": 17
+      },
+      "revId": "2178106c80682e8e94743ae0c8a092ad33d48a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
