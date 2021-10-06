@@ -16,6 +16,24 @@
       "message": "... because ?\n\nare you solving https://crbug.com/1215153 ?\n\nor something else ?",
       "revId": "dda66a98512444395380ea7571252da5961e04b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d96ad68_59f614e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-06T06:45:14Z",
+      "side": 1,
+      "message": "I was looking to add a hterm.PreferencesManager into nassh_connect_dialog.js so that it will immediately pick up any theme changes. I gave up (for now) on that, but I still think it is helpful to consolidate the usage of \u0027default\u0027 as a special value.",
+      "parentUuid": "48d078f5_b8a926df",
+      "revId": "dda66a98512444395380ea7571252da5961e04b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
