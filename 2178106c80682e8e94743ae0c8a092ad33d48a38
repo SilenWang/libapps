@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "187803aa_78f79e4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-06T02:09:46Z",
+      "side": 1,
+      "message": "hterm: ...",
+      "revId": "2178106c80682e8e94743ae0c8a092ad33d48a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3e3fad5_af1c3a48",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-06T02:09:46Z",
+      "side": 1,
+      "message": "I\u0027m failing to see what is simpler or more versatile (or different at all?)\n\nI see you are making use of this function in a later patchset, but I\u0027m still not sure why the change is needed or helpful.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 63
+      },
+      "revId": "2178106c80682e8e94743ae0c8a092ad33d48a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4680d00e_83b56db4",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 4
