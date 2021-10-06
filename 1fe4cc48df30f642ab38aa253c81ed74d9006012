@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2083cd4_6f38398b",
+        "filename": "nassh/js/nasftp_cli.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-06T07:33:48Z",
+      "side": 1,
+      "message": "Is it possible to add a unittest for this?",
+      "revId": "1fe4cc48df30f642ab38aa253c81ed74d9006012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
