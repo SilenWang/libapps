@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10f27773_df10a5e8",
+        "filename": "terminal/js/tmux.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-10-06T10:18:03Z",
+      "side": 1,
+      "message": "integration",
+      "range": {
+        "startLine": 6,
+        "startChar": 31,
+        "endLine": 6,
+        "endChar": 43
+      },
+      "revId": "207fad6d8c089de7cc2721ced7dacab4e959760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e3d74cf_b9f4f425",
+        "filename": "terminal/js/tmux.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-10-06T10:18:03Z",
+      "side": 1,
+      "message": "Send ^U to the window that got attached to? That could change/destroy state (like a half-typed command)",
+      "range": {
+        "startLine": 169,
+        "startChar": 28,
+        "endLine": 169,
+        "endChar": 39
+      },
+      "revId": "207fad6d8c089de7cc2721ced7dacab4e959760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e133e1f_94dcd485",
+        "filename": "terminal/js/tmux.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-10-06T10:18:03Z",
+      "side": 1,
+      "message": "windows_ and panes_ below.",
+      "range": {
+        "startLine": 190,
+        "startChar": 9,
+        "endLine": 190,
+        "endChar": 16
+      },
+      "revId": "207fad6d8c089de7cc2721ced7dacab4e959760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "819e1b3c_f14510bc",
+        "filename": "terminal/js/tmux.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-10-06T10:18:03Z",
+      "side": 1,
+      "message": "What about \\\\?\nAre there other cases?",
+      "range": {
+        "startLine": 486,
+        "startChar": 53,
+        "endLine": 486,
+        "endChar": 63
+      },
+      "revId": "207fad6d8c089de7cc2721ced7dacab4e959760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
