@@ -34,6 +34,24 @@
       "parentUuid": "e2083cd4_6f38398b",
       "revId": "1fe4cc48df30f642ab38aa253c81ed74d9006012",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f81fc845_23840e58",
+        "filename": "nassh/js/nasftp_cli.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-06T20:58:15Z",
+      "side": 1,
+      "message": "i added unittests for all the subcommands too.  it felt like overkill until i uncovered 2 bugs in the process, so that was nice.",
+      "parentUuid": "6169f090_46cdb2e8",
+      "revId": "1fe4cc48df30f642ab38aa253c81ed74d9006012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
