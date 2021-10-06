@@ -46,6 +46,30 @@
       },
       "revId": "b79443538b1fa562e55fae676a77fa7e2967929c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8d55304_a46af27a",
+        "filename": "nassh/js/nasftp_cli.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-06T09:15:43Z",
+      "side": 1,
+      "message": "I was thinking this - but whatever works for you:\n\n      const maxWidth \u003d matches.reduce(\n          (a, b) \u003d\u003e Math.max(a, b.length - lib.notUndefined(skip)), 0) + 3;\n      const perLine \u003d Math.floor(this.terminal.screenSize.width / maxWidth);\n      let lineCount \u003d 0;\n      matches.sort().forEach((complete) \u003d\u003e {\n        this.io.print(complete.substr(skip).padEnd(maxWidth));\n        if (++lineCount \u003e\u003d perLine) {\n          this.io.println(\u0027\u0027);\n          lineCount \u003d 0;\n        }\n      });",
+      "parentUuid": "49663579_c264514f",
+      "range": {
+        "startLine": 708,
+        "startChar": 0,
+        "endLine": 709,
+        "endChar": 39
+      },
+      "revId": "b79443538b1fa562e55fae676a77fa7e2967929c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
