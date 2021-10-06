@@ -22,6 +22,30 @@
       },
       "revId": "b79443538b1fa562e55fae676a77fa7e2967929c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49663579_c264514f",
+        "filename": "nassh/js/nasftp_cli.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-06T07:46:08Z",
+      "side": 1,
+      "message": "that was the first thing i tried and it didn\u0027t help :(\n\n lib.notUndefined(skip);  // failed\n skip \u003d lib.notUndefined(skip);  // failed\n const skip \u003d lib.notUndefined(skip);  // failed",
+      "parentUuid": "132c39bf_48d27ba6",
+      "range": {
+        "startLine": 708,
+        "startChar": 0,
+        "endLine": 709,
+        "endChar": 39
+      },
+      "revId": "b79443538b1fa562e55fae676a77fa7e2967929c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
