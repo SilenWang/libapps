@@ -52,6 +52,24 @@
       "parentUuid": "0d96ad68_59f614e5",
       "revId": "dda66a98512444395380ea7571252da5961e04b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1c1eea8_00539014",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-06T07:04:21Z",
+      "side": 1,
+      "message": "explanations should be in the commit message :)",
+      "parentUuid": "90f006de_dbc6a8ae",
+      "revId": "dda66a98512444395380ea7571252da5961e04b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
