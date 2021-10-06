@@ -830,8 +830,42 @@ hterm.Terminal.prototype.getForegroundColor = function() {
 };
 
 /**
+ * Prepare for running a command. The returned object contains information for
+ * the command. For example, the onExit property is to be called with the exit
+ * code when the command exits.
+ *
+ * @return {{
+ *   io: !hterm.Terminal.IO,
+ *   environment: !Object,
+ *   onExit: function(number),
+ * }}
+ */
+hterm.Terminal.prototype.prepareRunCommand = function() {
+  let environment = this.prefs_.get('environment');
+  if (typeof environment != 'object' || environment == null) {
+    environment = {};
+  }
+
+  this.installKeyboard();
+
+  return {
+    io: this.io.push(),
+    environment: environment,
+    onExit: (code) => {
+      this.io.pop();
+      this.uninstallKeyboard();
+      this.div_.dispatchEvent(new CustomEvent('terminal-closing'));
+      if (this.prefs_.get('close-on-exit')) {
+        window.close();
+      }
+    },
+  };
+};
+
+/**
  * Create a new instance of a terminal command and run it with a given
- * argument string.
+ * argument string. Prefer using the hterm.Terminal.prepareRunCommand() instead,
+ * which is simpler and more versatile.
  *
  * @param {!Function} commandClass The constructor for a terminal command.
  * @param {string} commandName The command to run for this terminal.
@@ -839,28 +873,10 @@ hterm.Terminal.prototype.getForegroundColor = function() {
  */
 hterm.Terminal.prototype.runCommandClass = function(
     commandClass, commandName, args) {
-  let environment = this.prefs_.get('environment');
-  if (typeof environment != 'object' || environment == null) {
-    environment = {};
-  }
-
-  this.command = new commandClass(
-      {
-        commandName: commandName,
-        args: args,
-        io: this.io.push(),
-        environment: environment,
-        onExit: (code) => {
-          this.io.pop();
-          this.uninstallKeyboard();
-          this.div_.dispatchEvent(new CustomEvent('terminal-closing'));
-          if (this.prefs_.get('close-on-exit')) {
-            window.close();
-          }
-        },
-      });
-
-  this.installKeyboard();
+  const argv = this.prepareRunCommand();
+  argv.commandName = commandName;
+  argv.args = args;
+  this.command = new commandClass(argv);
   this.command.run();
 };
 
