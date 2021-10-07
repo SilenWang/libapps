@@ -109,6 +109,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5746fba_caea1349",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-07T05:34:00Z",
+      "side": 1,
+      "message": "i think you can start with converting existing users off of runCommandClass.  we can do that one tool at a time and land them independently.  no need to delete this func as part of it or right away.\n\nmosh-chrome will need patching too before we can delete this, but if you want to punt on that, that\u0027s fine.  i can handle it.\n\nthe close-on-exit setting would be hoisted out of hterm entirely and removed.  leave it to nassh and terminal and such to have their own pref and handle it as they like.",
+      "parentUuid": "2f88c7ce_aa0d84bc",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 63
+      },
+      "revId": "2178106c80682e8e94743ae0c8a092ad33d48a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4680d00e_83b56db4",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 4
