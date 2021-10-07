@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bcb570b_96d670b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-07T03:38:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "187803aa_78f79e4c",
+      "revId": "2178106c80682e8e94743ae0c8a092ad33d48a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3e3fad5_af1c3a48",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "i\u0027ve struggled to find value in runCommandClass at all.  i get what it\u0027s going for -- imagine your normal terminal with a shell that runs commands, and each command runs to completion before relinquishing control (or the command runs yet another command and waits for that and ...).  afaict, that\u0027s basically what this was written for.  see https://crrev.com/c/1559610 for the projects that were in the tree in support of that vision.\n\nbut that\u0027s ultimately not the direction we\u0027ve gone, and i think this extra abstraction is just causing us pain \u0026 confusion.  see https://crbug.com/729789 as a good example of this in practice.\n\nso if you want to simplify these APIs, let\u0027s just burn them to the ground.  exorcise runCommandClass entirely and update each project to handle things directly itself.",
       "parentUuid": "a3e3fad5_af1c3a48",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 63
+      },
+      "revId": "2178106c80682e8e94743ae0c8a092ad33d48a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f88c7ce_aa0d84bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-07T03:38:31Z",
+      "side": 1,
+      "message": "Hi Mike, I think you are suggesting to remove runCommandClass() (and the new prepareRunCommand()) and let the users do things themselves, right? I don\u0027t mind doing this. So in this case, I guess the users will check the \u0027close-on-exit\u0027 pref by and call window.close() by themsevles, right? I suppose I will also need to make a new patch for mosh in .../mosh-chrome?",
+      "parentUuid": "51be7297_c78f46d3",
       "range": {
         "startLine": 9,
         "startChar": 0,
