@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1c480b5_b8e95306",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-07T08:02:24Z",
+      "side": 1,
+      "message": "Overall this looks good. This is the first time I read the code here so I have some questions in the comments to help me understand it better.",
+      "revId": "facc4c0bfadcda0e253b5f158ed5b5c27a6c8ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d8dc45d_c11977bc",
+        "filename": "wasi-js-bindings/externs/70-syscall_entry.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-07T08:02:24Z",
+      "side": 1,
+      "message": "The signature is different from https://github.com/WebAssembly/WASI/blob/HEAD/phases/snapshot/docs.md#-poll_oneoffin-constpointersubscription-out-pointerevent-nsubscriptions-size---resultsize-errno\n\nThis is understandable since the signature in the doc seems to be for Rust, and I think we are using singature for C/C++? I wonder where you get this signature from?",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 80
+      },
+      "revId": "facc4c0bfadcda0e253b5f158ed5b5c27a6c8ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb287651_4d61a90b",
+        "filename": "wasi-js-bindings/js/syscall_entry.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-07T08:02:24Z",
+      "side": 1,
+      "message": "I am curious about how we determine the endian here",
+      "range": {
+        "startLine": 701,
+        "startChar": 32,
+        "endLine": 701,
+        "endChar": 36
+      },
+      "revId": "facc4c0bfadcda0e253b5f158ed5b5c27a6c8ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58b6101b_caa4d218",
+        "filename": "wasi-js-bindings/js/syscall_handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-07T08:02:24Z",
+      "side": 1,
+      "message": "It seems that the type anotation for the `type` field is wrong here: https://osscs.corp.google.com/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/wasi-js-bindings/externs/50-wasi.js;l\u003d205?q\u003d50-wasi.js",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 35
+      },
+      "revId": "facc4c0bfadcda0e253b5f158ed5b5c27a6c8ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ba351cc_dcba1bff",
+        "filename": "wasi-js-bindings/js/syscall_handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-07T08:02:24Z",
+      "side": 1,
+      "message": "Do we have a better way than this? It seems that ProxyWasiPreview1 support async handler (I don\u0027t really understand how this work. But I see that we are using Atomics, so I guess Atomics allows us to block the current thread and wait for another thread to finish some async task?). Can we use it in the future?",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 7
+      },
+      "revId": "facc4c0bfadcda0e253b5f158ed5b5c27a6c8ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
