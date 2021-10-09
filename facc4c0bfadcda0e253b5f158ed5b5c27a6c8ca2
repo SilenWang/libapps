@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c72caea3_b9ce1e21",
+        "filename": "wasi-js-bindings/externs/70-syscall_entry.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-09T07:02:31Z",
+      "side": 1,
+      "message": "the signatures match.  i agree the public API docs are a bit confusing/misleading at first.\n\nhere\u0027s what the spec currently has:\npoll_oneoff(in: ConstPointer\u003csubscription\u003e, out: Pointer\u003cevent\u003e, nsubscriptions: size) -\u003e Result\u003csize, errno\u003e\n\nbreaking that down, we have:\n* in: ConstPointer\u003csubscription\u003e\n* out: Pointer\u003cevent\u003e\n* nsubscriptions: size\n* -\u003e Result\u003csize, ...\u003e\n* -\u003e Result\u003c..., errno\u003e\n\nwe have:\n* @param {!WASI_t.pointer} subscriptions_ptr\n* @param {!WASI_t.pointer} events_ptr\n* @param {!WASI_t.size} nsubscriptions\n* @param {!WASI_t.pointer} nevents_ptr\n* @return {!WASI_t.errno}\n\nwhich means:\n* 1st arg: subscription: it\u0027s a pointer to an array (\"in\" just means \"we should read from it, not write to it\")\n* 2nd arg: events: it\u0027s a pointer to an array (\"out\" means we get to write to it)\n* 3rd arg: nsubscriptions: an \"in\" argument telling us the length of the subscription \u0026 event arrays\n* 4th arg: this is where it gets confusing.  the API doc says it\u0027s a return value, and while that might make sense in the Rust world, JS can only return one value.  so the JS side actually gets an \"out\" pointer passed to it, and we have to write the return value to it.\n* return value: these match -- JS can only return one thing, so it\u0027s this.",
+      "parentUuid": "0d8dc45d_c11977bc",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 80
+      },
+      "revId": "facc4c0bfadcda0e253b5f158ed5b5c27a6c8ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb287651_4d61a90b",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-07T08:02:24Z",
       "side": 1,
       "message": "I am curious about how we determine the endian here",
+      "range": {
+        "startLine": 701,
+        "startChar": 32,
+        "endLine": 701,
+        "endChar": 36
+      },
+      "revId": "facc4c0bfadcda0e253b5f158ed5b5c27a6c8ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2987a95_c46fb773",
+        "filename": "wasi-js-bindings/js/syscall_entry.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-09T07:02:31Z",
+      "side": 1,
+      "message": "hmm, it does seem like that should be mentioned explicitly somewhere in WASI, but it doesn\u0027t seem to be.  i can file a bug for them.\nhttps://github.com/WebAssembly/WASI/issues/449\n\nWASM is little endian (\"everyone\" knows that of course).  WASI is just a syscall layer on top of WASM, so it was natural to use little endian everywhere too.\nhttps://webassembly.org/docs/portability/\n\nit\u0027s a bit annoying that the JS world standardized on the typed array get/set helpers as big endian forcing an explicit \"true\" everywhere to select little endian.",
+      "parentUuid": "fb287651_4d61a90b",
       "range": {
         "startLine": 701,
         "startChar": 32,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee24fdf3_f833f8af",
+        "filename": "wasi-js-bindings/js/syscall_handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-09T07:02:31Z",
+      "side": 1,
+      "message": "nice catch, i\u0027ll fix the externs",
+      "parentUuid": "58b6101b_caa4d218",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 35
+      },
+      "revId": "facc4c0bfadcda0e253b5f158ed5b5c27a6c8ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ba351cc_dcba1bff",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-10-07T08:02:24Z",
       "side": 1,
       "message": "Do we have a better way than this? It seems that ProxyWasiPreview1 support async handler (I don\u0027t really understand how this work. But I see that we are using Atomics, so I guess Atomics allows us to block the current thread and wait for another thread to finish some async task?). Can we use it in the future?",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 7
+      },
+      "revId": "facc4c0bfadcda0e253b5f158ed5b5c27a6c8ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66a2178c_41b3e988",
+        "filename": "wasi-js-bindings/js/syscall_handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-09T07:02:31Z",
+      "side": 1,
+      "message": "this is the **Direct**WasiPreview1 class which is executing in a synchronous context (it\u0027s the same thread as the function call from the WASM world) and thus cannot sleep using the normal mechanisms (async/await/promises).\n\nthis particular implementation is meant to be a semi-stub for the simplest events, largely to support basic APIs like short sleeps.  yes, if a program tries to call something longer like sleep(10), it will waste a lot of CPU.\n\neventually we\u0027ll need to implement the full API, and for that we\u0027d do it in wassh\u0027s syscall_handler.js.  that is a proxied interface an is able to use async calls, so we can easily write a settimeout+promise interface there.\n\nwhen possible, i like to have DirectWasiPreview1 be usable by itself ... this provides for a simpler implementation \u0026 testing ground, including for running unittests, and including for use in simpler WASM programs (since wasi-js-bindings is meant to be a generic framework and not specific to wassh).",
+      "parentUuid": "1ba351cc_dcba1bff",
       "range": {
         "startLine": 234,
         "startChar": 0,
