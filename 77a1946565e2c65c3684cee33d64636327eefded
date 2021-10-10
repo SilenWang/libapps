@@ -91,6 +91,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "66bf9838_bb063035",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-10T20:30:36Z",
+      "side": 1,
+      "message": "I was asking Emil (easy@google.com) to the terminal settings change.",
+      "parentUuid": "6f81c775_ea1f11c8",
+      "revId": "77a1946565e2c65c3684cee33d64636327eefded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ee0a6d56_d9b29155",
         "filename": "hterm/js/hterm_preference_manager.js",
         "patchSetId": 2
