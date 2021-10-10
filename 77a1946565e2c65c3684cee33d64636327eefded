@@ -37,6 +37,42 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6f81c775_ea1f11c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-10T15:54:12Z",
+      "side": 1,
+      "message": "ok, i\u0027ll do that as a sep commit as it\u0027ll take me a bit to figure out how to test Terminal",
+      "parentUuid": "96d16719_b0cad403",
+      "revId": "77a1946565e2c65c3684cee33d64636327eefded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c306e809_225da29a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-10T15:54:12Z",
+      "side": 1,
+      "message": "i\u0027ll set the default for hterm in general to provide a little space",
+      "parentUuid": "72e9e6a9_24577cf9",
+      "revId": "77a1946565e2c65c3684cee33d64636327eefded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ee0a6d56_d9b29155",
         "filename": "hterm/js/hterm_preference_manager.js",
         "patchSetId": 2
