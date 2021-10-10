@@ -1157,7 +1157,7 @@ hterm.ScrollPort.prototype.measureCharacterSize = function(weight = '') {
   }
   const context = ruler.getContext('2d');
   context.font = `${weight} ${this.getFontSize()}px ${this.getFontFamily()}`;
-  const heightBox = context.measureText('X\u{2588}');
+  const heightBox = context.measureText('X');
   const ascent =
       heightBox.actualBoundingBoxAscent || heightBox.fontBoundingBoxAscent;
   const descent =
