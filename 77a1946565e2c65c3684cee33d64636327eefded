@@ -16,6 +16,23 @@
       "message": "i expect the output to get even tighter as we get closer to \"correct\", but i also expect more people will prefer to have a little spacing there even if somethings are rendered incorrectly\n\nfor Terminal, i\u0027m guessing we\u0027ll want a default that\u0027s a little more friendly rather than \"tight hacker\" spacing.  i\u0027d be amenable to having the default be a pixel or two along those lines.\n\nwdyt ?",
       "revId": "77a1946565e2c65c3684cee33d64636327eefded",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d16719_b0cad403",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-10T07:55:04Z",
+      "side": 1,
+      "message": "easy, could you update the terminal settings page to also include this value",
+      "revId": "77a1946565e2c65c3684cee33d64636327eefded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
