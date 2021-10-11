@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "212641a2_f54b2f0c",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-11T03:49:26Z",
+      "side": 1,
+      "message": "Change this to take a single object with fields similar to chrome.window.create such as \u0027url\u0027.",
+      "range": {
+        "startLine": 67,
+        "startChar": 40,
+        "endLine": 67,
+        "endChar": 42
+      },
+      "revId": "1fbff95831a232486b26e9129ee579e7c8f7b26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
