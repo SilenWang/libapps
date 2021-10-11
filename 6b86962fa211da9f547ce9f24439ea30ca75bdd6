@@ -68,6 +68,24 @@
       "parentUuid": "45115bc2_3e620afc",
       "revId": "6b86962fa211da9f547ce9f24439ea30ca75bdd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25a27061_dbae33ad",
+        "filename": "terminal/bin/lint",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-11T05:53:13Z",
+      "side": 1,
+      "message": "I explicitly exclude nassh_deps* instead. I thinks this should be fine, right?",
+      "parentUuid": "c481da86_ac584da0",
+      "revId": "6b86962fa211da9f547ce9f24439ea30ca75bdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
