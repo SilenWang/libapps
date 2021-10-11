@@ -133,6 +133,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "699bbec6_13b02de3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-11T05:09:22Z",
+      "side": 1,
+      "message": "SGTM. I think hterm should be more of a terminal renderer. It should not be controlling the window. I have created bug https://crbug.com/1258487 to track the progress. I will leave the mosh part to you after I finish it. I will abandon this change now.",
+      "parentUuid": "c5746fba_caea1349",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 63
+      },
+      "revId": "2178106c80682e8e94743ae0c8a092ad33d48a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4680d00e_83b56db4",
         "filename": "hterm/js/hterm_terminal.js",
         "patchSetId": 4
