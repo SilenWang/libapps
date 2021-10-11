@@ -7,6 +7,8 @@
  *            tabId: number,
  *            terminalId: string,
  *            title: string,
+ *            vmName: string,
+ *            containerName: string,
  * }}
  */
 let ActiveTerminalInfo;
@@ -59,6 +61,12 @@ export class TerminalActiveTracker {
     /** @public {?string} */
     this.terminalId_;
 
+    /** @public {?string} */
+    this.vmName_;
+    /** @public {?string} */
+    this.containerName_;
+
+
     chrome.tabs.onActivated.addListener((e) => this.onTabActivated_(e));
     window.addEventListener('unload', () => this.onUnload_());
   }
@@ -70,6 +78,22 @@ export class TerminalActiveTracker {
   set terminalId(terminalId) {
     this.terminalId_ = terminalId;
     this.maybeUpdateWindowActiveTerminal();
+  }
+
+  get vmName() {
+    return this.vmName_;
+  }
+
+  set vmName(vmName) {
+    this.vmName_ = vmName;
+  }
+
+  get containerName() {
+    return this.containerName_;
+  }
+
+  set containerName(containerName) {
+    this.containerName_ = containerName;
   }
 
   /**
@@ -116,6 +140,8 @@ export class TerminalActiveTracker {
             tabId: this.tab.id,
             terminalId: this.terminalId_,
             title: document.title,
+            vmName: this.vmName_,
+            containerName: this.containerName_,
           }));
     }
   }
