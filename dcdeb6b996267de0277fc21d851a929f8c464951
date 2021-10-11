@@ -16,6 +16,24 @@
       "message": "terminal: ...",
       "revId": "dcdeb6b996267de0277fc21d851a929f8c464951",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e979d4b_dca9ea39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-11T01:16:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a129538c_0cc5f09f",
+      "revId": "dcdeb6b996267de0277fc21d851a929f8c464951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
