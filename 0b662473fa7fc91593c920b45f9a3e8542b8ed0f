@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e0fc0a7_29e2caab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2021-10-12T01:30:47Z",
+      "side": 1,
+      "message": "I wish JSON.stringify won\u0027t do this to us ... but I guess that isn\u0027t for visibility but for safety.",
+      "revId": "0b662473fa7fc91593c920b45f9a3e8542b8ed0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
