@@ -56,6 +56,30 @@
       },
       "revId": "d4b104d8825ac2daa597e7fb1c7c449c38b10c75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e89549_f89ed608",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-12T23:07:20Z",
+      "side": 1,
+      "message": "I also thought about whether it is best for this to be a dropdown or a text field.  I think dropdown is best here since it matches what we are doing for text size.  Power users can modify things directly in JS code, or by using chrome-untrusted://terminal/html/nassh_preferences_editor.html.",
+      "parentUuid": "946e4729_ac2c671b",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 43
+      },
+      "revId": "d4b104d8825ac2daa597e7fb1c7c449c38b10c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
