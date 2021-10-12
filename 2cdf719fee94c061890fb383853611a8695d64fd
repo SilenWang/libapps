@@ -81,6 +81,30 @@
       },
       "revId": "2cdf719fee94c061890fb383853611a8695d64fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72e21e14_d34d5cfe",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-12T06:14:59Z",
+      "side": 1,
+      "message": "The argument is optional (just like window.create()).",
+      "parentUuid": "56bcbf06_e49e7fb3",
+      "range": {
+        "startLine": 67,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 42
+      },
+      "revId": "2cdf719fee94c061890fb383853611a8695d64fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
