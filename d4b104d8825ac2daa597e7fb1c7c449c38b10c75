@@ -16,6 +16,46 @@
       "message": "TEST\u003d is not required for this repo, but it is fine to include it.",
       "revId": "d4b104d8825ac2daa597e7fb1c7c449c38b10c75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d55879_66ca5de7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-12T22:58:27Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "d4b104d8825ac2daa597e7fb1c7c449c38b10c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "946e4729_ac2c671b",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-12T22:58:27Z",
+      "side": 1,
+      "message": "It is not great that the user cannot input a size not in the list. Let\u0027s add a todo comment here. When we engage with UX again, we should ask them to redesign this.",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 43
+      },
+      "revId": "d4b104d8825ac2daa597e7fb1c7c449c38b10c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
