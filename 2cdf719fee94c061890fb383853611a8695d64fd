@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cd6473da_188f3f30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-10-12T07:20:20Z",
+      "side": 1,
+      "message": "I think we need to bump this hash: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/libdot/bin/closure-compiler;l\u003d39;drc\u003dc96e3bea42eee7c88ba4b9c13c3c70430709cca5\n\nI can see \"Downloading https://chromium.googlesource.com/chromium/src/+/18029c0278c7da713fb6b629e84992ceabda7ae2/third_party/closure_compiler/externs/terminal_private.js?format\u003dTEXT\" in the log: https://fusion2.corp.google.com/invocations/aadb03e5-0080-41c7-bc4c-4e71a0aafbe2/targets/chrome-secure-shell%2Fgcp_ubuntu%2Fpresubmit;config\u003ddefault/log",
+      "parentUuid": "8e72fa3e_4f5e6528",
+      "revId": "2cdf719fee94c061890fb383853611a8695d64fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "24f9324f_de8273c7",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 5
