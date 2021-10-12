@@ -109,6 +109,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e598abb2_8d79484c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-10-12T07:12:13Z",
+      "side": 1,
+      "message": "Following up in https://chromium-review.googlesource.com/c/apps/libapps/+/3217167",
+      "parentUuid": "66bf9838_bb063035",
+      "revId": "77a1946565e2c65c3684cee33d64636327eefded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ee0a6d56_d9b29155",
         "filename": "hterm/js/hterm_preference_manager.js",
         "patchSetId": 2
