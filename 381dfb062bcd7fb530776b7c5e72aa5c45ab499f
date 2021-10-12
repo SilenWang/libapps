@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72f2d94_c4e8e6ca",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-12T05:31:16Z",
+      "side": 1,
+      "message": "I think we should not follow the cwd if the vmName/containerName does not match? This can happen when the user click a vm/container in the drop down menu.",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 9
+      },
+      "revId": "381dfb062bcd7fb530776b7c5e72aa5c45ab499f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63e012bb_55a39ee9",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-12T05:31:16Z",
+      "side": 1,
+      "message": "I think you can just remove this? Same for below",
+      "range": {
+        "startLine": 269,
+        "startChar": 52,
+        "endLine": 269,
+        "endChar": 63
+      },
+      "revId": "381dfb062bcd7fb530776b7c5e72aa5c45ab499f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab202675_98073a51",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-12T05:31:16Z",
+      "side": 1,
+      "message": "I think sometimes we will want to do this before the terminal id is ready. Consider this scenario: There is an existing terminal window. And the current terminal tab is T1. The user clicks the dropdown button to open a terminal for a different vm. Let\u0027s call the new tab T2. If the vm is not running, then it is going to take a while for this callback to run. If the user clicks the new tab button now, the new tab T3 is going to follow T1\u0027s vm/container instead of T2\u0027s even though T2 is the current tab in the window (because T2 has not run this callback to update the local stroage yet).\n\nI think what we want to do is that, if T1\u0027s vm/container is different from T2, T2 should write to local storage immediately (with a null terminal id). If the vm/container is the same, we can postpone until the terminal id is ready. This way both T2 and T3 will have the correct vm/container, title, and cwd to follow.",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 46
+      },
+      "revId": "381dfb062bcd7fb530776b7c5e72aa5c45ab499f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44eed14f_0c822e6d",
+        "filename": "terminal/js/terminal_active_tracker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-12T05:31:16Z",
+      "side": 1,
+      "message": "also update terminal_active_tracker_test.js. Run the unittest by `./terminal/bin/load_tests`. You can also give a `--visible` argument, in which case, the unittest will start a web server locally (it will print the server address when you run the command). The web page makes it easier to filter the tests.\n\nYou should also run `./terminal/bin/lint`.",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "381dfb062bcd7fb530776b7c5e72aa5c45ab499f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66740213_eb0ff2eb",
+        "filename": "terminal/js/terminal_active_tracker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-12T05:31:16Z",
+      "side": 1,
+      "message": "It is weird that only `set terminalId()` calls maybeUpdateWindowActiveTerminal(). Now that we have multiple pieces of data to store, I think we can use a single object (say `this.currentTerminal_`), and we can have a single update function:\n\n  updateInfo(update) {\n    Object.assign(this.currentTerminal_, update);\n    this.maybeUpdateWindowActiveTerminal();\n  }",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 0
+      },
+      "revId": "381dfb062bcd7fb530776b7c5e72aa5c45ab499f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
