@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9cff67a4_b63f47b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-10-12T05:15:33Z",
+      "side": 1,
+      "message": "kokoro rerun",
+      "revId": "2cdf719fee94c061890fb383853611a8695d64fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "24f9324f_de8273c7",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 5
