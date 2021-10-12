@@ -80,6 +80,30 @@
       },
       "revId": "d4b104d8825ac2daa597e7fb1c7c449c38b10c75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4de56ea0_16036ef5",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-12T23:22:39Z",
+      "side": 1,
+      "message": "I don\u0027t think it makes sense to require the user to use devtool or a hidden settings page to do this. I think Ben (our previous UX) also wanted a dropdown that also allow inputting custom value, but we didn\u0027t end up doing that.\n\nI actually think that text field might be more appropriate here since the user might want to set it slightly larger/smaller than our selections. But I am ok with the current way if we add a todo comment here.",
+      "parentUuid": "d0e89549_f89ed608",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 43
+      },
+      "revId": "d4b104d8825ac2daa597e7fb1c7c449c38b10c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
