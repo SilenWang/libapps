@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e235860_71113eb0",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-10-12T04:46:59Z",
+      "side": 1,
+      "message": "sessionId_",
+      "range": {
+        "startLine": 247,
+        "startChar": 9,
+        "endLine": 247,
+        "endChar": 18
+      },
+      "revId": "730a4b84d65c358f5ff8061db1a9658ddaf86eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff39e251_3e3459f2",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-10-12T04:46:59Z",
+      "side": 1,
+      "message": "sessionId_",
+      "range": {
+        "startLine": 292,
+        "startChar": 9,
+        "endLine": 292,
+        "endChar": 18
+      },
+      "revId": "730a4b84d65c358f5ff8061db1a9658ddaf86eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25971be2_e0d9df0e",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-10-12T04:46:59Z",
+      "side": 1,
+      "message": "Missing from L403.",
+      "range": {
+        "startLine": 401,
+        "startChar": 2,
+        "endLine": 401,
+        "endChar": 25
+      },
+      "revId": "730a4b84d65c358f5ff8061db1a9658ddaf86eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2955d212_55f6ccb2",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-10-12T04:46:59Z",
+      "side": 1,
+      "message": "io_",
+      "range": {
+        "startLine": 406,
+        "startChar": 9,
+        "endLine": 406,
+        "endChar": 11
+      },
+      "revId": "730a4b84d65c358f5ff8061db1a9658ddaf86eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
