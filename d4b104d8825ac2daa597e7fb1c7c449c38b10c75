@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d553079e_7d645ef1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-12T07:55:08Z",
+      "side": 1,
+      "message": "TEST\u003d is not required for this repo, but it is fine to include it.",
+      "revId": "d4b104d8825ac2daa597e7fb1c7c449c38b10c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
