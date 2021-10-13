@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d1d5f7a_6e272cb1",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-13T07:14:23Z",
+      "side": 1,
+      "message": "we should be setting it like we do for CSI.  the VT510 spec says DCS is the same as CSI.\n\n* DCS (9/0) -\u003e ESC+P\n* P...P (3/0 to 3/15) -\u003e ; delimited integers (\"args\")\n* I...I (2/0 to 2/15) -\u003e optional trailing modifier\n* F (4/0 to 7/14) -\u003e final command i.e. the DCS[\u0027p\u0027] callback\n* Data string ************\n* ST (9/12)",
+      "parentUuid": "bbf204b6_c8d859ed",
+      "range": {
+        "startLine": 745,
+        "startChar": 30,
+        "endLine": 745,
+        "endChar": 47
+      },
+      "revId": "733e64fd569c730802f5e95f6d16ed43427f42f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a6aaddd_1fda2a49",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-13T06:07:48Z",
       "side": 1,
       "message": "padding? Same for line 770",
+      "range": {
+        "startLine": 754,
+        "startChar": 68,
+        "endLine": 754,
+        "endChar": 76
+      },
+      "revId": "733e64fd569c730802f5e95f6d16ed43427f42f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "967c3a04_d5a9f434",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-13T07:14:23Z",
+      "side": 1,
+      "message": "\"paddlin\u0027\" is correct, but i can see how the tongue-in-cheek joke doesn\u0027t translate.  i can delete it.\n\nit\u0027s copied \u0026 pasted from the CSI section.",
+      "parentUuid": "9a6aaddd_1fda2a49",
       "range": {
         "startLine": 754,
         "startChar": 68,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e38ef2bd_7f023084",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-13T07:14:23Z",
+      "side": 1,
+      "message": "because the logic in the next section (\"Next byte in the current parameter\") modifies it.  this is basically initializing the variable.",
+      "parentUuid": "5530b83a_f78a3a48",
+      "range": {
+        "startLine": 763,
+        "startChar": 0,
+        "endLine": 763,
+        "endChar": 20
+      },
+      "revId": "733e64fd569c730802f5e95f6d16ed43427f42f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23220280_a52189a1",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-10-13T06:07:48Z",
       "side": 1,
       "message": "So I guess for tmux integration, I will add a DCS[\u0027p\u0027] handler. The handler will first checks whether `parseState.args[0] \u003d \u00271000\u0027` (since the DCS sequence is \\x1bP1000p), right?\n\nAnd do you want me to add the handler code in Terminal (similar to my current cl), or do you want me to move the parsing code here, and do something like add a hterm.Terminal.interpretTmuxControlSequence which the Terminal can override?",
+      "range": {
+        "startLine": 1145,
+        "startChar": 9,
+        "endLine": 1145,
+        "endChar": 17
+      },
+      "revId": "733e64fd569c730802f5e95f6d16ed43427f42f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46a0f80d_64461d93",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-13T07:14:23Z",
+      "side": 1,
+      "message": "i think it would be good if hterm focused on stream parsing, and everything else focused on structured results.  think of hterm as the lexer and terminal/whatever as yacc.\n\nso yes, i think hterm should tokenize the stream, and then have callbacks that Terminal would hook to implement the requests as makes sense.  i haven\u0027t looked closely at what that entails ... maybe define a structure of function pointers that hterm calls through, and by default the callbacks are just null stubs ?  feel free to do what makes sense there.",
+      "parentUuid": "23220280_a52189a1",
       "range": {
         "startLine": 1145,
         "startChar": 9,
