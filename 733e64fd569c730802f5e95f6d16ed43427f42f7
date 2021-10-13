@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf204b6_c8d859ed",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-13T06:07:48Z",
+      "side": 1,
+      "message": "I don\u0027t understand what this is for. And it does not seem that we set it any where except in parseCSI_()?",
+      "range": {
+        "startLine": 745,
+        "startChar": 30,
+        "endLine": 745,
+        "endChar": 47
+      },
+      "revId": "733e64fd569c730802f5e95f6d16ed43427f42f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a6aaddd_1fda2a49",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-13T06:07:48Z",
+      "side": 1,
+      "message": "padding? Same for line 770",
+      "range": {
+        "startLine": 754,
+        "startChar": 68,
+        "endLine": 754,
+        "endChar": 76
+      },
+      "revId": "733e64fd569c730802f5e95f6d16ed43427f42f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5530b83a_f78a3a48",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-13T06:07:48Z",
+      "side": 1,
+      "message": "why push an empty string here?",
+      "range": {
+        "startLine": 763,
+        "startChar": 0,
+        "endLine": 763,
+        "endChar": 20
+      },
+      "revId": "733e64fd569c730802f5e95f6d16ed43427f42f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23220280_a52189a1",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-13T06:07:48Z",
+      "side": 1,
+      "message": "So I guess for tmux integration, I will add a DCS[\u0027p\u0027] handler. The handler will first checks whether `parseState.args[0] \u003d \u00271000\u0027` (since the DCS sequence is \\x1bP1000p), right?\n\nAnd do you want me to add the handler code in Terminal (similar to my current cl), or do you want me to move the parsing code here, and do something like add a hterm.Terminal.interpretTmuxControlSequence which the Terminal can override?",
+      "range": {
+        "startLine": 1145,
+        "startChar": 9,
+        "endLine": 1145,
+        "endChar": 17
+      },
+      "revId": "733e64fd569c730802f5e95f6d16ed43427f42f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
