@@ -74,6 +74,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "360ccd13_ce078707",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-13T01:59:33Z",
+      "side": 1,
+      "message": "I can see that MockTerminalPrivate is not what you expect.\n\nWhen I first created that class, we weren\u0027t pulling in the chromium externs for the closure compilation.  Could you check if we can now mark MockTerminalPrivate to somehow extend chrome.terminalPrivate and mark functions in MockTerminalPrivate with @override so that the compiler would pick up this error?  I suspect it is not possible since chrome.terminalPrivate is not a class, but worth a little try.\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/terminal/js/terminal_test_mocks.js;l\u003d52-59;drc\u003dde4a47a7649b96ed54668a65f6d0daa7a779fc4a",
+      "parentUuid": "5c79b0cb_0e9c7f7f",
+      "revId": "2cdf719fee94c061890fb383853611a8695d64fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "24f9324f_de8273c7",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 5
