@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7a9ab24_01bf726a",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-13T07:13:36Z",
+      "side": 1,
+      "message": "I don\u0027t want to pass an empty string if I receive one",
+      "parentUuid": "63e012bb_55a39ee9",
+      "range": {
+        "startLine": 269,
+        "startChar": 52,
+        "endLine": 269,
+        "endChar": 63
+      },
+      "revId": "381dfb062bcd7fb530776b7c5e72aa5c45ab499f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab202675_98073a51",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 2
@@ -106,6 +130,30 @@
       "writtenOn": "2021-10-12T05:31:16Z",
       "side": 1,
       "message": "It is weird that only `set terminalId()` calls maybeUpdateWindowActiveTerminal(). Now that we have multiple pieces of data to store, I think we can use a single object (say `this.currentTerminal_`), and we can have a single update function:\n\n  updateInfo(update) {\n    Object.assign(this.currentTerminal_, update);\n    this.maybeUpdateWindowActiveTerminal();\n  }",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 0
+      },
+      "revId": "381dfb062bcd7fb530776b7c5e72aa5c45ab499f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e52ede5d_0c7ca3a4",
+        "filename": "terminal/js/terminal_active_tracker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-13T07:13:36Z",
+      "side": 1,
+      "message": "What should currentTerminal_ be?",
+      "parentUuid": "66740213_eb0ff2eb",
       "range": {
         "startLine": 83,
         "startChar": 0,
