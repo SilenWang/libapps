@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f9142a6_472fe693",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-14T00:14:17Z",
+      "side": 1,
+      "message": "I mean just the `.length \u003e 0` part. I think removing them maintains the same logic.",
+      "parentUuid": "d7a9ab24_01bf726a",
+      "range": {
+        "startLine": 269,
+        "startChar": 52,
+        "endLine": 269,
+        "endChar": 63
+      },
+      "revId": "381dfb062bcd7fb530776b7c5e72aa5c45ab499f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab202675_98073a51",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 2
@@ -154,6 +178,30 @@
       "side": 1,
       "message": "What should currentTerminal_ be?",
       "parentUuid": "66740213_eb0ff2eb",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 0
+      },
+      "revId": "381dfb062bcd7fb530776b7c5e72aa5c45ab499f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670bf6cd_848a2d04",
+        "filename": "terminal/js/terminal_active_tracker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-14T00:14:17Z",
+      "side": 1,
+      "message": "If you don\u0027t want to define another type, I am thinking it can just be `ActiveTerminalInfo`, but you will want to make title/vmName/containerName `?string` instead since they can be null now.",
+      "parentUuid": "e52ede5d_0c7ca3a4",
       "range": {
         "startLine": 83,
         "startChar": 0,
