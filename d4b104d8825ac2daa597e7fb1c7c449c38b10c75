@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3231c5d_1d37ab2c",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-14T11:48:02Z",
+      "side": 1,
+      "message": "i would offer a few negative values too\n\n [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2, 3, 4, 5]",
+      "revId": "d4b104d8825ac2daa597e7fb1c7c449c38b10c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "946e4729_ac2c671b",
         "filename": "terminal/js/terminal_settings_app.js",
         "patchSetId": 2
@@ -96,6 +113,30 @@
       "side": 1,
       "message": "I don\u0027t think it makes sense to require the user to use devtool or a hidden settings page to do this. I think Ben (our previous UX) also wanted a dropdown that also allow inputting custom value, but we didn\u0027t end up doing that.\n\nI actually think that text field might be more appropriate here since the user might want to set it slightly larger/smaller than our selections. But I am ok with the current way if we add a todo comment here.",
       "parentUuid": "d0e89549_f89ed608",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 43
+      },
+      "revId": "d4b104d8825ac2daa597e7fb1c7c449c38b10c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40e555b4_5eedcba4",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-14T11:48:02Z",
+      "side": 1,
+      "message": "agree that drop downs for infinite numerical values looks wrong\n\npeople presenting/projecting screens often want very large values for example",
+      "parentUuid": "4de56ea0_16036ef5",
       "range": {
         "startLine": 274,
         "startChar": 0,
