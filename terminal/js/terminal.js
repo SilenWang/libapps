@@ -253,12 +253,33 @@ terminal.Command.prototype.run = function() {
   } else {
     TerminalActiveTracker.get().then((tracker) => {
       const args = [...this.argv_.args];
-      if (tracker.parentTerminal &&
-          !args.some((arg) => arg.startsWith('--cwd='))) {
-        args.push(`--cwd=terminal_id:${tracker.parentTerminal.terminalId}`);
+      let vmName = null;
+      let containerName = null;
+      args.forEach((arg) => {
+        if (arg.startsWith('--vm_name=')) {
+          vmName = arg.split('=', 2)[1];
+        } else if (arg.startsWith('--target_container=')) {
+          containerName = arg.split('=', 2)[1];
+        }
+      });
+      if (tracker.parentTerminal) {
+        if (!args.some((arg) => arg.startsWith('--cwd='))) {
+          args.push(`--cwd=terminal_id:${tracker.parentTerminal.terminalId}`);
+        }
+        if (!vmName && tracker.parentTerminal.vmName) {
+          vmName = tracker.parentTerminal.vmName;
+          args.push(`--vm_name=${vmName}`);
+        }
+        if (!containerName && tracker.parentTerminal.containerName) {
+          containerName = tracker.parentTerminal.containerName;
+          args.push(`--target_container=${containerName}`);
+        }
       }
+      tracker.vmName = vmName;
+      tracker.containerName = containerName;
       chrome.terminalPrivate.openVmshellProcess(args, (id) => {
         pidInit(id);
+
         tracker.terminalId = id;
       });
     });
