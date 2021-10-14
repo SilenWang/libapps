@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2233777e_d6060245",
+        "filename": "terminal/js/tmux.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-14T04:57:17Z",
+      "side": 1,
+      "message": "crbug.com/1252271",
+      "range": {
+        "startLine": 141,
+        "startChar": 8,
+        "endLine": 141,
+        "endChar": 15
+      },
+      "revId": "a58a20a50d61fe326476c1a830df0e9c0503c855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12dc47eb_b9c2a8b7",
+        "filename": "terminal/js/tmux.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-14T04:57:17Z",
+      "side": 1,
+      "message": "crbug.com/1252271",
+      "range": {
+        "startLine": 167,
+        "startChar": 18,
+        "endLine": 167,
+        "endChar": 25
+      },
+      "revId": "a58a20a50d61fe326476c1a830df0e9c0503c855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f92c6ae2_8e36cd13",
+        "filename": "terminal/js/tmux_tests.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-14T04:57:17Z",
+      "side": 1,
+      "message": "crbug.com/1252271",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 15
+      },
+      "revId": "a58a20a50d61fe326476c1a830df0e9c0503c855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de022d9_dad9076f",
+        "filename": "terminal/js/tmux_tests.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-14T04:57:17Z",
+      "side": 1,
+      "message": "Can you write at least one test?",
+      "revId": "a58a20a50d61fe326476c1a830df0e9c0503c855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
