@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90eea631_cb198979",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-14T05:54:47Z",
+      "side": 1,
+      "message": "Thanks! I removed it. js is weird",
+      "parentUuid": "ad139347_ad113611",
+      "range": {
+        "startLine": 269,
+        "startChar": 52,
+        "endLine": 269,
+        "endChar": 63
+      },
+      "revId": "381dfb062bcd7fb530776b7c5e72aa5c45ab499f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab202675_98073a51",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 2
