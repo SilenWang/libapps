@@ -253,10 +253,41 @@ terminal.Command.prototype.run = function() {
   } else {
     TerminalActiveTracker.get().then((tracker) => {
       const args = [...this.argv_.args];
-      if (tracker.parentTerminal &&
-          !args.some((arg) => arg.startsWith('--cwd='))) {
-        args.push(`--cwd=terminal_id:${tracker.parentTerminal.terminalId}`);
+      let vmName = null;
+      let containerName = null;
+      let cwd = null;
+      args.forEach((arg) => {
+        if (arg.startsWith('--vm_name=')) {
+          vmName = arg.split('=', 2)[1];
+        } else if (arg.startsWith('--target_container=')) {
+          containerName = arg.split('=', 2)[1];
+        } else if (arg.startsWith('--cwd=')) {
+          cwd = arg.split('=', 2)[1];
+        }
+      });
+      if (tracker.parentTerminal) {
+        if (!cwd) {
+          args.push(`--cwd=terminal_id:${tracker.parentTerminal.terminalId}`);
+        }
+        if (!vmName && tracker.parentTerminal.vmName) {
+          vmName = tracker.parentTerminal.vmName;
+          args.push(`--vm_name=${vmName}`);
+        }
+        if (!containerName && tracker.parentTerminal.containerName) {
+          containerName = tracker.parentTerminal.containerName;
+          args.push(`--target_container=${containerName}`);
+        }
+      } else {
+        // No parent terminal. Try to compose the correct title.
+        let suffix = (containerName || vmName || '');
+        suffix += (cwd ? `:${cwd}` : '');
+        const pieces = document.title.split('@', 2);
+        if (pieces.length == 2 && suffix && pieces[1] != suffix) {
+          document.title = `${pieces[0]}@${suffix}`;
+        }
       }
+      tracker.vmName = vmName;
+      tracker.containerName = containerName;
       chrome.terminalPrivate.openVmshellProcess(args, (id) => {
         pidInit(id);
         tracker.terminalId = id;
