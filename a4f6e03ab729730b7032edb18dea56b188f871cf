@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfe6ded2_12bd6df6",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-15T03:46:11Z",
+      "side": 1,
+      "message": "thx!",
+      "parentUuid": "832b7c74_bd1c9953",
+      "range": {
+        "startLine": 743,
+        "startChar": 13,
+        "endLine": 743,
+        "endChar": 14
+      },
+      "revId": "a4f6e03ab729730b7032edb18dea56b188f871cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a74f76a_8812e3d6",

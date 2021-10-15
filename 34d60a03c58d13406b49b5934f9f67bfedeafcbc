@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6889306d_22e92327",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-15T03:46:11Z",
+      "side": 1,
+      "message": "optional: I find it odd that we dispatch first, and then consume the character from the buffer afterwards. Since the handler normally only set parseState.func instead of starting to consume the buffer immedately, this is not actually causing problems. But maybe we should improve it.",
+      "range": {
+        "startLine": 745,
+        "startChar": 9,
+        "endLine": 745,
+        "endChar": 17
+      },
+      "revId": "34d60a03c58d13406b49b5934f9f67bfedeafcbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f676959_c84bc3d9",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-15T03:46:11Z",
+      "side": 1,
+      "message": "nit: \u003d\u003d\u003d",
+      "range": {
+        "startLine": 752,
+        "startChar": 16,
+        "endLine": 752,
+        "endChar": 18
+      },
+      "revId": "34d60a03c58d13406b49b5934f9f67bfedeafcbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e180589_eeea9329",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-15T03:46:11Z",
+      "side": 1,
+      "message": "I think we need to reset the modifier here just like CSI. Otherwise, the DCS dispatching might be messed up.\n\n```\n  this.leadingModifier_ \u003d \u0027\u0027;\n  this.trailingModifier_ \u003d \u0027\u0027;\n```",
+      "range": {
+        "startLine": 1435,
+        "startChar": 29,
+        "endLine": 1435,
+        "endChar": 30
+      },
+      "revId": "34d60a03c58d13406b49b5934f9f67bfedeafcbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
