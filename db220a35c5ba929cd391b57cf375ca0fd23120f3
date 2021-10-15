@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de55d065_ada1c6a0",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-15T08:33:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5fd990a_579889ba",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 9
+      },
+      "revId": "db220a35c5ba929cd391b57cf375ca0fd23120f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b7deb6e_68369dda",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d88d4b5_474c4a4d",
+        "filename": "terminal/js/terminal_active_tracker.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-15T08:33:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b7deb6e_68369dda",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 5
+      },
+      "revId": "db220a35c5ba929cd391b57cf375ca0fd23120f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9556cbb1_7a5410c1",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-10-15T04:34:51Z",
       "side": 1,
       "message": "I see that you are guessing the title here. This changes the existing behavior, and it will not work well for people who change their shell config. Can we do per-vm cached initial title? If this is a brand new vm without a cached title, I think we can leave it empty (just like what we currently do), or maybe just use the vm/container names if it is available.",
+      "range": {
+        "startLine": 230,
+        "startChar": 31,
+        "endLine": 230,
+        "endChar": 43
+      },
+      "revId": "db220a35c5ba929cd391b57cf375ca0fd23120f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efe5ff33_27d43b4c",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-15T08:33:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9556cbb1_7a5410c1",
       "range": {
         "startLine": 230,
         "startChar": 31,
