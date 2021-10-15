@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6ea1ddd_94bc9756",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-15T05:53:12Z",
+      "side": 1,
+      "message": "you mean |ch| \u0026 the parseState.advance at the end ?\n\nthe thinking was that the callback would consume up to, but not including, the ST.  then when we fall through, we\u0027d consume the ST.\n\nbut that\u0027s not really documented here, and i can see that that nuance is easy to miss.  i\u0027ll improve things \u0026 make it a bit more robust.",
+      "parentUuid": "6889306d_22e92327",
+      "range": {
+        "startLine": 745,
+        "startChar": 9,
+        "endLine": 745,
+        "endChar": 17
+      },
+      "revId": "34d60a03c58d13406b49b5934f9f67bfedeafcbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f676959_c84bc3d9",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79176683_b2430810",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-15T05:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f676959_c84bc3d9",
+      "range": {
+        "startLine": 752,
+        "startChar": 16,
+        "endLine": 752,
+        "endChar": 18
+      },
+      "revId": "34d60a03c58d13406b49b5934f9f67bfedeafcbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e180589_eeea9329",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-10-15T03:46:11Z",
       "side": 1,
       "message": "I think we need to reset the modifier here just like CSI. Otherwise, the DCS dispatching might be messed up.\n\n```\n  this.leadingModifier_ \u003d \u0027\u0027;\n  this.trailingModifier_ \u003d \u0027\u0027;\n```",
+      "range": {
+        "startLine": 1435,
+        "startChar": 29,
+        "endLine": 1435,
+        "endChar": 30
+      },
+      "revId": "34d60a03c58d13406b49b5934f9f67bfedeafcbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd22e277_11ad8309",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-15T05:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e180589_eeea9329",
       "range": {
         "startLine": 1435,
         "startChar": 29,
