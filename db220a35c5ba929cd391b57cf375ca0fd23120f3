@@ -16,6 +16,75 @@
       "message": "PTAL. ",
       "revId": "db220a35c5ba929cd391b57cf375ca0fd23120f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5fd990a_579889ba",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-15T04:34:51Z",
+      "side": 1,
+      "message": "can we avoid also handling the title here given that setUpTitleHandler() is doing that?",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 9
+      },
+      "revId": "db220a35c5ba929cd391b57cf375ca0fd23120f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b7deb6e_68369dda",
+        "filename": "terminal/js/terminal_active_tracker.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-15T04:34:51Z",
+      "side": 1,
+      "message": "I don\u0027t think we should put this logic in the active tracker. Active tracker has two responsibilities: 1) saving/updating the current terminal info in localStraoge if it is appropriate (e.g. info is ready, current tab is the active tab); and 2) retrieve the parent terminal info.\n\nI don\u0027t really want it to do things such as parsing stuff and figuring out what the title is. If you need a place to put util functions, you can put them in terminal_common.js.\n\nI suggested to replace `set termainlId()` to `updateInfo()` to allow storing the container data in other comment. I still think it is the better way to do it. Let\u0027s me know if you think there are problems with it.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 5
+      },
+      "revId": "db220a35c5ba929cd391b57cf375ca0fd23120f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9556cbb1_7a5410c1",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-15T04:34:51Z",
+      "side": 1,
+      "message": "I see that you are guessing the title here. This changes the existing behavior, and it will not work well for people who change their shell config. Can we do per-vm cached initial title? If this is a brand new vm without a cached title, I think we can leave it empty (just like what we currently do), or maybe just use the vm/container names if it is available.",
+      "range": {
+        "startLine": 230,
+        "startChar": 31,
+        "endLine": 230,
+        "endChar": 43
+      },
+      "revId": "db220a35c5ba929cd391b57cf375ca0fd23120f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
