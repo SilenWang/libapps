@@ -225,7 +225,9 @@ export async function setUpTitleHandler() {
   } else {
     const title = window.localStorage.getItem('cachedInitialTitle');
     if (title !== null) {
-      document.title = title;
+      const containerParams = tracker.parseContainerParams(
+          new URLSearchParams(document.location.search).getAll('args[]'));
+      document.title = tracker.composeTitle(title);
     }
   }
 

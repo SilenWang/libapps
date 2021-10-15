@@ -4,9 +4,18 @@
 
 /**
  * @typedef {{
+ *  vmName: ?string,
+ *  containerName: ?string,
+ * }}
+ */
+let ContainerParams;
+
+/**
+ * @typedef {{
  *            tabId: number,
  *            terminalId: string,
- *            title: string,
+ *            title: ?string,
+ *            containerParams: {?ContainerParams},
  * }}
  */
 let ActiveTerminalInfo;
@@ -46,6 +55,45 @@ export class TerminalActiveTracker {
   }
 
   /**
+   * @param {!Array<!string>} args Arguments passed in the URL
+   * @return {!ContainerParams}
+   */
+  parseContainerParams(args) {
+    const containerParams = /** @type {!ContainerParams} */ ({});
+    if (this.parentTerminal && this.parentTerminal.containerParams) {
+      Object.assign(containerParams, this.parentTerminal.containerParams);
+    }
+    // Maybe override parent values.
+    args.forEach((arg) => {
+      if (arg.startsWith('--vm_name=')) {
+        containerParams.vmName = arg.split('=', 2)[1];
+      } else if (arg.startsWith('--target_container=')) {
+        containerParams.containerName = arg.split('=', 2)[1];
+      }
+    });
+    this.containerParams = containerParams;
+    return containerParams;
+  }
+
+  /**
+   * @param {!string} title original title possibly as user@container:path
+   * @return {!string}
+   */
+  composeTitle(title) {
+    const containerParams = this.containerParams;
+    if (containerParams) {
+      let suffix =
+          (containerParams.containerName || containerParams.vmName || '');
+      suffix += ':~';
+      const pieces = title.split('@', 2);
+      if (pieces.length == 2 && suffix && pieces[1] != suffix) {
+        title = `${pieces[0]}@${suffix}`;
+      }
+    }
+    return title;
+  }
+
+  /**
    * @param {!Tab} tab The current tab info.
    */
   constructor(tab) {
@@ -58,6 +106,9 @@ export class TerminalActiveTracker {
 
     /** @public {?string} */
     this.terminalId_;
+
+    /** @public {?ContainerParams} */
+    this.containerParams;
 
     chrome.tabs.onActivated.addListener((e) => this.onTabActivated_(e));
     window.addEventListener('unload', () => this.onUnload_());
@@ -110,13 +161,12 @@ export class TerminalActiveTracker {
    */
   maybeUpdateWindowActiveTerminal() {
     if (this.terminalId_ && this.active_) {
-      window.localStorage.setItem(
-          this.key,
-          JSON.stringify({
-            tabId: this.tab.id,
-            terminalId: this.terminalId_,
-            title: document.title,
-          }));
+      window.localStorage.setItem(this.key, JSON.stringify({
+        tabId: this.tab.id,
+        terminalId: this.terminalId_,
+        title: document.title,
+        containerParams: this.containerParams,
+      }));
     }
   }
 

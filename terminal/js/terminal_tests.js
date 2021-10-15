@@ -60,14 +60,23 @@ it('opens-process-in-init', async function() {
 
 it('opens-process-in-init-with-parent-terminal', async function() {
   const tracker = await TerminalActiveTracker.get();
-  tracker.parentTerminal = {terminalId: 'terminalId-123', tabId: 1, title: 't'};
+  tracker.parentTerminal = {
+    terminalId: 'terminalId-123',
+    tabId: 1,
+    title: 't',
+    containerParams: {vmName: 'test-vm', containerName: 'test-container'},
+  };
 
   terminal.init(div);
   const [args] =
       await mockTerminalPrivateController.on('openVmshellProcess');
-  assert.lengthOf(args, 2);
+
+  assert.lengthOf(args, 4);
   assert.match(args[0], /^--startup_id=\d+$/);
   assert.equal(args[1], '--cwd=terminal_id:terminalId-123');
+  const containerParams = tracker.parentTerminal.containerParams;
+  assert.equal(args[2], `--vm_name=${containerParams.vmName}`);
+  assert.equal(args[3], `--target_container=${containerParams.containerName}`);
 });
 
 [true, false].map((value) => it(`set-a11y-in-init-to-${value}`, async () => {

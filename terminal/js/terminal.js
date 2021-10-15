@@ -253,9 +253,24 @@ terminal.Command.prototype.run = function() {
   } else {
     TerminalActiveTracker.get().then((tracker) => {
       const args = [...this.argv_.args];
-      if (tracker.parentTerminal &&
-          !args.some((arg) => arg.startsWith('--cwd='))) {
-        args.push(`--cwd=terminal_id:${tracker.parentTerminal.terminalId}`);
+      const containerParams = tracker.parseContainerParams(args);
+      if (tracker.parentTerminal) {
+        if (!args.some((arg) => arg.startsWith('--cwd='))) {
+          args.push(`--cwd=terminal_id:${tracker.parentTerminal.terminalId}`);
+        }
+        // When we have a parent terminal, we won't have any vmName or
+        // containerName already in the args.
+        if (containerParams.vmName) {
+          args.push(`--vm_name=${containerParams.vmName}`);
+        }
+        if (containerParams.containerName) {
+          args.push(`--target_container=${containerParams.containerName}`);
+        }
+      } else {
+        const newTitle = tracker.composeTitle(document.title);
+        if (newTitle != document.title) {
+          document.title = newTitle;
+        }
       }
       chrome.terminalPrivate.openVmshellProcess(args, (id) => {
         pidInit(id);
