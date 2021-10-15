@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8550ea7f_b20609f7",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-15T03:20:29Z",
+      "side": 1,
+      "message": "If you\u0027re talking about the dropdown menu that doesn\u0027t yet support different containers, you\u0027re probably right. We\u0027d need to change this code when that\u0027s implemented.",
+      "parentUuid": "e72f2d94_c4e8e6ca",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 9
+      },
+      "revId": "381dfb062bcd7fb530776b7c5e72aa5c45ab499f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63e012bb_55a39ee9",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 2
@@ -192,6 +216,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0100ba42_50d41d02",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-15T03:20:29Z",
+      "side": 1,
+      "message": "Agreed, but let\u0027s defer that implementation until later.",
+      "parentUuid": "ab202675_98073a51",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 46
+      },
+      "revId": "381dfb062bcd7fb530776b7c5e72aa5c45ab499f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44eed14f_0c822e6d",
         "filename": "terminal/js/terminal_active_tracker.js",
         "patchSetId": 2
@@ -203,6 +251,30 @@
       "writtenOn": "2021-10-12T05:31:16Z",
       "side": 1,
       "message": "also update terminal_active_tracker_test.js. Run the unittest by `./terminal/bin/load_tests`. You can also give a `--visible` argument, in which case, the unittest will start a web server locally (it will print the server address when you run the command). The web page makes it easier to filter the tests.\n\nYou should also run `./terminal/bin/lint`.",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "381dfb062bcd7fb530776b7c5e72aa5c45ab499f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7f8563c_82fd148b",
+        "filename": "terminal/js/terminal_active_tracker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-15T03:20:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44eed14f_0c822e6d",
       "range": {
         "startLine": 28,
         "startChar": 13,
@@ -274,6 +346,30 @@
       "side": 1,
       "message": "If you don\u0027t want to define another type, I am thinking it can just be `ActiveTerminalInfo`, but you will want to make title/vmName/containerName `?string` instead since they can be null now.",
       "parentUuid": "e52ede5d_0c7ca3a4",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 0
+      },
+      "revId": "381dfb062bcd7fb530776b7c5e72aa5c45ab499f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4853abf6_68f84800",
+        "filename": "terminal/js/terminal_active_tracker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-15T03:20:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "670bf6cd_848a2d04",
       "range": {
         "startLine": 83,
         "startChar": 0,
