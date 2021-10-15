@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a625821_d24494dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-15T00:39:32Z",
+      "side": 1,
+      "message": "+laurentt (Product Manager)\n\nLaurent, we\u0027ve recently added a new setting for hterm line-height-padding-size.  Do you think we should add this in the terminal settings page?  Should it be dropdown, or text field?",
+      "revId": "d4b104d8825ac2daa597e7fb1c7c449c38b10c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3231c5d_1d37ab2c",
