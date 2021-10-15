@@ -4,9 +4,25 @@
 
 /**
  * @typedef {{
+ *  vmName: ?string,
+ *  containerName: ?string,
+ * }}
+ */
+let ContainerParams;
+
+/**
+ * @typedef {{
+ *            terminalId: ?string,
+ *            containerParams: {?ContainerParams},
+ * }}
+ */
+let AuxInfo;
+
+/**
+ * @typedef {{
  *            tabId: number,
- *            terminalId: string,
- *            title: string,
+ *            title: ?string,
+ *            auxInfo: {?AuxInfo},
  * }}
  */
 let ActiveTerminalInfo;
@@ -56,19 +72,19 @@ export class TerminalActiveTracker {
     /** @public {boolean} */
     this.active_ = this.tab.active;
 
-    /** @public {?string} */
-    this.terminalId_;
+    /** @public {?AuxInfo} */
+    this.auxInfo_;
 
     chrome.tabs.onActivated.addListener((e) => this.onTabActivated_(e));
     window.addEventListener('unload', () => this.onUnload_());
   }
 
-  get terminalId() {
-    return this.terminalId_;
-  }
-
-  set terminalId(terminalId) {
-    this.terminalId_ = terminalId;
+  /**
+   * @param {!AuxInfo} update
+   */
+  updateAuxInfo(update) {
+    this.auxInfo_ = this.auxInfo_ || /** @type {AuxInfo} */ ({});
+    Object.assign(this.auxInfo_, update);
     this.maybeUpdateWindowActiveTerminal();
   }
 
@@ -109,14 +125,12 @@ export class TerminalActiveTracker {
    * active and the terminal id has been set.
    */
   maybeUpdateWindowActiveTerminal() {
-    if (this.terminalId_ && this.active_) {
-      window.localStorage.setItem(
-          this.key,
-          JSON.stringify({
-            tabId: this.tab.id,
-            terminalId: this.terminalId_,
-            title: document.title,
-          }));
+    if (this.active_ && this.auxInfo_) {
+      window.localStorage.setItem(this.key, JSON.stringify({
+        tabId: this.tab.id,
+        title: document.title,
+        auxInfo: this.auxInfo_,
+      }));
     }
   }
 

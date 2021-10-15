@@ -211,6 +211,42 @@ export function loadPowerlineWebFonts(document) {
 }
 
 /**
+ * @param {!Array<!string>} args Arguments passed in the URL
+ * @return {!ContainerParams}
+ */
+export function parseContainerParams(args) {
+  const containerParams = /** @type {!ContainerParams} */ ({});
+
+  // Maybe override parent values.
+  args.forEach((arg) => {
+    if (arg.startsWith('--vm_name=')) {
+      containerParams.vmName = arg.split('=', 2)[1];
+    } else if (arg.startsWith('--target_container=')) {
+      containerParams.containerName = arg.split('=', 2)[1];
+    }
+  });
+  return containerParams;
+}
+
+/**
+ * Create a title of the form user@container:~ or user@vm:~ where user comes
+ * from the existing title.
+ *
+ * @param {!ContainerParams} containerParams
+ * @param {!string} title original title possibly as user@container:path
+ * @return {!string}
+ */
+export function composeTitle(containerParams, title) {
+  let suffix = (containerParams.containerName || containerParams.vmName || '');
+  suffix += ':~';
+  const pieces = title.split('@', 2);
+  if (pieces.length == 2 && suffix && pieces[1] != suffix) {
+    title = `${pieces[0]}@${suffix}`;
+  }
+  return title;
+}
+
+/**
  * Set up a title handler, which sets a proper document title before the
  * terminal is ready, and caches title for other terminals to use.
  *
@@ -225,7 +261,9 @@ export async function setUpTitleHandler() {
   } else {
     const title = window.localStorage.getItem('cachedInitialTitle');
     if (title !== null) {
-      document.title = title;
+      const containerParams = parseContainerParams(
+          new URLSearchParams(document.location.search).getAll('args[]'));
+      document.title = composeTitle(containerParams, title);
     }
   }
 

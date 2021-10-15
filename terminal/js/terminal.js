@@ -2,9 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import {definePrefs, loadPowerlineWebFonts, loadWebFont, normalizeCSSFontFamily}
-    from './terminal_common.js';
 import {TerminalActiveTracker} from './terminal_active_tracker.js';
+import {definePrefs, loadPowerlineWebFonts, loadWebFont, normalizeCSSFontFamily, parseContainerParams} from './terminal_common.js';
 
 export const terminal = {};
 
@@ -253,13 +252,28 @@ terminal.Command.prototype.run = function() {
   } else {
     TerminalActiveTracker.get().then((tracker) => {
       const args = [...this.argv_.args];
-      if (tracker.parentTerminal &&
-          !args.some((arg) => arg.startsWith('--cwd='))) {
-        args.push(`--cwd=terminal_id:${tracker.parentTerminal.terminalId}`);
+      const containerParams = parseContainerParams(args);
+      if (tracker.parentTerminal) {
+        if (!args.some((arg) => arg.startsWith('--cwd='))) {
+          args.push(
+              `--cwd=terminal_id:${tracker.parentTerminal.auxInfo.terminalId}`);
+        }
+        // When we have a parent terminal, we won't have any vmName or
+        // containerName already in the args.
+        Object.assign(
+            containerParams, tracker.parentTerminal.auxInfo.containerParams);
+
+        if (containerParams.vmName) {
+          args.push(`--vm_name=${containerParams.vmName}`);
+        }
+        if (containerParams.containerName) {
+          args.push(`--target_container=${containerParams.containerName}`);
+        }
       }
+      tracker.updateAuxInfo({containerParams: containerParams});
       chrome.terminalPrivate.openVmshellProcess(args, (id) => {
         pidInit(id);
-        tracker.terminalId = id;
+        tracker.updateAuxInfo({terminalId: id});
       });
     });
   }
