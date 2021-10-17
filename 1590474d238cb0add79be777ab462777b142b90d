@@ -27,6 +27,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "daeacea9_c4d25530",
+        "filename": "nassh/js/nassh_preferences_editor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-17T00:10:55Z",
+      "side": 1,
+      "message": "closure typing finding legitimate bugs",
+      "parentUuid": "1f0330bd_319172bf",
+      "range": {
+        "startLine": 628,
+        "startChar": 37,
+        "endLine": 628,
+        "endChar": 37
+      },
+      "revId": "1590474d238cb0add79be777ab462777b142b90d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bd79f3e0_c3965ad1",
         "filename": "nassh/js/nassh_preferences_editor.js",
         "patchSetId": 1
