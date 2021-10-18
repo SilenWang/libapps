@@ -3536,4 +3536,55 @@ it('dcs-nop', function() {
   assert(terminal.vt.parseState_.isComplete());
 });
 
+/**
+ * Verify tmux DCS sequence works.
+ */
+it('dcs-tmux', function() {
+  const terminal = this.terminal;
+  const tmuxDcs = '\x1bP1000p';
+  const st = '\x1b\\';
+  const data = 'hello world\r\n';
+
+  const assertResetToDefaultFunction = () => {
+    const parseState = terminal.vt.parseState_;
+    assert.equal(parseState.func, parseState.defaultFunction);
+  };
+
+  // If the handler is not set, all content should be comsumed until ST.
+  this.terminal.interpret(tmuxDcs + data + st);
+  assert(terminal.vt.parseState_.isComplete());
+  assertResetToDefaultFunction();
+
+  let buffer = '';
+  terminal.tmuxHandler = {
+    onControlModeData: (data) => {
+      buffer += data;
+    },
+  };
+
+  // Tmux DCS start and then immediate ST.
+  this.terminal.interpret(tmuxDcs + st);
+  assert.equal(buffer, st);
+  assert(terminal.vt.parseState_.isComplete());
+  assertResetToDefaultFunction();
+  buffer = '';
+
+  // Tmux DCS start, some data, and then ST.
+  this.terminal.interpret(tmuxDcs + data + st);
+  assert.equal(buffer, data + st);
+  assert(terminal.vt.parseState_.isComplete());
+  assertResetToDefaultFunction();
+  buffer = '';
+
+  // Splitting ST.
+  this.terminal.interpret(tmuxDcs + data + st[0]);
+  assert.equal(buffer, data + st[0]);
+  this.terminal.interpret(st[1]);
+  assert.equal(buffer, data + st);
+  assert(terminal.vt.parseState_.isComplete());
+  assertResetToDefaultFunction();
+  buffer = '';
+
+});
+
 });
