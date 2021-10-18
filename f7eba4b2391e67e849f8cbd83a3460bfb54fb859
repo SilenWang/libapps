@@ -89,6 +89,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a007f68_f5e2d0c0",
+        "filename": "terminal/js/terminal_active_tracker.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-18T08:56:47Z",
+      "side": 1,
+      "message": "Also, instead of `?string`, you might want to use `(string|undefined)` instead (same for the other properties). The former will require the property to be either set to a string or null. The latter will allow the property to be missing.\n\nI see that on line 86, you write\n`this.auxInfo_ \u003d this.auxInfo_ || /** @type {AuxInfo} */ ({});`\nBut if you use the `(...|undefined)` annotation, I think you will not need to do type cast.",
+      "range": {
+        "startLine": 15,
+        "startChar": 26,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "f7eba4b2391e67e849f8cbd83a3460bfb54fb859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0fb2481_dc48f517",
         "filename": "terminal/js/terminal_active_tracker.js",
         "patchSetId": 8
