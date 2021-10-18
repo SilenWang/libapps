@@ -22,6 +22,40 @@
       },
       "revId": "4a6ca9b7f0a2890d217d8dc4156933790a308300",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4714fa03_f8e9f4f9",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-18T10:12:16Z",
+      "side": 1,
+      "message": "doesn\u0027t the tmux stream have more structure ?  should we be breaking it down further instead of sending the stream through unmodified and forcing all callers to parse \u0026 validate it ?",
+      "revId": "4a6ca9b7f0a2890d217d8dc4156933790a308300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f7225fa_e0b9bdca",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1853,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-18T10:12:16Z",
+      "side": 1,
+      "message": "let\u0027s pull this out into a sep CL.  you\u0027ll need to update ControlSequences.md accordingly and document its standards origin.\n\nwe already support setting titles via OSC-0 \u0026 OSC-2 ...",
+      "revId": "4a6ca9b7f0a2890d217d8dc4156933790a308300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
