@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea0bdf7d_00883bfb",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-18T04:53:09Z",
+      "side": 1,
+      "message": "consider adding a todo comment",
+      "parentUuid": "8550ea7f_b20609f7",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 9
+      },
+      "revId": "381dfb062bcd7fb530776b7c5e72aa5c45ab499f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63e012bb_55a39ee9",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 2
@@ -181,6 +205,30 @@
       "side": 1,
       "message": "Thanks! I removed it. js is weird",
       "parentUuid": "ad139347_ad113611",
+      "range": {
+        "startLine": 269,
+        "startChar": 52,
+        "endLine": 269,
+        "endChar": 63
+      },
+      "revId": "381dfb062bcd7fb530776b7c5e72aa5c45ab499f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "662604e5_72dccfee",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-18T04:53:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90eea631_cb198979",
       "range": {
         "startLine": 269,
         "startChar": 52,
