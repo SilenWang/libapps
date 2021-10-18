@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257acd83_21c56aa8",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-18T09:01:02Z",
+      "side": 1,
+      "message": "fyi, I have thought about letting hterm.vt to parse the tmux data into lines, and then pass the lines to the handler. But this might conflict with something I want to do in the future.",
+      "range": {
+        "startLine": 211,
+        "startChar": 7,
+        "endLine": 211,
+        "endChar": 24
+      },
+      "revId": "4a6ca9b7f0a2890d217d8dc4156933790a308300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
