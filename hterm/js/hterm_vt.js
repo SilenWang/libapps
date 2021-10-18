@@ -802,6 +802,50 @@ hterm.VT.prototype.parseDCS_ = function(parseState) {
   parseState.advance(1);
 };
 
+
+/**
+ * Parse tmux content, which is ended by ST. All data including the ST will be
+ * passed to the handler immedately.
+ *
+ * @param {!hterm.VT.ParseState} parseState
+ */
+hterm.VT.prototype.parseTmuxContent_ = function(parseState) {
+  const onData = (data) => {
+    const handler = this.terminal.tmuxHandler?.onData;
+    if (handler) {
+      handler(data);
+    }
+  };
+
+  const onFinished = () => {
+    parseState.resetArguments();
+    parseState.resetParseFunction();
+  };
+
+  const buf = parseState.peekRemainingBuf();
+
+  // `parseState.args[0]` is true iff the last processed character is `\x1b`.
+  if (parseState.args[0] && buf[0] === '\\') {
+    onData(buf[0]);
+    parseState.consumeChar();
+    onFinished();
+    return;
+  }
+
+  const index = buf.indexOf('\x1b\\');
+  if (index !== -1) {
+    const endIndex = index + 2;
+    onData(buf.slice(0, endIndex));
+    parseState.advance(endIndex);
+    onFinished();
+    return;
+  }
+
+  onData(buf);
+  parseState.resetBuf();
+  parseState.args[0] = buf.slice(-1) === '\x1b';
+};
+
 /**
  * Skip over the string until the next String Terminator (ST, 'ESC \') or
  * Bell (BEL, '\x07').
@@ -1806,6 +1850,37 @@ hterm.VT.ESC['c'] = function() {
 };
 
 /**
+ * Set window name. This is used by tmux (maybe also screen). See the "NAMES AND
+ * TITLES" section in `man tmux`.
+ *
+ * @this {!hterm.VT}
+ * @param {!hterm.VT.ParseState} parseState The current parse state.
+ */
+hterm.VT.ESC['k'] = function(parseState) {
+  function parse(parseState) {
+    if (!this.parseUntilStringTerminator_(parseState)) {
+      // The string sequence was too long.
+      return;
+    }
+
+    if (parseState.func === parse) {
+      // We're not done parsing the string yet.
+      return;
+    }
+
+    const handler = this.terminal.tmuxHandler?.onSetWindowName;
+    if (handler) {
+      handler(parseState.args[0]);
+    }
+    parseState.resetArguments();
+  }
+
+  parseState.resetArguments();
+  parseState.func = parse;
+};
+
+
+/**
  * Memory lock/unlock.
  *
  * Will not implement.
@@ -1866,6 +1941,20 @@ hterm.VT.ESC['}'] = function() {
  */
 hterm.VT.ESC['~'] = function() {
   this.GR = 'G1';
+};
+
+/**
+ * Tmux control mode if the args === ['1000'].
+ *
+ * @this {!hterm.VT}
+ * @param {!hterm.VT.ParseState} parseState The current parse state.
+ */
+hterm.VT.DCS['p'] = function(parseState) {
+  const args = parseState.args;
+  if (args.length === 1 && args[0] === '1000') {
+    parseState.resetArguments();
+    parseState.func = this.parseTmuxContent_;
+  }
 };
 
 /**

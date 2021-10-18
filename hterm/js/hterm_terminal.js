@@ -196,6 +196,8 @@ hterm.Terminal = function({profileId} = {}) {
 
   /** @const */
   this.findBar = new hterm.FindBar(this);
+
+  this.tmuxHandler = null;
 };
 
 /**
