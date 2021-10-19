@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f602aca6_ccdd3e1c",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-19T01:30:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "257acd83_21c56aa8",
+      "range": {
+        "startLine": 211,
+        "startChar": 7,
+        "endLine": 211,
+        "endChar": 24
+      },
+      "revId": "4a6ca9b7f0a2890d217d8dc4156933790a308300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4714fa03_f8e9f4f9",
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc0c7d60_14fa9902",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-19T01:30:32Z",
+      "side": 1,
+      "message": "It does. But people can use our tmux.Controller class [1], which is written with reusability in mind (it does not have any knowledge of hterm or the terminal app).\n\nThe other reason is that I want to enable the Terminal app to bypass hterm for tmux data. Since hterm does not buffer tmux data, Terminal can receive the data, send a fake ST to get hterm out of the DCS sequence. Terminal can then hook up tmux.Controller directly with the terminalPrivate API. And Terminal can then interact with the user using hterm: for example, terminal can display a list of menu in hterm for the user to choose from (this is what item2 does). This would not be possible if hterm is still handling the DCS sequence.\n\n\n[1] https://osscs.corp.google.com/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/terminal/js/tmux.js;l\u003d143?q\u003dtmux.js",
+      "parentUuid": "4714fa03_f8e9f4f9",
+      "revId": "4a6ca9b7f0a2890d217d8dc4156933790a308300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f7225fa_e0b9bdca",
         "filename": "hterm/js/hterm_vt.js",
         "patchSetId": 3
@@ -54,6 +96,24 @@
       "writtenOn": "2021-10-18T10:12:16Z",
       "side": 1,
       "message": "let\u0027s pull this out into a sep CL.  you\u0027ll need to update ControlSequences.md accordingly and document its standards origin.\n\nwe already support setting titles via OSC-0 \u0026 OSC-2 ...",
+      "revId": "4a6ca9b7f0a2890d217d8dc4156933790a308300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "564ac1c7_89786c87",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1853,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-19T01:30:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f7225fa_e0b9bdca",
       "revId": "4a6ca9b7f0a2890d217d8dc4156933790a308300",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
