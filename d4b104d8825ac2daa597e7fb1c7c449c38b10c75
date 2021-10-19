@@ -222,6 +222,30 @@
       },
       "revId": "d4b104d8825ac2daa597e7fb1c7c449c38b10c75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da4f19cc_7409e409",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-10-19T05:35:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2f0d60ea_dafdc6dd",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 43
+      },
+      "revId": "d4b104d8825ac2daa597e7fb1c7c449c38b10c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
