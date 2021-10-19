@@ -196,6 +196,21 @@ hterm.Terminal = function({profileId} = {}) {
 
   /** @const */
   this.findBar = new hterm.FindBar(this);
+
+  /**
+   * Users should override this if they want to handle tmux sequences.
+   *
+   * Terminal recognizes tmux control mode DCS sequence. It calls
+   * onControlModeData() immedately whenever data is available. The ending
+   * sequence ST ('\x1b\\') is also sent to the handler so that it knows that
+   * the DCS sequence is ending. Note that it is possible that ST is splitted
+   * into two calls.
+   *
+   * @type {{
+   *   onControlModeData: (function(string)|undefined),
+   * }}
+   */
+  this.tmuxHandlers = {};
 };
 
 /**
