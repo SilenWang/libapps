@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9fca9cf_45f47d60",
+        "filename": "nassh/html/nassh.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-19T06:59:31Z",
+      "side": 1,
+      "message": "use a single comment block rather than 3.  we can use the same style as everywhere else in the codebase.",
+      "revId": "4c2f3229865994c67ec7ca0f6f9863664b165f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3d78d50_94cfc8d5",
+        "filename": "nassh/html/nassh.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-19T06:59:31Z",
+      "side": 1,
+      "message": "using i18n feels weird for color values when it\u0027s not a translated value and won\u0027t deviate based on locale.  is this just to hijack an existing pipeline ?",
+      "revId": "4c2f3229865994c67ec7ca0f6f9863664b165f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
