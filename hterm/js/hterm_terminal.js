@@ -207,6 +207,7 @@ hterm.Terminal = function({profileId} = {}) {
    * into two calls.
    *
    * @type {{
+   *   onSetWindowName: (function(string)|undefined),
    *   onControlModeData: (function(string)|undefined),
    * }}
    */
