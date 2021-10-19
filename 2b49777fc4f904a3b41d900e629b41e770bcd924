@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b83ccc_dbf81303",
+        "filename": "hterm/doc/ControlSequences.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-19T07:07:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83c056df_f9ab6ec1",
+      "range": {
+        "startLine": 329,
+        "startChar": 40,
+        "endLine": 329,
+        "endChar": 49
+      },
+      "revId": "2b49777fc4f904a3b41d900e629b41e770bcd924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3c74fd6_53572196",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-10-19T06:35:59Z",
       "side": 1,
       "message": "we haven\u0027t been documenting API integrations in here as the audience is more users \u0026 terminal devs, not integrators",
+      "revId": "2b49777fc4f904a3b41d900e629b41e770bcd924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c34723_c754b3c2",
+        "filename": "hterm/doc/ControlSequences.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-19T07:07:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3c74fd6_53572196",
       "revId": "2b49777fc4f904a3b41d900e629b41e770bcd924",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe7c82c7_04dbb314",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-19T07:07:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fef6375e_e975aa2a",
+      "revId": "2b49777fc4f904a3b41d900e629b41e770bcd924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3630784b_3919997b",
@@ -88,6 +148,24 @@
       "writtenOn": "2021-10-19T06:35:59Z",
       "side": 1,
       "message": "only one blank line",
+      "revId": "2b49777fc4f904a3b41d900e629b41e770bcd924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f377eb1c_9fefb41a",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-19T07:07:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3630784b_3919997b",
       "revId": "2b49777fc4f904a3b41d900e629b41e770bcd924",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
