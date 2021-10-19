@@ -52,6 +52,24 @@
       "parentUuid": "69fb9c71_6f508b9c",
       "revId": "398a4e9ed76e31815886655e5cf48f9770962e46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "957c05b6_d6d6d36c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-19T06:56:11Z",
+      "side": 1,
+      "message": "i found Chrome behavior to be inconsistent across versions, between app \u0026 ext, and between OS\u0027s.  iirc, i wrote that when working mostly on Linux, not CrOS, and the app, not ext.  so i would believe that things have changed, perhaps by accident.\n\nideally the window wouldn\u0027t be painted or displayed at all until we\u0027ve seeded content, but i don\u0027t think we have control over that.  so the best we can do is get it in asap.\n\nin this case, deferring a CSS update to JS execution which itself is going to be using async code seems like we leave a small time slice to flashing.  also, aren\u0027t you seeing a flicker now ?  or is that due to some other interaction ?",
+      "parentUuid": "69fb9c71_6f508b9c",
+      "revId": "398a4e9ed76e31815886655e5cf48f9770962e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
