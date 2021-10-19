@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d07336bd_39c5094a",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-10-19T03:46:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3231c5d_1d37ab2c",
+      "revId": "d4b104d8825ac2daa597e7fb1c7c449c38b10c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "946e4729_ac2c671b",
@@ -172,6 +190,30 @@
       "side": 1,
       "message": "agree that drop downs for infinite numerical values looks wrong\n\npeople presenting/projecting screens often want very large values for example",
       "parentUuid": "4de56ea0_16036ef5",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 43
+      },
+      "revId": "d4b104d8825ac2daa597e7fb1c7c449c38b10c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f0d60ea_dafdc6dd",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-10-19T03:46:15Z",
+      "side": 1,
+      "message": "Added TODO.",
+      "parentUuid": "40e555b4_5eedcba4",
       "range": {
         "startLine": 274,
         "startChar": 0,
