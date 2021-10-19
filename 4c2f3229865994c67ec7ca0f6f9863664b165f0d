@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3520f638_e40d95a6",
+        "filename": "nassh/html/nassh.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-19T07:17:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9fca9cf_45f47d60",
+      "revId": "4c2f3229865994c67ec7ca0f6f9863664b165f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3d78d50_94cfc8d5",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-10-19T06:59:31Z",
       "side": 1,
       "message": "using i18n feels weird for color values when it\u0027s not a translated value and won\u0027t deviate based on locale.  is this just to hijack an existing pipeline ?",
+      "revId": "4c2f3229865994c67ec7ca0f6f9863664b165f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d545aad9_dba32efb",
+        "filename": "nassh/html/nassh.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-19T07:17:38Z",
+      "side": 1,
+      "message": "Yes, this hacks the URLDataSource::GetReplacements() functionality.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:content/public/browser/url_data_source.h;l\u003d138;drc\u003d984c3018ecb2ff818e900fdb7c743fc00caf7efe\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:chrome/browser/ash/web_applications/terminal_source.cc;l\u003d126-130;drc\u003d9c50c11e26fc329ba016f1b5a874140ce75302b3",
+      "parentUuid": "d3d78d50_94cfc8d5",
       "revId": "4c2f3229865994c67ec7ca0f6f9863664b165f0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

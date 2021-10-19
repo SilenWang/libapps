@@ -70,6 +70,24 @@
       "parentUuid": "69fb9c71_6f508b9c",
       "revId": "398a4e9ed76e31815886655e5cf48f9770962e46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38820fb9_c80158f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-19T07:17:38Z",
+      "side": 1,
+      "message": "I wasn\u0027t seeing flicker when I ran the extension on my P920 (very fast machine).  I did see the flicker once I got on a slower device.",
+      "parentUuid": "957c05b6_d6d6d36c",
+      "revId": "398a4e9ed76e31815886655e5cf48f9770962e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
