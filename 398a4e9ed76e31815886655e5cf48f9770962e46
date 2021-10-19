@@ -16,6 +16,24 @@
       "message": "i set this to black to help with the color flashing, so this doesn\u0027t seem to be entirely accurate\nhttps://crrev.com/c/633784",
       "revId": "398a4e9ed76e31815886655e5cf48f9770962e46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69fb9c71_6f508b9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-19T06:32:42Z",
+      "side": 1,
+      "message": "I guessed that there would be a flash of white, but I couldn\u0027t repro.\n\nOne idea I have is to do:\n\n        background-color: black;\n        background-color: $i18n{themeColor};\n\n\nThis should cause extension to use black, and cause terminal-ssh to use $i18n{themeColor}\n\nI tested this for both and it works fine.  But extension also worked fine for me to use the code in this CL.  Let me try a bit more to repro the white flashing to make sure I\u0027m not regressing.",
+      "parentUuid": "142b529f_6a1e97c1",
+      "revId": "398a4e9ed76e31815886655e5cf48f9770962e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
