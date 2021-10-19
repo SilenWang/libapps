@@ -34,6 +34,24 @@
       "parentUuid": "142b529f_6a1e97c1",
       "revId": "398a4e9ed76e31815886655e5cf48f9770962e46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd402ba2_28b18e83",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-19T06:52:54Z",
+      "side": 1,
+      "message": "I used a slower device, and I could see the white flash.  It was quite a long display as the window loads.\n\nThis change leave extension unchanged, and fixes terminal flicker.",
+      "parentUuid": "69fb9c71_6f508b9c",
+      "revId": "398a4e9ed76e31815886655e5cf48f9770962e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
