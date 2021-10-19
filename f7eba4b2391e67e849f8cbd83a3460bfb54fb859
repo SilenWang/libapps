@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14b42eb1_e908bce4",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-19T04:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b79abb54_1d6ccafe",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 131
+      },
+      "revId": "f7eba4b2391e67e849f8cbd83a3460bfb54fb859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d073c665_648a534a",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-18T04:53:09Z",
       "side": 1,
       "message": "parentTerminal can have an empty terminalId, we should check it before setting the it",
+      "range": {
+        "startLine": 257,
+        "startChar": 56,
+        "endLine": 257,
+        "endChar": 57
+      },
+      "revId": "f7eba4b2391e67e849f8cbd83a3460bfb54fb859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac7f1fc4_4055e372",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-19T04:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d073c665_648a534a",
       "range": {
         "startLine": 257,
         "startChar": 56,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20135f50_69080617",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-19T04:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc85ea19_4130dc68",
+      "range": {
+        "startLine": 261,
+        "startChar": 9,
+        "endLine": 262,
+        "endChar": 45
+      },
+      "revId": "f7eba4b2391e67e849f8cbd83a3460bfb54fb859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a007f68_f5e2d0c0",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-10-18T08:56:47Z",
       "side": 1,
       "message": "Also, instead of `?string`, you might want to use `(string|undefined)` instead (same for the other properties). The former will require the property to be either set to a string or null. The latter will allow the property to be missing.\n\nI see that on line 86, you write\n`this.auxInfo_ \u003d this.auxInfo_ || /** @type {AuxInfo} */ ({});`\nBut if you use the `(...|undefined)` annotation, I think you will not need to do type cast.",
+      "range": {
+        "startLine": 15,
+        "startChar": 26,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "f7eba4b2391e67e849f8cbd83a3460bfb54fb859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d025b0a3_a4f0e592",
+        "filename": "terminal/js/terminal_active_tracker.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-19T04:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a007f68_f5e2d0c0",
       "range": {
         "startLine": 15,
         "startChar": 26,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab47d71_3608017f",
+        "filename": "terminal/js/terminal_active_tracker.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-19T04:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0fb2481_dc48f517",
+      "range": {
+        "startLine": 16,
+        "startChar": 31,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "f7eba4b2391e67e849f8cbd83a3460bfb54fb859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d269db3_b1532ff8",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-10-18T04:53:09Z",
       "side": 1,
       "message": "Aux stands for auxiliary?",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 7
+      },
+      "revId": "f7eba4b2391e67e849f8cbd83a3460bfb54fb859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9179100b_52f86fef",
+        "filename": "terminal/js/terminal_active_tracker.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-19T04:52:50Z",
+      "side": 1,
+      "message": "Yes. That\u0027s standard for a lot of tech things in English. (Aux input on old stereo systems is the best known)",
+      "parentUuid": "7d269db3_b1532ff8",
       "range": {
         "startLine": 19,
         "startChar": 4,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d47ce93e_f5b9d3d1",
+        "filename": "terminal/js/terminal_active_tracker.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-19T04:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4472e07_d845e069",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "f7eba4b2391e67e849f8cbd83a3460bfb54fb859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "803f6203_f19a65c0",
@@ -192,6 +360,30 @@
       "writtenOn": "2021-10-18T04:53:09Z",
       "side": 1,
       "message": "same bracket issue. Also, I think this should be a mandatory field?",
+      "range": {
+        "startLine": 25,
+        "startChar": 23,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "f7eba4b2391e67e849f8cbd83a3460bfb54fb859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73abc81a_aa3ecd75",
+        "filename": "terminal/js/terminal_active_tracker.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-19T04:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "803f6203_f19a65c0",
       "range": {
         "startLine": 25,
         "startChar": 23,
@@ -225,6 +417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5aed047_1c9f3da3",
+        "filename": "terminal/js/terminal_active_tracker.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-19T04:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45c5c5b6_630c8fbc",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 18
+      },
+      "revId": "f7eba4b2391e67e849f8cbd83a3460bfb54fb859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "115d9b9d_ecba6734",
@@ -238,6 +454,30 @@
       "writtenOn": "2021-10-18T04:53:09Z",
       "side": 1,
       "message": "stale comment?",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 34
+      },
+      "revId": "f7eba4b2391e67e849f8cbd83a3460bfb54fb859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d7e693_aaa52abb",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-19T04:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "115d9b9d_ecba6734",
       "range": {
         "startLine": 220,
         "startChar": 0,
@@ -271,6 +511,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b294a6_1f16a6e5",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-19T04:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebc5e2f5_1341ed80",
+      "range": {
+        "startLine": 243,
+        "startChar": 25,
+        "endLine": 243,
+        "endChar": 34
+      },
+      "revId": "f7eba4b2391e67e849f8cbd83a3460bfb54fb859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "145c09b9_1c9e03bc",
@@ -284,6 +548,30 @@
       "writtenOn": "2021-10-18T04:53:09Z",
       "side": 1,
       "message": "I thought you are going to do per vm/container caching? And only do something special when the vm/container does not have the cache? For the latter situation, I will still advise against trying to guess the username etc. from existing cached titles: 1) vm/container can have different username 2) it is not reliable to guess username etc. from title (e.g. running vim in zsh will give you `vim` as the title.",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 5
+      },
+      "revId": "f7eba4b2391e67e849f8cbd83a3460bfb54fb859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ab4ef13_3891218c",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-19T04:52:50Z",
+      "side": 1,
+      "message": "For now this works well enough.",
+      "parentUuid": "145c09b9_1c9e03bc",
       "range": {
         "startLine": 262,
         "startChar": 0,
