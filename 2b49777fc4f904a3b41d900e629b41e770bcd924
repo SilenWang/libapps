@@ -16,6 +16,80 @@
       "message": "how do I check the rendering of the md file?",
       "revId": "2b49777fc4f904a3b41d900e629b41e770bcd924",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83c056df_f9ab6ec1",
+        "filename": "hterm/doc/ControlSequences.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-19T06:35:59Z",
+      "side": 1,
+      "message": "\"See the tmux manual\"",
+      "range": {
+        "startLine": 329,
+        "startChar": 40,
+        "endLine": 329,
+        "endChar": 49
+      },
+      "revId": "2b49777fc4f904a3b41d900e629b41e770bcd924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3c74fd6_53572196",
+        "filename": "hterm/doc/ControlSequences.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-19T06:35:59Z",
+      "side": 1,
+      "message": "we haven\u0027t been documenting API integrations in here as the audience is more users \u0026 terminal devs, not integrators",
+      "revId": "2b49777fc4f904a3b41d900e629b41e770bcd924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef6375e_e975aa2a",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-19T06:35:59Z",
+      "side": 1,
+      "message": "i don\u0027t think this needs to be tightly associated with tmux.  add a new \"setWindowName\" callback to hterm.Terminal that mirrors the existing \"setWindowTitle\", then Terminal can override that API.\n\nas for what setWindowName does by default, i guess nothing for now",
+      "revId": "2b49777fc4f904a3b41d900e629b41e770bcd924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3630784b_3919997b",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-19T06:35:59Z",
+      "side": 1,
+      "message": "only one blank line",
+      "revId": "2b49777fc4f904a3b41d900e629b41e770bcd924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
