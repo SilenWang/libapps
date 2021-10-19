@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "142b529f_6a1e97c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-19T06:09:35Z",
+      "side": 1,
+      "message": "i set this to black to help with the color flashing, so this doesn\u0027t seem to be entirely accurate\nhttps://crrev.com/c/633784",
+      "revId": "398a4e9ed76e31815886655e5cf48f9770962e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
