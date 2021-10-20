@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b257d819_92e74806",
+        "filename": "terminal/js/terminal_active_tracker.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-20T06:32:44Z",
+      "side": 1,
+      "message": "nit: I think you want (string|undefined) for both, and (ContainerId|undefined) for `TerminalInfo.containerId`.",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 8,
+        "endChar": 27
+      },
+      "revId": "2626611b092d79cee7cb276370c63f98b1109e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "590415e2_37cd6cc0",
         "filename": "terminal/js/terminal_tests.js",
         "patchSetId": 12
