@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec8b3e05_8b28bf68",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-20T02:59:31Z",
+      "side": 1,
+      "message": "Let me know what you think about this. I do feel that the \"Terminal sending ST to get hterm out of the DCS sequence\" part is a bit hacky, but I am not sure if there is a better solution to this if we want to continue using the hterm.Terminal instance to interact with the user.\n\nIf you don\u0027t want me to put this code in hterm, I can let terminal to override hterm.VT.DCS[\u0027P\u0027] by itself. This would not affect other DCS parsers.",
+      "parentUuid": "cc0c7d60_14fa9902",
+      "revId": "4a6ca9b7f0a2890d217d8dc4156933790a308300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f7225fa_e0b9bdca",
         "filename": "hterm/js/hterm_vt.js",
         "patchSetId": 3
