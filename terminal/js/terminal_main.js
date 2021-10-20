@@ -8,7 +8,7 @@
 
 import {terminal} from './terminal.js';
 import {TerminalActiveTracker} from './terminal_active_tracker.js';
-import {setUpTitleHandler} from './terminal_common.js';
+import {parseContainerId, setUpTitleHandler} from './terminal_common.js';
 
 // Set fixed 'crosh' title, or dynamically set title for terminal.
 // This must be called before we initialize the terminal to ensure capturing the
@@ -16,7 +16,8 @@ import {setUpTitleHandler} from './terminal_common.js';
 if (terminal.isCrosh()) {
   document.title = 'crosh';
 } else {
-  setUpTitleHandler();
+  const args = new URLSearchParams(document.location.search).getAll('args[]');
+  setUpTitleHandler(parseContainerId(args));
 }
 
 window.addEventListener('DOMContentLoaded', () => {

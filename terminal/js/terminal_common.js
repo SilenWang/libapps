@@ -211,20 +211,57 @@ export function loadPowerlineWebFonts(document) {
 }
 
 /**
+ * @param {!Array<!string>} args Arguments passed in the URL
+ * @return {!ContainerId}
+ */
+export function parseContainerId(args) {
+  const containerId = /** @type {!ContainerId} */ ({});
+  args.forEach((arg) => {
+    if (arg.startsWith('--vm_name=')) {
+      containerId.vmName = arg.split('=', 2)[1];
+    } else if (arg.startsWith('--target_container=')) {
+      containerId.containerName = arg.split('=', 2)[1];
+    }
+  });
+  return containerId;
+}
+
+/**
+ * Create a title of the form <>@container:~ or <>@vm:~.
+ *
+ * @param {!ContainerId} containerId
+ * @return {!string}
+ */
+export function composeTitle(containerId) {
+  let suffix = (containerId.containerName || containerId.vmName || '');
+  suffix += ':~';
+  return '<>@' + suffix;
+}
+
+/**
  * Set up a title handler, which sets a proper document title before the
  * terminal is ready, and caches title for other terminals to use.
  *
+ * @param {!ContainerId} containerId parsed from URL.
  * @return {!Promise<function()>} return a function to stop the handler. This is
  *     mainly for testing.
  */
-export async function setUpTitleHandler() {
+export async function setUpTitleHandler(containerId) {
   const tracker = await TerminalActiveTracker.get();
+  const isNonEmptyContainerId = Object.keys(containerId).length > 0;
+  let key = 'cachedInitialTitle';
+  if (isNonEmptyContainerId) {
+    key += '-' + JSON.stringify(containerId);
+  }
 
   if (tracker.parentTerminal) {
     document.title = tracker.parentTerminal.title;
   } else {
-    const title = window.localStorage.getItem('cachedInitialTitle');
-    if (title !== null) {
+    const title = window.localStorage.getItem(key);
+    if (title === null && isNonEmptyContainerId) {
+      title = composeTitle(containerId);
+    }
+    if (title !== null){
       document.title = title;
     }
   }
@@ -232,8 +269,7 @@ export async function setUpTitleHandler() {
   let isFirstTitle = true;
   const observer = new MutationObserver(function(mutations, observer) {
     if (isFirstTitle && !tracker.parentTerminal) {
-      window.localStorage.setItem('cachedInitialTitle',
-          mutations[0].target.textContent);
+      window.localStorage.setItem(key, mutations[0].target.textContent);
     }
     isFirstTitle = false;
     tracker.maybeUpdateWindowActiveTerminal();
