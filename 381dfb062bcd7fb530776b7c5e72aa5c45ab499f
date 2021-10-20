@@ -310,6 +310,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6761cab2_45060f49",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-20T00:51:41Z",
+      "side": 1,
+      "message": "Resvolving",
+      "parentUuid": "0100ba42_50d41d02",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 46
+      },
+      "revId": "381dfb062bcd7fb530776b7c5e72aa5c45ab499f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44eed14f_0c822e6d",
