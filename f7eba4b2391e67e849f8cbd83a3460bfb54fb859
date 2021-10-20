@@ -324,6 +324,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c673659a_bfe0bc2b",
+        "filename": "terminal/js/terminal_active_tracker.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1210615
+      },
+      "writtenOn": "2021-10-20T04:06:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4d1262e_84f0f280",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 7
+      },
+      "revId": "f7eba4b2391e67e849f8cbd83a3460bfb54fb859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4472e07_d845e069",
