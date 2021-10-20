@@ -2,9 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import {definePrefs, loadPowerlineWebFonts, loadWebFont, normalizeCSSFontFamily}
-    from './terminal_common.js';
 import {TerminalActiveTracker} from './terminal_active_tracker.js';
+import {definePrefs, loadPowerlineWebFonts, loadWebFont, normalizeCSSFontFamily,
+    parseContainerId} from './terminal_common.js';
 
 export const terminal = {};
 
@@ -253,13 +253,32 @@ terminal.Command.prototype.run = function() {
   } else {
     TerminalActiveTracker.get().then((tracker) => {
       const args = [...this.argv_.args];
-      if (tracker.parentTerminal &&
-          !args.some((arg) => arg.startsWith('--cwd='))) {
-        args.push(`--cwd=terminal_id:${tracker.parentTerminal.terminalId}`);
+      const containerId = parseContainerId(args);
+      if (tracker.parentTerminal && tracker.parentTerminal.auxInfo) {
+        const auxInfo = tracker.parentTerminal.auxInfo;
+        if (!args.some((arg) => arg.startsWith('--cwd=')) &&
+            auxInfo.terminalId) {
+          // This may not be desired with the drop-down scenario in the comment
+          // below. For now, we don't check further.
+          args.push(`--cwd=terminal_id:${auxInfo.terminalId}`);
+        }
+        // When we have a parent terminal, we won't have any vmName or
+        // containerName already in the args. Revisit this assumption if we
+        // implement a drop down menu to select a different vm/container from
+        // the active tab.
+        Object.assign(containerId, auxInfo.containerId);
+
+        if (containerId.vmName) {
+          args.push(`--vm_name=${containerId.vmName}`);
+        }
+        if (containerId.containerName) {
+          args.push(`--target_container=${containerId.containerName}`);
+        }
       }
+      tracker.updateAuxInfo({containerId: containerId});
       chrome.terminalPrivate.openVmshellProcess(args, (id) => {
         pidInit(id);
-        tracker.terminalId = id;
+        tracker.updateAuxInfo({terminalId: id});
       });
     });
   }
