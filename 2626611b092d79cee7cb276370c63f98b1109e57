@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "590415e2_37cd6cc0",
+        "filename": "terminal/js/terminal_tests.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-20T05:26:45Z",
+      "side": 1,
+      "message": "Use hardcoded values to avoid the possibility that you are validating against buggy code.\n\nE.g.\n\n  assert.equal(args[1], \u0027--cwd\u003dterminal_id:terminalId-123\u0027);\n  assert.equal(args[2], \u0027--vm_name\u003dtest-vm\u0027);\n  assert.equal(args[3], \u0027--target_container\u003dtest-container\u0027);",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 75
+      },
+      "revId": "2626611b092d79cee7cb276370c63f98b1109e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
