@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88c9c8c4_dacbc4fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-20T01:30:35Z",
+      "side": 1,
+      "message": "Do you already have a bug for the multi-container work?  If not, create one at least for the CLs relating to terminal since there will be a number of related CLs.",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "5204acdcca4e5716932c04d5cb41d736c19afb23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "537f2161_6a9c9ab9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-20T01:30:35Z",
+      "side": 1,
+      "message": "I\u0027ve added a few extra comments.",
+      "revId": "5204acdcca4e5716932c04d5cb41d736c19afb23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fabfb798_8d661249",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-20T01:30:35Z",
+      "side": 1,
+      "message": "Add a test for this in terminal_tests.js.\n\nSee https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/terminal/js/terminal_tests.js;l\u003d61-71;drc\u003dde4a47a7649b96ed54668a65f6d0daa7a779fc4a as an example.",
+      "revId": "5204acdcca4e5716932c04d5cb41d736c19afb23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36b9da4c_4bfdd749",
+        "filename": "terminal/js/terminal_active_tracker.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-20T01:30:35Z",
+      "side": 1,
+      "message": "Name this ContainerId to match https://source.chromium.org/chromium/chromium/src/+/main:chrome/browser/ash/crostini/crostini_util.h;l\u003d75;drc\u003da69288c19930b6a7fc77cda1a65ad5cd77959c07",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "5204acdcca4e5716932c04d5cb41d736c19afb23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9efa335a_0a7ca21f",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-20T01:30:35Z",
+      "side": 1,
+      "message": "We shouldn\u0027t parse the prompt since we can\u0027t make assumptions about what users will have.  Doing per-container caching is simpler and more reliable.  It would be good to make that a separate CL with tests in terminal_common_tests.js",
+      "revId": "5204acdcca4e5716932c04d5cb41d736c19afb23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
