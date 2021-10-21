@@ -33,6 +33,24 @@
       "message": "optional:\nJason had made a good suggestion that we could add a comment inside findSelectedIndex_() to explain why the double-equals is used rather than triple-equals.",
       "revId": "de6e3d108d0d360801503c58c35d43ddac6d2e1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0b61b9_6bccfc73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-10-21T05:20:57Z",
+      "side": 1,
+      "message": "Good idea. Added.",
+      "parentUuid": "1ca1f26b_6833dc2b",
+      "revId": "de6e3d108d0d360801503c58c35d43ddac6d2e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
