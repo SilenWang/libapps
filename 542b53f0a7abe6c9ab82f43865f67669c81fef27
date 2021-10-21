@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a540c86_a77afeb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-21T05:04:40Z",
+      "side": 1,
+      "message": "We can tidy things up a bit, but this can be done in follow up cls.",
+      "revId": "542b53f0a7abe6c9ab82f43865f67669c81fef27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
