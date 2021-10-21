@@ -16,6 +16,23 @@
       "message": "Thanks, I thought I had verified that the test failed against the old code (as one should), but I must have confused myself somehow.",
       "revId": "de6e3d108d0d360801503c58c35d43ddac6d2e1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ca1f26b_6833dc2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-10-21T04:31:44Z",
+      "side": 1,
+      "message": "optional:\nJason had made a good suggestion that we could add a comment inside findSelectedIndex_() to explain why the double-equals is used rather than triple-equals.",
+      "revId": "de6e3d108d0d360801503c58c35d43ddac6d2e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
