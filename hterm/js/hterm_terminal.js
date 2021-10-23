@@ -865,7 +865,6 @@ hterm.Terminal.prototype.runCommandClass = function(
         environment: environment,
         onExit: (code) => {
           this.io.pop();
-          this.uninstallKeyboard();
           this.div_.dispatchEvent(new CustomEvent('terminal-closing'));
           if (this.prefs_.get('close-on-exit')) {
             window.close();
@@ -873,7 +872,6 @@ hterm.Terminal.prototype.runCommandClass = function(
         },
       });
 
-  this.installKeyboard();
   this.command.run();
 };
 
@@ -1721,6 +1719,7 @@ hterm.Terminal.prototype.decorate = function(div) {
   this.accessibilityReader_ = new hterm.AccessibilityReader(div);
 
   this.scrollPort_.decorate(div, () => this.setupScrollPort_());
+  this.installKeyboard();
 };
 
 /**
