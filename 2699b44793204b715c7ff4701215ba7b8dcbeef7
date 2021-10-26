@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4caa80e_85e6b2f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-26T06:05:39Z",
+      "side": 1,
+      "message": "per recent meeting, i think we have a way for Terminal to do what it wants without breaking the VT state machine.  so Jason will circle back on this.",
+      "revId": "2699b44793204b715c7ff4701215ba7b8dcbeef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
