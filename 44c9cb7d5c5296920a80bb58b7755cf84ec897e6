@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62688b21_907e6282",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-26T07:06:47Z",
+      "side": 1,
+      "message": "we should leave the hterm APIs unchanged.  just modify the callers to not use runCommandClass at all.\n\nwrt the keyboard, we should leave it to the callers to attach the keyboard when they\u0027re ready (if they ever do it).  installing the keyboard takes over the document, not just the div, and so would prevent use of hterm as a passive display.\n\nit\u0027s also what we document:\nhttps://chromium.googlesource.com/apps/libapps/+/HEAD/hterm/doc/embed.md#keyboard-setup",
+      "revId": "44c9cb7d5c5296920a80bb58b7755cf84ec897e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79840e0a_cbd6603b",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-26T07:06:47Z",
+      "side": 1,
+      "message": "should all wrap, or none wrap\n\n const crosh \u003d new Crosh({\n   ...,\n });",
+      "revId": "44c9cb7d5c5296920a80bb58b7755cf84ec897e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e348c4a_083dcca0",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-26T07:06:47Z",
+      "side": 1,
+      "message": "why do you need this ?  hterm already has a close-on-exit setting that defaults to true.",
+      "revId": "44c9cb7d5c5296920a80bb58b7755cf84ec897e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bd85f7b_1c16d2ba",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-26T07:06:47Z",
+      "side": 1,
+      "message": "might as well use \u003d\u003d\u003d while you\u0027re here",
+      "revId": "44c9cb7d5c5296920a80bb58b7755cf84ec897e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
