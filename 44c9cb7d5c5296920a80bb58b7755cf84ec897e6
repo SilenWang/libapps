@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aedfd41_3d7e7340",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-28T07:10:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62688b21_907e6282",
+      "revId": "44c9cb7d5c5296920a80bb58b7755cf84ec897e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79840e0a_cbd6603b",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-10-26T07:06:47Z",
       "side": 1,
       "message": "should all wrap, or none wrap\n\n const crosh \u003d new Crosh({\n   ...,\n });",
+      "revId": "44c9cb7d5c5296920a80bb58b7755cf84ec897e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42cd31df_b4b15b72",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-28T07:10:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79840e0a_cbd6603b",
       "revId": "44c9cb7d5c5296920a80bb58b7755cf84ec897e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c42025c_90c7d82f",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-28T07:10:08Z",
+      "side": 1,
+      "message": "\u003e the close-on-exit setting would be hoisted out of hterm entirely and removed.  leave it to nassh and terminal and such to have their own pref and handle it as they like.\n\nDidn\u0027t you want the users to manage this pref by themselves? My plan is to remove the hterm one after we migrate terminal and mosh. And the code here will make it continue to work for nassh/crosh.",
+      "parentUuid": "6e348c4a_083dcca0",
+      "revId": "44c9cb7d5c5296920a80bb58b7755cf84ec897e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1bd85f7b_1c16d2ba",
         "filename": "nassh/js/nassh_main.js",
         "patchSetId": 3
@@ -65,6 +119,24 @@
       "writtenOn": "2021-10-26T07:06:47Z",
       "side": 1,
       "message": "might as well use \u003d\u003d\u003d while you\u0027re here",
+      "revId": "44c9cb7d5c5296920a80bb58b7755cf84ec897e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4322462_8df1c473",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-28T07:10:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bd85f7b_1c16d2ba",
       "revId": "44c9cb7d5c5296920a80bb58b7755cf84ec897e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
