@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b11e5ea2_750e0e19",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-28T23:36:32Z",
+      "side": 1,
+      "message": "Sounds good. I am not familiar with the pref handling in nassh, so maybe you can do it for nassh later.",
+      "parentUuid": "0da51a01_a1b4c7ef",
+      "revId": "44c9cb7d5c5296920a80bb58b7755cf84ec897e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bd85f7b_1c16d2ba",
