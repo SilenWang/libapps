@@ -26,6 +26,15 @@ lib.registerInit(
       // Since our translation process only preserves \n (and discards \r), we
       // have to manually insert them ourselves.
       hterm.messageManager.useCrlf = true;
+
+      // This will work for nassh, crosh, and also nassh preferences editor.
+      hterm.PreferenceManager.defaultPreferences['close-on-exit'] = {
+        name: 'close-on-exit',
+        category: hterm.PreferenceManager.Categories.Miscellaneous,
+        default: true,
+        type: 'bool',
+        help: '',
+      };
     });
 
 /**
