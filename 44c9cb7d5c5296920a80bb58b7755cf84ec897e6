@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0da51a01_a1b4c7ef",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-10-28T07:29:46Z",
+      "side": 1,
+      "message": "\"moving the setting out of hterm\" doesn\u0027t mean \"monkey patch it back into hterm\".  nassh has its own pref storage independent of hterm, and close-on-exit would move there.  see js/nassh_preference_manager.js.\n\nbut i think we should focus on one thing at a time.  we don\u0027t need to migrate the pref out of hterm in order to move away from the runCommandClass.  we can kill that API first, and once things are merged \u0026 settled, we can figure out how to move the pref.",
+      "parentUuid": "9c42025c_90c7d82f",
+      "revId": "44c9cb7d5c5296920a80bb58b7755cf84ec897e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1bd85f7b_1c16d2ba",
         "filename": "nassh/js/nassh_main.js",
         "patchSetId": 3
