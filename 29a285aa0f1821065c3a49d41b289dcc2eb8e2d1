@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22be34ff_ed22c7a1",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-29T00:44:12Z",
+      "side": 1,
+      "message": "ultra nit :) --- maybe just inline listener",
+      "range": {
+        "startLine": 295,
+        "startChar": 43,
+        "endLine": 295,
+        "endChar": 51
+      },
+      "revId": "29a285aa0f1821065c3a49d41b289dcc2eb8e2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
