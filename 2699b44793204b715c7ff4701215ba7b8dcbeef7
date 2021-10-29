@@ -16,6 +16,24 @@
       "message": "per recent meeting, i think we have a way for Terminal to do what it wants without breaking the VT state machine.  so Jason will circle back on this.",
       "revId": "2699b44793204b715c7ff4701215ba7b8dcbeef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f354f1a2_b34acc3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-10-29T05:55:57Z",
+      "side": 1,
+      "message": "Hi Mike, I remember that you suggest moving my tmux.js to hterm/js, and add it to hterm.concat. But tmux.js is a ES6 module, but the concatenated file is not. Doing so will cause errors such as \"SyntaxError: Unexpected token \u0027export\u0027\".\n\nAm I missing something here?",
+      "parentUuid": "a4caa80e_85e6b2f4",
+      "revId": "2699b44793204b715c7ff4701215ba7b8dcbeef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
