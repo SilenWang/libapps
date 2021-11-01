@@ -52,6 +52,24 @@
       "parentUuid": "f354f1a2_b34acc3d",
       "revId": "2699b44793204b715c7ff4701215ba7b8dcbeef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ffedd39_6261a553",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-01T22:12:01Z",
+      "side": 1,
+      "message": "ok. I think I am just going to do all parsing in the terminal app for now. And let\u0027s revisit this after hterm is converted.",
+      "parentUuid": "763c57d9_d9594d6d",
+      "revId": "2699b44793204b715c7ff4701215ba7b8dcbeef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
