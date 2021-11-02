@@ -16,6 +16,24 @@
       "message": "were you trying to use |self| somewhere ?  i can\u0027t think of a situation anymore where it\u0027s needed with arrow funcs being prevalent.\n\nchanging blacklist-\u003edenylist lgtm.",
       "revId": "6ac405d4895dc7507d57d32a4b3ca913136ca3a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "351ed41c_b0e16b0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-02T06:51:41Z",
+      "side": 1,
+      "message": "My use case is to install a parser to hterm.VT (to be changed when I am able to move tmux.js to hterm). I thought that the parsers need to access both `this` (type: hterm.VT) and the outer `this` (type: TmuxControllerDriver). But I just realized that this is actually not true.\n\nSo, no, I don\u0027t actually need self/that for now, and I am happy to remove that. But is it a bad idea to make it possible?",
+      "parentUuid": "701137a0_c62fae15",
+      "revId": "6ac405d4895dc7507d57d32a4b3ca913136ca3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
