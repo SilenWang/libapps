@@ -34,6 +34,24 @@
       "parentUuid": "701137a0_c62fae15",
       "revId": "6ac405d4895dc7507d57d32a4b3ca913136ca3a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1574b30_014f4194",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-11-02T16:39:37Z",
+      "side": 1,
+      "message": "i\u0027m not against allowing it in general, it\u0027s just that at this point, i think reviewing on a case-by-case basis to see if it\u0027s actually needed is prob best.  after all, we haven\u0027t needed it thus far in the code base, and the only time we did in the past it was because it was pre-arrow-func code that was easily migrated to arrow funcs.\n\nwrt the |self| naming, we\u0027d really prefer that `const self \u003d this` be allowed, but no other use of the variable name |self| be allowed.  i don\u0027t know if that\u0027s possible with eslint now.\n\nso rather than change that-\u003eself, how about we leave a comment above the rule saying if you\u0027re in a situation where you want to use `const self \u003d this;`, please bring it to the wider team for evaluation to see if the rule should be relaxed.",
+      "parentUuid": "351ed41c_b0e16b0e",
+      "revId": "6ac405d4895dc7507d57d32a4b3ca913136ca3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
