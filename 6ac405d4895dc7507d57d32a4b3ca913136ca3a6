@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "701137a0_c62fae15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-11-02T06:24:32Z",
+      "side": 1,
+      "message": "were you trying to use |self| somewhere ?  i can\u0027t think of a situation anymore where it\u0027s needed with arrow funcs being prevalent.\n\nchanging blacklist-\u003edenylist lgtm.",
+      "revId": "6ac405d4895dc7507d57d32a4b3ca913136ca3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
