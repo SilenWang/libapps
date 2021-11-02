@@ -34,14 +34,14 @@ module.exports = {
     'comma-style': 'error',
     // We want this on, but the parser is confused by IIFE calls.
     'consistent-return': 'off',
-    'consistent-this': ['error', 'self'],
+    'consistent-this': ['error', 'that'],
     'curly': 'error',
     'default-param-last': 'error',
     'eol-last': 'error',
     'func-call-spacing': 'error',
     'generator-star-spacing': ['error', 'after'],
     // l/I: Depending on the font, these are hard to distinguish.
-    'id-blacklist': ['error', 'l', 'I', 'self'],
+    'id-denylist': ['error', 'l', 'I', 'self'],
     'implicit-arrow-linebreak': 'error',
     'keyword-spacing': 'error',
     // We normally want this, but we allow it in a few limited cases, so leave

@@ -319,22 +319,22 @@ hterm.Size = class {
   /**
    * Set the height and width of this instance based on another hterm.Size.
    *
-   * @param {!hterm.Size} that The object to copy from.
+   * @param {!hterm.Size} obj The object to copy from.
    */
-  setTo(that) {
-    this.width = that.width;
-    this.height = that.height;
+  setTo(obj) {
+    this.width = obj.width;
+    this.height = obj.height;
   }
 
   /**
    * Test if another hterm.Size instance is equal to this one.
    *
-   * @param {!hterm.Size} that The other hterm.Size instance.
+   * @param {!hterm.Size} obj The other hterm.Size instance.
    * @return {boolean} True if both instances have the same width/height, false
    *     otherwise.
    */
-  equals(that) {
-    return this.width == that.width && this.height == that.height;
+  equals(obj) {
+    return this.width == obj.width && this.height == obj.height;
   }
 
   /**
@@ -402,24 +402,24 @@ hterm.RowCol = class {
   /**
    * Set the row and column of this instance based on another hterm.RowCol.
    *
-   * @param {!hterm.RowCol} that The object to copy from.
+   * @param {!hterm.RowCol} obj The object to copy from.
    */
-  setTo(that) {
-    this.row = that.row;
-    this.column = that.column;
-    this.overflow = that.overflow;
+  setTo(obj) {
+    this.row = obj.row;
+    this.column = obj.column;
+    this.overflow = obj.overflow;
   }
 
   /**
    * Test if another hterm.RowCol instance is equal to this one.
    *
-   * @param {!hterm.RowCol} that The other hterm.RowCol instance.
+   * @param {!hterm.RowCol} obj The other hterm.RowCol instance.
    * @return {boolean} True if both instances have the same row/column, false
    *     otherwise.
    */
-  equals(that) {
-    return (this.row == that.row && this.column == that.column &&
-            this.overflow == that.overflow);
+  equals(obj) {
+    return (this.row == obj.row && this.column == obj.column &&
+            this.overflow == obj.overflow);
   }
 
   /**
