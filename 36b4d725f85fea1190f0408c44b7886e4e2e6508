@@ -16,6 +16,24 @@
       "message": "terminal shouldn\u0027t be hijacking hterm internals like this.  tmux\u0027s DCS subcommand is not the only one out there.\n\ni wrote the skeleton of DCS to support SIXEL a while back:\nhttps://crrev.com/c/3216455",
       "revId": "36b4d725f85fea1190f0408c44b7886e4e2e6508",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e688557e_0f716e28",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-02T22:40:40Z",
+      "side": 1,
+      "message": "I change it to only modify hterm.VT.DCS[\u0027p\u0027] now. We can avoid doing this when we are able to move the parser to hterm after hterm is migrated to ES6 modules.",
+      "parentUuid": "4ca45fbd_b746e97a",
+      "revId": "36b4d725f85fea1190f0408c44b7886e4e2e6508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

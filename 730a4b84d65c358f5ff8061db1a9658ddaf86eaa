@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06614f9b_1dde3a90",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-02T22:40:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e235860_71113eb0",
+      "range": {
+        "startLine": 247,
+        "startChar": 9,
+        "endLine": 247,
+        "endChar": 18
+      },
+      "revId": "730a4b84d65c358f5ff8061db1a9658ddaf86eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff39e251_3e3459f2",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-12T04:46:59Z",
       "side": 1,
       "message": "sessionId_",
+      "range": {
+        "startLine": 292,
+        "startChar": 9,
+        "endLine": 292,
+        "endChar": 18
+      },
+      "revId": "730a4b84d65c358f5ff8061db1a9658ddaf86eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85a725ef_5bc0721e",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-02T22:40:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff39e251_3e3459f2",
       "range": {
         "startLine": 292,
         "startChar": 9,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ace98d_40ef17ad",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-02T22:40:40Z",
+      "side": 1,
+      "message": "I am not sure we should let ClientWindow actually extends tmux.Window:\n1) ClientWindow is not passed to tmux.Controller, so it does not need to be a tmux.Window.\n2) It is possible that in the future tmux.Window will have base implementation (e.g. run some logic in ctor), but we might not want ClientWindow, which is run on another tab, to run it.\n\nI add a comment above to explain this",
+      "parentUuid": "25971be2_e0d9df0e",
+      "range": {
+        "startLine": 401,
+        "startChar": 2,
+        "endLine": 401,
+        "endChar": 25
+      },
+      "revId": "730a4b84d65c358f5ff8061db1a9658ddaf86eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2955d212_55f6ccb2",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-10-12T04:46:59Z",
       "side": 1,
       "message": "io_",
+      "range": {
+        "startLine": 406,
+        "startChar": 9,
+        "endLine": 406,
+        "endChar": 11
+      },
+      "revId": "730a4b84d65c358f5ff8061db1a9658ddaf86eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2002f78_93650dcd",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-02T22:40:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2955d212_55f6ccb2",
       "range": {
         "startLine": 406,
         "startChar": 9,
