@@ -52,6 +52,24 @@
       "parentUuid": "351ed41c_b0e16b0e",
       "revId": "6ac405d4895dc7507d57d32a4b3ca913136ca3a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "379ce4c2_10a97f0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-11-02T16:44:00Z",
+      "side": 1,
+      "message": "\u003e so rather than change that-\u003eself\n\nerr, meant self-\u003ethat obviously.  and the concern about allowing `const that \u003d this;` but disallowing `const that \u003d \u0027asdf\u0027;` applies regardless of the name we choose.  the jsstyle guide implies that |self| is the preferred name here rather than |that|.",
+      "parentUuid": "b1574b30_014f4194",
+      "revId": "6ac405d4895dc7507d57d32a4b3ca913136ca3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
