@@ -88,6 +88,24 @@
       "parentUuid": "379ce4c2_10a97f0c",
       "revId": "6ac405d4895dc7507d57d32a4b3ca913136ca3a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c8f3ff9_d2b39464",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-11-03T02:26:54Z",
+      "side": 1,
+      "message": "i\u0027m more amenable to the idea to allowing it since it forbids general use of the variable, but i\u0027m also a bit inclined to not allow it at all until we have a compelling use case :).  the little bit of pressure to avoid it is nice if it\u0027s not adding value since it can be easy to get confused when reading code what |this| actually refers to.",
+      "parentUuid": "647d04c3_c74c482c",
+      "revId": "6ac405d4895dc7507d57d32a4b3ca913136ca3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
