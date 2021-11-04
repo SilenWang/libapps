@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e14d881_919a92c9",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-11-04T08:32:12Z",
+      "side": 1,
+      "message": "should add typing info to these null fields.  closure can figure out defaults when you assign real data (e.g. an array or string or number), but not when you assign null.",
+      "revId": "070bccfdec4474813f4ed8f7b9971063c5b56065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f143552_d14dbda7",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-11-04T08:32:12Z",
+      "side": 1,
+      "message": "avoid inline comments please",
+      "revId": "070bccfdec4474813f4ed8f7b9971063c5b56065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30c4c9d4_79e55029",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-11-04T08:32:12Z",
+      "side": 1,
+      "message": "i\u0027m not seeing why this func is needed.  can\u0027t you just assign parseUntilStringTerminator_; directly above ?",
+      "revId": "070bccfdec4474813f4ed8f7b9971063c5b56065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee0ad983_fe2f2c2a",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-11-04T08:32:12Z",
+      "side": 1,
+      "message": "missing jsdoc blocks.  all funcs should have one.\n\ncomes up below too.",
+      "revId": "070bccfdec4474813f4ed8f7b9971063c5b56065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e24b4e4_159fbdac",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-11-04T08:32:12Z",
+      "side": 1,
+      "message": "this is not a UUID as the term is normally used:\nhttps://en.wikipedia.org/wiki/Universally_unique_identifier\n\nso what is the goal of this function ?  how is it used ?  is it internal only ?",
+      "revId": "070bccfdec4474813f4ed8f7b9971063c5b56065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
