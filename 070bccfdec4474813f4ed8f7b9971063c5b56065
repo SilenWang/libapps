@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95445463_9f36a5e2",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-05T06:49:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e14d881_919a92c9",
+      "revId": "070bccfdec4474813f4ed8f7b9971063c5b56065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f143552_d14dbda7",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfdcfae5_6581f893",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-05T06:49:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f143552_d14dbda7",
+      "revId": "070bccfdec4474813f4ed8f7b9971063c5b56065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30c4c9d4_79e55029",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-11-04T08:32:12Z",
       "side": 1,
       "message": "i\u0027m not seeing why this func is needed.  can\u0027t you just assign parseUntilStringTerminator_; directly above ?",
+      "revId": "070bccfdec4474813f4ed8f7b9971063c5b56065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc198aa_b0a30503",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-05T06:49:08Z",
+      "side": 1,
+      "message": "This is just to be defensive and log an error if we see anything before the ST after the \"%exit\" line.",
+      "parentUuid": "30c4c9d4_79e55029",
       "revId": "070bccfdec4474813f4ed8f7b9971063c5b56065",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a4449e3_8c3a76c0",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-05T06:49:08Z",
+      "side": 1,
+      "message": "I added for most. But if a method has no params and no return value, we does not have to add it, right? An example is ServerWindow.onConnected_() in this file.",
+      "parentUuid": "ee0ad983_fe2f2c2a",
+      "revId": "070bccfdec4474813f4ed8f7b9971063c5b56065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e24b4e4_159fbdac",
         "filename": "terminal/js/terminal_tmux.js",
         "patchSetId": 12
@@ -82,6 +154,24 @@
       "writtenOn": "2021-11-04T08:32:12Z",
       "side": 1,
       "message": "this is not a UUID as the term is normally used:\nhttps://en.wikipedia.org/wiki/Universally_unique_identifier\n\nso what is the goal of this function ?  how is it used ?  is it internal only ?",
+      "revId": "070bccfdec4474813f4ed8f7b9971063c5b56065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79a89257_175c5b1f",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-05T06:49:08Z",
+      "side": 1,
+      "message": "change to uniqueId() to avoid confusion. It is internal only, and used as the unique BroadcastChannel\u0027s name.\n\np.s. see the architecture here: go/terminal-tmux-integration-diagram",
+      "parentUuid": "1e24b4e4_159fbdac",
       "revId": "070bccfdec4474813f4ed8f7b9971063c5b56065",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
