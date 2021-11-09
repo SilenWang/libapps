@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d68bd691_fb35e3df",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-11-09T20:40:55Z",
+      "side": 1,
+      "message": "can\u0027t we keep this part in hterm ?  it would just set the parseState.func to the tmux callback.\n\nif we want to add another callback (like onstart), that\u0027s fine.",
+      "revId": "33dfa4c8eddd9a32e563612eab4f301f9a0d6efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

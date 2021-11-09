@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6460d40_3ede3976",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-11-09T20:40:55Z",
+      "side": 1,
+      "message": "the point of jsdoc blocks isn\u0027t just the typing, it\u0027s to give readers a quick guide through things without having to read PackedCamelCaseSentencesWhichIsNotEasy.  so all jsdoc blocks should be there with at least a one-line summary of the func.\n\nwe don\u0027t require this for inherited methods (since it inherits the jsdoc), nor for nested functions (since the context should be fully contained in the parent function).",
+      "parentUuid": "1a4449e3_8c3a76c0",
+      "revId": "070bccfdec4474813f4ed8f7b9971063c5b56065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e24b4e4_159fbdac",
         "filename": "terminal/js/terminal_tmux.js",
         "patchSetId": 12
