@@ -103,6 +103,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3a1530d_f3a4b4ae",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-11-09T20:35:17Z",
+      "side": 1,
+      "message": "i think based on our discussion, this synthetic ST is not necessary anymore right ?",
+      "parentUuid": "ec8b3e05_8b28bf68",
+      "revId": "4a6ca9b7f0a2890d217d8dc4156933790a308300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f7225fa_e0b9bdca",
         "filename": "hterm/js/hterm_vt.js",
         "patchSetId": 3

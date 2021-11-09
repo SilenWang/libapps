@@ -70,6 +70,86 @@
       "parentUuid": "763c57d9_d9594d6d",
       "revId": "2699b44793204b715c7ff4701215ba7b8dcbeef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc919bfc_c4ce7813",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-11-09T20:35:17Z",
+      "side": 1,
+      "message": "\"terminated\"",
+      "range": {
+        "startLine": 807,
+        "startChar": 32,
+        "endLine": 807,
+        "endChar": 37
+      },
+      "revId": "2699b44793204b715c7ff4701215ba7b8dcbeef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27f1a499_cba50f50",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-11-09T20:35:17Z",
+      "side": 1,
+      "message": "\"immediately\"",
+      "range": {
+        "startLine": 808,
+        "startChar": 25,
+        "endLine": 808,
+        "endChar": 35
+      },
+      "revId": "2699b44793204b715c7ff4701215ba7b8dcbeef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e470ddfa_cf015de3",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-11-09T20:35:17Z",
+      "side": 1,
+      "message": "drop the back quotes around the parseState variable",
+      "revId": "2699b44793204b715c7ff4701215ba7b8dcbeef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f51a93e1_e31d355a",
+        "filename": "hterm/js/hterm_vt_tests.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 3587,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-11-09T20:35:17Z",
+      "side": 1,
+      "message": "trim this",
+      "revId": "2699b44793204b715c7ff4701215ba7b8dcbeef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
