@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c7dbec8_cff6b398",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-10T05:59:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "888458cb_47b234a6",
+      "revId": "0544cd46a1505ddf9a82f064fc0546024e20a54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24c44654_896ae30b",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-11-10T04:33:14Z",
       "side": 1,
       "message": "installs",
+      "range": {
+        "startLine": 36,
+        "startChar": 62,
+        "endLine": 36,
+        "endChar": 69
+      },
+      "revId": "0544cd46a1505ddf9a82f064fc0546024e20a54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80e39d2_7ad39ee2",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-10T05:59:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24c44654_896ae30b",
       "range": {
         "startLine": 36,
         "startChar": 62,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "605f7810_5949ff0d",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-10T05:59:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cba2fc3_57a646ba",
+      "range": {
+        "startLine": 43,
+        "startChar": 36,
+        "endLine": 43,
+        "endChar": 59
+      },
+      "revId": "0544cd46a1505ddf9a82f064fc0546024e20a54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "028c4c6d_c68ad31c",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-11-10T04:33:14Z",
       "side": 1,
       "message": "user\nor user\u0027s",
+      "range": {
+        "startLine": 121,
+        "startChar": 28,
+        "endLine": 121,
+        "endChar": 33
+      },
+      "revId": "0544cd46a1505ddf9a82f064fc0546024e20a54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4295583_73e611e2",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-10T05:59:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "028c4c6d_c68ad31c",
       "range": {
         "startLine": 121,
         "startChar": 28,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "129b1128_8ad6f5f7",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-10T05:59:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bb6c156_012a339a",
+      "range": {
+        "startLine": 203,
+        "startChar": 60,
+        "endLine": 203,
+        "endChar": 67
+      },
+      "revId": "0544cd46a1505ddf9a82f064fc0546024e20a54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfbf9baf_df6f61e3",
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c21664ef_6d2b050d",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-10T05:59:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfbf9baf_df6f61e3",
+      "range": {
+        "startLine": 205,
+        "startChar": 6,
+        "endLine": 205,
+        "endChar": 14
+      },
+      "revId": "0544cd46a1505ddf9a82f064fc0546024e20a54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "814b7de5_2d5e3773",
@@ -146,6 +284,30 @@
       "writtenOn": "2021-11-10T04:33:14Z",
       "side": 1,
       "message": "know",
+      "range": {
+        "startLine": 206,
+        "startChar": 41,
+        "endLine": 206,
+        "endChar": 46
+      },
+      "revId": "0544cd46a1505ddf9a82f064fc0546024e20a54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b9aa1a1_a83ede8b",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-10T05:59:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "814b7de5_2d5e3773",
       "range": {
         "startLine": 206,
         "startChar": 41,
@@ -202,6 +364,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd79bf7_b1de3b35",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-10T05:59:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2a9b0ed_e7d3caff",
+      "range": {
+        "startLine": 208,
+        "startChar": 68,
+        "endLine": 208,
+        "endChar": 75
+      },
+      "revId": "0544cd46a1505ddf9a82f064fc0546024e20a54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed898e96_e2cf29b4",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-10T05:59:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2829f5d5_bf857949",
+      "range": {
+        "startLine": 208,
+        "startChar": 44,
+        "endLine": 208,
+        "endChar": 51
+      },
+      "revId": "0544cd46a1505ddf9a82f064fc0546024e20a54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70aab14f_d4afe45a",
@@ -215,6 +425,30 @@
       "writtenOn": "2021-11-10T04:33:14Z",
       "side": 1,
       "message": "extend",
+      "range": {
+        "startLine": 397,
+        "startChar": 44,
+        "endLine": 397,
+        "endChar": 51
+      },
+      "revId": "0544cd46a1505ddf9a82f064fc0546024e20a54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5224664c_5e116bba",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-10T05:59:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70aab14f_d4afe45a",
       "range": {
         "startLine": 397,
         "startChar": 44,
@@ -242,6 +476,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b3c29f7_1c1007b6",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-10T05:59:09Z",
+      "side": 1,
+      "message": "Yeah, I have thought about this and I am a bit undecided. But I do slightly prefer ES6 class, and it could be possible that we are going to put some logic in the base tmux.Window in the future. Let\u0027s keep this for now and we can change it in the future if appropriate.",
+      "parentUuid": "0be7cd11_23680c56",
+      "revId": "0544cd46a1505ddf9a82f064fc0546024e20a54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "729fed9f_1446bdb0",
@@ -255,6 +507,24 @@
       "writtenOn": "2021-11-10T04:33:14Z",
       "side": 1,
       "message": "/** @private {?string} */",
+      "revId": "0544cd46a1505ddf9a82f064fc0546024e20a54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fbed32a_6aebf095",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-10T05:59:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "729fed9f_1446bdb0",
       "revId": "0544cd46a1505ddf9a82f064fc0546024e20a54c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -282,6 +552,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4db6b37_89bcd64c",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-10T05:59:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff100279_3c3b8bbc",
+      "range": {
+        "startLine": 421,
+        "startChar": 31,
+        "endLine": 421,
+        "endChar": 36
+      },
+      "revId": "0544cd46a1505ddf9a82f064fc0546024e20a54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ec50ad1_bed82f4e",
@@ -295,6 +589,30 @@
       "writtenOn": "2021-11-10T04:33:14Z",
       "side": 1,
       "message": "infinite",
+      "range": {
+        "startLine": 488,
+        "startChar": 58,
+        "endLine": 488,
+        "endChar": 68
+      },
+      "revId": "0544cd46a1505ddf9a82f064fc0546024e20a54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fe72f46_0f42cce2",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-10T05:59:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ec50ad1_bed82f4e",
       "range": {
         "startLine": 488,
         "startChar": 58,
