@@ -26,20 +26,20 @@ supporting stream logic in [nassh_stream_relay_corp.js].
 ### Protocol Overview
 
 ```
- +--------+      Phase I         +---------------+
- |  USER  |  ---(1 /cookie)--->  | COOKIE SERVER |
- +--------+                      +---------------+
- | | |    |
+ +--------+      Phase I           +---------------+
+ |  USER  |  ---(1 /endpoint)--->  | ENDPOINT AND  |
+ +--------+  ---(3 /cookie)  --->  | COOKIE SERVER |
+ | | |    |                        +---------------+
  | | |    |
  | | |  Phase II
  | | |    |
- | | |    `---(3 /proxy)--->  +--------------+
+ | | |    `---(4 /proxy)--->  +--------------+
  | | |                        |              |
 Phase III                     |              |  ----->  +------------+
  | | |                        | RELAY SERVER |          | SSH SERVER |
- | | `------(4 /read)------>  |              |  <-----  +------------+
- | `--------(5 /write)----->  |              |
- `----------(6 /connect)--->  +--------------+
+ | | `------(5 /read)------>  |              |  <-----  +------------+
+ | `--------(6 /write)----->  |              |
+ `----------(7 /connect)--->  +--------------+
 ```
 
 You can think of this as a three phase process:
@@ -53,7 +53,12 @@ You can think of this as a three phase process:
 
 Across those phases are some major steps:
 
-1.  Connect to the cookie server using [/cookie].
+1.  Connect to the endpoint server using [/endpoint].
+
+    This system will return the cookie server endpoint `<host[:port]>`.  Cookie
+    servers may be geographically distributed with different hostnames.
+
+2.  Connect to the cookie server using [/cookie].
 
     This system may initiate a single-sign-on (SSO) flow if necessary, as well
     as verify client certificates.
