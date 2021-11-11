@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32b15b89_0b6873be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-11-11T03:30:48Z",
+      "side": 1,
+      "message": "should make it clear in the docs \u0026 code that /endpoint is optional.  we have existing relay server implementations out there that we don\u0027t break.",
+      "revId": "52b693f525653ccedaab8e340d04523061b33496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8363fb77_86a3b7b1",
         "filename": "nassh/doc/relay-protocol.md",
         "patchSetId": 6
@@ -162,6 +179,23 @@
       "writtenOn": "2021-11-11T03:20:27Z",
       "side": 1,
       "message": "If we\u0027re not guaranteeing the port will be there, I think there should be a comment here saying the port is optional. If we do want to guarantee the port will be there, I\u0027m fine with that, but we need to make that clear in the relays.",
+      "revId": "52b693f525653ccedaab8e340d04523061b33496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a4c9e28_6c9836cb",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-11-11T03:30:48Z",
+      "side": 1,
+      "message": "use a template string",
       "revId": "52b693f525653ccedaab8e340d04523061b33496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
