@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2cc557a_b98057f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-11-11T04:35:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32b15b89_0b6873be",
+      "revId": "52b693f525653ccedaab8e340d04523061b33496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8363fb77_86a3b7b1",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-11-11T03:20:27Z",
       "side": 1,
       "message": "It seems to me this diagram is using boxes to represent different URL hosts. If so, there should be a different box for ENDPOINT and COOKIE, since they might have different URL hosts.\n\nIn our server implementations, ENDPOINT, COOKIE, and RELAY servers will all be the same exact server (although in some cases with different URL hosts). But the protocol allows them to be 3 different servers.",
+      "revId": "52b693f525653ccedaab8e340d04523061b33496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43e046ca_c1d13895",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-11-11T04:35:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8363fb77_86a3b7b1",
       "revId": "52b693f525653ccedaab8e340d04523061b33496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfe75f12_0c24b036",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-11-11T04:35:15Z",
+      "side": 1,
+      "message": "2 was not previously shown in the diagram, but it is described below as the response from 1.  I\u0027m going to make this so that responses are not numbered separately to requests.",
+      "parentUuid": "91e3e3cb_30e1ba4c",
+      "range": {
+        "startLine": 31,
+        "startChar": 17,
+        "endLine": 31,
+        "endChar": 18
+      },
+      "revId": "52b693f525653ccedaab8e340d04523061b33496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58630751_ceb45f4a",
@@ -88,6 +148,24 @@
       "writtenOn": "2021-11-11T03:20:27Z",
       "side": 1,
       "message": "I\u0027m not sure why we want to continue if this fails. If we do want this, I think there needs to be more of a comment about why.",
+      "revId": "52b693f525653ccedaab8e340d04523061b33496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "087e95ab_d79b3446",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-11-11T04:35:15Z",
+      "side": 1,
+      "message": "Updated comment.\n\nPartially I want to ignore failure so that I can submit this code right now even before we have made /endpoint available, and still have code work for sup.\n\nBut also longer term, I think it is OK to ignore a failure here and attempt to talk to /cookie.",
+      "parentUuid": "58630751_ceb45f4a",
       "revId": "52b693f525653ccedaab8e340d04523061b33496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e34e678_af7be8c9",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-11-11T04:35:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4b2be5b_e4cff0d7",
+      "revId": "52b693f525653ccedaab8e340d04523061b33496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca337740_e8189226",
@@ -122,6 +218,24 @@
       "writtenOn": "2021-11-11T03:20:27Z",
       "side": 1,
       "message": "Probably there should be a comment about why this can fail, similar to the comment in the block above. So \"This will fail if the master cookie is not set.\" Although I think the preferred term now is \"full cookie\", not \"master cookie\". But it\u0027s also probably best to keep consistency within this file at least.",
+      "revId": "52b693f525653ccedaab8e340d04523061b33496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c761be3_48f522ce",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-11-11T04:35:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca337740_e8189226",
       "revId": "52b693f525653ccedaab8e340d04523061b33496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -166,6 +280,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1b5f0af_f053ef73",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-11-11T04:35:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d4ff29a_40e7ac31",
+      "range": {
+        "startLine": 224,
+        "startChar": 56,
+        "endLine": 224,
+        "endChar": 57
+      },
+      "revId": "52b693f525653ccedaab8e340d04523061b33496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d818a8ab_49ab473c",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-11-11T04:35:15Z",
+      "side": 1,
+      "message": "io_.println() will be shown to users in the terminal.  console.* is only shown in devtools.\n\nI have updated things so that:\n* Expected failures should log at info level and show only e.message.\n* Unexpected failures should log at warn or error level and show full e with stack.\n* io_.println() is only used when we think that a user has caused the problem and might be able to fix it (entered bad url).",
+      "parentUuid": "0fed96ac_a65e5a18",
+      "revId": "52b693f525653ccedaab8e340d04523061b33496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e75dff53_913cff69",
@@ -179,6 +335,24 @@
       "writtenOn": "2021-11-11T03:20:27Z",
       "side": 1,
       "message": "If we\u0027re not guaranteeing the port will be there, I think there should be a comment here saying the port is optional. If we do want to guarantee the port will be there, I\u0027m fine with that, but we need to make that clear in the relays.",
+      "revId": "52b693f525653ccedaab8e340d04523061b33496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "706ed094_764b5267",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-11-11T04:35:15Z",
+      "side": 1,
+      "message": "port is optional",
+      "parentUuid": "e75dff53_913cff69",
       "revId": "52b693f525653ccedaab8e340d04523061b33496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -200,6 +374,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6450e37_00fc47cb",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-11-11T04:35:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a4c9e28_6c9836cb",
+      "revId": "52b693f525653ccedaab8e340d04523061b33496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd7f644a_d86877f4",
@@ -213,6 +405,24 @@
       "writtenOn": "2021-11-11T03:20:27Z",
       "side": 1,
       "message": "ditto",
+      "revId": "52b693f525653ccedaab8e340d04523061b33496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "097d82bd_0a63b319",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-11-11T04:35:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd7f644a_d86877f4",
       "revId": "52b693f525653ccedaab8e340d04523061b33496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -240,6 +450,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df84f227_b2345ee8",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-11-11T04:35:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73915c65_48806843",
+      "range": {
+        "startLine": 296,
+        "startChar": 52,
+        "endLine": 296,
+        "endChar": 63
+      },
+      "revId": "52b693f525653ccedaab8e340d04523061b33496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "827c2176_45ad79c3",
@@ -253,6 +487,30 @@
       "writtenOn": "2021-11-11T03:20:27Z",
       "side": 1,
       "message": "validateCookie",
+      "range": {
+        "startLine": 300,
+        "startChar": 13,
+        "endLine": 300,
+        "endChar": 32
+      },
+      "revId": "52b693f525653ccedaab8e340d04523061b33496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c339bcb_efbd3a34",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-11-11T04:35:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "827c2176_45ad79c3",
       "range": {
         "startLine": 300,
         "startChar": 13,

@@ -35,6 +35,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "648a08aa_7bbb53a7",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-11-11T04:35:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53009658_a9202e64",
+      "revId": "28927a36c1b2e5f9d0e97932161031a4540a2553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57ca68f4_7b3ff52d",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-11-11T04:35:15Z",
+      "side": 1,
+      "message": "I\u0027m going to say that clients should use the value from /cookie.",
+      "parentUuid": "78f75285_0e7c6543",
+      "revId": "28927a36c1b2e5f9d0e97932161031a4540a2553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aee5ce74_0726efe6",
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68462243_2b1c9beb",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-11-11T04:35:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aee5ce74_0726efe6",
+      "revId": "28927a36c1b2e5f9d0e97932161031a4540a2553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab60f9f0_330602a6",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-11-11T03:20:27Z",
       "side": 1,
       "message": "Either renumber these all to 1,2,3 etc or change them all to 1",
+      "revId": "28927a36c1b2e5f9d0e97932161031a4540a2553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "537b979b_d5de215d",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-11-11T04:35:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab60f9f0_330602a6",
       "revId": "28927a36c1b2e5f9d0e97932161031a4540a2553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
