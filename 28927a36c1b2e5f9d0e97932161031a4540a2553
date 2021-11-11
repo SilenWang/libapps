@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53009658_a9202e64",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1175069
+      },
+      "writtenOn": "2021-11-11T03:20:27Z",
+      "side": 1,
+      "message": "I\u0027m not sure if we want all clients to do this step. Should we say this step is optional and only needed for clients that use method\u003ddirect and have CORS restrictions?",
+      "revId": "28927a36c1b2e5f9d0e97932161031a4540a2553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f75285_0e7c6543",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1175069
+      },
+      "writtenOn": "2021-11-11T03:20:27Z",
+      "side": 1,
+      "message": "If a client does both /endpoint and /cookie , both of them return an endpoint value. There\u0027s the question of which value we want the client to use when it does /proxy , /read , /write , and /connect .\n\nWe probably want to document this.",
+      "revId": "28927a36c1b2e5f9d0e97932161031a4540a2553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aee5ce74_0726efe6",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1175069
+      },
+      "writtenOn": "2021-11-11T03:20:27Z",
+      "side": 1,
+      "message": "It should probably be explicitly clarified that this endpoint is used to find where to talk to fo /cookie (and depending on the answer to my other comment, it should maybe say it\u0027s used for /proxy , /read , /write , and /connect ).",
+      "revId": "28927a36c1b2e5f9d0e97932161031a4540a2553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab60f9f0_330602a6",
+        "filename": "nassh/doc/relay-protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1175069
+      },
+      "writtenOn": "2021-11-11T03:20:27Z",
+      "side": 1,
+      "message": "Either renumber these all to 1,2,3 etc or change them all to 1",
+      "revId": "28927a36c1b2e5f9d0e97932161031a4540a2553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
