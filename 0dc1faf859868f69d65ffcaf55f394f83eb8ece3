@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7363a9ec_432eff01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-11-15T20:34:04Z",
+      "side": 1,
+      "message": "Is it possible to add any tests to validate that PsuedoTerminalCommand gets installed and works ok.",
+      "revId": "0dc1faf859868f69d65ffcaf55f394f83eb8ece3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf6f7f46_baae32b9",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-11-15T20:34:04Z",
+      "side": 1,
+      "message": "goes",
+      "range": {
+        "startLine": 28,
+        "startChar": 20,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "0dc1faf859868f69d65ffcaf55f394f83eb8ece3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bcf4d2e_e1f09e77",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-11-15T20:34:04Z",
+      "side": 1,
+      "message": "Do you think we should i18n this?",
+      "revId": "0dc1faf859868f69d65ffcaf55f394f83eb8ece3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
