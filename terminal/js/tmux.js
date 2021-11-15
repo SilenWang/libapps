@@ -390,6 +390,13 @@ export class Controller {
   }
 
   /**
+   * Send an exit command to tmux.
+   */
+  exit() {
+    this.queueCommand('');
+  }
+
+  /**
    * Put a tmux command in the command queue. The controller calls `callback`
    * with the result when it is ready.
    *
