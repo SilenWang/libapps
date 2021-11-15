@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c269b0fb_7ee6f2d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-15T01:07:45Z",
+      "side": 1,
+      "message": "@vapier: ptal .eslintrc.js. What do you think about allowing \"range yoda\" (e.g. `\u0027 \u0027 \u003c\u003d c \u0026\u0026 c \u003c\u003d \u0027~\u0027`)?",
+      "revId": "9a32b47671a4dcdc732f1126d1fff15bfe50f4cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
