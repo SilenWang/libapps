@@ -16,6 +16,75 @@
       "message": "@vapier: ptal .eslintrc.js. What do you think about allowing \"range yoda\" (e.g. `\u0027 \u0027 \u003c\u003d c \u0026\u0026 c \u003c\u003d \u0027~\u0027`)?",
       "revId": "9a32b47671a4dcdc732f1126d1fff15bfe50f4cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08a2a72_83b154c1",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-11-15T02:28:22Z",
+      "side": 1,
+      "message": "Entered?",
+      "range": {
+        "startLine": 43,
+        "startChar": 10,
+        "endLine": 43,
+        "endChar": 15
+      },
+      "revId": "9a32b47671a4dcdc732f1126d1fff15bfe50f4cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dbd9125_06efff6c",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-11-15T02:28:22Z",
+      "side": 1,
+      "message": "Is there an easy way to bell or flash the window when a keystroke is rejected?",
+      "range": {
+        "startLine": 98,
+        "startChar": 10,
+        "endLine": 98,
+        "endChar": 15
+      },
+      "revId": "9a32b47671a4dcdc732f1126d1fff15bfe50f4cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "185f7069_585d1dd0",
+        "filename": "terminal/js/tmux.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-11-15T02:28:22Z",
+      "side": 1,
+      "message": "Why empty string?",
+      "range": {
+        "startLine": 396,
+        "startChar": 22,
+        "endLine": 396,
+        "endChar": 24
+      },
+      "revId": "9a32b47671a4dcdc732f1126d1fff15bfe50f4cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
