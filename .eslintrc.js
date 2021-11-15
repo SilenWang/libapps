@@ -172,7 +172,7 @@ module.exports = {
     'use-isnan': 'error',
     'valid-typeof': 'error',
     'yield-star-spacing': ['error', 'after'],
-    'yoda': 'error',
+    'yoda': ['error', 'never', {'exceptRange': true}],
 
     'jsdoc/check-access': 'error',
     'jsdoc/check-alignment': 'error',
