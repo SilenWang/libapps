@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6ed5add_6d442ff3",
+        "filename": "project.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-11-17T01:41:43Z",
+      "side": 0,
+      "message": "should set it for all of apps, not just libapps",
+      "revId": "9fba18943e68ea36c4f98b6e4d0bedcdd9d28aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
