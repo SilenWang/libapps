@@ -34,6 +34,24 @@
       "parentUuid": "f6ed5add_6d442ff3",
       "revId": "9fba18943e68ea36c4f98b6e4d0bedcdd9d28aa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fde9d73c_33439d7c",
+        "filename": "project.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-11-18T18:25:47Z",
+      "side": 0,
+      "message": "\u003e apps doesn\u0027t override this label. libapps sets copyMaxScore, whereas all-project doesn\u0027t.\n\ngotcha, thanks",
+      "parentUuid": "643138c0_9a052fa4",
+      "revId": "9fba18943e68ea36c4f98b6e4d0bedcdd9d28aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
