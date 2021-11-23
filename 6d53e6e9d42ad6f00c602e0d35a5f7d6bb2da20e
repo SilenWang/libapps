@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48f88ea_67b90fdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-23T03:05:31Z",
+      "side": 1,
+      "message": "Landing this now. @vapier: let me know if you do want to allow \"range yoda\" in eslint.",
+      "revId": "6d53e6e9d42ad6f00c602e0d35a5f7d6bb2da20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
