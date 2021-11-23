@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b69c2b7_61613f22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-23T00:21:43Z",
+      "side": 1,
+      "message": "Add tests (and MockObject class) in the new patch. PTAL.",
+      "revId": "10746c270f6727f8d702a75270bc5670ba072f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
