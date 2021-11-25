@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e76e63d7_158cc56b",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-11-25T10:26:47Z",
+      "side": 1,
+      "message": "normally",
+      "range": {
+        "startLine": 219,
+        "startChar": 59,
+        "endLine": 219,
+        "endChar": 65
+      },
+      "revId": "c1d96be7e3783821d90ea3293f79095411ad94bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1daae7c_52a7a117",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-11-25T10:26:47Z",
+      "side": 1,
+      "message": "at",
+      "range": {
+        "startLine": 219,
+        "startChar": 24,
+        "endLine": 219,
+        "endChar": 27
+      },
+      "revId": "c1d96be7e3783821d90ea3293f79095411ad94bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71a7c425_c06886b6",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-11-25T10:26:47Z",
+      "side": 1,
+      "message": "specify / set",
+      "range": {
+        "startLine": 341,
+        "startChar": 18,
+        "endLine": 341,
+        "endChar": 27
+      },
+      "revId": "c1d96be7e3783821d90ea3293f79095411ad94bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
