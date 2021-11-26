@@ -119,6 +119,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fe67701_99927745",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-26T09:54:13Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "d3a1530d_f3a4b4ae",
+      "revId": "4a6ca9b7f0a2890d217d8dc4156933790a308300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f7225fa_e0b9bdca",

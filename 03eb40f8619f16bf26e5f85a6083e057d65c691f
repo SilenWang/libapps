@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48a4dcbb_e25e4253",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-26T09:54:13Z",
+      "side": 1,
+      "message": "@vapier: PTAL hterm/*. Now hterm will parse tmux data into lines and pass them to the callback.",
+      "revId": "03eb40f8619f16bf26e5f85a6083e057d65c691f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
