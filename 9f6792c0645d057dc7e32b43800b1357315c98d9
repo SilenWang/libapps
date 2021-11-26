@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b288453_23acab10",
+        "filename": "terminal/js/tmux.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-11-26T05:16:28Z",
+      "side": 1,
+      "message": "encountered %end/%error tag but the args do not match",
+      "range": {
+        "startLine": 250,
+        "startChar": 20,
+        "endLine": 250,
+        "endChar": 73
+      },
+      "revId": "9f6792c0645d057dc7e32b43800b1357315c98d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46638f96_fa03a1ce",
+        "filename": "terminal/js/tmux.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-11-26T05:16:28Z",
+      "side": 1,
+      "message": "How about \"called if an error occurs\" ?",
+      "range": {
+        "startLine": 417,
+        "startChar": 9,
+        "endLine": 417,
+        "endChar": 18
+      },
+      "revId": "9f6792c0645d057dc7e32b43800b1357315c98d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
