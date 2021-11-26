@@ -196,6 +196,18 @@ hterm.Terminal = function({profileId} = {}) {
 
   /** @const */
   this.findBar = new hterm.FindBar(this);
+
+  /**
+   * Users should set the callback if they want to handle tmux control mode
+   * sequence (see https://github.com/tmux/tmux/wiki/Control-Mode). If the
+   * callback is set, the terminal will split the data into lines and call the
+   * callback once per line (the '\r\n' ending will be stripped). When the
+   * control mode sequence ends with ST, the callback will be called with null
+   * once.
+   *
+   * @type {function(?string)|undefined}
+   */
+  this.onTmuxControlModeLine = undefined;
 };
 
 /**
