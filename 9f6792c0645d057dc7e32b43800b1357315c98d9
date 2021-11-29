@@ -93,6 +93,30 @@
       },
       "revId": "9f6792c0645d057dc7e32b43800b1357315c98d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b540cb4a_ec8d08a8",
+        "filename": "terminal/js/tmux.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-29T07:02:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1db23dda_08165dcc",
+      "range": {
+        "startLine": 417,
+        "startChar": 9,
+        "endLine": 417,
+        "endChar": 18
+      },
+      "revId": "9f6792c0645d057dc7e32b43800b1357315c98d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
