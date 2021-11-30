@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0df557a1_b66acf3b",
+        "filename": "terminal/js/tmux.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-30T22:38:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66841f88_b58b0bb1",
+      "range": {
+        "startLine": 215,
+        "startChar": 62,
+        "endLine": 215,
+        "endChar": 77
+      },
+      "revId": "0caf38fc651bd634a988b10e2a4f0caba9a83481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19164534_6740b7c0",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-11-30T11:09:18Z",
       "side": 1,
       "message": "is this intentional?",
+      "revId": "0caf38fc651bd634a988b10e2a4f0caba9a83481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f65a1958_be7648ca",
+        "filename": "terminal/js/tmux_tests.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-11-30T22:38:17Z",
+      "side": 1,
+      "message": "Yes. It is a bit easier to see where to add the next test with the new line",
+      "parentUuid": "19164534_6740b7c0",
       "revId": "0caf38fc651bd634a988b10e2a4f0caba9a83481",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
