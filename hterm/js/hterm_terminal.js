@@ -156,6 +156,9 @@ hterm.Terminal = function({profileId} = {}) {
   // Timeouts we might need to clear.
   this.timeouts_ = {};
 
+  // Is tmux integration enabled.
+  this.enableTmuxIntegration_ = false;
+
   // The VT escape sequence interpreter.
   this.vt = new hterm.VT(this);
 
@@ -681,6 +684,10 @@ hterm.Terminal.prototype.setProfile = function(
 
     'terminal-encoding': (v) => {
       this.vt.setEncoding(v);
+    },
+
+    'tmux-integration': (v) => {
+      this.enableTmuxIntegration_ = v;
     },
 
     'user-css': (v) => {

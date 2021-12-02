@@ -605,6 +605,10 @@
 		"description": "Label text shown for the 'terminal-encoding' preference. 'Terminal encoding' refers to the encoding the terminal uses when displaying user content.",
 		"message": "Terminal encoding"
 	},
+	"HTERM_NAME_PREF_TMUX_INTEGRATION": {
+		"description": "Label text shown for the 'tmux-integration' preference. 'tmux' is the name of a program.",
+		"message": "Enable tmux integration (EXPERIMENTAL, must open a new tab)"
+	},
 	"HTERM_NAME_PREF_USER_CSS": {
 		"description": "Label text shown for the 'user-css' preference. 'CSS' refers to the 'Cascading Style Sheets' web standard and may be translated if possible.",
 		"message": "Custom CSS (URI)"
@@ -924,6 +928,10 @@
 	"HTERM_PREF_TERMINAL_ENCODING": {
 		"description": "Help text shown for the 'terminal-encoding' preference. 'Terminal encoding' refers to the encoding the terminal uses when displaying user content. 'DOCS' and 'ISO-2022' should not be translated, and 'UTF-8' may be translated as makes sense. 'terminal escape sequences' are commands executed dynamically during the runtime of the program to change behavior; see https://en.wikipedia.org/wiki/ANSI_escape_code for more details. Everything here should be translated accordingly.",
 		"message": "The default terminal encoding (DOCS).\n\nISO-2022 enables character map translations (like graphics maps).\nUTF-8 disables support for those.\n\nThe locked variant means the encoding cannot be changed at runtime via terminal escape sequences.\n\nYou should stick with UTF-8 unless you notice broken rendering with legacy applications."
+	},
+	"HTERM_PREF_TMUX_INTEGRATION": {
+		"description": "Help text shown for the 'tmux-integration' preference. 'tmux' is the name of a program.",
+		"message": "If true, tmux integration will be enabled. This is an experimental feature.\n\nRun 'tmux -CC' to start."
 	},
 	"HTERM_PREF_USER_CSS": {
 		"description": "Help text shown for the 'user-css' preference. 'stylesheet' is a technical term in the CSS (Cascading Style Sheets) standard and may be translated if possible. 'terminal document' refers to the web page containing the terminal program.",

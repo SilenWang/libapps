@@ -119,6 +119,7 @@ export function definePrefs(prefs) {
   prefs.definePreference('screen-padding-size', DEFAULT_SCREEN_PADDING_SIZE);
   prefs.definePreference('theme', DEFAULT_THEME);
   prefs.definePreference('theme-variations', {});
+  prefs.definePreference('tmux-integration', false);
 }
 
 /**

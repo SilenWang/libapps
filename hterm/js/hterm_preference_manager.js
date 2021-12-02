@@ -842,6 +842,13 @@ hterm.PreferenceManager.defaultPreferences = {
       `legacy applications.`,
   ),
 
+  'tmux-integration': hterm.PreferenceManager.definePref_(
+      'Enable tmux integration',
+      hterm.PreferenceManager.Categories.Miscellaneous,
+      false, 'bool',
+      `Whether tmux integration is enabled. This is experimental.`,
+  ),
+
   'shift-insert-paste': hterm.PreferenceManager.definePref_(
       'Shift+Insert paste',
       hterm.PreferenceManager.Categories.Keyboard,

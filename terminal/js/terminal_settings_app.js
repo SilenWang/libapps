@@ -471,6 +471,12 @@ export class TerminalSettingsApp extends LitElement {
                     preference="desktop-notification-bell">
                 </terminal-settings-checkbox>
               </li>
+              <li class="setting-container"
+                  title="${msg('HTERM_PREF_TMUX_INTEGRATION')}">
+                <h4>${msg('HTERM_NAME_PREF_TMUX_INTEGRATION')}</h4>
+                <terminal-settings-checkbox preference="tmux-integration">
+                </terminal-settings-checkbox>
+              </li>
             </ul>
         </section>
 

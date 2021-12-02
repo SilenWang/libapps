@@ -129,8 +129,9 @@ terminal.init = function(element) {
     term.setCursorPosition(0, 0);
     term.setCursorVisible(true);
 
-    if (window.enableTmuxIntegration &&
+    if (term.enableTmuxIntegration_ &&
         params.has(TMUX_CHANNEL_URL_PARAM_NAME)) {
+      // We're opening a new terminal to display a (possibly new) tmux window.
       /* eslint-disable-next-line no-new */
       new TmuxClientWindow({
         channelName: /** @type {string} */(params.get(
@@ -221,8 +222,8 @@ terminal.Command.prototype.onProcessOutput_ = function(id, type, text) {
  * Start the terminal command.
  */
 terminal.Command.prototype.run = function() {
-  // TODO(1252271): use a chrome flag to control this.
-  if (window.enableTmuxIntegration) {
+  // TODO(crbug.com/1252271): Enable this by default once it's ready.
+  if (this.term_.enableTmuxIntegration_) {
     this.tmuxControllerDriver_.installHtermTmuxParser();
   }
 
