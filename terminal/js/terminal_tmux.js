@@ -272,6 +272,7 @@ export class TmuxControllerDriver {
           'serverWindows_ is not empty when the tmux process has stopped');
       this.serverWindows_.clear();
     }
+    this.term_.newLine();
   }
 
   onBeforeUnload_() {
