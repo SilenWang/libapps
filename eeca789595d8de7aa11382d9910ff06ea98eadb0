@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f8e9df6_25eda79f",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-02T07:44:02Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to touch hterm at all for this (this won\u0027t work for hterm anyway). Just modifying definePrefs() in terminal_common.js should be enough.",
+      "range": {
+        "startLine": 844,
+        "startChar": 0,
+        "endLine": 851,
+        "endChar": 0
+      },
+      "revId": "eeca789595d8de7aa11382d9910ff06ea98eadb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "434b1456_fecff267",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-02T07:44:02Z",
+      "side": 1,
+      "message": "for terminal specific strings, we prefix it with `TERMINAL_`. You can find plenty of examples in this file.",
+      "range": {
+        "startLine": 608,
+        "startChar": 2,
+        "endLine": 608,
+        "endChar": 7
+      },
+      "revId": "eeca789595d8de7aa11382d9910ff06ea98eadb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec6b1314_ec308060",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-02T07:44:02Z",
+      "side": 1,
+      "message": "what do you mean by \"must open a new tab\"? This is displayed as the lable of the toggle, right? I would say something like \"Experimental tmux integration\".",
+      "range": {
+        "startLine": 610,
+        "startChar": 14,
+        "endLine": 610,
+        "endChar": 73
+      },
+      "revId": "eeca789595d8de7aa11382d9910ff06ea98eadb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48fda219_76e3eed2",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-02T07:44:02Z",
+      "side": 1,
+      "message": "probably `term.getPrefs().get(\u0027tmux-integration\u0027)`",
+      "range": {
+        "startLine": 132,
+        "startChar": 8,
+        "endLine": 132,
+        "endChar": 35
+      },
+      "revId": "eeca789595d8de7aa11382d9910ff06ea98eadb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0972d8a_2f902102",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-02T07:44:02Z",
+      "side": 1,
+      "message": "I am not sure what you means by \"opening a new terminal\". The code here does not open a new terminal tab/windows, but it going to use the current tab as a tmux \"client\" window. I would just remove this.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 78
+      },
+      "revId": "eeca789595d8de7aa11382d9910ff06ea98eadb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9eed0ab_b6f69ad2",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-02T07:44:02Z",
+      "side": 1,
+      "message": "Maybe just remove this comment",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 69
+      },
+      "revId": "eeca789595d8de7aa11382d9910ff06ea98eadb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
