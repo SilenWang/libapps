@@ -118,6 +118,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5427edaf_0df1c8cc",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-02T22:33:10Z",
+      "side": 1,
+      "message": "Btw, what actually open a new terminal window is `chrome.terminalPrivate.openWindow()`. This is currently called by ServerWindow, but I am moving it out soon.",
+      "parentUuid": "e0972d8a_2f902102",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 78
+      },
+      "revId": "eeca789595d8de7aa11382d9910ff06ea98eadb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9eed0ab_b6f69ad2",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 1
