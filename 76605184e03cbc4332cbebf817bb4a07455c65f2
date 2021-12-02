@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "987e7b63_9659ae0c",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-02T09:55:26Z",
+      "side": 1,
+      "message": "I don\u0027t mind doing this. But the PseudoTmuxCommand should take of it. Let\u0027s add a stop method to it and we can call it here.",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 25
+      },
+      "revId": "76605184e03cbc4332cbebf817bb4a07455c65f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
