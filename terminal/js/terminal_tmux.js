@@ -699,6 +699,8 @@ class ServerWindow extends tmux.Window {
   }
 }
 
+const REACTIVE_RESIZE_BACKOFF_MILLISECONDS = 5000;
+
 /**
  * The window class on the client end. It communicates with the corresponding
  * tmux window / ServerWindow over a broadcast channel.
@@ -725,10 +727,25 @@ export class ClientWindow {
     this.io_ = term.io;
     this.channelName_ = channelName;
 
+    /** @private {null|string} */
     this.windowId_ = null;
     /** @private {null|string} */
     this.paneId_ = null;
     this.closed_ = false;
+
+    /**
+     * When
+     * - we receive a layout update and
+     * - the tmux window/pane size does not match our terminal size,
+     * we "reactively" send a resize command to tmux.
+     *
+     * If there is another tmux client doing the same thing, we might get into a
+     * infinate resizing loop. To avoid that, we keep a timestamp (in
+     * milliseconds), before which we do not resize tmux again.
+     *
+     * @type {number}
+     */
+    this.reactiveResizeBackoff_ = 0;
 
     this.channel_ = new ClientChannel({
       channelName,
@@ -750,6 +767,7 @@ export class ClientWindow {
     this.paneSyncStarted_ = false;
 
     this.io_.onVTKeystroke = this.io_.sendString = this.sendString_.bind(this);
+    this.io_.onTerminalResize = this.onTerminalResize_.bind(this);
 
     window.addEventListener('beforeunload', () => {
       // If we have already received a `onClose()` from the server side, there
@@ -797,6 +815,7 @@ export class ClientWindow {
    * @param {string} windowId
    */
   init(windowId) {
+    console.log(`ClientWindow inited with windowId=${windowId}`);
     this.windowId_ = windowId;
     this.serverWindowRpc_.requestLayoutUpdate(windowId);
   }
@@ -818,44 +837,45 @@ export class ClientWindow {
       console.error(`Unexpected paneId ${paneId}`);
       return;
     }
+    console.log('pane sync started');
     this.paneSyncStarted_ = true;
   }
 
   /** @override */
   onLayoutUpdate(layout) {
-    // TODO(1252271): The logic here is temporary. We need to properly handle
-    // resizing, pane id update, and multi-panes...
-
     if (!layout.paneId) {
       // Layout is a complex layout with multiple panes.
-      this.warn_('multi-pane windows are not supported yet');
-      this.paneId_ = null;
-      return;
-    }
-
-    if (this.paneId_ === null) {
-      this.paneId_ = layout.paneId;
-    } else if (this.paneId_ !== layout.paneId) {
-      this.warn_('changing pane in a window is not supported yet');
-      this.paneId_ = null;
+      if (this.paneId_ !== null) {
+        this.paneId_ = null;
+        this.term_.wipeContents();
+      }
+      this.error_('multi-pane windows are not supported yet');
       return;
     }
 
     const screenSize = this.term_.screenSize;
     if (layout.xSize !== screenSize.width ||
         layout.ySize !== screenSize.height) {
-      // TODO(1252271): temporary solution for preventing infinate loop if for
-      // some reason tmux refused to resize.
-      if (++this.resizeCount_ > 3) {
-        throw new Error('resized too many times');
+      const now = (new Date()).getTime();
+      if (now > this.reactiveResizeBackoff_) {
+        this.controllerRpc_.resizeWindow(/** @type {string} */(this.windowId_),
+            this.term_.screenSize.width, this.term_.screenSize.height);
+        this.reactiveResizeBackoff_ = now +
+            REACTIVE_RESIZE_BACKOFF_MILLISECONDS;
+      } else {
+        this.term_.showOverlay('Failed to resize the tmux window to match the' +
+            ' terminal. Resize the terminal to try again.', 5000);
       }
-      this.controllerRpc_.resizeWindow(/** @type {string} */(this.windowId_),
-          this.term_.screenSize.width, this.term_.screenSize.height);
-      return;
     }
 
-    this.resizeCount_ = 0;
-    this.controllerRpc_.syncPane(/** @type {string} */(this.paneId_));
+    if (layout.paneId !== this.paneId_) {
+      console.log(`updating paneId from ${this.paneId_} to ${layout.paneId}`);
+      this.term_.wipeContents();
+        console.log('unable to counter resize');
+      this.paneId_ = layout.paneId;
+      this.paneSyncStarted_ = false;
+      this.controllerRpc_.syncPane(/** @type {string} */(this.paneId_));
+    }
   }
 
   /** @override */
@@ -883,10 +903,21 @@ export class ClientWindow {
   }
 
   /**
+   * @param {string|number} width
+   * @param {string|number} height
+   */
+  onTerminalResize_(width, height) {
+    width = Number(width);
+    height = Number(height);
+    this.controllerRpc_.resizeWindow(/** @type {string} */(this.windowId_),
+        width, height);
+  }
+
+  /**
    * @param {string} text
    */
-  warn_(text) {
-    console.warn(text);
+  error_(text) {
+    console.error(text);
     this.io_.print(text);
   }
 
