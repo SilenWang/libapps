@@ -46,6 +46,30 @@
       },
       "revId": "2e054413ca01950b96abbe26ae8ccd731fbf4be1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cce9491_00aa024c",
+        "filename": "terminal/js/terminal_test_mocks.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-07T06:46:51Z",
+      "side": 1,
+      "message": "I don\u0027t think it is very useful to add it here. I believe closure compiler does not check this currently. I added it for some other functions in this cl because I want to emphasize that the caller needs to handle the exception.",
+      "parentUuid": "aefc0d4a_cea50f3d",
+      "range": {
+        "startLine": 505,
+        "startChar": 6,
+        "endLine": 505,
+        "endChar": 12
+      },
+      "revId": "2e054413ca01950b96abbe26ae8ccd731fbf4be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
