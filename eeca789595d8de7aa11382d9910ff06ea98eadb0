@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "badd3b39_5711a8b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-07T23:27:47Z",
+      "side": 1,
+      "message": "I agree that it is not strictly necessary. But this feature is still under development (although it has become much less broken in the last week), so I think it is fine to hide it under a preference.",
+      "parentUuid": "80ba919b_24a8a6de",
+      "revId": "eeca789595d8de7aa11382d9910ff06ea98eadb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f8e9df6_25eda79f",
         "filename": "hterm/js/hterm_preference_manager.js",
         "patchSetId": 1
