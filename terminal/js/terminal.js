@@ -14,6 +14,10 @@ export const terminal = {};
 /** @type {!lib.PreferenceManager} */
 window.preferenceManager;
 
+// FIXME
+window.enableTmuxIntegration = true;
+
+
 /**
  * The Terminal command.
  *
@@ -267,7 +271,8 @@ terminal.Command.prototype.run = function(tracker, launchInfo) {
       return;
     }
 
-    window.onbeforeunload = this.onBeforeUnload_.bind(this);
+    // FIXME
+    // window.onbeforeunload = this.onBeforeUnload_.bind(this);
     this.id_ = id;
     this.isFirstOutput_ = true;
 
