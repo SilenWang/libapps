@@ -352,17 +352,6 @@ export class Controller {
   }
 
   /**
-   * Resize a tmux window.
-   *
-   * @param {string} winId
-   * @param {number} xSize
-   * @param {number} ySize
-   */
-  resizeWindow(winId, xSize, ySize) {
-    this.queueCommand(`resize-window -t ${winId} -x ${xSize} -y ${ySize}`);
-  }
-
-  /**
    * Create a tmux window.
    */
   newWindow() {
