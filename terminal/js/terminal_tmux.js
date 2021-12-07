@@ -700,6 +700,7 @@ class ServerWindow extends tmux.Window {
 }
 
 const REACTIVE_RESIZE_BACKOFF_MILLISECONDS = 5000;
+const SYNC_PANE_HISTORY_SIZE = 1000;
 
 /**
  * The window class on the client end. It communicates with the corresponding
@@ -874,7 +875,11 @@ export class ClientWindow {
         console.log('unable to counter resize');
       this.paneId_ = layout.paneId;
       this.paneSyncStarted_ = false;
-      this.controllerRpc_.syncPane(/** @type {string} */(this.paneId_));
+      // TODO(crbug.com/1252271): Ideally, we don't want to just pull in a fixed
+      // amount of history at the beginning. Instead, we want to retrieve
+      // history dynamically when the user scrolls up.
+      this.controllerRpc_.syncPane(/** @type {string} */(this.paneId_),
+          SYNC_PANE_HISTORY_SIZE);
     }
   }
 
