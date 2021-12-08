@@ -16,6 +16,24 @@
       "message": "API methods that we expect people to rebind are normally set at the class level rather than in the constructor.  see onVTKeystroke, onMouse, etc...\n\nin most cases we set it to a stub func, but you could set it to undefined i think.",
       "revId": "25b3c1a71aeb226c49f08e786d4725106a374902",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c77d5267_172b90d1",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-08T05:16:47Z",
+      "side": 1,
+      "message": "done (set to stub func)",
+      "parentUuid": "d988a9af_f7147976",
+      "revId": "25b3c1a71aeb226c49f08e786d4725106a374902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
