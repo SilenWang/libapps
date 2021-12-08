@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba76c1a3_12777124",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-12-08T10:37:20Z",
+      "side": 1,
+      "message": "from the user\u0027s pov, tmux control mode doesn\u0027t work.  before your CLs, trying to use it would mess up the terminal and make it unusable.  after your CLs, it might work, or it might misbehave in a diff way.  which is why i don\u0027t think a setting is necessary.",
+      "parentUuid": "badd3b39_5711a8b5",
+      "revId": "eeca789595d8de7aa11382d9910ff06ea98eadb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f8e9df6_25eda79f",
         "filename": "hterm/js/hterm_preference_manager.js",
         "patchSetId": 1
