@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b3ae3ea_595b4fe2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-09T02:56:22Z",
+      "side": 1,
+      "message": "FWIW, tmux control mode will not break terminal even without the integration logic (especially after cl 3229052). The sequence is just consumed and ignored. Pressing enter will exit it.",
+      "parentUuid": "ba76c1a3_12777124",
+      "revId": "eeca789595d8de7aa11382d9910ff06ea98eadb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f8e9df6_25eda79f",
         "filename": "hterm/js/hterm_preference_manager.js",
         "patchSetId": 1
