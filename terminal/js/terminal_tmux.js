@@ -5,7 +5,12 @@
 import * as tmux from './tmux.js';
 
 /**
- * @fileoverview Code to support tmux intergration in the Terminal app.
+ * @fileoverview Tmux integration for hterm. It also provides the
+ * infrastructure to support hosting tmux windows in different tabs over
+ * broadcast channels.
+ *
+ * TODO(1252271): Better documentation (e.g. description and relation for the
+ * main components, and the two flows of new window).
  */
 
 // TODO(1252271): Opening vim seems to kill the browser process. The
@@ -14,8 +19,6 @@ import * as tmux from './tmux.js';
 // TODO(1252271): I think we will want to support nested tmux controllers (i.e.
 // running a tmux controller in a child window controled by another tmux
 // controller). Let's make sure that works.
-
-export const TMUX_CHANNEL_URL_PARAM_NAME = 'tmuxChannel';
 
 /**
  * This provides a command line interface for the user to interact with tmux
@@ -112,14 +115,115 @@ export class PseudoTmuxCommand {
 }
 
 /**
+ * A channel hosted by TmuxControllerDriver. This allows users to send requests
+ * to the driver remotely.
+ *
+ * This currently is only used by `ClientWindow.open()` to request a tmux
+ * window (and the associated ServerWindow). The protocol is as follows:
+ *
+ * - ClientWindow side sends `{id: '...'}`
+ * - If successful, the driver responds with `{id: '...', windowChannelName:
+ *   '...'}`; otherwise, the driver responds with `{id: '...', error: '...'}`.
+ *   The id here should match the one in the last step.
+ */
+export class DriverChannel {
+  /**
+   * @param {function(string)} onRequestOpenWindow
+   */
+  constructor(onRequestOpenWindow) {
+    this.onRequestOpenWindow_ = onRequestOpenWindow;
+
+    this.channelName_ = uniqueId();
+    this.channel_ = new BroadcastChannel(this.channelName_);
+    this.channel_.onmessage = this.onMessage_.bind(this);
+  }
+
+  /**
+   * Request to open a tmux window and the associated ServerWindow.
+   *
+   * @param {string} driverChannelName The channel name of the DriverChannel to
+   *     which we send the request.
+   * @return {!Promise<string>} The channel name of the newly opened
+   *     ServerWindow.
+   * @throws {!Error}
+   */
+  static async requestOpenWindow(driverChannelName) {
+    return new Promise((resolve, reject) => {
+      const id = uniqueId();
+      const driverChannel = new BroadcastChannel(driverChannelName);
+      driverChannel.onmessage = (ev) => {
+        if (ev.data.id !== id) {
+          return;
+        }
+
+        if (ev.data.error !== undefined) {
+          reject(new Error(ev.data.error));
+        } else {
+          resolve(ev.data.windowChannelName);
+        }
+        driverChannel.close();
+      };
+
+      setTimeout(() => {
+        // This is fine because first resolve/reject wins. See
+        // https://262.ecma-international.org/6.0/#sec-promise-reject-functions
+        reject(new Error('timeout'));
+      }, 5 * 1000);
+
+      driverChannel.postMessage({id});
+    });
+  }
+
+  /**
+   * @return {string} The channel name.
+   */
+  get channelName() {
+    return this.channelName_;
+  }
+
+  /**
+   * Resolve a request for a server window.
+   *
+   * @param {string} id The request id.
+   * @param {(string|undefined)} windowChannelName The channelName for the newly
+   *     opened ServerWindow if it was successful.
+   * @param {(string|undefined)} error The error message if there is one.
+   */
+  resolve(id, windowChannelName, error) {
+    this.channel_.postMessage({id, windowChannelName, error});
+  }
+
+  /**
+   * @param {!MessageEvent} ev
+   */
+  onMessage_(ev) {
+    const {id} = ev.data;
+    this.onRequestOpenWindow_(ev.data.id);
+  }
+}
+
+/**
  * This class connects to the terminal IO and drives a `tmux.Controller`.
+ *
+ * TODO(1252271): We should add a close method. And it should properly close all
+ * the broadcast channel (e.g. DriverChannel and ServerChannel).
  */
 export class TmuxControllerDriver {
   /**
-   * @param {!hterm.Terminal} term
+   * Construct a tmux controller driver.
+   *
+   * @param {{
+   *   term: !hterm.Terminal,
+   *   onOpenWindow: function({driver, channelName}),
+   * }} obj onOpenWindow() will be called with `this` and the channel name for
+   *     the new window (unless the window is requested by
+   *     `ClientWindow.open()`). The callback should construct a `ClientWindow`
+   *     with the channel name.
+   *
    */
-  constructor(term) {
+  constructor({term, onOpenWindow}) {
     this.term_ = term;
+    this.onOpenWindow_ = onOpenWindow;
 
     /** @private {?tmux.Controller} */
     this.controller_ = null;
@@ -129,86 +233,40 @@ export class TmuxControllerDriver {
     this.pseudoTmuxCommand_ = null;
     /** @const @private {!Set<!ServerWindow>} */
     this.serverWindows_ = new Set();
+    this.started_ = false;
+
+    /** @const @private {!Array<string>} */
+    this.pendingOpenWindowRequests_ = [];
+    this.driverChannel_ = new DriverChannel(
+        this.onRequestOpenWindow_.bind(this));
 
     this.onBeforeUnload_ = this.onBeforeUnload_.bind(this);
   }
 
+  get channelName() {
+    return this.driverChannel_.channelName;
+  }
+
   /**
-   * Tmux in control mode sends a DCS sequence. This function installs a handler
-   * to `hterm.VT.DCS` to handle that.
-   *
-   * TODO(1252271): move the parser to hterm.
+   * Install the driver to the hterm.Terminal object.
    */
-  installHtermTmuxParser() {
-    /**
-     * Parser for the content. This separates lines and passes them to the
-     * controller.
-     *
-     * @param {!hterm.VT.ParseState} parseState
-     */
-    const tmuxContentParser = (parseState) => {
-      const args = parseState.args;
-      if (!args.length) {
-        // This stores the unfinished line.
-        args[0] = '';
-      }
-      // Consume as many lines as possible.
-      while (true) {
-        const buf = parseState.peekRemainingBuf();
-        const lineEnd = buf.indexOf('\r\n');
-        if (lineEnd === -1) {
-          parseState.args[0] += buf;
-          parseState.resetBuf();
-          return;
-        }
-        const line = args[0] + buf.slice(0, lineEnd);
-        args[0] = '';
-        parseState.advance(lineEnd + 2);
-        this.controller_.interpretLine(line);
-        if (line.startsWith('%exit')) {
-          // tmux is exiting.
-          parseState.resetArguments();
-          parseState.func = stParser;
-          this.onStop_();
-          return;
-        }
-      }
-    };
+  install() {
+    this.term_.onTmuxControlModeLine = this.onTmuxControlModeLine_.bind(this);
+  }
 
-    /**
-     * Parser for the ST when the DCS sequence is ending.
-     *
-     * @this {!hterm.VT}
-     * @param {!hterm.VT.ParseState} parseState
-     */
-    function stParser(parseState) {
-      // TODO(1252271): Ideally, we don't use private functions. This will be
-      // removed later when we are able to move the parser to hterm.
-      if (!this.parseUntilStringTerminator_(parseState)) {
-        console.error('failed to parse string terminator');
-        return;
-      }
-
-      if (parseState.func !== stParser) {
-        // Parsing is done!
-        if (parseState.args[0]) {
-          console.error(
-              `extra data before the string terminator: ${parseState.args[0]}`);
-        }
-        parseState.resetArguments();
-      }
+  onTmuxControlModeLine_(line) {
+    if (!this.started_) {
+      this.started_ = true;
+      this.onStart_();
     }
 
-    /** @param {!hterm.VT.ParseState} parseState */
-    hterm.VT.DCS['p'] = (parseState) => {
-      const args = parseState.args;
-      // If it is tmux DCS sequence, we override the parse function.
-      if (args.length === 1 && args[0] === '1000') {
-        parseState.resetArguments();
-        parseState.func = tmuxContentParser;
-        this.onStart_();
-      }
-    };
+    if (line !== null) {
+      this.controller_.interpretLine(line);
+      return;
+    }
+
+    this.started_ = false;
+    this.onStop_();
   }
 
   /**
@@ -221,17 +279,7 @@ export class TmuxControllerDriver {
 
     this.ioPropertyBackup_ = {};
     this.controller_ = new tmux.Controller({
-      openWindow: ({windowId, controller}) => {
-        const serverWindow = new ServerWindow({
-          windowId,
-          controller,
-          onClose: () => {
-            this.serverWindows_.delete(serverWindow);
-          },
-        });
-        this.serverWindows_.add(serverWindow);
-        return serverWindow;
-      },
+      openWindow: this.openWindow_.bind(this),
       input: io.sendString.bind(io),
     });
     this.pseudoTmuxCommand_ = new PseudoTmuxCommand(
@@ -253,10 +301,39 @@ export class TmuxControllerDriver {
   }
 
   /**
+   * @param {{
+   *   windowId: string,
+   *   controller: !tmux.Controller,
+   * }} obj
+   * @return {!ServerWindow}
+   */
+  openWindow_({windowId, controller}) {
+    const serverWindow = new ServerWindow({
+      windowId,
+      controller,
+      onClose: () => {
+        this.serverWindows_.delete(serverWindow);
+      },
+    });
+    this.serverWindows_.add(serverWindow);
+
+    const pendingRequest = this.pendingOpenWindowRequests_.shift();
+    if (pendingRequest) {
+      this.driverChannel_.resolve(pendingRequest, serverWindow.channelName,
+          undefined);
+    } else {
+      this.onOpenWindow_({driver: this, channelName: serverWindow.channelName});
+    }
+
+    return serverWindow;
+  }
+
+  /**
    * Stop handling tmux control mode.
    */
   onStop_() {
     window.removeEventListener('beforeunload', this.onBeforeUnload_);
+    this.cleanUpPendingOpenWindowRequests_('controller has stopped');
 
     this.controller_ = null;
     this.pseudoTmuxCommand_ = null;
@@ -280,6 +357,33 @@ export class TmuxControllerDriver {
     for (const serverWindow of Array.from(this.serverWindows_)) {
       serverWindow.onClose();
     }
+    this.cleanUpPendingOpenWindowRequests_('driver\'s page is unloading');
+  }
+
+  /**
+   * @param {string} reason This will be sent as the error message for the
+   *     requests.
+   */
+  cleanUpPendingOpenWindowRequests_(reason) {
+    for (const id of this.pendingOpenWindowRequests_) {
+      console.warn(`clean up open window request ${id}`);
+      this.driverChannel_.resolve(id, undefined, reason);
+    }
+  }
+
+  /**
+   * @param {string} id
+   */
+  onRequestOpenWindow_(id) {
+    if (!this.controller_) {
+      console.warn(
+          `controller does not exist. Rejecting open window request ${id}`);
+      this.driverChannel_.resolve(id, undefined, 'controller does not exist');
+      return;
+    }
+
+    this.pendingOpenWindowRequests_.push(id);
+    this.controller_.newWindow();
   }
 }
 
@@ -330,7 +434,7 @@ function uniqueId() {
  * here, the communication is in unicast manner. At the beginning, there is a
  * handshake procedure for the pair to set up a session id.
  *
- * - At the very beginning, ClientChannel sents `['CONNECT', {requestId:
+ * - At the very beginning, ClientChannel sends `['CONNECT', {requestId:
  *   '...'}]` to the BroadcastChannel.
  * - The ServerChannel on the same BroadcastChannel recieves the request, it
  *   'disconnect' any previous connected ClientChannel, and replies
@@ -461,7 +565,7 @@ class ServerWindow extends tmux.Window {
    * @param {{
    *   windowId: string,
    *   controller: !tmux.Controller,
-   *   onClose: function()
+   *   onClose: function(),
    * }} param1 onClose() will be called when this.onClose() is called.
    */
   constructor({windowId, controller, onClose}) {
@@ -470,9 +574,9 @@ class ServerWindow extends tmux.Window {
     this.controller_ = controller;
     this.onClose_ = onClose;
 
-    const channelName = uniqueId();
+    this.channelName_ = uniqueId();
     this.channel_ = new ServerChannel({
-      channelName,
+      channelName: this.channelName_,
       onConnected: this.onConnected_.bind(this),
       onData: this.onData_.bind(this),
     });
@@ -484,16 +588,16 @@ class ServerWindow extends tmux.Window {
     this.clientWindowRpc_ = /** @type {!ClientWindow} */(createMethodProxy(
         (data) => this.channel_.postMessage(data)));
 
-    const url = `${location.origin}/html/terminal.html?` +
-        `${TMUX_CHANNEL_URL_PARAM_NAME}=${encodeURIComponent(channelName)}`;
-    chrome.terminalPrivate.openWindow({url});
-
     // TODO(1252271): We should be able to use something like Proxy to avoid
     // spelling out the methods.
     for (const method of ['onLayoutUpdate', 'onPaneOutput',
         'onPaneCursorUpdate', 'onPaneSyncStart']) {
       this[method] = this.clientWindowRpc_[method];
     }
+  }
+
+  get channelName() {
+    return this.channelName_;
   }
 
   /**
@@ -541,8 +645,8 @@ class ServerWindow extends tmux.Window {
 }
 
 /**
- * The window class on the client end. It communicates with ServerWindow running
- * in another tab.
+ * The window class on the client end. It communicates with the corresponding
+ * tmux window / ServerWindow over a broadcast channel.
  *
  * Note that ClientWindow does not actually extend tmux.Window since we don't
  * pass it to tmux.Controller. But it should implement all the methods, so we
@@ -552,9 +656,19 @@ class ServerWindow extends tmux.Window {
  * @extends {tmux.Window}
  */
 export class ClientWindow {
+  /**
+   * Construct a client window (when you already knows the window channel name).
+   * Also see the open() static function in this class.
+   *
+   * @param {{
+   *   channelName: string,
+   *   term: !hterm.Terminal,
+   * }} obj
+   */
   constructor({channelName, term}) {
     this.term_ = term;
     this.io_ = term.io;
+    this.channelName_ = channelName;
 
     this.windowId_ = null;
     /** @private {null|string} */
@@ -591,6 +705,35 @@ export class ClientWindow {
         this.serverWindowRpc_.killWindow();
       }
     });
+  }
+
+  /**
+   * Open a new ClientWindow, a new tmux window / ServerWindow will also open on
+   * the driver side.
+   *
+   * @param {{
+   *   driverChannelName: string,
+   *   term: !hterm.Terminal,
+   * }} obj
+   * @return {!Promise<!ClientWindow>}
+   * @throws {!Error}
+   */
+  static async open({driverChannelName, term}) {
+    console.log('requesting server window from: ', driverChannelName);
+    const channelName = await DriverChannel.requestOpenWindow(
+        driverChannelName);
+    console.log('got channelName: ', channelName);
+    return new ClientWindow({
+      channelName: channelName,
+      term,
+    });
+  }
+
+  /**
+   * @return {string} The channel name.
+   */
+  get channelName() {
+    return this.channelName_;
   }
 
   /**
@@ -664,7 +807,7 @@ export class ClientWindow {
   onPaneCursorUpdate(paneId, x, y) {
     // TODO(1252271): avoid calling hterm's private function?
     this.term_.scheduleSyncCursorPosition_();
-    this.term_.restoreCursor({row: y, column: x});
+    this.term_.restoreCursor(new hterm.RowCol(y, x));
   }
 
   /** @override */
