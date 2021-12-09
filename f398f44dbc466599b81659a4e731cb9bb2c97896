@@ -33,6 +33,23 @@
       "message": "please define \"popular glyphs\" in terms of exact codepoints you\u0027re interested in here.  the answer can change the direction of discussion greatly.",
       "revId": "f398f44dbc466599b81659a4e731cb9bb2c97896",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ab51d51_97785739",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2021-12-09T12:06:49Z",
+      "side": 1,
+      "message": "\u0027Powerline for Noto Sans Mono\u0027 only works if you\u0027ve also loaded the matching web font.\n\nIn terminal, and in nassh we add some CSS to load the web fonts:\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/terminal/js/terminal_common.js;l\u003d205;drc\u003dfe90120e7ead3d54e8d92ac705065ebe1422de91\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/nassh/js/nassh_main.js;l\u003d92;drc\u003d305975852b63288f4a8a09f492904de094a4b3bb\n\nIn terminal, we set the font-family to be something like:\n\u0027\"Noto Sans Mono\", \"Powerline for Noto Sans Mono\"\u0027\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/terminal/js/terminal_common.js;l\u003d78;drc\u003dfe90120e7ead3d54e8d92ac705065ebe1422de91\n\nThe expectation for nassh was that users could optionally set this font in prefs.\n\nI think it makes the most sense for these 2 pieces of logic to be together.  I don\u0027t konw if hterm could include logic to manage the CSS, or maybe nassh could modify fonts similar to what terminal does.\n\nI\u0027m not sure we need to make this change for either hterm or nassh.  Terminal-SSH should already be getting both css and fonts set in the right way.",
+      "revId": "f398f44dbc466599b81659a4e731cb9bb2c97896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
