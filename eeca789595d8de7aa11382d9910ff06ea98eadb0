@@ -72,6 +72,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f8429e5_8e59b37a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-12-09T03:14:26Z",
+      "side": 1,
+      "message": "After discussion with lxj@, I\u0027ll rework this CL to enable tmux integration by default like vapier@ suggested.",
+      "revId": "eeca789595d8de7aa11382d9910ff06ea98eadb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f8e9df6_25eda79f",
@@ -85,6 +102,30 @@
       "writtenOn": "2021-12-02T07:44:02Z",
       "side": 1,
       "message": "I don\u0027t think we want to touch hterm at all for this (this won\u0027t work for hterm anyway). Just modifying definePrefs() in terminal_common.js should be enough.",
+      "range": {
+        "startLine": 844,
+        "startChar": 0,
+        "endLine": 851,
+        "endChar": 0
+      },
+      "revId": "eeca789595d8de7aa11382d9910ff06ea98eadb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e30378_2ff01492",
+        "filename": "hterm/js/hterm_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-12-09T03:14:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f8e9df6_25eda79f",
       "range": {
         "startLine": 844,
         "startChar": 0,
@@ -118,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02949a4f_876f206a",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-12-09T03:14:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "434b1456_fecff267",
+      "range": {
+        "startLine": 608,
+        "startChar": 2,
+        "endLine": 608,
+        "endChar": 7
+      },
+      "revId": "eeca789595d8de7aa11382d9910ff06ea98eadb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec6b1314_ec308060",
@@ -131,6 +196,30 @@
       "writtenOn": "2021-12-02T07:44:02Z",
       "side": 1,
       "message": "what do you mean by \"must open a new tab\"? This is displayed as the lable of the toggle, right? I would say something like \"Experimental tmux integration\".",
+      "range": {
+        "startLine": 610,
+        "startChar": 14,
+        "endLine": 610,
+        "endChar": 73
+      },
+      "revId": "eeca789595d8de7aa11382d9910ff06ea98eadb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd083838_d0bb9615",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-12-09T03:14:26Z",
+      "side": 1,
+      "message": "Done\n\nI was trying to add a hint that it only applies to new tabs opened after the setting is changed.",
+      "parentUuid": "ec6b1314_ec308060",
       "range": {
         "startLine": 610,
         "startChar": 14,
@@ -211,6 +300,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae03de38_4643430d",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-12-09T03:14:26Z",
+      "side": 1,
+      "message": "Done\n\nI was trying to add a note because there are two places where enableTmuxIntegration is checked, but for different reasons.",
+      "parentUuid": "5427edaf_0df1c8cc",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 78
+      },
+      "revId": "eeca789595d8de7aa11382d9910ff06ea98eadb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9eed0ab_b6f69ad2",
@@ -224,6 +337,30 @@
       "writtenOn": "2021-12-02T07:44:02Z",
       "side": 1,
       "message": "Maybe just remove this comment",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 69
+      },
+      "revId": "eeca789595d8de7aa11382d9910ff06ea98eadb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e213107_29c10f0a",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-12-09T03:14:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9eed0ab_b6f69ad2",
       "range": {
         "startLine": 225,
         "startChar": 0,
