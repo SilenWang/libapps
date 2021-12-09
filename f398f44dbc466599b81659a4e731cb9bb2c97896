@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05f78566_1f7f3add",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-12-09T11:05:23Z",
+      "side": 1,
+      "message": "this says \"nassh\" but it\u0027s updating hterm ...",
+      "revId": "f398f44dbc466599b81659a4e731cb9bb2c97896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e06a4f31_1d096de6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-12-09T11:05:23Z",
+      "side": 1,
+      "message": "please define \"popular glyphs\" in terms of exact codepoints you\u0027re interested in here.  the answer can change the direction of discussion greatly.",
+      "revId": "f398f44dbc466599b81659a4e731cb9bb2c97896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
