@@ -462,7 +462,9 @@ hterm.PreferenceManager.defaultPreferences = {
   'font-family': hterm.PreferenceManager.definePref_(
       'Text font family',
       hterm.PreferenceManager.Categories.Appearance,
-      '"DejaVu Sans Mono", "Noto Sans Mono", "Everson Mono", FreeMono, ' +
+      '"DejaVu Sans Mono", "Noto Sans Mono", ' +
+      '"Powerline for Noto Sans Mono", ' +
+      '"Everson Mono", FreeMono, ' +
       'Menlo, Terminal, monospace',
       'string',
       `Default font family for the terminal text.`,
