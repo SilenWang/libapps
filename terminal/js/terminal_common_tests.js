@@ -159,14 +159,6 @@ describe('terminal_common_tests.js', () => {
   });
 
   describe('getTerminalLaunchInfo for tmux', function() {
-    beforeEach(function() {
-      window.enableTmuxIntegration = true;
-    });
-
-    afterEach(function() {
-      window.enableTmuxIntegration = false;
-    });
-
     it('follows parent', function() {
       const fakeActiveTracker =
         /** @type {!TerminalActiveTracker} */({

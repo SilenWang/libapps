@@ -285,20 +285,18 @@ export function getTerminalLaunchInfo(activeTracker, url = ORIGINAL_URL) {
   const urlParams = url.searchParams;
   const parentTerminalInfo = activeTracker.parentTerminal?.terminalInfo;
 
-  if (window.enableTmuxIntegration) {
-    if (urlParams.has(TMUX_PARAM_NAME)) {
-      return {tmux: /** @type {!TmuxLaunchInfo} */(JSON.parse(
-          /** @type {string} */(urlParams.get(TMUX_PARAM_NAME))))};
-    }
+  if (urlParams.has(TMUX_PARAM_NAME)) {
+    return {tmux: /** @type {!TmuxLaunchInfo} */(JSON.parse(
+        /** @type {string} */(urlParams.get(TMUX_PARAM_NAME))))};
+  }
 
-    const urlParamsAreEmpty = urlParams[Symbol.iterator]().next().done;
+  const urlParamsAreEmpty = urlParams[Symbol.iterator]().next().done;
 
-    if (urlParamsAreEmpty && parentTerminalInfo?.tmuxDriverChannel) {
-      return {tmux: {
-        driverChannelName: /** @type {string} */(
-            parentTerminalInfo.tmuxDriverChannel),
-      }};
-    }
+  if (urlParamsAreEmpty && parentTerminalInfo?.tmuxDriverChannel) {
+    return {tmux: {
+      driverChannelName: /** @type {string} */(
+          parentTerminalInfo.tmuxDriverChannel),
+    }};
   }
 
   const args = urlParams.getAll('args[]');
