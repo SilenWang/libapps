@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44d3abf9_53174ff9",
+        "filename": "terminal/js/tmux.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-12-10T01:43:18Z",
+      "side": 1,
+      "message": "\"that the user want to get\" -\u003e \"to get\"",
+      "range": {
+        "startLine": 342,
+        "startChar": 74,
+        "endLine": 343,
+        "endChar": 29
+      },
+      "revId": "80ffa05199155f364de9a60d937cff2fcd3fa3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
