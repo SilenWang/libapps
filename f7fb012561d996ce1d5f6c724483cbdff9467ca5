@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f73b0d6_241eef74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-12-10T01:36:16Z",
+      "side": 1,
+      "message": "Thanks, it\u0027s very helpful to know which windows are from the tmux integration.",
+      "revId": "f7fb012561d996ce1d5f6c724483cbdff9467ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
