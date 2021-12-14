@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e539579f_5cd97751",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-12-14T04:55:38Z",
+      "side": 1,
+      "message": "IIUC tmux itself is meant to use the minimum of all the attached clients\u0027 sizes.",
+      "range": {
+        "startLine": 743,
+        "startChar": 7,
+        "endLine": 743,
+        "endChar": 29
+      },
+      "revId": "f241111bbe21fde524fd2849d3a347d215981bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78b62ee4_0c18ed72",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-12-14T04:55:38Z",
+      "side": 1,
+      "message": "Private?",
+      "range": {
+        "startLine": 746,
+        "startChar": 8,
+        "endLine": 746,
+        "endChar": 12
+      },
+      "revId": "f241111bbe21fde524fd2849d3a347d215981bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba05a374_d29a966a",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-12-14T04:55:38Z",
+      "side": 1,
+      "message": "Can we make it more obvious from the name that this is an absolute time? this.nextResizeTime_ ?",
+      "range": {
+        "startLine": 748,
+        "startChar": 9,
+        "endLine": 748,
+        "endChar": 31
+      },
+      "revId": "f241111bbe21fde524fd2849d3a347d215981bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fca00e2_31dbafe7",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-12-14T04:55:38Z",
+      "side": 1,
+      "message": "Are these left over from debugging?",
+      "range": {
+        "startLine": 840,
+        "startChar": 4,
+        "endLine": 840,
+        "endChar": 37
+      },
+      "revId": "f241111bbe21fde524fd2849d3a347d215981bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
