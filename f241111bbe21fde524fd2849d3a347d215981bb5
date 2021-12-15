@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e6f236f_fa4aaefd",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-15T05:12:46Z",
+      "side": 1,
+      "message": "As discussed offline, the regular tmux client by default resize the window size to the client size when there is an input. The new patch mimics this behavior.",
+      "parentUuid": "e539579f_5cd97751",
+      "range": {
+        "startLine": 743,
+        "startChar": 7,
+        "endLine": 743,
+        "endChar": 29
+      },
+      "revId": "f241111bbe21fde524fd2849d3a347d215981bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78b62ee4_0c18ed72",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-14T04:55:38Z",
       "side": 1,
       "message": "Private?",
+      "range": {
+        "startLine": 746,
+        "startChar": 8,
+        "endLine": 746,
+        "endChar": 12
+      },
+      "revId": "f241111bbe21fde524fd2849d3a347d215981bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b4dd7e_765791e9",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-15T05:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78b62ee4_0c18ed72",
       "range": {
         "startLine": 746,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7958d73a_e2ad0ab8",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-15T05:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba05a374_d29a966a",
+      "range": {
+        "startLine": 748,
+        "startChar": 9,
+        "endLine": 748,
+        "endChar": 31
+      },
+      "revId": "f241111bbe21fde524fd2849d3a347d215981bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fca00e2_31dbafe7",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-12-14T04:55:38Z",
       "side": 1,
       "message": "Are these left over from debugging?",
+      "range": {
+        "startLine": 840,
+        "startChar": 4,
+        "endLine": 840,
+        "endChar": 37
+      },
+      "revId": "f241111bbe21fde524fd2849d3a347d215981bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b01b0f7e_c0ddddbe",
+        "filename": "terminal/js/terminal_tmux.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-15T05:12:46Z",
+      "side": 1,
+      "message": "I think it is fine to keep this here since it normally will only log once.",
+      "parentUuid": "7fca00e2_31dbafe7",
       "range": {
         "startLine": 840,
         "startChar": 4,
