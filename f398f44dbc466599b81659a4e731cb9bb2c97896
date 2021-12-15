@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad6f695a_de30f657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-15T23:16:00Z",
+      "side": 1,
+      "message": "We are actually \"correctly\" using the powerline fonts in terminal-ssh unless the font is the default one. This is because the preference manager stores the default value as `undefined` instead of the actual value, and nassh (and hterm) has a default font different from the terminal\u0027s.\n\nI think the quick fix is to set the default font as the same one as terminal in nassh when `nassh.isCrOSSystemApp()` is true. But I think this is getting more and more hacky. Ultimately, I think in terminal we should not load nassh.html. Instead, we should load terminal.html (or a modified version) so that all the usual terminal code is run. We should use nassh as a JS library instead of an web app. (p.s. this is also necessary to make the terminal new tab button work).",
+      "revId": "f398f44dbc466599b81659a4e731cb9bb2c97896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ab51d51_97785739",
