@@ -244,7 +244,6 @@ terminal.Command.prototype.onProcessOutput_ = function(id, type, text) {
  * @param {!TerminalLaunchInfo} launchInfo
  */
 terminal.Command.prototype.run = function(tracker, launchInfo) {
-  // TODO(1252271): use a chrome flag to control this.
   if (window.enableTmuxIntegration) {
     this.tmuxControllerDriver_.install();
   }

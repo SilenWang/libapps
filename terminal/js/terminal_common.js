@@ -270,6 +270,19 @@ export function composeTmuxUrl({windowChannelName, driverChannelName}) {
 }
 
 /**
+ * Returns true if tmux integration is enabled via chrome://flags.
+ *
+ * @return {!Promise<(boolean|undefined)>}
+ */
+function isTmuxIntegrationEnabled() {
+  return new Promise((resolve, reject) => {
+    chrome.terminalPrivate.getInfo((info) => {
+      resolve(info.tmux_integration);
+    });
+  });
+}
+
+/**
  * This figures out and returns the terminal launch info for the current tab.
  *
  * @param {!TerminalActiveTracker} activeTracker The global active tracker.
@@ -403,6 +416,7 @@ export function getInitialTitleCacheKey(containerId) {
  *     handler for vsh. This is mainly for testing.
  */
 export async function setUpTitleHandler(launchInfo) {
+  window.enableTmuxIntegration = await isTmuxIntegrationEnabled();
   const tracker = await TerminalActiveTracker.get();
   if (!launchInfo) {
     launchInfo = getTerminalLaunchInfo(tracker);
