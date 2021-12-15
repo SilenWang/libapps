@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "126bf9e2_4b86d6cb",
+        "filename": "libdot/bin/closure-compiler",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-15T08:05:12Z",
+      "side": 1,
+      "message": "fix this",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 7
+      },
+      "revId": "06805bc79d0a5800e52ee1f68d2806dae86497df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a8f989_9a6d2192",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-15T08:05:12Z",
+      "side": 1,
+      "message": "I think it is better and easier to do:\n\nexport const isTmuxIntegrationEnabled \u003d new Promise(...);\n\nIn terminal.js, we can do:\n\nisTmuxIntegrationEnabled.then((enabled) \u003d\u003e {\n  if (enabled) {\n    this.tmuxControllerDriver_.install();\n  }\n}\n\nFor getTerminalLaunchInfo(), let add a boolean parameter \"isTmuxIntegrationEnabled\" before the url param and let the callers get the value and pass it in. You will also need to change how we call it in terminal_common_tests.js.",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 37
+      },
+      "revId": "06805bc79d0a5800e52ee1f68d2806dae86497df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b899ec7e_af20f34a",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-15T08:05:12Z",
+      "side": 1,
+      "message": "Remove this. It is a temporary solution to use `window.enable...`. This is also bad because the user of the property need to assume that 1) setUpTitleHandler(), a irrelevant function, has run and 2) the promise has returned.",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 66
+      },
+      "revId": "06805bc79d0a5800e52ee1f68d2806dae86497df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
