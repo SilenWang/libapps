@@ -36,7 +36,9 @@ EXTERNS_DIR = libdot.DIR / 'externs'
 EXTERNS_VERSION = VERSION
 
 # The version of Chrome externs that we pull from Chromium directly.
-CHROME_EXTERNS_VERSION = 'f49daad22943e4bf291b63ca2768082d83e0a054'
+CHROME_EXTERNS_VERSION = '22054b0d5139d89d0773881063c3578d662b709b'
+# FIXME: update the above after submitting:
+# https://chromium-review.googlesource.com/c/chromium/src/+/3340360
 
 
 # We pick 50 as the mid point as it allows us to easily add files before and
