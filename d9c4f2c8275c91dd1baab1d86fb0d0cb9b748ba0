@@ -22,6 +22,30 @@
       },
       "revId": "d9c4f2c8275c91dd1baab1d86fb0d0cb9b748ba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ceb8dba_bf3425b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-12-16T06:42:10Z",
+      "side": 1,
+      "message": "Oops, typo.\n\nAFAICT, closure sees this.abc being set later / at some point / at all, so assumes it exists. Example:\n\nlet o \u003d function(){};\no.prototype.fn \u003d function() {\n  if (this.abc \u003e 1) console.log(1);\n  if (this.def \u003e 2) { this.def \u003d 0; }\n};\n\n$ libdot/bin/closure-compiler --language_in\u003dECMASCRIPT_2020 --jscomp_error\u003d* --checks-only hello.js\nhello.js:14:11: ERROR - [JSC_POSSIBLE_INEXISTENT_PROPERTY] Property abc never defined on this\n  14|   if (this.abc \u003e 1) console.log(1);\n                 ^^^\n\n1 error(s), 0 warning(s), 78.2% typed\n\nabc warns. But no complaints about def.",
+      "parentUuid": "a9a76e6f_d8afd62a",
+      "range": {
+        "startLine": 10,
+        "startChar": 42,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "d9c4f2c8275c91dd1baab1d86fb0d0cb9b748ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
