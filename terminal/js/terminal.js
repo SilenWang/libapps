@@ -2,9 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import {TerminalLaunchInfo, composeTmuxUrl, definePrefs, getTerminalLaunchInfo,
-  loadPowerlineWebFonts, loadWebFont, normalizeCSSFontFamily} from
-  './terminal_common.js';
+import {TerminalLaunchInfo, composeTmuxUrl, definePrefs,
+  isTmuxIntegrationEnabled, getTerminalLaunchInfo, loadPowerlineWebFonts,
+  loadWebFont, normalizeCSSFontFamily} from './terminal_common.js';
 import {TerminalActiveTracker} from './terminal_active_tracker.js';
 import {ClientWindow as TmuxClientWindow, TmuxControllerDriver}
     from './terminal_tmux.js';
@@ -131,7 +131,8 @@ terminal.init = function(element) {
     term.setCursorVisible(true);
 
     const tracker = await TerminalActiveTracker.get();
-    const launchInfo = getTerminalLaunchInfo(tracker);
+    const launchInfo = getTerminalLaunchInfo(tracker,
+        await isTmuxIntegrationEnabled);
 
     if (launchInfo.tmux) {
       const {windowChannelName, driverChannelName} = launchInfo.tmux;
@@ -244,10 +245,11 @@ terminal.Command.prototype.onProcessOutput_ = function(id, type, text) {
  * @param {!TerminalLaunchInfo} launchInfo
  */
 terminal.Command.prototype.run = function(tracker, launchInfo) {
-  // TODO(1252271): use a chrome flag to control this.
-  if (window.enableTmuxIntegration) {
-    this.tmuxControllerDriver_.install();
-  }
+  isTmuxIntegrationEnabled.then((enabled) => {
+    if (enabled) {
+      this.tmuxControllerDriver_.install();
+    }
+  });
 
   if (!chrome.terminalPrivate) {
     this.io_.println(
