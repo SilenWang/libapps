@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33459f9a_f3339e05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-16T05:07:25Z",
+      "side": 1,
+      "message": "lgtm (but pls update closure-compiler after landing the chrome cl)",
+      "revId": "f5b0ccbff7567503b01c1f812155c1e75fc49682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
