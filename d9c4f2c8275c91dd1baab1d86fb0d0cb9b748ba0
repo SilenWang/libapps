@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9a76e6f_d8afd62a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-16T06:36:06Z",
+      "side": 1,
+      "message": "inhibited? I still don\u0027t understand why closure-compiler misses this.",
+      "range": {
+        "startLine": 10,
+        "startChar": 42,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "d9c4f2c8275c91dd1baab1d86fb0d0cb9b748ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
