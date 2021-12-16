@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d56b676d_15648130",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-16T04:36:19Z",
+      "side": 1,
+      "message": "nit: remove this since we are not using it..",
+      "range": {
+        "startLine": 277,
+        "startChar": 60,
+        "endLine": 277,
+        "endChar": 68
+      },
+      "revId": "5a3a0a5bd9ab613dc8f632330839a23480d99d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48e62a80_9e426d62",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-16T04:36:19Z",
+      "side": 1,
+      "message": "hmm, actually the name is a bit confusing now. It is easy to assume that this is a boolean value, and if you forget to `await` on it, it is always a true-isu value.\n\nMaybe call it `isTmuxIntegrationEnabledPromise`? Or maybe drop the `is` to make it slightly shorter.",
+      "range": {
+        "startLine": 277,
+        "startChar": 13,
+        "endLine": 277,
+        "endChar": 37
+      },
+      "revId": "5a3a0a5bd9ab613dc8f632330839a23480d99d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14ac8009_08db0e46",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-16T04:36:19Z",
+      "side": 1,
+      "message": "nit: I feel that (is)tmuxIntegrationEnabled is a better name here.",
+      "range": {
+        "startLine": 295,
+        "startChar": 53,
+        "endLine": 295,
+        "endChar": 74
+      },
+      "revId": "5a3a0a5bd9ab613dc8f632330839a23480d99d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f06e9cb_4c80eed8",
+        "filename": "terminal/js/terminal_common_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-16T04:36:19Z",
+      "side": 1,
+      "message": "nit: I think we can just use true here.",
+      "range": {
+        "startLine": 230,
+        "startChar": 50,
+        "endLine": 230,
+        "endChar": 55
+      },
+      "revId": "5a3a0a5bd9ab613dc8f632330839a23480d99d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
