@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6d49816_2097322d",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2021-12-16T05:36:12Z",
+      "side": 1,
+      "message": "btw this moved",
+      "range": {
+        "startLine": 167,
+        "startChar": 6,
+        "endLine": 167,
+        "endChar": 51
+      },
+      "revId": "d7a523dd781ebd1a54f1542a2426b100e706b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
