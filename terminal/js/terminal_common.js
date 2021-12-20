@@ -7,6 +7,7 @@
  */
 
 import {ContainerId, TerminalActiveTracker} from './terminal_active_tracker.js';
+import {TmuxControllerDriver} from './terminal_tmux.js';
 
 // The value of an entry is true if it is a web font from fonts.google.com,
 // otherwise it is a local font. Note that the UI shows the fonts in the same
@@ -262,7 +263,9 @@ export let TerminalLaunchInfo;
  * @return {string}
  */
 export function composeTmuxUrl({windowChannelName, driverChannelName}) {
-  const url = new URL(ORIGINAL_URL.toString());
+  const url = new URL(ORIGINAL_URL.origin);
+  url.pathname = '/html/terminal.html';
+
   const paramValue = JSON.stringify({windowChannelName, driverChannelName});
   url.search = `?${TMUX_PARAM_NAME}=${paramValue}`;
 
@@ -282,6 +285,27 @@ export const getTmuxIntegrationEnabled = new Promise((resolve) => {
   }
   getOSInfo((info) => resolve(info.tmux_integration));
 });
+
+/**
+ * Install TmuxControllerDriver in the terminal.
+ *
+ * @type {!hterm.Terminal} term
+ */
+export async function installTmuxControllerDriver(term) {
+  if (await getTmuxIntegrationEnabled) {
+    (new TmuxControllerDriver({
+      term,
+      onOpenWindow: ({driver, channelName}) => {
+        chrome.terminalPrivate.openWindow({
+          url: composeTmuxUrl({
+            windowChannelName: channelName,
+            driverChannelName: driver.channelName,
+          }),
+        });
+      },
+    })).install();
+  }
+}
 
 /**
  * This figures out and returns the terminal launch info for the current tab.
