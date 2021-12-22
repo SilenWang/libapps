@@ -1382,8 +1382,80 @@ hterm.Terminal.prototype.realizeWidth_ = function(columnCount) {
     }
   }
 
+  let index = 0;
+  while (index < this.screen_.rowsArray.length) {
+    let row = this.screen_.rowsArray[index];
+    let rowWidth = hterm.TextAttributes.nodeWidth(row);
+    if (rowWidth < this.screenSize.width) {
+
+      if (deltaColumns > 0) {
+        console.log("rewrap expand");
+        this.rewrapExpandRow_(row, this.screenSize.width - rowWidth);
+      } else {
+        console.log("rewrap shrink");
+      }
+    }
+
+    index++;
+  }
+
   this.screen_.setColumnCount(this.screenSize.width);
 };
+
+hterm.Terminal.prototype.rewrapExpandRow_ = function(row, cellsToCopy) {
+  let origRow = row;
+  while (row.hasAttribute("line-overflow")) {
+    row = row.nextSibling;
+    for (let node of row.childNodes) {
+      let nodeWidth = hterm.TextAttributes.nodeWidth(node);
+      if (nodeWidth <= cellsToCopy) {
+        // Move the whole node.
+        console.log("move entire node");
+        origRow.appendChild(node);
+        cellsToCopy -= nodeWidth;
+      } else {
+        // Split part of the node.
+        console.log(`move ${cellsToCopy} chars from node`);
+        let part = hterm.TextAttributes.nodeSubstring(node, 0, cellsToCopy);
+        let newNode = node.cloneNode();
+        newNode.textContent = part;
+        node.textContent = hterm.TextAttributes.nodeSubstring(node, cellsToCopy, hterm.TextAttributes.nodeWidth(node));
+        let newWidth = hterm.TextAttributes.nodeWidth(newNode);
+        if (newWidth === 0) {
+          cellsToCopy = 0;
+        } else {
+          origRow.appendChild(newNode);
+          cellsToCopy -= newWidth;
+        }
+      }
+
+
+      if (row.childNodes.length === 0) {
+        // Removing the last line of overflowed text. Therefore the previous line is the new last line.
+        if (!row.hasAttribute("line-overflow")) {
+          row.previousSibling.removeAttribute("line-overflow");
+        }
+        console.log("remove empty row");
+        if (this.scrollbackRows_.length > 0) {
+          console.log("unshift scrollback");
+          console.log(row.rowIndex);
+          let x = this.scrollbackRows_.pop();
+          row.innerHTML = x.innerHTML;
+          this.moveRows_(row.rowIndex, 1, 0);
+        } else {
+          console.log("push empty");
+          console.log(row.rowIndex);
+          this.moveRows_(row.rowIndex, 1, this.screen_.rowsArray.length - 1);
+          // cursor needs to move up
+        }
+      }
+
+      if (cellsToCopy == 0) {
+        return;
+      }
+    }
+  }
+}
 
 /**
  * Deal with terminal height changes.
