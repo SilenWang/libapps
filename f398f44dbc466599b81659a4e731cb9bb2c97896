@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb13d13e_486b2099",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-12-22T17:12:18Z",
+      "side": 1,
+      "message": "yes, we want to move in the direction of libdot/hterm/nassh being modules.  it\u0027s slow work though, and a lot of history to untangle.",
+      "parentUuid": "92df665e_9dacaa2e",
+      "revId": "f398f44dbc466599b81659a4e731cb9bb2c97896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ab51d51_97785739",
         "filename": "hterm/js/hterm_preference_manager.js",
         "patchSetId": 1
