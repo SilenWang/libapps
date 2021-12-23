@@ -3,6 +3,12 @@
 // found in the LICENSE file.
 
 /**
+ * @fileoverview The main entry point of nassh.
+ *
+ * @suppress {moduleLoad}
+ */
+
+/**
  * Open a new window to the specified URL.
  *
  * We have to go through the background page in order to set chrome=no.
@@ -60,9 +66,14 @@ window.addEventListener('DOMContentLoaded', (event) => {
     const profileId = params.get('profile');
 
     const terminal = new hterm.Terminal({profileId});
-    // TODO(crbug.com/1063219) We need this to not prompt the user for clipboard
-    // permission.
-    terminal.alwaysUseLegacyPasting = true;
+    if (nassh.isCrOSSystemApp()) {
+      import('/js/terminal_common.js').then(
+          (module) => module.installTmuxControllerDriver(terminal));
+    } else {
+      // TODO(crbug.com/1063219) We need this to not prompt the user for
+      // clipboard permission.
+      terminal.alwaysUseLegacyPasting = true;
+    }
     terminal.decorate(lib.notNull(document.querySelector('#terminal')));
     terminal.installKeyboard();
     const runNassh = function() {
