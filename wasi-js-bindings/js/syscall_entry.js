@@ -61,7 +61,7 @@ export class Base {
   /**
    * Log a debug message.
    *
-   * @param {*} args The message to log.
+   * @param {...*} args The message to log.
    */
   debug(...args) {
     this.process_.debug(...args);
@@ -70,7 +70,7 @@ export class Base {
   /**
    * Log an error message.
    *
-   * @param {*} args The message to log.
+   * @param {...*} args The message to log.
    */
   logError(...args) {
     this.process_.logError(...args);
@@ -117,7 +117,7 @@ export class Base {
 
   /**
    * @param {!Function} func
-   * @param {*} args
+   * @param {...*} args
    * @return {*}
    */
   unhandledExceptionWrapper_(func, ...args) {

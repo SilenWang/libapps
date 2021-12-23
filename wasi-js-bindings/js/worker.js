@@ -54,7 +54,7 @@ export class Base {
   /**
    * Log a debug message.
    *
-   * @param {*} args The message to log.
+   * @param {...*} args The message to log.
    */
   debug(...args) {
     console.debug(...args);
@@ -63,7 +63,7 @@ export class Base {
   /**
    * Send an error message.
    *
-   * @param {*} args The message to log.
+   * @param {...*} args The message to log.
    */
   postError(...args) {
     this.debug('worker>>> error', args);
@@ -74,7 +74,7 @@ export class Base {
    * Send a normal message.
    *
    * @param {string} name The message identifier.
-   * @param {*} args The message to log.
+   * @param {...*} args The message to log.
    */
   postMessage(name, ...args) {
     this.debug(`worker>>> postMessage ${name}`, args);

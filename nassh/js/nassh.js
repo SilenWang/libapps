@@ -462,7 +462,7 @@ nassh.loadWebFonts = function(document) {
 /**
  * A Promise wrapper for the chrome.runtime.sendMessage API.
  *
- * @param {*} args The arguments to sendMessage.
+ * @param {...*} args The arguments to sendMessage.
  * @return {!Promise<*>} A promise to resolve with the remote's response.
  */
 nassh.runtimeSendMessage = function(...args) {

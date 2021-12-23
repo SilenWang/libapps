@@ -15,9 +15,9 @@ from typing import List
 import libdot
 
 
-# All checks except strictMissingRequire.
-DEFAULT_CLOSURE_ARGS = (
-    '--jscomp_error=*', '--jscomp_off=strictMissingRequire')
+# TODO(lxj): we should fix all the lintChecks warnings and then make them errors
+# again.
+DEFAULT_CLOSURE_ARGS = ('--jscomp_error=*', '--jscomp_warning=lintChecks')
 
 
 # Options passed when invoking eslint.
