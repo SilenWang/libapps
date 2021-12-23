@@ -2,12 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import {TerminalLaunchInfo, composeTmuxUrl, definePrefs,
-  getTmuxIntegrationEnabled, getTerminalLaunchInfo, loadPowerlineWebFonts,
+import {TerminalLaunchInfo, definePrefs, getTmuxIntegrationEnabled,
+  getTerminalLaunchInfo, installTmuxControllerDriver, loadPowerlineWebFonts,
   loadWebFont, normalizeCSSFontFamily} from './terminal_common.js';
 import {TerminalActiveTracker} from './terminal_active_tracker.js';
-import {ClientWindow as TmuxClientWindow, TmuxControllerDriver}
-    from './terminal_tmux.js';
+import {ClientWindow as TmuxClientWindow} from './terminal_tmux.js';
 
 export const terminal = {};
 
@@ -122,20 +121,7 @@ terminal.init = function(element) {
     const tracker = await TerminalActiveTracker.get();
     const isTmuxIntegrationEnabled = await getTmuxIntegrationEnabled;
     const launchInfo = getTerminalLaunchInfo(tracker, isTmuxIntegrationEnabled);
-
-    if (isTmuxIntegrationEnabled) {
-      (new TmuxControllerDriver({
-        term,
-        onOpenWindow: ({driver, channelName}) => {
-          chrome.terminalPrivate.openWindow({
-            url: composeTmuxUrl({
-              windowChannelName: channelName,
-              driverChannelName: driver.channelName,
-            }),
-          });
-        },
-      })).install();
-    }
+    await installTmuxControllerDriver(term);
 
     if (launchInfo.tmux) {
       const {windowChannelName, driverChannelName} = launchInfo.tmux;
