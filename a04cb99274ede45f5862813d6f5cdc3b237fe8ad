@@ -16,6 +16,23 @@
       "message": "Hi Mike, what do you think about this? I will fix the terminal warnings. I can probably also fix hterm. And you will fix the warnings for nassh and wassh.",
       "revId": "a04cb99274ede45f5862813d6f5cdc3b237fe8ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ce23e9_57b3f7a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-12-23T19:59:30Z",
+      "side": 1,
+      "message": "you can see why i haven\u0027t upgraded the tool in a while.\n\nthe entire point of using closure-compiler in libapps is for its lint checks.  we aren\u0027t actually compiling any code.  so when you disable the lint checks, i\u0027m not sure there\u0027s a whole lot left.  i\u0027m not really keen on disabling all of them for \u003cwho knows how long\u003e and then cleaning up all the errors that slipped in when we try to turn them back on.\n\ni assume the JSDoc changes are safe to land with existing closure-compiler ?",
+      "revId": "a04cb99274ede45f5862813d6f5cdc3b237fe8ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
