@@ -34,7 +34,7 @@ const MockSftpClient = function() {
  * Mock helper for stubbing out calls.
  *
  * @param {string} method
- * @param {!Array} args
+ * @param {...*} args
  * @return {!Promise}
  */
 MockSftpClient.prototype.automock_ = function(method, ...args) {
