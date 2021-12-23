@@ -44,6 +44,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ad5e9e1_17619139",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-23T01:27:49Z",
+      "side": 1,
+      "message": "@vapier To fix this I need to update the closure compiler, but updating it to any version newer than the current one results in a lot of errors. The errors seem to be related to go/tsjs-problematic-patterns. Do you know anything about this and if we can suppress the new errors?",
+      "parentUuid": "8ffc0289_53d84719",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 6
+      },
+      "revId": "c199a65bf6f2b32e7010a9171c51f0a3e6c5920d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38bfac4b_85ca7449",
         "filename": "nassh/js/nassh_main.js",
         "patchSetId": 4
