@@ -98,7 +98,7 @@ nassh.buffer.backend = 'concat';
  *
  * This respects the dynamic backend selection.
  *
- * @param {*} args
+ * @param {...*} args
  * @return {!nassh.buffer.Interface}
  */
 nassh.buffer.new = function(...args) {
