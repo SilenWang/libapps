@@ -33,6 +33,24 @@
       "message": "you can see why i haven\u0027t upgraded the tool in a while.\n\nthe entire point of using closure-compiler in libapps is for its lint checks.  we aren\u0027t actually compiling any code.  so when you disable the lint checks, i\u0027m not sure there\u0027s a whole lot left.  i\u0027m not really keen on disabling all of them for \u003cwho knows how long\u003e and then cleaning up all the errors that slipped in when we try to turn them back on.\n\ni assume the JSDoc changes are safe to land with existing closure-compiler ?",
       "revId": "a04cb99274ede45f5862813d6f5cdc3b237fe8ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b98c9a5_86462408",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2021-12-24T00:33:34Z",
+      "side": 1,
+      "message": "Yes, I can see your point. But I don\u0027t see how I can land https://crrev.com/c/3346972 without this (the current closure compiler sees dynamic import as a syntax error.).\n\nWhat do you think about only updating nassh to the newer closure compiler (with lintChecks being warnings for now)? Let me try to make an argument for this.\n\n* It should not be too hard to fix only nassh for the warnings. I am also happy to do it (in the next few weeks), but I might need your help. I think mostly we just need to copy `@param` and `@return` from the parent classes.\n* We have to update closure compiler at some point anyway.\n* lintChecks is not the only thing closure compiler do. I think stuff like checkType is actually more important? (also see https://github.com/google/closure-compiler/wiki/@suppress-annotations#error-to-suppression-map)",
+      "parentUuid": "08ce23e9_57b3f7a2",
+      "revId": "a04cb99274ede45f5862813d6f5cdc3b237fe8ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
