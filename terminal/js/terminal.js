@@ -165,9 +165,15 @@ terminal.init = function(element) {
       return;
     }
 
+    if (launchInfo.ssh) {
+      runNassh(term);
+      return;
+    }
+
     const terminalCommand = new terminal.Command(term);
     terminalCommand.run(tracker, launchInfo);
   };
+
   term.onTerminalReady = function() {
     const prefs = term.getPrefs();
     definePrefs(prefs);
@@ -383,3 +389,37 @@ terminal.watchBackgroundImage = function(term) {
     setBackgroundImage(window.localStorage.getItem(key));
   });
 };
+
+/**
+ * @param {!hterm.Terminal} term
+ * @suppress {undefinedVars|missingProperties}
+ */
+function runNassh(term) {
+  // Polyfill `getManifest()` so that nassh is happy.
+  if (chrome && chrome.runtime && !chrome.runtime.getManifest) {
+    chrome.runtime.getManifest = () => {
+      return /** @type {!chrome.runtime.Manifest} */ ({
+        'name': 'SSH',
+        'version': '',
+        'icons': {'192': '/images/dev/crostini-192.png'},
+      });
+    };
+  }
+
+  let environment = term.getPrefs().get('environment');
+  if (typeof environment !== 'object' || environment === null) {
+    environment = {};
+  }
+
+  const nasshCommand = new nassh.CommandInstance({
+    io: term.io,
+    args: [document.location.hash.substr(1)],
+    environment: environment,
+    onExit: (code) => {
+      if (term.getPrefs().get('close-on-exit')) {
+        window.close();
+      }
+    },
+  });
+  nasshCommand.run();
+}
