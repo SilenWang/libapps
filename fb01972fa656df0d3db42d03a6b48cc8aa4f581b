@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dfecaa5_bd05d4aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-01-05T06:24:27Z",
+      "side": 1,
+      "message": "I tested this together with https://chromium-review.googlesource.com/c/chromium/src/+/3358831 and it looks pretty good.\n\nI get two [apparently benign] warnings in the JS console:\n\nUnable to register \u0027ssh\u0027 handler: TypeError: chrome.runtime.getURL is not a function\n    at Object.nassh.registerProtocolHandler (nassh.js:265:24)\n    \n(and one for \"web+ssh\")",
+      "revId": "fb01972fa656df0d3db42d03a6b48cc8aa4f581b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
