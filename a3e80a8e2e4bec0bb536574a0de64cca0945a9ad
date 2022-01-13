@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00435d7f_024e6847",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-01-13T00:56:44Z",
+      "side": 1,
+      "message": "I am planning to move `TerminalInfoTracker` to a separate file in a follow up cl.",
+      "revId": "a3e80a8e2e4bec0bb536574a0de64cca0945a9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
