@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93f6c049_dbfbb2e8",
+        "filename": "terminal/js/terminal_info_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-01-17T07:38:03Z",
+      "side": 1,
+      "message": "Good catch. But I am surprised that you caught this. Did you look at every line of this cl? 😊",
+      "parentUuid": "601a36a2_cac8067a",
+      "range": {
+        "startLine": 95,
+        "startChar": 26,
+        "endLine": 95,
+        "endChar": 28
+      },
+      "revId": "49866e21a91cb44bea22d39f930d33d1f40af821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1a08e87_ee6b40da",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-17T07:31:29Z",
       "side": 1,
       "message": "strange quote?",
+      "range": {
+        "startLine": 168,
+        "startChar": 26,
+        "endLine": 168,
+        "endChar": 28
+      },
+      "revId": "49866e21a91cb44bea22d39f930d33d1f40af821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b41ed3_981f25cf",
+        "filename": "terminal/js/terminal_info_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-01-17T07:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1a08e87_ee6b40da",
       "range": {
         "startLine": 168,
         "startChar": 26,
