@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e85c78c_481bde0d",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-01-17T00:24:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "719d0870_8b436083",
+      "revId": "a3e80a8e2e4bec0bb536574a0de64cca0945a9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "398edfea_29fa8d97",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-01-13T20:31:32Z",
       "side": 1,
       "message": "optional: I think it is also ok (and a bit simpler) to make these public fields: this.tabId, etc.  Since JS supports getters, you can always change to use a getter later, and callers don\u0027t change.",
+      "range": {
+        "startLine": 369,
+        "startChar": 1,
+        "endLine": 382,
+        "endChar": 3
+      },
+      "revId": "a3e80a8e2e4bec0bb536574a0de64cca0945a9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc7abb56_d34d7022",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-01-17T00:24:26Z",
+      "side": 1,
+      "message": "getter also makes it readonly, which is somewhat nice.",
+      "parentUuid": "398edfea_29fa8d97",
       "range": {
         "startLine": 369,
         "startChar": 1,
