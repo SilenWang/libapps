@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb72775d_b4f8eff7",
+        "filename": "terminal/js/terminal_info_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-01-17T07:55:57Z",
+      "side": 1,
+      "message": "Yeah, I looked it again and think it makes more sense to have them.",
+      "parentUuid": "c751e1d2_23eb47e1",
+      "range": {
+        "startLine": 95,
+        "startChar": 26,
+        "endLine": 95,
+        "endChar": 28
+      },
+      "revId": "49866e21a91cb44bea22d39f930d33d1f40af821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1a08e87_ee6b40da",
