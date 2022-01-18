@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e6fe7df_637e6701",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-01-18T04:00:40Z",
+      "side": 1,
+      "message": "Sorry, my bad.",
+      "parentUuid": "05f78566_1f7f3add",
+      "revId": "f398f44dbc466599b81659a4e731cb9bb2c97896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e06a4f31_1d096de6",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-12-09T11:05:23Z",
       "side": 1,
       "message": "please define \"popular glyphs\" in terms of exact codepoints you\u0027re interested in here.  the answer can change the direction of discussion greatly.",
+      "revId": "f398f44dbc466599b81659a4e731cb9bb2c97896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ee0a91_2b043b1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-01-18T04:00:40Z",
+      "side": 1,
+      "message": "Mostly zsh \"agnoster\" theme, e.g. https://b.corp.google.com/issues/208528001#comment7\n\nThis is moot now. :)",
+      "parentUuid": "e06a4f31_1d096de6",
       "revId": "f398f44dbc466599b81659a4e731cb9bb2c97896",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -84,6 +120,23 @@
       "side": 1,
       "message": "yes, we want to move in the direction of libdot/hterm/nassh being modules.  it\u0027s slow work though, and a lot of history to untangle.",
       "parentUuid": "92df665e_9dacaa2e",
+      "revId": "f398f44dbc466599b81659a4e731cb9bb2c97896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2c9025e_3a7e50b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-01-18T04:00:40Z",
+      "side": 1,
+      "message": "lxj@ fixed this in https://chromium-review.googlesource.com/c/apps/libapps/+/3358221 (thanks!) I will withdraw my CL.",
       "revId": "f398f44dbc466599b81659a4e731cb9bb2c97896",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
