@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4984d3b_c522eb27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-02-01T00:56:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "777c8894_34c193bc",
+      "range": {
+        "startLine": 9,
+        "startChar": 27,
+        "endLine": 9,
+        "endChar": 31
+      },
+      "revId": "c38ec5a13da9de1b120fa327cc79d9639edcedfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "386fc563_35134138",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47c2c8f0_7f05fd07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-02-01T00:56:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "386fc563_35134138",
+      "range": {
+        "startLine": 11,
+        "startChar": 13,
+        "endLine": 11,
+        "endChar": 22
+      },
+      "revId": "c38ec5a13da9de1b120fa327cc79d9639edcedfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8511c870_5f2621a4",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-01-31T10:50:06Z",
       "side": 1,
       "message": "handling a tmux",
+      "range": {
+        "startLine": 13,
+        "startChar": 45,
+        "endLine": 13,
+        "endChar": 58
+      },
+      "revId": "c38ec5a13da9de1b120fa327cc79d9639edcedfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29de1feb_bba00116",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-02-01T00:56:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8511c870_5f2621a4",
       "range": {
         "startLine": 13,
         "startChar": 45,

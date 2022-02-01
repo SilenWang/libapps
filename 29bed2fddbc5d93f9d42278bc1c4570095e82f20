@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff1cf0a6_b9c548a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-02-01T00:56:53Z",
+      "side": 1,
+      "message": "@vapier: can you take a look at nassh/ and hterm/?",
+      "revId": "29bed2fddbc5d93f9d42278bc1c4570095e82f20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
