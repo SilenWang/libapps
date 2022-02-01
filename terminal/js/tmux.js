@@ -189,6 +189,7 @@ export class Controller {
     this.pendingCommands_ = [];
     this.sendPendingCommands_ = this.sendPendingCommands_.bind(this);
     this.unhandledError_ = this.unhandledError_.bind(this);
+    this.internalError_ = this.internalError_.bind(this);
     this.sendPendingCommandsScheduled_ = false;
 
     /**
@@ -214,6 +215,7 @@ export class Controller {
             (lines) => {
               this.onError_(lines);
             },
+            this.internalError_,
         ),
     ];
 
@@ -348,7 +350,7 @@ export class Controller {
 
     if (tag === '%begin') {
       if (!currentCommand) {
-        throw new Error('unexpected %begin line: no current command');
+        this.internalError_('unexpected %begin line: no current command');
       }
       currentCommand.start(args);
       return;
@@ -382,7 +384,7 @@ export class Controller {
   syncPane(paneId, history) {
     const pane = this.panes_.get(paneId);
     if (!pane) {
-      throw new Error(`unknown pane: ${paneId}`);
+      this.internalError_(`unknown pane: ${paneId}`);
     }
     // TODO(crbug.com/1252271): what if the pane is closed or moved to some
     // other window in the middle?
@@ -506,7 +508,7 @@ export class Controller {
             const match = line.match(/^(@\d+) \w+,(.*)$/);
             windows.push({
               id: match[1],
-              layout: parseWindowLayout(match[2]),
+              layout: this.parseWindowLayout_(match[2]),
             });
           }
           callback(windows);
@@ -553,7 +555,12 @@ export class Controller {
    */
   queueCommand(command, callback = () => {},
       errorCallback = this.unhandledError_) {
-    this.pendingCommands_.push(new Command(command, callback, errorCallback));
+    this.pendingCommands_.push(new Command(
+        command,
+        callback,
+        errorCallback,
+        this.internalError_,
+    ));
 
     if (!this.sendPendingCommandsScheduled_) {
       this.sendPendingCommandsScheduled_ = true;
@@ -588,7 +595,7 @@ export class Controller {
    */
   checkTmuxMinVersion_(tmuxVersion) {
     if (!this.tmuxVersion_) {
-      throw new Error('version is not available');
+      this.internalError_('version is not available');
     }
     const {major, minor} = this.tmuxVersion_;
     return major > tmuxVersion.major ||
@@ -600,7 +607,7 @@ export class Controller {
    */
   internalOpenWindow_(windowData) {
     if (this.windows_.has(windowData.id)) {
-      throw new Error(`duplicate winId=${windowData.id}`);
+      this.internalError_(`duplicate winId=${windowData.id}`);
     }
     const winInfo = {
       id: windowData.id,
@@ -613,7 +620,7 @@ export class Controller {
     };
     for (const paneId of iterPaneIds(winInfo.layout)) {
       if (this.panes_.has(paneId)) {
-        throw new Error(`duplicate paneId=${paneId}`);
+        this.internalError_(`duplicate paneId=${paneId}`);
       }
       this.panes_.set(paneId, {id: paneId, winInfo});
     }
@@ -645,7 +652,7 @@ export class Controller {
 
     const match = text.match(/^(@\d+) \w+,(\S+) \w+,(\S+) .*/);
     if (!match) {
-      throw new Error(`failed to parse layout: ${text}`);
+      this.internalError_(`failed to parse layout: ${text}`);
     }
     const winId = match[1];
     const winInfo = this.windows_.get(match[1]);
@@ -655,7 +662,7 @@ export class Controller {
     }
     // TODO(crbug.com/1252271): This is using the "window-layout", but should I
     // use the "window-visible-layout" instead?
-    const layout = parseWindowLayout(match[2]);
+    const layout = this.parseWindowLayout_(match[2]);
     winInfo.win.onLayoutUpdate(layout);
   }
 
@@ -667,7 +674,7 @@ export class Controller {
   handleOutput_(text) {
     const match = text.match(/^(%\d+) (.*)$/);
     if (!match) {
-      throw new Error(`failed to parse output: ${text}`);
+      this.internalError_(`failed to parse output: ${text}`);
     }
 
     const paneId = match[1];
@@ -689,7 +696,7 @@ export class Controller {
    * @param {string} winId
    */
   handleWindowAdd_(winId) {
-    checkWindowId(winId);
+    this.checkWindowId_(winId);
     this.listWindow(winId, (windowData) => {
       if (!windowData) {
         console.error(`unable to list window ${winId}`);
@@ -706,7 +713,7 @@ export class Controller {
    * @param {string} winId
    */
   handleWindowClose_(winId) {
-    checkWindowId(winId);
+    this.checkWindowId_(winId);
 
     // It seems that tmux currently always uses '%unlink-window-close' no matter
     // whether the window being closed belonged to the current session or not.
@@ -734,6 +741,30 @@ export class Controller {
     }
     this.windows_.clear();
     this.panes_.clear();
+  }
+
+  /** @param {string} winId */
+  checkWindowId_(winId) {
+    if (!winId.match(/^(@\d+)$/)) {
+      this.internalError_(`incorrrect window id : ${winId}`);
+    }
+  }
+
+  /**
+   * @param {string} layoutStr
+   * @return {!Layout}
+   */
+  parseWindowLayout_(layoutStr) {
+    try {
+      return parseWindowLayout(layoutStr);
+    } catch (error) {
+      this.internalError_(`failed to parse layout: ${error.message}`);
+    }
+  }
+
+  /** @param {string} msg */
+  internalError_(msg) {
+    this.unhandledError_([`internal error: ${msg}`]);
   }
 
   /** @param {!Array<string>} lines */
@@ -856,12 +887,14 @@ class Command {
    *     command finishes successfully.
    * @param {function(!Array<string>)} errorCallback Like `callback`, but called
    *     if an error occurs
+   * @param {function(string)} onInternalError
    */
-  constructor(commandStr, callback, errorCallback) {
+  constructor(commandStr, callback, errorCallback, onInternalError) {
     this.commandStr_ = commandStr;
     this.buffer_ = null;
     this.callback_ = callback;
     this.errorCallback_ = errorCallback;
+    this.onInternalError_ = onInternalError;
     // The args following the %begin tag.
     this.beginArgs_ = null;
   }
@@ -886,7 +919,7 @@ class Command {
    */
   start(beginArgs) {
     if (this.started) {
-      throw new Error('command has already started');
+      this.onInternalError_('command has already started');
     }
     this.buffer_ = [];
     this.beginArgs_ = beginArgs;
@@ -921,12 +954,5 @@ class Command {
     this.buffer_ = null;
     this.callback_ = null;
     this.errorCallback_ = null;
-  }
-}
-
-/** @param {string} winId */
-function checkWindowId(winId) {
-  if (!winId.match(/^(@\d+)$/)) {
-    throw new Error(`incorrrect window id : ${winId}`);
   }
 }
