@@ -152,10 +152,12 @@ let TmuxVersion;
  */
 export class Controller {
   /**
-   * onStart(errorLines) is called when the controller finished initialization.
-   * If everything is fine, `errorLines` will be null; otherwise, it will
-   * contain the error messages. The user should only call interpretLine() but
-   * not the other methods before onStart() is called.
+   * onStart() is called when the controller finished initialization. The user
+   * should only call interpretLine() but not the other methods before onStart()
+   * is called.
+   *
+   * onError() is called with the error lines when the controller encounters an
+   * error. It will also try to detach the tmux session if necessary.
    *
    * See the class doc for details about the other parameters.
    *
@@ -165,13 +167,15 @@ export class Controller {
    *     layout: !Layout,
    *     controller: !Controller}): !Window,
    *   input: function(string),
-   *   onStart: function(?Array<string>),
+   *   onStart: function(),
+   *   onError: function(!Array<string>),
    * }} param1
    */
-  constructor({openWindow, input, onStart}) {
+  constructor({openWindow, input, onStart, onError}) {
     this.openWindow_ = openWindow;
     this.input_ = input;
     this.onStart_ = onStart;
+    this.onError_ = onError;
 
     this.waitExit_ = false;
     this.closed_ = false;
@@ -184,6 +188,7 @@ export class Controller {
      */
     this.pendingCommands_ = [];
     this.sendPendingCommands_ = this.sendPendingCommands_.bind(this);
+    this.unhandledError_ = this.unhandledError_.bind(this);
     this.sendPendingCommandsScheduled_ = false;
 
     /**
@@ -207,7 +212,7 @@ export class Controller {
               this.init_();
             },
             (lines) => {
-              this.onStart_(lines);
+              this.onError_(lines);
             },
         ),
     ];
@@ -264,7 +269,7 @@ export class Controller {
       }
 
       const postInit = () => {
-        this.onStart_(null);
+        this.onStart_();
 
         this.listWindows((windowDataList) => {
           for (const windowData of windowDataList) {
@@ -547,7 +552,7 @@ export class Controller {
    *     called if an error occurs.
    */
   queueCommand(command, callback = () => {},
-      errorCallback = throwUnhandledCommandError) {
+      errorCallback = this.unhandledError_) {
     this.pendingCommands_.push(new Command(command, callback, errorCallback));
 
     if (!this.sendPendingCommandsScheduled_) {
@@ -730,6 +735,13 @@ export class Controller {
     this.windows_.clear();
     this.panes_.clear();
   }
+
+  /** @param {!Array<string>} lines */
+  unhandledError_(lines) {
+    console.error('unhandled error: ', lines.join('\n'));
+    this.detach();
+    this.onError_(lines);
+  }
 }
 
 
@@ -910,11 +922,6 @@ class Command {
     this.callback_ = null;
     this.errorCallback_ = null;
   }
-}
-
-/** @param {!Array<string>} lines */
-function throwUnhandledCommandError(lines) {
-  throw new Error(`unhandled command error: ${lines.join('\n')}`);
 }
 
 /** @param {string} winId */
