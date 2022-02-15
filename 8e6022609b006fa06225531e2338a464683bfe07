@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17082a67_211aa850",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-15T22:25:24Z",
+      "side": 1,
+      "message": "this repo handles multiple projects, so you want nassh: prefix",
+      "revId": "8e6022609b006fa06225531e2338a464683bfe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f930e28_3a13b25e",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-15T22:25:24Z",
+      "side": 1,
+      "message": "use !\u003d\u003d and \u003d\u003d\u003d",
+      "revId": "8e6022609b006fa06225531e2338a464683bfe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19b2752a_098c82ce",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-15T22:25:24Z",
+      "side": 1,
+      "message": "this should have been caught by the linter.  please run `./bin/lint`.",
+      "revId": "8e6022609b006fa06225531e2338a464683bfe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b17e0768_a4d51913",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-15T22:25:24Z",
+      "side": 1,
+      "message": "please add at least a one-line description like asyncWrite above",
+      "revId": "8e6022609b006fa06225531e2338a464683bfe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2546b749_5530f6bc",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-15T22:25:24Z",
+      "side": 1,
+      "message": "this is just:\n\n const sum \u003d this.ackTimes_.reduce((psum, a) \u003d\u003e psum + a, 0);\n let average \u003d sum / this.ackTimes_.length;",
+      "revId": "8e6022609b006fa06225531e2338a464683bfe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
