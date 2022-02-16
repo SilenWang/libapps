@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7b545d1_a0c5ae9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-02-16T04:20:35Z",
+      "side": 1,
+      "message": "I tested this with linux-chromeos and on my DUT and it fixes the problem (of an ssh session exiting and me hitting \u0027x\u0027 to close the tab)",
+      "revId": "5a7fd65feef5be797cf87053fc7cd5981603a69f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d93a454c_ce4970aa",
