@@ -413,9 +413,13 @@ function runNassh(term, tmuxControllerDriver) {
     io: term.io,
     args: [document.location.hash.substr(1)],
     environment: environment,
-    onExit: (code) => {
+    onExit: async (code) => {
       if (term.getPrefs().get('close-on-exit')) {
-        window.close();
+        // We are not able to use `window.close()` here because 1) nassh
+        // redirect the page and 2) blink forbids `window.close()` when the
+        // history length > 1. See
+        // https://osscs.corp.google.com/chromium/chromium/src/+/main:third_party/blink/renderer/core/frame/dom_window.cc;l=405?q=%22Scripts%20may%20close%20only%20the%20windows%20that%20were%20opened%20by%20them%22
+        chrome.tabs.remove((await getTerminalInfoTracker()).tabId);
       }
     },
   });
