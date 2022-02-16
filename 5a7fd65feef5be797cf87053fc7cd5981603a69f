@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d93a454c_ce4970aa",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-02-16T02:58:10Z",
+      "side": 1,
+      "message": "Can we make this a permalink? https://osscs.corp.google.com/chromium/chromium/src/+/main:third_party/blink/renderer/core/frame/dom_window.cc;l\u003d405;drc\u003d9e5ff859e6b26ac78137c41178631fac938cf751",
+      "range": {
+        "startLine": 421,
+        "startChar": 11,
+        "endLine": 421,
+        "endChar": 25
+      },
+      "revId": "5a7fd65feef5be797cf87053fc7cd5981603a69f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
