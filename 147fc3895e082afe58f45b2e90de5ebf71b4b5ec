@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "529bb9a8_cf0b2f03",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-17T07:05:50Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d here too",
+      "revId": "147fc3895e082afe58f45b2e90de5ebf71b4b5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5d9f531_bdc4a48e",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-17T07:05:50Z",
+      "side": 1,
+      "message": "hmm, style guide says to use 4 space hanging indent.  not sure why the linter didn\u0027t catch it.",
+      "revId": "147fc3895e082afe58f45b2e90de5ebf71b4b5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "890b26b2_943fc6e5",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-17T07:05:50Z",
+      "side": 1,
+      "message": "the linter flags these as unused.  i guess until the TODO is implemented below, these should be in a /* */ block.",
+      "revId": "147fc3895e082afe58f45b2e90de5ebf71b4b5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
