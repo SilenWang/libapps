@@ -16,6 +16,24 @@
       "message": "ideally the history should always be 1.  maybe we need to use different APIs.\n\nhttps://developer.mozilla.org/en-US/docs/Web/API/Location/replace\nhttps://developer.mozilla.org/en-US/docs/Web/API/History/replaceState",
       "revId": "ddfcf970c9adc893a96896ee0a4e5721819bb22f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9389fb74_5464ed35",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-02-17T06:59:05Z",
+      "side": 1,
+      "message": "yeah, I did try `replace` and it seemed to work. But I am just not sure whether it is ok to change nassh\u0027s behavior.",
+      "parentUuid": "4e0a5689_dcce1909",
+      "revId": "ddfcf970c9adc893a96896ee0a4e5721819bb22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
