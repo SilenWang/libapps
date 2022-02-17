@@ -34,6 +34,24 @@
       "parentUuid": "14018075_d1578723",
       "revId": "7f200f633f0d1131e58ccd0db8a5c8b183b90bfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1819d674_73403485",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-02-17T06:18:47Z",
+      "side": 1,
+      "message": "Actually, I just did a profiling. `decode()` takes about 0.4% time in onProcessOutput_(). So I would say the impact is negligible",
+      "parentUuid": "4008e8b7_6587ef7e",
+      "revId": "7f200f633f0d1131e58ccd0db8a5c8b183b90bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
