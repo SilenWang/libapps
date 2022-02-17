@@ -34,6 +34,24 @@
       "parentUuid": "4e0a5689_dcce1909",
       "revId": "ddfcf970c9adc893a96896ee0a4e5721819bb22f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "407f9b88_8faa6985",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-17T07:01:28Z",
+      "side": 1,
+      "message": "no history is the behavior we want in nassh",
+      "parentUuid": "9389fb74_5464ed35",
+      "revId": "ddfcf970c9adc893a96896ee0a4e5721819bb22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
