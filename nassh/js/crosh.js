@@ -62,6 +62,7 @@ function Crosh({commandName, terminal, args}) {
   this.terminal = terminal;
   this.io = terminal.io;
   this.args = args;
+  this.decoder_ = new TextDecoder();
   this.id_ = null;
 }
 
@@ -203,9 +204,9 @@ Crosh.openNewWindow_ = function(url) {
  * @param {string} type Type of the event.
  *             'stdout': Process output detected.
  *             'exit': Process has exited.
- * @param {string} text Text that was detected on process output.
+ * @param {string|!ArrayBuffer} data Data that was detected on process output.
  */
-Crosh.prototype.onProcessOutput_ = function(id, type, text) {
+Crosh.prototype.onProcessOutput_ = function(id, type, data) {
   if (this.id_ === null || id !== this.id_) {
     return;
   }
@@ -214,7 +215,14 @@ Crosh.prototype.onProcessOutput_ = function(id, type, text) {
     this.exit(0);
     return;
   }
-  this.io.print(text);
+  if (data instanceof ArrayBuffer) {
+    this.io.print(this.decoder_.decode(data, {stream: true}));
+  } else {
+    // Older version of terminal private api gives strings.
+    //
+    // TODO(1260289): Remove this.
+    this.io.print(data);
+  }
 };
 
 /**

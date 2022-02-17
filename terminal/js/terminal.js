@@ -26,6 +26,7 @@ window.preferenceManager;
 terminal.Command = function(term) {
   this.term_ = term;
   this.io_ = this.term_.io;
+  this.decoder_ = new TextDecoder();
   // We pass this ID to chrome to use for startup text which is sent before the
   // vsh process is created and we receive an ID from openVmShellProcess.
   this.id_ = Math.random().toString().substring(2);
@@ -239,9 +240,9 @@ terminal.init = function(element, launchInfo) {
  * @param {string} type Type of the event.
  *             'stdout': Process output detected.
  *             'exit': Process has exited.
- * @param {string} text Text that was detected on process output.
+ * @param {string|!ArrayBuffer} data Data that was detected on process output.
  */
-terminal.Command.prototype.onProcessOutput_ = function(id, type, text) {
+terminal.Command.prototype.onProcessOutput_ = function(id, type, data) {
   if (id !== this.id_) {
     return;
   }
@@ -253,7 +254,15 @@ terminal.Command.prototype.onProcessOutput_ = function(id, type, text) {
     this.exit(0);
     return;
   }
-  this.io_.print(text);
+
+  if (data instanceof ArrayBuffer) {
+    this.io_.print(this.decoder_.decode(data, {stream: true}));
+  } else {
+    // Older version of terminal private api gives strings.
+    //
+    // TODO(1260289): Remove this.
+    this.io_.print(data);
+  }
   this.isFirstOutput_ = false;
 };
 
