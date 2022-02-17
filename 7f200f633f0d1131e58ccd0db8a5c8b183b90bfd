@@ -52,6 +52,23 @@
       "parentUuid": "4008e8b7_6587ef7e",
       "revId": "7f200f633f0d1131e58ccd0db8a5c8b183b90bfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98afed40_5c7b49f9",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-17T06:25:44Z",
+      "side": 1,
+      "message": "hterm.Terminal.IO already handles this for us -- call this.io.writeUTF8 instead",
+      "revId": "7f200f633f0d1131e58ccd0db8a5c8b183b90bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
