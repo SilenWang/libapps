@@ -16,6 +16,24 @@
       "message": "have you checked if this has any/much performance impact when printing pages of text?",
       "revId": "7f200f633f0d1131e58ccd0db8a5c8b183b90bfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4008e8b7_6587ef7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-02-17T06:13:04Z",
+      "side": 1,
+      "message": "I just tested it a bit in crostini (with `cat /usr/include/dialog.h`), I don\u0027t see an obvious impact.",
+      "parentUuid": "14018075_d1578723",
+      "revId": "7f200f633f0d1131e58ccd0db8a5c8b183b90bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
