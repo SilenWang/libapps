@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab47da1_1667e14b",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1760,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-02-18T02:36:21Z",
+      "side": 1,
+      "message": "nit: since we are changing this line, maybe replace it with `\u003d\u003d\u003d` as well",
+      "range": {
+        "startLine": 1760,
+        "startChar": 30,
+        "endLine": 1760,
+        "endChar": 32
+      },
+      "revId": "d76d1c6598a78ffbdeab3c7d2387cd7f909a3e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
