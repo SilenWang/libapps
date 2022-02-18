@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "015c97b1_3f840457",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-18T05:35:42Z",
+      "side": 1,
+      "message": "should have \u0027nassh:\u0027 at the start",
+      "revId": "5e84a77a07149378dae757cb8533bfe8c006cc9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c9576e0_67ceaedf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-18T05:35:42Z",
+      "side": 1,
+      "message": "nice, i completely missed |wasClean| in the docs\nhttps://developer.mozilla.org/en-US/docs/Web/API/CloseEvent/wasClean",
+      "revId": "5e84a77a07149378dae757cb8533bfe8c006cc9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
