@@ -128,6 +128,7 @@ nassh.Stream.RelayCorpv4WS = function(fd) {
   // The relay connection settings.
   this.io_ = null;
   this.relayServerSocket_ = null;
+  this.reportAckLatency_ = false;
 
   // The remote ssh server settings.
   this.host_ = null;
@@ -174,6 +175,18 @@ nassh.Stream.RelayCorpv4WS = function(fd) {
 
   // The actual WebSocket connected to the ssh server.
   this.socket_ = null;
+
+  // Time data was most recently sent.
+  this.timeSent_ = 0;
+
+  // Ack expected from most recently sent data.
+  this.expectedAck_ = 0;
+
+  // Circular list of recently observed ack times.
+  this.ackTimes_ = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+  // Slot to record next ack time in.
+  this.ackTimesIndex_ = 0;
 };
 
 /**
@@ -197,6 +210,7 @@ nassh.Stream.RelayCorpv4WS.prototype.asyncOpen =
   this.resume_ = settings.resume;
   this.host_ = settings.host;
   this.port_ = settings.port;
+  this.reportAckLatency_ = settings.reportAckLatency;
 
   this.openCallback_ = onComplete;
   this.connect_();
@@ -334,7 +348,13 @@ nassh.Stream.RelayCorpv4WS.prototype.onSocketOpen_ = function(e) {
  * @param {!CloseEvent} e The event details.
  */
 nassh.Stream.RelayCorpv4WS.prototype.onSocketClose_ = function(e) {
-  this.close_(`server closed socket: [${e.code}] ${e.reason}`);
+  // When a socket closes uncleanly, CloseEvent.wasClean is false.
+  // Treat this like an error and possibly reconnect.
+  if (e.wasClean === false && !this.connecting_ && this.resume_) {
+    this.reconnect_();
+  } else {
+    this.close_(`server closed socket: [${e.code}] ${e.reason}`);
+  }
 };
 
 /**
