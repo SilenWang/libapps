@@ -348,7 +348,13 @@ nassh.Stream.RelayCorpv4WS.prototype.onSocketOpen_ = function(e) {
  * @param {!CloseEvent} e The event details.
  */
 nassh.Stream.RelayCorpv4WS.prototype.onSocketClose_ = function(e) {
-  this.close_(`server closed socket: [${e.code}] ${e.reason}`);
+  // When a socket closes uncleanly, CloseEvent.wasClean is false.
+  // Treat this like an error and possibly reconnect.
+  if (e.wasClean === false && !this.connecting_ && this.resume_) {
+    this.reconnect_();
+  } else {
+    this.close_(`server closed socket: [${e.code}] ${e.reason}`);
+  }
 };
 
 /**
