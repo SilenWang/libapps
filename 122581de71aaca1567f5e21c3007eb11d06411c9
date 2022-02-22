@@ -24,6 +24,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ddd4b2d_5009a75c",
+        "filename": "wasi-js-bindings/test/read-write.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-02-22T04:22:56Z",
+      "side": 1,
+      "message": "Suggest dropping the \u0027\u003d\u0027 to make lint pass:\n\n  test/read-write.js:187:33: ERROR - [JSC_TYPE_MISMATCH] Spread operator only applies to Iterable types\n  found   : (Array\u003cstring\u003e|undefined)\n  required: Iterable\n    187|     argv: [\u0027read-write.wasm\u0027, ...argv],\n                                        ^^^^",
+      "range": {
+        "startLine": 179,
+        "startChar": 25,
+        "endLine": 179,
+        "endChar": 26
+      },
+      "revId": "122581de71aaca1567f5e21c3007eb11d06411c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "69741b2c_a4a6795f",
