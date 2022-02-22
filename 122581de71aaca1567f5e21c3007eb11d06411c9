@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ba4831d_3fbc5a2e",
+        "filename": "wasi-js-bindings/test/read-write.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-22T07:57:34Z",
+      "side": 1,
+      "message": "to be clear, this is just the test code.  although it is a good point that if the tests are written against a runtime that is never used in production, it makes the usefulness of the tests questionable.\n\nthe reason for separating them is to be able to track the state more easily rather than being \"correct\", and to simplify the surface of what\u0027s being tested.  if we were to merge the positions, it\u0027d be harder to test the functions without also implementing \u0026 including lseek.\n\ni\u0027ll add a comment explaining thy this non-standard behavior is here.",
+      "parentUuid": "9d0ff560_b0beeb91",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 22
+      },
+      "revId": "122581de71aaca1567f5e21c3007eb11d06411c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ddd4b2d_5009a75c",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-22T04:22:56Z",
       "side": 1,
       "message": "Suggest dropping the \u0027\u003d\u0027 to make lint pass:\n\n  test/read-write.js:187:33: ERROR - [JSC_TYPE_MISMATCH] Spread operator only applies to Iterable types\n  found   : (Array\u003cstring\u003e|undefined)\n  required: Iterable\n    187|     argv: [\u0027read-write.wasm\u0027, ...argv],\n                                        ^^^^",
+      "range": {
+        "startLine": 179,
+        "startChar": 25,
+        "endLine": 179,
+        "endChar": 26
+      },
+      "revId": "122581de71aaca1567f5e21c3007eb11d06411c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7f2b482_81e6d8d9",
+        "filename": "wasi-js-bindings/test/read-write.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-22T07:57:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ddd4b2d_5009a75c",
       "range": {
         "startLine": 179,
         "startChar": 25,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c270ed7d_f4a181a4",
+        "filename": "wasi-js-bindings/test/read-write.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-22T07:57:34Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "69741b2c_a4a6795f",
+      "range": {
+        "startLine": 220,
+        "startChar": 9,
+        "endLine": 220,
+        "endChar": 18
+      },
+      "revId": "122581de71aaca1567f5e21c3007eb11d06411c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c13a9f9_f7b0d5d9",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c22aac3b_ea573aad",
+        "filename": "wasi-js-bindings/test/read-write.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-22T07:57:34Z",
+      "side": 1,
+      "message": "you are correct, good catch.  the syscall implementation wasn\u0027t updating the offset as it went as i misread the interface.",
+      "parentUuid": "5c13a9f9_f7b0d5d9",
+      "range": {
+        "startLine": 316,
+        "startChar": 14,
+        "endLine": 316,
+        "endChar": 20
+      },
+      "revId": "122581de71aaca1567f5e21c3007eb11d06411c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95985bc1_cb7b3707",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-02-22T04:10:06Z",
       "side": 1,
       "message": "\u0027Xeabc\u0027 (if sticking to pread len\u003d5)\n\nAs with preadv, these pwrites shouldn\u0027t be overlapping.",
+      "range": {
+        "startLine": 410,
+        "startChar": 15,
+        "endLine": 410,
+        "endChar": 20
+      },
+      "revId": "122581de71aaca1567f5e21c3007eb11d06411c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4728e418_0d24b05b",
+        "filename": "wasi-js-bindings/test/read-write.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-22T07:57:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "95985bc1_cb7b3707",
       "range": {
         "startLine": 410,
         "startChar": 15,
