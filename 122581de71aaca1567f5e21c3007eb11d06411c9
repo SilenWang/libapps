@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9d0ff560_b0beeb91",
+        "filename": "wasi-js-bindings/test/read-write.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-02-22T04:10:06Z",
+      "side": 1,
+      "message": "I don\u0027t know if this is a good idea. On a real system, read and write share a single offset.",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 22
+      },
+      "revId": "122581de71aaca1567f5e21c3007eb11d06411c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "69741b2c_a4a6795f",
         "filename": "wasi-js-bindings/test/read-write.js",
         "patchSetId": 1
@@ -41,6 +64,29 @@
         "startLine": 316,
         "startChar": 14,
         "endLine": 316,
+        "endChar": 20
+      },
+      "revId": "122581de71aaca1567f5e21c3007eb11d06411c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95985bc1_cb7b3707",
+        "filename": "wasi-js-bindings/test/read-write.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-02-22T04:10:06Z",
+      "side": 1,
+      "message": "\u0027Xeabc\u0027 (if sticking to pread len\u003d5)\n\nAs with preadv, these pwrites shouldn\u0027t be overlapping.",
+      "range": {
+        "startLine": 410,
+        "startChar": 15,
+        "endLine": 410,
         "endChar": 20
       },
       "revId": "122581de71aaca1567f5e21c3007eb11d06411c9",
