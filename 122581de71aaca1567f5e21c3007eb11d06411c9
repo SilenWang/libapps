@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69741b2c_a4a6795f",
+        "filename": "wasi-js-bindings/test/read-write.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-02-22T03:59:56Z",
+      "side": 1,
+      "message": "Nit: ll -\u003e l",
+      "range": {
+        "startLine": 220,
+        "startChar": 9,
+        "endLine": 220,
+        "endChar": 18
+      },
+      "revId": "122581de71aaca1567f5e21c3007eb11d06411c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c13a9f9_f7b0d5d9",
+        "filename": "wasi-js-bindings/test/read-write.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-02-22T03:59:56Z",
+      "side": 1,
+      "message": "Maybe I\u0027m reading this wrong but preadv(fd\u003d3, ofs\u003d2, [len\u003d1, len\u003d2]) should return [\"c\", \"de\"]?\n\nThe test seems to expect both reads to start from the same offset and overlap.",
+      "range": {
+        "startLine": 316,
+        "startChar": 14,
+        "endLine": 316,
+        "endChar": 20
+      },
+      "revId": "122581de71aaca1567f5e21c3007eb11d06411c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
