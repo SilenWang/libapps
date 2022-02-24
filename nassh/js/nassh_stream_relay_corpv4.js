@@ -205,7 +205,7 @@ RelayCorpv4WsStream.prototype = Object.create(Stream.prototype);
 RelayCorpv4WsStream.constructor = RelayCorpv4WsStream;
 
 /**
- * Open a relay socket.
+ * Open a relay socket. Setup metrics reporter.
  *
  * @param {!Object} settings
  * @param {function(boolean, ?string=)} onComplete
@@ -217,9 +217,21 @@ RelayCorpv4WsStream.prototype.asyncOpen = async function(settings, onComplete) {
   this.resume_ = settings.resume;
   this.host_ = settings.host;
   this.port_ = settings.port;
+
   if (settings.reportAckLatency) {
+<<<<<<< HEAD
     this.googMetricsReporter_ = new nassh.GoogMetricsReporter();
+=======
+    this.googMetricsReporter_ =
+      new nassh.goog.GoogMetricsReporter(this.io_, this.host_);
+    const hasPermissions = await this.googMetricsReporter_.checkPermissions();
+    if (!hasPermissions) {
+      await this.googMetricsReporter_.requestPermissions();
+    }
+    await this.googMetricsReporter_.initClientMetadata();
+>>>>>>> 719a5804 (nassh: metric reporter fetches metadata.)
   }
+
   this.openCallback_ = onComplete;
   this.connect_();
 };
