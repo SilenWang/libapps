@@ -1832,6 +1832,7 @@ nassh.CommandInstance.prototype.onPlugin_.openSocket = function(
  * @param {!ArrayBuffer} data The content to write.
  */
 nassh.CommandInstance.prototype.onPlugin_.write = function(fd, data) {
+  console.log("WRITING");
   const stream = this.streams_.getStreamByFd(fd);
 
   if (!stream) {

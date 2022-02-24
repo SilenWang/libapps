@@ -432,7 +432,6 @@ nassh.Stream.RelayCorpv4WS.prototype.onSocketData_ = function(e) {
         this.recordAckTime_(Date.now() - this.timeSent_);
         this.timeSent_ = 0;
       }
-
       break;
     }
 

@@ -8,23 +8,192 @@
  * @fileoverview Manages and reports Google session metrics.
  */
 
+ /** 
+  * Host and client metadata.
+  * @typedef {{
+  *     ssh_client: string,
+  *     host_zone: string,
+  *     connection_phase: string,
+  *     client_os: string,
+  *     infra_provider: string,
+  *     client_corp_status: string
+  * }} 
+  * */
+ nassh.goog.GoogMetricsReporter.Metadata;
+
 /**
  * Reports Google session metrics.
  */
-nassh.goog.GoogMetricsReporter = class {
+nassh.goog.GoogMetricsReporter = class { 
   constructor() {
-    /** @type {!nassh.goog.Distribution} */
-    this.distribution = new nassh.goog.Distribution();
+    this.CLOUDTOP_LIST_INSTANCES = 
+      'https://qa-cloudtopmanagement.corp.googleapis.com/v1/instances:list?key=AIzaSyAKXdFoyDqSPCGlbQiHz1LHrMFDYVZ0TTU';
+    this.CLOUDTOP_PAYLOAD = { 
+      instance_filter: {
+        owner: { myself: true },
+    }};
+    this.MON_API_WITH_KEY = 'https://prodxmon-wbl.corp.googleapis.com/v1:insert?key=AIzaSyDolxpAuGd-B4aiNmQVQ9XHeXc1lMEYsTs'; // restrict to chrome extension?
+
+   
+
+    /**
+     * Contains metadata to attach to each report sent via go/monapi.
+     * @type {nassh.goog.GoogReporter.Metadata} 
+     */
+    this.metadata = {}; 
+
+    /**
+     * @type {nassh.goog.GoogMetricsReporter.Distribution}
+     */
+    this.distribution = new nassh.goog.GoogMetricsReporter.Distribution;
+
+    /**
+     * True if at least 1 report has been sent to go/monapi successfuly.
+     */
+    this.firstReportIsSent = false;
+
+    /**
+     * True if `this.metadata` has been populated successfully.
+     */
+    this.metadataIsReady = false;
+
+    this.initClientMetadata_(hostName)
+      .then((result) => {
+        console.log(result);
+        console.log("metadata");
+
+        console.log(this.metadata);
+
+        this.metadataIsReady = true;
+        console.log(this.metadataIsReady);
+      }); 
+  }
+
+  initClientMetadata_(hostName) { // name as setter 
+    this.metadata.host_zone = this.getHostZone_(hostName);
+    this.metadata.infra_provider = this.getInfraProvider_(hostName);
+    this.metadata.ssh_client = this.getSSHClient_();
+    this.metadata.client_corp_status = this.getClientCorpStatus_();
+    this.metadata.connection_phase = 'setup';
+    
+    chrome.runtime.getPlatformInfo(function(info) {
+      this.metadata.client_os = info.os;
+    }.bind(this));
+
+    
+    return new Promise((resolve) => {
+      resolve("FINISHED!");
+    });
   }
 
   /**
-   * Adds value to distribution.
-   *
+   * Adds value to distribution, and sends distribution to Monarch every 30s.
    * @param {number} latency Value to add to distribution.
+   * @returns {!Promise}
    */
   reportLatency(latency) {
-    this.distribution.addSample_(latency);
-    // TODO(eizihirwe): Send distribution with go/monapi every 30s.
+    if(!this.metadataIsReady) return;
+
+    if(this.firstReportIsSent) {
+      
+      console.log("ADDING SAMPLE REGULARLY");
+      this.distribution.addSample_(latency);
+    } else { // firstreport is not send, add sample and send immediately
+      console.log("ADDING FIRST SAMPLE");
+
+      this.distribution.addSample_(latency);
+      this.sendDistribution_()
+        .then((result) => {
+          console.log(result);
+          this.firstReportIsSent = true;
+          this.metadata.connection_phase = 'established';
+          this.sendDistributionOnATimer_();
+        });
+    }
+  }
+
+  /**
+   * Attach latency value to metadata and send to metric storage.
+   *
+   * @param {number} latency latency value.
+   */
+  sendDistribution_(latency) { 
+    // construct payload with this.clientMetadata and latency
+    // const payload = this.buildMetricsPayload(this.metadata, latency);
+
+    // API CALL TO MON
+    // request(MON_API_URL, payload);
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', this.MON_API_WITH_KEY, true);
+    xhr.send();
+    return new Promise((resolve) => {
+      console.log("THIS IS XML");
+      console.log(this);
+      console.log(this.firstReportIsSent);
+
+      if(this.firstReportIsSent) {
+        resolve("REQUEST SENT!");
+      } else {
+        resolve("FIRST REQUEST SENT");
+      }
+    });
+  }
+
+  sendDistributionOnATimer_() {
+    console.log("SINCE FIRST RESPONSE IS SENT, START TIMER");
+    setInterval(function() {
+      this.sendDistribution_()
+      .then((result) => {
+        console.log(result);
+      }) 
+    }.bind(this), 30000);
+  }
+
+  getHostZone_(fqdn) { //*****
+    const xhr = new XMLHttpRequest();
+    // xhr.open('POST', nassh.CorpMetricsReporter.prototype.CLOUDTOP_LIST_INSTANCES, true);
+    // // xhr.withCredentials = true;  // creds are needed to get past up, but this making cors fail
+    // xhr.send(JSON.stringify(this.CLOUDTOP_PAYLOAD));
+    // await new Promise(r => setTimeout(r, 2000));
+    return 'us-east1-a';
+  }
+
+  /**
+   * Uberproxy-debug
+   * @returns 
+   */
+   getClientCorpStatus_() { // ***
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', 'https://uberproxy-debug.corp.google.com/oncorp', true);
+    xhr.withCredentials = true;
+    xhr.send();
+
+    xhr.onreadystatechange = function() {
+      console.log(this.readyState);
+      console.log(xhr.getAllResponseHeaders());
+    }
+    return 'off-corp';
+  }
+  
+  getSSHClient_() {
+    const path = document.location.href;
+    const stableId = "chrome-extension://iodihamcpbpeioajjeobimgagajmlibd";
+    const devId = "chrome-extension://algkcnfjnajfhgimadimbjhmpaeohhln";
+    if (path.includes("chrome-untrusted://terminal")) {
+      return 'terminal';
+    } else if (path.includes(stableId) || path.includes(devId)) {
+      return 'secureshell';
+    } else {
+      return 'unknown-nassh';
+    }
+  }
+
+  /**
+   * 
+   * @param {string} hostName 
+   */
+  getInfraProvider_(hostName) {
+    return hostName.endsWith('c.googlers.com') ? 'cloud' : 'corp';
   }
 };
 
