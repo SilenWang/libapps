@@ -9,22 +9,229 @@
  */
 
 /**
+ * Host and client metadata.
+ *
+ * @typedef {{
+ *     ssh_client: string,
+ *     host_zone: string,
+ *     connection_phase: string,
+ *     client_os: string,
+ *     infra_provider: string,
+ *     client_corp_status: string,
+ * }}
+ */
+nassh.goog.Metadata;
+
+/**
  * Reports Google session metrics.
  */
 nassh.goog.GoogMetricsReporter = class {
-  constructor() {
-    /** @type {!nassh.goog.Distribution} */
+  /**
+   * @param {string} hostName Name of remote host.
+   */
+  constructor(hostName) {
+    this.CLOUDTOP_API_LIST_INSTANCES =
+      'https://cloudtopmanagement.corp.googleapis.com/v1/instances:list?key=AIzaSyAKXdFoyDqSPCGlbQiHz1LHrMFDYVZ0TTU';
+    this.CLOUDTOP_PAYLOAD = {instance_filter: {owner: {myself: true}}};
+    this.MON_API_INSERT = 'https://prodxmon-wbl.corp.googleapis.com/v1:insert?key=AIzaSyDolxpAuGd-B4aiNmQVQ9XHeXc1lMEYsTs';
+    this.UBERPROXY_DEBUG = 'https://uberproxy-debug.corp.google.com/oncorp';
+
+    /**
+     * Contains metadata to attach to each report sent via go/monapi.
+     *
+     * @type {?nassh.goog.Metadata}
+     */
+    this.metadata = null;
+
+    /**
+     * @type {!nassh.goog.Distribution}
+     */
     this.distribution = new nassh.goog.Distribution();
+
+    /**
+     * True if at least 1 report has been sent to go/monapi successfuly.
+     */
+    this.firstReportIsSent = false;
+
+    /**
+     * True if `this.metadata` has been populated successfully.
+     */
+    this.metadataIsReady = false;
+
+    this.initClientMetadata_(hostName)
+      .then((result) => {
+        console.log(this.metadata);
+        this.metadataIsReady = result;
+      });
   }
 
   /**
-   * Adds value to distribution.
+   * Gathers all metadata associated with the host and client.
+   *
+   * @param {string} hostName Name of the remote host.
+   * @return {!Promise<boolean>} True if metadata was fetched successfully.
+   */
+  async initClientMetadata_(hostName) {
+    if (this.getInfraProvider_(hostName) === 'cloud') {
+      const host_zone = await this.getHostZone_(hostName);
+      const client_corp_status = await this.getClientCorpStatus_();
+      const client_os = await this.getClientOS_();
+      const infra_provider = this.getInfraProvider_(hostName);
+      const ssh_client = this.getSSHClient_();
+      const connection_phase = this.getConnectionPhase_();
+      this.metadata = {
+        host_zone,
+        client_corp_status,
+        client_os,
+        infra_provider,
+        ssh_client,
+        connection_phase,
+      };
+      return true;
+    } else {
+      return false;
+    }
+    // TODO(eizihirwe): Include corp workstations in metric reports.
+}
+
+  /**
+   * Adds value to distribution, and sends distribution to Monarch every 30s.
+   * If metadata is not ready, incoming latency values will not be reported.
    *
    * @param {number} latency Value to add to distribution.
    */
   reportLatency(latency) {
+    if (!this.metadataIsReady) {
+      return;
+    }
     this.distribution.addSample_(latency);
-    // TODO(eizihirwe): Send distribution with go/monapi every 30s.
+    // TODO(eizihirwe): Once metadata is ready, send samples every 30s.
+  }
+
+  /**
+   * Gets GCE zone where host is located.
+   *
+   * @param {string} hostName Name of remote host.
+   * @return {!Promise<string>} GCE zone.
+   */
+  async getHostZone_(hostName) {
+    return new Promise((resolve) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', this.CLOUDTOP_API_LIST_INSTANCES, true);
+      xhr.withCredentials = true;
+      xhr.onload = () => {
+        if (xhr.status === 200) {
+          const response = JSON.parse(/** @type {string} */(xhr.response));
+          const foundInstances = response['instances'];
+          resolve(this.findHostInstanceZone_(foundInstances, hostName));
+        } else {
+          resolve('unknown');
+        }
+      };
+      xhr.send(JSON.stringify(this.CLOUDTOP_PAYLOAD));
+    });
+  }
+
+  /**
+   * Finds the GCE zone of the instance with the given hostName.
+   *
+   * @param {!Array<!Object>} instances Array of instances assigned to the user.
+   * @param {string} hostName Name of remote host.
+   * @return {string} GCE zone of the instance, 'unknown' if the instance is not
+   *     found.
+   */
+  findHostInstanceZone_(instances, hostName) {
+    if (!instances || instances.length == 0) {
+      return 'unknown';
+    }
+    const hostInstance = instances.filter((instance) => {
+      return instance['primaryFqdn'] === hostName;
+    });
+    if (!hostInstance || hostInstance.length == 0) {
+      return 'unknown';
+    } else {
+      return hostInstance[0]['location']['zone']['gceZone'];
+    }
+  }
+
+  /**
+   * Identifies whether the client is on a Corp network.
+   *
+   * @return {!Promise<string>} 'on-corp' if client is on a corp network,
+   *     'off-corp' if not, 'unknown if request is not successful.
+   */
+  async getClientCorpStatus_() { // wait for response??, but get metadata async
+    return new Promise((resolve) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('GET', this.UBERPROXY_DEBUG, true);
+      xhr.withCredentials = true;
+      xhr.onload = () => {
+        if (xhr.status === 502) {
+          resolve(xhr.responseURL.endsWith('no') ? 'off-corp' : 'on-corp');
+        } else {
+          resolve('unknown');
+        }
+      };
+      xhr.send();
+    });
+  }
+
+  /**
+   * Identifies OS the browser is running on.
+   *
+   * @return {!Promise<string>} OS.
+   */
+  async getClientOS_() {
+    return new Promise((resolve) => {
+      chrome.runtime.getPlatformInfo((info) => {
+        resolve(info.os);
+      });
+    });
+  }
+
+  /**
+   * Identifies whether host is a physical workstation or a remote workstation.
+   *
+   * @param {string} hostName Name of remote host.
+   * @return {string} 'cloud' if host is a remmote workstation, 'corp' if not.
+   */
+  getInfraProvider_(hostName) {
+    return hostName.endsWith('c.googlers.com') ? 'cloud' : 'corp';
+  }
+
+  /**
+   * Identifies which client is currently utilizing nassh.
+   *
+   * @return {string} Client name.
+   */
+  getSSHClient_() {
+    const path = document.location.href;
+    const secureShell = 'chrome-extension://iodihamcpbpeioajjeobimgagajmlibd';
+    const secureShellDev = 'chrome-extension://algkcnfjnajfhgimadimbjhmpaeohhln';
+    const terminal = 'chrome-untrusted://terminal';
+    const crosh = 'chrome-untrusted://crosh';
+
+    if (path.startsWith(secureShell)) {
+      return 'secureshell';
+    } else if (path.startsWith(secureShellDev)) {
+      return 'secureshell-dev';
+    } else if (path.startsWith(terminal)) {
+      return 'terminal';
+    } else if (path.startsWith(crosh)) {
+      return 'crosh';
+    } else {
+      return 'unknown';
+    }
+  }
+
+  /**
+   * Identifies whether the connection recently started.
+   *
+   * @return {string} 'established' if at least one report has been sent via
+   *     go/monapi, 'setup' if not.
+   */
+  getConnectionPhase_() {
+    return this.firstReportIsSent ? 'established' : 'setup';
   }
 };
 

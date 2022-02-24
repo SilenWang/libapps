@@ -30,7 +30,9 @@
     "fileSystemProvider",
     "accessibilityFeatures.read",
     "crashReportPrivate",
-    "metricsPrivate"
+    "metricsPrivate",
+    "https://cloudtopmanagement.corp.googleapis.com/*",
+    "https://uberproxy-debug.corp.google.com/*"
   ],
   "sockets": {
     "tcp": {
