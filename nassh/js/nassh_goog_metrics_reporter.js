@@ -5,28 +5,243 @@
 'use strict';
 
 /**
- * @fileoverview Manages and reports Google session metrics.
+ * @fileoverview Manages and reports Google session metrics. The reporter will
+ * only ever be used for internal Google users accessing remote machines through
+ * Corp SSH relays. It will never be used for non-Googlers.
  */
+
+/**
+ * Host and client metadata.
+ *
+ * @typedef {{
+ *     ssh_client: string,
+ *     host_zone: string,
+ *     connection_phase: string,
+ *     client_os: string,
+ *     infra_provider: string,
+ *     client_corp_status: string,
+ * }}
+ */
+nassh.goog.Metadata;
 
 /**
  * Reports Google session metrics.
  */
 nassh.goog.GoogMetricsReporter = class {
-  constructor() {
-    /** @type {!nassh.goog.Distribution} */
+  /**
+   * @param {string} hostname Name of remote host.
+   */
+  constructor(hostname) {
+    /**
+     * Contains metadata to attach to each report sent via go/monapi.
+     *
+     * @type {?nassh.goog.Metadata}
+     */
+    this.metadata = null;
+
+    /**
+     * @type {!nassh.goog.Distribution}
+     */
     this.distribution = new nassh.goog.Distribution();
+
+    /**
+     * True if at least 1 report has been sent to go/monapi successfuly.
+     */
+    this.firstReportIsSent = false;
+
+    /**
+     * True if this.metadata has been populated successfully.
+     */
+    this.metadataIsReady = false;
+
+    this.initClientMetadata_(hostname)
+      .then((result) => {
+        this.metadataIsReady = result;
+      });
   }
 
   /**
-   * Adds value to distribution.
+   * Gathers all metadata associated with the host and client.
+   *
+   * @param {string} hostname Name of the remote host.
+   * @return {!Promise<boolean>} True if metadata was fetched successfully.
+   */
+  async initClientMetadata_(hostname) {
+    if (this.getInfraProvider_(hostname) === 'cloud') {
+      this.metadata = {
+        host_zone: await this.getHostZone_(hostname),
+        client_corp_status: await this.getClientCorpStatus_(),
+        client_os: hterm.os,
+        infra_provider: 'cloud',
+        ssh_client: this.getSshClient_(),
+        connection_phase: this.getConnectionPhase_(),
+      };
+      return true;
+    } else {
+      return false;
+    }
+    // TODO(eizihirwe): Include physical workstations in metric reports.
+}
+
+  /**
+   * Adds value to distribution, and sends distribution to Monarch every 30s.
+   * If metadata is not ready, incoming latency values will not be reported.
    *
    * @param {number} latency Value to add to distribution.
    */
   reportLatency(latency) {
+    if (!this.metadataIsReady) {
+      return;
+    }
     this.distribution.addSample_(latency);
-    // TODO(eizihirwe): Send distribution with go/monapi every 30s.
+    // TODO(eizihirwe): Once metadata is ready, send samples every 30s.
+  }
+
+  /**
+   * Gets GCE zone where host is located.
+   *
+   * @param {string} hostname Name of remote host.
+   * @return {!Promise<string>} GCE zone.
+   */
+  async getHostZone_(hostname) {
+    return fetch(this.CLOUDTOP_API_LIST_INSTANCES, {
+      method: 'POST',
+      body: this.CLOUDTOP_PAYLOAD,
+      headers: {
+        'X-Goog-Api-Key': this.CLOUDTOP_API_KEY,
+      },
+      credentials: 'include',
+      // mode: 'no-cors',
+    }).then((response) => response.json())
+      .then((data) => {
+        const foundInstances = data['instances'];
+        return this.findHostInstanceZone_(foundInstances, hostname);
+      })
+      .catch(() => {
+        return 'unknown';
+      });
+  }
+
+  /**
+   * Finds the GCE zone of the instance with the given hostname.
+   *
+   * @param {!Array<!Object>|undefined} instances Array of instances assigned to
+   *     the user.
+   * @param {string} hostname Name of remote host.
+   * @return {string} GCE zone of the instance, 'unknown' if the instance is not
+   *     found.
+   */
+  findHostInstanceZone_(instances, hostname) {
+    if (!instances) {
+      return 'unknown';
+    }
+    const hostInstance = instances.filter((instance) => {
+      return instance['primaryFqdn'] === hostname;
+    });
+
+    const zone = hostInstance[0]?.['location']?.['zone']?.['gceZone'];
+    return zone ? zone : 'unknown';
+  }
+
+  /**
+   * Identifies whether the client is on a Corp network.
+   *
+   * @return {!Promise<string>} 'on-corp' if client is on a corp network,
+   *     'off-corp' if not, 'unknown if request is not successful.
+   */
+  async getClientCorpStatus_() {
+    return fetch(this.UBERPROXY_DEBUG, {
+      method: 'GET',
+      credentials: 'include',
+      // mode: 'no-cors',
+    }).then((response) => {
+      if (response.status === 502) {
+        return response.url.endsWith('no') ? 'off-corp' : 'on-corp';
+      } else {
+        return 'unknown';
+      }
+    }).catch(() => {
+      return 'unknown';
+    });
+  }
+
+  /**
+   * Identifies whether host is a physical workstation or a remote workstation.
+   *
+   * @param {string} hostname Name of remote host.
+   * @return {string} 'cloud' if host is a remote workstation, 'corp' if not.
+   */
+  getInfraProvider_(hostname) {
+    return hostname.endsWith('c.googlers.com') ? 'cloud' : 'corp';
+  }
+
+  /**
+   * Identifies which client is currently utilizing nassh.
+   *
+   * @return {string} Client name.
+   */
+  getSshClient_() {
+    const secureShell = 'iodihamcpbpeioajjeobimgagajmlibd';
+    const secureShellDev = 'algkcnfjnajfhgimadimbjhmpaeohhln';
+    const terminal = 'terminal';
+
+    switch (chrome.runtime.id) {
+      case secureShell:
+        return 'secureshell';
+      case secureShellDev:
+        return 'secureshell-dev';
+      case terminal:
+        return 'terminal';
+      default:
+        return 'unknown';
+    }
+  }
+
+  /**
+   * Identifies whether the connection recently started.
+   *
+   * @return {string} 'established' if at least one report has been sent via
+   *     go/monapi, 'setup' if not.
+   */
+  getConnectionPhase_() {
+    return this.firstReportIsSent ? 'established' : 'setup';
   }
 };
+
+/**
+ * Endpoint used to get Cloudtop instances and their details.
+ *
+ * @const {string}
+ */
+nassh.goog.GoogMetricsReporter.prototype.CLOUDTOP_API_LIST_INSTANCES =
+  'https://cloudtopmanagement-googleapis.corp.google.com/v1/instances:list';
+
+/**
+ * API key.
+ *
+ * @const {string}
+ */
+ nassh.goog.GoogMetricsReporter.prototype.CLOUDTOP_API_KEY =
+  'AIzaSyAKXdFoyDqSPCGlbQiHz1LHrMFDYVZ0TTU';
+
+
+/**
+ * Payload sent with requests to nassh.goog.CLOUDTOP_API_LIST_INSTANCES.
+ * Indicates that the instances received in the response should be owned by the
+ * current user.
+ *
+ * @const {string}
+ */
+nassh.goog.GoogMetricsReporter.prototype.CLOUDTOP_PAYLOAD =
+  JSON.stringify({instance_filter: {owner: {myself: true}}});
+
+/**
+ * Endpoint used to determine if user is on a Corp network.
+ *
+ * @const {string}
+ */
+nassh.goog.GoogMetricsReporter.prototype.UBERPROXY_DEBUG =
+  'https://uberproxy-debug.corp.google.com/oncorp';
 
 /**
  * Stores and manages latency data in the form of a distribution.
