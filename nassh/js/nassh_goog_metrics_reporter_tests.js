@@ -9,11 +9,12 @@
  */
 
 describe('nassh_goog_metrics_reporter_tests.js', () => {
-  describe('reportLatency', () => {
+  describe('GoogMetricsReporter.reportLatency', () => {
     let reporter;
 
     beforeEach(() => {
-      reporter = new nassh.goog.GoogMetricsReporter();
+      reporter = new nassh.goog.GoogMetricsReporter('');
+      reporter.metadataIsReady = true;
     });
 
     it('increments underflow bucket for sample less than lower bound', () => {
@@ -84,6 +85,63 @@ describe('nassh_goog_metrics_reporter_tests.js', () => {
       reporter.reportLatency(Number.NEGATIVE_INFINITY);
 
       assert.equal(0, reporter.distribution.count);
+    });
+
+    it('does nothing when metadata is not ready', () => {
+      reporter.metadataIsReady = false;
+
+      reporter.reportLatency(10);
+
+      assert.equal(0, reporter.distribution.count);
+    });
+  });
+
+  describe('GoogMetricsReporter.constructor', () => {
+    it('metadata not fetched when hostname is invalid', () => {
+      const reporter = new nassh.goog.GoogMetricsReporter('invalid-hostname');
+
+      assert.isFalse(reporter.metadataIsReady);
+    });
+
+    it('metadata fetched when hostname is valid', () => {
+      const reporter =
+        new nassh.goog.GoogMetricsReporter('hostname.c.googlers.com');
+
+      assert.isTrue(reporter.metadataIsReady);
+    });
+
+  });
+
+  describe('GoogMetricsReporter.findHostInstanceZone_', () => {
+    let reporter;
+
+    beforeEach(() => {
+      reporter = new nassh.goog.GoogMetricsReporter('');
+    });
+
+    it('returns "unknown" when instances array is undefined', () => {
+      assert.equal(reporter.findHostInstanceZone_(undefined, 'host'),
+                   'unknown');
+    });
+
+    it('returns "unknown" when instances array is empty', () => {
+      assert.equal(reporter.findHostInstanceZone_([], 'host'), 'unknown');
+    });
+
+    it('returns "unknown" when matching instance is not found', () => {
+      const instances = [{primaryFqdn: 'otherHost'}];
+
+      assert.equal(reporter.findHostInstanceZone_(instances, 'host'),
+                   'unknown');
+    });
+
+    it('returns zone when matching instance is found', () => {
+      const instances = [
+        {primaryFqdn: 'host', location: {zone: {gceZone: 'zone'}}},
+        {primaryFqdn: 'otherHost', location: {zone: {gceZone: 'otherZone'}}},
+      ];
+
+      assert.equal(reporter.findHostInstanceZone_(instances, 'host'), 'zone');
     });
   });
 
