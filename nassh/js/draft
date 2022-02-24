@@ -1,0 +1,107 @@
+
+// nassh.CorpMetricsReporter.prototype.initClientMetadata_ = function() { // name as setter 
+//     gapi.client.init({
+//     })
+//     .then(() => {
+//         return gapi.client.request({
+//           'path': 'https://cloudtopmanagement.corp.googleapis.com/v1/instances/adf3f542-f175-11eb-af95-aaaaaa1f9dbc?key=AIzaSyAKXdFoyDqSPCGlbQiHz1LHrMFDYVZ0TTU',
+//           'method': 'GET',
+//           // 'body': JSON.stringify(this.CLOUDTOP_PAYLOAD),
+//         })}).then( (response) => {
+//             console.log(response.result);
+//             hostInstance = this.findHostInstance(response.result.instances);
+    
+//           }, function(reason) {
+//             console.log(reason); //ERROR HANDLING
+//           });
+//         }
+  
+   // this.MON_API_W_KEY = 'https://prodxmon-wbl.corp.googleapis.com/v1:insert?key=AIzaSyDolxpAuGd-B4aiNmQVQ9XHeXc1lMEYsTs'; // restrict to chrome extension?
+
+    // this.CLOUDTOP_API_W_KEY = 'https://cloudtopmanagement.corp.googleapis.com/v1/instances/adf3f542-f175-11eb-af95-aaaaaa1f9dbc?key=AIzaSyAKXdFoyDqSPCGlbQiHz1LHrMFDYVZ0TTU'; // does the prod endpoint not work?
+    // const x = new XMLHttpRequest();
+    // x.open('POST',this.MON_API_W_KEY, true);
+    // // x.withCredentials = true;  // creds are needed to get past up, but this making cors fail
+    // x.send();
+
+
+
+
+//API STUFF 
+    // this.CLOUDTOP_API_URL = 'https://qa-cloudtopmanagement.corp.googleapis.com/v1/instances:list'; // does the prod endpoint not work?
+    // this.CLOUDTOP_API_KEY = 'AIzaSyAKXdFoyDqSPCGlbQiHz1LHrMFDYVZ0TTU';
+    // this.MON_API_URL = 'https://prodxmon-wbl.corp.googleapis.com/v1:insert'; //restrict to chrome extenstion?
+    // this.MON_API_KEY = 'AIzaSyDolxpAuGd-B4aiNmQVQ9XHeXc1lMEYsTs';
+    // this.MON_API_W_KEY = 'https://prodxmon-wbl.corp.googleapis.com/v1:insert?key=AIzaSyDolxpAuGd-B4aiNmQVQ9XHeXc1lMEYsTs'; // restrict to chrome extension?
+    // this.CLOUDTOP_API_W_KEY = 'https://cloudtopmanagement.corp.googleapis.com/v1/instances/adf3f542-f175-11eb-af95-aaaaaa1f9dbc?key=AIzaSyAKXdFoyDqSPCGlbQiHz1LHrMFDYVZ0TTU'; // does the prod endpoint not work?
+    // this.CLOUDTOP_PAYLOAD = { instance_filter: {
+    //   owner: { myself: true,},
+    // }};
+
+
+
+    // TESTING STUFF
+    // const x = new XMLHttpRequest();
+    // x.open('GET', this.CLOUDTOP_API_W_KEY, true);
+    // // x.withCredentials = true;  // creds are needed to get past up, but this making cors fail
+    // //   x.setRequestHeader('Content-Type', 'application/json'); //NOT NECESSARY
+    // //   x.setRequestHeader('X-GFE-SSL', 'yes');
+    // x.send();
+
+    // gapi.load('client', this.initClientMetadata.bind(this));
+    // this.hostName = hostName;
+    // this.metadata = null;
+
+    // console.log("reporter");
+    // console.log(document.location.href);
+
+  // initClientMetadata_() { // name as setter 
+  //   var hostInstance = null;   
+  //   // gapi.client.init({
+  //   //   apiKey: this.CLOUDTOP_API_KEY,
+  //   // })
+  //   // .then(() => {
+  //   //     return gapi.client.request({
+  //   //       'path': this.CLOUDTOP_API_URL,
+  //   //       'method': 'POST',
+  //   //       'body': JSON.stringify(this.CLOUDTOP_PAYLOAD),
+  //   //     })}).then( (response) => {
+  //   //         console.log(response.result);
+  //   //         hostInstance = this.findHostInstance(response.result.instances);
+    
+  //   //       }, function(reason) {
+  //   //         console.log(reason); //ERROR HANDLING
+  //   //       });
+  
+  //   // ssh_client : secureshell/nassh??
+  //   // host_zone : from response
+  //   // connection_phase : NA ??
+  //   // client os: can get from command instance
+  //   // infra_provider : NA ??
+  //   // client_corp_status : NA ??
+  //   // 
+  //   // this.sendToMonarch();
+  // }
+
+  // /**
+  //  * 
+  //  * @param {Array} instances 
+  //  */
+  // findHostInstance_(instances) {
+  //   return instances.find(({ primaryFqdn }) => primaryFqdn === this.hostName);
+  // }
+
+  // /**
+  //  * Attach latency value to metadata and send to metric storage.
+  //  *
+  //  * @param {number} latency latency value.
+  //  */
+  // sendLatencyMetrics_(latency) { // TEST // SET TIMEOUT SO NO MORE THAN ONE IS SENT PER SECOND? THERE WOULD BE SOME  30 S WITHOUT ANY LATECNY // READ DAVID'S CODE
+  //   // construct payload with this.clientMetadata and latency
+  //   const payload = this.buildMetricsPayload(this.metadata, latency);
+  //   // API CALL TO MON
+  //   // request(MON_API_URL, payload);
+  // }
+
+  
+
