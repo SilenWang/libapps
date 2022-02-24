@@ -217,7 +217,7 @@ nassh.Stream.RelayCorpv4WS.prototype.asyncOpen =
   this.host_ = settings.host;
   this.port_ = settings.port;
   if (settings.reportAckLatency) {
-    this.googMetricsReporter_ = new nassh.goog.GoogMetricsReporter();
+    this.googMetricsReporter_ = new nassh.goog.GoogMetricsReporter(this.host_);
   }
   this.openCallback_ = onComplete;
   this.connect_();
@@ -432,7 +432,6 @@ nassh.Stream.RelayCorpv4WS.prototype.onSocketData_ = function(e) {
         this.recordAckTime_(Date.now() - this.timeSent_);
         this.timeSent_ = 0;
       }
-
       break;
     }
 

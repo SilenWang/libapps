@@ -4,16 +4,19 @@
 
 'use strict';
 
+const { assert } = require("chai");
+
 /**
  * @fileoverview `nassh.goog.GoogMetricsReporter` unit tests.
  */
 
 describe('nassh_goog_metrics_reporter_tests.js', () => {
-  describe('reportLatency', () => {
+  describe('GoogMetricsReporter.reportLatency', () => {
     let reporter;
 
     beforeEach(() => {
-      reporter = new nassh.goog.GoogMetricsReporter();
+      reporter = new nassh.goog.GoogMetricsReporter('');
+      report.metadataIsReady = true;
     });
 
     it('increments underflow bucket for sample less than lower bound', () => {
@@ -85,6 +88,34 @@ describe('nassh_goog_metrics_reporter_tests.js', () => {
 
       assert.equal(0, reporter.distribution.count);
     });
+
+    it('does nothing when metadata is not ready', () => {
+      reporter.metadataIsReady = false;
+
+      reporter.reportLatency(10);
+
+      assert.equal(0, reporter.distribution.count);
+    });
+  });
+
+  describe('GoogMetricsReporter.constructor', () => {
+    let reporter;
+
+    beforeEach(() => {
+    });
+
+    it('metadata not fetched when hostname is invalid', () => {
+      reporter = new nassh.goog.GoogMetricsReporter('invalid-hostname');
+
+      assert.isFalse(reporter.metadataIsReady);
+    });
+
+    it('metadata fetched when hostname is valid', () => {
+      reporter = new nassh.goog.GoogMetricsReporter('hostname.c.googlers.com');
+
+      assert.isTrue(reporter.metadataIsReady);
+    });
+
   });
 
   describe('Distribution.findInsertionIndex', () => {
