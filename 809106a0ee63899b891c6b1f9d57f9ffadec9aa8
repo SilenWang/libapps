@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4073a19_e1cbc9d1",
+        "filename": "wassh/js/syscall_entry.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-02-24T07:25:01Z",
+      "side": 1,
+      "message": "This needs to be hex and in 16-bit lots.",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 32
+      },
+      "revId": "809106a0ee63899b891c6b1f9d57f9ffadec9aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f95f3d13_e40b125b",
+        "filename": "wassh/js/syscall_handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-02-24T07:25:01Z",
+      "side": 1,
+      "message": "Should close() wait until tcp.disconnect has completed?",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 9
+      },
+      "revId": "809106a0ee63899b891c6b1f9d57f9ffadec9aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7d2046_3d273865",
+        "filename": "wassh/js/syscall_handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-02-24T07:25:01Z",
+      "side": 1,
+      "message": "Does this need to be async? Will it need to in future, so making it so now to avoid an API change?",
+      "range": {
+        "startLine": 149,
+        "startChar": 2,
+        "endLine": 149,
+        "endChar": 8
+      },
+      "revId": "809106a0ee63899b891c6b1f9d57f9ffadec9aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcb827ed_2d632bde",
+        "filename": "wassh/js/syscall_handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-02-24T07:25:01Z",
+      "side": 1,
+      "message": "Should these be factored out somewhere?",
+      "range": {
+        "startLine": 177,
+        "startChar": 4,
+        "endLine": 180,
+        "endChar": 26
+      },
+      "revId": "809106a0ee63899b891c6b1f9d57f9ffadec9aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a3f04e8_42aa718f",
+        "filename": "wassh/js/syscall_handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-02-24T07:25:01Z",
+      "side": 1,
+      "message": "Nit: how about: \"setKeepAlive failed with ...\" so the log is easier to understand.",
+      "range": {
+        "startLine": 191,
+        "startChar": 50,
+        "endLine": 191,
+        "endChar": 51
+      },
+      "revId": "809106a0ee63899b891c6b1f9d57f9ffadec9aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "812be0ab_203b1854",
+        "filename": "wassh/js/syscall_handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-02-24T07:25:01Z",
+      "side": 1,
+      "message": "Can this reuse const now from L445?",
+      "range": {
+        "startLine": 499,
+        "startChar": 30,
+        "endLine": 499,
+        "endChar": 40
+      },
+      "revId": "809106a0ee63899b891c6b1f9d57f9ffadec9aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
