@@ -203,22 +203,31 @@ nassh.Stream.RelayCorpv4WS.prototype = Object.create(nassh.Stream.prototype);
 nassh.Stream.RelayCorpv4WS.constructor = nassh.Stream.RelayCorpv4WS;
 
 /**
- * Open a relay socket.
+ * Open a relay socket. Setup metrics reporter.
  *
  * @param {!Object} settings
  * @param {function(boolean, ?string=)} onComplete
  * @override
  */
 nassh.Stream.RelayCorpv4WS.prototype.asyncOpen =
-    function(settings, onComplete) {
+    async function(settings, onComplete) {
   this.io_ = settings.io;
   this.relayServerSocket_ = settings.relayServerSocket;
   this.resume_ = settings.resume;
   this.host_ = settings.host;
   this.port_ = settings.port;
+
   if (settings.reportAckLatency) {
-    this.googMetricsReporter_ = new nassh.goog.GoogMetricsReporter();
+    this.googMetricsReporter_ =
+      new nassh.goog.GoogMetricsReporter(this.io_, this.host_);
+    const hasPermissions = await this.googMetricsReporter_.checkPermissions();
+    if (hasPermissions) {
+      this.googMetricsReporter_.initClientMetadata();
+    } else {
+      this.googMetricsReporter_.requestPermissionsAndInitClientMetadata();
+    }
   }
+
   this.openCallback_ = onComplete;
   this.connect_();
 };
