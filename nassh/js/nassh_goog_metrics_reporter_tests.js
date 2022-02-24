@@ -8,12 +8,29 @@
  * @fileoverview `nassh.GoogMetricsReporter` unit tests.
  */
 
-describe('nassh.metrics_reporter_tests.js', () => {
-  describe('reportLatency', () => {
+/*
+ * Create a new hterm.Terminal.IO instance for testing.
+ *
+ * Called before each test case in this suite.
+ */
+beforeEach(function() {
+  this.terminalIO = new hterm.Terminal.IO(new hterm.Terminal());
+});
+
+describe('nassh_goog_metrics_reporter_tests.js', () => {
+  describe('GoogMetricsReporter.reportLatency', () => {
     let reporter;
 
-    beforeEach(() => {
-      reporter = new nassh.GoogMetricsReporter();
+    beforeEach(function() {
+      reporter = new nassh.goog.GoogMetricsReporter(this.terminalIO, '');
+      reporter.metadata = {
+        client_corp_status: '',
+        client_os: '',
+        connection_phase: '',
+        host_zone: '',
+        infra_provider: '',
+        ssh_client: '',
+      };
     });
 
     it('increments underflow bucket for sample less than lower bound', () => {
@@ -78,12 +95,53 @@ describe('nassh.metrics_reporter_tests.js', () => {
       assert.equal(50, reporter.distribution.max);
     });
 
-    it('does nothing for non-finite sample', () => {
+    it('does not update distribution for non-finite sample', () => {
       reporter.reportLatency(NaN);
       reporter.reportLatency(Number.POSITIVE_INFINITY);
       reporter.reportLatency(Number.NEGATIVE_INFINITY);
 
       assert.equal(0, reporter.distribution.count);
+    });
+
+    it('does not update distribution when metadata is not ready', () => {
+      reporter.metadata = null;
+
+      reporter.reportLatency(10);
+
+      assert.equal(0, reporter.distribution.count);
+    });
+  });
+
+  describe('GoogMetricsReporter.findHostInstanceZone_', () => {
+    let reporter;
+
+    beforeEach(function() {
+      reporter = new nassh.goog.GoogMetricsReporter(this.terminalIO, '');
+    });
+
+    it('returns "unknown" when instances array is undefined', () => {
+      assert.equal(reporter.findHostInstanceZone_(undefined, 'host'),
+                   'unknown');
+    });
+
+    it('returns "unknown" when instances array is empty', () => {
+      assert.equal(reporter.findHostInstanceZone_([], 'host'), 'unknown');
+    });
+
+    it('returns "unknown" when matching instance is not found', () => {
+      const instances = [{primaryFqdn: 'otherHost'}];
+
+      assert.equal(reporter.findHostInstanceZone_(instances, 'host'),
+                   'unknown');
+    });
+
+    it('returns zone when matching instance is found', () => {
+      const instances = [
+        {primaryFqdn: 'host', location: {zone: {gceZone: 'zone'}}},
+        {primaryFqdn: 'otherHost', location: {zone: {gceZone: 'otherZone'}}},
+      ];
+
+      assert.equal(reporter.findHostInstanceZone_(instances, 'host'), 'zone');
     });
   });
 
@@ -91,7 +149,7 @@ describe('nassh.metrics_reporter_tests.js', () => {
     let distribution;
 
     beforeEach(() => {
-      distribution = new nassh.Distribution();
+      distribution = new nassh.goog.Distribution();
     });
 
     it('finds index for value equal to first element', () => {
