@@ -187,6 +187,13 @@ nassh.Stream.RelayCorpv4WS = function(fd) {
 
   // Slot to record next ack time in.
   this.ackTimesIndex_ = 0;
+
+  /**
+   * Sends metrics to designated storage.
+   *
+   * @type {?nassh.CorpMetricsReporter}
+   */
+   this.corpMetricsReporter_ = null;
 };
 
 /**
@@ -211,7 +218,7 @@ nassh.Stream.RelayCorpv4WS.prototype.asyncOpen =
   this.host_ = settings.host;
   this.port_ = settings.port;
   this.reportAckLatency_ = settings.reportAckLatency;
-
+  this.corpMetricsReporter_ = new nassh.CorpMetricsReporter();
   this.openCallback_ = onComplete;
   this.connect_();
 };
@@ -503,13 +510,13 @@ nassh.Stream.RelayCorpv4WS.prototype.recordAckTime_ = function(deltaTime) {
   this.ackTimes_[this.ackTimesIndex_] = deltaTime;
   this.ackTimesIndex_ = (this.ackTimesIndex_ + 1) % this.ackTimes_.length;
 
-  /* if (this.ackTimesIndex_ === 0) {
+  if (this.ackTimesIndex_ === 0) {
     // Filled the circular buffer, compute average.
     const ackTimeSum = this.ackTimes_.reduce(
         (sum, ackTime) => sum + ackTime, 0);
     const average = ackTimeSum / this.ackTimes_.length;
 
     // TODO: Report observed average to relay.
-    // TODO(eizihirwe): Construct payload to send to go/monapi endpoint.
-  } */
+    this.corpMetricsReporter_.reportLatency(average);
+  }
 };
