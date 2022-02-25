@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c1d9f0a_7b52e639",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-25T08:48:12Z",
+      "side": 1,
+      "message": "as i mentioned in the meeting, this file is full of half-baked ideas.  i was still playing around with abstractions rather than making sure the implementations were correct.  i don\u0027t know how much of this vfs.js will survive, or we should finish for MVP.  i can try to polish some of the glaring errors if you want before you guys take over these layers.",
+      "parentUuid": "0a103d2a_11b82b48",
+      "revId": "9a7bfc66aa046f7f55a3ed6e7440d3b4ddb92778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19d57b3a_d4a0c727",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-02-23T07:56:06Z",
       "side": 1,
       "message": "Unused?",
+      "range": {
+        "startLine": 37,
+        "startChar": 35,
+        "endLine": 37,
+        "endChar": 53
+      },
+      "revId": "9a7bfc66aa046f7f55a3ed6e7440d3b4ddb92778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32ac223e_3f0f68b8",
+        "filename": "ssh_client/wassh-libc-sup/src/bh-syscalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-25T08:48:12Z",
+      "side": 1,
+      "message": "looks used to me ...\n\nthis expands into the __wassh_fd_dup() function.  it\u0027s not the prototype for the fd_dup() function.",
+      "parentUuid": "19d57b3a_d4a0c727",
       "range": {
         "startLine": 37,
         "startChar": 35,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bb61f20_b37bbf70",
+        "filename": "wassh/js/vfs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-25T08:48:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab4a6929_bf244625",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 35
+      },
+      "revId": "9a7bfc66aa046f7f55a3ed6e7440d3b4ddb92778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f3a0921_cdcc83df",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-02-23T07:56:06Z",
       "side": 1,
       "message": "lseek() allows the file offset to be set beyond the end of the file\n\nMaybe the different behavior is worth documenting (rather than e.g. implementing sparse files)",
+      "range": {
+        "startLine": 181,
+        "startChar": 26,
+        "endLine": 181,
+        "endChar": 53
+      },
+      "revId": "9a7bfc66aa046f7f55a3ed6e7440d3b4ddb92778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f948ced5_5969c7cb",
+        "filename": "wassh/js/vfs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-25T08:48:12Z",
+      "side": 1,
+      "message": "i think we can/should handle that in this generic layer.  we won\u0027t do sparse files, but we can zero it out easily enough.",
+      "parentUuid": "1f3a0921_cdcc83df",
       "range": {
         "startLine": 181,
         "startChar": 26,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72fd9e47_c9584c20",
+        "filename": "wassh/js/vfs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-25T08:48:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeeb0046_b6bf68c8",
+      "range": {
+        "startLine": 287,
+        "startChar": 14,
+        "endLine": 287,
+        "endChar": 20
+      },
+      "revId": "9a7bfc66aa046f7f55a3ed6e7440d3b4ddb92778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1498b088_3d62dffc",
@@ -123,6 +237,30 @@
       "writtenOn": "2022-02-23T07:56:06Z",
       "side": 1,
       "message": "buf.len\n\n(I checked this by doing a write() to /dev/null opened O_RDWR)",
+      "range": {
+        "startLine": 310,
+        "startChar": 21,
+        "endLine": 310,
+        "endChar": 24
+      },
+      "revId": "9a7bfc66aa046f7f55a3ed6e7440d3b4ddb92778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a33fa4b_893c0779",
+        "filename": "wassh/js/vfs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-25T08:48:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1498b088_3d62dffc",
       "range": {
         "startLine": 310,
         "startChar": 21,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "082f79b3_2ac26d32",
+        "filename": "wassh/js/vfs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-25T08:48:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a254481c_1b988286",
+      "range": {
+        "startLine": 315,
+        "startChar": 22,
+        "endLine": 315,
+        "endChar": 23
+      },
+      "revId": "9a7bfc66aa046f7f55a3ed6e7440d3b4ddb92778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22a4de4c_250ac296",
@@ -169,6 +331,30 @@
       "writtenOn": "2022-02-23T07:56:06Z",
       "side": 1,
       "message": "How come no trailing underscore?",
+      "range": {
+        "startLine": 395,
+        "startChar": 9,
+        "endLine": 395,
+        "endChar": 14
+      },
+      "revId": "9a7bfc66aa046f7f55a3ed6e7440d3b4ddb92778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e17b469_5822f542",
+        "filename": "wassh/js/vfs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-25T08:48:12Z",
+      "side": 1,
+      "message": "prob no reason",
+      "parentUuid": "22a4de4c_250ac296",
       "range": {
         "startLine": 395,
         "startChar": 9,
@@ -202,6 +388,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c494b2cd_a8208146",
+        "filename": "wassh/js/vfs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-25T08:48:12Z",
+      "side": 1,
+      "message": "it was just easier that way.  we could have initStdio expose all 3 and let the caller set all 3 to the same thing.\n\nwrt the caller, it\u0027s connecting stdin/stdout/stderr to the same thing -- the tty.  you can see this on your normal Linux system right now: `ls -l /dev/fd/[012]` shows the same underlying node.",
+      "parentUuid": "5a88ce11_eb5f8955",
+      "range": {
+        "startLine": 404,
+        "startChar": 4,
+        "endLine": 406,
+        "endChar": 26
+      },
+      "revId": "9a7bfc66aa046f7f55a3ed6e7440d3b4ddb92778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de817888_80382221",
@@ -215,6 +425,30 @@
       "writtenOn": "2022-02-23T07:56:06Z",
       "side": 1,
       "message": "Is this internal/private? Should it be openHandle_ with a trailing underscore?",
+      "range": {
+        "startLine": 428,
+        "startChar": 2,
+        "endLine": 428,
+        "endChar": 12
+      },
+      "revId": "9a7bfc66aa046f7f55a3ed6e7440d3b4ddb92778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "427d9d0f_3ea4a3df",
+        "filename": "wassh/js/vfs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-25T08:48:12Z",
+      "side": 1,
+      "message": "it\u0027s me playing around with abstractions.  maybe it should be private.  maybe it being public makes more sense (with more code).  maybe it shouldn\u0027t exist at all.",
+      "parentUuid": "de817888_80382221",
       "range": {
         "startLine": 428,
         "startChar": 2,
