@@ -1,0 +1,160 @@
+// Copyright 2019 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+'use strict';
+
+/**
+ * @fileoverview Manages and reports Corp session metrics.
+ */
+
+/**
+ * Reports Corp session metrics.
+ *
+ * @constructor
+ */
+nassh.CorpMetricsReporter = function() {
+  /**
+   * @type {!nassh.CorpMetricsReporter.Distribution}
+   */
+  this.distribution = new nassh.CorpMetricsReporter.Distribution();
+};
+
+/**
+ * Adds value to distribution.
+ *
+ * @param {number} latency Value to add to distribution.
+ */
+nassh.CorpMetricsReporter.prototype.reportLatency = function(latency) {
+  this.distribution.addSample_(latency);
+  // TODO(eizihirwe): Send distribution with go/monapi every 30s.
+};
+
+/**
+ * Stores and manages latency data in the form of a distribution.
+ * Based on this implementation of a distribution: http://shortn/_apyKoGGwAn.
+ */
+nassh.CorpMetricsReporter.Distribution = class {
+
+  constructor() {
+
+    /**
+     * Bucket incremented when sample is less than lower bound.
+     * It's boundaries are (-inf, 0).
+     *
+     * @type {number}
+     */
+    this.underflowBucket = 0;
+
+    /**
+     * Bucket incremented when sample is less than lower bound.
+     * It's boundaries are [4379, inf).
+     *
+     * @type {number}
+     */
+    this.overflowBucket = 0;
+
+    /**
+     * Each index is a bucket (ie boundaries[0] is [0, 10)).
+     * Values computed here: http://shortn/_OxkhhktSIe
+     *
+     * @type {!Array<number>}
+     */
+    this.boundaries = [0, 10, 15, 23, 34, 51, 76, 114, 171, 256, 384, 577, 865,
+      1297, 1946, 2919];
+    /**
+     * @type {number}
+     */
+    this.upperBound = 4379;
+
+    /**
+     * @type {!Array<number>}
+     */
+    this.buckets = Array(16).fill(0);
+
+    /**
+     * @type {number}
+     */
+    this.count = 0;
+
+    /**
+     * @type {number}
+     */
+    this.mean = 0;
+
+    /**
+     * @type {number}
+     */
+    this.sumOfSquaredDeviation = 0;
+
+    /**
+     * @type {number}
+     */
+    this.min = Number.MAX_SAFE_INTEGER;
+
+    /**
+     * @type {number}
+     */
+    this.max = Number.MIN_SAFE_INTEGER;
+  }
+
+  /**
+   * Updates distribution values .Computations based on:
+   * http://shortn/_EQw6aDMi8T.
+   *
+   * @param {number} value Value to add to distribution.
+   */
+  addSample_(value) {
+    if (!isFinite(value)) { return; }
+
+    this.count++;
+    const dev = value - this.mean;
+    this.mean += dev / this.count;
+    this.sumOfSquaredDeviation += dev * (value - this.mean);
+    this.max = this.max > value ? this.max : value;
+    this.min = this.min < value ? this.min : value;
+    this.bucket_(value);
+  }
+
+ /**
+  * Increments a bucket based on predefined buckets.
+  *
+  * @param {number} value Value to bucket.
+  */
+  bucket_(value) {
+    if (value < this.boundaries[0]) {
+      this.underflowBucket++;
+    } else if (value >= this.upperBound) {
+      this.overflowBucket++;
+    } else {
+      this.buckets[this.findInsertionIndex_(value)]++;
+    }
+  }
+
+  /**
+   * Binary search for index at which value would be inserted into array.
+   * Assumes`value >= this.boundaries[0]` and `value < this.upperbound`, so
+   * returned number is always a valid `this.buckets` index.
+   *
+   * @param {number} value Value being searched for.
+   * @return {number} If array contains `value`, return its index, else return
+   * low - 1,mwhich is the index of the first element greater than `value`.
+   */
+  findInsertionIndex_(value) {
+    let low = 0;
+    let high = this.boundaries.length - 1;
+
+    while (low <= high) {
+      const mid = Math.floor((low + high) / 2);
+      const midValue = this.boundaries[mid];
+      if (midValue === value) {
+        return mid;
+      } else if (midValue > value) {
+        high = mid - 1;
+      } else if (midValue < value) {
+        low = mid + 1;
+      }
+    }
+    return low - 1;
+  }
+};
