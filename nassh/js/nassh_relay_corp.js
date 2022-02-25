@@ -21,6 +21,7 @@ nassh.relay.Corp = class extends nassh.Relay {
     this.reportConnectAttempts = options['--report-connect-attempts'];
     this.relayProtocol = options['--relay-protocol'];
     this.relayMethod = options['--relay-method'];
+    this.config = options['--config'];
     this.relayServer = null;
     this.relayServerSocket = null;
   }
@@ -163,6 +164,7 @@ nassh.relay.Corp = class extends nassh.Relay {
       host: host,
       port: port,
       resume: this.resumeConnection,
+      config: this.config,
     };
     return streams.openStream(this.getStreamClass(), fd, options, onOpen);
   }
