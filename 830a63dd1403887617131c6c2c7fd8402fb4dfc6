@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "286db8ab_c4d34816",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-26T05:28:17Z",
+      "side": 1,
+      "message": "i haven\u0027t thought hard about the algo/data aspects.  if you want me to stare harder at it, lmk.",
+      "revId": "830a63dd1403887617131c6c2c7fd8402fb4dfc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27b47dba_bb96e868",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-26T05:28:17Z",
+      "side": 1,
+      "message": "don\u0027t need backticks",
+      "revId": "830a63dd1403887617131c6c2c7fd8402fb4dfc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "475c0c82_66d15f93",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-26T05:28:17Z",
+      "side": 1,
+      "message": "align to the opening (",
+      "revId": "830a63dd1403887617131c6c2c7fd8402fb4dfc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "befb31ff_9766829d",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-26T05:28:17Z",
+      "side": 1,
+      "message": "cuddle to previous line",
+      "revId": "830a63dd1403887617131c6c2c7fd8402fb4dfc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
