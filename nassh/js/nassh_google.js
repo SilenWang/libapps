@@ -43,6 +43,8 @@ nassh.goog.gnubby.findExtension = function() {
   // The order matches the gnubby team preferences: https://crbug.com/902588
   // Prefer the extension over the app, and dev over stable.
   const extensions = [
+    'ckcendljdlmgnhghiaomidhiiclmapok',  // ske (dev)
+    'lfboplenmmjcmpbkeemecobbadnmpfhi',  // ske (stable)
     'klnjmillfildbbimkincljmfoepfhjjj',  // extension (dev)
     stableExtId,                         // extension (stable)
     'dlfcjilkjfhdnfiecknlnddkmmiofjbg',  // app (dev)
@@ -55,8 +57,12 @@ nassh.goog.gnubby.findExtension = function() {
     return nassh.runtimeSendMessage(id, {'type': 'HELLO'}).then((result) => {
       // If the probe worked, return the id, else return nothing so we can
       // clear out all the pending promises.
-      if (result !== undefined && result['rc'] == 0) {
-        return id;
+      if (result !== undefined) {
+        // SKE sets |type| to 'error_response' when it fails, and to the request
+        // when it passes.  The older gnubby extension sets |rc| to 0 or 1.
+        if (result.type === 'HELLO' || result['rc'] === 0) {
+          return id;
+        }
       }
     }).catch((e) => {});
   };
