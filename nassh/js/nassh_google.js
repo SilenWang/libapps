@@ -48,6 +48,10 @@ nassh.goog.gnubby.findExtension = function() {
     'dlfcjilkjfhdnfiecknlnddkmmiofjbg',  // app (dev)
     stableAppId,                         // app (stable)
     'kmendfapggjehodndflmmgagdbamhnfd',  // component
+    // TODO(vapier): Move these first once they're actually released and can
+    // access gnubbies without requiring interactive user permission prompts.
+    'ckcendljdlmgnhghiaomidhiiclmapok',  // ske (dev)
+    'lfboplenmmjcmpbkeemecobbadnmpfhi',  // ske (stable)
   ];
 
   // Ping the extension to see if it's installed/enabled/alive.
@@ -55,8 +59,12 @@ nassh.goog.gnubby.findExtension = function() {
     return nassh.runtimeSendMessage(id, {'type': 'HELLO'}).then((result) => {
       // If the probe worked, return the id, else return nothing so we can
       // clear out all the pending promises.
-      if (result !== undefined && result['rc'] == 0) {
-        return id;
+      if (result !== undefined) {
+        // SKE sets |type| to 'error_response' when it fails, and to the request
+        // when it passes.  The older gnubby extension sets |rc| to 0 or 1.
+        if (result.type === 'HELLO' || result['rc'] === 0) {
+          return id;
+        }
       }
     }).catch((e) => {});
   };
