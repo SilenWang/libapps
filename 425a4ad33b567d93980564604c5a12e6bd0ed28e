@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa4eb0a7_6c6b9467",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-02-28T23:54:44Z",
+      "side": 1,
+      "message": "tried to correct some things manually, i hope it looks better. thanks.",
+      "parentUuid": "a6f973f4_1c8126d3",
+      "revId": "425a4ad33b567d93980564604c5a12e6bd0ed28e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f325d37_7d4fec4b",
         "filename": "nassh/js/nassh_corp_metrics_reporter.js",
         "patchSetId": 1
@@ -49,6 +67,24 @@
       "writtenOn": "2022-02-28T19:14:28Z",
       "side": 1,
       "message": "use classes for new objects",
+      "revId": "425a4ad33b567d93980564604c5a12e6bd0ed28e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "502ffb2e_43f82a24",
+        "filename": "nassh/js/nassh_corp_metrics_reporter.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-02-28T23:54:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f325d37_7d4fec4b",
       "revId": "425a4ad33b567d93980564604c5a12e6bd0ed28e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
