@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe19d76c_3ef53c48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-02-28T21:38:24Z",
+      "side": 1,
+      "message": "Yes please, take a look whenever you can. \n\nAlso realized that with the current algorithm (here and in Corp Relay), some ack times are not being recorded because the \"timer\" is being reset with each sendWrite, and sometimes sendWrite runs before the previous \"timer\" is stopped. \n\nHow does keeping all the timers sound to minimize the loss? (ie, store timeSent, writeCount pairs, and then record latency whenever bytes acked reaches a writeCount).",
+      "parentUuid": "286db8ab_c4d34816",
+      "revId": "830a63dd1403887617131c6c2c7fd8402fb4dfc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27b47dba_bb96e868",
         "filename": "nassh/js/nassh_stream_relay_corpv4.js",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2022-02-26T05:28:17Z",
       "side": 1,
       "message": "don\u0027t need backticks",
+      "revId": "830a63dd1403887617131c6c2c7fd8402fb4dfc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20b18ef2_d26ff784",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-02-28T21:38:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27b47dba_bb96e868",
       "revId": "830a63dd1403887617131c6c2c7fd8402fb4dfc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4907580_a4928f7e",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-02-28T21:38:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "475c0c82_66d15f93",
+      "revId": "830a63dd1403887617131c6c2c7fd8402fb4dfc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "befb31ff_9766829d",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-02-26T05:28:17Z",
       "side": 1,
       "message": "cuddle to previous line",
+      "revId": "830a63dd1403887617131c6c2c7fd8402fb4dfc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee4f206_f0683903",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-02-28T21:38:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "befb31ff_9766829d",
       "revId": "830a63dd1403887617131c6c2c7fd8402fb4dfc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
