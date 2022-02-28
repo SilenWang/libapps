@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c4cd532_7bfd5170",
+        "filename": "nassh/js/nassh_corp_metrics_reporter.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1535540
+      },
+      "writtenOn": "2022-02-28T15:26:54Z",
+      "side": 1,
+      "message": "\"greater than upper bound\"?",
+      "range": {
+        "startLine": 50,
+        "startChar": 41,
+        "endLine": 50,
+        "endChar": 62
+      },
+      "revId": "425a4ad33b567d93980564604c5a12e6bd0ed28e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b829263_12b84e3a",
+        "filename": "nassh/js/nassh_corp_metrics_reporter.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1535540
+      },
+      "writtenOn": "2022-02-28T15:26:54Z",
+      "side": 1,
+      "message": "period is misplaced",
+      "range": {
+        "startLine": 102,
+        "startChar": 32,
+        "endLine": 102,
+        "endChar": 34
+      },
+      "revId": "425a4ad33b567d93980564604c5a12e6bd0ed28e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c8fbea_01dff54c",
+        "filename": "nassh/js/nassh_corp_metrics_reporter.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1535540
+      },
+      "writtenOn": "2022-02-28T15:26:54Z",
+      "side": 1,
+      "message": "Thoughts on pointing to http://shortn/_pwJ2Pa67Sn as well / instead (since that is the original algorithm and has comments explaining the math)?",
+      "range": {
+        "startLine": 103,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 30
+      },
+      "revId": "425a4ad33b567d93980564604c5a12e6bd0ed28e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d67268f5_7b710ddc",
+        "filename": "nassh/js/nassh_corp_metrics_reporter.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1535540
+      },
+      "writtenOn": "2022-02-28T15:26:54Z",
+      "side": 1,
+      "message": "Math.min \u0026 Math.max?",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 51
+      },
+      "revId": "425a4ad33b567d93980564604c5a12e6bd0ed28e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
