@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e5e98ce_586919f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-28T19:14:28Z",
+      "side": 1,
+      "message": "please run the linter before uploading.  i\u0027ll take another look after that.",
+      "revId": "425a4ad33b567d93980564604c5a12e6bd0ed28e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f325d37_7d4fec4b",
+        "filename": "nassh/js/nassh_corp_metrics_reporter.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-28T19:14:28Z",
+      "side": 1,
+      "message": "use classes for new objects",
+      "revId": "425a4ad33b567d93980564604c5a12e6bd0ed28e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c4cd532_7bfd5170",
         "filename": "nassh/js/nassh_corp_metrics_reporter.js",
         "patchSetId": 1
@@ -72,6 +106,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b806e272_12aed904",
+        "filename": "nassh/js/nassh_corp_metrics_reporter.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-28T19:14:28Z",
+      "side": 1,
+      "message": "do not one-line.  the linter should have caught this i thought.",
+      "revId": "425a4ad33b567d93980564604c5a12e6bd0ed28e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d67268f5_7b710ddc",
         "filename": "nassh/js/nassh_corp_metrics_reporter.js",
         "patchSetId": 1
@@ -89,6 +140,23 @@
         "endLine": 115,
         "endChar": 51
       },
+      "revId": "425a4ad33b567d93980564604c5a12e6bd0ed28e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1acc2f1d_7443c561",
+        "filename": "nassh/js/nassh_corp_metrics_reporter.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-28T19:14:28Z",
+      "side": 1,
+      "message": "bad indentation",
       "revId": "425a4ad33b567d93980564604c5a12e6bd0ed28e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
