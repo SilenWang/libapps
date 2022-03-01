@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ebe3f33_b3f6feae",
+        "filename": "nassh/html/nassh_test.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-01T18:54:16Z",
+      "side": 1,
+      "message": "should come after, not before",
+      "revId": "88cd949f4690e372373812a3e5253fcf9d786d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "754bdb7e_79c6a1d8",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-01T18:54:16Z",
+      "side": 1,
+      "message": "use the existing nassh.goog.xxx namespace",
+      "revId": "88cd949f4690e372373812a3e5253fcf9d786d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42df6160_e4a805c0",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-01T18:54:16Z",
+      "side": 1,
+      "message": "the --config logic shouldn\u0027t propagate like this.  it should only be checked in nassh.CommandInstance.postProcessOptions.  you can have that imply an option that you check here (--enable-google-corp-metrics or something).",
+      "revId": "88cd949f4690e372373812a3e5253fcf9d786d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "779a995e_a162537c",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-01T18:54:16Z",
+      "side": 1,
+      "message": "isn\u0027t this always 0 ?  so it\u0027s going to crash below when googMetricsReporter_ is null.  guessing you should be checking googMetricsReporter_ instead.",
+      "revId": "88cd949f4690e372373812a3e5253fcf9d786d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
