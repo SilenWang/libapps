@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e6bf7e4_93d87fb3",
+        "filename": "nassh/js/nassh_corp_metrics_reporter.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-01T09:40:30Z",
+      "side": 1,
+      "message": "since we\u0027re not going to generalize this, the file would be better as \"nassh_goog_xxx\"",
+      "revId": "59116b0eb79543f2014f345ab3923b8d85b6b0d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d83a1eca_c68cd983",
+        "filename": "nassh/js/nassh_corp_metrics_reporter.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-01T09:40:30Z",
+      "side": 1,
+      "message": "\"to add\" ?",
+      "revId": "59116b0eb79543f2014f345ab3923b8d85b6b0d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "789df966_65390a4c",
+        "filename": "nassh/js/nassh_corp_metrics_reporter_tests.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-01T09:40:30Z",
+      "side": 1,
+      "message": "need to register new tests in nassh_test.html",
+      "revId": "59116b0eb79543f2014f345ab3923b8d85b6b0d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34f31329_0859747d",
+        "filename": "nassh/js/nassh_corp_metrics_reporter_tests.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-01T09:40:30Z",
+      "side": 1,
+      "message": "use arrow funcs in tests unless |this| is used (which it isn\u0027t)",
+      "revId": "59116b0eb79543f2014f345ab3923b8d85b6b0d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53fd9204_16c5cb1f",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-01T09:40:30Z",
+      "side": 1,
+      "message": "this shouldn\u0027t be enabled for everyone, only for people using --config\u003dgoogle",
+      "revId": "59116b0eb79543f2014f345ab3923b8d85b6b0d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
