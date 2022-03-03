@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "296623d6_63ae8f7a",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1548,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-03-03T22:29:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7ff08fb_1f0e381f",
+      "revId": "c707c65657bb48b9cc059ea417be3b3cccce163b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0371ab35_6fdd154b",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-03-03T14:43:21Z",
       "side": 1,
       "message": "missing ;",
+      "revId": "c707c65657bb48b9cc059ea417be3b3cccce163b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a195952_f0219c7c",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-03-03T22:29:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0371ab35_6fdd154b",
       "revId": "c707c65657bb48b9cc059ea417be3b3cccce163b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
