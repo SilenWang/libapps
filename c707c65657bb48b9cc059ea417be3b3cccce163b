@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7ff08fb_1f0e381f",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1548,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-03T14:43:21Z",
+      "side": 1,
+      "message": "the terminal reset function is implementing the reset requirements in the specification.  it isn\u0027t a generic \"reset things\" call.  since your tmux hook is the thing stomping on state, it should be making this call itself.",
+      "revId": "c707c65657bb48b9cc059ea417be3b3cccce163b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0371ab35_6fdd154b",
+        "filename": "hterm/js/hterm_vt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-03T14:43:21Z",
+      "side": 1,
+      "message": "missing ;",
+      "revId": "c707c65657bb48b9cc059ea417be3b3cccce163b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
