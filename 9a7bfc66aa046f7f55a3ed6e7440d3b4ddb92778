@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fbb089c_f515181f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-03-03T06:16:15Z",
+      "side": 1,
+      "message": "I\u0027d prefer to merge this and iterate.\n\nThanks!",
+      "parentUuid": "4c1d9f0a_7b52e639",
+      "revId": "9a7bfc66aa046f7f55a3ed6e7440d3b4ddb92778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19d57b3a_d4a0c727",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "looks used to me ...\n\nthis expands into the __wassh_fd_dup() function.  it\u0027s not the prototype for the fd_dup() function.",
       "parentUuid": "19d57b3a_d4a0c727",
+      "range": {
+        "startLine": 37,
+        "startChar": 35,
+        "endLine": 37,
+        "endChar": 53
+      },
+      "revId": "9a7bfc66aa046f7f55a3ed6e7440d3b4ddb92778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cfa1ada_1cf85ab7",
+        "filename": "ssh_client/wassh-libc-sup/src/bh-syscalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-03-03T06:16:15Z",
+      "side": 1,
+      "message": "Sorry, my mistake.",
+      "parentUuid": "32ac223e_3f0f68b8",
       "range": {
         "startLine": 37,
         "startChar": 35,
