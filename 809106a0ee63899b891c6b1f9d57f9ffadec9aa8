@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c34e45d_4d9b6e67",
+        "filename": "wassh/js/syscall_entry.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-03-03T06:28:35Z",
+      "side": 1,
+      "message": "How about:\n\nconst words \u003d new Uint16Array(this.getMem_(addr_ptr, addr_ptr + 16).buffer);\naddress \u003d Array.from(words).map(b \u003d\u003e b.toString(16).padStart(4, \u00270\u0027)).join(\u0027:\u0027);",
+      "parentUuid": "f4073a19_e1cbc9d1",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 32
+      },
+      "revId": "809106a0ee63899b891c6b1f9d57f9ffadec9aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f95f3d13_e40b125b",
         "filename": "wassh/js/syscall_handler.js",
         "patchSetId": 1
