@@ -433,7 +433,7 @@ function runNassh(term, tmuxControllerDriver) {
   });
 
   nasshCommand.resetTerminal = () => {
-    term.reset();
+    term.reset(true);
     return true;
   };
   if (tmuxControllerDriver) {

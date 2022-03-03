@@ -1544,9 +1544,14 @@ hterm.Terminal.prototype.clearScrollback = function() {
  *
  * Perform a full reset to the default values listed in
  * https://vt100.net/docs/vt510-rm/RIS.html
+ *
+ * @param {resetVtParseState=} Set this to true to also reset VT's parse state.
  */
-hterm.Terminal.prototype.reset = function() {
+hterm.Terminal.prototype.reset = function(resetVTParseState = false) {
   this.vt.reset();
+  if (resetVTParseState) {
+    this.vt.resetParseState();
+  }
 
   this.clearAllTabStops();
   this.setDefaultTabStops();
