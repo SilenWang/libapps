@@ -7,7 +7,7 @@
  */
 
 import {DEFAULT_BACKGROUND_COLOR, DEFAULT_FONT_SIZE, SUPPORTED_FONT_FAMILIES,
-  SUPPORTED_FONT_SIZES, definePrefs, fontFamilyToCSS, normalizePrefsInPlace}
+  SUPPORTED_FONT_SIZES, fontFamilyToCSS, normalizePrefsInPlace}
     from './terminal_common.js';
 
 const FONT_FAMILIES = Array.from(SUPPORTED_FONT_FAMILIES.keys());
@@ -17,12 +17,14 @@ describe('terminal_common_tests.js', () => {
     this.preferenceManager = new lib.PreferenceManager(
         new lib.Storage.Memory());
     this.preferenceManager.definePreference('font-family', 'invalid');
+    this.preferenceManager.definePreference('font-size', DEFAULT_FONT_SIZE);
+    this.preferenceManager.definePreference('background-color',
+        DEFAULT_BACKGROUND_COLOR);
   });
 
   it('normalizePrefsInPlace', function() {
     const assertNormalizationResult = (pref, before, after) => {
       this.preferenceManager.set(pref, before);
-      definePrefs(this.preferenceManager);
       normalizePrefsInPlace(this.preferenceManager);
       assert.equal(this.preferenceManager.get(pref), after);
     };
