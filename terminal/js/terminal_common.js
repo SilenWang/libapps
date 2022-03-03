@@ -102,27 +102,36 @@ export function normalizeCSSFontFamily(cssFontFamily) {
 }
 
 /**
- * Define prefs for terminal which are not used by hterm, or that have a
- * different default.
- *
- * @param {!lib.PreferenceManager} prefs The preference manager.
+ * Patch the hterm's preferences. This should be called at the beginning after
+ * loading hterm's files and before reading the preferences value from the
+ * storage.
  */
-export function definePrefs(prefs) {
-  // Set terminal default overrides from hterm.
-  prefs.definePreference('audible-bell-sound', '');
-  prefs.definePreference('background-color', DEFAULT_BACKGROUND_COLOR);
-  prefs.definePreference('background-size', DEFAULT_BACKGROUND_SIZE);
-  prefs.definePreference('cursor-color', DEFAULT_CURSOR_COLOR);
-  prefs.definePreference('color-palette-overrides', DEFAULT_ANSI_COLORS);
-  prefs.definePreference('font-family', fontFamilyToCSS(DEFAULT_FONT_FAMILY));
-  prefs.definePreference('font-size', DEFAULT_FONT_SIZE);
-  prefs.definePreference('foreground-color', DEFAULT_FOREGROUND_COLOR);
-  prefs.definePreference('pass-alt-number', false);
-  prefs.definePreference('pass-ctrl-number', false);
-  prefs.definePreference('pass-ctrl-tab', true);
-  prefs.definePreference('screen-padding-size', DEFAULT_SCREEN_PADDING_SIZE);
-  prefs.definePreference('theme', DEFAULT_THEME);
-  prefs.definePreference('theme-variations', {});
+export function patchHtermPrefs() {
+  const overrideDefaultValues = {
+    'audible-bell-sound': '',
+    'background-color': DEFAULT_BACKGROUND_COLOR,
+    'background-size': DEFAULT_BACKGROUND_SIZE,
+    'cursor-color': DEFAULT_CURSOR_COLOR,
+    'color-palette-overrides': DEFAULT_ANSI_COLORS,
+    'font-family': fontFamilyToCSS(DEFAULT_FONT_FAMILY),
+    'font-size': DEFAULT_FONT_SIZE,
+    'foreground-color': DEFAULT_FOREGROUND_COLOR,
+    'pass-alt-number': false,
+    'pass-ctrl-number': false,
+    'pass-ctrl-tab': true,
+    'screen-padding-size': DEFAULT_SCREEN_PADDING_SIZE,
+  };
+  const prefs = hterm.PreferenceManager.defaultPreferences;
+
+  // Override default values.
+  for (const [key, value] of Object.entries(overrideDefaultValues)) {
+    prefs[key].default = value;
+  }
+
+  // Add new prefs. Note that the way we use hterm only requires us to set the
+  // "default" property.
+  prefs['theme'] = {default: DEFAULT_THEME};
+  prefs['theme-variations'] = {default: {}};
 }
 
 /**
