@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb7b8003_7a561342",
+        "filename": "wassh/js/syscall_entry.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-03T21:06:35Z",
+      "side": 1,
+      "message": "needs a slight tweak (getMem is a view into an array buffer and offset will rarely be 0, so using .buffer like that will create a new view to the start of the buffer), but otherwise works better than what i have here.\n\ni\u0027m not sure that it\u0027s correct wrt endianness, but i\u0027ll leave a TODO in here to double check.  for now i\u0027ve only been testing IPv4 because RCN sucks.",
+      "parentUuid": "8c34e45d_4d9b6e67",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 32
+      },
+      "revId": "809106a0ee63899b891c6b1f9d57f9ffadec9aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f95f3d13_e40b125b",
@@ -61,6 +85,30 @@
       "writtenOn": "2022-02-24T07:25:01Z",
       "side": 1,
       "message": "Should close() wait until tcp.disconnect has completed?",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 9
+      },
+      "revId": "809106a0ee63899b891c6b1f9d57f9ffadec9aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c0825d_1ef680b9",
+        "filename": "wassh/js/syscall_handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-03T21:06:35Z",
+      "side": 1,
+      "message": "worth a comment, but in the *NIX world, close must never fail.  so waiting for the return isn\u0027t useful.",
+      "parentUuid": "f95f3d13_e40b125b",
       "range": {
         "startLine": 110,
         "startChar": 2,
@@ -94,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62841d0d_94419828",
+        "filename": "wassh/js/syscall_handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-03T21:06:35Z",
+      "side": 1,
+      "message": "the only reason we maintain things like this.tcpKeepAlive_ is because there aren\u0027t APIs like chrome.sockets.tcp.getKeepAlive.  if we ever get proper chrome APIs to interrogate the underlying state, we\u0027d switch to those, and the async would make sense then.  the use of async affects the jsdoc, so adding it now and making sure other APIs are ready for it will make future life easier to switch.",
+      "parentUuid": "2e7d2046_3d273865",
+      "range": {
+        "startLine": 149,
+        "startChar": 2,
+        "endLine": 149,
+        "endChar": 8
+      },
+      "revId": "809106a0ee63899b891c6b1f9d57f9ffadec9aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcb827ed_2d632bde",
@@ -107,6 +179,30 @@
       "writtenOn": "2022-02-24T07:25:01Z",
       "side": 1,
       "message": "Should these be factored out somewhere?",
+      "range": {
+        "startLine": 177,
+        "startChar": 4,
+        "endLine": 180,
+        "endChar": 26
+      },
+      "revId": "809106a0ee63899b891c6b1f9d57f9ffadec9aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e076568f_258273ab",
+        "filename": "wassh/js/syscall_handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-03T21:06:35Z",
+      "side": 1,
+      "message": "i think all this socket code should be in a sep file.  i had it in syscall_handler.js as part of \"hack on it quickly to get it working\".",
+      "parentUuid": "fcb827ed_2d632bde",
       "range": {
         "startLine": 177,
         "startChar": 4,
@@ -140,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41053e49_b880faea",
+        "filename": "wassh/js/syscall_handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-03T21:06:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6a3f04e8_42aa718f",
+      "range": {
+        "startLine": 191,
+        "startChar": 50,
+        "endLine": 191,
+        "endChar": 51
+      },
+      "revId": "809106a0ee63899b891c6b1f9d57f9ffadec9aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "812be0ab_203b1854",
@@ -153,6 +273,30 @@
       "writtenOn": "2022-02-24T07:25:01Z",
       "side": 1,
       "message": "Can this reuse const now from L445?",
+      "range": {
+        "startLine": 499,
+        "startChar": 30,
+        "endLine": 499,
+        "endChar": 40
+      },
+      "revId": "809106a0ee63899b891c6b1f9d57f9ffadec9aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb0fc75d_a6500ac8",
+        "filename": "wassh/js/syscall_handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-03T21:06:35Z",
+      "side": 1,
+      "message": "i didn\u0027t do that for 2 reasons:\n* that is a BigInt, and this is a number (i could cast it to be sure)\n* some amount of time, perhaps small, has elapsed between L445 and here, although the sleep is measured in milliseconds.  the point of this sleep is to sleep the amount of time that is now left, not how much was left when the func was first called above.\n\ni\u0027ll add a comment.",
+      "parentUuid": "812be0ab_203b1854",
       "range": {
         "startLine": 499,
         "startChar": 30,
