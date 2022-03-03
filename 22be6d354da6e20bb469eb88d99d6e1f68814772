@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc200c35_4fc7aa3c",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-03-03T07:26:25Z",
+      "side": 0,
+      "message": "I think it also works to add a line here:\n\n  definePrefs(prefs);\n  prefs.readStorage();\n  \nPossibly wait for readStorage(callback) ?",
+      "revId": "22be6d354da6e20bb469eb88d99d6e1f68814772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
