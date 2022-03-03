@@ -6,8 +6,10 @@
  * @fileoverview Initializes global state used in terminal settings.
  */
 
-import {SUPPORTED_FONT_FAMILIES, definePrefs, loadWebFont,
-  normalizePrefsInPlace} from './terminal_common.js';
+import {SUPPORTED_FONT_FAMILIES, loadWebFont, normalizePrefsInPlace,
+  patchHtermPrefs} from './terminal_common.js';
+
+patchHtermPrefs();
 
 let resolveLibdotInitialized;
 window.libdotInitialized = new Promise((resolve) => {
@@ -45,7 +47,6 @@ window.addEventListener('DOMContentLoaded', (event) => {
   lib.init().then(() => {
     window.PreferenceManager = hterm.PreferenceManager;
     window.preferenceManager = new window.PreferenceManager();
-    definePrefs(window.preferenceManager);
     window.preferenceManager.readStorage(() => {
       normalizePrefsInPlace(window.preferenceManager);
       window.preferenceManager.notifyAll();

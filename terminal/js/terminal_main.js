@@ -7,7 +7,10 @@
  */
 
 import {terminal} from './terminal.js';
+import {patchHtermPrefs} from './terminal_common.js';
 import {getTerminalInfoTracker, setUpTitleHandler} from './terminal_info.js';
+
+patchHtermPrefs();
 
 getTerminalInfoTracker().then((tracker) => {
   if (tracker.launchInfo.ssh?.needRedirect) {

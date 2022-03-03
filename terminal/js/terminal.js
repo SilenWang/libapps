@@ -2,9 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import {composeTmuxUrl, definePrefs, getTmuxIntegrationEnabled,
-  loadPowerlineWebFonts, loadWebFont, normalizeCSSFontFamily}
-    from './terminal_common.js';
+import {composeTmuxUrl, getTmuxIntegrationEnabled, loadPowerlineWebFonts,
+  loadWebFont, normalizeCSSFontFamily} from './terminal_common.js';
 import {LaunchInfo, getTerminalInfoTracker} from './terminal_info.js';
 import {ClientWindow as TmuxClientWindow, TmuxControllerDriver}
     from './terminal_tmux.js';
@@ -186,7 +185,6 @@ terminal.init = function(element, launchInfo) {
 
   term.onTerminalReady = function() {
     const prefs = term.getPrefs();
-    definePrefs(prefs);
     terminal.watchBackgroundColor(prefs);
     terminal.watchBackgroundImage(term);
 
