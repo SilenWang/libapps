@@ -1989,6 +1989,10 @@
 		"description": "The menu label to clear the terminal screen.",
 		"message": "Terminal Clear"
 	},
+	"TERMINAL_CONNECT_MANAGE_SSH": {
+		"description": "Label to manage SSH connections",
+		"message": "Manage SSH connections"
+	},
 	"TERMINAL_FONT_UNAVAILABLE": {
 		"description": "The title of the notification shown to the user when terminal fails to load a font",
 		"message": "\"$FONT$\" is not available",
@@ -2238,6 +2242,10 @@
 	"TERMINAL_TITLE_SETTINGS": {
 		"description": "Title for terminal settings window",
 		"message": "Settings"
+	},
+	"TERMINAL_TITLE_TERMINAL": {
+		"description": "Title for terminal window",
+		"message": "Terminal"
 	},
 	"TERMINAL_TITLE_THEME": {
 		"description": "Title for terminal theme section.  This section shows a list of color themes for styling the terminal",
