@@ -14,6 +14,6 @@
 import {litelement} from './nassh_deps.rollup.js';
 
 /** @suppress {undefinedVars} */
-const {LitElement, render, html, css, unsafeCSS, live} = litelement;
+const {LitElement, css, html, live, render, unsafeCSS, unsafeHTML} = litelement;
 
-export {LitElement, render, html, css, unsafeCSS, live};
+export {LitElement, css, html, live, render, unsafeCSS, unsafeHTML};
