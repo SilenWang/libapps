@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e1da91_0b4b42db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-03-07T07:19:58Z",
+      "side": 1,
+      "message": "Running test.html I get:\n\nprocess.js:153 Uncaught (in promise) ReferenceError: SharedArrayBuffer is not defined\n    at new Background (process.js:153:20)\n    at hterm.Terminal.run [as onTerminalReady] (test.js:60:12)\n    \nI guess that\u0027s for a later CL?",
+      "revId": "a66c487b5570d96186603f74898d537b3ca77258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
