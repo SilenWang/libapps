@@ -12,6 +12,116 @@
 nassh.goog = {};
 
 /**
+ * Namespace for the combined security key extension (SKE).
+ *
+ * @const
+ */
+nassh.goog.ske = {};
+
+/**
+ * The different certificate slots in the gnubby.
+ * @enum {number}
+ */
+nassh.goog.ske.slots = {
+  CORP_NORMAL_CERT_SLOT: 0,
+  PROD_NORMAL_CERT_SLOT: 1,
+  CORP_EMRGCY_CERT_SLOT: 2,
+  PROD_EMRGCY_CERT_SLOT: 3,
+  NON_ROTATING_SLOT: 4,
+  SSO_SLOT: 5,
+  E2E_NO_CONSUME_SLOT: 6,
+  E2E_CONSUME_SLOT: 7,
+};
+
+/**
+ * The default extension id for talking to SKE.
+ *
+ * @type {string}
+ */
+nassh.goog.ske.defaultExtension = '';
+
+/**
+ * Find a usable SKE.
+ */
+nassh.goog.ske.findExtension = async function() {
+  // If we're not in an extension context, nothing to do.
+  if (!window.chrome || !chrome.runtime) {
+    return;
+  }
+
+  // The possible extensions.
+  // The order matches the SKE team preferences: https://crbug.com/1275205
+  const extensions = [
+    'ckcendljdlmgnhghiaomidhiiclmapok',  // v3 ext (dev)
+    'lfboplenmmjcmpbkeemecobbadnmpfhi',  // v3 ext (stable)
+  ];
+
+  // Ping the extension to see if it's installed/enabled/alive.
+  const check = (id) => {
+    return nassh.runtimeSendMessage(id, {'type': 'HELLO'}).then((result) => {
+      // If the probe worked, return the id, else return nothing so we can
+      // clear out all the pending promises.
+      if (result !== undefined && result['type'] === 'HELLO') {
+        return id;
+      }
+    }).catch((e) => {});
+  };
+
+  return Promise.all(extensions.map(check)).then((results) => {
+    console.log(`ske probe results: ${results}`);
+    for (let i = 0; i < extensions.length; ++i) {
+      const extId = extensions[i];
+      if (results.includes(extId)) {
+        nassh.goog.ske.defaultExtension = nassh.goog.gnubby.defaultExtension =
+          nassh.goog.gcse.defaultExtension = extId;
+        return true;
+      }
+    }
+  });
+};
+
+nassh.goog.ske.refresh = async function(io) {
+  io.print(nassh.msg('SSH_CERT_CHECK_START'));
+
+  let result;
+  try {
+    result = await nassh.runtimeSendMessage(
+        nassh.goog.ske.defaultExtension, {
+          action: 'cert_status_request',
+          slot: nassh.goog.ske.slots.CORP_NORMAL_CERT_SLOT,
+        });
+  } catch (e) {
+    io.println(nassh.msg('SSH_CERT_CHECK_ERROR', [e]));
+    return false;
+  }
+
+  if (result.type !== 'error_response') {
+    // Refresh the certificate if it expires in the next hour.
+    const now = new Date().getTime() / 1000;
+    const hoursLeft = Math.floor((result.expiry - now) / 60 / 60);
+    io.println(nassh.msg('SSH_CERT_CHECK_RESULT', [hoursLeft]));
+    if (hoursLeft < 1) {
+      io.showOverlay(nassh.msg('SSH_CERT_CHECK_REFRESH'));
+      result = await nassh.runtimeSendMessage(
+          nassh.goog.ske.defaultExtension, {
+            action: 'get_new_cert_request',
+            slot: nassh.goog.ske.slots.CORP_NORMAL_CERT_SLOT,
+          });
+      // Fall thru.
+    }
+  }
+
+  if (result.type === 'error_response') {
+    io.println(nassh.msg(
+        'SSH_CERT_CHECK_ERROR',
+        [`${result.errorReason} ${result.errorDetail}`]));
+    return false;
+  }
+
+  return true;
+};
+
+/**
  * Namespace for the gnubby extension.
  *
  * @const
@@ -53,10 +163,13 @@ nassh.goog.gnubby.findExtension = function() {
   // Ping the extension to see if it's installed/enabled/alive.
   const check = (id) => {
     return nassh.runtimeSendMessage(id, {'type': 'HELLO'}).then((result) => {
+    console.log(id, result);
       // If the probe worked, return the id, else return nothing so we can
       // clear out all the pending promises.
-      if (result !== undefined && result['rc'] == 0) {
-        return id;
+      if (result !== undefined) {
+        if (result['rc'] === 0 || result['type'] === 'HELLO') {
+          return id;
+        }
       }
     }).catch((e) => {});
   };
@@ -126,6 +239,10 @@ nassh.goog.gcse.findExtension = function() {
  * @return {!Promise<void>} Resolve once things are in sync.
  */
 nassh.goog.gcse.refresh = function(io) {
+  if (nassh.goog.gcse.defaultExtension === nassh.goog.ske.defaultExtension) {
+    return nassh.goog.ske.refresh(io);
+  }
+
   io.print(nassh.msg('SSH_CERT_CHECK_START'));
   return nassh.runtimeSendMessage(nassh.goog.gcse.defaultExtension,
                                   {'action': 'certificate_expiry'})
@@ -154,7 +271,10 @@ nassh.goog.gcse.refresh = function(io) {
  * This could take time to resolve, so do it as part of start up.
  * It resolves using promises in the background, so this is OK.
  */
-lib.registerInit('goog init', () => {
-  nassh.goog.gnubby.findExtension();
-  nassh.goog.gcse.findExtension();
+lib.registerInit('goog init', async () => {
+  const ske = await nassh.goog.ske.findExtension();
+  if (ske !== true) {
+    nassh.goog.gnubby.findExtension();
+    nassh.goog.gcse.findExtension();
+  }
 });
