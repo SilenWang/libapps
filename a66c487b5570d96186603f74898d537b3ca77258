@@ -52,6 +52,24 @@
       "parentUuid": "e2e0ce6d_a9c9d683",
       "revId": "a66c487b5570d96186603f74898d537b3ca77258",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f11c3050_b77e3c81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-08T06:48:16Z",
+      "side": 1,
+      "message": "gotcha.  that was accurate in the early days when using `foreground \u003d true` as there are no workers involved.  now that we\u0027ve built things out more and support complicated APIs when using `foreground \u003d false`, using a webserver doesn\u0027t work anymore.\n\ni\u0027ll update the docs.",
+      "parentUuid": "5768c18b_dac0c9e2",
+      "revId": "a66c487b5570d96186603f74898d537b3ca77258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
