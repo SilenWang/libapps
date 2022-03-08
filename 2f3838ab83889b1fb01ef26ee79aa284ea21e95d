@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57681548_77f69342",
+        "filename": "wasi-js-bindings/js/dataview.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-03-08T06:23:53Z",
+      "side": 1,
+      "message": "Is this meant to be calling itself?",
+      "range": {
+        "startLine": 437,
+        "startChar": 6,
+        "endLine": 437,
+        "endChar": 20
+      },
+      "revId": "2f3838ab83889b1fb01ef26ee79aa284ea21e95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
