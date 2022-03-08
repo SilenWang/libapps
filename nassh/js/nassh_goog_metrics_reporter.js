@@ -12,6 +12,7 @@
  * Host and client metadata.
  *
  * @typedef {{
+ *     host_name: string,
  *     ssh_client: string,
  *     host_zone: string,
  *     connection_phase: string,
@@ -35,6 +36,7 @@ nassh.goog.GoogMetricsReporter = class {
     this.CLOUDTOP_PAYLOAD = {instance_filter: {owner: {myself: true}}};
     this.MON_API_INSERT = 'https://prodxmon-wbl.corp.googleapis.com/v1:insert?key=AIzaSyDolxpAuGd-B4aiNmQVQ9XHeXc1lMEYsTs';
     this.UBERPROXY_DEBUG = 'https://uberproxy-debug.corp.google.com/oncorp';
+    this.REPORT_FREQUENCY_MS = 3000;
 
     /**
      * Contains metadata to attach to each report sent via go/monapi.
@@ -60,18 +62,24 @@ nassh.goog.GoogMetricsReporter = class {
 
     this.initClientMetadata_(hostName)
       .then((result) => {
+        console.log(this.metadata);
         this.metadataIsReady = result;
       });
   }
 
   /**
    * Gathers all metadata associated with the host and client.
+   * 
+   * Appends timestamp to hostName to create a unique identifier for this 
+   * connection since it is possible for multiple connections to a remote host 
+   * to exist simultaneously.
    *
    * @param {string} hostName Name of the remote host.
    * @return {!Promise<boolean>} True if metadata was fetched successfully.
    */
   async initClientMetadata_(hostName) {
-    if (this.getInfraProvider_(hostName) === 'cloud') {
+    if (this.getInfraProvider_(host_name) === 'cloud') {
+      const host_name = `${hostName}_${Date.now()}`; 
       const host_zone = await this.getHostZone_(hostName);
       const client_corp_status = await this.getClientCorpStatus_();
       const client_os = await this.getClientOS_();
@@ -79,6 +87,7 @@ nassh.goog.GoogMetricsReporter = class {
       const ssh_client = this.getSSHClient_();
       const connection_phase = this.getConnectionPhase_();
       this.metadata = {
+        host_name,
         host_zone,
         client_corp_status,
         client_os,
@@ -103,8 +112,129 @@ nassh.goog.GoogMetricsReporter = class {
     if (!this.metadataIsReady) {
       return;
     }
-    this.distribution.addSample_(latency);
-    // TODO(eizihirwe): Once metadata is ready, send samples every 30s.
+
+    if(this.firstReportIsSent) {
+      console.log("ADDING SAMPLE REGULARLY");
+      this.distribution.addSample_(latency);
+    } else { // First report has not been sent. Add sample and send immediately.
+      console.log("ADDING FIRST SAMPLE");
+      this.distribution.addSample_(latency);
+      this.sendDistribution_()
+        .then((distributionSent) => {
+          console.log(result);
+          if (distributionSent) {
+            this.firstReportIsSent = true;
+            this.metadata.connection_phase = this.getConnectionPhase_();
+            this.sendDistributionOnATimer_();
+          }
+        });
+    }
+  }
+
+  /**
+   * Attach latency value to metadata and send to metric storage.
+   *
+   * @return {!Promise<boolean>} True if request was successful.
+   */
+  sendDistribution_() {
+    return new Promise((resolve) => {
+      const payload = this.buildMetricsPayload();
+
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', this.MON_API_INSERT, true);
+      xhr.withCredentials = true;
+      xhr.onload = () => {
+        resolve(xhr.status === 200);
+      }
+      xhr.send(JSON.stringify(payload));
+    });  
+  }
+
+  /**
+   * Calls this.sendDistribution_() based on this.REPORT_FREQUENCY_MS.
+   */
+  sendDistributionOnATimer_() {
+    console.log("SINCE FIRST RESPONSE IS SENT, START TIMER");
+    setInterval(function() {
+      this.sendDistribution_()
+    }.bind(this), this.REPORT_FREQUENCY_MS);
+  }
+
+  /**
+   * Build payload Object to send via go/monapi.
+   * 
+   * @return {!Object} Object containing info from this.metadata and
+   *     this.distribution.
+   */
+  buildMetricsPayload_() { 
+    return { payload : {
+        metrics_collection: {
+          metrics_data_set: {
+            metric_name: '/corp/ssh/relay_latency',
+            stream_kind: 'CUMULATIVE',
+            value_type: 'DISTRIBUTION',
+            description: 'Ack latency measurements from nassh library.',
+            data: {
+              start_timestamp: {seconds: 0, nanos: 0,}, //var
+              end_timestamp: {seconds: 1, nanos: 0,}, // var
+              distribution_value: {
+                count: this.distribution.count,
+                mean: this.distribution.mean,
+                sum_of_squared_deviation: this.distribution.sumOfSquaredDeviation,
+                minimum: this.distribution.min,
+                maximum: distribution.max,
+                exponential_buckets: {
+                  num_finite_buckets: distribution.buckets.length, // including overflow or?
+                  growth_factor: 1.5,
+                  scale: 10,
+                },
+                bucket_count: distribution.buckets.length + 2, // what about overflow and under?
+              },
+              field: [
+                {
+                  name: 'ssh_client', 
+                  string_value: this.metadata.ssh_client,
+                },
+                {
+                  name: 'host_zone', 
+                  string_value: this.metadata.host_zone,
+                },
+                { 
+                    name: 'client_os', 
+                    string_value: this.metadata.client_os,
+                },
+                {
+                  name: 'connection_phase', 
+                  string_value: this.metadata.connection_phase,
+                },
+                {
+                  name: 'infra_provider',
+                  string_value: this.metadata.infra_provider,
+                },
+                {
+                  name: 'client_corp_status', 
+                  string_value: this.metadata.client_corp_status,
+                },
+              ],
+            },
+          },
+          root_labels: [ // based on murdock schema
+            {
+              key: 'service_name',
+              string_value: 'nassh',
+            },
+            {
+              key: 'host_name',
+              string_value: this.metadata.host_name,
+            },
+            {
+              key: 'proxy_zone', 
+              string_value: 'atl',
+            },
+        ],
+        },
+      }};
+      return payload;   
   }
 
   /**

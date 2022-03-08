@@ -15,6 +15,7 @@ describe('nassh_goog_metrics_reporter_tests.js', () => {
     beforeEach(() => {
       reporter = new nassh.goog.GoogMetricsReporter('');
       reporter.metadataIsReady = true;
+      reporter.firstReportIsSent = true;
     });
 
     it('increments underflow bucket for sample less than lower bound', () => {
@@ -94,6 +95,9 @@ describe('nassh_goog_metrics_reporter_tests.js', () => {
 
       assert.equal(0, reporter.distribution.count);
     });
+
+    // when first report not send, addsample and senddistribution are called
+    // immmediately.
   });
 
   describe('GoogMetricsReporter.constructor', () => {
@@ -144,6 +148,12 @@ describe('nassh_goog_metrics_reporter_tests.js', () => {
       assert.equal(reporter.findHostInstanceZone_(instances, 'host'), 'zone');
     });
   });
+
+  // send distribution on timer calls the right amount of times
+
+  // build metrics payloaad sets properly
+
+  //
 
   describe('Distribution.findInsertionIndex', () => {
     let distribution;
