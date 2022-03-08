@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2afffae2_c78b05d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-03-08T06:49:36Z",
+      "side": 1,
+      "message": "kokoro says:\n\nmake: /libapps/wasi-js-bindings/test/../../ssh_client/output/wasi-sdk/bin/clang: Command not found\n",
+      "revId": "2b7b3c42bafe311c9d9436976dd585a869527ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
