@@ -16,6 +16,40 @@
       "message": "I think this is an improvement but it doesn\u0027t get us quite over the line, ssh_client/build later breaks via bazel:\n\nERROR: ... C++ compilation of rule \u0027@com_google_protobuf//:protobuf\u0027 failed (Exit 127)\nexternal/nacl_sdk/toolchain/linux_pnacl/bin/pnacl-clang: line 21: python: command not found",
       "revId": "31e6412220619a803d4d50f3a5cdaa6fa3ac15c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a972565a_031b8988",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-09T05:26:58Z",
+      "side": 1,
+      "message": "this was fixed for ToT Chrome, but it doesn\u0027t seem like NaCl is producing new prebuilts, so i guess not much choice.  and prob not worth the effort if we just want to delete NaCl entirely at this point.\n\ngs://nativeclient-mirror/nacl/nacl_sdk/59.0.3065.2/ is from 2017.",
+      "revId": "31e6412220619a803d4d50f3a5cdaa6fa3ac15c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e71262_a8e11647",
+        "filename": "ssh_client/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-09T05:26:58Z",
+      "side": 1,
+      "message": "period at the end",
+      "revId": "31e6412220619a803d4d50f3a5cdaa6fa3ac15c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
