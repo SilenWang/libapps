@@ -22,6 +22,29 @@
       },
       "revId": "209c0975f7543497cade6da2b1271c7bee1fda34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78057fb4_92af8bbc",
+        "filename": "wassh/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-03-09T05:33:14Z",
+      "side": 1,
+      "message": "\"GET /nassh/js/nassh_deps.concat.js\" Error (404): \"Not found\"\n\nAlso need to build nassh.",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 46
+      },
+      "revId": "209c0975f7543497cade6da2b1271c7bee1fda34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
