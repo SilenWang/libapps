@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e74984c6_3028bc66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-03-09T05:16:56Z",
+      "side": 1,
+      "message": "I think this is an improvement but it doesn\u0027t get us quite over the line, ssh_client/build later breaks via bazel:\n\nERROR: ... C++ compilation of rule \u0027@com_google_protobuf//:protobuf\u0027 failed (Exit 127)\nexternal/nacl_sdk/toolchain/linux_pnacl/bin/pnacl-clang: line 21: python: command not found",
+      "revId": "31e6412220619a803d4d50f3a5cdaa6fa3ac15c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
