@@ -22,6 +22,30 @@
       },
       "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f1f3b25_3c2dd6d3",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-09T19:00:51Z",
+      "side": 1,
+      "message": "Request to GetInstance is still having issues with the missing \u0027Access-Control-Allow-Credentials\u0027 header. I\u0027m still putting in a bit of time to figure that out, is this good enough of an alternative?",
+      "parentUuid": "0c1be1ce_45a5b000",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 36
+      },
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
