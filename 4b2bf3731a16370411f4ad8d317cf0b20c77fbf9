@@ -16,6 +16,24 @@
       "message": "kokoro rerun!",
       "revId": "4b2bf3731a16370411f4ad8d317cf0b20c77fbf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca9611fb_3752afbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-09T04:59:26Z",
+      "side": 1,
+      "message": "kokoro rerun !",
+      "parentUuid": "601ffcf0_e9bb8ba6",
+      "revId": "4b2bf3731a16370411f4ad8d317cf0b20c77fbf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
