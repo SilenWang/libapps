@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c1be1ce_45a5b000",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1535540
+      },
+      "writtenOn": "2022-03-09T18:14:04Z",
+      "side": 1,
+      "message": "Can this use GetInstance instead of ListInstances?  Then there is only one response, or an error if it is not found.",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 36
+      },
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
