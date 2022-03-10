@@ -325,6 +325,24 @@
       "message": "are these actually needed ?  you\u0027re just making XHR\u0027s to these hosts, and we make XHR\u0027s to arbitrary relay hosts without requiring explicit declaration for them.\n\nif we list hosts in here, they\u0027re going to be very visible to end users in Chrome\u0027s permission summaries, and it\u0027s going to cause endless confusion for people.",
       "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acb00ad9_d7ec89fe",
+        "filename": "nassh/manifest.json",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-10T18:38:46Z",
+      "side": 1,
+      "message": "Yes, there\u0027s a third endpoint I intend to use which goes through fine as you mentioned, but xhrs to these specific two endpoints do not go through unless they\u0027re declared. Found this bug and YAQS that touch on this, but there\u0027s no further explanation I was able to find: https://b.corp.google.com/issues/142120286 and https://yaqs.corp.google.com/eng/q/6235668741226496.\n\nThis is the kind of error that I get when I remove the permissions: \n\n```\n\"Access to XMLHttpRequest at \u0027https://uberproxy-debug.corp.google.com/oncorp\u0027 from origin \u0027chrome-extension://algkcnfjnajfhgimadimbjhmpaeohhln\u0027 has been blocked by CORS policy: No \u0027Access-Control-Allow-Origin\u0027 header is present on the requested resource.\" \n```\n\nThe only difference I see is that without the permissions the cookies where SameSite !\u003d none are not sent with the request. I\u0027m wondering if that\u0027s the problem, but I\u0027m not sure why it\u0027s happening. What do you think?\n\nI understand how this can be confusing, I suspected it wasn\u0027t ideal to have them here.",
+      "parentUuid": "6eb33f26_ba7697cc",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
