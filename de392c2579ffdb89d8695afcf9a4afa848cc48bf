@@ -343,6 +343,24 @@
       "parentUuid": "6eb33f26_ba7697cc",
       "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f19455e_42de1167",
+        "filename": "nassh/manifest.json",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-10T20:19:38Z",
+      "side": 1,
+      "message": "try using fetch with `{credentials: \u0027include\u0027, mode: \u0027no-cors\u0027}`\nhttps://developer.mozilla.org/en-US/docs/Web/API/fetch#parameters",
+      "parentUuid": "acb00ad9_d7ec89fe",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
