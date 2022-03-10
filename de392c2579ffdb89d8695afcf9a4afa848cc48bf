@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ac6933c_eb195fd5",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-10T03:33:23Z",
+      "side": 1,
+      "message": "we use just |hostname| in the tree",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c1be1ce_45a5b000",
         "filename": "nassh/js/nassh_goog_metrics_reporter.js",
         "patchSetId": 12
@@ -68,6 +85,244 @@
         "endLine": 33,
         "endChar": 36
       },
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef3a5d45_e68e1992",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-10T03:33:23Z",
+      "side": 1,
+      "message": "key prob should be moved to a dedicated constant so you can put a comment above it explaining things",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fa018e8_1fb883bf",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-10T03:33:23Z",
+      "side": 1,
+      "message": "all these constants should get moved to the prototype.  we haven\u0027t updated to a new enough closure compiler yet that would allow private class fields.\n\nlook at nassh_relay_corp.js for how it handles relayServerPattern for example.",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "632c96b7_0bf92ded",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-10T03:33:23Z",
+      "side": 1,
+      "message": "seems like you could inline all of this without it being any less clear\n\n this.metadata \u003d {\n   host_zone: await this.getHostZone_(hostName),\n   ...",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b5dc36a_73d9c2c8",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-10T03:33:23Z",
+      "side": 1,
+      "message": "you should always use `fetch()` instead of `XMLHttpRequest()` unless you have a specific documented reason for why it doesn\u0027t work.  especially in an async context as the code will be a lot cleaner.  no need for manual Promise wrappings.\nhttps://developer.mozilla.org/en-US/docs/Web/API/fetch",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86222865_ce484698",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-10T03:33:23Z",
+      "side": 1,
+      "message": "the jsdoc says this is a non-null Array, so do you really need to check `!instances` ?  for that matter, do you need `instances.length \u003d\u003d 0` check ?  you can run the iteration code below as you\u0027ll still have the same behavior as if there are no matches.",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30a64258_45455bea",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-10T03:33:23Z",
+      "side": 1,
+      "message": "Array.filter always returns an Array, so you don\u0027t need to check `!hostInstance` -- the `.length` check is sufficient.\n\nshould also use `\u003d\u003d\u003d` here.",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75dfea36_6858c50a",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-10T03:33:23Z",
+      "side": 1,
+      "message": "if the payload is missing fields, won\u0027t this fail ?  seems like you should use the dict-as-object operator instead.\n\n return hostInstance[0]?.location?.zone?.gceZone;\n\nthen the caller has to handle possible `undefined` result.",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1b774e2_b288f887",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-10T03:33:23Z",
+      "side": 1,
+      "message": "avoid inline comments\n\nthat said, this comment seems like the wrong place.  this func is waiting -- the caller is the thing that is currently not waiting for the response.",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc53ed59_afaa3e7a",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-10T03:33:23Z",
+      "side": 1,
+      "message": "use fetch()",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da75e8c0_6fb9a112",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-10T03:33:23Z",
+      "side": 1,
+      "message": "delete this func -- `hterm.os` exists specifically with this info already",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c12dc522_5fa92227",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-10T03:33:23Z",
+      "side": 1,
+      "message": "use `Ssh`",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a051c985_6afe8419",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-10T03:33:23Z",
+      "side": 1,
+      "message": "really don\u0027t like this kind of sniffing.  we aren\u0027t committing to the stability of this at all.\n\nit\u0027s fine to inspect `chrome.runtime.id` and that should provide the info you need.",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8aaa689_ebb9d352",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-10T03:33:23Z",
+      "side": 1,
+      "message": "crosh doesn\u0027t run this code, so this would never happen",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eb33f26_ba7697cc",
+        "filename": "nassh/manifest.json",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-10T03:33:23Z",
+      "side": 1,
+      "message": "are these actually needed ?  you\u0027re just making XHR\u0027s to these hosts, and we make XHR\u0027s to arbitrary relay hosts without requiring explicit declaration for them.\n\nif we list hosts in here, they\u0027re going to be very visible to end users in Chrome\u0027s permission summaries, and it\u0027s going to cause endless confusion for people.",
       "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
