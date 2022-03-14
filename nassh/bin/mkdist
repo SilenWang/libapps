@@ -34,6 +34,8 @@ INCLUDE_PATTERNS = (
     '_locales',
     '_platform_specific',
     'plugin/*',
+    'wasi-js-bindings/*',
+    'wassh/*',
 )
 
 # List of files to be excluded from the zip as fnmatch globs.
