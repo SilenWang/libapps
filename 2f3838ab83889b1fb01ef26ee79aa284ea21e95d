@@ -22,6 +22,30 @@
       },
       "revId": "2f3838ab83889b1fb01ef26ee79aa284ea21e95d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a25cc6a_20da6c4a",
+        "filename": "wasi-js-bindings/js/dataview.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-14T18:13:10Z",
+      "side": 1,
+      "message": "i don\u0027t recall.  i\u0027ll need to dust off some of the network code i was working on to see if this makes sense.  and then write some unittests :).  lemme WIP for now, and if you start poking these APIs for whatever reason, maybe this will help you.",
+      "parentUuid": "57681548_77f69342",
+      "range": {
+        "startLine": 437,
+        "startChar": 6,
+        "endLine": 437,
+        "endChar": 20
+      },
+      "revId": "2f3838ab83889b1fb01ef26ee79aa284ea21e95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
