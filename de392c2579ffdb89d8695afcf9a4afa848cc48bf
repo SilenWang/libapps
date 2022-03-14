@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a038a3ca_7f8f129f",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-14T17:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ac6933c_eb195fd5",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c1be1ce_45a5b000",
@@ -106,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69937088_47dce651",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-14T17:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef3a5d45_e68e1992",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fa018e8_1fb883bf",
@@ -119,6 +155,24 @@
       "writtenOn": "2022-03-10T03:33:23Z",
       "side": 1,
       "message": "all these constants should get moved to the prototype.  we haven\u0027t updated to a new enough closure compiler yet that would allow private class fields.\n\nlook at nassh_relay_corp.js for how it handles relayServerPattern for example.",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e407726_27269da8",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-14T17:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fa018e8_1fb883bf",
       "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -140,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d97bcca1_5bee9635",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-14T17:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "632c96b7_0bf92ded",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b5dc36a_73d9c2c8",
@@ -153,6 +225,24 @@
       "writtenOn": "2022-03-10T03:33:23Z",
       "side": 1,
       "message": "you should always use `fetch()` instead of `XMLHttpRequest()` unless you have a specific documented reason for why it doesn\u0027t work.  especially in an async context as the code will be a lot cleaner.  no need for manual Promise wrappings.\nhttps://developer.mozilla.org/en-US/docs/Web/API/fetch",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a83cec1_c1e508c4",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-14T17:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b5dc36a_73d9c2c8",
       "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -174,6 +264,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37648e1a_3e53af30",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-14T17:25:24Z",
+      "side": 1,
+      "message": "Checking if instances is undefined, corrected jsdoc.",
+      "parentUuid": "86222865_ce484698",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30a64258_45455bea",
@@ -187,6 +295,24 @@
       "writtenOn": "2022-03-10T03:33:23Z",
       "side": 1,
       "message": "Array.filter always returns an Array, so you don\u0027t need to check `!hostInstance` -- the `.length` check is sufficient.\n\nshould also use `\u003d\u003d\u003d` here.",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f898b443_cebade36",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-14T17:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30a64258_45455bea",
       "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -208,6 +334,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44c664d5_96f1e1fd",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-14T17:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75dfea36_6858c50a",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1b774e2_b288f887",
@@ -221,6 +365,24 @@
       "writtenOn": "2022-03-10T03:33:23Z",
       "side": 1,
       "message": "avoid inline comments\n\nthat said, this comment seems like the wrong place.  this func is waiting -- the caller is the thing that is currently not waiting for the response.",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "128f1681_a8a5216e",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-14T17:25:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f1b774e2_b288f887",
       "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -242,6 +404,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "535d0ff7_3da1a5aa",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-14T17:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc53ed59_afaa3e7a",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da75e8c0_6fb9a112",
@@ -255,6 +435,24 @@
       "writtenOn": "2022-03-10T03:33:23Z",
       "side": 1,
       "message": "delete this func -- `hterm.os` exists specifically with this info already",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "539ba678_78b75aa9",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-14T17:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da75e8c0_6fb9a112",
       "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -276,6 +474,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e01037bd_f63a3b1d",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-14T17:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c12dc522_5fa92227",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a051c985_6afe8419",
@@ -293,6 +509,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59067d33_c1bb1502",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-14T17:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a051c985_6afe8419",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8aaa689_ebb9d352",
@@ -306,6 +540,24 @@
       "writtenOn": "2022-03-10T03:33:23Z",
       "side": 1,
       "message": "crosh doesn\u0027t run this code, so this would never happen",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db6a3b03_f136aa31",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-14T17:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8aaa689_ebb9d352",
       "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -359,6 +611,24 @@
       "side": 1,
       "message": "try using fetch with `{credentials: \u0027include\u0027, mode: \u0027no-cors\u0027}`\nhttps://developer.mozilla.org/en-US/docs/Web/API/fetch#parameters",
       "parentUuid": "acb00ad9_d7ec89fe",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aa10125_d967e2ad",
+        "filename": "nassh/manifest.json",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-14T17:25:24Z",
+      "side": 1,
+      "message": "doing that allows the requests to go through, but \u0027no-cors\u0027 unfortunately makes responses opaque.",
+      "parentUuid": "6f19455e_42de1167",
       "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
