@@ -631,6 +631,24 @@
       "parentUuid": "6f19455e_42de1167",
       "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1647410e_67a6deaf",
+        "filename": "nassh/manifest.json",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-14T17:45:52Z",
+      "side": 1,
+      "message": "you\u0027re going to have to figure something out here.  i don\u0027t think we want to include these hosts in the manifest.  we have \u003e1 million 7DA, the vast majority of which are not Googlers, and they\u0027re all going to get prompted by these updated permissions.  a lot of people view Google with suspicion, so these showing up in an update is going to spook them with possible conspiracy theories (\"Google is spying on your private ssh connections\").  we can add docs to the CWS description to try \u0026 explain, but the vast majority of people don\u0027t go to the CWS when an update happens, so they won\u0027t see it.\n\nyou can look into using optional host permissions and see if that causes a prompt at install/upgrade time, or if only on first use (which is fine, as only Googlers would see it).\n\nor you can look into why these services aren\u0027t responding with proper CORS headers.",
+      "parentUuid": "2aa10125_d967e2ad",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
