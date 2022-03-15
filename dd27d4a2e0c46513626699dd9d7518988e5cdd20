@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e5c989a_106d4ce4",
+        "filename": "libdot/js/lib_storage_terminal_private.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-03-15T04:00:02Z",
+      "side": 1,
+      "message": "super nit: This is for type annotation purpose, right? I am not sure that it is necessary.",
+      "range": {
+        "startLine": 27,
+        "startChar": 19,
+        "endLine": 27,
+        "endChar": 35
+      },
+      "revId": "dd27d4a2e0c46513626699dd9d7518988e5cdd20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a482ea07_d49073b7",
+        "filename": "libdot/js/lib_storage_terminal_private.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-03-15T04:00:02Z",
+      "side": 1,
+      "message": "nit: can you simplify this as \n\nthis.storage_.setPrefs({[this.prefPath_]: this.prefValue_}, () \u003d\u003e {",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 43
+      },
+      "revId": "dd27d4a2e0c46513626699dd9d7518988e5cdd20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
