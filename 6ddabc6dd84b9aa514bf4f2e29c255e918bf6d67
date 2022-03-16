@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "649fdad2_c903236a",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-03-16T07:40:51Z",
+      "side": 1,
+      "message": "hmm, this is annoying",
+      "parentUuid": "d9de7ee0_610b24fb",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 1435
+      },
+      "revId": "6ddabc6dd84b9aa514bf4f2e29c255e918bf6d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c9a8b92_2bd3869c",
