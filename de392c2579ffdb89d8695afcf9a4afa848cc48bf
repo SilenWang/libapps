@@ -667,6 +667,24 @@
       "parentUuid": "1647410e_67a6deaf",
       "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41ce1572_a2f0082c",
+        "filename": "nassh/manifest.json",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-16T06:07:46Z",
+      "side": 1,
+      "message": "afaik, `optional_permissions` should be fine.  the user won\u0027t see a prompt until we actually request.  we can test it out in dev channel to double check.\n\nnassh.html isn\u0027t the place to put this check.  there\u0027s multiple ways to launch a connection, and many of them aren\u0027t via the connect-dialog.\n\nwhen you instantiate GoogMetricsReporter, pass it a handle to the `io` object.  it has an `showOverlay` method you can call.  look at nassh.CommandInstance.prototype.secureInput_ for how to construct a prompt.\n\nmake two new async methods to GoogMetricsReporter: one to check for permissions, and one to prompt the user.  if the permissions are missing, use the prompt func.\n\nnassh.Stream.RelayCorpv4WS.prototype.asyncOpen is already async, so you can check the perms there after instantiating the object.\n\nyou\u0027ll prob need to post a sep CL first to add `async` keywords to all the asyncOpen funcs so you can use await in them to make it simpler.",
+      "parentUuid": "ddea7476_efbd9b9a",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
