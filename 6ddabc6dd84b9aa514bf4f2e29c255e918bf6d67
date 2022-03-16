@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9de7ee0_610b24fb",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-03-16T06:50:14Z",
+      "side": 1,
+      "message": "I think we just have to put up with no syntax hilight in gerrit.\n\nClose will not allow continuation and does not have any way to suppress the check.\n\njs/terminal_home_app.js:27:22: WARNING - [JSC_STRING_CONTINUATION] String continuations are not recommended. See https://google.github.io/styleguide/jsguide.html#features-strings-no-line-continuations\n  27| const ICON_PLUS \u003d html`\u003csvg xmlns\u003d\"http://www.w3.org/2000/svg\" viewBox\u003d\"0 0 24 \\\n\nhttps://github.com/google/closure-compiler/wiki/@suppress-annotations",
+      "parentUuid": "d79b6be1_83303777",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 1435
+      },
+      "revId": "6ddabc6dd84b9aa514bf4f2e29c255e918bf6d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c9a8b92_2bd3869c",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-16T05:31:54Z",
       "side": 1,
       "message": "Array?",
+      "range": {
+        "startLine": 58,
+        "startChar": 14,
+        "endLine": 58,
+        "endChar": 20
+      },
+      "revId": "6ddabc6dd84b9aa514bf4f2e29c255e918bf6d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f32285f_8730669a",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-03-16T06:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c9a8b92_2bd3869c",
       "range": {
         "startLine": 58,
         "startChar": 14,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97a91a98_84051c84",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-03-16T06:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76d52dfc_f5e187f9",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 13
+      },
+      "revId": "6ddabc6dd84b9aa514bf4f2e29c255e918bf6d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8b60228_46bbef86",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-03-16T05:31:54Z",
       "side": 1,
       "message": "Instead of copying the whole preference everytime, can we process the data and store the ssh connection info into property `this.sshConnections` (instead of `this.settings`). `sshConnections` can be an array of objects `{id: \u0027ABCD\u0027, description: \u0027...\u0027}`.\n\nThis is mostly moving some logic from `render()` to here, but I think it is cleaner. What do you think?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 24
+      },
+      "revId": "6ddabc6dd84b9aa514bf4f2e29c255e918bf6d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b009cc58_a003cb90",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-03-16T06:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8b60228_46bbef86",
       "range": {
         "startLine": 104,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c6fd7b0_ce240249",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-03-16T06:50:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0e00d7b2_4c043a05",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 60
+      },
+      "revId": "6ddabc6dd84b9aa514bf4f2e29c255e918bf6d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b8d45f3_7725f5ac",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-03-16T05:31:54Z",
       "side": 1,
       "message": "two more spaces indentation",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 166,
+        "endChar": 10
+      },
+      "revId": "6ddabc6dd84b9aa514bf4f2e29c255e918bf6d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bb5e779_e46029a3",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-03-16T06:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b8d45f3_7725f5ac",
       "range": {
         "startLine": 166,
         "startChar": 8,
