@@ -649,6 +649,24 @@
       "parentUuid": "2aa10125_d967e2ad",
       "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddea7476_efbd9b9a",
+        "filename": "nassh/manifest.json",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-16T03:33:01Z",
+      "side": 1,
+      "message": "Choosing to try out `optional_permissions` first because cookies not being sent seems to be the main issue. The urls still need to be listed in the manifest. This is what the [docs](https://developer.chrome.com/docs/extensions/reference/permissions/) and a [relevant discussion](https://groups.google.com/a/google.com/g/chrome-ui-review/c/WPOGxRj7WnE/m/LqCMiC7D8YgJ) say:\n\n`Use the chrome.permissions API to request declared optional permissions at run time rather than install time, so users understand why the permissions are needed and grant only those that are necessary.` \n\nTo me, this sounds like we could limit who sees the prompt.\n\nIf that sounds ok:\n\nFor the prompt to show up, it has to be triggered by a user gesture. I tried triggering it with the \"Enter\" button in `connect-dialog` but that only works partially. Instead I\u0027m triggering a [dialog from the reporter](https://screenshot.googleplex.com/9vXZZ5546ZyRAMb) that then leads to the [permissions prompt](https://screenshot.googleplex.com/8vrUiZ7ZZkfEvJM). Lmk your thoughts on the initial code before I flesh it out.\n\nThanks for your help!",
+      "parentUuid": "1647410e_67a6deaf",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
