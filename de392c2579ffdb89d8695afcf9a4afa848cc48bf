@@ -703,6 +703,24 @@
       "parentUuid": "41ce1572_a2f0082c",
       "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da61685_79452070",
+        "filename": "nassh/manifest.json",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-17T22:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75b178c7_f48c7d08",
+      "revId": "de392c2579ffdb89d8695afcf9a4afa848cc48bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
