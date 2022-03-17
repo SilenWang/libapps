@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a17bcc_daf0cb78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-03-17T06:42:34Z",
+      "side": 1,
+      "message": "Hi Mike, I wonder whether you can also update (or ask us to update) terminal_ssh.html for us when nassh.html changes.",
+      "revId": "d4125dce91b2f9a58fd33871562ec56a3af51f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
