@@ -276,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6cca65b_5c4995a0",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-03-17T08:31:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e69d1a6_400ebd64",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 233,
+        "endChar": 62
+      },
+      "revId": "450eb6ef25046c7bdf4f04a220c88785a6a84c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fa71a94_c93a2f13",
