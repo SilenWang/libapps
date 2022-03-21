@@ -2003,9 +2003,13 @@
 		"description": "Label for default Linux container. Note to translators: 'Linux' is a well known operating system name and should likely not be translated.",
 		"message": "Linux"
 	},
-	"TERMINAL_HOME_MANAGE_DEVELOPER_SETTINGS": {
+	"TERMINAL_HOME_TERMINAL_SETTINGS": {
+		"description": "Label to open Terminal settings page.",
+		"message": "Terminal Settings"
+	},
+	"TERMINAL_HOME_DEVELOPER_SETTINGS": {
 		"description": "Label to open system settings at Developer (crostini) subpage.",
-		"message": "Manage Developer Settings"
+		"message": "Developer Settings"
 	},
 	"TERMINAL_HOME_MANAGE_SSH": {
 		"description": "Label to manage SSH connections",
@@ -2250,10 +2254,6 @@
 	"TERMINAL_TITLE_SETTINGS": {
 		"description": "Title for terminal settings window",
 		"message": "Settings"
-	},
-	"TERMINAL_TITLE_TERMINAL": {
-		"description": "Title for terminal window",
-		"message": "Terminal"
 	},
 	"TERMINAL_TITLE_THEME": {
 		"description": "Title for terminal theme section.  This section shows a list of color themes for styling the terminal",
