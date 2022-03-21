@@ -1,0 +1,214 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb78d987_cf9cc5a4",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-21T17:05:27Z",
+      "side": 1,
+      "message": "don\u0027t need to repeat the type info in the description.  this should be focusing on what it\u0027s for.  in this case, it\u0027s the interface to display prompts to the user.",
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09aa0b0b_79e5c8d0",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-21T17:05:27Z",
+      "side": 1,
+      "message": "if it fits on one-line, then we use that style:\n\n /** @type {...} */",
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d2a7fd_6bf87ad4",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-21T17:05:27Z",
+      "side": 1,
+      "message": "for one-line documents, use `//` style.  we use multiline blocks like this if we want to include closure typing info.",
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1543e2f7_cfa574b6",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-21T17:05:27Z",
+      "side": 1,
+      "message": "i don\u0027t think you need to include the type info.  closure can infer it from the `io` argument to the function above.",
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc9020b8_7d4c2d60",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-21T17:05:27Z",
+      "side": 1,
+      "message": "use an arrow function",
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f26aaa3c_230da9c0",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-21T17:05:27Z",
+      "side": 1,
+      "message": "this should focus on requesting.  let the caller call the init func.",
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15704b73_eeebeef4",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-21T17:05:27Z",
+      "side": 1,
+      "message": "when doing unique inputs, we create a new io context first.  so at the top of the func, do:\n\n const io \u003d this.io.push();\n\nthen after you hide the overlay, call io.pop().",
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de729411_e5992003",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-21T17:05:27Z",
+      "side": 1,
+      "message": "you\u0027re in an async function, so you don\u0027t need to use the promise chain style\n\n const response \u003d await fetch(....);\n const data \u003d response.json();  // might need await, i don\u0027t remember API\n ...",
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0de0bc68_5e81fbad",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-21T17:05:27Z",
+      "side": 1,
+      "message": "this class was initialized with a hostname, so why is there another one being passed around ?",
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3215f55e_7e055fe5",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-21T17:05:27Z",
+      "side": 1,
+      "message": "use `await` to avoid promise chains",
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35c6e983_e335acd7",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-21T17:05:27Z",
+      "side": 1,
+      "message": "+ goes on the previous line",
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b8d9e53_5719b078",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-21T17:05:27Z",
+      "side": 1,
+      "message": "this should be:\n\n    if (!hasPermissions) {\n      await this.googMetricsReporter_.requestPermissions();\n    }\n    await this.googMetricsReporter_.initClientMetadata();",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 5
+      },
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
