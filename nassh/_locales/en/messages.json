@@ -1635,7 +1635,7 @@
 	},
 	"NASFTP_ERROR_MISSING_PROTOCOL_EXTENSION": {
 		"description": "Error message shown when a protocol extension is unavailable during this session. The extension shown is the internet standards identifier that the client/server used to communicate.",
-		"message": "$CMD$: '$EXT$' extension unavailable",
+		"message": "$CMD$: required '$EXT$' extension unavailable with this server",
 		"placeholders": {
 			"CMD": {
 				"content": "$1",
