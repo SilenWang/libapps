@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fb23aa4_bc209b13",
+        "filename": "nassh/bin/mkdist",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-03-21T01:37:35Z",
+      "side": 1,
+      "message": "Now using a new single dedicated terminal icon.",
+      "parentUuid": "d825ae86_e580f04f",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "fb9f8f1e6827a6830034ce66131fbc2b37305b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a607f389_b8dd90b5",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-21T01:04:17Z",
       "side": 1,
       "message": "do we want to use the hamburger icon instead?",
+      "range": {
+        "startLine": 6,
+        "startChar": 19,
+        "endLine": 6,
+        "endChar": 54
+      },
+      "revId": "fb9f8f1e6827a6830034ce66131fbc2b37305b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f7c95bc_3469c54f",
+        "filename": "terminal/html/terminal_home.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-03-21T01:37:35Z",
+      "side": 1,
+      "message": "I do, but that will have to be done in chrome code, and I think it might be tricky.  This at least gets things started.",
+      "parentUuid": "a607f389_b8dd90b5",
       "range": {
         "startLine": 6,
         "startChar": 19,
