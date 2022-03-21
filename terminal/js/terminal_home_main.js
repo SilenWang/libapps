@@ -26,7 +26,6 @@ window.addEventListener('DOMContentLoaded', (event) => {
     hterm.messageManager.useCrlf = true;
     const url = lib.f.getURL('/_locales/$1/messages.json');
     await hterm.messageManager.findAndLoadMessages(url);
-    document.title = hterm.messageManager.get('TERMINAL_TITLE_TERMINAL');
   });
   lib.init().then(() => {
     const prefs = window.preferenceManager = new hterm.PreferenceManager();
