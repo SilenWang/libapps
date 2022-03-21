@@ -27,6 +27,7 @@ INCLUDE_PATTERNS = (
     'fonts/*.woff2',
     'html/*.html',
     'images/*/*.png',
+    'images/*/*.svg',
     'images/mosh-*.png',
     'js/*.js',
     'third_party/*/*.css',
