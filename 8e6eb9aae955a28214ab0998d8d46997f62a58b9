@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f09e4bb_6f2e694a",
+        "filename": "terminal/externs/lit.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-03-22T05:55:46Z",
+      "side": 1,
+      "message": "I see you are no longer importing render.  Is this still needed?",
+      "revId": "8e6eb9aae955a28214ab0998d8d46997f62a58b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
