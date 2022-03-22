@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da17b290_169b88e1",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-22T17:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb78d987_cf9cc5a4",
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09aa0b0b_79e5c8d0",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-03-21T17:05:27Z",
       "side": 1,
       "message": "if it fits on one-line, then we use that style:\n\n /** @type {...} */",
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a24e59_b13d6fa4",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-22T17:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09aa0b0b_79e5c8d0",
       "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b966f498_1c95d041",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-22T17:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07d2a7fd_6bf87ad4",
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1543e2f7_cfa574b6",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-03-21T17:05:27Z",
       "side": 1,
       "message": "i don\u0027t think you need to include the type info.  closure can infer it from the `io` argument to the function above.",
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea35e2fd_c8723fa9",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-22T17:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1543e2f7_cfa574b6",
       "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89e5a750_733e9c2d",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-22T17:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc9020b8_7d4c2d60",
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f26aaa3c_230da9c0",
@@ -99,6 +189,24 @@
       "writtenOn": "2022-03-21T17:05:27Z",
       "side": 1,
       "message": "this should focus on requesting.  let the caller call the init func.",
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3f563c_b2ff34f2",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-22T17:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f26aaa3c_230da9c0",
       "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f35b03_b533918e",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-22T17:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15704b73_eeebeef4",
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de729411_e5992003",
@@ -133,6 +259,24 @@
       "writtenOn": "2022-03-21T17:05:27Z",
       "side": 1,
       "message": "you\u0027re in an async function, so you don\u0027t need to use the promise chain style\n\n const response \u003d await fetch(....);\n const data \u003d response.json();  // might need await, i don\u0027t remember API\n ...",
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "716e7f54_ba915801",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-22T17:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de729411_e5992003",
       "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7050516_22e5f3f5",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-22T17:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0de0bc68_5e81fbad",
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3215f55e_7e055fe5",
@@ -167,6 +329,24 @@
       "writtenOn": "2022-03-21T17:05:27Z",
       "side": 1,
       "message": "use `await` to avoid promise chains",
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d39a8ba_52aba84e",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-22T17:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3215f55e_7e055fe5",
       "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +368,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa8f3807_0e43d817",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-22T17:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35c6e983_e335acd7",
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b8d9e53_5719b078",
@@ -201,6 +399,30 @@
       "writtenOn": "2022-03-21T17:05:27Z",
       "side": 1,
       "message": "this should be:\n\n    if (!hasPermissions) {\n      await this.googMetricsReporter_.requestPermissions();\n    }\n    await this.googMetricsReporter_.initClientMetadata();",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 5
+      },
+      "revId": "4db70729df416b4bf9e7d1b17b024fc42c001112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a66048_107af918",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-22T17:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b8d9e53_5719b078",
       "range": {
         "startLine": 228,
         "startChar": 0,
