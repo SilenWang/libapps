@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d77cfa6_391140ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-03-22T22:05:50Z",
+      "side": 1,
+      "message": "Thanks David.  Sorry all.\n\nJason, we need to upload the new node bundle and update hashes.\nSee example https://chromium-review.googlesource.com/c/chromiumos/overlays/chromiumos-overlay/+/2896465",
+      "revId": "02c424925b7220eb6d1441f484964cc3f1c24054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
