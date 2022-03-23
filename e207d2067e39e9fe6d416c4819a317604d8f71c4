@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7890e91_82d49186",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-23T05:25:07Z",
+      "side": 1,
+      "message": "btw, i expect this will be a source of optimization in the future as converting bytes into an Array to serialize it into JSON is not going to be fast.  we\u0027ll prob need to carve out a protocol for using the large shared array buffer more efficiently.\n\nunfortunately, i don\u0027t think we\u0027ll be able to get to zero-memcpy anytime soon :(.",
+      "revId": "e207d2067e39e9fe6d416c4819a317604d8f71c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
