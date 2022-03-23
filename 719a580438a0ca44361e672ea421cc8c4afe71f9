@@ -186,6 +186,24 @@
       "message": "i thought you landed this already.  i guess you need to rebase onto ToT.",
       "revId": "719a580438a0ca44361e672ea421cc8c4afe71f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c12d1a_a9d59145",
+        "filename": "nassh/js/nassh_stream.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-23T05:27:53Z",
+      "side": 1,
+      "message": "you\u0027ll def need to rebase now as i migrated a bunch of code to es6 modules",
+      "parentUuid": "1dbc6b55_ecad8f6b",
+      "revId": "719a580438a0ca44361e672ea421cc8c4afe71f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
