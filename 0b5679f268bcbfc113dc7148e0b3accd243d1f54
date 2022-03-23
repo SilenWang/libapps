@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9dc6415_c2729d45",
+        "filename": "wasi-js-bindings/test/syscall_lock.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-23T05:22:56Z",
+      "side": 1,
+      "message": "should be an arrow function.  above too.\n\nfunction is only needed if you want to access the `this.` context which you\u0027re not doing",
+      "revId": "0b5679f268bcbfc113dc7148e0b3accd243d1f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df3844f0_e26b49a1",
+        "filename": "wasi-js-bindings/test/syscall_lock.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-23T05:22:56Z",
+      "side": 1,
+      "message": "spaces after the commas",
+      "revId": "0b5679f268bcbfc113dc7148e0b3accd243d1f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
