@@ -796,13 +796,7 @@ ConnectDialog.prototype.syncIdentityDropdown_ = function(onSuccess) {
   };
 
   return Promise.all([
-    // Load legacy/filtered keys from /.ssh/.
-    // TODO: Delete this at some point after Aug 2019.  Jan 2021 should be long
-    // enough for users to migrate.
-    lib.fs.readDirectory(this.fileSystem_.root, '/.ssh/')
-      .then(onReadSuccess).catch(onReadError),
-
-    // Load new keys from /.ssh/identity/.
+    // Load keys from /.ssh/identity/.
     lib.fs.readDirectory(this.fileSystem_.root, '/.ssh/identity/')
       .then((entries) => {
         entries.forEach((entry) => {
@@ -830,14 +824,6 @@ ConnectDialog.prototype.deleteIdentity_ = function(identityName) {
   };
 
   const files = [
-    // Delete the private & public key halves for this identity from the .ssh/
-    // and .ssh/identity/ dirs.  We used to require importing the pub file in
-    // order to update the display, but that's no longer required.  We used to
-    // import keys into .ssh/, but that made enumeration messy.  To migrate from
-    // the old world state to the new world state, delete all the files!  We can
-    // delete after Jan 2021.
-    `/.ssh/${identityName}`,
-    `/.ssh/${identityName}.pub`,
     `/.ssh/identity/${identityName}`,
     `/.ssh/identity/${identityName}.pub`,
     `/.ssh/identity/${identityName}-cert.pub`,
