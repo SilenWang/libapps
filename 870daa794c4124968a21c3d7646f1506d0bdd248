@@ -16,6 +16,24 @@
       "message": "FYI this grows the ZIP files by ~52KB.\n\nAre these included intentionally?\nwassh/test.js.gz\nwassh/test.html.gz\nwassh/test.wasm.gz\n\nThe rest of the added files look reasonable (js/*.js)",
       "revId": "870daa794c4124968a21c3d7646f1506d0bdd248",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ad5baee_370f8f38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-23T05:47:38Z",
+      "side": 1,
+      "message": "yeah, it was intentional at this point so people can experiment with test.html from the installed extension.  it might be less interesting if we can land all the CLs up to nassh itself loading ssh.wasm.\n\nlooks like i\u0027ll back out test.wasm though as we aren\u0027t building that in kokoro.  i\u0027ll keep the other two.",
+      "parentUuid": "7106451b_aecc9718",
+      "revId": "870daa794c4124968a21c3d7646f1506d0bdd248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
