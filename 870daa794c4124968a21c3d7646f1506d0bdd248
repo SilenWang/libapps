@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7106451b_aecc9718",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-03-23T05:24:47Z",
+      "side": 1,
+      "message": "FYI this grows the ZIP files by ~52KB.\n\nAre these included intentionally?\nwassh/test.js.gz\nwassh/test.html.gz\nwassh/test.wasm.gz\n\nThe rest of the added files look reasonable (js/*.js)",
+      "revId": "870daa794c4124968a21c3d7646f1506d0bdd248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
