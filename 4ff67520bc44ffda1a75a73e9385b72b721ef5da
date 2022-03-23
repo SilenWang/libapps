@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a649bb69_dbbc8164",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-03-23T04:23:54Z",
+      "side": 1,
+      "message": "PTAL\n\nThis should be landed after https://crrev.com/c/3544391.\n\nAlso, this one is a bit different from the original cl in that we limit\nthe version of firebase-tools to avoid bloating the size of the bundle.",
+      "revId": "4ff67520bc44ffda1a75a73e9385b72b721ef5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
