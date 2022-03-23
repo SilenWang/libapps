@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f6d5e3c_365dadd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-23T00:43:42Z",
+      "side": 1,
+      "message": "`",
+      "revId": "719a580438a0ca44361e672ea421cc8c4afe71f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beccc418_3f2b8296",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-23T00:43:42Z",
+      "side": 1,
+      "message": "i see this being set, but never read or sent.  is that going to come up in another CL ?",
+      "revId": "719a580438a0ca44361e672ea421cc8c4afe71f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aded66be_c26e127e",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-23T00:43:42Z",
+      "side": 1,
+      "message": "is this dedicated field necessary ?  can\u0027t you test `this.metadata \u003d\u003d\u003d null` instead ?",
+      "revId": "719a580438a0ca44361e672ea421cc8c4afe71f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab2e44b8_f99ebaaf",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-23T00:43:42Z",
+      "side": 1,
+      "message": "i think you can just pass resolve directly to chrome.permissions.contains.  no need for the arrow func at all.",
+      "revId": "719a580438a0ca44361e672ea421cc8c4afe71f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82de0b38_e16bd3d0",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-23T00:43:42Z",
+      "side": 1,
+      "message": "you should use `io` everywhere in this func, not `this.io`.  they\u0027re different instances.",
+      "revId": "719a580438a0ca44361e672ea421cc8c4afe71f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80bd54c7_775c425f",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-23T00:43:42Z",
+      "side": 1,
+      "message": "too much indentation.  then again, just pass resolve directly to the request func and don\u0027t use an arrow func at all.",
+      "revId": "719a580438a0ca44361e672ea421cc8c4afe71f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cf83a4e_730a64f8",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-23T00:43:42Z",
+      "side": 1,
+      "message": "you can use `??` here\n\n return hostInstance[0]?.[\u0027location\u0027]?.[\u0027zone\u0027]?.[\u0027gceZone\u0027] ?? \u0027unknown\u0027;",
+      "revId": "719a580438a0ca44361e672ea421cc8c4afe71f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9d458f2_e023c01a",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-23T00:43:42Z",
+      "side": 1,
+      "message": "typo",
+      "revId": "719a580438a0ca44361e672ea421cc8c4afe71f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df98b058_52d0dd9a",
+        "filename": "nassh/js/nassh_goog_metrics_reporter_tests.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-23T00:43:42Z",
+      "side": 1,
+      "message": "you can add a file-level `beforeEach()` with a `function()` callback to instantiate a single `hterm.Terminal()`.  then this beforeEach can just use `this.terminal.io`.",
+      "revId": "719a580438a0ca44361e672ea421cc8c4afe71f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7ac1bfc_be55a257",
+        "filename": "nassh/js/nassh_goog_metrics_reporter_tests.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-23T00:43:42Z",
+      "side": 1,
+      "message": "i think you can unwrap this",
+      "revId": "719a580438a0ca44361e672ea421cc8c4afe71f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dbc6b55_ecad8f6b",
+        "filename": "nassh/js/nassh_stream.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-23T00:43:42Z",
+      "side": 1,
+      "message": "i thought you landed this already.  i guess you need to rebase onto ToT.",
+      "revId": "719a580438a0ca44361e672ea421cc8c4afe71f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
