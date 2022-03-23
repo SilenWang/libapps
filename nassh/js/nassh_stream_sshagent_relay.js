@@ -43,6 +43,7 @@ nassh.Stream.SSHAgentRelay.prototype.asyncOpen = function(
   // Forward it along to the ssh process.
   const normalOnMessage = (msg) => {
     if (msg.data) {
+  console.log('gnubby-->agent', msg.data);
       // The ssh-agent protocol requires a 4-byte length header, so add that
       // to the buffer before sending to the ssh process.
       const size = msg.data.length;
@@ -149,6 +150,7 @@ nassh.Stream.SSHAgentRelay.prototype.asyncWrite = function(data, onSuccess) {
   if (!data.byteLength) {
     return;
   }
+  console.log('agent-->gnubby', new Uint8Array(data));
 
   this.writeBuffer_.write(data);
 

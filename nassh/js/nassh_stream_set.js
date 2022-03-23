@@ -53,6 +53,7 @@ nassh.StreamSet.prototype.openStream = function(streamClass, fd, arg, onOpen) {
  * @param {number} fd
  */
 nassh.StreamSet.prototype.closeStream = function(fd) {
+console.log(`closeStream(${fd})`);
   const stream = this.openStreams_[fd];
   stream.close();
   stream.open = false;

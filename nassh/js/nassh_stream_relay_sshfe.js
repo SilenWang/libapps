@@ -338,6 +338,7 @@ nassh.Stream.RelaySshfeWS.prototype.onSocketData_ = function(e) {
     this.close_(`ack ${ack} is an error`);
     return;
   }
+console.log('relay-->ssh', e.data);
 
   // This creates a copy of the ArrayBuffer, but there doesn't seem to be an
   // alternative -- PPAPI doesn't accept views like Uint8Array.  And if it did,
@@ -359,6 +360,7 @@ nassh.Stream.RelaySshfeWS.prototype.asyncWrite = function(data, onSuccess) {
   if (!data.byteLength) {
     return;
   }
+console.log('ssh-->relay', new Uint8Array(data));
 
   this.writeBuffer_.write(data);
   this.onWriteSuccess_ = onSuccess;

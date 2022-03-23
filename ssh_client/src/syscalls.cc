@@ -28,7 +28,7 @@ extern "C" {
     VLOG(") = %i", ret); \
     if (ret == -1) \
       VLOG(" errno=%i(%s)", errno, strerror(errno)); \
-    VLOG("\n"); \
+    VLOG("\n\r"); \
   } while (0)
 #define LOG_SYSCALL_ENTER() LOG("SYSCALL: %s(", __func__)
 #define LOG_SYSCALL_EXIT(ret) \
@@ -36,10 +36,10 @@ extern "C" {
     LOG(") = %i", ret); \
     if (ret == -1) \
       LOG(" errno=%i(%s)", errno, strerror(errno)); \
-    LOG("\n"); \
+    LOG("\n\r"); \
   } while (0)
 #define LOG_SYSCALL_STUB(ret, fmt, args...) \
-  LOG("SYSCALL: [stub] %s(" fmt ") = %i\n", __func__, ##args, ret)
+  LOG("SYSCALL: [stub] %s(" fmt ") = %i\n\r", __func__, ##args, ret)
 
 #define WRAP(name) __user_irt_##name
 #define REAL(name) libnacl_##name
@@ -183,7 +183,7 @@ ssize_t write(int fd, const void* buf, size_t count) {
 
 static int WRAP(seek)(int fd, nacl_abi_off_t offset, int whence,
                nacl_abi_off_t* new_offset) {
-  LOG("SYSCALL: seek: fd=%d offset=%d whence=%d\n", fd, (int)offset, whence);
+  LOG("SYSCALL: seek: fd=%d offset=%d whence=%d\n\r", fd, (int)offset, whence);
   return FileSystem::GetFileSystem()->seek(fd, offset, whence, new_offset);
 }
 
@@ -275,7 +275,28 @@ int isatty(int fd) {
 
 int fcntl(int fd, int cmd, ...) {
   LOG_SYSCALL_ENTER();
-  LOG("fd=%i, cmd=%#x", fd, cmd);
+  LOG("fd=%i, cmd=%#x[", fd, cmd);
+  switch (cmd) {
+    case F_DUPFD:
+      LOG("F_DUPFD");
+      break;
+    case F_GETFD:
+      LOG("F_GETFD");
+      break;
+    case F_SETFD:
+      LOG("F_SETFD");
+      break;
+    case F_GETFL:
+      LOG("F_GETFL");
+      break;
+    case F_SETFL:
+      LOG("F_SETFL");
+      break;
+    default:
+      LOG("F_???");
+      break;
+  }
+  LOG("]");
   va_list ap;
   va_start(ap, cmd);
   int ret = FileSystem::GetFileSystem()->fcntl(fd, cmd, ap);
@@ -356,7 +377,7 @@ int setresuid(uid_t ruid, uid_t euid, uid_t suid) {
 // C library versions, not our stub one here that is actually safe.
 struct passwd* getpwuid(uid_t uid) {  // NOLINT(runtime/threadsafe_fn)
   static struct passwd pwd;
-  LOG("SYSCALL: [stub] %s(uid=%i) = %p\n", __func__, uid, &pwd);
+  LOG("SYSCALL: [stub] %s(uid=%i) = %p\n\r", __func__, uid, &pwd);
   pwd.pw_name = (char*)"";
   pwd.pw_passwd = (char*)"";
   pwd.pw_uid = 0;
@@ -370,41 +391,47 @@ struct passwd* getpwuid(uid_t uid) {  // NOLINT(runtime/threadsafe_fn)
 int gethostname(char* name, size_t len) {
   const char* kHostname = "localhost";
   strncpy(name, kHostname, len);
-  LOG("SYSCALL: [stub] %s(name=%p[%s], len=%zu) = 0\n",
+  LOG("SYSCALL: [stub] %s(name=%p[%s], len=%zu) = 0\n\r",
       __func__, name, name, len);
   return 0;
 }
 
 int getaddrinfo(const char* hostname, const char* servname,
                 const struct addrinfo* hints, struct addrinfo** res) {
-  LOG("SYSCALL: getaddrinfo: %s %s\n",
+  LOG("SYSCALL: getaddrinfo: %s %s\n\r",
       hostname ? hostname : "", servname ? servname : "");
   return FileSystem::GetFileSystem()->getaddrinfo(
       hostname, servname, hints, res);
 }
 
 void freeaddrinfo(struct addrinfo* ai) {
-  LOG("SYSCALL: freeaddrinfo\n");
+  LOG("SYSCALL: freeaddrinfo\n\r");
   return FileSystem::GetFileSystem()->freeaddrinfo(ai);
 }
 
 int getnameinfo(const struct sockaddr* sa, socklen_t salen,
                 char* host, socklen_t hostlen,
                 char* serv, socklen_t servlen, unsigned int flags) {
-  LOG("SYSCALL: getnameinfo\n");
+  LOG("SYSCALL: getnameinfo\n\r");
   return FileSystem::GetFileSystem()->getnameinfo(
       sa, salen, host, hostlen, serv, servlen, flags);
 }
 
 int socket(int socket_family, int socket_type, int protocol) {
-  LOG("SYSCALL: socket: %d %d %d\n", socket_family, socket_type, protocol);
-  return FileSystem::GetFileSystem()->socket(
+  LOG_SYSCALL_ENTER();
+  LOG("domain=%i, type=%i, protocol=%i", socket_family, socket_type, protocol);
+  int ret = FileSystem::GetFileSystem()->socket(
       socket_family, socket_type, protocol);
+  LOG_SYSCALL_EXIT(ret);
+  return ret;
 }
 
 int connect(int sockfd, const struct sockaddr* serv_addr, socklen_t addrlen) {
-  LOG("SYSCALL: connect: %d\n", sockfd);
-  return FileSystem::GetFileSystem()->connect(sockfd, serv_addr, addrlen);
+  LOG_SYSCALL_ENTER();
+  LOG("sockfd=%i, addr=%p, addrlen=%i", sockfd, serv_addr, addrlen);
+  int ret = FileSystem::GetFileSystem()->connect(sockfd, serv_addr, addrlen);
+  LOG_SYSCALL_EXIT(ret);
+  return ret;
 }
 
 pid_t waitpid(pid_t pid, int* status, int options) {
@@ -414,8 +441,11 @@ pid_t waitpid(pid_t pid, int* status, int options) {
 }
 
 int accept(int sockfd, struct sockaddr* addr, socklen_t* addrlen) {
-  LOG("SYSCALL: accept(sockfd=%i)\n", sockfd);
-  return FileSystem::GetFileSystem()->accept(sockfd, addr, addrlen);
+  LOG_SYSCALL_ENTER();
+  LOG("sockfd=%i, addr=%p, addrlen=%p", sockfd, addr, addrlen);
+  int ret = FileSystem::GetFileSystem()->accept(sockfd, addr, addrlen);
+  LOG_SYSCALL_EXIT(ret);
+  return ret;
 }
 
 int sigaction(int signum, const struct sigaction* act,
@@ -443,8 +473,11 @@ pid_t getpid(void) {
 }
 
 int bind(int sockfd, const struct sockaddr* my_addr, socklen_t addrlen) {
-  LOG("SYSCALL: bind(sockfd=%i)\n", sockfd);
-  return FileSystem::GetFileSystem()->bind(sockfd, my_addr, addrlen);
+  LOG_SYSCALL_ENTER();
+  LOG("sockfd=%i, addr=%p, addrlen=%i", sockfd, my_addr, addrlen);
+  int ret = FileSystem::GetFileSystem()->bind(sockfd, my_addr, addrlen);
+  LOG_SYSCALL_EXIT(ret);
+  return ret;
 }
 
 int getpeername(int socket, struct sockaddr* address,
@@ -455,13 +488,19 @@ int getpeername(int socket, struct sockaddr* address,
 }
 
 int getsockname(int s, struct sockaddr* name, socklen_t* namelen) {
-  LOG("SYSCALL: getsockname(socket=%i)\n", s);
-  return FileSystem::GetFileSystem()->getsockname(s, name, namelen);
+  LOG_SYSCALL_ENTER();
+  LOG("sockfd=%i, name=%p, namelen=%i", s, name, namelen);
+  int ret = FileSystem::GetFileSystem()->getsockname(s, name, namelen);
+  LOG_SYSCALL_EXIT(ret);
+  return ret;
 }
 
 int listen(int sockfd, int backlog) {
-  LOG("SYSCALL: listen(sockfd=%i, backlog=%i)\n", sockfd, backlog);
-  return FileSystem::GetFileSystem()->listen(sockfd, backlog);
+  LOG_SYSCALL_ENTER();
+  LOG("sockfd=%i, backlog=%i", sockfd, backlog);
+  int ret = FileSystem::GetFileSystem()->listen(sockfd, backlog);
+  LOG_SYSCALL_EXIT(ret);
+  return ret;
 }
 
 int setsockopt(int socket, int level, int option_name,
@@ -480,8 +519,11 @@ int getsockopt(int socket, int level, int option_name,
 }
 
 int shutdown(int s, int how) {
-  LOG("SYSCALL: shutdown(socket=%i, how=%i)\n", s, how);
-  return FileSystem::GetFileSystem()->shutdown(s, how);
+  LOG_SYSCALL_ENTER();
+  LOG("sockfd=%i, how=%i", s, how);
+  int ret = FileSystem::GetFileSystem()->shutdown(s, how);
+  LOG_SYSCALL_EXIT(ret);
+  return ret;
 }
 
 int tcgetattr(int fd, struct termios* termios_p) {

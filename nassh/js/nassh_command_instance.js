@@ -1374,6 +1374,7 @@ nassh.CommandInstance.postProcessOptions = function(
 nassh.CommandInstance.prototype.dispatchMessage_ = function(
     desc, handlers, msg) {
   if (msg.name in handlers) {
+console.log(`NACL->JS ${msg.name}`, msg.argv);
     handlers[msg.name].apply(this, msg.argv);
   } else {
     console.log('Unknown "' + desc + '" message: ' + msg.name);
@@ -1485,6 +1486,7 @@ nassh.CommandInstance.prototype.createTtyStream = function(
  */
 nassh.CommandInstance.prototype.sendToPlugin_ = function(name, args) {
   try {
+console.log(`JS->NACL ${name}`, args);
     this.plugin_.postMessage({name: name, arguments: args});
   } catch (e) {
     // When we tear down the plugin, we sometimes have a tail of pending calls.
