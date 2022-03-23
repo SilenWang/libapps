@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c21d137_d9b62344",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-03-23T04:27:35Z",
+      "side": 1,
+      "message": "I remember that you removed the packaging of \u0027images/\u0027 subfolder in an earlier cl. Do we need to revert that or something?",
+      "revId": "0539a81ff0e3a5abcc46eabc08c5333fdc144004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
