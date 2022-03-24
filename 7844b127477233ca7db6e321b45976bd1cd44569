@@ -70,6 +70,30 @@
       },
       "revId": "7844b127477233ca7db6e321b45976bd1cd44569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29e6a932_cb832af3",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-24T20:22:11Z",
+      "side": 1,
+      "message": "as i said, it is failing because it requires a SFTP protocol extension that your server does not provide\n\nthe point of this particular text is to clarify the relationship between remote \u0026 local, not server requirements",
+      "parentUuid": "d801eca1_f55a37b7",
+      "range": {
+        "startLine": 1190,
+        "startChar": 14,
+        "endLine": 1190,
+        "endChar": 59
+      },
+      "revId": "7844b127477233ca7db6e321b45976bd1cd44569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
