@@ -22,6 +22,30 @@
       },
       "revId": "7844b127477233ca7db6e321b45976bd1cd44569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de6331d0_8ddd7b67",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-24T19:36:52Z",
+      "side": 1,
+      "message": "you need to connect to a server that supports the copy-data SFTP extension.  otherwise, SFTP has no efficient way to copy remote data -- it\u0027d have to download it \u0026 upload it, and imo it\u0027s better to fail than have people try copying large files without realizing they\u0027re about to download \u0026 upload MB or GB of data.  especially as most people have asymmetric network connections.\n\nif they really want to take that route, they can manually `get` and then `put`.",
+      "parentUuid": "155056f2_928a8dea",
+      "range": {
+        "startLine": 1190,
+        "startChar": 14,
+        "endLine": 1190,
+        "endChar": 59
+      },
+      "revId": "7844b127477233ca7db6e321b45976bd1cd44569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
