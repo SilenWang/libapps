@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99ea85c5_a4cf9083",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-03-24T06:56:29Z",
+      "side": 1,
+      "message": "I ran build.sh twice and it correctly skipped wasm-opt the second time. Nice.",
+      "revId": "196874d52ce8d327e7508c60dfe808c135667219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
