@@ -94,6 +94,30 @@
       },
       "revId": "7844b127477233ca7db6e321b45976bd1cd44569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53ffa735_a026e16d",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2022-03-24T20:29:28Z",
+      "side": 1,
+      "message": "How about changing the error message to indicate that the extension is not avalable on the server?",
+      "parentUuid": "29e6a932_cb832af3",
+      "range": {
+        "startLine": 1190,
+        "startChar": 14,
+        "endLine": 1190,
+        "endChar": 59
+      },
+      "revId": "7844b127477233ca7db6e321b45976bd1cd44569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
