@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "155056f2_928a8dea",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2022-03-24T18:49:26Z",
+      "side": 1,
+      "message": "How exactly is the destination supposed to be specified? I still see the same error when I try\n\n copy /tmp/xxx /tmp/sxxx\nERROR: copy: \u0027copy-data\u0027 extension unavailable",
+      "range": {
+        "startLine": 1190,
+        "startChar": 14,
+        "endLine": 1190,
+        "endChar": 59
+      },
+      "revId": "7844b127477233ca7db6e321b45976bd1cd44569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
