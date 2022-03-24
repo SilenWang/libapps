@@ -70,6 +70,30 @@
       },
       "revId": "0fda59143fa806b1efd9274130ead9e965d80689",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a064df9e_6aadd96b",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-24T12:38:22Z",
+      "side": 1,
+      "message": "Yes, let me do that as a new CL.",
+      "parentUuid": "f965fe8e_50170ed4",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "0fda59143fa806b1efd9274130ead9e965d80689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
