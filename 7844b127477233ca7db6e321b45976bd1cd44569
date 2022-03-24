@@ -46,6 +46,30 @@
       },
       "revId": "7844b127477233ca7db6e321b45976bd1cd44569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d801eca1_f55a37b7",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2022-03-24T20:05:03Z",
+      "side": 1,
+      "message": "I understand that I can use get and put to copy between remotes, but I am trying to figure out how the \u0027copy\u0027 command should be used, this change does not help much. \n\nI tried to  use `copy` to copy to different remote path on the same server, it is failing, Maybe I am invoking it wrong, in which case it would be good to have a more helpful help message.",
+      "parentUuid": "de6331d0_8ddd7b67",
+      "range": {
+        "startLine": 1190,
+        "startChar": 14,
+        "endLine": 1190,
+        "endChar": 59
+      },
+      "revId": "7844b127477233ca7db6e321b45976bd1cd44569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
