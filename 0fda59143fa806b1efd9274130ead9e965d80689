@@ -46,6 +46,30 @@
       },
       "revId": "0fda59143fa806b1efd9274130ead9e965d80689",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f965fe8e_50170ed4",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-24T07:59:19Z",
+      "side": 1,
+      "message": "everything has landed now, so we should be able to convert nassh_goog_metrics_reporter.js to a ES6 module\n\nyou want to do that as a new CL by itself ?",
+      "parentUuid": "df9d6f7f_5db39dd0",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "0fda59143fa806b1efd9274130ead9e965d80689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
