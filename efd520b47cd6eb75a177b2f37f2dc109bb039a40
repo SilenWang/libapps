@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8df66544_36088e11",
+        "filename": "ssh_client/wassh-libc-sup/src/ioctl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-03-25T05:21:31Z",
+      "side": 1,
+      "message": "ret \u003d -1;  // ?\n\nOr change it on L18?",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "efd520b47cd6eb75a177b2f37f2dc109bb039a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
