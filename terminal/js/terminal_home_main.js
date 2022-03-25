@@ -31,11 +31,18 @@ window.addEventListener('DOMContentLoaded', (event) => {
   lib.init().then(() => {
     const prefs = window.preferenceManager = new hterm.PreferenceManager();
     definePrefs(prefs);
-    ['cursor-color', 'foreground-color'].forEach((p) => {
-      prefs.addObserver(p, (color) => {
+    const setColorCssVar = (name, color) => {
+        const c = lib.colors.normalizeCSS(color);
+        document.body.style.setProperty(`--${name}`, lib.notNull(c));
         document.body.style.setProperty(
-            `--hterm-${p}`, /** @type {string} */ (color));
-      });
+            `--${name}-faded`, lib.colors.setAlpha(c, 0.2));
+    };
+    ['background-color', 'cursor-color', 'foreground-color'].forEach((p) => {
+      prefs.addObserver(p, setColorCssVar.bind(null, p));
+    });
+    prefs.addObserver('color-palette-overrides', (v) => {
+      setColorCssVar('button-color',
+        lib.colors.normalizeCSS(v[12] || lib.colors.stockPalette[12]));
     });
     terminal.watchBackgroundColor(prefs);
     prefs.readStorage(() => {
