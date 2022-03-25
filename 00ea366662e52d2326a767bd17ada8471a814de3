@@ -34,6 +34,24 @@
       "parentUuid": "269b4d85_0633c83f",
       "revId": "00ea366662e52d2326a767bd17ada8471a814de3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bfbf9e4_6d5d775e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-03-25T06:45:37Z",
+      "side": 1,
+      "message": "Yep, with that patched in, the tests pass.",
+      "parentUuid": "0972efce_fd580afe",
+      "revId": "00ea366662e52d2326a767bd17ada8471a814de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
