@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1fbe1e5_f0a96fca",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-25T13:31:28Z",
+      "side": 1,
+      "message": "this is the last major cl, should i update the pdd before merging this pr?\n\nalso will these changes be going to both dev and stable, or dev first?\n\nthanks.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 2
+      },
+      "revId": "32913239b4f87616532b30b6e456964447e9cbb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b453acc_bbdded99",
         "filename": "nassh/js/nassh_goog_metrics_reporter.js",
         "patchSetId": 4
@@ -14,6 +37,30 @@
       "writtenOn": "2022-03-14T12:16:43Z",
       "side": 1,
       "message": "Can we drop this field, or at least change the wording?  There currently is not a description on the metric definition in monarch (http://go/paste/5278491533639680), and if this description were added to the definition, then it would be incorrect since the metric is also used by non nassh clients (csh).",
+      "range": {
+        "startLine": 171,
+        "startChar": 21,
+        "endLine": 171,
+        "endChar": 67
+      },
+      "revId": "32913239b4f87616532b30b6e456964447e9cbb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a64b17_226a6b6f",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-25T13:31:28Z",
+      "side": 1,
+      "message": "i see, will drop the field, thanks!",
+      "parentUuid": "7b453acc_bbdded99",
       "range": {
         "startLine": 171,
         "startChar": 21,
