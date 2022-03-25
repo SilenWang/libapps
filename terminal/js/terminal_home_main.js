@@ -31,11 +31,22 @@ window.addEventListener('DOMContentLoaded', (event) => {
   lib.init().then(() => {
     const prefs = window.preferenceManager = new hterm.PreferenceManager();
     definePrefs(prefs);
-    ['cursor-color', 'foreground-color'].forEach((p) => {
-      prefs.addObserver(p, (color) => {
-        document.body.style.setProperty(
-            `--hterm-${p}`, /** @type {string} */ (color));
-      });
+    // Dynamically change colors if settings change.
+    const setColorCssVar = (name, opacities, color) => {
+        const c = lib.colors.normalizeCSS(color);
+        document.body.style.setProperty(`--${name}`, lib.notNull(c));
+        for (const o of opacities) {
+          document.body.style.setProperty(
+              `--${name}-opacity-${o}`, lib.colors.setAlpha(c, o / 100));
+        }
+    };
+    ['background-color', 'cursor-color', 'foreground-color'].forEach((p) => {
+      prefs.addObserver(p, setColorCssVar.bind(null, p, [20]));
+    });
+    prefs.addObserver('color-palette-overrides', (v) => {
+      // Use ANSI bright blue (12) for buttons.
+      const c = lib.colors.normalizeCSS(v[12] || lib.colors.stockPalette[12]);
+      setColorCssVar('button-color', [8, 20], c);
     });
     terminal.watchBackgroundColor(prefs);
     prefs.readStorage(() => {
