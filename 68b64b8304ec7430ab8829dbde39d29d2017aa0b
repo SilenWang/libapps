@@ -22,6 +22,30 @@
       },
       "revId": "68b64b8304ec7430ab8829dbde39d29d2017aa0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64776864_baf01671",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-25T05:46:58Z",
+      "side": 1,
+      "message": "it\u0027s ugly \u0026 inconsistent, but it does not need it for correct behavior.  the caller isn\u0027t checking the return either.  the point of using async in here is to make the body of code run smoother before getting to the end of the func.\n\nif we go up to the top of this callchain, it\u0027s all kicked off by async user events whose return values aren\u0027t checked or blocking anything, so the cascading series of async\u0027s \u0026 callbacks are just nicer style (vs having to write promises and deeper nested callbacks and such).\n\nthe CommandInstance class in general is a bit due for a refresh.  i\u0027ve largely been hesitant to do anything deep on it because of high tightly integrated the nacl code was in here, but since i purged that in the next commit, i might take that on.",
+      "parentUuid": "41b9ef97_a74af883",
+      "range": {
+        "startLine": 1249,
+        "startChar": 2,
+        "endLine": 1249,
+        "endChar": 18
+      },
+      "revId": "68b64b8304ec7430ab8829dbde39d29d2017aa0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
