@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "676f7da2_fd6d3549",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-25T14:39:07Z",
+      "side": 1,
+      "message": "we\u0027re going to do a release in the next week, but I want to hold on merging this until after to get manifest testing first",
+      "revId": "806e128702ef705b228b37d4adc6771260d6a772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
