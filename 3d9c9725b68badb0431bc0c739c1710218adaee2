@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac49dfb8_d94e0c85",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-28T14:02:24Z",
+      "side": 1,
+      "message": "move this to a dedicated line to avoid inline comments",
+      "revId": "3d9c9725b68badb0431bc0c739c1710218adaee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "564f292b_ee23d352",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-28T14:02:24Z",
+      "side": 1,
+      "message": "if i\u0027m reading this correctly, won\u0027t this codepath be called multiple times ?  so you\u0027re creating multiple parallel timers ?",
+      "revId": "3d9c9725b68badb0431bc0c739c1710218adaee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14385a9a_0027ac4f",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-28T14:02:24Z",
+      "side": 1,
+      "message": "same comment as other CL -- might be cleaner to put a single `return false` at the end of the func",
+      "revId": "3d9c9725b68badb0431bc0c739c1710218adaee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f7f295_ba735634",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-28T14:02:24Z",
+      "side": 1,
+      "message": "this fits on one line:\n\n setInterval(() \u003d\u003e this.sendDistribution_(), this.INSERT_FREQUENCY_MS);",
+      "revId": "3d9c9725b68badb0431bc0c739c1710218adaee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d27dbe7c_d898690f",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-28T14:02:24Z",
+      "side": 1,
+      "message": "hanging { indent here is 2 spaces",
+      "revId": "3d9c9725b68badb0431bc0c739c1710218adaee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d10f08_647ebd3e",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-28T14:02:24Z",
+      "side": 1,
+      "message": "since payload is only used once, you can just inline it",
+      "revId": "3d9c9725b68badb0431bc0c739c1710218adaee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9db179d_50e0bb28",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-28T14:02:24Z",
+      "side": 1,
+      "message": "i think `nsec` tends to be a more common short name for nanoseconds.  since you\u0027re shortnames here, prob should write `sec` too.",
+      "revId": "3d9c9725b68badb0431bc0c739c1710218adaee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45f432d9_c9fc43e6",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-28T14:02:24Z",
+      "side": 1,
+      "message": "this seems to be using this.BOUNDARIES.length, so write that instead ?",
+      "revId": "3d9c9725b68badb0431bc0c739c1710218adaee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
