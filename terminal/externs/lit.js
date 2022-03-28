@@ -29,10 +29,23 @@ class LitElement$$module$js$lit{
   static get styles() {};
 
   /**
+   * @param {string=} propertyName
+   * @param {*=} oldValue
+   * @return {!Promise<void>}
+   */
+  requestUpdate(propertyName, oldValue) {}
+
+  /**
    * @return {?Promise}
    * @protected
    */
   performUpdate() {}
+
+  /**
+   * @param {!Map<string,*>} changedProperties
+   * @return {boolean}
+   */
+  shouldUpdate(changedProperties) {}
 
   /**
    * @return {!TemplateResult}
@@ -40,12 +53,14 @@ class LitElement$$module$js$lit{
    */
   render() {}
 
-  /**
-   * @param {string=} propertyName
-   * @param {*=} oldValue
-   * @return {!Promise<void>}
-   */
-  requestUpdate(propertyName, oldValue) {}
+  /** @param {!Map<string,*>} changedProperties */
+  firstUpdated(changedProperties) {}
+
+  /** @param {!Map<string,*>} changedProperties */
+  updated(changedProperties) {}
+
+  /** @return {!Promise<boolean>} */
+  updateComplete() {}
 
   /**
    * @param {(string|Array<(string|number)>)} path
@@ -54,14 +69,6 @@ class LitElement$$module$js$lit{
    */
   set(path, value, root) {}
 
-  /** @return {!Promise<boolean>} */
-  updateComplete() {}
-
-  /* @param {!Map<string,*>} changedProperties */
-  firstUpdated(changedProperties) {}
-
-  /* @param {!Map<string,*>} changedProperties */
-  updated(changedProperties) {}
 }
 
 /**

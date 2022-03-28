@@ -32,6 +32,13 @@ browser.runtime = {};
 browser.runtime.lastError;
 
 /**
+ * Somehow closure compiler does not know about this API.
+ *
+ * @param {function()} task
+ */
+window.queueMicrotask = function(task) {};
+
+/**
  * @typedef {{
  *   os: string,
  *   arch: string,
