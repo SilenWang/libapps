@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48bd9cbd_ce9337b7",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 40
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-28T17:29:07Z",
+      "side": 1,
+      "message": "should this be inverted ?  look for `/yes` instead of `no` ?",
+      "revId": "f68fbc79c072ba145955957ee1bd19005fffa617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd1c5ca9_f4742bd3",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 40
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-28T17:29:07Z",
+      "side": 1,
+      "message": "a bit of context helps\n\n console.error(`Looking up client status failed: ${error}`);",
+      "revId": "f68fbc79c072ba145955957ee1bd19005fffa617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34163fac_bb0d6bd4",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 40
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-28T17:29:07Z",
+      "side": 1,
+      "message": "delete this blank line",
+      "revId": "f68fbc79c072ba145955957ee1bd19005fffa617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
