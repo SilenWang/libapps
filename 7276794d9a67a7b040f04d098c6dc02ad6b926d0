@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4585d39e_5d240d63",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-03-28T00:13:43Z",
+      "side": 1,
+      "message": "optional: I remember we talk about this last week but I don\u0027t actually understand it. Why don\u0027t you just use \u003cterminal-setttings-button\u003e and set the `--button-xx` css variable on the `:host` here? I think this will be even easier and make sure we have the same button styling?\n\nAnyway, you can leave this to me if you don\u0027t want to do it. The connection dialog will use the default button styling, so if you do what I described above, I will still need to modify it.",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 12
+      },
+      "revId": "7276794d9a67a7b040f04d098c6dc02ad6b926d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f84a863_c4480225",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-03-28T00:13:43Z",
+      "side": 1,
+      "message": "In chrome, what we usually do is something like this:\n```\n  --google-blue-600-rgb: 26, 115, 232;\n  --google-blue-600: rgb(var(--google-blue-600-rgb));\n```\n\nAnd then you can pick arbitrary opacity like this:\n\n```\n    --paper-progress-active-color: var(--google-blue-600);\n    --paper-progress-container-color: rgba(var(--google-blue-600-rgb), .24);\n```",
+      "range": {
+        "startLine": 107,
+        "startChar": 30,
+        "endLine": 107,
+        "endChar": 54
+      },
+      "revId": "7276794d9a67a7b040f04d098c6dc02ad6b926d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8e8f7a8_cf22ceaf",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-03-28T00:13:43Z",
+      "side": 1,
+      "message": "I think it might be better to separate the two lists (namely ssh and linux) into two sections? Each section (either \u003csection\u003e or \u003cdiv\u003e) will have the header and a \u003cul\u003e for the items. This logically makes more sense and might work better for A11y. What do you think? If you want, potentially you can even make a section a lit element.",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 10
+      },
+      "revId": "7276794d9a67a7b040f04d098c6dc02ad6b926d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
