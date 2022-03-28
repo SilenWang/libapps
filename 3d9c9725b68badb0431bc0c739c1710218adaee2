@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "649b6a3a_863d8659",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-28T17:17:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac49dfb8_d94e0c85",
+      "revId": "3d9c9725b68badb0431bc0c739c1710218adaee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "564f292b_ee23d352",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-03-28T14:02:24Z",
       "side": 1,
       "message": "if i\u0027m reading this correctly, won\u0027t this codepath be called multiple times ?  so you\u0027re creating multiple parallel timers ?",
+      "revId": "3d9c9725b68badb0431bc0c739c1710218adaee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0826e1a1_fc56b9be",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-28T17:17:57Z",
+      "side": 1,
+      "message": "this code is reached only when the first report hasn\u0027t been sent successfully, so only one timer. \n\nafter it\u0027s been sent successfully, the other path will always be called.",
+      "parentUuid": "564f292b_ee23d352",
       "revId": "3d9c9725b68badb0431bc0c739c1710218adaee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56464fde_1bb95b5b",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-28T17:17:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14385a9a_0027ac4f",
+      "revId": "3d9c9725b68badb0431bc0c739c1710218adaee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17f7f295_ba735634",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-03-28T14:02:24Z",
       "side": 1,
       "message": "this fits on one line:\n\n setInterval(() \u003d\u003e this.sendDistribution_(), this.INSERT_FREQUENCY_MS);",
+      "revId": "3d9c9725b68badb0431bc0c739c1710218adaee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d77fb24_00ad6084",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-28T17:17:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17f7f295_ba735634",
       "revId": "3d9c9725b68badb0431bc0c739c1710218adaee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3135e891_0452f493",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-28T17:17:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d27dbe7c_d898690f",
+      "revId": "3d9c9725b68badb0431bc0c739c1710218adaee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0d10f08_647ebd3e",
@@ -99,6 +189,24 @@
       "writtenOn": "2022-03-28T14:02:24Z",
       "side": 1,
       "message": "since payload is only used once, you can just inline it",
+      "revId": "3d9c9725b68badb0431bc0c739c1710218adaee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf4b77f6_20231a5a",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-28T17:17:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0d10f08_647ebd3e",
       "revId": "3d9c9725b68badb0431bc0c739c1710218adaee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +230,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23939cc2_aa9dbf5d",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-28T17:17:57Z",
+      "side": 1,
+      "message": "i wrote it like this to match the [timestamp proto](http://shortn/_iofY1EwbVc) and make `buildMetricsPayload_` cleaner.",
+      "parentUuid": "e9db179d_50e0bb28",
+      "revId": "3d9c9725b68badb0431bc0c739c1710218adaee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45f432d9_c9fc43e6",
         "filename": "nassh/js/nassh_goog_metrics_reporter.js",
         "patchSetId": 11
@@ -133,6 +259,24 @@
       "writtenOn": "2022-03-28T14:02:24Z",
       "side": 1,
       "message": "this seems to be using this.BOUNDARIES.length, so write that instead ?",
+      "revId": "3d9c9725b68badb0431bc0c739c1710218adaee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "645fed05_0f890a81",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-28T17:17:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45f432d9_c9fc43e6",
       "revId": "3d9c9725b68badb0431bc0c739c1710218adaee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
