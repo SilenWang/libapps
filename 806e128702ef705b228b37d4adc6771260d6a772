@@ -16,6 +16,40 @@
       "message": "we\u0027re going to do a release in the next week, but I want to hold on merging this until after to get manifest testing first",
       "revId": "806e128702ef705b228b37d4adc6771260d6a772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f290dab2_21ea07b0",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 38
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-28T13:51:53Z",
+      "side": 1,
+      "message": "this is HTTP/502 which is Bad Gateway isn\u0027t it ?  this seems very weird if not wrong.  it should normally be HTTP/200.\n\nif this is intentional, please add a comment explaining what\u0027s going on.",
+      "revId": "806e128702ef705b228b37d4adc6771260d6a772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "471121b0_a316ccf0",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 38
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-28T13:51:53Z",
+      "side": 1,
+      "message": "since you plan on returning \u0027unknown\u0027 everywhere, might be cleaner to put this at the end.\n\n try {\n   ...\n   // Fall through.\n } catch (error) {}\n ...\n return \u0027unknown\u0027;",
+      "revId": "806e128702ef705b228b37d4adc6771260d6a772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
