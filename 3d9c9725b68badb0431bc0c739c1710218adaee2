@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d1020fb_a5bc9d47",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-28T17:33:47Z",
+      "side": 1,
+      "message": "saving the id is cheap, so do that just to be safe\n\n* add a new property on this class (`distributionTimerId_` or something)\n* save `setInterval` return value to that\n* change sendDistributionOnATimer_ to include a check to make sure it\u0027s null on execution, else throw an error",
+      "parentUuid": "0826e1a1_fc56b9be",
+      "revId": "3d9c9725b68badb0431bc0c739c1710218adaee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14385a9a_0027ac4f",
         "filename": "nassh/js/nassh_goog_metrics_reporter.js",
         "patchSetId": 11
