@@ -86,6 +86,24 @@
       "parentUuid": "471121b0_a316ccf0",
       "revId": "806e128702ef705b228b37d4adc6771260d6a772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78732710_557be57a",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 38
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-28T17:25:59Z",
+      "side": 1,
+      "message": "adding console.error. lint won\u0027t let me have empty blocks.",
+      "parentUuid": "dd5b6c25_eb5bd376",
+      "revId": "806e128702ef705b228b37d4adc6771260d6a772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
