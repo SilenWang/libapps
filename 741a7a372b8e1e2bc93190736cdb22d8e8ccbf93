@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ddacc7d_504f6221",
+        "filename": "libdot/externs/browser.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-03-28T23:56:42Z",
+      "side": 1,
+      "message": "Don\u0027t add the extra comment.\n\n  /** @param {function()} task */",
+      "revId": "741a7a372b8e1e2bc93190736cdb22d8e8ccbf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a479b67_8ca7402e",
+        "filename": "nassh/js/nassh_deps_rollup_shim.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-03-28T23:56:42Z",
+      "side": 1,
+      "message": "optional: we could sort everything in order:\n\nimport {createRef, ref} from \u0027lit/directives/ref.js\u0027;\nconst lit \u003d {LitElement, css, createRef, html, live, ref, unsafeCSS};",
+      "revId": "741a7a372b8e1e2bc93190736cdb22d8e8ccbf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29863cf9_88e2740b",
+        "filename": "terminal/externs/lit.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-03-28T23:56:42Z",
+      "side": 1,
+      "message": "I think the functions were previously sorted by name.  It would be good to keep that unless there is a good reason not to.",
+      "revId": "741a7a372b8e1e2bc93190736cdb22d8e8ccbf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb48e1ae_dd48e2b0",
+        "filename": "terminal/js/lit.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-03-28T23:56:42Z",
+      "side": 1,
+      "message": "ordered:\n\nexport const {LitElement, createRef, css, html, live, ref, unsafeCSS} \u003d lit;",
+      "revId": "741a7a372b8e1e2bc93190736cdb22d8e8ccbf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aefb191a_a978341f",
+        "filename": "terminal/js/terminal_textfield.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-03-28T23:56:42Z",
+      "side": 1,
+      "message": "ordered",
+      "revId": "741a7a372b8e1e2bc93190736cdb22d8e8ccbf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
