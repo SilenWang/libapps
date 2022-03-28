@@ -52,6 +52,7 @@ export {punycode};
  */
 import {LitElement, html, css, unsafeCSS} from 'lit';
 import {live} from 'lit/directives/live.js';
-const lit = {LitElement, html, css, unsafeCSS, live};
+import {ref, createRef} from 'lit/directives/ref.js';
+const lit = {LitElement, html, css, unsafeCSS, live, ref, createRef};
 export {lit};
 
