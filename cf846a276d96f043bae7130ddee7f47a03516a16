@@ -16,6 +16,24 @@
       "message": "Can you move this to the end of the file to keep order?",
       "revId": "cf846a276d96f043bae7130ddee7f47a03516a16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14419236_2710aaca",
+        "filename": "libdot/externs/browser.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-03-29T03:31:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a38d5f1a_a0871759",
+      "revId": "cf846a276d96f043bae7130ddee7f47a03516a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
