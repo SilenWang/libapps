@@ -71,6 +71,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fff3b9fd_e4277232",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-03-29T00:53:58Z",
+      "side": 1,
+      "message": "are",
+      "range": {
+        "startLine": 255,
+        "startChar": 62,
+        "endLine": 255,
+        "endChar": 64
+      },
+      "revId": "741a7a372b8e1e2bc93190736cdb22d8e8ccbf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00fb032f_d3530fc0",
+        "filename": "terminal/js/terminal_label.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-03-29T00:53:58Z",
+      "side": 1,
+      "message": "I\u0027m not convinced it is worth creating a custom element for this.  It looks like you could just provide a static helper function to provide the CSS.\nE.g. https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/terminal/js/terminal_settings_styles.js;l\u003d27;drc\u003dbffcbf2364f8708c8b5c93d6b84f052ec20df585\n\nBut if you want to keep this, it is ok with me.",
+      "revId": "741a7a372b8e1e2bc93190736cdb22d8e8ccbf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aefb191a_a978341f",
         "filename": "terminal/js/terminal_textfield.js",
         "patchSetId": 4
