@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f62ed3fd_9598b110",
+        "filename": "libdot/externs/browser.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-03-29T02:39:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ddacc7d_504f6221",
+      "revId": "741a7a372b8e1e2bc93190736cdb22d8e8ccbf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a479b67_8ca7402e",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-03-28T23:56:42Z",
       "side": 1,
       "message": "optional: we could sort everything in order:\n\nimport {createRef, ref} from \u0027lit/directives/ref.js\u0027;\nconst lit \u003d {LitElement, css, createRef, html, live, ref, unsafeCSS};",
+      "revId": "741a7a372b8e1e2bc93190736cdb22d8e8ccbf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c02bbcf4_0899919b",
+        "filename": "nassh/js/nassh_deps_rollup_shim.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-03-29T02:39:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a479b67_8ca7402e",
       "revId": "741a7a372b8e1e2bc93190736cdb22d8e8ccbf93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5583b16e_bf18535d",
+        "filename": "terminal/externs/lit.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-03-29T02:39:01Z",
+      "side": 1,
+      "message": "Done. I was sorting it in the order of the lifecycle. But it probably does not matter so I sorted it by name now.",
+      "parentUuid": "29863cf9_88e2740b",
+      "revId": "741a7a372b8e1e2bc93190736cdb22d8e8ccbf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb48e1ae_dd48e2b0",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-03-28T23:56:42Z",
       "side": 1,
       "message": "ordered:\n\nexport const {LitElement, createRef, css, html, live, ref, unsafeCSS} \u003d lit;",
+      "revId": "741a7a372b8e1e2bc93190736cdb22d8e8ccbf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc60453c_eaf2896d",
+        "filename": "terminal/js/lit.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-03-29T02:39:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb48e1ae_dd48e2b0",
       "revId": "741a7a372b8e1e2bc93190736cdb22d8e8ccbf93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +164,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be8046ae_6c3139b7",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-03-29T02:39:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fff3b9fd_e4277232",
+      "range": {
+        "startLine": 255,
+        "startChar": 62,
+        "endLine": 255,
+        "endChar": 64
+      },
+      "revId": "741a7a372b8e1e2bc93190736cdb22d8e8ccbf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7309b98c_47a79312",
@@ -105,6 +201,24 @@
       "writtenOn": "2022-03-29T01:54:52Z",
       "side": 1,
       "message": "import {LitElement, css, html} from \u0027./lit.js\u0027;",
+      "revId": "741a7a372b8e1e2bc93190736cdb22d8e8ccbf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe5f2c51_3087c730",
+        "filename": "terminal/js/terminal_label.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-03-29T02:39:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7309b98c_47a79312",
       "revId": "741a7a372b8e1e2bc93190736cdb22d8e8ccbf93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +240,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56605440_63def180",
+        "filename": "terminal/js/terminal_label.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-03-29T02:39:01Z",
+      "side": 1,
+      "message": "I want to keep this. I think custom element is better than a css variable because it is encapulated: you just use them in the html `\u003cterminal-label\u003ethe label\u003cterminal-label\u003e` and it will not go wrong.\n\nWith css variable, you need to first put it in `get styles()`, and then you still need to modify the html, and you need to be a bit careful: e.g. you need to make sure you are using the correct html tag (e.g. what if the css is designed for \u003cdiv\u003e but not \u003cspan\u003e); you need to make sure the css selector match your html and it does not conflict with your existing css (this could become even more complicated if you are merging multiple css variable in `get styles()`).",
+      "parentUuid": "00fb032f_d3530fc0",
+      "revId": "741a7a372b8e1e2bc93190736cdb22d8e8ccbf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aefb191a_a978341f",
@@ -139,6 +271,24 @@
       "writtenOn": "2022-03-28T23:56:42Z",
       "side": 1,
       "message": "ordered",
+      "revId": "741a7a372b8e1e2bc93190736cdb22d8e8ccbf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2267419f_ab076180",
+        "filename": "terminal/js/terminal_textfield.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-03-29T02:39:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aefb191a_a978341f",
       "revId": "741a7a372b8e1e2bc93190736cdb22d8e8ccbf93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
