@@ -31,6 +31,9 @@ browser.runtime = {};
 /** @type {{message:(string|undefined)}|undefined} */
 browser.runtime.lastError;
 
+/** @param {function()} task */
+window.queueMicrotask = function(task) {};
+
 /**
  * @typedef {{
  *   os: string,
