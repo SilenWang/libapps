@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f169a65d_7de68ff9",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-29T20:32:40Z",
+      "side": 1,
+      "message": "should be in parent CL ?",
+      "revId": "c4a551ad0515e3e22b4ff7e02ea308a36a03089a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87014e26_ae17ac5f",
+        "filename": "nassh/js/nassh_goog_metrics_reporter_tests.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-29T20:32:40Z",
+      "side": 1,
+      "message": "period at the end",
+      "revId": "c4a551ad0515e3e22b4ff7e02ea308a36a03089a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0851abb9_6ca2b96e",
+        "filename": "nassh/js/nassh_goog_metrics_reporter_tests.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-29T20:32:40Z",
+      "side": 1,
+      "message": "if you\u0027re comparing the entire object, you can use deepEqual to simplify.  i haven\u0027t looked to see if you\u0027re pulling every field.\n\n assert.deepEqual(data[\u0027distribution_value\u0027], {\n   ...\n });",
+      "revId": "c4a551ad0515e3e22b4ff7e02ea308a36a03089a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "face4113_30698738",
+        "filename": "nassh/js/nassh_goog_metrics_reporter_tests.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-29T20:32:40Z",
+      "side": 1,
+      "message": "trim this",
+      "revId": "c4a551ad0515e3e22b4ff7e02ea308a36a03089a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dce76c9_13961b5a",
+        "filename": "nassh/js/nassh_goog_metrics_reporter_tests.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-29T20:32:40Z",
+      "side": 1,
+      "message": "the `,` goes on the previous line, never like this\n\ndoes this even need to be line wrapped ?",
+      "revId": "c4a551ad0515e3e22b4ff7e02ea308a36a03089a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
