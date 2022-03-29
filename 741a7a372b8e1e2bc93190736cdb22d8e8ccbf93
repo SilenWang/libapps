@@ -94,6 +94,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7309b98c_47a79312",
+        "filename": "terminal/js/terminal_label.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-03-29T01:54:52Z",
+      "side": 1,
+      "message": "import {LitElement, css, html} from \u0027./lit.js\u0027;",
+      "revId": "741a7a372b8e1e2bc93190736cdb22d8e8ccbf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00fb032f_d3530fc0",
         "filename": "terminal/js/terminal_label.js",
         "patchSetId": 4
