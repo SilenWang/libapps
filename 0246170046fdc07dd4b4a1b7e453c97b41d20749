@@ -16,6 +16,24 @@
       "message": "because this is a standalone module now, it means you have a dedicated namespace, and you don\u0027t have to stuff everything into GoogMetricsReporter to keep from polluting the global namespace.  so you can simplify all these module constants.\n\n const CLOUDTOP_API_LIST_INSTANCES \u003d .....\n\nand then prob should move all of them to the top of the file.\n\nyou don\u0027t have to convert all constants as such ... it might make sense to keep some bound to the GoogMetricsReporter class.  i\u0027ll leave it up to you to decide which make sense where.",
       "revId": "0246170046fdc07dd4b4a1b7e453c97b41d20749",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "456bbd79_b5037de2",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 42
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-03-29T15:23:15Z",
+      "side": 1,
+      "message": "moved some of them.\n\nis there a way to run kokoro from gerrit before approval?",
+      "parentUuid": "9c79a542_3b1403be",
+      "revId": "0246170046fdc07dd4b4a1b7e453c97b41d20749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
