@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a38d5f1a_a0871759",
+        "filename": "libdot/externs/browser.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-03-29T02:44:13Z",
+      "side": 1,
+      "message": "Can you move this to the end of the file to keep order?",
+      "revId": "cf846a276d96f043bae7130ddee7f47a03516a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
