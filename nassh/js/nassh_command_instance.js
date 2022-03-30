@@ -1724,6 +1724,10 @@ nassh.CommandInstance.prototype.secureInput_ = function(
   // If the terminal becomes active for some reason, force back to the input.
   io.onVTKeystroke = io.sendString = (string) => {
     input.focus();
+    // Try to pass printable strings along in the common case.
+    if (string.codePointAt(0) >= 0x20 && string.codePointAt(0) != 0x7f) {
+      input.value += string;
+    }
   };
 
   // Keep accepting input until they press Enter or Escape.
