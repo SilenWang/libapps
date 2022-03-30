@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a744e5ab_16663f36",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-03-30T08:15:25Z",
+      "side": 1,
+      "message": "I\u0027m testing via chrome-extension://algkcnfjnajfhgimadimbjhmpaeohhln/wassh/test.html?host\u003d127.0.0.1 etc and this line errors:\n\n```\nterminating process due to runtime error: Error while handling syscall: TypeError: this.open_ is not a function\nTypeError: this.open_ is not a function\n    at TcpSocket.connect (chrome-extension://algkcnfjnajfhgimadimbjhmpaeohhln/wassh/js/sockets.js:149:33)\n    at RemoteReceiverWasiPreview1.handle_sock_connect (chrome-extension://algkcnfjnajfhgimadimbjhmpaeohhln/wassh/js/syscall_handler.js:541:30)\n    at Background.onMessage_syscall (chrome-extension://algkcnfjnajfhgimadimbjhmpaeohhln/wasi-js-bindings/js/process.js:217:40)\n    at Background.onMessage (chrome-extension://algkcnfjnajfhgimadimbjhmpaeohhln/wasi-js-bindings/js/process.js:200:28)\nlogError @ process.js:65\nonError @ process.js:165\nonMessage @ process.js:202\n```",
+      "range": {
+        "startLine": 149,
+        "startChar": 27,
+        "endLine": 149,
+        "endChar": 37
+      },
+      "revId": "a59bd8526e04919324dd497dc221754389dcbd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
