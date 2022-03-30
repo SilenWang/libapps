@@ -16,6 +16,24 @@
       "message": "The first keypress goes missing, which the followup CL is trying to address.\n\nThe other thing I\u0027m seeing is the popup flashes while I type. Wanna leave that to another followup CL?",
       "revId": "4a36c10ccf44180f263adc0e7e6e92ec9442d76d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "020a8e55_04a20a5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-30T10:01:40Z",
+      "side": 1,
+      "message": "i don\u0027t see that behavior.  it should be the same as when using nacl.  do you see it there too ?",
+      "parentUuid": "ed16d28e_39ec37d0",
+      "revId": "4a36c10ccf44180f263adc0e7e6e92ec9442d76d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
