@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11476a19_97009306",
+        "filename": "terminal/js/terminal_button.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-03-30T02:49:57Z",
+      "side": 1,
+      "message": "We seem a bit inconsistent about using this static function vs inlining the text when needed.\n\nI would probably delete this function, but I don\u0027t mind either way.",
+      "revId": "828b6f43416fa340f7f32bf428e57b946fc74165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
