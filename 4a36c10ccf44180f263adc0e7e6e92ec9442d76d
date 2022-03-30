@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed16d28e_39ec37d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-03-30T09:12:30Z",
+      "side": 1,
+      "message": "The first keypress goes missing, which the followup CL is trying to address.\n\nThe other thing I\u0027m seeing is the popup flashes while I type. Wanna leave that to another followup CL?",
+      "revId": "4a36c10ccf44180f263adc0e7e6e92ec9442d76d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
