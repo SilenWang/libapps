@@ -10,6 +10,8 @@
 
 import {css, html, LitElement} from './lit.js';
 import {DEFAULT_CONTAINER_NAME, DEFAULT_VM_NAME} from './terminal_common.js';
+import './terminal_ssh_dialog.js';
+import {stylesVars} from './terminal_settings_styles.js';
 
 /**
  * Path for pref with boolean crostini enabled.
@@ -92,7 +94,7 @@ export class TerminalHomeApp extends LitElement {
 
   /** @override */
   static get styles() {
-    return css`
+    return [stylesVars, css`
       :host {
         font-family: 'Roboto';
       }
@@ -173,7 +175,7 @@ export class TerminalHomeApp extends LitElement {
         height: 24px;
         padding-right: 16px;
       }
-    `;
+    `];
   }
 
   constructor() {
@@ -278,6 +280,7 @@ export class TerminalHomeApp extends LitElement {
           </li>
         </ul>
       </section>
+      <terminal-ssh-dialog></terminal-ssh-dialog>
     `;
   }
 
