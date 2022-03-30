@@ -22,6 +22,30 @@
       },
       "revId": "ca57fc6de6147b559ac71897ba7a9f6a35e8d21d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c33a8e2_df7b1f11",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-03-30T06:40:26Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ve updated SSH header to be dynamic.\n\nFor containers, we only show the header if we have containers.",
+      "parentUuid": "863a97ae_4482aff4",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 7
+      },
+      "revId": "ca57fc6de6147b559ac71897ba7a9f6a35e8d21d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
