@@ -70,6 +70,24 @@
       "parentUuid": "42b5993c_0d0e6a54",
       "revId": "0246170046fdc07dd4b4a1b7e453c97b41d20749",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abaa8afd_674c1bca",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 42
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-30T18:02:51Z",
+      "side": 1,
+      "message": "you can subscribe to the go/chrome-hterm group, or i can let you know",
+      "parentUuid": "8acf21a6_309361f2",
+      "revId": "0246170046fdc07dd4b4a1b7e453c97b41d20749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
