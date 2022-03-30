@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "863a97ae_4482aff4",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-03-30T06:11:01Z",
+      "side": 1,
+      "message": "if a section only has a header (e.g. a ssh section without any configured conneciton), should we still display the bottom border?",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 7
+      },
+      "revId": "ca57fc6de6147b559ac71897ba7a9f6a35e8d21d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
