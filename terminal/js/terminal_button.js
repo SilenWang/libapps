@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 /**
- * @fileoverview Exports an element: terminal-settings-button.
+ * @fileoverview Exports an element: terminal-button.
  *
  * @suppress {moduleLoad}
  */
@@ -12,7 +12,7 @@ import {LitElement, css, html} from './lit.js';
 import {stylesVars} from './terminal_settings_styles.js';
 
 export class TerminalSettingsButtonElement extends LitElement {
-  static get is() { return 'terminal-settings-button'; }
+  static get is() { return 'terminal-button'; }
 
   /** @override */
   static get styles() {

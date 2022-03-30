@@ -8,7 +8,7 @@
  * @suppress {moduleLoad}
  */
 import {css, html, LitElement} from './lit.js';
-import './terminal_settings_button.js';
+import './terminal_button.js';
 
 // A dialog with an accept and a cancel button. When a button is clicked, the
 // dialog is closed and a "close" event is sent with detail `{accept:
@@ -40,6 +40,7 @@ export class TerminalDialog extends LitElement {
                       0 16px 16px rgba(0, 0, 0, 0.24);
           color: var(--cr-secondary-text-color);
           font: 13px var(--font);
+          min-width: var(--terminal-dialog-min-width);
           overflow: hidden;
           padding: 20px 20px 16px 20px;
         }
@@ -74,13 +75,13 @@ export class TerminalDialog extends LitElement {
           <slot name="title"></slot>
           <slot></slot>
           <div id="button-container">
-            <terminal-settings-button class="cancel"
+            <terminal-button class="cancel"
                 @click="${this.cancel}">
               ${this.cancelText}
-            </terminal-settings-button>
-            <terminal-settings-button class="action" @click="${this.accept}">
+            </terminal-button>
+            <terminal-button class="action" @click="${this.accept}">
               ${this.acceptText}
-            </terminal-settings-button>
+            </terminal-button>
           </div>
         </dialog>
     `;
