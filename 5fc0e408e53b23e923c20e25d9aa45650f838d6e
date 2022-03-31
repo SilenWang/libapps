@@ -70,6 +70,30 @@
       },
       "revId": "5fc0e408e53b23e923c20e25d9aa45650f838d6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10cb5aaa_f1bcb943",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-31T02:26:41Z",
+      "side": 1,
+      "message": "sorry, i\u0027m not following.  `document` is a global variable.  `terminalLocation` is a class instance property that allows us to set it to something else.  the class should be operating on the state it was told to.\n\nif the class always reached out and hit `document` even though it was told to use different state, it means it\u0027d be impossible to e.g. unittest this thing.",
+      "parentUuid": "baa631b8_06ccbf7a",
+      "range": {
+        "startLine": 1526,
+        "startChar": 0,
+        "endLine": 1526,
+        "endChar": 27
+      },
+      "revId": "5fc0e408e53b23e923c20e25d9aa45650f838d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
