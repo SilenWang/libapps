@@ -94,6 +94,30 @@
       },
       "revId": "5fc0e408e53b23e923c20e25d9aa45650f838d6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3622dca2_003fd49a",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-03-31T03:38:55Z",
+      "side": 1,
+      "message": "Yeah, I think it should be fine. I already gave +2 so you can submit this.\n\nBut I do curious about whether we set `terminalLocation` to something other than `document.location` at all? I did a search in nassh/ but could not find anything interesting. I was a bit confused because the comment in the ctor says that it \"can accept another hterm tab\u0027s location\", which seems to indicate that sometimes we use this to redirect another tab. It would make more sense if the comment says that it is for testing.",
+      "parentUuid": "10cb5aaa_f1bcb943",
+      "range": {
+        "startLine": 1526,
+        "startChar": 0,
+        "endLine": 1526,
+        "endChar": 27
+      },
+      "revId": "5fc0e408e53b23e923c20e25d9aa45650f838d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
