@@ -118,6 +118,30 @@
       },
       "revId": "5fc0e408e53b23e923c20e25d9aa45650f838d6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b594a43_71e1df30",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-03-31T04:07:19Z",
+      "side": 1,
+      "message": "it originally was added for sftp mounting when we passed objects directly from the foreground page to the background page.  that code has been rewritten to use API requests to the background page.\n\ni\u0027ve used in the past for test code, but looks like i never merged it and instead used static methods for new code.",
+      "parentUuid": "3622dca2_003fd49a",
+      "range": {
+        "startLine": 1526,
+        "startChar": 0,
+        "endLine": 1526,
+        "endChar": 27
+      },
+      "revId": "5fc0e408e53b23e923c20e25d9aa45650f838d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
