@@ -46,6 +46,30 @@
       },
       "revId": "5fc0e408e53b23e923c20e25d9aa45650f838d6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa631b8_06ccbf7a",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-03-31T00:08:33Z",
+      "side": 1,
+      "message": "\u003e  if it\u0027s not that, we don\u0027t want to be modifying it.\n\nI don\u0027t know enough of the logic. But maybe `navigate_()` should only modify document.location, or maybe bail if `terminalLocation !\u003d document.location`?",
+      "parentUuid": "fc13e4f9_f3bd1f1f",
+      "range": {
+        "startLine": 1526,
+        "startChar": 0,
+        "endLine": 1526,
+        "endChar": 27
+      },
+      "revId": "5fc0e408e53b23e923c20e25d9aa45650f838d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
