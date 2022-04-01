@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66b87e01_1be8ce64",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 2015,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-01T02:40:56Z",
+      "side": 0,
+      "message": "while you\u0027re in here, please fix this description typo",
+      "revId": "3c07aed6d22b9a72bfb3f8d466a6dfa1b9715db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
