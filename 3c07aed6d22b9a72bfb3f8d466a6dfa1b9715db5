@@ -16,6 +16,24 @@
       "message": "while you\u0027re in here, please fix this description typo",
       "revId": "3c07aed6d22b9a72bfb3f8d466a6dfa1b9715db5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc33369c_c92a8c5b",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 2015,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-04-01T02:43:11Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "66b87e01_1be8ce64",
+      "revId": "3c07aed6d22b9a72bfb3f8d466a6dfa1b9715db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
