@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b97177_37c82231",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-04-04T01:50:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1596d81_05115c94",
+      "range": {
+        "startLine": 111,
+        "startChar": 18,
+        "endLine": 113,
+        "endChar": 7
+      },
+      "revId": "5499a4ca48b16c01a7dc57a46d22a666c1a9c4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5f6a98b_4d4d1a0f",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-04-04T01:06:25Z",
       "side": 1,
       "message": "Consider moving this out to separate functions. It is very hard to make sense of all these helper functions until you read the html at the end. Also this render() function has become very long. You can also make `msg` a class member so that you can access it from the other functions.\n\nFor example, the\n```\n            \u003cli class\u003d\"row\"\u003e\n              ${this.sshAllowed ? sshLink(c) : sshText(c)}\n              \u003ca target\u003d\"_blank\" href\u003d\"terminal_ssh.html\"\n                  aria-label\u003d\"${msg(\u0027TERMINAL_HOME_EDIT_SSH\u0027)}\"\u003e\n                \u003cspan class\u003d\"row-icon icon-fill-svg\"\u003e${ICON_MORE}\u003c/span\u003e\n              \u003c/a\u003e\n            \u003c/li\u003e\n ```\n \n can become `${this.sshRow(c)}`.",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 6
+      },
+      "revId": "5499a4ca48b16c01a7dc57a46d22a666c1a9c4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7d62f51_e2b67abd",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-04-04T01:50:12Z",
+      "side": 1,
+      "message": "I agree render function is getting longer than ideal, but my preference is to keep the code all inline in one place.  But I don\u0027t mind if you want to refactor this code when you update it.",
+      "parentUuid": "e5f6a98b_4d4d1a0f",
       "range": {
         "startLine": 257,
         "startChar": 0,
