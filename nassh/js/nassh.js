@@ -129,6 +129,63 @@ nassh.getFileSystem = function() {
 };
 
 /**
+ * Import identity files to the file system.
+ *
+ * @param {!FileSystem} fileSystem The file system to import the files.
+ * @param {!FileList} files The identity files.
+ * @return {!Promise<void>}
+ */
+nassh.importIdentityFiles = async function(fileSystem, files) {
+  const promises = [];
+  for (let i = 0; i < files.length; ++i) {
+    const file = files[i];
+
+    // Skip pub key halves as we don't need/use them.
+    // Except ssh has a naming convention for certificate files.
+    if (file.name.endsWith('.pub') && !file.name.endsWith('-cert.pub')) {
+      continue;
+    }
+
+    const targetPath = `/.ssh/identity/${file.name}`;
+    promises.push(lib.fs.overwriteFile(
+        fileSystem.root, targetPath, file));
+  }
+
+  await Promise.all(promises);
+};
+
+/**
+ * Get the names of identity files in the file system.
+ *
+ * @param {!FileSystem} fileSystem
+ * @return {!Promise<!Array<string>>}
+ */
+nassh.getIdentityFileNames = async function(fileSystem) {
+    return (await lib.fs.readDirectory(fileSystem.root, '/.ssh/identity/'))
+        .filter((entry) => entry.isFile && !entry.name.endsWith('-cert.pub'))
+        .map((entry) => entry.name);
+};
+
+/**
+ * Delete identity files.
+ *
+ * @param {!FileSystem} fileSystem
+ * @param {string} identityName
+ * @return {!Promise<void>}
+ */
+nassh.deleteIdentityFiles = async function(fileSystem, identityName) {
+  await Promise.all([
+    `/.ssh/identity/${identityName}`,
+    `/.ssh/identity/${identityName}.pub`,
+    `/.ssh/identity/${identityName}-cert.pub`,
+  ].map((file) => {
+    // We swallow the rejection because we try to delete paths that are
+    // often not there (e.g. missing .pub file).
+    lib.fs.removeFile(fileSystem.root, file).catch(() => {});
+  }));
+};
+
+/**
  * Export the current list of nassh connections, and any hterm profiles
  * they reference.
  *
