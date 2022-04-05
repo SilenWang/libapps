@@ -16,6 +16,24 @@
       "message": "this stores data in the sync state which doesn\u0027t make sense for information dynamically constructed at runtime from other state",
       "revId": "c2565b11a60451de2853f1302e7d31c5333cc21f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d5fbbdb_4ca95b1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-05T05:26:55Z",
+      "side": 1,
+      "message": "The new ssh dialog is not going to use `argstr` at all. It will only store the parsed args in `argv`. So we are not dynamically constructing `argv` upon connection. Does this make sense?",
+      "parentUuid": "0941c48b_0a6edcc6",
+      "revId": "c2565b11a60451de2853f1302e7d31c5333cc21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
