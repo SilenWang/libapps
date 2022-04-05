@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c56e0ac_c5029020",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-05T07:55:29Z",
+      "side": 1,
+      "message": "Moved to nassh_fs.js",
+      "parentUuid": "e8212c7f_9c685453",
+      "revId": "7096f08868d08920a55a07ec8c6d234c434d42d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd94bd59_95273fc7",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-04-05T04:42:48Z",
       "side": 1,
       "message": "new code should be properly documented",
+      "revId": "7096f08868d08920a55a07ec8c6d234c434d42d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e882ebde_e8d6f778",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-05T07:55:29Z",
+      "side": 1,
+      "message": "Done (assuming that you are talking about documentation for params)",
+      "parentUuid": "dd94bd59_95273fc7",
       "revId": "7096f08868d08920a55a07ec8c6d234c434d42d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "187d1b15_b2fd3ceb",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-05T07:55:29Z",
+      "side": 1,
+      "message": "I changed it to 2 spaces so that it matches other code. But it seems that google js style guide uses 4 spaces for non-block indentation. e.g. https://google.github.io/styleguide/jsguide.html#formatting-function-expressions",
+      "parentUuid": "584378d7_464bf3fc",
+      "revId": "7096f08868d08920a55a07ec8c6d234c434d42d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e43849c_ed07f6fe",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-04-05T04:42:48Z",
       "side": 1,
       "message": "this introduced a bug: you didn\u0027t return the promise, so this func doesn\u0027t actually wait for all the deletes to complete\n\nthe old code did this properly",
+      "revId": "7096f08868d08920a55a07ec8c6d234c434d42d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a52322a_3145049f",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-05T07:55:29Z",
+      "side": 1,
+      "message": "Done. thx",
+      "parentUuid": "0e43849c_ed07f6fe",
       "revId": "7096f08868d08920a55a07ec8c6d234c434d42d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
