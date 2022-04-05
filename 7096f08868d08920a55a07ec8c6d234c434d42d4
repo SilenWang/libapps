@@ -3,6 +3,74 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8212c7f_9c685453",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-05T04:42:48Z",
+      "side": 1,
+      "message": "this stuff would be better in a new file i think rather than stuffing the global nassh namespace\n\nthen you can write it as an ES6 module from the beginning",
+      "revId": "7096f08868d08920a55a07ec8c6d234c434d42d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd94bd59_95273fc7",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-05T04:42:48Z",
+      "side": 1,
+      "message": "new code should be properly documented",
+      "revId": "7096f08868d08920a55a07ec8c6d234c434d42d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "584378d7_464bf3fc",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-05T04:42:48Z",
+      "side": 1,
+      "message": "bad indentation",
+      "revId": "7096f08868d08920a55a07ec8c6d234c434d42d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e43849c_ed07f6fe",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-05T04:42:48Z",
+      "side": 1,
+      "message": "this introduced a bug: you didn\u0027t return the promise, so this func doesn\u0027t actually wait for all the deletes to complete\n\nthe old code did this properly",
+      "revId": "7096f08868d08920a55a07ec8c6d234c434d42d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6386cacd_1752bf6f",
         "filename": "nassh/js/nassh_connect_dialog.js",
         "patchSetId": 1
