@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4e99a8f_af240151",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-05T21:08:27Z",
+      "side": 1,
+      "message": "that is prob fine.  we can scope it to \"core FS code and related utility logic\".",
+      "parentUuid": "9c56e0ac_c5029020",
+      "revId": "7096f08868d08920a55a07ec8c6d234c434d42d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd94bd59_95273fc7",
@@ -108,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5ced224_1a906e26",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-05T21:08:27Z",
+      "side": 1,
+      "message": "i think you\u0027re misreading things.  function bodies are \"block indentation\".  you used 4 spaces in front of the `return` keyword when it should be 2.  the example you cited shows this too.\n\nyou even wrote all the other new funcs using 2 space indents.  so i don\u0027t know how you\u0027re explaining the others should be 2 but this should be 4.\n\n(the new func in the nassh_fs.js also has bad indentation, so still hasn\u0027t been fixed)",
+      "parentUuid": "187d1b15_b2fd3ceb",
+      "revId": "7096f08868d08920a55a07ec8c6d234c434d42d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e43849c_ed07f6fe",
         "filename": "nassh/js/nassh.js",
         "patchSetId": 1
@@ -154,6 +190,30 @@
       "writtenOn": "2022-04-05T03:19:19Z",
       "side": 1,
       "message": "This is the content of the `onFinalLoad()` on the left with some minor changes. Gerrit does a bad job at diffing this.",
+      "range": {
+        "startLine": 754,
+        "startChar": 0,
+        "endLine": 780,
+        "endChar": 3
+      },
+      "revId": "7096f08868d08920a55a07ec8c6d234c434d42d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4946043_4f361474",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-05T21:08:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6386cacd_1752bf6f",
       "range": {
         "startLine": 754,
         "startChar": 0,

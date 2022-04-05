@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6cb801_c2533f98",
+        "filename": "nassh/js/nassh_fs.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-05T21:08:27Z",
+      "side": 1,
+      "message": "all files should have a `@fileoverview` block",
+      "revId": "0efbe4e112fb17b72ab388a7110bc99e776cdfe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ebc3d55_1cf1499a",
+        "filename": "nassh/js/nassh_fs.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-05T21:08:27Z",
+      "side": 1,
+      "message": "prob should document what format the names are in.  something like \"suitable for passing to ssh\u0027s -i option\".",
+      "revId": "0efbe4e112fb17b72ab388a7110bc99e776cdfe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
