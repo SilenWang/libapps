@@ -117,6 +117,12 @@ nassh.ProfilePreferenceManager = function(parent, id) {
     ['argstr', ''],
 
     /**
+     * The arguments (array of strings) to pass to the ssh executable. This will
+     * be applied on top of 'argstr'.
+     */
+    ['argv', null],
+
+    /**
      * The terminal profile to use for this connection.
      */
     ['terminal-profile', ''],
