@@ -34,6 +34,24 @@
       "parentUuid": "0941c48b_0a6edcc6",
       "revId": "c2565b11a60451de2853f1302e7d31c5333cc21f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05ebf7be_a3ef9f78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-05T05:43:20Z",
+      "side": 1,
+      "message": "Let me give a bit more context. The new ssh dialog is going to parse username, hostname and other ssh arguments from a single textfield (e.g. `lxj@syd.corp.google.com -R 1234:localhost:4567`). Because nassh needs the username and hostname separately (for things like figure out the relay arguments [1]), we will need to store username, hostname, and other arguments separtely into the ssh profile.\n\nWith `argv`, after splitting the command line (into `[\u0027lxj@...\u0027, \u0027-R\u0027, \u00271234:localhost:4567\u0027]`, we can just remove the username/hostname from the array and store them inside `argv`. With only `argstr`, we will need to reconstruct `argstr` from the modified array, which is difficult given that we don\u0027t have a proper lexer.\n\n[1] https://osscs.corp.google.com/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/nassh/js/nassh_command_instance.js;l\u003d1332?q\u003dnassh_command_instance",
+      "parentUuid": "5d5fbbdb_4ca95b1d",
+      "revId": "c2565b11a60451de2853f1302e7d31c5333cc21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
