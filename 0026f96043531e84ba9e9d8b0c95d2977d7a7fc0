@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3fca790_0f326b93",
+        "filename": "nassh/js/nassh_fs.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-06T04:13:00Z",
+      "side": 1,
+      "message": "these two lines should be using 4 space indents since they\u0027re a continuation of the previous line, not a new block scope",
+      "revId": "0026f96043531e84ba9e9d8b0c95d2977d7a7fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
