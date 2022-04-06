@@ -70,6 +70,24 @@
       "parentUuid": "05ebf7be_a3ef9f78",
       "revId": "c2565b11a60451de2853f1302e7d31c5333cc21f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c82681_1df8c757",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-06T14:29:48Z",
+      "side": 1,
+      "message": "you\u0027ve added a new `argv` to the preference manager.  that means it\u0027s going into storage.\n\n\u003e The new ssh dialog is going to parse username, hostname and other ssh arguments from a single textfield (e.g.  lxj@syd.corp.google.com -R 1234:localhost:4567 )\n\nyour dialog is exposing things incorrectly, and is not user friendly.  a friendly user dialog breaks things down into their logical components for people to fill in, not force users to read the ssh manual and type in plain text.  i know nassh is doing this now with e.g. `-R` and `-L` options, but we should be improving on this.  like having a \"port forwarding\" section that lets users select local/remote, hostnames, port values, etc...  very few people ever remember the exact `-R` or `-L` syntax and have to spend time staring at documentation to come up with the right incantation.\n\nwrt username \u0026 hostname, what you describe is a step backwards wrt nassh.  usernames can contain a wide variety of values like `@` or whitespace ` ` that makes passing \u0026 parsing out of a `user@host` syntax very difficult if not downright impossible.  that is why nassh has a dedicated field \u0026 passes it explicitly with the `-l` option.\n\nthe URI syntax (e.g. encoding relay settings) is orthogonal to this.",
+      "parentUuid": "8a542de7_96fbaeed",
+      "revId": "c2565b11a60451de2853f1302e7d31c5333cc21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
