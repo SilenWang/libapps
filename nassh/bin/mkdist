@@ -253,8 +253,11 @@ def mkcrosh(enable_minify, enable_gzip):
     terminal = libdot.LIBAPPS_DIR / 'terminal'
     for subdir in ('css', 'html', 'images', 'js'):
         for path in (terminal / subdir).glob('*'):
-            if not fnmatch.fnmatch(path, '*_test*'):
-                shutil.copy(path, tmpdir / subdir)
+            # There might be some nassh files in terminal/js for
+            # linting/testing. We want to skip them.
+            if path.match('js/nassh*') or path.match('*_test*'):
+                continue
+            shutil.copy(path, tmpdir / subdir)
 
     if enable_minify:
         minify(tmpdir)
