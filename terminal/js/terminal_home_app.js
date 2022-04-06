@@ -61,11 +61,11 @@ const ICON_LINUX = html`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 
 const ICON_SETTINGS = html`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M19.43 12.98c.04-.32.07-.64.07-.98 0-.34-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.09-.16-.26-.25-.44-.25-.06 0-.12.01-.17.03l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.06-.02-.12-.03-.18-.03-.17 0-.34.09-.43.25l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98 0 .33.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.09.16.26.25.44.25.06 0 .12-.01.17-.03l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.06.02.12.03.18.03.17 0 .34-.09.43-.25l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zm-1.98-1.71c.04.31.05.52.05.73 0 .21-.02.43-.05.73l-.14 1.13.89.7 1.08.84-.7 1.21-1.27-.51-1.04-.42-.9.68c-.43.32-.84.56-1.25.73l-1.06.43-.16 1.13-.2 1.35h-1.4l-.19-1.35-.16-1.13-1.06-.43c-.43-.18-.83-.41-1.23-.71l-.91-.7-1.06.43-1.27.51-.7-1.21 1.08-.84.89-.7-.14-1.13c-.03-.31-.05-.54-.05-.74s.02-.43.05-.73l.14-1.13-.89-.7-1.08-.84.7-1.21 1.27.51 1.04.42.9-.68c.43-.32.84-.56 1.25-.73l1.06-.43.16-1.13.2-1.35h1.39l.19 1.35.16 1.13 1.06.43c.43.18.83.41 1.23.71l.91.7 1.06-.43 1.27-.51.7 1.21-1.07.85-.89.7.14 1.13zM12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>`;
 
 /**
- * More Vert (3 dot menu) svg icon.
+ * Edit svg icon.
  *
  * @type {!TemplateResult}
  */
-const ICON_MORE = html`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>`;
+const ICON_EDIT = html`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M14.06 9.02l.92.92L5.92 19H5v-.92l9.06-9.06M17.66 3c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29zm-3.6 3.19L3 17.25V21h3.75L17.81 9.94l-3.75-3.75z"/></svg>`;
 
 /**
  * Code / Developers svg icon.
@@ -122,7 +122,7 @@ export class TerminalHomeApp extends LitElement {
 
       button {
         background-color: rgba(var(--button-color-rgb), 0.08);
-        border: 1px solid rgb(var(--button-color-rgb));
+        border: 1px solid rgb(var(--foreground-color-rgb), 0.14);
         border-radius: 4px;
         color: rgb(var(--button-color-rgb));
         cursor: pointer;
@@ -153,13 +153,11 @@ export class TerminalHomeApp extends LitElement {
       }
 
       li:not(:last-child), .line {
-        border-bottom: 1px solid rgb(var(--foreground-color-rgb), 0.2);
+        border-bottom: 1px solid rgb(var(--foreground-color-rgb), 0.14);
       }
 
       section {
-        background-color: rgba(var(--foreground-color-rgb), 0.05);
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        background-color: rgba(var(--foreground-color-rgb), 0.06);
         border-radius: 8px;
         margin: 0 8px 16px 8px;
       }
@@ -167,7 +165,7 @@ export class TerminalHomeApp extends LitElement {
       ul {
         list-style-type: none;
         margin: 0;
-        padding: 0 0 0 24px;
+        padding: 0 0 0 20px;
       }
 
       .button-icon > svg {
@@ -183,7 +181,7 @@ export class TerminalHomeApp extends LitElement {
 
       .header {
         height: 60px;
-        padding: 0 16px;
+        padding: 0 20px;
       }
 
       .icon-fill-path > svg > path, .icon-fill-svg > svg {
@@ -204,7 +202,7 @@ export class TerminalHomeApp extends LitElement {
       }
 
       .row-icon > svg {
-        height: 24px;
+        height: 20px;
         padding: 0 16px 0 0;
       }
 
@@ -307,7 +305,7 @@ export class TerminalHomeApp extends LitElement {
               ${this.sshAllowed ? sshLink(c) : sshText(c)}
               <a target="_blank" href="terminal_ssh.html"
                   aria-label="${msg('TERMINAL_HOME_EDIT_SSH')}">
-                <span class="row-icon icon-fill-svg">${ICON_MORE}</span>
+                <span class="row-icon icon-fill-svg">${ICON_EDIT}</span>
               </a>
             </li>
           `)}
@@ -330,21 +328,20 @@ export class TerminalHomeApp extends LitElement {
       <div class="column settings">
         <section>
           <ul>
-            <li class="row">
-              <span class="row-icon icon-fill-svg">${ICON_SETTINGS}</span>
-              <h4 class="full-width nowrap">
-                ${msg('TERMINAL_HOME_TERMINAL_SETTINGS')}
-              </h4>
-              <a href="" @click="${this.onOpenTerminalSettings}">
-                <span class="row-icon icon-fill-svg">${ICON_OPEN_IN_NEW}</span>
+            <li>
+              <a class="row full-width" href="" @click="${this.onOpenTerminalSettings}">
+                <span class="row-icon icon-fill-svg">${ICON_SETTINGS}</span>
+                <h4 class="full-width nowrap">
+                  ${msg('TERMINAL_HOME_TERMINAL_SETTINGS')}
+                </h4>
               </a>
             </li>
-            <li class="row">
-              <span class="row-icon icon-fill-svg">${ICON_CODE}</span>
-              <h4 class="full-width nowrap">
-                ${msg('TERMINAL_HOME_DEVELOPER_SETTINGS')}
-              </h4>
-              <a href="" @click="${this.onOpenSystemSettings}">
+            <li>
+              <a class="row full-width" href="" @click="${this.onOpenSystemSettings}">
+                <span class="row-icon icon-fill-svg">${ICON_CODE}</span>
+                <h4 class="full-width nowrap">
+                  ${msg('TERMINAL_HOME_DEVELOPER_SETTINGS')}
+                </h4>
                 <span class="row-icon icon-fill-svg">${ICON_OPEN_IN_NEW}</span>
               </a>
             </li>
