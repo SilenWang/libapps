@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0daf2d82_56371057",
+        "filename": "libdot/js/lib_preference_manager.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-06T14:21:27Z",
+      "side": 1,
+      "message": "line is too long.  please run the linter.",
+      "revId": "a581e9833e1d97d5dcea8db41fa3cf653aca2a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3462e98_9a659a4f",
+        "filename": "terminal/js/terminal_ssh_dialog.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-06T14:21:27Z",
+      "side": 1,
+      "message": "this should be indented relative to the @, not the {",
+      "revId": "a581e9833e1d97d5dcea8db41fa3cf653aca2a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6721e921_0aeeee43",
+        "filename": "terminal/js/terminal_ssh_dialog.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-06T14:21:27Z",
+      "side": 1,
+      "message": "bad indentation",
+      "revId": "a581e9833e1d97d5dcea8db41fa3cf653aca2a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74090fb9_5a886497",
+        "filename": "terminal/js/terminal_ssh_dialog.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-06T14:21:27Z",
+      "side": 1,
+      "message": "this is duplicating existing nassh preference logic (i.e. nassh.ProfilePreferenceManager) with open-coded logic (i.e. you\u0027re hitting the storage directly instead of going through proper objects)\n\nwhy aren\u0027t you re-using code ?",
+      "revId": "a581e9833e1d97d5dcea8db41fa3cf653aca2a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
