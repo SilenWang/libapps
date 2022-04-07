@@ -105,6 +105,24 @@
       "parentUuid": "35cd243e_9c5d99c2",
       "revId": "1d4aed09e7024d4e4bdd447b05d1b88e9abfd292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e84aa613_ac1c333c",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-04-07T18:14:10Z",
+      "side": 1,
+      "message": "ah my bad, i somehow missed your previous comment. i was going back and forth with which would be more readable. i went ahead and changed it, lmk if there\u0027s a shorthand way to do this.",
+      "parentUuid": "fe743e10_8a95791e",
+      "revId": "1d4aed09e7024d4e4bdd447b05d1b88e9abfd292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
