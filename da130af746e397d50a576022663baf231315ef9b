@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96d226f5_bb39ff76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-07T07:36:03Z",
+      "side": 1,
+      "message": "if you didn\u0027t hardcode lists of files and instead symlinked all nassh_*.js files (prob skipping *_test*.js), that would avoid desync in envs.  it\u0027s going to effectively be the same runtime as the release too.",
+      "parentUuid": "a6973151_0f950a51",
+      "revId": "da130af746e397d50a576022663baf231315ef9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3462483_d535786b",
         "filename": "nassh/bin/mkdist",
         "patchSetId": 2
