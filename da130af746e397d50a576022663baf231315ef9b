@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6973151_0f950a51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-07T06:47:49Z",
+      "side": 1,
+      "message": "yes, we should switch to rollup for libraries \u0026 webpack for apps, but we\u0027re a ways off from that since we need to migrate to ES6 modules first, and then sort out other code reworks after that (like dealing with tree shaking and entry points and all that fun jazz).  but wanting that better world doesn\u0027t mean hacking things up this way now when it\u0027s actively making the status quo worse.\n\nit might be simpler *right now*, but that assumes nothing is going to change, and that\u0027s obviously not the case.  we need something manageable in the midterm.\n\nespecially since i\u0027m assuming you\u0027re not planning on doing any of the ES6 module or rollup or webpack work outside of terminal/.",
+      "parentUuid": "e84f1db7_a7242357",
+      "revId": "da130af746e397d50a576022663baf231315ef9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3462483_d535786b",
         "filename": "nassh/bin/mkdist",
         "patchSetId": 2
@@ -363,6 +381,24 @@
       "side": 1,
       "message": "This has gone now. But I wonder what is the problem? Do I need to put a newline before the closing `\"\"\"`?",
       "parentUuid": "364d97d6_3ceb0d44",
+      "revId": "da130af746e397d50a576022663baf231315ef9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86783165_4016e9f6",
+        "filename": "terminal/bin/terminal.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-07T06:47:49Z",
+      "side": 1,
+      "message": "from the styleguide:\n\u003e A docstring should be organized as a summary line (one physical line not exceeding 80 characters) terminated by a period, question mark, or exclamation point. When writing more (encouraged), this must be followed by a blank line, followed by the rest of the docstring starting at the same cursor position as the first quote of the first line.",
+      "parentUuid": "93440e88_d344f429",
       "revId": "da130af746e397d50a576022663baf231315ef9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
