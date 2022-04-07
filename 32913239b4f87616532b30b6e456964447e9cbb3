@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0bcf557d_7804d92a",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-04-07T00:11:54Z",
+      "side": 1,
+      "message": "added some details to the pdd [here](https://eldar.corp.google.com/assessments/285808148/drafts/203966308#sections/5504).\n\nnot familiar with this process, plmk if i should go ahead and send for review. thanks :)",
+      "parentUuid": "7d80ba95_9f5fca1a",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 2
+      },
+      "revId": "32913239b4f87616532b30b6e456964447e9cbb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b453acc_bbdded99",
         "filename": "nassh/js/nassh_goog_metrics_reporter.js",
         "patchSetId": 4
