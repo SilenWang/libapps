@@ -123,6 +123,24 @@
       "parentUuid": "fe743e10_8a95791e",
       "revId": "1d4aed09e7024d4e4bdd447b05d1b88e9abfd292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28444e3c_def75b27",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-07T21:13:22Z",
+      "side": 1,
+      "message": "new code looks fine and is about the best you can do",
+      "parentUuid": "e84aa613_ac1c333c",
+      "revId": "1d4aed09e7024d4e4bdd447b05d1b88e9abfd292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
