@@ -22,6 +22,30 @@
       },
       "revId": "e4bed8b68c21cce377e5f52b4847bf795c5a86d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa02630b_2486fcf5",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-04-07T03:27:02Z",
+      "side": 0,
+      "message": "No, not for \"Terminal Settings\", only for \"Developer Settings\" since terminal settings is considered to be opening a window within the same app still.  Not my decision, but I\u0027m happy with it.",
+      "parentUuid": "67ef409f_febe1387",
+      "range": {
+        "startLine": 339,
+        "startChar": 55,
+        "endLine": 339,
+        "endChar": 71
+      },
+      "revId": "e4bed8b68c21cce377e5f52b4847bf795c5a86d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
