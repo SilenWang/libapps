@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e84f1db7_a7242357",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-07T00:15:37Z",
+      "side": 1,
+      "message": "I agree that this is not great, but this is simpler. I think ideally maybe we can switch to more standard packaging tool (e.g. rollup, webpack) instead of doing it ourselves, and let the packaging tool figure out all these stuff for us.",
+      "parentUuid": "121109f4_c4a3e6af",
+      "revId": "da130af746e397d50a576022663baf231315ef9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3462483_d535786b",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fa8b78e_15918023",
+        "filename": "nassh/bin/mkdist",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-07T00:15:37Z",
+      "side": 1,
+      "message": "I think both should work. The current one match terminal/.gitignore so I think it is a bit nicer.",
+      "parentUuid": "c3462483_d535786b",
+      "revId": "da130af746e397d50a576022663baf231315ef9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d0427bb_9a97401d",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-04-06T08:52:38Z",
       "side": 1,
       "message": "symlink",
+      "range": {
+        "startLine": 1,
+        "startChar": 11,
+        "endLine": 1,
+        "endChar": 19
+      },
+      "revId": "da130af746e397d50a576022663baf231315ef9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7de13b5_d0127ff1",
+        "filename": "terminal/.gitignore",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-07T00:15:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d0427bb_9a97401d",
       "range": {
         "startLine": 1,
         "startChar": 11,
@@ -108,6 +168,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5f1c91c8_eb139636",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-07T00:15:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaf3a65c_af8a5beb",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "da130af746e397d50a576022663baf231315ef9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "570f33e3_0ba8fd6a",
         "filename": "terminal/bin/load_tests",
         "patchSetId": 2
@@ -154,6 +238,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abfbb6c9_23be821d",
+        "filename": "terminal/bin/load_tests",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-07T00:15:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1078869_7e892d1c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "da130af746e397d50a576022663baf231315ef9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a10f293_10a4b5c2",
@@ -167,6 +275,24 @@
       "writtenOn": "2022-04-06T14:21:23Z",
       "side": 1,
       "message": "2 blank lines",
+      "revId": "da130af746e397d50a576022663baf231315ef9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "114151dc_c529b73d",
+        "filename": "terminal/bin/terminal.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-07T00:15:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a10f293_10a4b5c2",
       "revId": "da130af746e397d50a576022663baf231315ef9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +314,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e3bbbdd_c09f0f4e",
+        "filename": "terminal/bin/terminal.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-07T00:15:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4aae8c2_00f99bc7",
+      "revId": "da130af746e397d50a576022663baf231315ef9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "364d97d6_3ceb0d44",
@@ -201,6 +345,24 @@
       "writtenOn": "2022-04-06T14:21:23Z",
       "side": 1,
       "message": "bad docstring style\n\ngo/cros-pystyle",
+      "revId": "da130af746e397d50a576022663baf231315ef9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93440e88_d344f429",
+        "filename": "terminal/bin/terminal.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-07T00:15:37Z",
+      "side": 1,
+      "message": "This has gone now. But I wonder what is the problem? Do I need to put a newline before the closing `\"\"\"`?",
+      "parentUuid": "364d97d6_3ceb0d44",
       "revId": "da130af746e397d50a576022663baf231315ef9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
