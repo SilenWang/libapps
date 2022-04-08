@@ -88,6 +88,24 @@
       "parentUuid": "8a542de7_96fbaeed",
       "revId": "c2565b11a60451de2853f1302e7d31c5333cc21f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9e27922_134c8b8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-08T03:33:48Z",
+      "side": 1,
+      "message": "\u003e you\u0027ve added a new  argv  to the preference manager.  that means it\u0027s going into storage.\n\nI know, and that is the intention. Do note that we are not using `argstr` (it is going to be empty) as I replied earlier.\n\n\u003e your dialog is exposing things incorrectly, and is not user friendly...\n\nI think this is very much debatable. Our idea is that this is more user friendly because a lot of user is already familiar with the command line interface. We have reports that people are a bit confused when they first see the nassh connection dialog. And I think providing a familiar interface is going to improve this. I actually did a poll in the chrome sydney chat channel yesterday, and there were actually (slightly) more people prefer the single command line interface.\n\nAnd about the idea of converting other ssh arguments (e.g. -R) to GUI, I am not sure about that. Personally, I am skeptical about converting command line interface to GUI.\n\n\u003e wrt username \u0026 hostname, what you describe is a step backwards wrt nassh...\n\nIt seems that we can just do what `ssh` is doing. `ssh \"lxj@user name@localhost\"` will connect to `localhost` with username `lxj@user name`\n\n\nI am going to continue with the single command line design for now. We don\u0027t necessarily need `argv` if you are against it. I can find a way to remove the username/hostname from the command line and generate the `argstr`",
+      "parentUuid": "11c82681_1df8c757",
+      "revId": "c2565b11a60451de2853f1302e7d31c5333cc21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
