@@ -251,6 +251,24 @@
       "parentUuid": "2daa66cd_360d202e",
       "revId": "a581e9833e1d97d5dcea8db41fa3cf653aca2a12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e3224d3_381d43fc",
+        "filename": "terminal/js/terminal_ssh_dialog.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-08T07:14:06Z",
+      "side": 1,
+      "message": "I just take a look. The easiest way to do this is that we extract the preference array here [1] into a global variable (e.g. `nassh.profilePreferences`). This way, in the terminal code, we can patch the array at the very beginning: `nassh.profilePreferences.push([\u0027terminalSSHDialogCommand\u0027, \u0027\u0027])`. Let me know what you think.\n\n[1] https://osscs.corp.google.com/chromiumos/_/chromium/apps/libapps/+/bee83840d68dfcd7ceb78debf4710625218d4990:nassh/js/nassh_preference_manager.js;l\u003d79;bpv\u003d1;bpt\u003d0;drc\u003de3798442969569de6f524648127ea82c5958a646",
+      "parentUuid": "cf71255b_99ef5abc",
+      "revId": "a581e9833e1d97d5dcea8db41fa3cf653aca2a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
