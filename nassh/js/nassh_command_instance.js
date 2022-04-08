@@ -467,6 +467,7 @@ nassh.CommandInstance.prototype.prefsToConnectParams_ = function(prefs) {
     nasshOptions: prefs.get('nassh-options'),
     identity: prefs.get('identity'),
     argstr: prefs.get('argstr'),
+    argv: prefs.get('argv'),
     terminalProfile: prefs.get('terminal-profile'),
   };
 };
@@ -1230,10 +1231,12 @@ nassh.CommandInstance.prototype.connectToFinalize_ = async function(
   // Finally, we append the custom command line the user has constructed.
   // This matches native `ssh` behavior and makes our lives simpler.
   const extraArgs = nassh.CommandInstance.splitCommandLine(params.argstr);
-  if (extraArgs.args) {
-    argv.arguments = argv.arguments.concat(extraArgs.args);
-  }
-  argv.arguments = argv.arguments.concat(params.userSshArgs);
+  argv.arguments = [
+      ...argv.arguments,
+      ...(extraArgs.args ?? []),
+      ...params.userSshArgs,
+      ...(params.argv ?? []),
+  ];
   if (extraArgs.command) {
     argv.arguments.push('--', extraArgs.command);
   }
