@@ -14,7 +14,7 @@ CFLAGS += -fdebug-prefix-map=$(SRCDIR)=wassh-libc-sup
 CPPFLAGS += -I$(SRCDIR)/../include
 
 # This turns off all the internal debugging output.
-#CPPFLAGS += -DNDEBUG
+CPPFLAGS += -DNDEBUG
 
 C_SOURCES := \
 	bh-syscalls.c \
