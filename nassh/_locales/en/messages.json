@@ -2043,6 +2043,10 @@
 		"description": "Label to open Terminal settings page.",
 		"message": "Terminal Settings"
 	},
+	"TERMINAL_HOME_DEFAULT_IDENTITY": {
+		"description": "Label for the default SSH (Secure SHell) identity file option.",
+		"message": "[Default]"
+	},
 	"TERMINAL_NAME_PREF_ANSI_COLORS": {
 		"description": "Label text shown for the preference to set ANSI colors.  ANSI is an acronym for American National Standards Institute.  Terminals specify a default 16 colors for their display, this configuration allows users to override the default colors.",
 		"message": "ANSI colors"
