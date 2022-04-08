@@ -37,6 +37,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3662253_4816f839",
+        "filename": "terminal/js/terminal_ssh_dialog.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-04-08T03:15:38Z",
+      "side": 1,
+      "message": "I think it is ok to collapse these each on a single line:\n  nasshProfileId_: {state: true},\n  ...",
+      "range": {
+        "startLine": 155,
+        "startChar": 6,
+        "endLine": 157,
+        "endChar": 8
+      },
+      "revId": "a581e9833e1d97d5dcea8db41fa3cf653aca2a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ed88a1f_048c3342",
+        "filename": "terminal/js/terminal_ssh_dialog.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-04-08T03:15:38Z",
+      "side": 1,
+      "message": "all state",
+      "range": {
+        "startLine": 291,
+        "startChar": 17,
+        "endLine": 291,
+        "endChar": 29
+      },
+      "revId": "a581e9833e1d97d5dcea8db41fa3cf653aca2a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6721e921_0aeeee43",
         "filename": "terminal/js/terminal_ssh_dialog.js",
         "patchSetId": 1
@@ -65,6 +111,24 @@
       "writtenOn": "2022-04-06T14:21:27Z",
       "side": 1,
       "message": "this is duplicating existing nassh preference logic (i.e. nassh.ProfilePreferenceManager) with open-coded logic (i.e. you\u0027re hitting the storage directly instead of going through proper objects)\n\nwhy aren\u0027t you re-using code ?",
+      "revId": "a581e9833e1d97d5dcea8db41fa3cf653aca2a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2daa66cd_360d202e",
+        "filename": "terminal/js/terminal_ssh_dialog.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-04-08T03:15:38Z",
+      "side": 1,
+      "message": "I\u0027ve also used storage directly in TerminalHomeApp.\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/terminal/js/terminal_home_app.js;l\u003d372;drc\u003d1df74d4a484e65b73aa5dd22b6de46550ec5a747\n\nI don\u0027t recall my exact thinking, but I think it was a combination of:\n1/ we haven\u0027t yet included nassh code into terminal, and it is a bit tricky to lint and test. Now that Jason is about to land a change to symlink all nassh files into terminal, that might solve this issue.\n2/ My code is pretty simple and is read-only of the properties.\n\nJason, particularly once you land crrev.com/c/3573737, does it make sense to use nassh.ProfilePreferenceManager?",
+      "parentUuid": "74090fb9_5a886497",
       "revId": "a581e9833e1d97d5dcea8db41fa3cf653aca2a12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
