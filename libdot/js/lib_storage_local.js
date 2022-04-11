@@ -126,8 +126,6 @@ lib.Storage.Local.prototype.getItems = async function(keys) {
     const value = this.storage_.getItem(key);
     if (typeof value == 'string') {
       rv[key] = this.parseJson_(value);
-    } else {
-      keys.splice(i, 1);
     }
   }
 
