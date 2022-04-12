@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a187060_07556c6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-12T17:21:40Z",
+      "side": 1,
+      "message": "yeah i don\u0027t think there was a need for this particular style here.  other APIs used to do it too, but they\u0027ve been rewritten since.",
+      "revId": "9acd841354f58451b8c250b18e472733e375e96b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
