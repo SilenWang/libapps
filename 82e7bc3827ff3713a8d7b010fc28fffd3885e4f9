@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e5b235_ad0eb076",
+        "filename": "nassh/js/nassh_relay_websockify.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-13T14:10:01Z",
+      "side": 1,
+      "message": "yeah, i was going to look into that after the current set of CLs i have pending get merged.",
+      "parentUuid": "4e389398_e31c8d4b",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 21
+      },
+      "revId": "82e7bc3827ff3713a8d7b010fc28fffd3885e4f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ce2091f_dc4dc326",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-04-13T08:06:48Z",
       "side": 1,
       "message": "I don\u0027t think you need these since they are not in the template?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "82e7bc3827ff3713a8d7b010fc28fffd3885e4f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f00a637a_2ba92c69",
+        "filename": "nassh/js/nassh_stream_relay_websockify.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-13T14:10:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0ce2091f_dc4dc326",
       "range": {
         "startLine": 76,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "684a129d_62e595a8",
+        "filename": "nassh/js/nassh_stream_relay_websockify.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-13T14:10:01Z",
+      "side": 1,
+      "message": "i\u0027ve gone back \u0026 forth on this a bit.  i think i prefer the explicit 0 as it\u0027s easier to see at a glance and makes the intention clear.  looking at the tree atm, looks like we usually specify an explicit 0.",
+      "parentUuid": "c77f29f6_eb93b253",
+      "range": {
+        "startLine": 116,
+        "startChar": 41,
+        "endLine": 116,
+        "endChar": 44
+      },
+      "revId": "82e7bc3827ff3713a8d7b010fc28fffd3885e4f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd6bade5_03b664e9",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-04-13T08:06:48Z",
       "side": 1,
       "message": "the close event has data like code and reason. You might want to also log that.",
+      "range": {
+        "startLine": 124,
+        "startChar": 17,
+        "endLine": 124,
+        "endChar": 18
+      },
+      "revId": "82e7bc3827ff3713a8d7b010fc28fffd3885e4f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7906281_6836363b",
+        "filename": "nassh/js/nassh_stream_relay_websockify.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-13T14:10:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dd6bade5_03b664e9",
       "range": {
         "startLine": 124,
         "startChar": 17,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27780599_6c1469cf",
+        "filename": "nassh/js/nassh_stream_relay_websockify.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-13T14:10:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "228d2f32_f6c0996d",
+      "range": {
+        "startLine": 133,
+        "startChar": 17,
+        "endLine": 133,
+        "endChar": 18
+      },
+      "revId": "82e7bc3827ff3713a8d7b010fc28fffd3885e4f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1380bb4a_3c5d074c",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-04-13T08:06:48Z",
       "side": 1,
       "message": "Do we actually use base64? This seems odd since we are aready using arraybuffer, which supports binary data.",
+      "range": {
+        "startLine": 149,
+        "startChar": 32,
+        "endLine": 149,
+        "endChar": 56
+      },
+      "revId": "82e7bc3827ff3713a8d7b010fc28fffd3885e4f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b37c6b1_1f0b0090",
+        "filename": "nassh/js/nassh_stream_relay_websockify.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-13T14:10:01Z",
+      "side": 1,
+      "message": "ah, copy \u0026 paste error, thanks",
+      "parentUuid": "1380bb4a_3c5d074c",
       "range": {
         "startLine": 149,
         "startChar": 32,
