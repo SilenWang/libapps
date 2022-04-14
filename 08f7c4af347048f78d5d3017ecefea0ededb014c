@@ -34,6 +34,24 @@
       "parentUuid": "972ac5ce_48b6e314",
       "revId": "08f7c4af347048f78d5d3017ecefea0ededb014c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b0d9cda_7c628f96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 51
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-14T09:28:41Z",
+      "side": 1,
+      "message": "I will take a look next week. We just branch for M-102. I will see if I can merge the fix into m-102. If enabling chrome.permissions is too hard, I probably will just disable it if chrome.permissions does not exist.",
+      "parentUuid": "e83ed1c7_eeac47ad",
+      "revId": "08f7c4af347048f78d5d3017ecefea0ededb014c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
