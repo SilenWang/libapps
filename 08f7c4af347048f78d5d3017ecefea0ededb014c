@@ -52,6 +52,24 @@
       "parentUuid": "e83ed1c7_eeac47ad",
       "revId": "08f7c4af347048f78d5d3017ecefea0ededb014c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8261c302_36a63efd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 51
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-14T18:27:14Z",
+      "side": 1,
+      "message": "if we need a quick fix, should be fine to do a `if (chrome.permissions)` type check.  this new code is not critical.",
+      "parentUuid": "2b0d9cda_7c628f96",
+      "revId": "08f7c4af347048f78d5d3017ecefea0ededb014c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
