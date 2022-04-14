@@ -16,6 +16,24 @@
       "message": "Jason, I just noticed that this has broken TerminalSSH when using SUP (cloudtops) since we don\u0027t have chrome.permissions.\n\nEveryone, please try and be mindful of whether changes might break TerminalSSH.\n\nThe temp fix is to not use \u0027--config\u003dgoogle\u0027, but to use \u0027--proxy-host\u003dsup-ssh-relay.corp.google.com --proxy-mode\u003dcorp-relay-v4@google.com --relay-method\u003ddirect --relay-protocol\u003dv2 --ssh-agent\u003dgnubby --use-ssl\u0027\n\nJason, could you check if we can add chrome.permissions API for TerminalSSH, or what other way we can fix this.",
       "revId": "08f7c4af347048f78d5d3017ecefea0ededb014c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e83ed1c7_eeac47ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 51
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-14T03:16:44Z",
+      "side": 1,
+      "message": "sounds like a good reason to move to https://crbug.com/1150941\n\nor to add more test coverage to Terminal to catch things in kokoro",
+      "parentUuid": "972ac5ce_48b6e314",
+      "revId": "08f7c4af347048f78d5d3017ecefea0ededb014c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
