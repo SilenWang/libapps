@@ -15,8 +15,8 @@
   "scripts": {
     "start": "http-server -a localhost -c-1 --cors ."
   },
-  "devDependencies": {},
   "dependencies": {
+    "@material/mwc-icon-button": "^0.25.3",
     "@polymer/polymer": "^3.3",
     "@purtuga/esm-webpack-plugin": "~1",
     "@rollup/plugin-image": "~2",
