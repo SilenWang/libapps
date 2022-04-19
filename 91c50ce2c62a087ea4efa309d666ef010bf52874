@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "873f5544_2a54b0b3",
+        "filename": "nassh/package.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-04-19T07:53:42Z",
+      "side": 1,
+      "message": "Should this be \".\" for wassh/test.js to work? Otherwise, e.g. plugin/ dir can\u0027t be found.",
+      "range": {
+        "startLine": 28,
+        "startChar": 51,
+        "endLine": 28,
+        "endChar": 53
+      },
+      "revId": "91c50ce2c62a087ea4efa309d666ef010bf52874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
