@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1b1116c_eeb6bd61",
+        "filename": "wassh/test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-04-19T07:45:59Z",
+      "side": 1,
+      "message": "I get \"Process is not defined.\" Should this be WasshProcess.Foreground?",
+      "range": {
+        "startLine": 85,
+        "startChar": 15,
+        "endLine": 85,
+        "endChar": 22
+      },
+      "revId": "29532914831e5cbc624f78cccf8c6666e8917988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
