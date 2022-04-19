@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70bee519_a917f4fd",
+        "filename": "wasi-js-bindings/js/process.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-04-19T08:21:24Z",
+      "side": 1,
+      "message": "Should this be 134, like the exit code from SIGABRT / calling abort()?",
+      "range": {
+        "startLine": 163,
+        "startChar": 27,
+        "endLine": 163,
+        "endChar": 28
+      },
+      "revId": "748ac1b537f8aa90e772025c9ae4f4723d110218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
