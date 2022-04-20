@@ -1085,10 +1085,10 @@ CommandInstance.prototype.connectTo = async function(params, finalize) {
              options['--proxy-mode'] == 'corp-relay-v4@google.com') {
     if (options['--proxy-mode'] == 'corp-relay@google.com') {
       this.relay_ = new RelayCorp(this.io, options, this.terminalLocation,
-                                  this.storage);
+                                  this.storage, this.localPrefs_);
     } else {
       this.relay_ = new RelayCorpv4(this.io, options, this.terminalLocation,
-                                    this.storage);
+                                    this.storage, this.localPrefs_);
     }
 
     this.io.println(nassh.msg(
