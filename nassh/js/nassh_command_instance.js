@@ -1088,7 +1088,7 @@ CommandInstance.prototype.connectTo = async function(params, finalize) {
                                   this.storage);
     } else {
       this.relay_ = new RelayCorpv4(this.io, options, this.terminalLocation,
-                                    this.storage);
+                                    this.storage, this.localPrefs_);
     }
 
     this.io.println(nassh.msg(

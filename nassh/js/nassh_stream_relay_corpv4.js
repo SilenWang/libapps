@@ -228,7 +228,6 @@ RelayCorpv4WsStream.prototype.asyncOpen = async function(settings, onComplete) {
       const hasPermissions = await this.googMetricsReporter_.checkPermissions();
       if (!hasPermissions) {
         await this.googMetricsReporter_.requestPermissions();
-      }
       await this.googMetricsReporter_.initClientMetadata();
     } catch (e) {
       console.error('Error configuring GoogMetricsReporter', e);

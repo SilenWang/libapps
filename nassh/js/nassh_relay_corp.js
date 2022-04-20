@@ -16,7 +16,7 @@ import {RelayCorpWsStream,
  */
 export class Corp extends Relay {
   /** @inheritDoc */
-  constructor(io, options, location, storage) {
+  constructor(io, options, location, storage, localPrefs) {
     super(io, options, location, storage);
     this.useSecure = options['--use-ssl'];
     this.useWebsocket = !options['--use-xhr'];
@@ -26,6 +26,7 @@ export class Corp extends Relay {
     this.relayMethod = options['--relay-method'];
     this.relayServer = null;
     this.relayServerSocket = null;
+    this.localPrefs = localPrefs;
   }
 
   /**
@@ -166,6 +167,7 @@ export class Corp extends Relay {
       host: host,
       port: port,
       resume: this.resumeConnection,
+      localPrefs: this.localPrefs,
     };
     return streams.openStream(this.getStreamClass(), fd, options, onOpen);
   }

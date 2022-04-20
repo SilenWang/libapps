@@ -77,7 +77,7 @@ export class GoogMetricsReporter {
    * @param {!hterm.Terminal.IO} io Interface to display prompts to users.
    * @param {string} hostname Name of remote host.
    */
-  constructor(io, hostname) {
+  constructor(io, hostname, localPrefs) {
     /**
      * Contains metadata to attach to each report sent via go/monapi.
      *
@@ -99,6 +99,8 @@ export class GoogMetricsReporter {
      * @type {string}
      */
     this.hostname = hostname;
+
+    this.localPrefs = localPrefs;
   }
 
   /**
@@ -121,11 +123,17 @@ export class GoogMetricsReporter {
   }
 
   /**
-   * Gets permissions to access API endpoints.
+   * Gets permissions to access API endpoints if they do not exist and the 
+   * user has not opted out.
    *
-   * @return {!Promise<void>}
+   * @return {!Promise<boolean>} True when permissions are granted.
    */
   async requestPermissions() {
+    if ((this.localPrefs.get('goog-metrics-reporter-permission') === false)
+        || await this.checkPermissions()) {
+      return;
+    }
+
     // Construct prompt.
     const io = this.io.push();
 
@@ -162,16 +170,20 @@ export class GoogMetricsReporter {
           origins: [CLOUDTOP_API_ORIGIN, UBERPROXY_DEBUG_ORIGIN],
         };
         if (window?.chrome?.permissions !== undefined) {
-          chrome.permissions.request(permissions, resolve);
+          chrome.permissions.request(permissions, (granted) => {
+            this.localPrefs.set('goog-metrics-reporter-permission', granted);
+            resolve(granted);
+          });
         } else {
           resolve(false);
         }
       });
 
       noButton.addEventListener('click', () => {
+        this.localPrefs.set('goog-metrics-reporter-permission', false);
         io.hideOverlay();
         io.pop();
-        resolve();
+        resolve(false);
       });
     });
   }
