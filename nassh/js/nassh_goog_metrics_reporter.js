@@ -99,6 +99,9 @@ export class GoogMetricsReporter {
      * @type {string}
      */
     this.hostname = hostname;
+
+    this.localPrefs = new nassh.LocalPreferenceManager();
+    this.localPrefs.readStorage();
   }
 
   /**
@@ -126,6 +129,10 @@ export class GoogMetricsReporter {
    * @return {!Promise<void>}
    */
   async requestPermissions() {
+    if (this.localPrefs.get('goog-metrics-reporter-permission') === false) {
+      return;
+    }
+
     // Construct prompt.
     const io = this.io.push();
 
@@ -162,13 +169,17 @@ export class GoogMetricsReporter {
           origins: [CLOUDTOP_API_ORIGIN, UBERPROXY_DEBUG_ORIGIN],
         };
         if (window?.chrome?.permissions !== undefined) {
-          chrome.permissions.request(permissions, resolve);
+          chrome.permissions.request(permissions, (granted) => {
+            this.localPrefs.set('goog-metrics-reporter-permission', granted);
+            resolve();
+          });
         } else {
-          resolve(false);
+          resolve();
         }
       });
 
       noButton.addEventListener('click', () => {
+        this.localPrefs.set('goog-metrics-reporter-permission', false);
         io.hideOverlay();
         io.pop();
         resolve();
