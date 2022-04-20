@@ -22,6 +22,30 @@
       },
       "revId": "91c50ce2c62a087ea4efa309d666ef010bf52874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5c14554_a59deffa",
+        "filename": "nassh/package.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-20T16:56:00Z",
+      "side": 1,
+      "message": "my intention for `npm start` originally was to make it easy to run the tests against a persistent webserver, and that currently requires `..`.\n\ni think if you want to test wassh from nassh, you need to do it via unpacked extension rather than via web server launched from here.",
+      "parentUuid": "873f5544_2a54b0b3",
+      "range": {
+        "startLine": 28,
+        "startChar": 51,
+        "endLine": 28,
+        "endChar": 53
+      },
+      "revId": "91c50ce2c62a087ea4efa309d666ef010bf52874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
