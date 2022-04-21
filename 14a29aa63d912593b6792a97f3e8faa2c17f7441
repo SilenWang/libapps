@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8989e2db_d85cbc26",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-21T18:58:49Z",
+      "side": 1,
+      "message": "this should only be instantiated once.  it\u0027ll be available in the command instance object.  you\u0027ll need to pass it down.",
+      "revId": "14a29aa63d912593b6792a97f3e8faa2c17f7441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffab2cfb_c03cc907",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-21T18:58:49Z",
+      "side": 1,
+      "message": "this is inappropriate for a constructor -- it has side-effects and is asynchronous",
+      "revId": "14a29aa63d912593b6792a97f3e8faa2c17f7441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
