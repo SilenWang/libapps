@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8213138f_b2a375c4",
+        "filename": "nassh/html/nassh.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-04-21T08:18:01Z",
+      "side": 0,
+      "message": "Please also remove this from terminal/html/terminal_ssh.html",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 63
+      },
+      "revId": "5ef97995ad19bb53bfe2daa78ad5d54a9f19442e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
