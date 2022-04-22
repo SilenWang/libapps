@@ -34,6 +34,24 @@
       "parentUuid": "73566d04_75e5f946",
       "revId": "4db2fafb62b44440422d76855d86a85fbdcab839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4f509d3_f045f021",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-22T18:24:01Z",
+      "side": 0,
+      "message": "yeah, i think this is a bug in closure compiler and/or eslint.  we want every param to be documented ... this func was inheriting the docs from the parent, but you added a new param here that wasn\u0027t documented.  the tooling should have complained about that.\n\nmoving the storage to the base class i think is better anyways to keep the relay implementations consistent.  if we add more, might be worth switching to a single argument of keywords, but i\u0027m fine with this as-is for now since i assume you don\u0027t want to respin it again ;).",
+      "parentUuid": "683b27a7_5d2ee320",
+      "revId": "4db2fafb62b44440422d76855d86a85fbdcab839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
