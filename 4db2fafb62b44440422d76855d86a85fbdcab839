@@ -16,6 +16,24 @@
       "message": "this implies the base Relay class is updated to include localPrefs, but that\u0027s not the case here.  i think you want to hoist the logic up to there.",
       "revId": "4db2fafb62b44440422d76855d86a85fbdcab839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "683b27a7_5d2ee320",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-04-22T16:00:35Z",
+      "side": 0,
+      "message": "Done.\n\nThis specifically because of the jsdoc? i thought the opposite because i passed localPrefs in Corp\u0027s constructor, not super().",
+      "parentUuid": "73566d04_75e5f946",
+      "revId": "4db2fafb62b44440422d76855d86a85fbdcab839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
