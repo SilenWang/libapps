@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73566d04_75e5f946",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-22T01:43:00Z",
+      "side": 0,
+      "message": "this implies the base Relay class is updated to include localPrefs, but that\u0027s not the case here.  i think you want to hoist the logic up to there.",
+      "revId": "4db2fafb62b44440422d76855d86a85fbdcab839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

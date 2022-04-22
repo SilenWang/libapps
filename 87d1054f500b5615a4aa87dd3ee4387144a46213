@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0075e75_b55dac1e",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-22T01:43:00Z",
+      "side": 1,
+      "message": "please add a description",
+      "revId": "87d1054f500b5615a4aa87dd3ee4387144a46213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
