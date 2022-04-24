@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24e5b02e_dbcb2d53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-24T07:11:53Z",
+      "side": 1,
+      "message": "new approach: only rework the hterm API in this CL to make it an option and keep hterm.defaultStorage as a fallback.  this way i can migrate modules in follow ups and it\u0027ll be easier to test/reason about.  ptal.",
+      "revId": "424368c281810fecc3ff356ee26345cbd0824583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
