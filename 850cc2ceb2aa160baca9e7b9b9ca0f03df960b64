@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9aa52d2_8aa5d302",
+        "filename": "terminal/js/terminal_ssh_dialog.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-24T06:49:52Z",
+      "side": 1,
+      "message": "nassh already has utility functions for parsing URIs.  you should be reusing existing code that\u0027s been well tested for years rather than inventing your own from scratch.",
+      "revId": "850cc2ceb2aa160baca9e7b9b9ca0f03df960b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
