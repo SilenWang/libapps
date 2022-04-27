@@ -34,6 +34,24 @@
       "parentUuid": "b8f01a9f_a033a15f",
       "revId": "930aa83c7974c5472a06d09245e515804d1f7593",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35ada6e4_b690f100",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-27T03:49:26Z",
+      "side": 1,
+      "message": "\u003e I need to be able to control the fill (color) of these svgs.  So loading them as static svg via CSS would not work.\n\ni think svg\u0027s \u003cuse\u003e would work, but Chrome seems to not handle CORS well here.  i didn\u0027t test within chrome-untrusted:// context to see if it\u0027s any different, but i\u0027d suspect not.\n\ni think it would be possible if the svg had an external css reference, and then JS at runtime would stuff the css var into the svg document, but that\u0027s a pita and prob not worth the hassle.\n\n\u003e It would probably work to serialize them to JS as part of the build process, but then lit would probably need to declare them as unsafe html which is not ideal.\n\ni don\u0027t understand this.  it would be exactly the same as what you have now.  look at how hterm implements find bar and other svg elements.  it takes external svg files and creates JS string variables with their content ... which is what you\u0027ve done here by hand.",
+      "parentUuid": "969c4953_17c336e4",
+      "revId": "930aa83c7974c5472a06d09245e515804d1f7593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
