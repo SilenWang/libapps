@@ -52,6 +52,24 @@
       "parentUuid": "969c4953_17c336e4",
       "revId": "930aa83c7974c5472a06d09245e515804d1f7593",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50901777_8d7987df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-27T05:24:18Z",
+      "side": 1,
+      "message": "\u003e \u003e It would probably work to serialize them to JS as part of the build process, but then lit would probably need to declare them as unsafe html which is not ideal.\n\u003e \n\u003e i don\u0027t understand this.  it would be exactly the same as what you have now.  look at how hterm implements find bar and other svg elements.  it takes external svg files and creates JS string variables with their content ... which is what you\u0027ve done here by hand.\n\n\nLit\u0027s html tagged template only parses the literal part as HTML, so:\n\n```\n// This will work.\nconst svg \u003d html`\u003csvg\u003e\u003c/svg\u003e`.\n// These will not.\nconst svg_content \u003d \u0027\u003csvg\u003e\u003c/svg\u003e`.\nconst svg2 \u003d html`${svg_content}`;\nconst svg3 \u003d html`${lib.resource.getData(\u0027...\u0027)}`;\n```\n\nI guess we could just use `unsafeHtml`, but IMO what we did here make sense since with lit we are already writing html in js files.",
+      "parentUuid": "35ada6e4_b690f100",
+      "revId": "930aa83c7974c5472a06d09245e515804d1f7593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
