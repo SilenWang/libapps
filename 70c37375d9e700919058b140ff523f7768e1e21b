@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e3be45_e0d2466c",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-27T00:36:26Z",
+      "side": 1,
+      "message": "remove the new line?",
+      "range": {
+        "startLine": 8,
+        "startChar": 23,
+        "endLine": 9,
+        "endChar": 4
+      },
+      "revId": "70c37375d9e700919058b140ff523f7768e1e21b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
