@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f01a9f_a033a15f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-04-27T01:06:00Z",
+      "side": 1,
+      "message": "these are just svg files.  why not store them as svg and serialize to js ?  or keep them as svg files and ship them as is ?  we ship other images already.",
+      "revId": "930aa83c7974c5472a06d09245e515804d1f7593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
