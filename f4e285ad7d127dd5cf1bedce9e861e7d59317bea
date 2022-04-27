@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfebd2eb_46064519",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-27T07:43:07Z",
+      "side": 1,
+      "message": "@vapier: I ran `nassh/bin/mkdist` and didn\u0027t see any error. I think this is good enough to prove that we don\u0027t need them?",
+      "range": {
+        "startLine": 13,
+        "startChar": 7,
+        "endLine": 13,
+        "endChar": 49
+      },
+      "revId": "f4e285ad7d127dd5cf1bedce9e861e7d59317bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
