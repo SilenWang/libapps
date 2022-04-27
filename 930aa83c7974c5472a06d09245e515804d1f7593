@@ -16,6 +16,24 @@
       "message": "these are just svg files.  why not store them as svg and serialize to js ?  or keep them as svg files and ship them as is ?  we ship other images already.",
       "revId": "930aa83c7974c5472a06d09245e515804d1f7593",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "969c4953_17c336e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-04-27T01:13:29Z",
+      "side": 1,
+      "message": "I need to be able to control the fill (color) of these svgs.  So loading them as static svg via CSS would not work.  It would probably work to serialize them to JS as part of the build process, but then lit would probably need to declare them as unsafe html which is not ideal.  I figure it works well to declare them as TemplateResult objects.",
+      "parentUuid": "b8f01a9f_a033a15f",
+      "revId": "930aa83c7974c5472a06d09245e515804d1f7593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
