@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aef9384c_8b81d8c1",
+        "filename": "terminal/js/terminal_icons.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-04-28T08:12:18Z",
+      "side": 1,
+      "message": "keep sorted by name.  This would be first.",
+      "revId": "4610d007b0f1f110fb26663230214ad5ce39917d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
