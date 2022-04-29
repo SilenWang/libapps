@@ -11,7 +11,8 @@ import {getTerminalInfoTracker, setUpTitleHandler} from './terminal_info.js';
 
 getTerminalInfoTracker().then((tracker) => {
   if (tracker.launchInfo.ssh?.needRedirect) {
-    window.location.pathname = '/html/terminal_ssh.html';
+    const url = '/html/terminal_ssh.html' + tracker.launchInfo.ssh.hash;
+    window.location.replace(new URL(url, new URL(window.location.href)));
     return;
   }
   // This must be called before we initialize the terminal to ensure capturing
