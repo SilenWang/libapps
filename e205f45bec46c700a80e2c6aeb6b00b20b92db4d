@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98a1a7fd_5fefa84c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-29T00:37:44Z",
+      "side": 1,
+      "message": "lgtm (with a suggestion)",
+      "revId": "e205f45bec46c700a80e2c6aeb6b00b20b92db4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5b260cc_77326b59",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-29T00:37:44Z",
+      "side": 1,
+      "message": "I think an alternative is just not to use \u003cul\u003e at all. Each row can be a \u003cdiv\u003e (or other element), and this reduce one level of nesting. I am not sure why we use \u003cul\u003e in the settings page in the first place.",
+      "range": {
+        "startLine": 251,
+        "startChar": 11,
+        "endLine": 251,
+        "endChar": 13
+      },
+      "revId": "e205f45bec46c700a80e2c6aeb6b00b20b92db4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
