@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ace11d33_25613e41",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-29T05:28:33Z",
+      "side": 1,
+      "message": "hmm, so in this scope, we have `this.storage`, `argv.terminalStorage`, and then this new `argv.storage`. The first two mean \"session storage\", and the last one means \"preference storage\".\n\nAlso, it seems that `argv.terminalStorage` is never used, so `this.storage` always equal to `window.sessionStorage`.\n\nTo avoid confusion, I think maybe we should do this:\n\n* add argv.storage as you have done. Maybe rename it to argv.preferenceStorage, which is clearer\n* remove `argv.terminalStorage`, or rename to `argv.sessionStorage`. I prefer removing it since it is not used, and also because we don\u0027t really have document or type checking for it.\n* rename `this.storage` to `this.sessionStorage`, or just remove it and use `window.sessionStorage`.\n\n@vapier might also have an opinion here.",
+      "range": {
+        "startLine": 97,
+        "startChar": 44,
+        "endLine": 97,
+        "endChar": 56
+      },
+      "revId": "c46577307f351c245559f04a1e18aa17203ec381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
