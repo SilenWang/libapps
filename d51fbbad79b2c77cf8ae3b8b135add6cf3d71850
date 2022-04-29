@@ -22,6 +22,30 @@
       },
       "revId": "d51fbbad79b2c77cf8ae3b8b135add6cf3d71850",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "218e9664_85dccf23",
+        "filename": "terminal/js/terminal_icons.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-29T00:16:21Z",
+      "side": 1,
+      "message": "As discussed, keeping the default height and width here can be useful, so I will leave them here.",
+      "parentUuid": "95363dd4_49949786",
+      "range": {
+        "startLine": 68,
+        "startChar": 72,
+        "endLine": 68,
+        "endChar": 118
+      },
+      "revId": "d51fbbad79b2c77cf8ae3b8b135add6cf3d71850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
