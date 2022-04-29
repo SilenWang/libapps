@@ -39,6 +39,30 @@
       },
       "revId": "e205f45bec46c700a80e2c6aeb6b00b20b92db4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3454ce02_fa66dea1",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-04-29T00:46:53Z",
+      "side": 1,
+      "message": "I like the semantic use of ul/li, but I\u0027m sure things can work either way.",
+      "parentUuid": "b5b260cc_77326b59",
+      "range": {
+        "startLine": 251,
+        "startChar": 11,
+        "endLine": 251,
+        "endChar": 13
+      },
+      "revId": "e205f45bec46c700a80e2c6aeb6b00b20b92db4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
