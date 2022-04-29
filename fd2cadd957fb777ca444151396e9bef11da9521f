@@ -16,6 +16,24 @@
       "message": "sort all by name",
       "revId": "fd2cadd957fb777ca444151396e9bef11da9521f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "563be61f_5686616c",
+        "filename": "terminal/js/terminal_icons.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-04-29T00:17:33Z",
+      "side": 1,
+      "message": "going to do this in a follow up cl to avoid rebasing hassle",
+      "parentUuid": "983d0441_93580534",
+      "revId": "fd2cadd957fb777ca444151396e9bef11da9521f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
