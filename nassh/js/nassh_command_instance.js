@@ -94,7 +94,7 @@ export function CommandInstance({io, ...argv}) {
   this.profileId_ = null;
 
   // Root preference managers.
-  this.prefs_ = new nassh.PreferenceManager();
+  this.prefs_ = new nassh.PreferenceManager(argv.storage);
   this.localPrefs_ = new nassh.LocalPreferenceManager();
 
   // Prevent us from reporting an exit twice.
