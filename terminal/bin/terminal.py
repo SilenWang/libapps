@@ -6,8 +6,8 @@
 """Common terminal util code."""
 
 import logging
-import sys
 from pathlib import Path
+import sys
 
 
 BIN_DIR = Path(__file__).resolve().parent

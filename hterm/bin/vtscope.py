@@ -79,7 +79,6 @@ commands.
 
 import argparse
 import atexit
-import traceback
 import json
 import os
 import re
@@ -87,6 +86,7 @@ import readline
 import socket
 import sys
 import time
+import traceback
 
 
 HISTFILE = os.path.expanduser('~/.vtscope_history')

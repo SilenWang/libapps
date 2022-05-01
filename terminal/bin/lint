@@ -5,9 +5,9 @@
 
 """Lint our source files."""
 
+import itertools
 import os
 import sys
-from itertools import chain
 
 import terminal  # pylint: disable=wrong-import-order
 import libdot
@@ -39,8 +39,9 @@ def main(argv):
     os.chdir(terminal.DIR)
 
     externs = ['--js_module_root', terminal.JS_DIR]
-    for path in sorted(chain((terminal.DIR / 'externs').glob('*.js'),
-                             (terminal.NASSH_DIR / 'externs').glob('*.js'))):
+    for path in sorted(itertools.chain(
+        (terminal.DIR / 'externs').glob('*.js'),
+        (terminal.NASSH_DIR / 'externs').glob('*.js'))):
         externs.append(f'--externs={os.path.relpath(path)}')
 
     closure_args = list(libdot.lint.DEFAULT_CLOSURE_ARGS) + externs + [
