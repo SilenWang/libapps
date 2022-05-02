@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8ee58eb_8a3555f8",
+        "filename": "terminal/js/terminal_info.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-05-02T01:39:09Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to check the parent launch info here? The parent ssh hash will just equals to `url.hash` if the user clicks the new tab button on a ssh page. And if for some reason they don\u0027t equal, I think the url should always take precedence.\n\nNote that we normally only care about the parent launch info if we are at the default url without any search param (see the comment at line 223), so my suggestion is more in line with what we are already doing.",
+      "range": {
+        "startLine": 219,
+        "startChar": 17,
+        "endLine": 219,
+        "endChar": 48
+      },
+      "revId": "d7fb4f4d403d89ff088272c2b4198e3e7f890d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "461f09dc_f13b9059",
+        "filename": "terminal/js/terminal_info.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-05-02T01:39:09Z",
+      "side": 1,
+      "message": "space",
+      "range": {
+        "startLine": 227,
+        "startChar": 44,
+        "endLine": 227,
+        "endChar": 45
+      },
+      "revId": "d7fb4f4d403d89ff088272c2b4198e3e7f890d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3a1d5e4_da960cef",
+        "filename": "terminal/js/terminal_main.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-05-02T01:39:09Z",
+      "side": 1,
+      "message": "probably better to use window.location.replace() as we discussed",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 57
+      },
+      "revId": "d7fb4f4d403d89ff088272c2b4198e3e7f890d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
