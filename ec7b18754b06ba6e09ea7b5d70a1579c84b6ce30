@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83880403_478e3985",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-05-02T17:47:57Z",
+      "side": 1,
+      "message": "\"internal\" means different things to different people.  prob should use \"Google Employees only\" instead.",
+      "revId": "ec7b18754b06ba6e09ea7b5d70a1579c84b6ce30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
