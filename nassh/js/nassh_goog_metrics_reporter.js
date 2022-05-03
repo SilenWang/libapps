@@ -103,6 +103,8 @@ export class GoogMetricsReporter {
     this.hostname = hostname;
 
     this.localPrefs = localPrefs;
+    this.localPrefs.set('goog-metrics-reporter-permission', null);
+
   }
 
   /**
@@ -143,6 +145,7 @@ export class GoogMetricsReporter {
     const io = this.io.push();
 
     const container = document.createElement('div');
+    container.id = 'container';
     const prompt = document.createElement('p');
     prompt.style.fontWeight = 'bold';
     prompt.style.textAlign = 'center';
@@ -150,11 +153,15 @@ export class GoogMetricsReporter {
     container.appendChild(prompt);
 
     const yesButton = document.createElement('button');
+    yesButton.id = 'yesButton';
+    yesButton.tabIndex = 0;
     yesButton.style.marginRight = '10px';
     yesButton.textContent = 'Yes';
 
     const noButton = document.createElement('button');
+    noButton.id = 'noButton';
     noButton.style.marginLeft = '10px';
+    noButton.tabIndex = 0;
     noButton.textContent = 'No';
 
     const buttonContainer = document.createElement('div');
@@ -166,7 +173,43 @@ export class GoogMetricsReporter {
 
     // Request permissions.
     io.showOverlay(container, null);
+    yesButton.focus();  
+   
     return new Promise((resolve) => {
+      const iframe = document.getElementsByTagName('iframe')[0].contentDocument;
+
+      io.onVTKeystroke = (string) => {
+        const ch = string.toLowerCase();
+        switch (ch) {
+          case '\t':
+            if (iframe.activeElement.id === 'yesButton') {
+              noButton.focus();
+            } else {
+              yesButton.focus();
+            }
+
+        }
+      };
+
+      yesButton.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          io.hideOverlay();
+          io.pop();
+          const permissions = {
+            permissions: [],
+            origins: [CLOUDTOP_API_ORIGIN, UBERPROXY_DEBUG_ORIGIN],
+          };
+          if (window?.chrome?.permissions !== undefined) {
+            chrome.permissions.request(permissions, (granted) => {
+              this.localPrefs.set('goog-metrics-reporter-permission', granted);
+              resolve();
+            });
+          } else {
+            resolve();
+          }
+        }
+      });
+
       yesButton.addEventListener('click', () => {
         io.hideOverlay();
         io.pop();
@@ -180,6 +223,16 @@ export class GoogMetricsReporter {
             resolve();
           });
         } else {
+          resolve();
+        }
+      });
+
+      noButton.addEventListener('keydown', (e) => {
+        console.log("NOBUTTION");
+        if (e.key === 'Enter') {
+          this.localPrefs.set('goog-metrics-reporter-permission', false);
+          io.hideOverlay();
+          io.pop();
           resolve();
         }
       });

@@ -1757,7 +1757,7 @@ CommandInstance.prototype.secureInput_ = function(
     } else if (e.key === 'Escape') {
       cleanup('');
     }
-  }, true);
+  }, true); //
 };
 
 /**

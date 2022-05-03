@@ -975,6 +975,7 @@ ConnectDialog.prototype.onImportFiles_ = function(e) {
  * @return {boolean} Whether to keep processing the event.
  */
 ConnectDialog.prototype.onDocumentKeyDown_ = function(e) {
+  console.log("KEYDOWN");
   const key = String.fromCharCode(e.keyCode);
   const lowerKey = key.toLowerCase();
   let cancel = false;
