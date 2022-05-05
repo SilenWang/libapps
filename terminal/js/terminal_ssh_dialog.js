@@ -271,8 +271,9 @@ export class TerminalSSHDialog extends LitElement {
           <div id="identity-container">
             <terminal-dropdown
                 ${ref(this.identityDropdownRef_)}
+                ariaLabel="${msg('IDENTITY_LABEL')}"
                 id="identity-dropdown"
-                    @delete-item=${this.onDeleteIdentity_}
+                @delete-item=${this.onDeleteIdentity_}
                 .options="${this.identities_}">
             </terminal-dropdown>
             <terminal-button @click=${this.onImportButtonClick_}>
