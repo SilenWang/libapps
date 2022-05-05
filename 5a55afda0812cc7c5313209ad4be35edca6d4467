@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df271b69_0c90303e",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-05-05T06:00:36Z",
+      "side": 0,
+      "message": "this does not work with the new way --- clicking the link will redirect the home page after opening the settings. So I change it to a button.",
+      "range": {
+        "startLine": 326,
+        "startChar": 15,
+        "endLine": 326,
+        "endChar": 47
+      },
+      "revId": "5a55afda0812cc7c5313209ad4be35edca6d4467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
