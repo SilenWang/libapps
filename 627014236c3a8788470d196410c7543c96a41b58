@@ -16,6 +16,80 @@
       "message": "I\u0027m going to test this now, but I think this will make it tricky for me to run terminal_home.html in a regular browser.  I will have to run terminal.html#home, and it pulls in all the nassh js files as modules.  So I need to symlink all of them into terminal/js.\n\nIt would be nice to have a solution for this.",
       "revId": "627014236c3a8788470d196410c7543c96a41b58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8567ca22_4ac132bd",
+        "filename": "terminal/js/terminal_home_main.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-05T08:56:36Z",
+      "side": 1,
+      "message": "Can we use a relative path:\n\n  ./terminal.html#home",
+      "range": {
+        "startLine": 10,
+        "startChar": 13,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "627014236c3a8788470d196410c7543c96a41b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9edb79f_5906efe2",
+        "filename": "terminal/js/terminal_info.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-05T08:56:36Z",
+      "side": 1,
+      "message": "Could we add the following to make this work in a browser:\n\n  const channel \u003d new BroadcastChannel(\u0027terminalInfoTracker\u0027);\n  if (!chrome.tabs) {\n    return resolve(new TerminalInfoTracker(\n        {tabId: 0, channel, launchInfo: {home: {}}}));\n  }",
+      "revId": "627014236c3a8788470d196410c7543c96a41b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fefebdbb_a430b5ec",
+        "filename": "terminal/js/terminal_info.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-05T08:56:36Z",
+      "side": 1,
+      "message": "mistake?",
+      "revId": "627014236c3a8788470d196410c7543c96a41b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e61b9b7a_e24f2589",
+        "filename": "terminal/js/terminal_main.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-05T08:56:36Z",
+      "side": 1,
+      "message": "Update to not crash in a browser without chrome.tabs:\n  chrome.tabs?.update(...)",
+      "revId": "627014236c3a8788470d196410c7543c96a41b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
