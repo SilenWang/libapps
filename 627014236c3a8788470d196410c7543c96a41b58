@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9587284d_5ee30916",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-05T06:14:52Z",
+      "side": 1,
+      "message": "I\u0027m going to test this now, but I think this will make it tricky for me to run terminal_home.html in a regular browser.  I will have to run terminal.html#home, and it pulls in all the nassh js files as modules.  So I need to symlink all of them into terminal/js.\n\nIt would be nice to have a solution for this.",
+      "revId": "627014236c3a8788470d196410c7543c96a41b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
