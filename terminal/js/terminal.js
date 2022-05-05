@@ -2,10 +2,15 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import {CommandInstance} from './nassh_command_instance.js';
+/**
+ * @fileoverview
+ * @suppress {moduleLoad}
+ */
+
 import {composeTmuxUrl, definePrefs, getTmuxIntegrationEnabled,
   loadPowerlineWebFonts, loadWebFont, normalizeCSSFontFamily,
   watchBackgroundColor} from './terminal_common.js';
+import {terminalImport} from './terminal_import.js';
 import {LaunchInfo, getTerminalInfoTracker} from './terminal_info.js';
 import {ClientWindow as TmuxClientWindow, TmuxControllerDriver}
     from './terminal_tmux.js';
@@ -404,7 +409,9 @@ terminal.watchBackgroundImage = function(term) {
  * @param {!hterm.Terminal} term
  * @param {?TmuxControllerDriver} tmuxControllerDriver
  */
-function runNassh(term, tmuxControllerDriver) {
+async function runNassh(term, tmuxControllerDriver) {
+  const {CommandInstance} = await terminalImport('./nassh_command_instance.js');
+
   let environment = term.getPrefs().get('environment');
   if (typeof environment !== 'object' || environment === null) {
     environment = {};
