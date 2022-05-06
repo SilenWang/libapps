@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf7a51f7_b9737cec",
+        "filename": "nassh/js/nassh_goog_metrics_reporter.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-05-06T15:32:32Z",
+      "side": 1,
+      "message": "we really don\u0027t want iframes\n\nwe should still be able to support keeping the content in an html file for ease of testing \u0026 development.  look at hterm/concat/hterm_resources.concat as an example with the find bar logic.",
+      "revId": "03685ff87e39eb3f1892fa98ef1378fa8cebcb53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
