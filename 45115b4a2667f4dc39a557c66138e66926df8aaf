@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d7ab1aec_bc029327",
+        "filename": "terminal/js/terminal_import.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-06T03:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0deee7c8_470968da",
+      "range": {
+        "startLine": 6,
+        "startChar": 6,
+        "endLine": 6,
+        "endChar": 22
+      },
+      "revId": "45115b4a2667f4dc39a557c66138e66926df8aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2734090f_f731be03",
         "filename": "terminal/js/terminal_tests.js",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-06T02:07:39Z",
       "side": 1,
       "message": "So before this fix, it appears that `terminal/bin/load_tests` just didn\u0027t run the tests in this file, and it also didn\u0027t trigger an error, which is why kokoro had been fine with this. Do you know why?",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "45115b4a2667f4dc39a557c66138e66926df8aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1261949c_0a6dd422",
+        "filename": "terminal/js/terminal_tests.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-06T03:00:09Z",
+      "side": 1,
+      "message": "Yes, this file failed to load all imports, so it just failed to load.\n\nI think the fix is to put all tests as imports inside a module and then we either ensure they all work or none work.  I\u0027m planning to send an update.",
+      "parentUuid": "2734090f_f731be03",
       "range": {
         "startLine": 13,
         "startChar": 10,
