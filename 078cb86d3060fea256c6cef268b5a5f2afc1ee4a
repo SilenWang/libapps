@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "089c98ee_04e3ec5a",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-05-06T06:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b23d5cc_de995ea1",
+      "range": {
+        "startLine": 2016,
+        "startChar": 2,
+        "endLine": 2016,
+        "endChar": 31
+      },
+      "revId": "078cb86d3060fea256c6cef268b5a5f2afc1ee4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5e84684f_ff26d2fb",
         "filename": "terminal/js/terminal_textfield.js",
         "patchSetId": 1
