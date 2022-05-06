@@ -173,6 +173,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "938350c6_04bd614b",
+        "filename": "terminal/js/terminal_info.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-05-06T07:13:09Z",
+      "side": 1,
+      "message": "This seems to work\n\n```\nwindow.chrome \u003d {\n  tabs: {\n    update: () \u003d\u003e {},\n    getCurrent: (f) \u003d\u003e f({id: 0, openerTabId: 1}),\n  },\n  windows: {\n    get: (id, opt, f) \u003d\u003e {\n      if (f) {\n        f({});\n      }\n    }\n  },\n}\n```",
+      "parentUuid": "87a7a0cf_a525c704",
+      "revId": "627014236c3a8788470d196410c7543c96a41b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fefebdbb_a430b5ec",
         "filename": "terminal/js/terminal_info.js",
         "patchSetId": 1
