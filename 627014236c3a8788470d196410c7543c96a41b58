@@ -137,6 +137,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "900ddd61_a115726c",
+        "filename": "terminal/js/terminal_info.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-05-06T05:26:15Z",
+      "side": 1,
+      "message": "I prefer not to mix testing/development logic into production logic. And for this particular one, it will still not work for terminal pages other than the home page, right? So I feel that it is not particularly useful anyway.\n\nFor your testing, is it possible for you to polyfill chrome.tabs yourself? It seems to me that you can just insert this at the top of `terminal_main.js`:\n\n```\nwindow.chrome \u003d {\n  tabs: {\n    update: () \u003d\u003e {},\n    getCurrent: (f) \u003d\u003e f({id: 0, openerTabId: 1}),\n  }\n}\n```",
+      "parentUuid": "b6e19db8_c6dffaf4",
+      "revId": "627014236c3a8788470d196410c7543c96a41b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fefebdbb_a430b5ec",
         "filename": "terminal/js/terminal_info.js",
         "patchSetId": 1
