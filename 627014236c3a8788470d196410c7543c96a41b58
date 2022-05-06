@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de0ca72d_33d153ca",
+        "filename": "terminal/js/terminal_home_main.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-05-06T01:58:21Z",
+      "side": 1,
+      "message": "Done (note that this file is going away soon)",
+      "parentUuid": "8567ca22_4ac132bd",
+      "range": {
+        "startLine": 10,
+        "startChar": 13,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "627014236c3a8788470d196410c7543c96a41b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9edb79f_5906efe2",
@@ -77,6 +101,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e127411_22f91249",
+        "filename": "terminal/js/terminal_info.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-05-06T01:58:21Z",
+      "side": 1,
+      "message": "Why would you want it to work on the brower? I think even your linux-chromeos workflow should not have a issue with this, right?\n\nI am reluctant to mix testing/development logic into production logic, especially when it does not need to be turned on explicitly. If say some bugs cause terminal to lose chrome.tabs access, I think it is better to let it just crash so that we (or tast) can catch it eariler.",
+      "parentUuid": "b9edb79f_5906efe2",
+      "revId": "627014236c3a8788470d196410c7543c96a41b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fefebdbb_a430b5ec",
         "filename": "terminal/js/terminal_info.js",
         "patchSetId": 1
@@ -88,6 +130,24 @@
       "writtenOn": "2022-05-05T08:56:36Z",
       "side": 1,
       "message": "mistake?",
+      "revId": "627014236c3a8788470d196410c7543c96a41b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bd2b98b_657dd552",
+        "filename": "terminal/js/terminal_info.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-05-06T01:58:21Z",
+      "side": 1,
+      "message": "As the logic here gets more complicated, I think it could be useful that we log this (once at the beginning). I don\u0027t really have a strong opinion about this though, so I can also remove it if you want.",
+      "parentUuid": "fefebdbb_a430b5ec",
       "revId": "627014236c3a8788470d196410c7543c96a41b58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
