@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b23d5cc_de995ea1",
+        "filename": "nassh/_locales/en/messages.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-06T05:25:54Z",
+      "side": 1,
+      "message": "optional: this is ok, but I would call it TERMINAL_HOME_SSH_CONNECTION_NAME",
+      "range": {
+        "startLine": 2016,
+        "startChar": 2,
+        "endLine": 2016,
+        "endChar": 31
+      },
+      "revId": "078cb86d3060fea256c6cef268b5a5f2afc1ee4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
