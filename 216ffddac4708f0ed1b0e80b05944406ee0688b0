@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27ad50a8_c1af6d00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-06T04:01:30Z",
+      "side": 1,
+      "message": "This change at least means any failure of any module causes all tests to fail to load.  So it still passes with 0 tests, but at least we should notice pretty quickly.\n\nIt looks like later versions of mocha \u003e\u003d 9.1.0 have a \u0027failZero\u0027 property where it should fail by default when it runs with zero tests.  I tried to use it, but I didn\u0027t get it to do anything.",
+      "revId": "216ffddac4708f0ed1b0e80b05944406ee0688b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
