@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d11e4ecd_5c77ffd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-06T05:31:57Z",
+      "side": 1,
+      "message": "I believe our libdot/bin/load_tests file launches the chrome process with file:///path/to/terminal_test.html and then it checks the return code when the process closes.\n\nI think mocha might make the process return non-zero for error, but not sure exactly how.  When I upgraded mocha which should support failZero, load_tests would run with no tests, but still seemed to return success.",
+      "parentUuid": "bb043556_712020bc",
+      "revId": "216ffddac4708f0ed1b0e80b05944406ee0688b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0595205_dd969aac",
@@ -49,6 +67,30 @@
       "writtenOn": "2022-05-06T05:18:19Z",
       "side": 1,
       "message": "optional: might be nice to put this into a js file.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 26
+      },
+      "revId": "216ffddac4708f0ed1b0e80b05944406ee0688b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b86e558_930d4c88",
+        "filename": "terminal/html/terminal_test.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-06T05:31:57Z",
+      "side": 1,
+      "message": "Yes, I also thought it could be good in a JS file, but then I don\u0027t know what to name the file, and it doesn\u0027t make much difference.",
+      "parentUuid": "e0595205_dd969aac",
       "range": {
         "startLine": 16,
         "startChar": 0,
