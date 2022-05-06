@@ -209,6 +209,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "afdd79b9_10ea1e21",
+        "filename": "terminal/js/terminal_info.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-05-06T07:47:05Z",
+      "side": 1,
+      "message": "I still don\u0027t think this is a good idea. Can we land this and you can make a follow up cl to fix it for you? I will approve the cl.",
+      "parentUuid": "1fb3b5cf_b1196622",
+      "revId": "627014236c3a8788470d196410c7543c96a41b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fefebdbb_a430b5ec",
         "filename": "terminal/js/terminal_info.js",
         "patchSetId": 1
