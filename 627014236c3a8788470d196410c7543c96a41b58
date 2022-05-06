@@ -119,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6e19db8_c6dffaf4",
+        "filename": "terminal/js/terminal_info.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-06T03:11:42Z",
+      "side": 1,
+      "message": "I use regular chrome on linux, not linux-chromeos, so I don\u0027t have chrome.tabs available.\n\nI agree there is risk that chrome.tabs API could be removed, and it might be better to crash, but I think that is very low risk, so I would prefer to be able to load and edit the page in regular chrome.",
+      "parentUuid": "7e127411_22f91249",
+      "revId": "627014236c3a8788470d196410c7543c96a41b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fefebdbb_a430b5ec",
         "filename": "terminal/js/terminal_info.js",
         "patchSetId": 1
@@ -148,6 +166,24 @@
       "side": 1,
       "message": "As the logic here gets more complicated, I think it could be useful that we log this (once at the beginning). I don\u0027t really have a strong opinion about this though, so I can also remove it if you want.",
       "parentUuid": "fefebdbb_a430b5ec",
+      "revId": "627014236c3a8788470d196410c7543c96a41b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c18533b_482a126d",
+        "filename": "terminal/js/terminal_info.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-06T03:11:42Z",
+      "side": 1,
+      "message": "that is fine if it is intentional.",
+      "parentUuid": "6bd2b98b_657dd552",
       "revId": "627014236c3a8788470d196410c7543c96a41b58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
