@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57a76336_0693febb",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-05-07T13:29:03Z",
+      "side": 1,
+      "message": "i know above we do this, but want to switch to the new `window.?chrome.?..... \u003d\u003d\u003d unefined` style ?",
+      "revId": "1df69f25dfedfd9928ef906b8a776a7b300822f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57e98ee0_411dd7e0",
+        "filename": "nassh/js/nassh_preferences_editor.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-05-07T13:29:03Z",
+      "side": 1,
+      "message": "i think this should be 4 spaces relative to the start of the previous line",
+      "revId": "1df69f25dfedfd9928ef906b8a776a7b300822f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
