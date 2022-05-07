@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1432427_80081270",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-07T11:04:10Z",
+      "side": 1,
+      "message": "lgtm, but I do sometimes like to load chrome-untrusted://terminal/html/nassh_preferences_editor.html.\n\nI see now, that in order to get it to load the terminalPrivate storage, I\u0027ll need to modify https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/nassh/js/nassh_preferences_editor.js;l\u003d21;drc\u003db40bfa741f69772599e6c9db5606752ca1e7d72b\n\nFeel free to change it now if you like, else I\u0027ll send you a CL.",
+      "revId": "0ab44c82b39555853229649f577e0ac9cf411a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
