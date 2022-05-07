@@ -59,7 +59,7 @@ nassh.setupForWebApp = function() {
       chrome.runtime.getManifest = () => {
         return /** @type {!chrome.runtime.Manifest} */ ({
           'name': 'SSH',
-          'version': '',
+          'version': navigator.appVersion.match(/Chrome\/(\S+)/)[1],
           'icons': {'192': '/images/dev/crostini-192.png'},
         });
       };
