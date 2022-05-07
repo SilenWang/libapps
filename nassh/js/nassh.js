@@ -64,6 +64,11 @@ nassh.setupForWebApp = function() {
         });
       };
     }
+    if (chrome && chrome.runtime && !chrome.runtime.sendMessage) {
+      chrome.runtime.sendMessage = (message, callback) => {
+        setTimeout(/** @type {function(!Object)} */ (callback), 0, {});
+      };
+    }
   }
 };
 
