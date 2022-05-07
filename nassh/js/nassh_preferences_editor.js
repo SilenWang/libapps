@@ -18,7 +18,9 @@ window.addEventListener('DOMContentLoaded', (event) => {
 
   function setupPreferences() {
     const manifest = chrome.runtime.getManifest();
-    const storage = new lib.Storage.Chrome(chrome.storage.sync);
+    const storage = nassh.isCrOSSystemApp() ?
+                        new lib.Storage.TerminalPrivate() :
+                        new lib.Storage.Chrome(chrome.storage.sync);
 
     // Create a local hterm instance so people can see their changes live.
     const term = new hterm.Terminal({storage});
@@ -292,6 +294,11 @@ nassh.PreferencesEditor.prototype.onRestoreClick = function(e) {
  * Update the backup link content.
  */
 nassh.PreferencesEditor.prototype.updateBackupLink = async function() {
+  // Background page is not available if running in Terminal System App.
+  if (nassh.isCrOSSystemApp()) {
+    return;
+  }
+
   const a = document.querySelector('#backup');
   if (a.href.startsWith('blob:')) {
     // Revoke any previous URLs created from these blobs.
