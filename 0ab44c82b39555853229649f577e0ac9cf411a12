@@ -16,6 +16,24 @@
       "message": "lgtm, but I do sometimes like to load chrome-untrusted://terminal/html/nassh_preferences_editor.html.\n\nI see now, that in order to get it to load the terminalPrivate storage, I\u0027ll need to modify https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/nassh/js/nassh_preferences_editor.js;l\u003d21;drc\u003db40bfa741f69772599e6c9db5606752ca1e7d72b\n\nFeel free to change it now if you like, else I\u0027ll send you a CL.",
       "revId": "0ab44c82b39555853229649f577e0ac9cf411a12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7411b458_c04d5f2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-05-07T13:25:13Z",
+      "side": 1,
+      "message": "i haven\u0027t fully settled on how storage will be handled.  this decentralization needs to happen to get to ES6 modules everywhere, and that needs to happen to unblock some of the wassh work.  might create a utility function in nassh to collapse the duplication.",
+      "parentUuid": "c1432427_80081270",
+      "revId": "0ab44c82b39555853229649f577e0ac9cf411a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
