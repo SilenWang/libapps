@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d75ad93b_7e155611",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-05-07T13:27:19Z",
+      "side": 1,
+      "message": "we have `lib.f.getChromeMilestone` that extracts the first argument.  would that suffice for reporting purposes here ?",
+      "revId": "2aca860e63f4fdd6125bcd763e3f81ecdc4f5f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
