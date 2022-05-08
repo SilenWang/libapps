@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d07f1d11_36917ab7",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-08T00:44:25Z",
+      "side": 1,
+      "message": "I think it is a bit unwieldy to do the full comparison like that:\n\n  if (window?.chrome?.runtime !\u003d\u003d undefined \u0026\u0026 \n      window.chrome.runtime.sendMessage \u003d\u003d\u003d undefined)\n      \nBut it definitely improves to do:\n\n  if (chrome?.runtime \u0026\u0026 !chrome.runtime.sendMessage)",
+      "parentUuid": "57a76336_0693febb",
+      "revId": "1df69f25dfedfd9928ef906b8a776a7b300822f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57e98ee0_411dd7e0",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-05-07T13:29:03Z",
       "side": 1,
       "message": "i think this should be 4 spaces relative to the start of the previous line",
+      "revId": "1df69f25dfedfd9928ef906b8a776a7b300822f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5642693f_58fe8f24",
+        "filename": "nassh/js/nassh_preferences_editor.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-08T00:44:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57e98ee0_411dd7e0",
       "revId": "1df69f25dfedfd9928ef906b8a776a7b300822f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
