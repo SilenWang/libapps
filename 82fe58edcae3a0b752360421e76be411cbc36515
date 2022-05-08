@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22ce923f_c32789a6",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-08T00:40:15Z",
+      "side": 1,
+      "message": "not quite in order",
+      "range": {
+        "startLine": 10,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 17
+      },
+      "revId": "82fe58edcae3a0b752360421e76be411cbc36515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7673ce8c_8de4f324",
+        "filename": "nassh/js/nassh_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-08T00:40:15Z",
+      "side": 1,
+      "message": "There is a mix of styles between this and alternative:\n\n import {base64ToBase64Url, base64UrlToBase64, localize, osc8Link,\n         sgrSequence, sgrText} from \u0027./nassh.js\u0027;\n\nI don\u0027t mind either, and I also don\u0027t mind too much to have the mix.  I just noticed the inconsistency in case you care.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 20
+      },
+      "revId": "82fe58edcae3a0b752360421e76be411cbc36515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
