@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb71a065_9bd16807",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-05-08T00:59:12Z",
+      "side": 1,
+      "message": "this would be:\n\n if (window?.chrome?.runtime?.sendMessage \u003d\u003d\u003d undefined) {",
+      "revId": "0aade91148fc4a5129d6f28edb322e623bc8b413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
