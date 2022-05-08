@@ -16,6 +16,24 @@
       "message": "this would be:\n\n if (window?.chrome?.runtime?.sendMessage \u003d\u003d\u003d undefined) {",
       "revId": "0aade91148fc4a5129d6f28edb322e623bc8b413",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4182d601_ce0c3fc7",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-08T01:28:19Z",
+      "side": 1,
+      "message": "That code wouldn\u0027t work when this is in firefox.  We need to know that\n1/ chrome.runtime exists, but\n2/ chrome.runtime.sendMessage does not exist.\n\nBut maybe since we already check nassh.isCrOSSystemApp(), then we can assume that chrome.runtime exists.  And if we do that, then we can just polyfill without checking anything since we already know what the env should be.\n\nI don\u0027t really care much here.  If you want to do another CL, that is fine with me.",
+      "parentUuid": "bb71a065_9bd16807",
+      "revId": "0aade91148fc4a5129d6f28edb322e623bc8b413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
