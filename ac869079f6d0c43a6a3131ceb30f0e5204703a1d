@@ -33,6 +33,24 @@
       "message": "It annoys me a bit that we have to do this. We discussed another solution which does not use `lib.registerInit()` in nassh_google.js and only rely on promises. Is it too hard to get that to work?",
       "revId": "ac869079f6d0c43a6a3131ceb30f0e5204703a1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a922d95b_942f3fd6",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-09T05:25:40Z",
+      "side": 1,
+      "message": "I also don\u0027t love this, but I think it is as clean as anything else.",
+      "parentUuid": "fd7e0618_e68dc29a",
+      "revId": "ac869079f6d0c43a6a3131ceb30f0e5204703a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
