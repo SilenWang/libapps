@@ -16,6 +16,24 @@
       "message": "let\u0027s put a log here so it is clear what is going on?",
       "revId": "d5cd1749df661b25ebb3cc4b85eba47b91a59c72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6edf921_a45cb188",
+        "filename": "terminal/js/terminal_info.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-09T01:38:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cc0fd06_0ab74835",
+      "revId": "d5cd1749df661b25ebb3cc4b85eba47b91a59c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
