@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91b628ae_cb316a11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-05-09T05:09:05Z",
+      "side": 1,
+      "message": "lgtm % a question",
+      "revId": "ac869079f6d0c43a6a3131ceb30f0e5204703a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd7e0618_e68dc29a",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-05-09T05:09:05Z",
+      "side": 1,
+      "message": "It annoys me a bit that we have to do this. We discussed another solution which does not use `lib.registerInit()` in nassh_google.js and only rely on promises. Is it too hard to get that to work?",
+      "revId": "ac869079f6d0c43a6a3131ceb30f0e5204703a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
