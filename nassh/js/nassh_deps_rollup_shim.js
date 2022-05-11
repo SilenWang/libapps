@@ -61,3 +61,9 @@ const lit = {LitElement, classMap, css, createRef, html, ifDefined, live, ref,
 export {lit};
 
 import '@material/mwc-icon-button';
+
+/**
+ * indexeddb-fs is used to provide persistance filesystem (e.g. /.ssh/).
+ */
+import {createFs} from 'indexeddb-fs';
+export {createFs};
