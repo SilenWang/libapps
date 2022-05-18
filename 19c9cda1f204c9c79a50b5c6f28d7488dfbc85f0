@@ -16,6 +16,24 @@
       "message": "I guess you are also going to remove the ssh flag soon? It is probably fine since it is quite unlikely that we need to roll it back. It is also fine to wait a bit longer (e.g. until M104 branch)",
       "revId": "19c9cda1f204c9c79a50b5c6f28d7488dfbc85f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0d43c3a_a72dea29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-18T01:04:22Z",
+      "side": 1,
+      "message": "Yes, I\u0027m removing the flag now.  If anything goes wrong, I want to know asap and we will fix forward.",
+      "parentUuid": "d3cdb6bc_2064f45a",
+      "revId": "19c9cda1f204c9c79a50b5c6f28d7488dfbc85f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
