@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3cdb6bc_2064f45a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-05-18T00:59:19Z",
+      "side": 1,
+      "message": "I guess you are also going to remove the ssh flag soon? It is probably fine since it is quite unlikely that we need to roll it back. It is also fine to wait a bit longer (e.g. until M104 branch)",
+      "revId": "19c9cda1f204c9c79a50b5c6f28d7488dfbc85f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
