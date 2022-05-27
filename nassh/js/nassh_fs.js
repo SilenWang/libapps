@@ -6,6 +6,8 @@
  * @fileoverview Core FS code and related utility logic.
  */
 
+import {createFs} from './nassh_deps.rollup.js';
+
 /**
  * Request the persistent HTML5 filesystem for this extension.
  *
@@ -36,6 +38,41 @@ export function getFileSystem() {
                 reject(e);
               });
   });
+}
+
+/**
+ * Migrate files from the old DOM FS to the new indexddb-fs.
+ *
+ * We should only have files under /.ssh.  Don't bother migrating anything else.
+ *
+ * @param {!FileSystem} fileSystem The old DOM file system to import from.
+ * @param {!Object} fs The new indexddb-fs filesystem to export to.
+ * @return {!Promise<void>} Returns on completion.
+ */
+async function migrateFilesystemFromDomToIndexddb(domfs, fs) {
+  const migrateFile = async (file) => {
+    const data = await lib.fs.readFile(domfs.root, file);
+    return fs.writeFile(file, data);
+  };
+
+  const migrateDir = async (basedir) => {
+    console.log(`fs: Migrating ${basedir}`);
+    await fs.createDirectory(basedir);
+
+    const paths = await lib.fs.readDirectory(domfs.root, basedir);
+    for (const path of paths) {
+      if (path.isFile) {
+        await migrateFile(path.fullPath);
+      } else {
+        await migrateDir(path.fullPath);
+      }
+    }
+  };
+
+  // If we already migrated, don't do it again.
+  if (!fs.isDirectory('/.ssh')) {
+    return migrateDir('/.ssh');
+  }
 }
 
 /**
