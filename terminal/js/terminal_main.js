@@ -6,6 +6,8 @@
  * @fileoverview Initializes global state used in terminal.
  */
 
+import {migrateFilesystemFromDomToIndexeddb} from './nassh_fs.js';
+
 import {terminal} from './terminal.js';
 import {definePrefs, registerOSInfoPreFetch, watchColors}
     from './terminal_common.js';
@@ -96,5 +98,9 @@ window.addEventListener('DOMContentLoaded', () => {
     div.id = 'terminal';
     document.body.appendChild(div);
     window.term_ = await terminal.init(div, launchInfo);
+
+    // Migrate over the DOM filesystem to the new indexeddb-fs.
+    // TODO(vapier): Delete this with R110+.
+    migrateFilesystemFromDomToIndexeddb();
   });
 });
