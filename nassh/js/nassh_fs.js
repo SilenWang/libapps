@@ -17,7 +17,7 @@ import {createFs} from './nassh_deps.rollup.js';
  *
  * @return {!Promise<!FileSystem>} The root filesystem handle.
  */
-export function getFileSystem() {
+export function getDomFileSystem() {
   const requestFS = window.requestFileSystem || window.webkitRequestFileSystem;
 
   return new Promise((resolve, reject) => {
@@ -40,6 +40,10 @@ export function getFileSystem() {
   });
 }
 
+export async function getFileSystem() {
+  return createFs({objectStoreName: 'nassh-rootfs'});
+}
+
 /**
  * Migrate files from the old DOM FS to the new indexddb-fs.
  *
@@ -49,14 +53,15 @@ export function getFileSystem() {
  * @param {!Object} fs The new indexddb-fs filesystem to export to.
  * @return {!Promise<void>} Returns on completion.
  */
-async function migrateFilesystemFromDomToIndexddb(domfs, fs) {
+export async function migrateFilesystemFromDomToIndexddb(
+    domfs = undefined, fs = undefined) {
   const migrateFile = async (file) => {
     const data = await lib.fs.readFile(domfs.root, file);
     return fs.writeFile(file, data);
   };
 
   const migrateDir = async (basedir) => {
-    console.log(`fs: Migrating ${basedir}`);
+    console.log(`fs: Migrating ${basedir} from DOM to indexddb-fs`);
     await fs.createDirectory(basedir);
 
     const paths = await lib.fs.readDirectory(domfs.root, basedir);
@@ -69,10 +74,72 @@ async function migrateFilesystemFromDomToIndexddb(domfs, fs) {
     }
   };
 
+  if (!fs) {
+    fs = await getFileSystem();
+  }
+  if (!domfs) {
+    domfs = await getDomFileSystem();
+  }
+
   // If we already migrated, don't do it again.
   if (!fs.isDirectory('/.ssh')) {
     return migrateDir('/.ssh');
   }
+}
+
+/**
+ * Manually sync indexdbd-fs state to DOM filesystem.
+ *
+ * Keep this until the NaCl plugin is removed.  JS & WASM only uses indexddb-fs,
+ * but NaCl reads the DOM filesystem directly.
+ */
+export async function syncFilesystemFromIndexddbToDom(
+    fs = undefined, domfs = undefined) {
+  const syncFile = async (file) => {
+    const data = await fs.readFile(file);
+    return lib.fs.overwriteFile(domfs.root, file, data);
+  };
+
+  const syncDir = async (basedir) => {
+    console.log(`fs: Migrating ${basedir} from indexddb-fs to DOM`);
+    return fs.readDirectory(basedir).then(async (entries) => {
+      for (const file of entries.files) {
+        await syncFile(`${basedir}/${file.name}`);
+      }
+      for (const dir of entries.directories) {
+        await syncDir(`${basedir}/${dir.name}`);
+      }
+    });
+  };
+
+  if (!fs) {
+    fs = await getFileSystem();
+  }
+  if (!domfs) {
+    domfs = await getDomFileSystem();
+  }
+  return syncDir('/.ssh');
+}
+
+/**
+ * Sync a little DOM state to indexdbd-fs.
+ *
+ * Keep this until the NaCl plugin is removed.  JS & WASM only uses indexddb-fs,
+ * but NaCl wries the DOM filesystem directly.
+ */
+export async function syncFilesystemFromDomToIndexddb(
+    domfs = undefined, fs = undefined) {
+  if (!fs) {
+    fs = await getFileSystem();
+  }
+  if (!domfs) {
+    domfs = await getDomFileSystem();
+  }
+
+  // NaCl doesn't seem to write to that much.
+  const file = '/.ssh/known_hosts';
+  const data = await lib.fs.readFile(domfs.root, file);
+  return fs.writeFile(file, data);
 }
 
 /**
@@ -83,7 +150,6 @@ async function migrateFilesystemFromDomToIndexddb(domfs, fs) {
  * @return {!Promise<void>}
  */
 export async function importIdentityFiles(fileSystem, files) {
-  const promises = [];
   for (let i = 0; i < files.length; ++i) {
     const file = files[i];
 
@@ -94,11 +160,10 @@ export async function importIdentityFiles(fileSystem, files) {
     }
 
     const targetPath = `/.ssh/identity/${file.name}`;
-    promises.push(lib.fs.overwriteFile(
-        fileSystem.root, targetPath, file));
+    const blob = new Blob([file], {type: 'text/plain'});
+    const contents = await blob.arrayBuffer();
+    await fileSystem.writeFile(targetPath, contents);
   }
-
-  await Promise.all(promises);
 }
 
 /**
@@ -109,9 +174,14 @@ export async function importIdentityFiles(fileSystem, files) {
  * @return {!Promise<!Array<string>>} The names of identity files.
  */
 export async function getIdentityFileNames(fileSystem) {
-  return (await lib.fs.readDirectory(fileSystem.root, '/.ssh/identity/'))
-      .filter((entry) => entry.isFile && !entry.name.endsWith('-cert.pub'))
-      .map((entry) => entry.name);
+  const identityDir = '/.ssh/identity';
+  // Make sure the directory exists.  This makes reading empty dirs easier.
+  await fileSystem.createDirectory(identityDir);
+  return fileSystem.readDirectory(identityDir).then((entries) => {
+    return entries.files.filter((entry) => {
+      return entry.type === 'file' && !entry.name.endsWith('-cert.pub');
+    }).map((entry) => entry.name);
+  });
 }
 
 /**
@@ -122,13 +192,15 @@ export async function getIdentityFileNames(fileSystem) {
  * @return {!Promise<void>}
  */
 export async function deleteIdentityFiles(fileSystem, identityName) {
-  await Promise.all([
+  [
     `/.ssh/identity/${identityName}`,
     `/.ssh/identity/${identityName}.pub`,
     `/.ssh/identity/${identityName}-cert.pub`,
-  ].map((file) => {
+  ].forEach(async (file) => {
     // We swallow the rejection because we try to delete paths that are
     // often not there (e.g. missing .pub file).
-    return lib.fs.removeFile(fileSystem.root, file).catch(() => {});
-  }));
+    try {
+      await fileSystem.removeFile(file);
+    } catch(e) {}
+  });
 }

@@ -11,6 +11,9 @@ import {isCrOSSystemApp, localize, osc8Link, sgrText} from './nassh.js';
 import {punycode} from './nassh_deps.rollup.js';
 import {Agent} from './nassh_agent.js';
 import {setDefaultBackend} from './nassh_buffer.js';
+import {
+  syncFilesystemFromDomToIndexddb, syncFilesystemFromIndexddbToDom,
+} from './nassh_fs.js';
 import {gcseRefreshCert, getGnubbyExtension} from './nassh_google.js';
 import {Plugin as NaclPlugin} from './nassh_plugin_nacl.js';
 import {Plugin as WasmPlugin} from './nassh_plugin_wasm.js';
@@ -1415,10 +1418,14 @@ CommandInstance.prototype.initWasmPlugin_ =
  * @param {function()} onComplete
  */
 CommandInstance.prototype.initNaclPlugin_ = function(argv, onComplete) {
+  syncFilesystemFromIndexddbToDom();
+
   this.plugin_ = new NaclPlugin({
     io: this.io,
     sshClientVersion: this.sshClientVersion_,
     onExit: (code) => {
+      syncFilesystemFromDomToIndexddb();
+
       this.onPluginExit(code);
       this.exit(code, /* noReconnect= */ false);
     },

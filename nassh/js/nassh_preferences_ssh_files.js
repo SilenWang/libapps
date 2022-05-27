@@ -51,7 +51,7 @@ class FileWatcher {
    * @return {!Promise<void>} Promise that resolves when the load finishes.
    */
   load() {
-    return lib.fs.readFile(filesystem.root, this.path)
+    return filesystem.readFile(this.path)
       .then((contents) => this.element.value = contents)
       .catch(() => {});
   }
@@ -62,7 +62,7 @@ class FileWatcher {
    * @return {!Promise<void>} Promise that resolves when the save finishes.
    */
   save() {
-    return lib.fs.overwriteFile(filesystem.root, this.path, this.element.value);
+    return filesystem.writeFile(this.path, this.element.value);
   }
 
   /**
@@ -114,8 +114,9 @@ class DirWatcher {
    * @return {!Promise<void>} Promise that resolves when the load finishes.
    */
   load() {
-    return lib.fs.readDirectory(filesystem.root, this.path)
-      .then((contents) => contents.forEach((path) => this.addFile_(path)));
+    return filesystem.readDirectory(this.path).then((entries) => {
+      entries.files.forEach((file) => this.addFile_(file));
+    });
   }
 
   /**
@@ -150,8 +151,7 @@ class DirWatcher {
    */
   deleteFile_(elementTree, path) {
     // Delete the file, and then remove the UI element.
-    lib.fs.removeFile(filesystem.root, path)
-      .then(() => elementTree.remove());
+    filesystem.removeFile(path).then(() => elementTree.remove());
   }
 }
 
@@ -172,6 +172,6 @@ window.addEventListener('DOMContentLoaded', (event) => {
     watched.sshConfig = new FileWatcher(
         'ssh-files-config', '/.ssh/config');
     watched.identities = new DirWatcher(
-        'ssh-files-identities', '/.ssh/identity/');
+        'ssh-files-identities', '/.ssh/identity');
   });
 });
