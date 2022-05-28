@@ -231,12 +231,12 @@ it('get-array-or-object-returns-copy', async () => {
   await new Promise((resolve) => manager.readStorage(resolve));
 
   // Check when value is default.
-  let o = manager.get('object');
+  let o = /** @type {!Object} */(manager.get('object'));
   assert.notEqual(o, defaultObject);
   assert.deepEqual(o, defaultObject);
-  o.changed = true;
-  assert.isUndefined(defaultObject.changed);
-  let a = manager.get('array');
+  o['changed'] = true;
+  assert.isUndefined(defaultObject['changed']);
+  let a = /** @type {!Array} */(manager.get('array'));
   assert.notEqual(a, defaultArray);
   assert.deepEqual(a, defaultArray);
   a.push('changed');
@@ -247,12 +247,12 @@ it('get-array-or-object-returns-copy', async () => {
   const notDefaultArray = ['notdefault', 'array'];
   manager.set('object', notDefaultObject);
   manager.set('array', notDefaultArray);
-  o = manager.get('object');
+  o = /** @type {!Object} */(manager.get('object'));
   assert.notEqual(o, notDefaultObject);
   assert.deepEqual(o, notDefaultObject);
-  o.changed = true;
-  assert.isUndefined(notDefaultObject.changed);
-  a = manager.get('array');
+  o['changed'] = true;
+  assert.isUndefined(notDefaultObject['changed']);
+  a = /** @type {!Array} */(manager.get('array'));
   assert.notEqual(a, notDefaultArray);
   assert.deepEqual(a, notDefaultArray);
   a.push('changed');
