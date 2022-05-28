@@ -148,6 +148,38 @@ lib.PreferenceManager.Record.prototype.get = function() {
 };
 
 /**
+ * Update prefix and reset and reload storage, then notify all observers with
+ * new values.
+ *
+ * @param {string} prefix
+ * @param {function()=} callback Optional function to invoke when completed.
+ */
+lib.PreferenceManager.prototype.setPrefix = function(prefix, callback) {
+  if (!prefix.endsWith('/')) {
+    prefix += '/';
+  }
+  if (prefix === this.prefix) {
+    if (callback) {
+      callback();
+    }
+    return;
+  }
+
+  this.prefix = prefix;
+
+  for (const name in this.prefRecords_) {
+    this.prefRecords_[name].currentValue = this.DEFAULT_VALUE;
+  }
+
+  this.readStorage(() => {
+    this.notifyAll();
+    if (callback) {
+      callback();
+    }
+  });
+};
+
+/**
  * Stop this preference manager from tracking storage changes.
  *
  * Call this if you're going to swap out one preference manager for another so
