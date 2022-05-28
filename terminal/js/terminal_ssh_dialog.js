@@ -151,6 +151,7 @@ export class TerminalSSHDialog extends LitElement {
       userTitle_: {state: true},
       parsedCommand_: {state: true},
       identities_: {state: true},
+      settingsProfiles_: {state: true},
       suppressCommandError_: {state: true},
     };
   }
@@ -172,8 +173,12 @@ export class TerminalSSHDialog extends LitElement {
           margin-right: 8px;
         }
 
-        #identity-input {
+        #identity-input, .hide {
           display: none;
+        }
+
+        #settings-profile-container {
+          margin-bottom: 16px;
         }
 
         div[slot="buttons"] {
@@ -213,10 +218,13 @@ export class TerminalSSHDialog extends LitElement {
     /** @private {?FileSystem} */
     this.fileSystem_;
 
+    this.settingsProfiles_ = [hterm.Terminal.DEFAULT_PROFILE_ID];
+
     this.dialogRef_ = createRef();
     this.commandRef_ = createRef();
     this.relayArgsRef_ = createRef();
     this.identityDropdownRef_ = createRef();
+    this.settingsProfileDropdownRef_ = createRef();
     this.okRef_ = createRef();
   }
 
@@ -252,6 +260,9 @@ export class TerminalSSHDialog extends LitElement {
     }
 
     const identityLabel = msg('IDENTITY_LABEL');
+    const settingsProfileLabel = msg('TERMINAL_PROFILE_LABEL');
+    const hideSettingsProfile = this.settingsProfiles_.length === 1 &&
+        this.settingsProfiles_[0] === hterm.Terminal.DEFAULT_PROFILE_ID;
 
     return html`
         <terminal-dialog ${ref(this.dialogRef_)}
@@ -273,6 +284,15 @@ export class TerminalSSHDialog extends LitElement {
               placeholder="username@hostname -p <port> -R 1234:localhost:5678">
             <span slot="inline-prefix">ssh&nbsp</span>
           </terminal-textfield>
+          <div id="settings-profile-container"
+              class="${hideSettingsProfile ? 'hide' : ''}">
+            <terminal-label>${settingsProfileLabel}</terminal-label>
+            <terminal-dropdown
+                ${ref(this.settingsProfileDropdownRef_)}
+                ariaLabel="${settingsProfileLabel}"
+                .options="${this.settingsProfiles_.map((value) => ({value}))}">
+            </terminal-dropdown>
+          </div>
           <terminal-label>${identityLabel}</terminal-label>
           <div id="identity-container">
             <terminal-dropdown
@@ -330,15 +350,17 @@ export class TerminalSSHDialog extends LitElement {
     let command = '';
     let relayArgs = '';
     let identity = this.DEFAULT_IDENTITY.value;
+    let settingsProfile = '';
     this.userTitle_ = '';
 
     if (this.nasshProfileId_) {
-      [command, this.userTitle_, relayArgs, identity] =
+      [command, this.userTitle_, relayArgs, identity, settingsProfile] =
           await getProfileValues(ProfileType.NASSH, this.nasshProfileId_, [
             'terminalSSHDialogCommand',
             'description',
             'nassh-options',
             'identity',
+            'terminal-profile',
           ], '');
 
       // We might have some old SSH profile without the "command". In this case,
@@ -363,10 +385,16 @@ export class TerminalSSHDialog extends LitElement {
       }
     }
 
+    this.settingsProfiles_ = /** @type {?Array<string>}*/ (
+        await getProfileIds(ProfileType.HTERM)) ||
+        [hterm.Terminal.DEFAULT_PROFILE_ID];
+
     this.commandRef_.value.value = command;
     this.parsedCommand_ = parseCommand(/** @type {string} */(command));
     this.relayArgsRef_.value.value = relayArgs;
     this.identityDropdownRef_.value.value = identity;
+    this.settingsProfileDropdownRef_.value.value =
+        settingsProfile || hterm.Terminal.DEFAULT_PROFILE_ID;
     this.suppressCommandError_ = !this.nasshProfileId_;
 
     this.shadowRoot.querySelector('terminal-dialog').show();
@@ -466,6 +494,7 @@ export class TerminalSSHDialog extends LitElement {
         'argstr': this.parsedCommand_.argstr,
         'nassh-options': this.relayArgsRef_.value.value,
         'identity': this.identityDropdownRef_.value.value,
+        'terminal-profile': this.settingsProfileDropdownRef_.value.value,
       });
     }
 
