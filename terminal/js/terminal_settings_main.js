@@ -21,6 +21,17 @@ window.webFontPromises = new Map(
 );
 
 window.addEventListener('DOMContentLoaded', (event) => {
+  if (chrome.terminalPrivate) {
+    lib.registerInit('get-os-info', async () => {
+      return new Promise((resolve) => {
+        chrome.terminalPrivate.getOSInfo((info) => {
+          window.MULTI_PROFILE_ENABLED = !!info.multi_profile;
+          resolve();
+        });
+      });
+    });
+  }
+
   // Load i18n messages.
   lib.registerInit('messages', async () => {
     // Load hterm.messageManager from /_locales/<lang>/messages.json.
@@ -33,9 +44,10 @@ window.addEventListener('DOMContentLoaded', (event) => {
   });
   lib.init().then(() => {
     window.PreferenceManager = hterm.PreferenceManager;
-    const storage = chrome.terminalPrivate
+    window.storage = chrome.terminalPrivate
       ? new lib.Storage.TerminalPrivate() : new lib.Storage.Local();
-    window.preferenceManager = new window.PreferenceManager(storage);
+    window.preferenceManager = new window.PreferenceManager(
+        window.storage, hterm.Terminal.DEFAULT_PROFILE_ID);
     definePrefs(window.preferenceManager);
     window.preferenceManager.readStorage(() => {
       normalizePrefsInPlace(window.preferenceManager);
