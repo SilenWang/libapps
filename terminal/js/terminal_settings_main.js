@@ -21,6 +21,8 @@ window.webFontPromises = new Map(
 );
 
 window.addEventListener('DOMContentLoaded', (event) => {
+  window.MULTI_PROFILE_ENABLED = false;
+
   if (chrome.terminalPrivate) {
     lib.registerInit('get-os-info', async () => {
       return new Promise((resolve) => {
