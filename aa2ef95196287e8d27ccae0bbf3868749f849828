@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6677d719_f5c1642b",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-05-30T00:57:32Z",
+      "side": 1,
+      "message": "should we change the name now that it has nothing to do with file system? And maybe we can just inline the code instead of having a separate function.",
+      "range": {
+        "startLine": 224,
+        "startChar": 8,
+        "endLine": 224,
+        "endChar": 25
+      },
+      "revId": "aa2ef95196287e8d27ccae0bbf3868749f849828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
