@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eadc0a30_da6c7080",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-05-30T04:35:09Z",
+      "side": 1,
+      "message": "Hi Joel, have you checked if we can make the child profile thing in lib.PreferenceManager works for us instead of continuing what terminal_ssh_dialog is doing? There is also some discussion about how to migrate terminal_ssh_dialog to nassh.ProfileManager so that we don\u0027t do our own thing: https://chromium-review.googlesource.com/c/apps/libapps/+/3573739/comments/74090fb9_5a886497\n",
+      "revId": "78d8555ac9ea541928854d805b4a706862dbed36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
