@@ -22,6 +22,30 @@
       },
       "revId": "aa2ef95196287e8d27ccae0bbf3868749f849828",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81f3fbc6_6b4b7956",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-05-30T20:03:40Z",
+      "side": 1,
+      "message": "i was going to leave this alone for now until the new indexddb-fs codepaths settled.  i didn\u0027t want to refactor this stuff until i had a sense of how it would come together.",
+      "parentUuid": "6677d719_f5c1642b",
+      "range": {
+        "startLine": 224,
+        "startChar": 8,
+        "endLine": 224,
+        "endChar": 25
+      },
+      "revId": "aa2ef95196287e8d27ccae0bbf3868749f849828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
