@@ -16,6 +16,24 @@
       "message": "Hi Joel, have you checked if we can make the child profile thing in lib.PreferenceManager works for us instead of continuing what terminal_ssh_dialog is doing? There is also some discussion about how to migrate terminal_ssh_dialog to nassh.ProfileManager so that we don\u0027t do our own thing: https://chromium-review.googlesource.com/c/apps/libapps/+/3573739/comments/74090fb9_5a886497\n",
       "revId": "78d8555ac9ea541928854d805b4a706862dbed36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4fbb34f_f99eff5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-30T06:42:03Z",
+      "side": 1,
+      "message": "I\u0027m still reluctant to try and change too much right now.\n\nI feel like this is a step in a good direction since we have a very clear API that we can change in the future if we want to.\n\nThe things that are still making it hard to change are:\n1/ I don\u0027t want to introduce JS module deps on nassh while we have our current directory structure.  So we could use lib.PreferenceManager and basically copy the code in nassh_preference_manager to redefine the prefs and \u0027profile-ids\u0027 children.  But I don\u0027t thinkn that would be any improvement over what this code is.\n\n2/ Even if we do import from nassh_preference_manager, we still need to add extra defines for the extra pref.\n\n3/ In addition to \u0027nassh\u0027, I\u0027m using this code for \u0027hterm\u0027 and for \u0027vsh\u0027, so using nassh_preference_manager could be ok for nassh, but I still need similar code for hterm and vsh.  The code that we have here is a good abstraction for all of them.",
+      "parentUuid": "eadc0a30_da6c7080",
+      "revId": "78d8555ac9ea541928854d805b4a706862dbed36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
