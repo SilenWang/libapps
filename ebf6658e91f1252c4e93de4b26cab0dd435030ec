@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e534fcce_4c8bcc50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-05-31T01:28:03Z",
+      "side": 1,
+      "message": "commit message is missing explanation of what this is fixing",
+      "revId": "ebf6658e91f1252c4e93de4b26cab0dd435030ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6149ad45_67d26bde",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-05-31T01:28:03Z",
+      "side": 1,
+      "message": "this is a private bug.  we should only be using public components.",
+      "revId": "ebf6658e91f1252c4e93de4b26cab0dd435030ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02352b86_eaf32a58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-05-31T01:28:03Z",
+      "side": 1,
+      "message": "change looks correct",
+      "revId": "ebf6658e91f1252c4e93de4b26cab0dd435030ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
