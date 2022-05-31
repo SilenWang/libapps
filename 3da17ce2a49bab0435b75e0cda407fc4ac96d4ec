@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ceaeb6_d996352a",
+        "filename": "nassh/js/nassh_fs.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-05-31T07:22:54Z",
+      "side": 1,
+      "message": "Optional: exist.",
+      "range": {
+        "startLine": 12,
+        "startChar": 61,
+        "endLine": 12,
+        "endChar": 66
+      },
+      "revId": "3da17ce2a49bab0435b75e0cda407fc4ac96d4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f167958f_02a1f5b4",
+        "filename": "nassh/js/nassh_fs.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-05-31T07:22:54Z",
+      "side": 1,
+      "message": "Optional: done.",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 72
+      },
+      "revId": "3da17ce2a49bab0435b75e0cda407fc4ac96d4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
