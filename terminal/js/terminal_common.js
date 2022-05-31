@@ -260,6 +260,7 @@ export function composeTmuxUrl({windowChannelName, driverChannelName}) {
   const paramValue = JSON.stringify({windowChannelName, driverChannelName});
   url.search = `?${TMUX_PARAM_NAME}=${paramValue}`;
 
+  url.hash = ORIGINAL_URL.hash;
   return url.toString();
 }
 

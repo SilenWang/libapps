@@ -40,13 +40,12 @@ export let VshLaunchInfo;
 /**
  * @typedef {{
  *   needRedirect: boolean,
- *   hash: string,
  * }}
  */
 export let SSHLaunchInfo;
 
 /**
- * Only one of the top level properties should exist.
+ * Only one of the top level properties besides 'hash' should exist.
  *
  * @typedef {{
  *   home: (!Object|undefined),
@@ -54,6 +53,7 @@ export let SSHLaunchInfo;
  *   vsh: (!VshLaunchInfo|undefined),
  *   crosh: (!Object|undefined),
  *   ssh: (!SSHLaunchInfo|undefined),
+ *   hash: (string|undefined),
  * }}
  */
 export let LaunchInfo;
@@ -222,44 +222,47 @@ export async function getTerminalInfoTracker() {
  */
 export function resolveLaunchInfo(parentLaunchInfo, url = ORIGINAL_URL) {
   if (url.host === 'crosh') {
-    return {crosh: {}};
+    return {crosh: {}, hash: url.hash};
   }
 
   if (url.pathname === '/html/terminal_ssh.html') {
     if (url.hash) {
-      return {ssh: {needRedirect: false, hash: url.hash}};
+      return {ssh: {needRedirect: false}, hash: url.hash};
     } else {
-      return {home: {}};
+      return {home: {}, hash: '#home'};
     }
   }
 
   if (url.hash === '#home') {
-    return {home: {}};
+    return {home: {}, hash: url.hash};
   }
 
   // We only follow parentLaunchInfo if there is no search params. (The default
   // url does not have search param.)
   if (!url.search && parentLaunchInfo) {
     if (parentLaunchInfo.ssh) {
-      return {ssh: {needRedirect: true, hash: parentLaunchInfo.ssh.hash}};
+      return {ssh: {needRedirect: true}, hash: parentLaunchInfo.hash};
     }
 
     if (parentLaunchInfo.tmux) {
-      return {tmux: {
-        driverChannelName: parentLaunchInfo.tmux.driverChannelName,
-      }};
+      return {
+        tmux: {driverChannelName: parentLaunchInfo.tmux.driverChannelName},
+        hash: parentLaunchInfo.hash,
+      };
     }
 
     if (parentLaunchInfo.home) {
-      return {home: {}};
+      return {home: {}, hash: parentLaunchInfo.hash};
     }
   }
 
   if (url.searchParams.has(TMUX_PARAM_NAME)) {
-    return {tmux: /** @type {!TmuxLaunchInfo} */(JSON.parse(
-        /** @type {string} */(url.searchParams.get(TMUX_PARAM_NAME))))};
+    return {
+      tmux: /** @type {!TmuxLaunchInfo} */(JSON.parse(
+        /** @type {string} */(url.searchParams.get(TMUX_PARAM_NAME)))),
+      hash: url.hash,
+    };
   }
-
 
   // We are launching the terminal with vsh.
   const args = url.searchParams.getAll('args[]');
@@ -319,11 +322,14 @@ export function resolveLaunchInfo(parentLaunchInfo, url = ORIGINAL_URL) {
     outputArgsHasCwd = true;
   }
 
-  return {vsh: {
-    args: outputArgs,
-    containerId,
-    hasCwd: outputArgsHasCwd,
-  }};
+  return {
+    vsh: {
+      args: outputArgs,
+      containerId,
+      hasCwd: outputArgsHasCwd,
+    },
+    hash: url.hash || parentLaunchInfo?.hash,
+  };
 }
 
 /**

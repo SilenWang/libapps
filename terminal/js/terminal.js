@@ -186,7 +186,7 @@ terminal.init = function(element, launchInfo) {
     if (launchInfo.ssh) {
       // We handle the needRedirect case in another place.
       if (!launchInfo.ssh.needRedirect) {
-        runNassh(term, launchInfo.ssh.hash, tmuxControllerDriver);
+        runNassh(term, launchInfo.hash || '', tmuxControllerDriver);
       }
       return;
     }
