@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b94912af_f2660511",
+        "filename": "hterm/js/hterm_terminal_tests.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-31T01:57:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af349ab2_3898d45d",
+      "revId": "6a292670014cf69ce6b8d31678c0672b0360fc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e17dd04_c7eb7d2e",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-05-31T01:36:00Z",
       "side": 1,
       "message": "seems like you should create a `newPrefs` var or something instead of calling it multiple times",
+      "revId": "6a292670014cf69ce6b8d31678c0672b0360fc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82d77cd2_9f42d44a",
+        "filename": "hterm/js/hterm_terminal_tests.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-31T01:57:03Z",
+      "side": 1,
+      "message": "The line above ensures that original `prefs` is still same live object as `this.terminal.getPrefs()`.",
+      "parentUuid": "5e17dd04_c7eb7d2e",
       "revId": "6a292670014cf69ce6b8d31678c0672b0360fc7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

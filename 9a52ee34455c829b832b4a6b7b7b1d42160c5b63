@@ -16,6 +16,24 @@
       "message": "this is the only user of this API.  we prob should burn it down, including the activate() API.",
       "revId": "9a52ee34455c829b832b4a6b7b7b1d42160c5b63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81eaa4e9_3046f841",
+        "filename": "hterm/js/hterm_terminal.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-31T01:57:03Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "a34bb647_1a33784a",
+      "revId": "9a52ee34455c829b832b4a6b7b7b1d42160c5b63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
