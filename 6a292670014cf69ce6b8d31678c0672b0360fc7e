@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af349ab2_3898d45d",
+        "filename": "hterm/js/hterm_terminal_tests.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-05-31T01:36:00Z",
+      "side": 1,
+      "message": "you already have `prefs` at this point ... no need to call twice",
+      "revId": "6a292670014cf69ce6b8d31678c0672b0360fc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e17dd04_c7eb7d2e",
+        "filename": "hterm/js/hterm_terminal_tests.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-05-31T01:36:00Z",
+      "side": 1,
+      "message": "seems like you should create a `newPrefs` var or something instead of calling it multiple times",
+      "revId": "6a292670014cf69ce6b8d31678c0672b0360fc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
