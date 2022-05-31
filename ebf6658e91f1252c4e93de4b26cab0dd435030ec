@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da1175f2_4dacabdb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-31T01:36:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e534fcce_4c8bcc50",
+      "revId": "ebf6658e91f1252c4e93de4b26cab0dd435030ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6149ad45_67d26bde",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-05-31T01:28:03Z",
       "side": 1,
       "message": "this is a private bug.  we should only be using public components.",
+      "revId": "ebf6658e91f1252c4e93de4b26cab0dd435030ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "147b8253_54d541a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-05-31T01:36:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6149ad45_67d26bde",
       "revId": "ebf6658e91f1252c4e93de4b26cab0dd435030ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
