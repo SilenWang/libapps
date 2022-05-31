@@ -436,7 +436,7 @@ export class TerminalHomeApp extends LitElement {
 
     const ids = await getProfileIds(ProfileType.VSH);
     for (const id of ids) {
-      const [label, vmName, containerName, settingsProfile] =
+      const [label, vmName, containerName, settingsProfileId] =
           await getProfileValues(ProfileType.VSH, id, [
             'description',
             'vm-name',
@@ -447,7 +447,7 @@ export class TerminalHomeApp extends LitElement {
       const c = toMatch[key];
       if (c) {
         c.vshProfileId = id;
-        c.settingsProfileId = settingsProfile;
+        c.settingsProfileId = settingsProfileId;
         delete toMatch[key];
       } else {
         deleteProfile(ProfileType.VSH, id, true);

@@ -14,7 +14,7 @@ import {getTerminalInfoTracker, setUpTitleHandler} from './terminal_info.js';
 const globalInit = getTerminalInfoTracker().then((tracker) => {
   if (tracker.launchInfo.ssh?.needRedirect) {
     window.location.replace(new URL(
-        '/html/terminal_ssh.html' + tracker.launchInfo.ssh.hash,
+        '/html/terminal_ssh.html' + tracker.launchInfo.hash,
         window.location.href).toString());
     return;
   }
@@ -22,6 +22,11 @@ const globalInit = getTerminalInfoTracker().then((tracker) => {
   // part of the lifecycle API.  This fix used by crosh and nassh is not
   // guaranteed to be a long term solution.
   chrome.tabs?.update(tracker.tabId, {autoDiscardable: false});
+
+  // Update URL hash with #terminal-profile:<id>.
+  if (tracker.launchInfo.hash) {
+    window.history.replaceState(null, '', tracker.launchInfo.hash);
+  }
 
   return tracker;
 });
