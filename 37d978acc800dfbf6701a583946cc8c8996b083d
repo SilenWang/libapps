@@ -16,6 +16,24 @@
       "message": "Can you also apply the following patch to terminal/js?\n\n```\n\ndiff --git a/terminal/js/terminal_settings_app.js b/terminal/js/terminal_settings_app.js\nindex 739c2517..7a48aca0 100644\n--- a/terminal/js/terminal_settings_app.js\n+++ b/terminal/js/terminal_settings_app.js\n@@ -8,7 +8,7 @@\n  * @suppress {moduleLoad}\n  */\n \n-import {getFileSystem} from \u0027./nassh.js\u0027;\n+import {getFileSystem} from \u0027./nassh_fs.js\u0027;\n \n import {LitElement, createRef, css, html, ref, unsafeCSS} from \u0027./lit.js\u0027;\n import {SUPPORTED_FONT_SIZES,\ndiff --git a/terminal/js/terminal_ssh_dialog.js b/terminal/js/terminal_ssh_dialog.js\nindex 82fa3a75..91d16880 100644\n--- a/terminal/js/terminal_ssh_dialog.js\n+++ b/terminal/js/terminal_ssh_dialog.js\n@@ -6,9 +6,8 @@\n  * @fileoverview Export an element: terminal-ssh-dialog\n  */\n \n-import {getFileSystem} from \u0027./nassh.js\u0027;\n-import {deleteIdentityFiles, getIdentityFileNames, importIdentityFiles}\n-    from \u0027./nassh_fs.js\u0027;\n+import {deleteIdentityFiles, getFileSystem, getIdentityFileNames,\n+  importIdentityFiles} from \u0027./nassh_fs.js\u0027;\n \n import {LitElement, createRef, css, html, live, ref} from \u0027./lit.js\u0027;\n import \u0027./terminal_button.js\u0027;\n```",
       "revId": "37d978acc800dfbf6701a583946cc8c8996b083d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b687e768_2933d221",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-05-31T01:13:59Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "e62d672d_b2f465f7",
+      "revId": "37d978acc800dfbf6701a583946cc8c8996b083d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
