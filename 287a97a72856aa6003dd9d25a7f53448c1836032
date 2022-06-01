@@ -70,6 +70,30 @@
       },
       "revId": "287a97a72856aa6003dd9d25a7f53448c1836032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3011715_3f65bd22",
+        "filename": "terminal/js/terminal_main.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-06-01T04:32:07Z",
+      "side": 1,
+      "message": "Users are used to how things have always worked, and things have always worked by using keyCode which is neither key nor code.\n\nI can\u0027t remember exactly, but I think for dvorak we want shortcuts to match where they would be for qwerty.  Copy/paste should still be the same muscle-memory.  I can\u0027t remember if this matched key or code, or neither.  But there are also times when we need to match key or code.\n\nBasically, now that everyone is used to how windows (and chrome on windows) does shortcuts, we will always use keyCode and whoever had the idea to deprecate it is out of touch with reality.",
+      "parentUuid": "030a1c3a_7b14eb0e",
+      "range": {
+        "startLine": 61,
+        "startChar": 37,
+        "endLine": 61,
+        "endChar": 44
+      },
+      "revId": "287a97a72856aa6003dd9d25a7f53448c1836032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
