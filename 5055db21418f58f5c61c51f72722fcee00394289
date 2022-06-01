@@ -22,6 +22,30 @@
       },
       "revId": "5055db21418f58f5c61c51f72722fcee00394289",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "904c3c7d_a609d074",
+        "filename": "libdot/js/lib_preference_manager.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-06-01T07:09:26Z",
+      "side": 1,
+      "message": "I\u0027ve updated the comment to say that for our purposes with default objects, it is ok to only match objects with zero or 1 primitive property.  This is at least better than current code which does not allow anything to match.",
+      "parentUuid": "73064fd0_58a4ea69",
+      "range": {
+        "startLine": 702,
+        "startChar": 13,
+        "endLine": 702,
+        "endChar": 53
+      },
+      "revId": "5055db21418f58f5c61c51f72722fcee00394289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
