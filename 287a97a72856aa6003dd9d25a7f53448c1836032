@@ -46,6 +46,30 @@
       },
       "revId": "287a97a72856aa6003dd9d25a7f53448c1836032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "030a1c3a_7b14eb0e",
+        "filename": "terminal/js/terminal_main.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-06-01T03:29:55Z",
+      "side": 1,
+      "message": "I don\u0027t really know much about these. But I am curious what behavior we want. If we want the same physical key on the keyboard regardless of keyboard layouts and stuff, then it seems that `.code` will work. If we wnat to respect the keyboard layout, then maybe `.key` should work?",
+      "parentUuid": "b53401ea_076a2a2e",
+      "range": {
+        "startLine": 61,
+        "startChar": 37,
+        "endLine": 61,
+        "endChar": 44
+      },
+      "revId": "287a97a72856aa6003dd9d25a7f53448c1836032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
