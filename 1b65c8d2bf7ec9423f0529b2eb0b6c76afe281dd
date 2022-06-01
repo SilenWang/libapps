@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1363a38_07169de5",
+        "filename": "terminal/js/terminal_profiles.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-06-01T06:23:43Z",
+      "side": 1,
+      "message": "Use `!(profileType \u0026\u0026 profileId \u0026\u0026 name)`? I know that we used to only check \"profileId\" for terminal ssh dialog, but that is only because \"profileId\" is more at risk there (since terminalSSHDialog.nasshProfileId_ can indeed be empty). Now that this is a util function, it makes more sense to just check everything.",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "1b65c8d2bf7ec9423f0529b2eb0b6c76afe281dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
