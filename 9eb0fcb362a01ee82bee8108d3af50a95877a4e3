@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b6c3b62_6bb47760",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-06-01T08:09:21Z",
+      "side": 1,
+      "message": "Where is the css for the hide class? Anyway, you probably should just not rendering the element at all:\n\n```\n${when(window.MULTI_PROFILE_ENABLED, () \u003d\u003e html`\u003cterminal-settings-profile-selector\u003e\u003c/terminal-settings-profile-selector\u003e`)}\n```",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 47
+      },
+      "revId": "9eb0fcb362a01ee82bee8108d3af50a95877a4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda2e1ee_7426d1fe",
+        "filename": "terminal/js/terminal_settings_profile_selector.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-06-01T08:09:21Z",
+      "side": 1,
+      "message": "do we need this? Looks like getProfileIds() already has such logic",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 32
+      },
+      "revId": "9eb0fcb362a01ee82bee8108d3af50a95877a4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa609d75_a2f213fc",
+        "filename": "terminal/js/terminal_settings_profile_selector.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-06-01T08:09:21Z",
+      "side": 1,
+      "message": "optinoal: this is a bit simpler:\n```\n[hterm.Terminal.DEFAULT_PROFILE_ID, ..profiles.filter((i) \u003d\u003e i !\u003d\u003d hterm.Terminal.DEFAULT_PROFILE_ID)]\n```",
+      "range": {
+        "startLine": 65,
+        "startChar": 17,
+        "endLine": 67,
+        "endChar": 63
+      },
+      "revId": "9eb0fcb362a01ee82bee8108d3af50a95877a4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2714328e_def30795",
+        "filename": "terminal/js/terminal_settings_profile_selector.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-06-01T08:09:21Z",
+      "side": 1,
+      "message": "do you actually want to put it in the title?",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 26
+      },
+      "revId": "9eb0fcb362a01ee82bee8108d3af50a95877a4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4330f44b_2d8f6de9",
+        "filename": "terminal/js/terminal_settings_profile_selector.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-06-01T08:09:21Z",
+      "side": 1,
+      "message": "optional: mabye use also use ref. Same for the delete dialog.",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 49
+      },
+      "revId": "9eb0fcb362a01ee82bee8108d3af50a95877a4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d44cd5c_a94e8f6f",
+        "filename": "terminal/js/terminal_settings_profile_selector.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-06-01T08:09:21Z",
+      "side": 1,
+      "message": "```\nif (!this.settingsProfiles_.some((p) \u003d\u003e p.value \u003d\u003d\u003d value))\n```\n\nAlso, do we want to prevent weird character such as \u0027/\u0027. I guess maybe it is ok, pref key is not really a path anyway.",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 36
+      },
+      "revId": "9eb0fcb362a01ee82bee8108d3af50a95877a4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23c5c50a_ade4c665",
+        "filename": "terminal/js/terminal_settings_profile_selector.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-06-01T08:09:21Z",
+      "side": 1,
+      "message": "I don\u0027t htink you need to call this since `deleteProfile` already update the profile ids? And I think it is clearer to rename `updateStorage_()` to something like `updateProfileIds_()` because that is all it does.",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 32
+      },
+      "revId": "9eb0fcb362a01ee82bee8108d3af50a95877a4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
