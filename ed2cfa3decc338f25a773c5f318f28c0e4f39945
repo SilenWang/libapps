@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc99d59d_3e382da5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-06-02T03:44:27Z",
+      "side": 1,
+      "message": "I compared the minified JS to https://github.com/GoogleChromeLabs/chromeos_smart_card_connector/releases/download/1.3.6.0/google-smart-card-client-library.js and they\u0027re identical.\n\nBTW vapier@ v1.3.7.2 is out.",
+      "revId": "ed2cfa3decc338f25a773c5f318f28c0e4f39945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
