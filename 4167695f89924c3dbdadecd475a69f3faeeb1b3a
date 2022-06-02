@@ -34,6 +34,98 @@
       "parentUuid": "da81779e_a48433ee",
       "revId": "4167695f89924c3dbdadecd475a69f3faeeb1b3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff800f7_6f7ebd32",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-06-02T07:25:03Z",
+      "side": 1,
+      "message": "why move it here? I am not sure whether it is fine to do this before calling definePrefs(), which changes the default value.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 40
+      },
+      "revId": "4167695f89924c3dbdadecd475a69f3faeeb1b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72cb1fc8_7bd007dd",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-06-02T07:25:03Z",
+      "side": 1,
+      "message": "this does not seems to be used.",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 65
+      },
+      "revId": "4167695f89924c3dbdadecd475a69f3faeeb1b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3614f6ad_4df2dde8",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-06-02T07:25:03Z",
+      "side": 1,
+      "message": "do we need this? nassh will just look up the settings in the ssh profile by itself. Also see my comment in the other cl.",
+      "range": {
+        "startLine": 302,
+        "startChar": 33,
+        "endLine": 303,
+        "endChar": 36
+      },
+      "revId": "4167695f89924c3dbdadecd475a69f3faeeb1b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25aa5014_7dee8404",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-06-02T07:25:03Z",
+      "side": 1,
+      "message": "I feel that this (and also the logic in the dialog) is more complicated than necessary, and one reason for this is that we are using the same profile structure as nassh, but we don\u0027t have to.\n\nCan we store the extra container info in *a single object* (probably in the settings prefs) like this:\n\n```\n{\n    \u0027termina:penguin\u0027: { description: \u0027linux\u0027, \u0027terminal-profile\u0027: \u0027abcd\u0027},\n    \u0027somevm:somecontainer\u0027: { description: \u0027linux\u0027, \u0027terminal-profile\u0027: \u0027abcd\u0027},\n}\n```\n\nA container can be missing from this object, and we don\u0027t proactively add it until the user explicity edits it with the dialog. In `TerminalHomeApp.render()`, if the extra info is missing, we just assume the default.\n\nAnother thing is about the key, here I follow you to use `:` to separate vm name and container name, but for robustness, we might want to follow what we do here https://osscs.corp.google.com/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/terminal/js/terminal_info.js;l\u003d347?q\u003dterminal_info\u0026ss\u003dchromiumos%2Fchromiumos%2Fcodesearch",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 0
+      },
+      "revId": "4167695f89924c3dbdadecd475a69f3faeeb1b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
