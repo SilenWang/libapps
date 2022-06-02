@@ -22,6 +22,30 @@
       },
       "revId": "9d860ce56defb4e8b4d45f4061b7c2e396f45a6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58888085_f3ba8fb8",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-06-02T04:47:03Z",
+      "side": 1,
+      "message": "When launching from the home tab, we need this param to specify when the non-default profile is being used.  After that, launchInfo is used.",
+      "parentUuid": "a945851f_05a418b2",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 61
+      },
+      "revId": "9d860ce56defb4e8b4d45f4061b7c2e396f45a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
