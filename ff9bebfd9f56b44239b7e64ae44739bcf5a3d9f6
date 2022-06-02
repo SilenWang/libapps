@@ -16,6 +16,29 @@
       "message": "The docs don\u0027t really explain what fd is for:\n\nhttps://github.com/WebAssembly/WASI/blob/main/phases/snapshot/docs.md#-path_filestat_getfd-fd-flags-lookupflags-path-string---resultfilestat-errno\n\nI was playing around with this and AFAICT only fstatat() results in handle_path_filestat_get being called?\n\nWhat\u0027s calling into this? I don\u0027t see fstatat() calls in openssh.",
       "revId": "ff9bebfd9f56b44239b7e64ae44739bcf5a3d9f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cacecf4e_643ad0ff",
+        "filename": "wassh/js/syscall_handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-06-02T06:38:49Z",
+      "side": 1,
+      "message": "Should this be:\nfh.target + \u0027/\u0027 + path\n?",
+      "range": {
+        "startLine": 131,
+        "startChar": 31,
+        "endLine": 131,
+        "endChar": 47
+      },
+      "revId": "ff9bebfd9f56b44239b7e64ae44739bcf5a3d9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
