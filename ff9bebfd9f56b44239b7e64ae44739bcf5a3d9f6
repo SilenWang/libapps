@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d4d2e0_510a272e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-06-02T06:32:48Z",
+      "side": 1,
+      "message": "The docs don\u0027t really explain what fd is for:\n\nhttps://github.com/WebAssembly/WASI/blob/main/phases/snapshot/docs.md#-path_filestat_getfd-fd-flags-lookupflags-path-string---resultfilestat-errno\n\nI was playing around with this and AFAICT only fstatat() results in handle_path_filestat_get being called?\n\nWhat\u0027s calling into this? I don\u0027t see fstatat() calls in openssh.",
+      "revId": "ff9bebfd9f56b44239b7e64ae44739bcf5a3d9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
