@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6501ce97_eae9a527",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-06-02T07:05:34Z",
+      "side": 1,
+      "message": "I tried to add tests for https://chromium-review.googlesource.com/c/apps/libapps/+/3676244 but couldn\u0027t figure it out.\n\nCould you please help me understand what I\u0027m doing wrong? :)",
+      "revId": "62cd51c07a650fec63aa18e3a0979c69aba9bf5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5058774_afb712a1",
+        "filename": "wassh/test/stat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-06-02T07:05:34Z",
+      "side": 1,
+      "message": "This form makes wasi-libc(?)\u0027s _start(?) do something that results in an early exit?",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 34
+      },
+      "revId": "62cd51c07a650fec63aa18e3a0979c69aba9bf5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8cfe30d_34358ddc",
+        "filename": "wassh/test/stat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-06-02T07:05:34Z",
+      "side": 1,
+      "message": "This is what I get if I run the program on Linux and not via wasm etc.",
+      "range": {
+        "startLine": 58,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 20
+      },
+      "revId": "62cd51c07a650fec63aa18e3a0979c69aba9bf5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "869af31b_2eadb219",
+        "filename": "wassh/test/stat.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-06-02T07:05:34Z",
+      "side": 1,
+      "message": "I\u0027m confused by RemoteReceiverWasiPreview1 vs DirectWasiPreview1.",
+      "range": {
+        "startLine": 17,
+        "startChar": 53,
+        "endLine": 17,
+        "endChar": 79
+      },
+      "revId": "62cd51c07a650fec63aa18e3a0979c69aba9bf5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
