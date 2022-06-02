@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2897d3f4_88235507",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-06-02T00:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b6c3b62_6bb47760",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 47
+      },
+      "revId": "9eb0fcb362a01ee82bee8108d3af50a95877a4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dda2e1ee_7426d1fe",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-01T08:09:21Z",
       "side": 1,
       "message": "do we need this? Looks like getProfileIds() already has such logic",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 32
+      },
+      "revId": "9eb0fcb362a01ee82bee8108d3af50a95877a4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "550f609a_853d5420",
+        "filename": "terminal/js/terminal_settings_profile_selector.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-06-02T00:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dda2e1ee_7426d1fe",
       "range": {
         "startLine": 63,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6fe0ad0_5191ab2e",
+        "filename": "terminal/js/terminal_settings_profile_selector.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-06-02T00:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa609d75_a2f213fc",
+      "range": {
+        "startLine": 65,
+        "startChar": 17,
+        "endLine": 67,
+        "endChar": 63
+      },
+      "revId": "9eb0fcb362a01ee82bee8108d3af50a95877a4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2714328e_def30795",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-06-01T08:09:21Z",
       "side": 1,
       "message": "do you actually want to put it in the title?",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 26
+      },
+      "revId": "9eb0fcb362a01ee82bee8108d3af50a95877a4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae9b66ee_6dacc688",
+        "filename": "terminal/js/terminal_settings_profile_selector.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-06-02T00:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2714328e_def30795",
       "range": {
         "startLine": 90,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ef4726d_4d97e744",
+        "filename": "terminal/js/terminal_settings_profile_selector.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-06-02T00:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4330f44b_2d8f6de9",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 49
+      },
+      "revId": "9eb0fcb362a01ee82bee8108d3af50a95877a4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d44cd5c_a94e8f6f",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1180ab71_62f654fb",
+        "filename": "terminal/js/terminal_settings_profile_selector.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-06-02T00:19:56Z",
+      "side": 1,
+      "message": "I think any char is ok.",
+      "parentUuid": "7d44cd5c_a94e8f6f",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 36
+      },
+      "revId": "9eb0fcb362a01ee82bee8108d3af50a95877a4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23c5c50a_ade4c665",
@@ -152,6 +296,30 @@
       "writtenOn": "2022-06-01T08:09:21Z",
       "side": 1,
       "message": "I don\u0027t htink you need to call this since `deleteProfile` already update the profile ids? And I think it is clearer to rename `updateStorage_()` to something like `updateProfileIds_()` because that is all it does.",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 32
+      },
+      "revId": "9eb0fcb362a01ee82bee8108d3af50a95877a4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14d58ac3_3f620eaf",
+        "filename": "terminal/js/terminal_settings_profile_selector.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-06-02T00:19:56Z",
+      "side": 1,
+      "message": "inlined updateStorage_() since it is only used in one place now",
+      "parentUuid": "23c5c50a_ade4c665",
       "range": {
         "startLine": 177,
         "startChar": 0,
