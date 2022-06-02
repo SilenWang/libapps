@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a93c915_8f8b1590",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-06-02T06:33:29Z",
+      "side": 1,
+      "message": "I think it is nicer to not set the param at all if it is missing?",
+      "range": {
+        "startLine": 285,
+        "startChar": 50,
+        "endLine": 286,
+        "endChar": 61
+      },
+      "revId": "f9cab1d9c08963bb35e4ce54b08e4f515ad5a029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6018868_78f063dd",
+        "filename": "terminal/js/terminal_info.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-06-02T06:33:29Z",
+      "side": 1,
+      "message": "1) do we ever set the `settings_profile` on a ssh url? I think this is only for tmux and vsh?\n\n2) parentLaunchInfo here can be undefined if we are launching from the launcher, right?\n\n3) Nassh always set the profile here [1]. Do we also want to set it again by ourselves? \n\nI think maybe it is better to not use `settingsProfileId` at all for ssh.\n\n[1] https://osscs.corp.google.com/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/nassh/js/nassh_command_instance.js;l\u003d1159",
+      "range": {
+        "startLine": 234,
+        "startChar": 27,
+        "endLine": 235,
+        "endChar": 46
+      },
+      "revId": "1348d130c21a7c98b2fbb6746ef0008261e06f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "277171b2_c4acec9d",
+        "filename": "terminal/js/terminal_info.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-06-02T06:33:29Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to check parent here. The convention currently is that we only follow parent if the url is the default url without any url params. But since we reach here, we do have url params, and we are probably launching from:\n\n1) the launcher, which sets the vsh url parameter. In this case, we don\u0027t have a parent.\n2) from the home tab. Following the parent (home tab) here also don\u0027t make sense",
+      "range": {
+        "startLine": 341,
+        "startChar": 8,
+        "endLine": 341,
+        "endChar": 43
+      },
+      "revId": "1348d130c21a7c98b2fbb6746ef0008261e06f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
