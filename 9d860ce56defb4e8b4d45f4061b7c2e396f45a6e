@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a945851f_05a418b2",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-06-02T04:25:16Z",
+      "side": 1,
+      "message": "I think we talked about this and agree that we can get everything we need from launchinfo?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 61
+      },
+      "revId": "9d860ce56defb4e8b4d45f4061b7c2e396f45a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
