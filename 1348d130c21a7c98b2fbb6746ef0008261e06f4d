@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "447596d1_84edadab",
+        "filename": "terminal/js/terminal_info.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-06-03T06:37:55Z",
+      "side": 1,
+      "message": "1. We use the settings_profile on ssh so we can immediately show the correct bg color and avoid any flashes.  This is done in TerminalSource, and also in JS code.\n\n2. When using launcher, it looks like since we first create home tab, and then ssh tab, the ssh tab has home tab as opener.  But I guess there could be ways that parentInfo could be null, so I will guard for it.\n\n3. We want to set it before nassh sets it, or at least we want to make sure we don\u0027t set it to something different to nassh to avoid flashes.",
+      "parentUuid": "e6018868_78f063dd",
+      "range": {
+        "startLine": 234,
+        "startChar": 27,
+        "endLine": 235,
+        "endChar": 46
+      },
+      "revId": "1348d130c21a7c98b2fbb6746ef0008261e06f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "277171b2_c4acec9d",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-02T06:33:29Z",
       "side": 1,
       "message": "I don\u0027t think we want to check parent here. The convention currently is that we only follow parent if the url is the default url without any url params. But since we reach here, we do have url params, and we are probably launching from:\n\n1) the launcher, which sets the vsh url parameter. In this case, we don\u0027t have a parent.\n2) from the home tab. Following the parent (home tab) here also don\u0027t make sense",
+      "range": {
+        "startLine": 341,
+        "startChar": 8,
+        "endLine": 341,
+        "endChar": 43
+      },
+      "revId": "1348d130c21a7c98b2fbb6746ef0008261e06f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22784843_3e3a1d9f",
+        "filename": "terminal/js/terminal_info.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-06-03T06:37:55Z",
+      "side": 1,
+      "message": "This is needed when doing new-tab from a terminal.",
+      "parentUuid": "277171b2_c4acec9d",
       "range": {
         "startLine": 341,
         "startChar": 8,
