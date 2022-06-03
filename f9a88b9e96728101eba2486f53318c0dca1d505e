@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3fb89aa_12c0ed7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115906
+      },
+      "writtenOn": "2022-06-03T23:13:29Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with this code but I\u0027ve been told that this needs to land before a dev cut in order to not break terminal. +1 stamp",
+      "revId": "f9a88b9e96728101eba2486f53318c0dca1d505e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
