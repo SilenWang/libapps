@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4747de88_ee9eb0a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-06-09T18:05:05Z",
+      "side": 1,
+      "message": "annoyingly if i just waited longer to upgrade you wouldn\u0027t have seen a problem :/",
+      "revId": "95f0b15e7a1cc8a1f08609bcdb554ac423c45470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
