@@ -222,6 +222,30 @@
       },
       "revId": "4167695f89924c3dbdadecd475a69f3faeeb1b3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4329f662_df420659",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-06-09T02:01:24Z",
+      "side": 1,
+      "message": "It is easy (actually easier I would say) to NOT use the nassh profile structure even if you want to support multiple profiles for a containers.\n\nWhat you currently have is first a list of profile ids (e.g. [\u0027abcd\u0027, \u00271234\u0027]) and then a flat list of attributes (e.g. \u0027.../abcd/description\u0027, \u0027.../abcd/vm-name\u0027, \u0027.../1234/description\u0027...). You can just merge them and have a single array of objects:\n\n```\n[\n    {description: \u0027...\u0027, vmName: \u0027...\u0027, ...},\n    ...\n]\n```\n\nI think this is much simpler, and you will be operating on just JS array and objects instead of dealing with the stroage API. It is also nice that committing the changes is atomic (since you only need to write to the prefs once).\n\nWe were not able to do this for nassh and hterm because they are expecting the preference to be stored in a particular way, but we do have a choice here.\n\nSince you have already landed the code, it is fine if you don\u0027t want to change it. But I think it worth pointing that there is a better way.",
+      "parentUuid": "83faba8d_1bf4426e",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 0
+      },
+      "revId": "4167695f89924c3dbdadecd475a69f3faeeb1b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
