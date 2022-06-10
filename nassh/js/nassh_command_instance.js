@@ -1090,6 +1090,7 @@ CommandInstance.prototype.connectTo = async function(params, finalize) {
       this.relay_ = new RelayCorp(this.io, options, this.terminalLocation,
                                   this.sessionStorage, this.localPrefs_);
     } else {
+      options['--report-ack-latency'] = !this.isMount;
       this.relay_ = new RelayCorpv4(this.io, options, this.terminalLocation,
                                     this.sessionStorage, this.localPrefs_);
     }
