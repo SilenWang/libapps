@@ -1037,6 +1037,8 @@ CommandInstance.prototype.connectTo = async function(params, finalize) {
     setDefaultBackend(/** @type {string} */ (options['--field-trial-buffer']));
   }
 
+  options['--report-ack-latency'] = !this.isMount;
+
   // Start driving non-CrOS people to the extension variant.
   // We do this only for newer versions so we don't flag users on EOL devices
   // who can't migrate to the extension.
@@ -1349,7 +1351,6 @@ export function postProcessOptions(options, hostname, username) {
       '--proxy-port': '443',
       '--proxy-mode': proxyMode,
       '--use-ssl': true,
-      '--report-ack-latency': true,
       '--report-connect-attempts': true,
       '--relay-protocol': 'v2',
       '--ssh-agent': 'gnubby',
