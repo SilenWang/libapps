@@ -294,14 +294,14 @@ it('tokenizeOptions', () => {
   // Check the meaning of the options.
   rv = tokenizeOptions(
       // Check plain options.
-      '--report-ack-latency ' +
+      '--report-connect-attempts ' +
       // Check options w/values.
       '--config=google ' +
       // Check off options.
       '--no-use-xhr ',
   );
   assert.equal('object', typeof rv);
-  assert.isTrue(rv['--report-ack-latency']);
+  assert.isTrue(rv['--report-connect-attempts']);
   assert.equal('google', rv['--config']);
   assert.isFalse(rv['--use-xhr']);
 
