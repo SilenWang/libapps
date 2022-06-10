@@ -1019,6 +1019,8 @@ CommandInstance.prototype.connectTo = async function(params, finalize) {
     setDefaultBackend(/** @type {string} */ (options['--field-trial-buffer']));
   }
 
+  options['--report-ack-latency'] = !this.isMount;
+
   // Start driving non-CrOS people to the extension variant.
   // We do this only for newer versions so we don't flag users on EOL devices
   // who can't migrate to the extension.
@@ -1598,6 +1600,8 @@ CommandInstance.prototype.onConnectDialog_.mountProfile = function(
  */
 CommandInstance.prototype.onConnectDialog_.sftpConnectToProfile =
     function(dialogFrame, profileID) {
+  console.log("COMMAND: sftpconnet");
+
   dialogFrame.close();
 
   this.sftpConnectToProfile(profileID);
@@ -1612,6 +1616,8 @@ CommandInstance.prototype.onConnectDialog_.sftpConnectToProfile =
  */
 CommandInstance.prototype.onConnectDialog_.connectToProfile = function(
     dialogFrame, profileID) {
+
+  console.log("COMMAND: regular connect");
   dialogFrame.close();
 
   this.connectToProfile(profileID);
