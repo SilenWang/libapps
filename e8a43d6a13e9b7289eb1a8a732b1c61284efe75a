@@ -16,6 +16,23 @@
       "message": "fwiw, i verified this detected the chrome.runtime.getBackgroundPage error.  so this would have helped kokoro detect it before merging.",
       "revId": "e8a43d6a13e9b7289eb1a8a732b1c61284efe75a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a39d2d72_d7f769c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-06-10T00:24:00Z",
+      "side": 1,
+      "message": "When I patch this in, all tests give this error:\n  1) lib_test.js\n       uncaught framework errors:\n     TypeError: Cannot read property \u0027join\u0027 of null\n      at Context.\u003canonymous\u003e (file:///home/joelhockey/libapps/libdot/js/lib_test.js:41:63)",
+      "revId": "e8a43d6a13e9b7289eb1a8a732b1c61284efe75a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
