@@ -1008,7 +1008,7 @@ CommandInstance.prototype.connectTo = async function(params, finalize) {
   });
 
   // Finally post process the combined result.
-  options = postProcessOptions(options, params.hostname, params.username);
+  options = postProcessOptions(options, params.hostname, params.username); /////
 
   // Merge ssh options from the ssh:// URI that we believe are safe.
   params.userSshArgs = [];
@@ -1090,6 +1090,7 @@ CommandInstance.prototype.connectTo = async function(params, finalize) {
       this.relay_ = new RelayCorp(this.io, options, this.terminalLocation,
                                   this.sessionStorage, this.localPrefs_);
     } else {
+      options['--report-ack-latency'] = !this.isMount;
       this.relay_ = new RelayCorpv4(this.io, options, this.terminalLocation,
                                     this.sessionStorage, this.localPrefs_);
     }
