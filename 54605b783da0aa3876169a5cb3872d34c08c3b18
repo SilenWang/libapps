@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbf2f145_949da539",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-06-13T16:00:16Z",
+      "side": 1,
+      "message": "this turns it on for everyone, not just Google configs\n\nprob want to put this below where you had it before",
+      "revId": "54605b783da0aa3876169a5cb3872d34c08c3b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

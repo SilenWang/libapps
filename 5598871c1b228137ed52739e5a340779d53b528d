@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b059ed4_567ee057",
+        "filename": ".DS_Store",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-06-13T16:00:16Z",
+      "side": 0,
+      "message": "we shouldn\u0027t be storing macOS data like this\n\ncan you add it to .gitignore ?",
+      "revId": "5598871c1b228137ed52739e5a340779d53b528d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
