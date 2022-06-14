@@ -409,6 +409,8 @@ export function RelayCorpWsStream(fd) {
 
   // Number of connect attempts made.
   this.connectCount_ = 0;
+
+  this.lastAckReadCount_ = 0;
 }
 
 /**
@@ -522,6 +524,8 @@ RelayCorpWsStream.prototype.onSocketData_ = function(e) {
     this.readCount_ += data.byteLength;
   }
 
+  //console.log('finished read: ', this.readCount_);
+
   // isRead == false since for WebSocket we don't need to send another read
   // request, we will get new data as soon as it comes.
   this.requestSuccess_(false);
@@ -548,8 +552,9 @@ RelayCorpWsStream.prototype.onSocketError_ = function(e) {
  * @override
  */
 RelayCorpWsStream.prototype.sendWrite_ = function() {
+  //console.log('sendWrite_: writeBuffer_.isEmpty() = ', this.writeBuffer_.isEmpty());
   if (!this.socket_ || this.socket_.readyState != 1 ||
-      this.writeBuffer_.isEmpty()) {
+      (this.writeBuffer_.isEmpty() && this.lastAckReadCount_ === this.readCount_)) {
     // Nothing to write or socket is not ready.
     return;
   }
@@ -581,6 +586,8 @@ RelayCorpWsStream.prototype.sendWrite_ = function() {
 
   this.socket_.send(buf);
   this.sentCount_ += dataBuffer.length;
+  this.lastAckReadCount_ = this.readCount_;
+  //console.log(`sendWrite_: sendSize=${buf.byteLength} lastAckReadCount_=${this.lastAckReadCount_}`);
 
   // Track ack latency.
   this.ackTime_ = Date.now();
