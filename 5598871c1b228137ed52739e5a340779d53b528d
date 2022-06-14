@@ -16,6 +16,24 @@
       "message": "we shouldn\u0027t be storing macOS data like this\n\ncan you add it to .gitignore ?",
       "revId": "5598871c1b228137ed52739e5a340779d53b528d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5949de86_3cdcf3fc",
+        "filename": ".DS_Store",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-06-14T07:16:27Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "4b059ed4_567ee057",
+      "revId": "5598871c1b228137ed52739e5a340779d53b528d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
