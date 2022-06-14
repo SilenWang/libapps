@@ -34,6 +34,24 @@
       "parentUuid": "dbf2f145_949da539",
       "revId": "54605b783da0aa3876169a5cb3872d34c08c3b18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d745b460_e3a27688",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-06-14T14:46:12Z",
+      "side": 1,
+      "message": "`--report-ack-latency` is set to `true` for everyone using `--config\u003dgoogle`.  that isn\u0027t all users of Secure Shell, and isn\u0027t all users of relay servers.  the relay protocol is open source and we\u0027ve seen people do their own implementations.  that\u0027s why you want to keep the logic contained within the `if (rv[\u0027--config\u0027] \u003d\u003d \u0027google\u0027) {` block.",
+      "parentUuid": "a4b0b5a3_a18aa31b",
+      "revId": "54605b783da0aa3876169a5cb3872d34c08c3b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
