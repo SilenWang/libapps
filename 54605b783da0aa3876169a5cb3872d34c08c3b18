@@ -16,6 +16,24 @@
       "message": "this turns it on for everyone, not just Google configs\n\nprob want to put this below where you had it before",
       "revId": "54605b783da0aa3876169a5cb3872d34c08c3b18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4b0b5a3_a18aa31b",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-06-14T07:14:57Z",
+      "side": 1,
+      "message": "--report-ack-latency was being set to true for everyone to begin with right, with the call to postProcessOptions() on l. 993?\n\nalso the reporter is only in the corpv4 code so the it should never be on for non-Google configs IIUC. lmk if the new placement works, thanks!",
+      "parentUuid": "dbf2f145_949da539",
+      "revId": "54605b783da0aa3876169a5cb3872d34c08c3b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
