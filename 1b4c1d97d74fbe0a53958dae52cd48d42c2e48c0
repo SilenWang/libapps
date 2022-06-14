@@ -22,6 +22,30 @@
       },
       "revId": "1b4c1d97d74fbe0a53958dae52cd48d42c2e48c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1102329_2325c899",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-06-14T01:29:07Z",
+      "side": 1,
+      "message": "I need the empty icon from the start, else the browser will put the default icon which I think is meant to be the globe?",
+      "parentUuid": "0d69cb22_cd905c11",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 65
+      },
+      "revId": "1b4c1d97d74fbe0a53958dae52cd48d42c2e48c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
