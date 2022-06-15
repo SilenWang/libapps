@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a3129c1_6cc86cd2",
+        "filename": ".gitignore",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-06-15T02:31:19Z",
+      "side": 1,
+      "message": "\"macOS\" is the official term\n\nperiod at the end of sentences",
+      "revId": "7be9f0c5e0b0b974fd2fe7f995769313773aa013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab5df64d_badfba0a",
+        "filename": ".gitignore",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-06-15T02:31:19Z",
+      "side": 1,
+      "message": "there should be a newline at the end of the file",
+      "revId": "7be9f0c5e0b0b974fd2fe7f995769313773aa013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91d84c20_6e6436d8",
+        "filename": "nassh/.gitignore",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-06-15T02:31:19Z",
+      "side": 1,
+      "message": "don\u0027t need this -- the top-level .gitignore already covers it",
+      "revId": "7be9f0c5e0b0b974fd2fe7f995769313773aa013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
