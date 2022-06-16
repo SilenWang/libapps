@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c81466e5_85731ab2",
+        "filename": ".gitignore",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-06-16T19:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a3129c1_6cc86cd2",
+      "revId": "7be9f0c5e0b0b974fd2fe7f995769313773aa013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab5df64d_badfba0a",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04401773_54d9519b",
+        "filename": ".gitignore",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-06-16T19:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab5df64d_badfba0a",
+      "revId": "7be9f0c5e0b0b974fd2fe7f995769313773aa013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91d84c20_6e6436d8",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-06-15T02:31:19Z",
       "side": 1,
       "message": "don\u0027t need this -- the top-level .gitignore already covers it",
+      "revId": "7be9f0c5e0b0b974fd2fe7f995769313773aa013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "886d774f_6a188ac7",
+        "filename": "nassh/.gitignore",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-06-16T19:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91d84c20_6e6436d8",
       "revId": "7be9f0c5e0b0b974fd2fe7f995769313773aa013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
