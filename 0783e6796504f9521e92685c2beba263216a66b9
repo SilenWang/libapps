@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37577651_c574930b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-06-16T05:30:36Z",
+      "side": 1,
+      "message": "Hi Mike, we are starting to experiment with xterm.js. Can you let me know whether it is fine to add the dependency into nassh_deps_rollup_shim.js? It only increases SecureShell-xxx.zip by about 100KB.\n\nAn alternative to this is that terminal will has its own shim file. We can do this, but the building process will get a bit more complicated.",
+      "revId": "0783e6796504f9521e92685c2beba263216a66b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
