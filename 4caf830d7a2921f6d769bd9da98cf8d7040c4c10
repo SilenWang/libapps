@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1e5b182_0aa92fc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2022-06-23T21:28:55Z",
+      "side": 1,
+      "message": "Hello, unfortunately there was a regression in the smart card library in 1.3.7.2: the \"addOnDisposeCallback\" method became unaccessible on the Context class (related to us enabling Closure Compiler advanced optimizations). It was fixed in https://github.com/GoogleChromeLabs/chromeos_smart_card_connector/pull/699/files; I\u0027m yet to create a release with this fix included.\n\nAFAICS, addOnDisposeCallback() is called by nassh/js/nassh_agent_backend_gsc.js.",
+      "revId": "4caf830d7a2921f6d769bd9da98cf8d7040c4c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
