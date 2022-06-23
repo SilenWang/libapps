@@ -34,6 +34,24 @@
       "parentUuid": "c1e5b182_0aa92fc0",
       "revId": "4caf830d7a2921f6d769bd9da98cf8d7040c4c10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de70dd62_47a15650",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2022-06-23T21:41:44Z",
+      "side": 1,
+      "message": "Last time I tried (it was a couple of years ago though), google skeys didn\u0027t work, so I gave up on that and ordered dedicated Yubikeys.",
+      "parentUuid": "8c94347a_830e0fdb",
+      "revId": "4caf830d7a2921f6d769bd9da98cf8d7040c4c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
