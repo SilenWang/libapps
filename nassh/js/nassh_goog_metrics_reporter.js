@@ -447,6 +447,23 @@ export class GoogMetricsReporter {
   }
 
   /**
+   * Gets client OS.
+   * @return {string} Name of OS.
+   */
+  getOs_() {
+    switch(hterm.os) {
+      case 'mac':
+        return 'gmac';
+      case 'linux':
+        return 'glinux';
+      case 'windows':
+        return 'gwindows';
+      default:
+        return hterm.os;
+    }
+  }
+
+  /**
    * Finds the GCE zone of the instance with the given hostname.
    *
    * @param {!Array<!Object>|undefined} instances Array of instances assigned to
