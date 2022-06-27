@@ -52,6 +52,24 @@
       "parentUuid": "8c94347a_830e0fdb",
       "revId": "4caf830d7a2921f6d769bd9da98cf8d7040c4c10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3365cbfc_f840f5e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2022-06-27T12:15:20Z",
+      "side": 1,
+      "message": "Published the fix for the regression at https://github.com/GoogleChromeLabs/chromeos_smart_card_connector/releases/tag/1.3.8.0 (I could do the uprev in libapps myself, but only in a few days due to other priorities).\n\nP.S. I have *not* tested the new version with libapps. But, as a mid-term plan, will work on implementing automated tests on the chromeos_smart_card_connector side for these kinds of regressions.",
+      "parentUuid": "de70dd62_47a15650",
+      "revId": "4caf830d7a2921f6d769bd9da98cf8d7040c4c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
