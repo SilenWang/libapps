@@ -83,8 +83,9 @@ const CLIENT_TITLE = 'nassh';
  * @readonly
  * @const {string}
  */
-const SERVER_APP_ID =
-    GoogleSmartCard.PcscLiteCommon.Constants.SERVER_OFFICIAL_APP_ID;
+const SERVER_APP_ID = GoogleSmartCard
+    ? GoogleSmartCard.PcscLiteCommon.Constants.SERVER_OFFICIAL_APP_ID
+    : 'unknown';
 
 /**
  * The PC/SC-Lite compatible API used in the current GSC context.
