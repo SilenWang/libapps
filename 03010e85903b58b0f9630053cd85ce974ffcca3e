@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14a41a54_4c9fd26e",
+        "filename": "nassh/html/iwa_ssh.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-06-29T23:14:37Z",
+      "side": 1,
+      "message": "no need to mention that a line was deleted here",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 45
+      },
+      "revId": "03010e85903b58b0f9630053cd85ce974ffcca3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9fedc6d_f6b52143",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-06-29T23:14:37Z",
+      "side": 1,
+      "message": "This should probably be a string instead of null to match the documentation. Maybe \u0027unknown\u0027 so that if it shows up in an error we know we hit this path? Empty strings can have a lot of causes, so it\u0027s nice to use more traceable values when possible.",
+      "range": {
+        "startLine": 88,
+        "startChar": 6,
+        "endLine": 88,
+        "endChar": 10
+      },
+      "revId": "03010e85903b58b0f9630053cd85ce974ffcca3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
