@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a28be61_f5b5b2d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126309
+      },
+      "writtenOn": "2022-06-30T10:44:10Z",
+      "side": 1,
+      "message": "LGTM (to be clear, I haven\u0027t done a manual test myself)",
+      "revId": "db1510b0a75256f7c511449f13eb52f762b1f5dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
