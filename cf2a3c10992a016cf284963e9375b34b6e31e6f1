@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d65f590_345b8051",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1252033
+      },
+      "writtenOn": "2022-07-01T18:50:34Z",
+      "side": 1,
+      "message": "Great work on this CL!",
+      "revId": "cf2a3c10992a016cf284963e9375b34b6e31e6f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad0bf391_42f67eee",
+        "filename": "nassh/js/nassh_fs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1252033
+      },
+      "writtenOn": "2022-07-01T18:50:34Z",
+      "side": 1,
+      "message": "I think this line here can be removed. The two lines below explain well what this function does.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "cf2a3c10992a016cf284963e9375b34b6e31e6f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b415ecb2_cb90a75a",
@@ -31,6 +71,29 @@
       "writtenOn": "2022-07-01T18:46:37Z",
       "side": 1,
       "message": "nit: newline before the \u0027try\u0027",
+      "revId": "cf2a3c10992a016cf284963e9375b34b6e31e6f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2521fca_35062424",
+        "filename": "nassh/js/nassh_fs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1252033
+      },
+      "writtenOn": "2022-07-01T18:50:34Z",
+      "side": 1,
+      "message": "optional: This would also be good as a constant similar to `size`.",
+      "range": {
+        "startLine": 40,
+        "startChar": 55,
+        "endLine": 40,
+        "endChar": 71
+      },
       "revId": "cf2a3c10992a016cf284963e9375b34b6e31e6f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
