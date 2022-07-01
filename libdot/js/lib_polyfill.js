@@ -47,3 +47,22 @@ lib.polyfill.BlobText = function() {
 if (typeof Blob.prototype.arrayBuffer != 'function') {
   Blob.prototype.text = lib.polyfill.BlobText;
 }
+
+/**
+ * @fileoverview Code to be run before loading nassh js files.
+ *
+ * @suppress {lintChecks}
+ */
+
+// Polyfill `getManifest()` so that nassh is happy.
+lib.polyfill.RuntimeGetManifest = function () {
+  return /** @type {!chrome.runtime.Manifest} */ ({
+    'name': 'SSH',
+    'version': lib.f.getChromeMilestone(),
+    'icons': {'192': '/images/dev/crostini-192.png'},
+   });
+}
+
+if(chrome?.runtime && !chrome.runtime.getManifest) {
+  chrome.runtime.getManifest = lib.polyfill.RuntimeGetManifest;
+}
