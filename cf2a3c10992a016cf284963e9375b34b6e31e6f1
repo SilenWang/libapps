@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32cfdacf_7d067ff7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-01T18:46:37Z",
+      "side": 1,
+      "message": "The format for commit messages is always:\n\nSingle line title/summary\n\nLonger description wrapped to 72 characters with each paragraph\ncontaining a new line before and after.\n\nBug: a bug number, which we need to file",
+      "revId": "cf2a3c10992a016cf284963e9375b34b6e31e6f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b415ecb2_cb90a75a",
+        "filename": "nassh/js/nassh_fs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-01T18:46:37Z",
+      "side": 1,
+      "message": "nit: newline before the \u0027try\u0027",
+      "revId": "cf2a3c10992a016cf284963e9375b34b6e31e6f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
