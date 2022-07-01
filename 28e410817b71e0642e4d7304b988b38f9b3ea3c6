@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "983776a8_c9c20ce9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-07-01T20:43:26Z",
+      "side": 1,
+      "message": "Thank you for the advice!\n(Reminder: my CL should not be submitted until Noel\u0027s lib.f.isExtension() function is submitted so that I can uncomment it out in the code.)",
+      "revId": "28e410817b71e0642e4d7304b988b38f9b3ea3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
