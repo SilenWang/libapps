@@ -27,8 +27,10 @@ export async function getFileSystem() {
         });
   }
 
-  await promisify(navigator.webkitPersistentStorage.requestQuota
-      .bind(navigator.webkitPersistentStorage))(size);
+  if (!lib.f.isExtension()) {
+    await promisify(navigator.webkitPersistentStorage.requestQuota
+        .bind(navigator.webkitPersistentStorage))(size);
+  }
 
   try {
     const fileSystem = await promisify(requestFS)(window.PERSISTENT, size);
