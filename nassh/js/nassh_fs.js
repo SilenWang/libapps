@@ -13,27 +13,36 @@
  *
  * @return {!Promise<!FileSystem>} The root filesystem handle.
  */
-export function getFileSystem() {
+export async function getFileSystem() {
   const requestFS = window.requestFileSystem || window.webkitRequestFileSystem;
+  const size = 16 * 1024 * 1024;
 
-  return new Promise((resolve, reject) => {
-    function onFileSystem(fileSystem) {
-      // We create /.ssh/identity/ subdir for storing keys.  We need a dedicated
-      // subdir for users to import files to avoid collisions with standard ssh
-      // config files.
-      lib.fs.getOrCreateDirectory(fileSystem.root, '/.ssh/identity')
-        .then(() => resolve(fileSystem))
-        .catch(reject);
-    }
+  // A promising function
+  // Converts a function that takes a success and failure callback
+  // as its last two parameters into a function that returns a promise.
+  function promisify(fn) {
+    return (...args) =>
+        new Promise((resolve, reject) => {
+          fn(...args, resolve, reject);
+        });
+  }
 
-    requestFS(window.PERSISTENT,
-              16 * 1024 * 1024,
-              onFileSystem,
-              (e) => {
-                console.error(`Error initializing filesystem: ${e}`);
-                reject(e);
-              });
-  });
+  await promisify(navigator.webkitPersistentStorage.requestQuota
+      .bind(navigator.webkitPersistentStorage))(size);
+
+  try {
+    const fileSystem = await promisify(requestFS)(window.PERSISTENT, size);
+    const path = '/.ssh/identity';
+
+    // We create /.ssh/identity/ subdir for storing keys.  We need a dedicated
+    // subdir for users to import files to avoid collisions with standard ssh
+    // config files.
+    await lib.fs.getOrCreateDirectory(fileSystem.root, path);
+    return fileSystem;
+  } catch (e) {
+    console.error(`Error initializing filesystem: ${e}`);
+    throw e;
+  }
 }
 
 /**
