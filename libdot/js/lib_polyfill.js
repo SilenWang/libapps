@@ -47,3 +47,28 @@ lib.polyfill.BlobText = function() {
 if (typeof Blob.prototype.arrayBuffer != 'function') {
   Blob.prototype.text = lib.polyfill.BlobText;
 }
+
+/**
+ * Defines getManifest in case this is loaded as a web page.
+ *
+ * @returns {!chrome.runtime.Manifest}
+ */
+lib.polyfill.RuntimeGetManifest = function () {
+  return /** @type {!chrome.runtime.Manifest} */ ({
+    'name': 'SSH',
+    'version': lib.f.getChromeMilestone(),
+    'icons': {'192': '/images/dev/crostini-192.png'},
+   });
+}
+
+if (!chrome) {
+  self.chrome = {};
+}
+
+if (!chrome.runtime) {
+  chrome.runtime = {};
+}
+
+if (!chrome.runtime.getManifest) {
+  chrome.runtime.getManifest = lib.polyfill.RuntimeGetManifest;
+}
