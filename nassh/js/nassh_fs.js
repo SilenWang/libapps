@@ -27,6 +27,11 @@ export async function getFileSystem() {
         });
   }
 
+  if (!lib.f.isExtension()) {
+    await promisify(navigator.webkitPersistentStorage.requestQuota
+        .bind(navigator.webkitPersistentStorage))(size);
+  }
+
   try {
     const fileSystem = await promisify(requestFS)(window.PERSISTENT, size);
     const path = '/.ssh/identity';
