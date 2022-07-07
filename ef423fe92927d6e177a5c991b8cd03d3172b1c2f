@@ -16,6 +16,24 @@
       "message": "Update the CL description, and add a paragraph to it saying a downstream CL will add a requestQuota call that also uses the promisify() function. Once that\u0027s updated we can send this to vapier@",
       "revId": "ef423fe92927d6e177a5c991b8cd03d3172b1c2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "064c5692_197f3388",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-07T06:16:36Z",
+      "side": 1,
+      "message": "Oh, we also need to file a bug for this.",
+      "parentUuid": "02eadbe4_de9ecc28",
+      "revId": "ef423fe92927d6e177a5c991b8cd03d3172b1c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
