@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a68c8a6c_cb66d1be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-07T06:18:29Z",
+      "side": 1,
+      "message": "We\u0027ll need to add a bug for this too",
+      "revId": "d61eaa22d2bbbf8c0bee83e776a4093383b56225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4b46f22_77f3c031",
+        "filename": "libdot/js/lib_polyfill.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-07T06:18:29Z",
+      "side": 1,
+      "message": "Mike, is there a way to simplify this? chrome.rumtime doesn\u0027t always seem to be defined.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 1
+      },
+      "revId": "d61eaa22d2bbbf8c0bee83e776a4093383b56225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
