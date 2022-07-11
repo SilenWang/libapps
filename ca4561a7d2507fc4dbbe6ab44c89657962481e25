@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e88e36_8f2563af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-11T22:28:33Z",
+      "side": 1,
+      "message": "I guess this should be:\n`nassh: Replace chrome.runtime.getURL with helper function` ?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "ca4561a7d2507fc4dbbe6ab44c89657962481e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba7dda18_af6cfd16",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-11T22:28:33Z",
+      "side": 1,
+      "message": "Create and add a bug.",
+      "revId": "ca4561a7d2507fc4dbbe6ab44c89657962481e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
