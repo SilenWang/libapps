@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e04a02da_55c82b6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-11T17:14:52Z",
+      "side": 1,
+      "message": "usually in here we write like:\n\n libdot: polyfill: move manifest polyfill to common code",
+      "revId": "567c4fd48ae8a077cf31954dc4b0ecd18f64b997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13df0c5c_a356fc4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-11T17:14:52Z",
+      "side": 1,
+      "message": "looking at the usage a bit more, it\u0027ll prob be easier to flip this around so chrome.runtime.getManifest isn\u0027t the entry point\n\nhow about adding a helper to nassh.js like:\n\n```\nfunction getManifest() {\n  if (window?.chrome?.runtime?.getManifest) {\n    return chrome.runtime.getManifest();\n  } else {\n    return {\n      \u0027name\u0027: \u0027SSH\u0027,\n      \u0027version\u0027: lib.f.getChromeMilestone(),\n    }\n  }\n}\n```\n\nthen update the few places in nassh that call `chrome.runtime.getManifest()` to import \u0026 call this helper instead.  you can delete the terminal polyfill at the sametime since it exists only for nassh.",
+      "revId": "567c4fd48ae8a077cf31954dc4b0ecd18f64b997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f06b6af0_9f6b7bcd",
+        "filename": "libdot/js/lib_polyfill.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-11T17:14:52Z",
+      "side": 1,
+      "message": "no space before the `()`",
+      "revId": "567c4fd48ae8a077cf31954dc4b0ecd18f64b997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30b00834_2305f96b",
+        "filename": "libdot/js/lib_polyfill.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-11T17:14:52Z",
+      "side": 1,
+      "message": "this will never work.  if a variable doesn\u0027t exist, this will crash.  instead you\u0027d write:\n\n```\nif (!window.chrome) {\n  window.chrome \u003d {};\n}\n```",
+      "revId": "567c4fd48ae8a077cf31954dc4b0ecd18f64b997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -39,6 +39,30 @@
       },
       "revId": "d61eaa22d2bbbf8c0bee83e776a4093383b56225",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257eacea_ed431160",
+        "filename": "libdot/js/lib_polyfill.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-11T17:14:52Z",
+      "side": 1,
+      "message": "i don\u0027t think there\u0027s a way to do it piecemeal other than this",
+      "parentUuid": "d4b46f22_77f3c031",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 1
+      },
+      "revId": "d61eaa22d2bbbf8c0bee83e776a4093383b56225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
