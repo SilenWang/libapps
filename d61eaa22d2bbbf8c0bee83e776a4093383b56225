@@ -63,6 +63,30 @@
       },
       "revId": "d61eaa22d2bbbf8c0bee83e776a4093383b56225",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da8a7915_7af6d2fe",
+        "filename": "libdot/js/lib_polyfill.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-07-11T20:24:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "257eacea_ed431160",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 1
+      },
+      "revId": "d61eaa22d2bbbf8c0bee83e776a4093383b56225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
