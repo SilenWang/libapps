@@ -16,6 +16,29 @@
       "message": "Thank you so much for the feedback! I especially liked the idea for a helper function. Much appreciated!",
       "revId": "fff7bf7012aa1e52b1b95baa93a020ddee0ce241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4517ea30_2de77802",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-11T20:28:31Z",
+      "side": 1,
+      "message": "nit: add semicolon",
+      "range": {
+        "startLine": 374,
+        "startChar": 4,
+        "endLine": 374,
+        "endChar": 5
+      },
+      "revId": "fff7bf7012aa1e52b1b95baa93a020ddee0ce241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
