@@ -357,3 +357,20 @@ export function runtimeSendMessage(...args) {
     });
   });
 }
+
+/**
+ * Returns the manifest (or a manifest polyfill if loaded as a web page).
+ *
+ * @returns {!chrome.runtime.Manifest}
+ */
+export function getManifest() {
+  if (window?.chrome?.runtime?.getManifest) {
+    return chrome.runtime.getManifest();
+  } else {
+    return {
+      'name': 'SSH',
+      'version': lib.f.getChromeMilestone(),
+      'icons': {'192': '/images/dev/crostini-192.png'},
+    }
+  }
+}
