@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "703c4368_645ebadb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-12T18:47:02Z",
+      "side": 1,
+      "message": "we\u0027ve largely preferred to test interfaces directly rather than have big knobs like this.  in this case, i\u0027m pretty sure this will pass for ChromeOS Apps, Chrome Extensions, Chrome System Web Apps, etc...  so people might think this API would return true for Chrome Extensions and false for ChromeOS Apps \u0026 Chrome SWAs, and then write incorrect logic based on that.\n\nlooking at the bug, it\u0027s not clear why you want this check in the first place, so i can\u0027t suggest alternatives.",
+      "revId": "2383e44724a7469e4bf30240dcbe4adbfd39e7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
