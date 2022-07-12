@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f59b2d27_b2b1a4ac",
+        "filename": "libdot/js/lib_f.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-12T18:20:15Z",
+      "side": 1,
+      "message": "Turns out this should be window.chrome",
+      "range": {
+        "startLine": 325,
+        "startChar": 9,
+        "endLine": 325,
+        "endChar": 15
+      },
+      "revId": "22120e812f2875351cccc943cd822ea470b62b94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
