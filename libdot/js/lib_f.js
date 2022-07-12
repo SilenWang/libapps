@@ -315,3 +315,12 @@ lib.f.openWindow = function(url, name = undefined, features = undefined) {
 
   return win;
 };
+
+/**
+ * Checks whether the current page is running as a chrome extension.
+ *
+ * @return {bool} Whether the current page is running as a Chrome Extension.
+ */
+lib.f.isExtension = function() {
+  return window.chrome && chrome.storage;
+};
