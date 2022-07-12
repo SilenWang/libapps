@@ -34,6 +34,24 @@
       "parentUuid": "703c4368_645ebadb",
       "revId": "2383e44724a7469e4bf30240dcbe4adbfd39e7ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "711699b9_75a31ff3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-12T19:21:42Z",
+      "side": 1,
+      "message": "we already have \"isWebApp\" and that\u0027s used to control SWA-vs-not-SWA with the assumption that \"SWA\" \u003d\u003d \"Terminal\" :).  so that\u0027s another example of it not being a good idea.\n\ni think adding helpers like \"getLocalStorage\" and \"getSyncStorage\" should suffice.  then cut all users over to that.",
+      "parentUuid": "2b8c538e_11830849",
+      "revId": "2383e44724a7469e4bf30240dcbe4adbfd39e7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
