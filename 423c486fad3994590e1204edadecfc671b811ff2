@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecc36bf9_ab03b26c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-12T19:02:48Z",
+      "side": 1,
+      "message": "I think we might be able to get rid of the getManifest polyfill in nassh.js as well now:\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/nassh/js/nassh.js;l\u003d44?q\u003disCrOSSystemApp\u0026ss\u003dchromiumos%2Fchromiumos%2Fcodesearch",
+      "revId": "423c486fad3994590e1204edadecfc671b811ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
