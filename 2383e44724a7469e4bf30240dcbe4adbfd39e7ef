@@ -16,6 +16,24 @@
       "message": "we\u0027ve largely preferred to test interfaces directly rather than have big knobs like this.  in this case, i\u0027m pretty sure this will pass for ChromeOS Apps, Chrome Extensions, Chrome System Web Apps, etc...  so people might think this API would return true for Chrome Extensions and false for ChromeOS Apps \u0026 Chrome SWAs, and then write incorrect logic based on that.\n\nlooking at the bug, it\u0027s not clear why you want this check in the first place, so i can\u0027t suggest alternatives.",
       "revId": "2383e44724a7469e4bf30240dcbe4adbfd39e7ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b8c538e_11830849",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-12T18:59:11Z",
+      "side": 1,
+      "message": "Ah, that makes sense. The idea was that we can use this when we need to switch between an extension-specific and web API. The two places I know of right now where we were planning on using this were when creating Storage, where we\u0027d define a getStorage helper (in nassh.js?) that can create a Storage.Local/Chrome, and conditionally calling the requestQuota function if running on the web.\n\nMaybe it would be better to call this isWebApp? We could potentially move Crosh.isWebApp to be a standalone function in nassh.js, and update it to handle https and isolated-app? System apps are regular web pages with some special APIs, and don\u0027t have access to extension APIs, correct?",
+      "parentUuid": "703c4368_645ebadb",
+      "revId": "2383e44724a7469e4bf30240dcbe4adbfd39e7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
