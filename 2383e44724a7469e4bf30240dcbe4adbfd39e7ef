@@ -52,6 +52,24 @@
       "parentUuid": "2b8c538e_11830849",
       "revId": "2383e44724a7469e4bf30240dcbe4adbfd39e7ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d3cb7c_9f707b8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-12T20:42:17Z",
+      "side": 1,
+      "message": "I think getLocalStorage would just return `new lib.Storage.Local()`, correct? If we did introduce that and getSyncStorage, how would we know which one to call? There are 4 callsites that need to not use Storage.Chrome in a webapp:\n  nassh_preferences_editor.js:26\n  nassh_connect_dialog.js:41\n  nassh_main.js:67\n  nassh_extension_popup.js:27\n\nShould those all be updated to use `window?.chrome?.storate?.sync ? new lib.Storage.Chrome(chrome.storage.sync) : new lib.Storage.Local()`?",
+      "parentUuid": "711699b9_75a31ff3",
+      "revId": "2383e44724a7469e4bf30240dcbe4adbfd39e7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
