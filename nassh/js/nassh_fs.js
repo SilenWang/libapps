@@ -13,8 +13,15 @@
  *
  * @return {!Promise<!FileSystem>} The root filesystem handle.
  */
-export function getFileSystem() {
+export async function getFileSystem() {
   const requestFS = window.requestFileSystem || window.webkitRequestFileSystem;
+  const size = 16 * 1024 * 1024;
+
+  if (!lib.f.isExtension()) {
+    await new Promise((resolve) => {
+      navigator.webkitPersistentStorage.requestStorage(size, resolve);
+    });
+  }
 
   return new Promise((resolve, reject) => {
     function onFileSystem(fileSystem) {
@@ -27,7 +34,7 @@ export function getFileSystem() {
     }
 
     requestFS(window.PERSISTENT,
-              16 * 1024 * 1024,
+              size,
               onFileSystem,
               (e) => {
                 console.error(`Error initializing filesystem: ${e}`);
