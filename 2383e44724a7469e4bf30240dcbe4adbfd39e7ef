@@ -88,6 +88,24 @@
       "parentUuid": "c1d3cb7c_9f707b8c",
       "revId": "2383e44724a7469e4bf30240dcbe4adbfd39e7ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d48654_5e404ea9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-13T04:08:02Z",
+      "side": 1,
+      "message": "i thought we used chrome.storage.local in places, but i guess not.  so we\u0027d only really need `getSyncStorage` at this point.  all the nassh/ call sites would use it.\n\nthat func would check to see if chrome.storate.sync exists.  if it doesn\u0027t, it\u0027d fall back to lib.Storage.Local.",
+      "parentUuid": "794b2b40_ea812de1",
+      "revId": "2383e44724a7469e4bf30240dcbe4adbfd39e7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
