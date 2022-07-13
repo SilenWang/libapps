@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aacb691b_2299dc6a",
+        "filename": "nassh/js/nassh_fs.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-13T16:04:53Z",
+      "side": 0,
+      "message": "i\u0027m fairly certain you don\u0027t need to change this code at all.  an async function can simply return a Promise.  since this is already returning a Promise, you can add the `async` keyword to the function definition and be done.",
+      "revId": "ff8f30ab38514251ea335fa75873a6d7b9bcb7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
