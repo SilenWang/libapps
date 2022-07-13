@@ -33,6 +33,23 @@
       "message": "Thank you for the reply!",
       "revId": "89bc347fa356453a589bd00a445a27343792fd6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eaadea5_00585118",
+        "filename": "nassh/js/nassh_fs.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-13T19:00:48Z",
+      "side": 1,
+      "message": "i think you still need this CL for this one-line change.  otherwise you can\u0027t utilize `await` in the function.  unless you want to squash that into the next CL.  either is fine tbh -- up to you.",
+      "revId": "89bc347fa356453a589bd00a445a27343792fd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
