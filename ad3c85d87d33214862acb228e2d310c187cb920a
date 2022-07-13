@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5975017b_77550939",
+        "filename": "nassh/js/nassh_fs.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-13T22:32:25Z",
+      "side": 1,
+      "message": "Mike: should this be indented by 4 spaces instead of 2?\n\nVadim, the Google js style guide says blocks should be indented 2 spaces (function/if/while/for contents as well as object definitions), but line continuations are typically indented by 4 to make it clearer. There are similar recommendations for Java and C++ as well. I don\u0027t know if we should follow the Google style guide here or not, but in most code that you\u0027ll write at Google, line breaks like this get extra indentation.",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 58
+      },
+      "revId": "ad3c85d87d33214862acb228e2d310c187cb920a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
