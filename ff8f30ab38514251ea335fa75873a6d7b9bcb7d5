@@ -34,6 +34,24 @@
       "parentUuid": "aacb691b_2299dc6a",
       "revId": "ff8f30ab38514251ea335fa75873a6d7b9bcb7d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46d2ae1b_c5c4ec9e",
+        "filename": "nassh/js/nassh_fs.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-13T18:37:09Z",
+      "side": 0,
+      "message": "i\u0027m aware of the underlying reason.  i don\u0027t think rewriting the style here is necessary to accomplish that.  once you add `async` to the func here (which requires no other changes afaict), you can do:\n\n```\n  await new Promise((resolve) \u003d\u003e {\n    navigator.webkitPersistentStorage.requestQuota(size, resolve);\n  });\n```\n\nwhile i agree that the boiler plate to wrap callback APIs with promises sucks, the new promisify helper you have here isn\u0027t improving the readability.  i find the snippet above much easier to grok at a glance than:\n\n```\n  await promisify(navigator.webkitPersistentStorage.requestQuota\n      .bind(navigator.webkitPersistentStorage))(size);\n```",
+      "parentUuid": "932bf306_04044c5d",
+      "revId": "ff8f30ab38514251ea335fa75873a6d7b9bcb7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
