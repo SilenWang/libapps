@@ -16,6 +16,24 @@
       "message": "i guess you haven\u0027t linked your accounts.  your @google.com has CR+2 access.",
       "revId": "c56f29b95126a15743b51a0e7799e5aa434a6232",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df9b9a00_9f21ac71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297198
+      },
+      "writtenOn": "2022-07-13T21:58:41Z",
+      "side": 1,
+      "message": "I thought I had, but I filed a bug to link them in case I haven\u0027t.",
+      "parentUuid": "aacde224_ae28b2c4",
+      "revId": "c56f29b95126a15743b51a0e7799e5aa434a6232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
