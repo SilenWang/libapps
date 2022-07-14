@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b21f6f62_85106001",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-14T19:29:06Z",
+      "side": 1,
+      "message": "Nit: space after the colon",
+      "revId": "c7e202559ab80d8fd15e9b6cd3b6258ab708b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b10d767c_c5111f17",
+        "filename": "nassh/html/nassh.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-14T19:29:06Z",
+      "side": 1,
+      "message": "Maybe move this up with the other link tags (so it\u0027s on line 14)? It should probably have an empty line before and after it as well.",
+      "revId": "c7e202559ab80d8fd15e9b6cd3b6258ab708b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d90633d4_0a0cef23",
+        "filename": "nassh/images/dev/icon-192.png",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-14T19:29:06Z",
+      "side": 1,
+      "message": "The documentation for this directory says to \u0027crush\u0027 the files before adding them (sorry, I just noticed this).\n\nThe script to do that is here: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/libdot/bin/imgcrush\n\nAnd it looks like you\u0027d run it with (from the libapps folder):\n`./libdot/bin/imgcrush --paths\u003dnassh/images/dev/icon-192.png,nassh/images/dev/icon-512.png`",
+      "revId": "c7e202559ab80d8fd15e9b6cd3b6258ab708b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5015b859_44d5d626",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-14T19:29:06Z",
+      "side": 1,
+      "message": "Add spaces on either side of the parenthesis. See the Google JS Style Guide for rules about how the code should be formatted:\n\nhttps://google.github.io/styleguide/jsguide.html",
+      "revId": "c7e202559ab80d8fd15e9b6cd3b6258ab708b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54777e9c_f0d0166e",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-14T19:29:06Z",
+      "side": 1,
+      "message": "remove this space and the one below (line 49)",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "c7e202559ab80d8fd15e9b6cd3b6258ab708b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dbd2ab7_796f7bbc",
+        "filename": "nassh/service-worker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-14T19:29:06Z",
+      "side": 1,
+      "message": "You\u0027ll need to add a copyright comment to the top of this file:\n\n```// Copyright 2022 The Chromium OS Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.```\n\nIt should be the first line of the file with an empty line after",
+      "revId": "c7e202559ab80d8fd15e9b6cd3b6258ab708b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4c59688_a5a0d34e",
+        "filename": "nassh/service-worker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-14T19:29:06Z",
+      "side": 1,
+      "message": "I asked the PWA team if there was a way to have this file live in the js/ folder, and apparently there is if we add a special header to the response the python server replies with: https://w3c.github.io/ServiceWorker/#service-worker-allowed\n\nCan you try moving this file back to nassh/js, updating the path in nassh_main.js to reference the new location, and add a new header in python_server.py with a name of \"Service-Worker-Allowed\", and a value of \"/\". That script sets a couple headers already (Cross-Origin-Opener-Policy and 1 or 2 others), add this one after those.",
+      "revId": "c7e202559ab80d8fd15e9b6cd3b6258ab708b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb053d6_3ef56a7e",
+        "filename": "nassh/service-worker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-14T19:29:06Z",
+      "side": 1,
+      "message": "Update this comment. Maybe say that this is a no-op service worker that is needed to make Secure Shell installable as a PWA, and will be removed when the service worker restriction is lifted for Isolated Web Apps.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 42
+      },
+      "revId": "c7e202559ab80d8fd15e9b6cd3b6258ab708b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a87f2168_82a22991",
+        "filename": "nassh/service-worker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-14T19:29:06Z",
+      "side": 1,
+      "message": "Remove the blank lines at the end of the file",
+      "revId": "c7e202559ab80d8fd15e9b6cd3b6258ab708b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
