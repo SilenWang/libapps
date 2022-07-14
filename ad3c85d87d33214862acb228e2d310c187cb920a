@@ -22,6 +22,53 @@
       },
       "revId": "ad3c85d87d33214862acb228e2d310c187cb920a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a79e9db1_3957a766",
+        "filename": "nassh/js/nassh_fs.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-14T01:37:58Z",
+      "side": 1,
+      "message": "omit the spaces with this dict\n\n`resolve({usage, quota})`",
+      "range": {
+        "startLine": 22,
+        "startChar": 33,
+        "endLine": 22,
+        "endChar": 47
+      },
+      "revId": "ad3c85d87d33214862acb228e2d310c187cb920a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "275a41d9_c7ad7cfe",
+        "filename": "nassh/js/nassh_fs.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-14T01:37:58Z",
+      "side": 1,
+      "message": "yeah, this should be 4 space since it isn\u0027t a \"new block\"",
+      "parentUuid": "5975017b_77550939",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 58
+      },
+      "revId": "ad3c85d87d33214862acb228e2d310c187cb920a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
