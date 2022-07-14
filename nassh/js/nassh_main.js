@@ -39,8 +39,14 @@ const openNewWindow = function(url) {
  * so we do it like this instead.
  */
 window.addEventListener('DOMContentLoaded', (event) => {
+  if(navigator?.serviceWorker?.register){
+    navigator.serviceWorker.register('../service-worker.js', {
+      scope: '/',
+    });
+  }
+ 
   const params = new URLSearchParams(document.location.search);
-
+ 
   // Allow users to bookmark links that open as a window.
   const openas = params.get('openas');
   switch (openas) {
