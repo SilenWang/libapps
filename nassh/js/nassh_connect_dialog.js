@@ -38,7 +38,7 @@ function ConnectDialog(messagePort) {
   }
 
   // The nassh global pref manager.
-  const storage = new lib.Storage.Chrome(chrome.storage.sync);
+  const storage = new lib.Storage.Local();
   this.prefs_ = new PreferenceManager(storage);
   this.localPrefs_ = new LocalPreferenceManager();
   this.prefs_.readStorage(() => {

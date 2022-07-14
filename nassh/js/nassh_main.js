@@ -39,8 +39,14 @@ const openNewWindow = function(url) {
  * so we do it like this instead.
  */
 window.addEventListener('DOMContentLoaded', (event) => {
+  if(navigator?.serviceWorker?.register){
+    navigator.serviceWorker.register('../service-worker.js', {
+      scope: '/',
+    });
+  }
+ 
   const params = new URLSearchParams(document.location.search);
-
+ 
   // Allow users to bookmark links that open as a window.
   const openas = params.get('openas');
   switch (openas) {
@@ -64,7 +70,7 @@ window.addEventListener('DOMContentLoaded', (event) => {
 
   const execNaSSH = function() {
     const profileId = params.get('profile');
-    const storage = new lib.Storage.Chrome(chrome.storage.sync);
+    const storage = new lib.Storage.Local();
 
     const terminal = new hterm.Terminal({profileId, storage});
     // TODO(crbug.com/1063219) We need this to not prompt the user for clipboard

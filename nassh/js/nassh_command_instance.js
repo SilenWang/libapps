@@ -142,12 +142,12 @@ CommandInstance.prototype.run = function() {
   });
 
   this.prefs_.readStorage(() => {
-    this.manifest_ = chrome.runtime.getManifest();
+    //this.manifest_ = chrome.runtime.getManifest();
 
     // Set default window title.
-    this.io.print('\x1b]0;' + this.manifest_.name + ' ' +
-                    this.manifest_.version + '\x07');
-
+//    this.io.print('\x1b]0;' + this.manifest_.name + ' ' +
+//                    this.manifest_.version + '\x07');
+//
     showWelcome();
 
     onFileSystemFound();
@@ -165,11 +165,11 @@ CommandInstance.prototype.run = function() {
   const showWelcome = () => {
     const style = {bold: true};
 
-    this.io.println(localize(
-        'WELCOME_VERSION',
-        [sgrText(this.manifest_.name, style),
-         sgrText(this.manifest_.version, style)]));
-
+//    this.io.println(localize(
+//        'WELCOME_VERSION',
+//        [sgrText(this.manifest_.name, style),
+//         sgrText(this.manifest_.version, style)]));
+//
     this.io.println(localize(
         'WELCOME_FAQ',
         [sgrText('https://goo.gl/muppJj', style)]));
@@ -210,8 +210,7 @@ CommandInstance.prototype.run = function() {
                               [num, localize(`TIP_${num}`)]));
     this.io.println('');
 
-    if (this.manifest_.name.match(/\((dev|tot)\)/) ||
-        this.manifest_.version_name === 'ToT') {
+    if (false) {
       // If we're a development version, show hterm details.
       const htermDate = lib.resource.getData('hterm/concat/date');
       const htermVer = lib.resource.getData('hterm/changelog/version');

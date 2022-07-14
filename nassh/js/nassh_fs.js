@@ -26,13 +26,15 @@ export function getFileSystem() {
         .catch(reject);
     }
 
-    requestFS(window.PERSISTENT,
-              16 * 1024 * 1024,
-              onFileSystem,
-              (e) => {
-                console.error(`Error initializing filesystem: ${e}`);
-                reject(e);
-              });
+//    requestFS(window.PERSISTENT,
+//              16 * 1024 * 1024,
+//              onFileSystem,
+//              (e) => {
+//                console.error(`Error initializing filesystem: ${e}`);
+//                reject(e);
+//              });
+              navigator.webkitPersistentStorage.requestQuota(16*1024*1024, resolve, reject);
+     
   });
 }
 
