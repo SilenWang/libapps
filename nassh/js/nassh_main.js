@@ -38,7 +38,20 @@ const openNewWindow = function(url) {
  * CSP means that we can't kick off the initialization from the html file,
  * so we do it like this instead.
  */
-window.addEventListener('DOMContentLoaded', (event) => {
+window.addEventListener('DOMContentLoaded', async (event) => {
+  // Check if site's storage has been marked as persistent
+  if (navigator?.storage?.persist && navigator?.storage?.persisted) {
+    const isPersisted = await navigator.storage.persisted();
+
+    // Request persistent storage for site
+    if (!isPersisted) {
+      const success = await navigator.storage.persist();
+      if (!success) {
+        console.error('Failed to request persistent storage.');
+      }
+    }
+  }
+
   const params = new URLSearchParams(document.location.search);
 
   // Allow users to bookmark links that open as a window.
