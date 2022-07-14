@@ -69,6 +69,54 @@
       },
       "revId": "ad3c85d87d33214862acb228e2d310c187cb920a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "502b9b81_bf81b79e",
+        "filename": "nassh/js/nassh_fs.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-07-14T17:27:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a79e9db1_3957a766",
+      "range": {
+        "startLine": 22,
+        "startChar": 33,
+        "endLine": 22,
+        "endChar": 47
+      },
+      "revId": "ad3c85d87d33214862acb228e2d310c187cb920a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f743871_3eb6e4b3",
+        "filename": "nassh/js/nassh_fs.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-07-14T17:27:57Z",
+      "side": 1,
+      "message": "Gotcha, thank you for the pointer!",
+      "parentUuid": "275a41d9_c7ad7cfe",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 58
+      },
+      "revId": "ad3c85d87d33214862acb228e2d310c187cb920a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
