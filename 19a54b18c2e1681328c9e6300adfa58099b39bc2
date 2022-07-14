@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea6c7311_00f5e8eb",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-14T19:33:20Z",
+      "side": 1,
+      "message": "Turns out you need the cast that was on line 45, with the comment and the extra parenthesis. It\u0027s a type cast like in other languages, and makes the Closure compiler happy. Closure is a JS compiler that we\u0027re using to validate the type information specified in the function comments. It\u0027s also a programming language which is unrelated.",
+      "range": {
+        "startLine": 361,
+        "startChar": 7,
+        "endLine": 361,
+        "endChar": 12
+      },
+      "revId": "19a54b18c2e1681328c9e6300adfa58099b39bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
