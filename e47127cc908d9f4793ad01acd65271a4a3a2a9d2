@@ -39,6 +39,30 @@
       },
       "revId": "e47127cc908d9f4793ad01acd65271a4a3a2a9d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6faafd80_fa3ce441",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-07-15T21:45:55Z",
+      "side": 1,
+      "message": "Talked offline with Robbie; in the event that someone wants to move the code around, let\u0027s just keep the extra question marks so the statements can work on their own (defensive programming).",
+      "parentUuid": "e3120bf3_76b04d74",
+      "range": {
+        "startLine": 43,
+        "startChar": 37,
+        "endLine": 43,
+        "endChar": 66
+      },
+      "revId": "e47127cc908d9f4793ad01acd65271a4a3a2a9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
