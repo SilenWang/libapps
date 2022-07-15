@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6edfd657_8be1f0cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1252033
+      },
+      "writtenOn": "2022-07-15T16:03:18Z",
+      "side": 1,
+      "message": "I also like to add more detail in the body of the commit message. Here it can be something like:\n\n```\nnassh: Added PWA manifest\n\nThis change adds a PWA manifest and a placeholder service worker to enable the Secure Shell extension to be installed as a PWA. Once\nthe service worker restriction is lifted for Isolated Web Apps, the\nservice worker file will be removed.\n\n```",
+      "revId": "c7e202559ab80d8fd15e9b6cd3b6258ab708b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b21f6f62_85106001",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -139,6 +156,30 @@
       "writtenOn": "2022-07-14T19:29:06Z",
       "side": 1,
       "message": "Update this comment. Maybe say that this is a no-op service worker that is needed to make Secure Shell installable as a PWA, and will be removed when the service worker restriction is lifted for Isolated Web Apps.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 42
+      },
+      "revId": "c7e202559ab80d8fd15e9b6cd3b6258ab708b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ec971d3_591a882f",
+        "filename": "nassh/service-worker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1252033
+      },
+      "writtenOn": "2022-07-15T16:03:18Z",
+      "side": 1,
+      "message": "I would also suggest to add the remove bit in a `TODO(https://crbug.com/#######):` to make it easier to track it as work that needs to be done.",
+      "parentUuid": "9eb053d6_3ef56a7e",
       "range": {
         "startLine": 2,
         "startChar": 17,
