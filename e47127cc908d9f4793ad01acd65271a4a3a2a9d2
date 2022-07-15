@@ -16,6 +16,29 @@
       "message": "This change LGTM",
       "revId": "e47127cc908d9f4793ad01acd65271a4a3a2a9d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3120bf3_76b04d74",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-07-15T17:33:37Z",
+      "side": 1,
+      "message": "Should I remove the question marks since navigator and storage are confirmed to exist from the previous statement?",
+      "range": {
+        "startLine": 43,
+        "startChar": 37,
+        "endLine": 43,
+        "endChar": 66
+      },
+      "revId": "e47127cc908d9f4793ad01acd65271a4a3a2a9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
