@@ -13,7 +13,7 @@ import {ScatGatBuffer} from './nassh_buffer_scatgat.js';
 /**
  * The buffer backend to use.
  */
-let defaultBackend = 'concat';
+let defaultBackend = 'scatgat';
 
 /**
  * Set default backend for all buffer users.
