@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9eae9060_7b7ffe02",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-17T01:45:24Z",
+      "side": 1,
+      "message": "comments are full sentences, and sentences end in periods",
+      "revId": "e47127cc908d9f4793ad01acd65271a4a3a2a9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3120bf3_76b04d74",
         "filename": "nassh/js/nassh_main.js",
         "patchSetId": 1
@@ -61,6 +78,57 @@
         "endLine": 43,
         "endChar": 66
       },
+      "revId": "e47127cc908d9f4793ad01acd65271a4a3a2a9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2b3d7e9_1179454c",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-17T01:45:24Z",
+      "side": 1,
+      "message": "you could inline this\n\n```\nif (!await navigator.storage.persisted()) {\n```",
+      "revId": "e47127cc908d9f4793ad01acd65271a4a3a2a9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "035ea2f2_6608745c",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-17T01:45:24Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "e47127cc908d9f4793ad01acd65271a4a3a2a9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bb29ccc_72688e97",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-17T01:45:24Z",
+      "side": 1,
+      "message": "i would use warning here since we\u0027re going to carry on",
       "revId": "e47127cc908d9f4793ad01acd65271a4a3a2a9d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
