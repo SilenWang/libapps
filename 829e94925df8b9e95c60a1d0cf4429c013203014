@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dac6a25_fdc51d35",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-19T22:00:44Z",
+      "side": 1,
+      "message": "This can be merged with the previous line (it should be under 80 characters).",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 23
+      },
+      "revId": "829e94925df8b9e95c60a1d0cf4429c013203014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "742277b6_35580ce7",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-19T22:00:44Z",
+      "side": 1,
+      "message": "Can we make this a bit more descriptive? Maybe something like this:\n\n\nReturns a Storage instance that syncs between devices, falling back\nto local storage if no sync storage API is available.\n\n@return {!lib.Storage}",
+      "range": {
+        "startLine": 370,
+        "startChar": 3,
+        "endLine": 370,
+        "endChar": 50
+      },
+      "revId": "829e94925df8b9e95c60a1d0cf4429c013203014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16dc72f7_ea65cb75",
+        "filename": "nassh/js/nassh_background.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-19T22:00:44Z",
+      "side": 1,
+      "message": "Here and online 78 you use getStorageSync, but the function you made was getSyncStorage.",
+      "range": {
+        "startLine": 37,
+        "startChar": 18,
+        "endLine": 37,
+        "endChar": 32
+      },
+      "revId": "829e94925df8b9e95c60a1d0cf4429c013203014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77004217_7a4ba8e0",
+        "filename": "nassh/js/nassh_background_main.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-19T22:00:44Z",
+      "side": 1,
+      "message": "getSyncStorage",
+      "range": {
+        "startLine": 44,
+        "startChar": 18,
+        "endLine": 44,
+        "endChar": 32
+      },
+      "revId": "829e94925df8b9e95c60a1d0cf4429c013203014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
