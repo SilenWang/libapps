@@ -357,3 +357,12 @@ export function runtimeSendMessage(...args) {
     });
   });
 }
+/**
+ * Storage function for Local and Chrome instances
+ */
+export function getSyncStorage() {
+  if (window?.chrome?.storage?.sync) {
+    return new lib.Storage.Chrome(chrome.storage.sync);
+  }
+  return new lib.Storage.Local();
+}
