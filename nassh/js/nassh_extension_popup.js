@@ -24,7 +24,7 @@ window.addEventListener('DOMContentLoaded', (event) => {
  * @constructor
  */
 function popup() {
-  const storage = new lib.Storage.Chrome(chrome.storage.sync);
+  const storage = getSyncStorage();
 
   // The nassh global preference managers.
   this.prefs_ = new PreferenceManager(storage);

@@ -41,7 +41,7 @@ if (browserAction) {
 lib.init(console.log.bind(console)).then(() => {
   initApi();
 
-  const storage = new lib.Storage.Chrome(chrome.storage.sync);
+  const storage = getStorageSync();
   const app = new App(storage);
 
   // Register our context menus.
