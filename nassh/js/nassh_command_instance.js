@@ -290,6 +290,10 @@ CommandInstance.prototype.updateWindowDimensions_ = function() {
     return;
   }
 
+  if(!chrome?.windows?.getCurrent) {
+    return;
+  }
+
   // The web platform doesn't provide a way to check the window state, so use
   // Chrome APIs directly for that.
   chrome.windows.getCurrent((win) => {
