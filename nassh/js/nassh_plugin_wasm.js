@@ -64,13 +64,17 @@ export class Plugin {
     this.terminal_.io.print(
         ' «««This is a WIP -- see https://crbug.com/1298699 for KIs»»»');
 
+    const tcpSocketsOpen = this.relay_
+        ? (address, port) => this.openTcpSocket_(address, port)
+        : null;
+
     const settings = {
       executable: this.executable_,
       argv: [this.executable_, ...this.argv_],
       environ: this.environ_,
       handler: new WasshSyscallHandler.RemoteReceiverWasiPreview1({
         term: this.terminal_,
-        tcpSocketsOpen: (address, port) => this.openTcpSocket_(address, port),
+        tcpSocketsOpen: tcpSocketsOpen,
         unixSocketsOpen: (address, port) => this.openUnixSocket_(address, port),
         secureInput: this.secureInput_,
       }),

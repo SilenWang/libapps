@@ -84,6 +84,7 @@ export class RemoteReceiverWasiPreview1 extends SyscallHandler.Base {
     this.socketUdpRecv_ = null;
     this.socketMap_ = new Map();
     this.fakeAddrMap_ = new Map();
+    this.firstConnection_ = true;
   }
 
   async init() {
@@ -454,8 +455,14 @@ export class RemoteReceiverWasiPreview1 extends SyscallHandler.Base {
       case Constants.AF_INET6:
         switch (type) {
           case WASI.filetype.SOCKET_STREAM:
-            handle = new Sockets.TcpSocket(
-                domain, type, protocol, this.tcpSocketsOpen_);
+            if (this.tcpSocketsOpen_ && this.firstConnection_) {
+              handle = new Sockets.RelaySocket(
+                  domain, type, protocol, this.tcpSocketsOpen_);
+              this.firstConnection_ = false;
+            } else {
+              handle = new Sockets/Sockets.ChromeTcpSocket(
+                  domain, type, protocol);
+            }
             break;
           case WASI.filetype.SOCKET_DGRAM:
             // TODO(vapier): Implement UDP support.
