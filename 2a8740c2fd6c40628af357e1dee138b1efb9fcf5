@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b520e534_e462f02a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-07-20T21:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cdeff75_59d53878",
+      "revId": "2a8740c2fd6c40628af357e1dee138b1efb9fcf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b8830ac_1690f464",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-20T20:40:40Z",
       "side": 1,
       "message": "backed by the chrome.sockets.tcp API.\n\nBecause we\u0027re favoring feature detection over platform/runtime detection, we should probably avoid making statements about where a class gets used.",
+      "range": {
+        "startLine": 103,
+        "startChar": 24,
+        "endLine": 103,
+        "endChar": 65
+      },
+      "revId": "2a8740c2fd6c40628af357e1dee138b1efb9fcf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "402b67fb_1f298ed7",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-07-20T21:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b8830ac_1690f464",
       "range": {
         "startLine": 103,
         "startChar": 24,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14636e4f_9ce161d2",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-07-20T21:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a529ca6_436acb66",
+      "range": {
+        "startLine": 293,
+        "startChar": 24,
+        "endLine": 293,
+        "endChar": 39
+      },
+      "revId": "2a8740c2fd6c40628af357e1dee138b1efb9fcf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0559cf55_dbc4a76e",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-07-20T20:40:40Z",
       "side": 1,
       "message": "I think this is just a {?Stream}, since we await the Promise returned by open_.",
+      "range": {
+        "startLine": 307,
+        "startChar": 16,
+        "endLine": 307,
+        "endChar": 31
+      },
+      "revId": "2a8740c2fd6c40628af357e1dee138b1efb9fcf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c45e700_da54b8b4",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-07-20T21:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0559cf55_dbc4a76e",
       "range": {
         "startLine": 307,
         "startChar": 16,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1248ddb2_3c2feb9f",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-07-20T21:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b92898ad_5ed98a80",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 5
+      },
+      "revId": "2a8740c2fd6c40628af357e1dee138b1efb9fcf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41bbfc0e_3096c7c7",
@@ -123,6 +237,24 @@
       "writtenOn": "2022-07-20T20:40:40Z",
       "side": 1,
       "message": "We should probably return an error here. Maybe EIO? I\u0027m not sure what more specific error would be appropriate.",
+      "revId": "2a8740c2fd6c40628af357e1dee138b1efb9fcf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4724536_17788b2c",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-07-20T21:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41bbfc0e_3096c7c7",
       "revId": "2a8740c2fd6c40628af357e1dee138b1efb9fcf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -150,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20091047_c71cba72",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-07-20T21:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a245f368_aef2fe59",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 79
+      },
+      "revId": "2a8740c2fd6c40628af357e1dee138b1efb9fcf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ff107d7_9b9814ad",
@@ -163,6 +319,30 @@
       "writtenOn": "2022-07-20T20:40:40Z",
       "side": 1,
       "message": "Was this intentional?",
+      "range": {
+        "startLine": 463,
+        "startChar": 27,
+        "endLine": 463,
+        "endChar": 35
+      },
+      "revId": "2a8740c2fd6c40628af357e1dee138b1efb9fcf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b31780e1_17ecc4ab",
+        "filename": "wassh/js/syscall_handler.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-07-20T21:20:08Z",
+      "side": 1,
+      "message": "Whoops, that was my mistake. Fixed.",
+      "parentUuid": "1ff107d7_9b9814ad",
       "range": {
         "startLine": 463,
         "startChar": 27,
