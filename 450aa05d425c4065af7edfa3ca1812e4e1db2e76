@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af467c4_f6736001",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-20T22:46:45Z",
+      "side": 1,
+      "message": "We\u0027re going to need to import this function in all files that use it:\n\nimport {getSyncStorage} from \u0027./nassh.js\u0027;\n\nIf there\u0027s already an \"import ... from \u0027./nassh.js\u0027;\" line in the file, add getSyncStorage to the list of things getting imported, in alphabetical order.",
+      "range": {
+        "startLine": 110,
+        "startChar": 60,
+        "endLine": 110,
+        "endChar": 74
+      },
+      "revId": "450aa05d425c4065af7edfa3ca1812e4e1db2e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ace248af_4f580af6",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-20T22:46:45Z",
+      "side": 1,
+      "message": "Please add asterisks before these lines. Block comments like this (between /* and */) should have a column of asterisks all the way down. This particular comment has two asterisks at the beginning because it\u0027s a special documentation comment that can be read by a separate program to generate nice looking documentation. That\u0027s also what the \u0027@return\u0027 and \u0027@param\u0027 stuff is for. See the comment on lines 352-356 for an example.",
+      "range": {
+        "startLine": 371,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 22
+      },
+      "revId": "450aa05d425c4065af7edfa3ca1812e4e1db2e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ab36d08_cecaefd9",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-20T22:46:45Z",
+      "side": 1,
+      "message": "Alphabetize the list, potentially moving things onto new lines as necessary to ensure they don\u0027t go over 80 characters. You can see what column you\u0027re on in the bottom right of vim to see if you\u0027re past 80.",
+      "range": {
+        "startLine": 7,
+        "startChar": 74,
+        "endLine": 7,
+        "endChar": 88
+      },
+      "revId": "450aa05d425c4065af7edfa3ca1812e4e1db2e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
