@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf15a9ce_c8dfa3d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-07-21T20:57:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffa1c8af_d2ad9537",
+      "revId": "0245dd4eb5775a46420d26645d6a08d210786e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a850a81a_20463b0c",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-21T17:53:03Z",
       "side": 1,
       "message": "There\u0027s a duplicate getSyncStorage here.",
+      "range": {
+        "startLine": 7,
+        "startChar": 74,
+        "endLine": 7,
+        "endChar": 88
+      },
+      "revId": "0245dd4eb5775a46420d26645d6a08d210786e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ecdbc9_0f077422",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-07-21T20:57:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a850a81a_20463b0c",
       "range": {
         "startLine": 7,
         "startChar": 74,
