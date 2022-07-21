@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44279cb2_bc87fe71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-21T21:00:21Z",
+      "side": 1,
+      "message": "Two small nits, but otherwise it looks great!\n\nI\u0027m going to try +2ing to see if that gets the automated tests running, but we should still wait for Mike to approve as well.",
+      "revId": "99fe5fc57f5147166b3c1af71c42334a191231e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9a0635_6111a5a2",
+        "filename": "nassh/js/nassh_background_main.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-21T21:00:21Z",
+      "side": 1,
+      "message": "alphabetize",
+      "range": {
+        "startLine": 10,
+        "startChar": 43,
+        "endLine": 10,
+        "endChar": 57
+      },
+      "revId": "99fe5fc57f5147166b3c1af71c42334a191231e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1c47270_cd8e8ceb",
+        "filename": "nassh/js/nassh_connect_dialog.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-21T21:00:21Z",
+      "side": 1,
+      "message": "alphabetize",
+      "range": {
+        "startLine": 6,
+        "startChar": 19,
+        "endLine": 6,
+        "endChar": 33
+      },
+      "revId": "99fe5fc57f5147166b3c1af71c42334a191231e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
