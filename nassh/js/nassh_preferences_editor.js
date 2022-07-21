@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 import {
-  getManifest, isCrOSSystemApp, loadWebFonts, localize, runtimeSendMessage,
+  getManifest, getSyncStorage, isCrOSSystemApp, loadWebFonts, localize, runtimeSendMessage,
   sendFeedback, setupForWebApp,
 } from './nassh.js';
 
@@ -23,7 +23,7 @@ window.addEventListener('DOMContentLoaded', (event) => {
     const manifest = getManifest();
     const storage = isCrOSSystemApp() ?
         new lib.Storage.TerminalPrivate() :
-        new lib.Storage.Chrome(chrome.storage.sync);
+        getSyncStorage();
 
     // Create a local hterm instance so people can see their changes live.
     const term = new hterm.Terminal({storage});
