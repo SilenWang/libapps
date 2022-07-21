@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffa1c8af_d2ad9537",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-21T17:53:03Z",
+      "side": 1,
+      "message": "We need the\nimport {getSyncStorage} from \u0027./nassh.js\u0027;\n\nline in every file that uses getSyncStorage, so it will need to be added to a few more places.\n\nAlso, try running ./bin/lint inside the nassh folder once you\u0027ve made those changes and fix any errors it gives you if they\u0027re in code you changed.",
+      "revId": "0245dd4eb5775a46420d26645d6a08d210786e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a850a81a_20463b0c",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-21T17:53:03Z",
+      "side": 1,
+      "message": "There\u0027s a duplicate getSyncStorage here.",
+      "range": {
+        "startLine": 7,
+        "startChar": 74,
+        "endLine": 7,
+        "endChar": 88
+      },
+      "revId": "0245dd4eb5775a46420d26645d6a08d210786e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
