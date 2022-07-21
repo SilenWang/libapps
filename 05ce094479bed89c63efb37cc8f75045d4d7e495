@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc48219d_723bc7b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-07-21T17:46:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0712447d_425266d1",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 127
+      },
+      "revId": "05ce094479bed89c63efb37cc8f75045d4d7e495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f24015f4_873609e3",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-20T23:55:41Z",
       "side": 1,
       "message": "I think you can remove the two checks at the beginning of openTcpSocket_ now.",
+      "range": {
+        "startLine": 68,
+        "startChar": 34,
+        "endLine": 68,
+        "endChar": 48
+      },
+      "revId": "05ce094479bed89c63efb37cc8f75045d4d7e495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc215b82_1cc4f4b8",
+        "filename": "nassh/js/nassh_plugin_wasm.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-07-21T17:46:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f24015f4_873609e3",
       "range": {
         "startLine": 68,
         "startChar": 34,
