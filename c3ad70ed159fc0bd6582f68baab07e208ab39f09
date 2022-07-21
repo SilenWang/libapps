@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee2f750e_ceaa2cba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1252033
+      },
+      "writtenOn": "2022-07-21T18:23:16Z",
+      "side": 1,
+      "message": "This change LGTM",
+      "revId": "c3ad70ed159fc0bd6582f68baab07e208ab39f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aa8a3ca_4733b999",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1252033
+      },
+      "writtenOn": "2022-07-21T18:23:16Z",
+      "side": 1,
+      "message": "optional: It would be good to mention that this socket will only be used for connecting to a relay server.",
+      "revId": "c3ad70ed159fc0bd6582f68baab07e208ab39f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
