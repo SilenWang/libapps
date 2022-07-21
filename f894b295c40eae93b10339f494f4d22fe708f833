@@ -16,6 +16,24 @@
       "message": "couple of things\n\n* the style is incorrect.  you should run `./bin/lint` before uploading to catch these problems.\n* when checking for Chrome APIs, should start with `window.`.  if `chrome` doesn\u0027t exist, then this still crashes.\n* normally this would be the place to check for the API and return, but from a (perhaps micro) optimization pov, this check prob would be better moved to where we bind the func to the events in CommandInstance.prototype.run.  no sense in registering event handlers that will never do anything.  and once you move it there, leave a short comment explaining why it\u0027s being gated on that API.",
       "revId": "f894b295c40eae93b10339f494f4d22fe708f833",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf5d5fb3_b2651d5f",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-07-21T17:57:19Z",
+      "side": 1,
+      "message": "I see. Thank you for the feedback!",
+      "parentUuid": "80c0ea2e_1c129009",
+      "revId": "f894b295c40eae93b10339f494f4d22fe708f833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
