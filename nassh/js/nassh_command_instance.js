@@ -154,6 +154,10 @@ CommandInstance.prototype.run = function() {
 
     onFileSystemFound();
 
+    if (!window?.chrome?.windows?.getCurrent) {
+      return;
+    }
+
     this.localPrefs_.readStorage(() => {
       this.localPrefs_.syncProfiles(this.prefs_);
       const updater = this.updateWindowDimensions_.bind(this);
