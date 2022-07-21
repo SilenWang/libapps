@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a66a74d9_aa686c10",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-21T06:46:17Z",
+      "side": 1,
+      "message": "the linter `./bin/lint` should catch these issues for you",
+      "parentUuid": "ace248af_4f580af6",
+      "range": {
+        "startLine": 371,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 22
+      },
+      "revId": "450aa05d425c4065af7edfa3ca1812e4e1db2e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ab36d08_cecaefd9",
         "filename": "nassh/js/nassh_main.js",
         "patchSetId": 3
