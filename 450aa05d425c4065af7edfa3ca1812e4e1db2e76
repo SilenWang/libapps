@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbf58374_d2419427",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-07-21T17:37:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2af467c4_f6736001",
+      "range": {
+        "startLine": 110,
+        "startChar": 60,
+        "endLine": 110,
+        "endChar": 74
+      },
+      "revId": "450aa05d425c4065af7edfa3ca1812e4e1db2e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ace248af_4f580af6",
@@ -71,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94aac47f_287c22d0",
+        "filename": "nassh/js/nassh.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-07-21T17:37:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a66a74d9_aa686c10",
+      "range": {
+        "startLine": 371,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 22
+      },
+      "revId": "450aa05d425c4065af7edfa3ca1812e4e1db2e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ab36d08_cecaefd9",
@@ -84,6 +132,30 @@
       "writtenOn": "2022-07-20T22:46:45Z",
       "side": 1,
       "message": "Alphabetize the list, potentially moving things onto new lines as necessary to ensure they don\u0027t go over 80 characters. You can see what column you\u0027re on in the bottom right of vim to see if you\u0027re past 80.",
+      "range": {
+        "startLine": 7,
+        "startChar": 74,
+        "endLine": 7,
+        "endChar": 88
+      },
+      "revId": "450aa05d425c4065af7edfa3ca1812e4e1db2e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f79dc2_6f1569b2",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-07-21T17:37:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ab36d08_cecaefd9",
       "range": {
         "startLine": 7,
         "startChar": 74,
