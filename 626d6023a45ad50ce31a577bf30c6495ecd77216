@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7822a519_551f4edc",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-22T20:01:31Z",
+      "side": 1,
+      "message": "i would expect this logic to also live in getSyncStorage",
+      "revId": "626d6023a45ad50ce31a577bf30c6495ecd77216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
