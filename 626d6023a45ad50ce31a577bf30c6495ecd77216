@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "842c338b_ec9534d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1252033
+      },
+      "writtenOn": "2022-07-22T21:45:07Z",
+      "side": 1,
+      "message": "LGTM after addressing Mike\u0027s comment to add the Crosh.isWebApp() check to getSyncStorage(). ",
+      "revId": "626d6023a45ad50ce31a577bf30c6495ecd77216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7822a519_551f4edc",
