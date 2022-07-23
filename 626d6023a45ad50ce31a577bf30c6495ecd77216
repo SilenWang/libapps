@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da5b388d_dc2dc292",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-23T03:31:45Z",
+      "side": 1,
+      "message": "i would skip that logic and just see if `chrome.terminalPrivate` is defined",
+      "parentUuid": "842c338b_ec9534d2",
+      "revId": "626d6023a45ad50ce31a577bf30c6495ecd77216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7822a519_551f4edc",
