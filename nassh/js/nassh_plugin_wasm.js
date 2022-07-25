@@ -44,7 +44,6 @@ export class Plugin {
     this.authAgent_ = authAgent;
     this.authAgentAppID_ = authAgentAppID;
     this.relay_ = relay;
-    this.firstTcpConnect_ = true;
     this.secureInput_ = secureInput;
     this.plugin_ = null;
   }
@@ -106,10 +105,6 @@ export class Plugin {
    * @return {!Promise<?Stream>} The new relay socket stream if available.
    */
   async openTcpSocket_(address, port) {
-    if (!this.firstTcpConnect_) {
-      return null;
-    }
-    this.firstTcpConnect_ = false;
     if (!this.relay_) {
       return null;
     }
