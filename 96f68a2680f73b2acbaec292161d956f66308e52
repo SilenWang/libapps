@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "347ca142_d235cbd4",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-07-25T23:00:44Z",
+      "side": 1,
+      "message": "I wanted to add /** @type {?Stream} **/\n..but it failed the lint, even though I had an import of it.\nRobbie mentioned a problem with wassh accessing things from nassh. I decided to omit the @type tag since wassh and nassh interactions are outside of the scope of this CL. It is something to note for the future, though.",
+      "range": {
+        "startLine": 307,
+        "startChar": 4,
+        "endLine": 307,
+        "endChar": 26
+      },
+      "revId": "96f68a2680f73b2acbaec292161d956f66308e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
