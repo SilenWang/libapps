@@ -16,6 +16,23 @@
       "message": "hmm, we need to merge this (and the crosh cl) to M105. I forgot about this.",
       "revId": "fc374fc27baad5f4d8d227a161be2a77d6bd0858",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc6d0714_d813b2b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-07-25T04:42:05Z",
+      "side": 1,
+      "message": "crosh-extensions ebuild updated so safe to submit this.\nhttps://chromium-review.googlesource.com/c/chromiumos/overlays/chromiumos-overlay/+/3781601",
+      "revId": "fc374fc27baad5f4d8d227a161be2a77d6bd0858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
