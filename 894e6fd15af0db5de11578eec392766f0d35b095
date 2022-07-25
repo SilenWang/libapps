@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abab05af_1f00248e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-07-25T18:51:24Z",
+      "side": 1,
+      "message": "Friendly ping",
+      "revId": "894e6fd15af0db5de11578eec392766f0d35b095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94b5d9a0_f0e60903",
