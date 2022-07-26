@@ -22,6 +22,81 @@
       },
       "revId": "96f68a2680f73b2acbaec292161d956f66308e52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f47d709_623f291d",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-26T03:44:37Z",
+      "side": 1,
+      "message": "yeah, let\u0027s avoid wassh importing nassh",
+      "parentUuid": "347ca142_d235cbd4",
+      "range": {
+        "startLine": 307,
+        "startChar": 4,
+        "endLine": 307,
+        "endChar": 26
+      },
+      "revId": "96f68a2680f73b2acbaec292161d956f66308e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cc8c1b2_eac36d71",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-26T03:44:37Z",
+      "side": 1,
+      "message": "socketId only exists to populate this.socketMap_ and that\u0027s to lookup the socket with the onSocketTcpRecv callback from the Chrome TCP APIs.  the existing code is already hacking this together, but with you separation here, i think we can undo that a bit.\n\nif you split onSocketTcpRecv into a onSocketHandleRecv, you could have all callers switch over, then delete all use of socketId from this class (including the chrome.sockets.tcp usage).\n\n```\n  onSocketTcpRecv({socketId, data}) {\n    const handle \u003d this.socketMap_.get(socketId);\n    if (handle \u003d\u003d\u003d undefined) {\n      console.warn(`Data received for unknown socket ${socketId}`);\n      return;\n    }\n\n    onSocketHandleRecv({handle, data});\n  }\n\n  onSocketHandleRecv({handle, data}) {\n    // TODO(crbug.com/1311909): Do better.\n    handle.onRecv(data);\n    if (this.notify_) {\n      this.notify_();\n    }\n  }\n...\n      if (unixHandle.callback_) {\n        unixHandle.callback_.onDataAvailable \u003d (data) \u003d\u003e {\n          this.onSocketHandleRecv({handle: unixHandle, data});\n        };\n      }\n...\n    if (handle.callback_) {\n      handle.callback_.onDataAvailable \u003d (data) \u003d\u003e {\n        this.onSocketHandleRecv({handle, data});\n      };\n    }\n```",
+      "revId": "96f68a2680f73b2acbaec292161d956f66308e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a320f06_f2fffb1b",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-26T03:44:37Z",
+      "side": 1,
+      "message": "there is an underlying socket -- the websocket.  the problem is that the websocket APIs don\u0027t have a way to query the remote or local IP addresses of the connection.  we could populate the remote port (since it was passed in), but that\u0027s it.  the remote host tends to be specified as a hostname, not an ip address.\n\nso this comment should just say \"Return a stub socketInfo since we can\u0027t extract the required info out of a WebSocket.\".",
+      "revId": "96f68a2680f73b2acbaec292161d956f66308e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "327fa203_1cc34b9a",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-26T03:44:37Z",
+      "side": 1,
+      "message": "avoid inline comments",
+      "revId": "96f68a2680f73b2acbaec292161d956f66308e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
