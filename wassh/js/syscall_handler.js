@@ -80,10 +80,10 @@ export class RemoteReceiverWasiPreview1 extends SyscallHandler.Base {
     this.secureInput_ = secureInput;
     this.notify_ = null;
     this.vfs = new VFS.VFS({stdio: false});
-    this.socketTcpRecv_ = null;
     this.socketUdpRecv_ = null;
-    this.socketMap_ = new Map();
     this.fakeAddrMap_ = new Map();
+    /** @type {?Sockets.ChromeTcpSocketEventRouter} */
+    this.chromeTcpEventRouter_ = null;
     this.firstConnection_ = true;
   }
 
@@ -460,9 +460,19 @@ export class RemoteReceiverWasiPreview1 extends SyscallHandler.Base {
                   domain, type, protocol, this.tcpSocketsOpen_);
               this.firstConnection_ = false;
             } else {
+              if (!this.chromeTcpEventRouter_) {
+                this.chromeTcpEventRouter_ = new Sockets.ChromeTcpSocketEventRouter();
+              }
+
               handle = new Sockets.ChromeTcpSocket(
-                  domain, type, protocol);
+                  domain, type, protocol, this.chromeTcpEventRouter_);
             }
+
+            handle.setReceiveListener(() => {
+              if (this.notify_) {
+                this.notify_();
+              }
+            });
             break;
           case WASI.filetype.SOCKET_DGRAM:
             // TODO(vapier): Implement UDP support.
@@ -489,8 +499,7 @@ export class RemoteReceiverWasiPreview1 extends SyscallHandler.Base {
     if (await handle.init() === false) {
       return WASI.errno.ENOSYS;
     }
-    // TODO(vapier): Missing socketMap_.delete call on close.
-    this.socketMap_.set(handle.socketId, handle);
+
     const socket = this.vfs.openHandle(handle);
     return {socket};
   }
@@ -508,11 +517,6 @@ export class RemoteReceiverWasiPreview1 extends SyscallHandler.Base {
     }
     if (!(handle instanceof Sockets.Socket)) {
       return WASI.errno.ENOTSOCK;
-    }
-
-    if (this.socketTcpRecv_ === null) {
-      this.socketTcpRecv_ = this.onSocketTcpRecv.bind(this);
-      chrome.sockets.tcp.onReceive.addListener(this.socketTcpRecv_);
     }
 
     /* TODO(vapier): Implement UDP support.
@@ -537,7 +541,6 @@ export class RemoteReceiverWasiPreview1 extends SyscallHandler.Base {
       const unixHandle = new Sockets.UnixSocket(
           handle.domain, handle.type, handle.protocol,
           this.unixSocketsOpen_);
-      this.socketMap_.delete(handle.socketId);
       handle.close();
       this.vfs.fds_.set(socket, unixHandle);
       const ret = await unixHandle.connect(address, port);
@@ -615,16 +618,6 @@ export class RemoteReceiverWasiPreview1 extends SyscallHandler.Base {
     }
 
     return handle.setSocketOption(level, name, value);
-  }
-
-  onSocketTcpRecv({socketId, data}) {
-    const handle = this.socketMap_.get(socketId);
-    if (handle === undefined) {
-      console.warn(`Data received for unknown socket ${socketId}`);
-      return;
-    }
-
-    this.onSocketHandleRecv({handle, data});
   }
 
   onSocketHandleRecv({handle, data}) {
