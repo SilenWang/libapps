@@ -40,6 +40,8 @@ export class Socket extends VFS.PathHandle {
     this.address = null;
     /** @type {?number} */
     this.port = null;
+    /** @type {?function()} */
+    this.receiveListener_ = null;
 
     // TODO(vapier): Make this into a stream.
     this.data = new Uint8Array(0);
@@ -72,6 +74,10 @@ export class Socket extends VFS.PathHandle {
       this.reader_();
       this.reader_ = null;
     }
+
+    if (this.receiveListener_) {
+      this.receiveListener_();
+    }
   }
 
   /** @override */
@@ -97,6 +103,13 @@ export class Socket extends VFS.PathHandle {
           WASI.rights.SOCK_SHUTDOWN,
     });
   }
+
+  /**
+   * @param {?function()} listener
+   */
+  setReceiveListener(listener) {
+    this.receiveListener_ = listener;
+  }
 }
 
 /**
@@ -107,12 +120,15 @@ export class ChromeTcpSocket extends Socket {
    * @param {number} domain
    * @param {number} type
    * @param {number} protocol
+   * @param {ChromeTcpSocketEventRouter} eventRouter
    */
-  constructor(domain, type, protocol) {
+  constructor(domain, type, protocol, eventRouter) {
     super(domain, type, protocol);
 
+    this.eventRouter_ = eventRouter;
+
     /** @type {number} */
-    this.socketId = -1;
+    this.socketId_ = -1;
 
     this.tcpKeepAlive_ = false;
     this.tcpNoDelay_ = false;
@@ -128,7 +144,9 @@ export class ChromeTcpSocket extends Socket {
       chrome.sockets.tcp.create(resolve);
     });
 
-    this.socketId = info.socketId;
+    this.socketId_ = info.socketId;
+
+    this.eventRouter_.register(this.socketId_, this);
   }
 
   /** @override */
@@ -138,7 +156,7 @@ export class ChromeTcpSocket extends Socket {
     }
 
     const result = await new Promise((resolve) => {
-      chrome.sockets.tcp.connect(this.socketId, address, port, resolve);
+      chrome.sockets.tcp.connect(this.socketId_, address, port, resolve);
     });
 
     switch (result) {
@@ -159,7 +177,7 @@ export class ChromeTcpSocket extends Socket {
     // In the *NIX world, close must never fail.  That's why we don't return
     // any errors here.
 
-    if (this.socketId === -1) {
+    if (this.socketId_ === -1) {
       return;
     }
 
@@ -169,12 +187,14 @@ export class ChromeTcpSocket extends Socket {
       // We wait for the disconnect only so that we can reset the internal
       // state below, but we could probably wait for the close too if needed.
       await new Promise((resolve) => {
-        chrome.sockets.tcp.disconnect(this.socketId, resolve);
+        chrome.sockets.tcp.disconnect(this.socketId_, resolve);
       });
     }
 
-    chrome.sockets.tcp.close(this.socketId);
-    this.socketId = -1;
+    chrome.sockets.tcp.close(this.socketId_);
+    this.eventRouter_.unregister(this.socketId_);
+
+    this.socketId_ = -1;
     this.address = null;
     this.port = null;
   }
@@ -184,7 +204,7 @@ export class ChromeTcpSocket extends Socket {
     const {result, bytesSent} = await new Promise((resolve) => {
       // TODO(vapier): Double check whether send accepts TypedArrays directly.
       // Or if we have to respect buf.byteOffset & buf.byteLength ourself.
-      chrome.sockets.tcp.send(this.socketId, buf.buffer, resolve);
+      chrome.sockets.tcp.send(this.socketId_, buf.buffer, resolve);
     });
 
     if (result < 0) {
@@ -200,7 +220,7 @@ export class ChromeTcpSocket extends Socket {
    */
   async getSocketInfo() {
     return new Promise((resolve) => {
-      chrome.sockets.tcp.getInfo(this.socketId, resolve);
+      chrome.sockets.tcp.getInfo(this.socketId_, resolve);
     });
   }
 
@@ -243,7 +263,7 @@ export class ChromeTcpSocket extends Socket {
         switch (name) {
           case SO_KEEPALIVE: {
             const result = await new Promise((resolve) => {
-              chrome.sockets.tcp.setKeepAlive(this.socketId, !!value, resolve);
+              chrome.sockets.tcp.setKeepAlive(this.socketId_, !!value, resolve);
             });
             if (result < 0) {
               console.warn(`setKeepAlive(${value}) failed with ${result})`);
@@ -271,7 +291,7 @@ export class ChromeTcpSocket extends Socket {
         switch (name) {
           case TCP_NODELAY: {
             const result = await new Promise((resolve) => {
-              chrome.sockets.tcp.setNoDelay(this.socketId, !!value, resolve);
+              chrome.sockets.tcp.setNoDelay(this.socketId_, !!value, resolve);
             });
             if (result < 0) {
               console.warn(`setNoDelay(${value}) failed with ${result})`);
@@ -306,20 +326,8 @@ export class RelaySocket extends Socket {
 
     this.callback_ = null;
 
-    /** @type {number} */
-    this.socketId = -1;
-
     this.tcpKeepAlive_ = false;
     this.tcpNoDelay_ = false;
-  }
-
-  /** @override */
-  async init() {
-    const info = await new Promise((resolve) => {
-      chrome.sockets.tcp.create(resolve);
-    });
-
-    this.socketId = info.socketId;
   }
 
   /** @override */
@@ -351,11 +359,6 @@ export class RelaySocket extends Socket {
       this.callback_ = null;
     }
 
-    if (this.socketId === -1) {
-      return;
-    }
-
-    this.socketId = -1;
     this.address = null;
     this.port = null;
   }
@@ -377,7 +380,7 @@ export class RelaySocket extends Socket {
       connected: false,
       paused: false,
       persistent: false,
-      socketId: this.socketId,
+      socketId: -1,
     });
   }
 
@@ -508,5 +511,42 @@ export class UnixSocket extends Socket {
   async write(buf) {
     await this.callback_.asyncWrite(buf);
     return {nwritten: buf.length};
+  }
+}
+
+/**
+ * Used to keep track of which socketId relates to which socket.
+ */
+export class ChromeTcpSocketEventRouter {
+  constructor() {
+    this.socketTracker_ = new Map();
+
+    const socketTcpRecv = this.onSocketTcpRecv_.bind(this);
+    chrome.sockets.tcp.onReceive.addListener(socketTcpRecv);
+  }
+
+  /**
+   * @param {number} socketId
+   * @param {ChromeTcpSocket} socket
+   */
+  register(socketId, socket) {
+    this.socketTracker_.set(socketId, socket);
+  }
+
+  /**
+   * @param {number} socketId
+   */
+  unregister(socketId) {
+    this.socketTracker_.delete(socketId);
+  }
+
+  onSocketTcpRecv_({socketId, data}) {
+    const handle = this.socketTracker_.get(socketId);
+    if (handle === undefined) {
+      console.warn(`Data received for unknown socket ${socketId}`);
+      return;
+    }
+
+    handle.onRecv(data);
   }
 }
