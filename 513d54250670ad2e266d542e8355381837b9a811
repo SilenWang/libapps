@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e06bd244_9c97aeb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-27T18:23:06Z",
+      "side": 1,
+      "message": "you\u0027ll need to rebase onto the latest branch to fix the kokoro failures",
+      "revId": "513d54250670ad2e266d542e8355381837b9a811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eec100d9_c13baf4c",
+        "filename": "nassh/js/nassh_preferences_editor.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-27T18:23:06Z",
+      "side": 1,
+      "message": "you can simplify this call site too",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "513d54250670ad2e266d542e8355381837b9a811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
