@@ -26,6 +26,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f3babb5_b82920e4",
+        "filename": "nassh/images/dev/icon-512.png",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-27T21:21:39Z",
+      "side": 1,
+      "message": "these files are quite large.  make sure you crush them first -- see images/README.md for details.",
+      "revId": "6d031593e704757a496673a06ab4f1c94e8c1aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1664358_f4aa2834",
+        "filename": "nassh/service-worker.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-27T21:21:39Z",
+      "side": 1,
+      "message": "js files should be under js/",
+      "revId": "6d031593e704757a496673a06ab4f1c94e8c1aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b76642_82e42804",
+        "filename": "nassh/service-worker.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-27T21:21:39Z",
+      "side": 1,
+      "message": "make sure to use the same header boilerplate as our other files",
+      "revId": "6d031593e704757a496673a06ab4f1c94e8c1aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87070141_9f427baf",
         "filename": "nassh/service-worker.js",
         "patchSetId": 3
@@ -60,6 +111,23 @@
       "writtenOn": "2022-07-27T21:11:42Z",
       "side": 1,
       "message": "it looks like the convention is to indent line continuations 4 spaces, see here for an example: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/hterm/js/hterm_notifications.js;l\u003d9?ss\u003dchromiumos%2Fchromiumos%2Fcodesearch:src%2Fthird_party%2Flibapps%2F\u0026q\u003d-f:%5Eout%20fileoverview\u0026start\u003d11",
+      "revId": "6d031593e704757a496673a06ab4f1c94e8c1aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d9e1989_dc76448a",
+        "filename": "nassh/webapp.webmanifest",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-27T21:21:39Z",
+      "side": 1,
+      "message": "is this file name set in stone ?  this is a json file, so would prefer it end in `.json`.  then you can run `./bin/lint --fix` on it.",
       "revId": "6d031593e704757a496673a06ab4f1c94e8c1aff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
