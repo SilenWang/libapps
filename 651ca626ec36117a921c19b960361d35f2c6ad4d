@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d886f157_4599c9ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-07-27T17:19:42Z",
+      "side": 1,
+      "message": "I made those changes and removed socketId from RelaySocket in a CL downstream to this one, but it does make sense to do the changes in this CL. ",
+      "revId": "651ca626ec36117a921c19b960361d35f2c6ad4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
