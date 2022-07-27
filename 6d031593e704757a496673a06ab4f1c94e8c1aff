@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d252315_fc4069f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-27T21:11:42Z",
+      "side": 1,
+      "message": "nit: space between colon and bug number",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "6d031593e704757a496673a06ab4f1c94e8c1aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87070141_9f427baf",
+        "filename": "nassh/service-worker.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-27T21:11:42Z",
+      "side": 1,
+      "message": "delete trailing whitespace here and on line 8",
+      "range": {
+        "startLine": 5,
+        "startChar": 74,
+        "endLine": 5,
+        "endChar": 75
+      },
+      "revId": "6d031593e704757a496673a06ab4f1c94e8c1aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8219c13_59c9a27d",
+        "filename": "nassh/service-worker.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-27T21:11:42Z",
+      "side": 1,
+      "message": "it looks like the convention is to indent line continuations 4 spaces, see here for an example: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/hterm/js/hterm_notifications.js;l\u003d9?ss\u003dchromiumos%2Fchromiumos%2Fcodesearch:src%2Fthird_party%2Flibapps%2F\u0026q\u003d-f:%5Eout%20fileoverview\u0026start\u003d11",
+      "revId": "6d031593e704757a496673a06ab4f1c94e8c1aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
