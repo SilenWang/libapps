@@ -16,6 +16,24 @@
       "message": "This class also seems to handle receiving data from sockets. It would be good to make note of that as well.\n\nMaybe \"Maps a socketId to a socket and forwards data received to that socket\".",
       "revId": "c49d235ab27857cf70fbcbc76485f35be7c2cd6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c05c0bd_2fe19262",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-07-28T21:09:19Z",
+      "side": 1,
+      "message": "Could I rephrase to say \"Maps socketIds to sockets\" or \"Maps a socketId to each socket\" to emphasize that 1 EventRouter manages all the sockets? Or is that implied?",
+      "parentUuid": "07089178_587b770d",
+      "revId": "c49d235ab27857cf70fbcbc76485f35be7c2cd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
