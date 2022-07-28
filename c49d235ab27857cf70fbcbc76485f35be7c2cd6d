@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07089178_587b770d",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1252033
+      },
+      "writtenOn": "2022-07-28T19:15:57Z",
+      "side": 1,
+      "message": "This class also seems to handle receiving data from sockets. It would be good to make note of that as well.\n\nMaybe \"Maps a socketId to a socket and forwards data received to that socket\".",
+      "revId": "c49d235ab27857cf70fbcbc76485f35be7c2cd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
