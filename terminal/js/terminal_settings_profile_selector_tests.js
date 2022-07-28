@@ -5,6 +5,8 @@
 import {TerminalSettingsProfileSelector}
     from './terminal_settings_profile_selector.js';
 
+const assert = chai.assert;
+
 describe('terminal_settings_profile_selector.js', function() {
   beforeEach(async function() {
     window.storage = new lib.Storage.Memory();

@@ -9,6 +9,8 @@
 import {MockFunction, MockObject} from './terminal_test_mocks.js';
 import {Controller, LayoutType, parseWindowLayout} from './tmux.js';
 
+const assert = chai.assert;
+
 // TODO(crbug.com/1252271): add all the missing tests.
 
 const parseWindowLayoutTestData = [{

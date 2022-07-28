@@ -9,6 +9,8 @@
 import './terminal_file_editor.js';
 import {MockObject} from './terminal_test_mocks.js';
 
+const assert = chai.assert;
+
 describe('terminal_file_editor.js', () => {
   beforeEach(async function() {
 

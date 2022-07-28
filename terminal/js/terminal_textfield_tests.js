@@ -8,6 +8,8 @@
 
 import './terminal_textfield.js';
 
+const assert = chai.assert;
+
 describe('terminal_textfield_tests.js', () => {
   beforeEach(async function() {
     this.el = document.createElement('terminal-textfield');

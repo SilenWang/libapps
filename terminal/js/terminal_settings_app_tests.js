@@ -8,6 +8,8 @@
 
 import {BELL_SOUND_CONVERTER} from './terminal_settings_app.js';
 
+const assert = chai.assert;
+
 describe('terminal_settings_app_tests.js', () => {
   it('converts-bell-sound', () => {
     const toChecked = BELL_SOUND_CONVERTER.toChecked;

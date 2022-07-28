@@ -10,6 +10,8 @@ import {TerminalSettingsAnsiColorsElement as Element} from
     './terminal_settings_ansi_colors.js';
 import {DEFAULT_ANSI_COLORS} from './terminal_common.js';
 
+const assert = chai.assert;
+
 describe('terminal_settings_ansi_colors.js', () => {
   const preference = 'terminal_settings_ansi_colors';
   const orange = 'hsl(39, 100%, 50%)';

@@ -9,6 +9,8 @@
 import {TerminalSettingsBackgroundImageElement}
     from './terminal_settings_background_image.js';
 
+const assert = chai.assert;
+
 describe('terminal_settings_background_image_tests.js', () => {
   const svgDataUrl = 'data:image/svg+xml;base64,' +
       'PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=';

@@ -5,6 +5,8 @@
 import {ProfileType, deleteProfile, getProfileIds, getProfileValues,
   setProfileIds, setProfileValues} from './terminal_profiles.js';
 
+const assert = chai.assert;
+
 describe('terminal_profiles.js', function() {
   beforeEach(async function() {
     window.storage = new lib.Storage.Memory();

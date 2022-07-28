@@ -10,6 +10,8 @@ import {MockTabsController, MockTerminalPrivate}
  * @fileoverview chrome-untrusted://terminal unit tests.
  */
 
+const assert = chai.assert;
+
 describe('terminal_tests.js', () => {
 
 let mockTerminalPrivate;

@@ -10,6 +10,7 @@ import {DEFAULT_BACKGROUND_COLOR, DEFAULT_FONT_SIZE, SUPPORTED_FONT_FAMILIES,
   SUPPORTED_FONT_SIZES, definePrefs, fontFamilyToCSS, normalizePrefsInPlace}
     from './terminal_common.js';
 
+const assert = chai.assert;
 const FONT_FAMILIES = Array.from(SUPPORTED_FONT_FAMILIES.keys());
 
 describe('terminal_common_tests.js', () => {

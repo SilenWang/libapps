@@ -5,6 +5,8 @@
 import {TerminalSSHDialog, parseCommand, parseSSHDestination}
     from './terminal_ssh_dialog.js';
 
+const assert = chai.assert;
+
 describe('terminal_ssh_dialog.js', function() {
   it('parseCommand', function() {
     const check = (argString, expectation) => {

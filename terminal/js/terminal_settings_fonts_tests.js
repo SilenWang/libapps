@@ -10,6 +10,8 @@ import {SUPPORTED_FONT_FAMILIES, DEFAULT_FONT_FAMILY}
     from './terminal_common.js';
 import './terminal_settings_fonts.js';
 
+const assert = chai.assert;
+
 describe('terminal_settings_fonts_tests.js', () => {
   beforeEach(async function() {
     window.preferenceManager =

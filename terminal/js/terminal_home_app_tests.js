@@ -8,6 +8,8 @@
 
 import './terminal_home_app.js';
 
+const assert = chai.assert;
+
 describe('terminal_home_app_tests.js', () => {
   beforeEach(function() {
     window.storage = new lib.Storage.Memory();

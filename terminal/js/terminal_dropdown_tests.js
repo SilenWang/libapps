@@ -6,7 +6,10 @@
  * @fileoverview Terminal Settings Dropdown Element unit tests.
  */
 
+import {listenForPrefChange} from './terminal_test.js';
 import {TerminalSettingsDropdownElement} from './terminal_dropdown.js';
+
+const assert = chai.assert;
 
 describe('terminal_dropdown_tests.js', () => {
   const preference = 'terminal_dropdown_tests_preference';
@@ -71,13 +74,13 @@ describe('terminal_dropdown_tests.js', () => {
     assert.equal(window.preferenceManager.get(preference), options[0].value);
     assert.equal(this.el.value, options[0].value);
 
-    let prefChanged = test.listenForPrefChange(
+    let prefChanged = listenForPrefChange(
         window.preferenceManager, preference);
     this.getNthLiElement(1).click();
     await prefChanged;
     assert.equal(window.preferenceManager.get(preference), options[1].value);
 
-    prefChanged = test.listenForPrefChange(
+    prefChanged = listenForPrefChange(
         window.preferenceManager, preference);
     this.getNthLiElement(2).click();
     await prefChanged;

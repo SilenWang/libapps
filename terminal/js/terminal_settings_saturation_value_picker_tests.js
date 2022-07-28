@@ -9,6 +9,8 @@
 import {SaturationValuePickerElement as Element, ARROW_KEY_OFFSET} from
     './terminal_settings_saturation_value_picker.js';
 
+const assert = chai.assert;
+
 describe('saturation_value_picker.js', () => {
   const ERROR = 1;
   const createElement = (saturation, value) => {

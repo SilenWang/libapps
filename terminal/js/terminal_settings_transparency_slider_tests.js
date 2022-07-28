@@ -8,6 +8,8 @@
 
 import './terminal_settings_hue_slider.js';
 
+const assert = chai.assert;
+
 describe('transparency_slider_tests.js', () => {
   const PERCENTAGE_ERROR = 0.01;
 

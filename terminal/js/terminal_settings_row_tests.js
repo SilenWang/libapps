@@ -9,6 +9,8 @@
 import './terminal_settings_row.js';
 
 
+const assert = chai.assert;
+
 describe('terminal_settings_row.js', () => {
   beforeEach(async function() {
     this.expandableRow = document.createElement('terminal-settings-row');

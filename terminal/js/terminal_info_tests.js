@@ -11,6 +11,8 @@ import {LaunchInfo, TerminalInfoTracker, getInitialTitleCacheKey,
   setUpTitleHandler, resolveLaunchInfo} from './terminal_info.js';
 import {MockObject} from './terminal_test_mocks.js';
 
+const assert = chai.assert;
+
 const DEFAULT_CONTAINER = {
   vmName: DEFAULT_VM_NAME,
   containerName: DEFAULT_CONTAINER_NAME,

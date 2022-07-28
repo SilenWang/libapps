@@ -8,6 +8,8 @@
 
 import {ARROW_KEY_OFFSET} from './terminal_slider.js';
 
+const assert = chai.assert;
+
 describe('terminal_slider.js', () => {
   const ERROR = 0.001;
 

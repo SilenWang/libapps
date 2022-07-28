@@ -8,6 +8,8 @@
 
 import './terminal_dialog.js';
 
+const assert = chai.assert;
+
 describe('terminal_dialog.js', () => {
   beforeEach(async function() {
     this.el = document.createElement('terminal-dialog');

@@ -9,6 +9,7 @@
 import {TerminalSettingsColorpickerElement as Element, TOO_WHITE_BOX_SHADOW,
   FOCUS_BOX_SHADOW} from './terminal_settings_colorpicker.js';
 
+const assert = chai.assert;
 
 describe('terminal_settings_colorpicker.js', () => {
   const preference = 'terminal_settings_colorpicker';

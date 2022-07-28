@@ -11,6 +11,8 @@ import {DriverChannel, PseudoTmuxCommand, TmuxControllerDriver}
     from './terminal_tmux.js';
 import * as tmux from './tmux.js';
 
+const assert = chai.assert;
+
 // TODO(crbug.com/1252271): add all the missing tests.
 
 const document = window.document;

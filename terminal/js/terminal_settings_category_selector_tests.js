@@ -10,6 +10,8 @@ import {
   TerminalSettingsCategorySelectorElement,
 } from './terminal_settings_category_selector.js';
 
+const assert = chai.assert;
+
 describe('terminal_settings_category_selector_tests.js', () => {
   const categories = [
     {id: 'cat1', titleId: 'title1'},

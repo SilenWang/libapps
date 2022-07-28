@@ -7,6 +7,8 @@ import {TerminalLinuxDialog} from './terminal_linux_dialog.js';
 import {ProfileType, setProfileIds, setProfileValues}
   from './terminal_profiles.js';
 
+const assert = chai.assert;
+
 describe('terminal_linux_dialog.js', function() {
   beforeEach(async function() {
     window.storage = new lib.Storage.Memory();
