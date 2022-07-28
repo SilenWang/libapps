@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6c4ee1b_22d7ae46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1252033
+      },
+      "writtenOn": "2022-07-28T15:14:31Z",
+      "side": 1,
+      "message": "It would be good to add a small summary of the change between the title and the bug number, since this change also adds a service worker to make the Secure Shell extension installable as a PWA.",
+      "revId": "6d031593e704757a496673a06ab4f1c94e8c1aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d252315_fc4069f0",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
