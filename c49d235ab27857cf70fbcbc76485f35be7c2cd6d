@@ -34,6 +34,24 @@
       "parentUuid": "07089178_587b770d",
       "revId": "c49d235ab27857cf70fbcbc76485f35be7c2cd6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8ef3722_b53bcb6d",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-07-28T21:10:40Z",
+      "side": 1,
+      "message": "\"Maps socketIds to sockets\" SGTM, along with the \"and forwards...\" part Ovidio suggested.",
+      "parentUuid": "1c05c0bd_2fe19262",
+      "revId": "c49d235ab27857cf70fbcbc76485f35be7c2cd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
