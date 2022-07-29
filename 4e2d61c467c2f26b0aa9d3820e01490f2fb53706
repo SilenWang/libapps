@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c0ebcbd_faf5f9b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-07-29T07:05:23Z",
+      "side": 1,
+      "message": "I\u0027m going to keep vsh profiles in prefs for now since I\u0027m relying on them when I launch shortcuts.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:chrome/browser/ash/guest_os/guest_os_terminal.cc;l\u003d468-495;drc\u003d86435df24ada9e532cc0f4c25a62af075700e680",
+      "revId": "4e2d61c467c2f26b0aa9d3820e01490f2fb53706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
