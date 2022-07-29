@@ -6,6 +6,8 @@
  * @fileoverview Test framework setup when run inside the browser.
  */
 
+import {registerOSInfoPreFetch} from './terminal_common.js';
+
 /**
  * Listens for the next change to the specified preference.
  *
@@ -21,7 +23,7 @@ export function listenForPrefChange(prefMgr, prefName) {
     };
     prefMgr.addObserver(prefName, observer);
   });
-}
+};
 
 // Setup the mocha framework.
 // TODO(lxj@google.com): Move preference manager into a module such that it is
@@ -48,6 +50,7 @@ window.onerror = function(...args) {
 
 /** Run the test framework once everything is finished. */
 window.onload = async function() {
+  registerOSInfoPreFetch();
   await lib.init();
   mocha.run();
 };
