@@ -16,6 +16,24 @@
       "message": "This page currently uses crostiniEnabled to control:\n\n* Linux section button:\n - Manage vs Set up\n* Container row display:\n - Link vs non-link\n\nI can see that we need to change logic for row-link-display since each VM will have a different way of telling whether it is enabled or not.  And we may also want to change the linux-section-button.\n\nBut I don\u0027t know what the solution is right now for either, so I don\u0027t want to start making crostini rows links when they shouldn\u0027t be.\n\nMaybe crostini.containers should include vm_type?\nOr maybe each crostini.containers should have an enabled property?",
       "revId": "ff8f30ab38514251ea335fa75873a6d7b9bcb7d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bafc48d_e1ab9aef",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1356080
+      },
+      "writtenOn": "2022-07-29T03:24:15Z",
+      "side": 0,
+      "message": "Making them all links seems like an improvement? They go from text that does nothing when clicked to text which looks the same but shows an error when clicked, so regardless of long-term plan IMO this is a straight improvement and doesn\u0027t make any future work any harder.\n\nI reckon manage vs setup and linux section button are fine for now. It\u0027s slightly inconsistent (e.g. if Crostini is enabled Bruschetta is in the same section, if not it\u0027s got a horizontal line before it) but IMO good enough until we get a UX person and can figure out what the UI actually is for multi-vm + multi-container.",
+      "parentUuid": "a2ca5216_2847527b",
+      "revId": "ff8f30ab38514251ea335fa75873a6d7b9bcb7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
