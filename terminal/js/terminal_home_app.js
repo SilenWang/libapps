@@ -458,7 +458,7 @@ export class TerminalHomeApp extends LitElement {
       const id = lib.PreferenceManager.newRandomId(ids);
       c.vshProfileId = id;
       c.settingsProfileId = hterm.Terminal.DEFAULT_PROFILE_ID;
-      await setProfileIds(ProfileType.VSH, [...ids, id]);
+      await setProfileIds(ProfileType.VSH, [...ids, id], true);
       await setProfileValues(ProfileType.VSH, id, {
         'description': containerLabel(c),
         'vm-name': c.vm_name,

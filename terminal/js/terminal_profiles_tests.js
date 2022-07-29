@@ -21,6 +21,7 @@ describe('terminal_profiles.js', function() {
       '/vsh/profiles/p1/k2': 'p1k2',
       '/vsh/profiles/p2/k1': 'p2k1',
       '/vsh/profiles/p2/k3': 'p2k3',
+      '/vsh/profiles/p3/k4': 'p3k4',
     });
 
     // getProfileIds()
@@ -41,6 +42,23 @@ describe('terminal_profiles.js', function() {
     // setProfileIds()
     await setProfileIds(ProfileType.VSH, ['p1', 'p2']);
     assert.deepEqual(await getProfileIds(ProfileType.VSH), ['p1', 'p2']);
+    assert.deepEqual(await window.storage.getItems(), {
+      '/vsh/profile-ids': ['p1', 'p2'],
+      '/vsh/profiles/p1/k1': 'p1k1',
+      '/vsh/profiles/p1/k2': 'p1k2',
+      '/vsh/profiles/p2/k1': 'p2k1',
+      '/vsh/profiles/p2/k3': 'p2k3',
+      '/vsh/profiles/p3/k4': 'p3k4',
+    });
+    const cleanup = true;
+    await setProfileIds(ProfileType.VSH, ['p1', 'p2'], cleanup);
+    assert.deepEqual(await window.storage.getItems(), {
+      '/vsh/profile-ids': ['p1', 'p2'],
+      '/vsh/profiles/p1/k1': 'p1k1',
+      '/vsh/profiles/p1/k2': 'p1k2',
+      '/vsh/profiles/p2/k1': 'p2k1',
+      '/vsh/profiles/p2/k3': 'p2k3',
+    });
 
     // setProfileValues()
     await setProfileValues(ProfileType.VSH, 'p1', {k1: 'p1k11', k3:'p1k33'});

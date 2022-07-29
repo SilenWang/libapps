@@ -45,10 +45,20 @@ export async function getProfileIds(profileType) {
 /**
  * @param {!ProfileType} profileType
  * @param {!Array<string>} profileIds
+ * @param {boolean=} cleanup if true, any orphaned values stored for ids not
+ *     listed in profileIds are removed.
  * @return {!Promise<void>}
  */
-export async function setProfileIds(profileType, profileIds) {
+export async function setProfileIds(profileType, profileIds, cleanup = false) {
   await window.storage.setItem(`/${profileType}/profile-ids`, profileIds);
+  if (cleanup) {
+    await window.storage.removeItems(
+        Object.keys(await window.storage.getItems(null)).filter((key) => {
+          const parts = key.split('/');
+          return parts[1] === profileType && parts[2] === 'profiles' &&
+                 !profileIds.includes(parts[3]);
+        }));
+  }
 }
 
 /**
