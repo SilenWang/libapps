@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ca5216_2847527b",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-07-29T02:49:05Z",
+      "side": 0,
+      "message": "This page currently uses crostiniEnabled to control:\n\n* Linux section button:\n - Manage vs Set up\n* Container row display:\n - Link vs non-link\n\nI can see that we need to change logic for row-link-display since each VM will have a different way of telling whether it is enabled or not.  And we may also want to change the linux-section-button.\n\nBut I don\u0027t know what the solution is right now for either, so I don\u0027t want to start making crostini rows links when they shouldn\u0027t be.\n\nMaybe crostini.containers should include vm_type?\nOr maybe each crostini.containers should have an enabled property?",
+      "revId": "ff8f30ab38514251ea335fa75873a6d7b9bcb7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
