@@ -33,6 +33,41 @@
       "message": "Kokoro failed with `ERROR  : unable to locate pylint; please install:\nsudo apt-get install pylint`.\n\nI don\u0027t think my change could cause that, is that a known issue I should ignore? Or is one of you able to take a look and fix it? Probably the libapps build scripts need to ensure pylint is installed.",
       "revId": "ba15c9d5835e607c962e6ab96659d5e24450babd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e3560e_f5664bea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-07-29T07:08:19Z",
+      "side": 1,
+      "message": "I\u0027ll try to rerun kokoro.  If it fails again, try to upload a new CL.",
+      "parentUuid": "556522ca_986a4986",
+      "revId": "ba15c9d5835e607c962e6ab96659d5e24450babd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ebdd1e7_eb539768",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-07-29T07:08:19Z",
+      "side": 1,
+      "message": "kokoro rerun",
+      "revId": "ba15c9d5835e607c962e6ab96659d5e24450babd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
