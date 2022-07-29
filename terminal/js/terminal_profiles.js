@@ -137,3 +137,29 @@ export async function resetTerminalProfileToDefault(terminalProfile) {
              parts[4] === 'terminal-profile' && value === terminalProfile;
       }).map(([key, value]) => key));
 }
+
+/**
+ * Get VSH profiles.  VSH profiles are stored in window.localStorage as JSON.
+ *
+ * @return {!Object}
+ */
+export function getVshProfiles() {
+    let profiles = {};
+    let json = '';
+    try {
+      json = window.localStorage.getItem('vsh-profiles') || '';
+      profiles = JSON.parse(json) || {};
+    } catch (e) {
+      console.error(`Error parsing localStorage vsh-profiles: ${json}`, e);
+    }
+  return /** @type {!Object} */ (profiles);
+}
+
+/**
+ * Update VSH profiles.
+ *
+ * @param {!Object} profiles
+ */
+export function setVshProfiles(profiles) {
+  window.localStorage.setItem('vsh-profiles', JSON.stringify(profiles));
+}
