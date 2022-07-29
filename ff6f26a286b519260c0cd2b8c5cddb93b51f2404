@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5454accd_f59a7f4c",
+        "filename": "terminal/js/terminal_test.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-07-29T01:55:46Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need this anymore",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 11
+      },
+      "revId": "ff6f26a286b519260c0cd2b8c5cddb93b51f2404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
