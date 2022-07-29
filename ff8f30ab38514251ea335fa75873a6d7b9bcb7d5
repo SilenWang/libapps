@@ -34,6 +34,24 @@
       "parentUuid": "a2ca5216_2847527b",
       "revId": "ff8f30ab38514251ea335fa75873a6d7b9bcb7d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "297c4ae9_c535ac2b",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-07-29T06:08:28Z",
+      "side": 0,
+      "message": "You\u0027ve convinced me.  It is a better experience for users to be able to click and then see a failure message.",
+      "parentUuid": "7bafc48d_e1ab9aef",
+      "revId": "ff8f30ab38514251ea335fa75873a6d7b9bcb7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
