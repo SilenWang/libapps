@@ -23,7 +23,7 @@ chai.config;
  * @param {*} expression
  * @param {string=} message
  */
-chai.assert = function(expression, message) {};
+var assert = chai.assert = function(expression, message) {};
 
 /**
  * @param {*} actual
