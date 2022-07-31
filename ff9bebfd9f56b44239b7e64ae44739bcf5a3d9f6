@@ -39,6 +39,30 @@
       },
       "revId": "ff9bebfd9f56b44239b7e64ae44739bcf5a3d9f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "902393cf_c06c42d1",
+        "filename": "wassh/js/syscall_handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-07-31T03:39:46Z",
+      "side": 1,
+      "message": "hmm, i should push this down into the vfs layer i think as a new statat helper.  i\u0027ll prob rebase this after a few more CLs land.\n\nthat will also let me create a proper helper function for this logic (resolve a path relative to a dir fd) as we\u0027ll need it in more places.",
+      "parentUuid": "cacecf4e_643ad0ff",
+      "range": {
+        "startLine": 131,
+        "startChar": 31,
+        "endLine": 131,
+        "endChar": 47
+      },
+      "revId": "ff9bebfd9f56b44239b7e64ae44739bcf5a3d9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
