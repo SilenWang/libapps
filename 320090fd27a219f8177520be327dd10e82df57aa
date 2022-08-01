@@ -16,6 +16,23 @@
       "message": "This change LGTM",
       "revId": "320090fd27a219f8177520be327dd10e82df57aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82e70aae_9b60b827",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-01T18:14:01Z",
+      "side": 1,
+      "message": "Friendly ping!",
+      "revId": "320090fd27a219f8177520be327dd10e82df57aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
