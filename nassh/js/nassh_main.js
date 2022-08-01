@@ -50,6 +50,12 @@ window.addEventListener('DOMContentLoaded', async (event) => {
     }
   }
 
+  if (navigator?.serviceWorker?.register) {
+    navigator.serviceWorker.register('service-worker.js', {
+      scope: '/',
+    });
+  }
+
   const params = new URLSearchParams(document.location.search);
 
   // Allow users to bookmark links that open as a window.
