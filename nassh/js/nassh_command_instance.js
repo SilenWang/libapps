@@ -57,7 +57,7 @@ export function CommandInstance({io, ...argv}) {
   this.manifest_ = null;
 
   // The version of the ssh client to load.
-  this.sshClientVersion_ = 'pnacl';
+  this.sshClientVersion_ = null;
 
   // Application ID of auth agent.
   this.authAgentAppID_ = null;
@@ -1145,6 +1145,9 @@ CommandInstance.prototype.connectTo = async function(params, finalize) {
  */
 CommandInstance.prototype.connectToFinalize_ = async function(params, options) {
   // Make sure the selected ssh-client version is somewhat valid.
+  const naclSupported =
+      navigator.mimeTypes['application/x-pnacl'] !== undefined;
+  this.sshClientVersion_ = naclSupported ? 'pnacl' : 'wasm';
   if (options['--ssh-client-version']) {
     this.sshClientVersion_ = options['--ssh-client-version'];
   }
