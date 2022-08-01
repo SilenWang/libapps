@@ -47,6 +47,30 @@
       },
       "revId": "307932e57b705696fc80d9098660b5e0cac15aa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28137278_c2dabafa",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1356080
+      },
+      "writtenOn": "2022-08-01T02:50:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93091933_ef56d48b",
+      "range": {
+        "startLine": 265,
+        "startChar": 44,
+        "endLine": 265,
+        "endChar": 44
+      },
+      "revId": "307932e57b705696fc80d9098660b5e0cac15aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
