@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d791b13c_474d7161",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1252033
+      },
+      "writtenOn": "2022-08-01T18:09:43Z",
+      "side": 1,
+      "message": "This change LGTM",
+      "revId": "320090fd27a219f8177520be327dd10e82df57aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
