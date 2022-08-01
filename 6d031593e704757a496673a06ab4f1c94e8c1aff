@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d31946b_3a3e06f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-08-01T15:57:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6c4ee1b_22d7ae46",
+      "revId": "6d031593e704757a496673a06ab4f1c94e8c1aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d252315_fc4069f0",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-27T21:11:42Z",
       "side": 1,
       "message": "nit: space between colon and bug number",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "6d031593e704757a496673a06ab4f1c94e8c1aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0568ed6e_138d1fc4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-08-01T15:57:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d252315_fc4069f0",
       "range": {
         "startLine": 9,
         "startChar": 4,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec229218_e0a4a437",
+        "filename": "nassh/images/dev/icon-512.png",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-08-01T15:57:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f3babb5_b82920e4",
+      "revId": "6d031593e704757a496673a06ab4f1c94e8c1aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1664358_f4aa2834",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb0a978_03b3e2de",
+        "filename": "nassh/service-worker.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-08-01T15:57:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1664358_f4aa2834",
+      "revId": "6d031593e704757a496673a06ab4f1c94e8c1aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8b76642_82e42804",
@@ -88,6 +166,24 @@
       "writtenOn": "2022-07-27T21:21:39Z",
       "side": 1,
       "message": "make sure to use the same header boilerplate as our other files",
+      "revId": "6d031593e704757a496673a06ab4f1c94e8c1aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f78ca72c_62f87915",
+        "filename": "nassh/service-worker.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-08-01T15:57:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8b76642_82e42804",
       "revId": "6d031593e704757a496673a06ab4f1c94e8c1aff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +211,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6024826_6173f35d",
+        "filename": "nassh/service-worker.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-08-01T15:57:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87070141_9f427baf",
+      "range": {
+        "startLine": 5,
+        "startChar": 74,
+        "endLine": 5,
+        "endChar": 75
+      },
+      "revId": "6d031593e704757a496673a06ab4f1c94e8c1aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8219c13_59c9a27d",
@@ -132,6 +252,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cadd4e0_3e19817a",
+        "filename": "nassh/service-worker.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-08-01T15:57:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8219c13_59c9a27d",
+      "revId": "6d031593e704757a496673a06ab4f1c94e8c1aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d9e1989_dc76448a",
@@ -145,6 +283,24 @@
       "writtenOn": "2022-07-27T21:21:39Z",
       "side": 1,
       "message": "is this file name set in stone ?  this is a json file, so would prefer it end in `.json`.  then you can run `./bin/lint --fix` on it.",
+      "revId": "6d031593e704757a496673a06ab4f1c94e8c1aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e4b19aa_d3f82129",
+        "filename": "nassh/webapp.webmanifest",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-08-01T15:57:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d9e1989_dc76448a",
       "revId": "6d031593e704757a496673a06ab4f1c94e8c1aff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

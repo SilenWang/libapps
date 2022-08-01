@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "385f99b3_818ed292",
+        "filename": "nassh/html/nassh.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-08-01T15:57:24Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "711c27fa_8e5f9302",
+      "revId": "417cb3235d6b6297d4c3dabcd7fe7e5a34aa6749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70b78d29_ce5713ee",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-27T21:11:42Z",
       "side": 0,
       "message": "nit: add back in",
+      "revId": "417cb3235d6b6297d4c3dabcd7fe7e5a34aa6749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a84506_066e9838",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-08-01T15:57:24Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "70b78d29_ce5713ee",
       "revId": "417cb3235d6b6297d4c3dabcd7fe7e5a34aa6749",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
