@@ -38,6 +38,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2444f2f_da43f747",
+        "filename": "nassh/html/nassh.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-01T17:35:37Z",
+      "side": 0,
+      "message": "Add this newline back in.",
+      "revId": "417cb3235d6b6297d4c3dabcd7fe7e5a34aa6749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70b78d29_ce5713ee",
         "filename": "nassh/js/nassh_main.js",
         "patchSetId": 3
@@ -67,6 +84,23 @@
       "side": 0,
       "message": "Done",
       "parentUuid": "70b78d29_ce5713ee",
+      "revId": "417cb3235d6b6297d4c3dabcd7fe7e5a34aa6749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d769b38c_89176b8e",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-01T17:35:37Z",
+      "side": 0,
+      "message": "Add newline back in",
       "revId": "417cb3235d6b6297d4c3dabcd7fe7e5a34aa6749",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

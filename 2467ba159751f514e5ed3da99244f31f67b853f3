@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb6e51a1_7dc4392b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-01T17:35:37Z",
+      "side": 1,
+      "message": "It looks like the manifest itself is missing. Did you \u0027git add\u0027 it before amending?",
+      "revId": "2467ba159751f514e5ed3da99244f31f67b853f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e03b46d7_0b040ca9",
+        "filename": "nassh/html/nassh.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-01T17:35:37Z",
+      "side": 1,
+      "message": "This should be updated to reference the new name. I think it was ../webapp_manifest.json?",
+      "range": {
+        "startLine": 13,
+        "startChar": 34,
+        "endLine": 13,
+        "endChar": 52
+      },
+      "revId": "2467ba159751f514e5ed3da99244f31f67b853f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e63256db_9b1709ee",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-01T17:35:37Z",
+      "side": 1,
+      "message": "Now that this file lives in js/ we don\u0027t need the ../",
+      "range": {
+        "startLine": 54,
+        "startChar": 38,
+        "endLine": 54,
+        "endChar": 41
+      },
+      "revId": "2467ba159751f514e5ed3da99244f31f67b853f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
