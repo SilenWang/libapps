@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb7ee1b5_ef1b62b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1252033
+      },
+      "writtenOn": "2022-08-01T18:09:02Z",
+      "side": 1,
+      "message": "nit: This should be wrapped at 72 characters\n\nSee https://chromium.googlesource.com/chromiumos/docs/+/master/contributing.md#Commit-messages for more information about writing commit messages.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 132
+      },
+      "revId": "1713cda20dd0f01fab4cb23eee8e943f8c351f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc97f3c2_657657dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1252033
+      },
+      "writtenOn": "2022-08-01T18:09:02Z",
+      "side": 1,
+      "message": "This change LGTM after addressing my nit.",
+      "revId": "1713cda20dd0f01fab4cb23eee8e943f8c351f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
