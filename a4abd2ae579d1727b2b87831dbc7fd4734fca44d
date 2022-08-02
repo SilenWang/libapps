@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3435ba40_8ff8f4ff",
+        "filename": "nassh/js/service-worker.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-02T00:22:13Z",
+      "side": 1,
+      "message": "Sorry for not noticing this earlier, but I think this should be renamed \u0027service_worker.js\u0027 to match the naming of other files in this folder. You\u0027ll also need to update where we register the service worker in nassh_main.js",
+      "revId": "a4abd2ae579d1727b2b87831dbc7fd4734fca44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb0cb30_cd0e345b",
+        "filename": "nassh/webapp_manifest.json",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-02T00:22:13Z",
+      "side": 1,
+      "message": "Can you change the end of the manifest to:\n```\n  \"isolated_storage\": true,\n  \"permissions_policy\": {\n    \"cross-origin-isolated\": [\"self\"],\n    \"direct-sockets\": [\"self\"]\n  }\n```\n\nWe\u0027ll need the \u0027permissions_policy\u0027 data to enable some APIs.\n\nI\u0027m not sure the formatting is correct, so rerun `./bin/lint --fix` after you copy that in.",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "a4abd2ae579d1727b2b87831dbc7fd4734fca44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
