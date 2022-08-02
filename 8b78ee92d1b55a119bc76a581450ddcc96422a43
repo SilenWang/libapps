@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dae3a64_9d508bab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1252033
+      },
+      "writtenOn": "2022-08-02T13:56:58Z",
+      "side": 1,
+      "message": "LGTM % addressing Mike\u0027s comment",
+      "revId": "8b78ee92d1b55a119bc76a581450ddcc96422a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d47ea4d6_dcb0dacb",
