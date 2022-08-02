@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88da12e7_7650e108",
+        "filename": "nassh/html/nassh.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-02T17:46:20Z",
+      "side": 1,
+      "message": "Is this html file currently loaded as an open web page? Having the manifest permanently here will result in the page being installable whenever it\u0027s loaded as a regular page, but won\u0027t do anything if it\u0027s an extension, chrome app, or swa. If this page is loaded in a normal tab somewhere then we might want to programatically inject this link tag.",
+      "parentUuid": "7317b939_44d59ff4",
+      "revId": "a4abd2ae579d1727b2b87831dbc7fd4734fca44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42591e65_3ee7fd1a",
         "filename": "nassh/js/nassh_main.js",
         "patchSetId": 11
@@ -100,6 +118,24 @@
       "writtenOn": "2022-08-02T10:51:42Z",
       "side": 1,
       "message": "does this force fullscreen ?  normally we prefer to start off windowed and let the user decide what to do next.",
+      "revId": "a4abd2ae579d1727b2b87831dbc7fd4734fca44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "755bf8ce_064484f8",
+        "filename": "nassh/webapp_manifest.json",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-02T17:46:20Z",
+      "side": 1,
+      "message": "In practice it doesn\u0027t actually make it fullscreen. We should probably change this to \"standalone\" though in case we actually start respecting the field some day.",
+      "parentUuid": "6f062120_4314df89",
       "revId": "a4abd2ae579d1727b2b87831dbc7fd4734fca44d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
