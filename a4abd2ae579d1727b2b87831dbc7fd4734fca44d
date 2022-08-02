@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10747284_fe91b644",
+        "filename": "nassh/html/nassh.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-02T21:22:52Z",
+      "side": 1,
+      "message": "Actually, eventually Isolated Web Apps won\u0027t need a service worker like normal PWAs do, and we\u0027ll remove the stub service worker. After we do that, this page won\u0027t be installable as a normal PWA.",
+      "parentUuid": "0e239182_52448e3a",
+      "revId": "a4abd2ae579d1727b2b87831dbc7fd4734fca44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42591e65_3ee7fd1a",
