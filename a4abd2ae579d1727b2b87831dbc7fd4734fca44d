@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e239182_52448e3a",
+        "filename": "nassh/html/nassh.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-08-02T21:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c10fa464_d6d4f4a1",
+      "revId": "a4abd2ae579d1727b2b87831dbc7fd4734fca44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42591e65_3ee7fd1a",
@@ -85,6 +103,24 @@
       "writtenOn": "2022-08-02T10:51:42Z",
       "side": 1,
       "message": "please leave a comment explaining what this block is about",
+      "revId": "a4abd2ae579d1727b2b87831dbc7fd4734fca44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7388cf28_cf02246a",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-08-02T21:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42591e65_3ee7fd1a",
       "revId": "a4abd2ae579d1727b2b87831dbc7fd4734fca44d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -124,6 +160,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d105b819_375d8b42",
+        "filename": "nassh/js/service-worker.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-08-02T21:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82561de1_7f20d6b7",
+      "revId": "a4abd2ae579d1727b2b87831dbc7fd4734fca44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d21e45b6_6ef203c7",
@@ -137,6 +191,24 @@
       "writtenOn": "2022-08-02T10:51:42Z",
       "side": 1,
       "message": "the new copyright style is:\n\n```\n// Copyright 2022 The ChromiumOS Authors.\n```",
+      "revId": "a4abd2ae579d1727b2b87831dbc7fd4734fca44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e9c9d0e_1c3447c6",
+        "filename": "nassh/js/service-worker.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-08-02T21:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d21e45b6_6ef203c7",
       "revId": "a4abd2ae579d1727b2b87831dbc7fd4734fca44d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -176,6 +248,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c468fedf_d2f62ed0",
+        "filename": "nassh/webapp_manifest.json",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-08-02T21:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "755bf8ce_064484f8",
+      "revId": "a4abd2ae579d1727b2b87831dbc7fd4734fca44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfb0cb30_cd0e345b",
@@ -189,6 +279,30 @@
       "writtenOn": "2022-08-02T00:22:13Z",
       "side": 1,
       "message": "Can you change the end of the manifest to:\n```\n  \"isolated_storage\": true,\n  \"permissions_policy\": {\n    \"cross-origin-isolated\": [\"self\"],\n    \"direct-sockets\": [\"self\"]\n  }\n```\n\nWe\u0027ll need the \u0027permissions_policy\u0027 data to enable some APIs.\n\nI\u0027m not sure the formatting is correct, so rerun `./bin/lint --fix` after you copy that in.",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "a4abd2ae579d1727b2b87831dbc7fd4734fca44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "771fba20_36eba822",
+        "filename": "nassh/webapp_manifest.json",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-08-02T21:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfb0cb30_cd0e345b",
       "range": {
         "startLine": 18,
         "startChar": 2,

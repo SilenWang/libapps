@@ -136,6 +136,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3527590c_8c1f1036",
+        "filename": "nassh/images/dev/icon-512.png",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-08-02T21:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c51d4fa6_f3b9b126",
+      "revId": "6d031593e704757a496673a06ab4f1c94e8c1aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1664358_f4aa2834",
