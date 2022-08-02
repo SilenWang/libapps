@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0cd3fd39_b9a9fe44",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-02T13:30:55Z",
+      "side": 1,
+      "message": "please add a proper doc here.  i know there\u0027s a bunch in wassh/ that fall short.",
+      "revId": "6ce4ea0bcbac92dca54306d3ccc45f78b347375a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08e84cbb_8a8e9e9a",
         "filename": "wassh/js/sockets.js",
         "patchSetId": 8

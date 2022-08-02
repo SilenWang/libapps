@@ -33,6 +33,40 @@
       "message": "Friendly ping!",
       "revId": "320090fd27a219f8177520be327dd10e82df57aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d03cc623_3f7043e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-02T13:30:55Z",
+      "side": 1,
+      "message": "i like the moving of logic out of RemoteReceiverWasiPreview1, but i think we can do better",
+      "revId": "320090fd27a219f8177520be327dd10e82df57aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8840a58_9de74b8b",
+        "filename": "wassh/js/syscall_handler.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-02T13:30:55Z",
+      "side": 1,
+      "message": "this seems like something could be kept as an internal detail.  since ChromeTcpSocketEventRouter binds itself to the global listener and never removes itself, i think internalizing it as a static should be fine.\n\n```\nexport class ChromeTcpSocket extends Socket {\n  ...\n  /** @override */\n  async init() {\n    if (ChromeTcpSocket.eventRouter \u003d\u003d\u003d null) {\n      ChromeTcpSocket.eventRouter \u003d new ChromeTcpSocketEventRouter();\n    }\n    ...\n  }\n  ...\n}\n\n/**\n * Move this to a static class field once closure-compiler supports ES2022.\n */\nChromeTcpSocket.eventRouter \u003d null;\n```\n\nthen use `ChromeTcpSocket.eventRouter` instead of `this.eventRouter_`.",
+      "revId": "320090fd27a219f8177520be327dd10e82df57aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
