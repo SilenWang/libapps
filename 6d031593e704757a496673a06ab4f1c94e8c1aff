@@ -120,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c51d4fa6_f3b9b126",
+        "filename": "nassh/images/dev/icon-512.png",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-02T10:51:42Z",
+      "side": 1,
+      "message": "hrm, the images aren\u0027t crushed.  looks like i introduced a bug when trying to clean things up.  you\u0027ll need to apply the fix \u0026 rerun.\nhttps://crrev.com/c/3804539",
+      "parentUuid": "ec229218_e0a4a437",
+      "revId": "6d031593e704757a496673a06ab4f1c94e8c1aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1664358_f4aa2834",
         "filename": "nassh/service-worker.js",
         "patchSetId": 3

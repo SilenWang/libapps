@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7317b939_44d59ff4",
+        "filename": "nassh/html/nassh.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-02T10:51:42Z",
+      "side": 1,
+      "message": "put a blank line above this to separate it from the icons\n\nalso put a short comment block explaining what this is for.  i\u0027m assuming it\u0027s safe to list here all the time and won\u0027t break usage in extensions or general open web.",
+      "revId": "a4abd2ae579d1727b2b87831dbc7fd4734fca44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42591e65_3ee7fd1a",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-02T10:51:42Z",
+      "side": 1,
+      "message": "please leave a comment explaining what this block is about",
+      "revId": "a4abd2ae579d1727b2b87831dbc7fd4734fca44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3435ba40_8ff8f4ff",
         "filename": "nassh/js/service-worker.js",
         "patchSetId": 11
@@ -14,6 +48,58 @@
       "writtenOn": "2022-08-02T00:22:13Z",
       "side": 1,
       "message": "Sorry for not noticing this earlier, but I think this should be renamed \u0027service_worker.js\u0027 to match the naming of other files in this folder. You\u0027ll also need to update where we register the service worker in nassh_main.js",
+      "revId": "a4abd2ae579d1727b2b87831dbc7fd4734fca44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82561de1_7f20d6b7",
+        "filename": "nassh/js/service-worker.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-02T10:51:42Z",
+      "side": 1,
+      "message": "not just that, but \"service worker\" is a very generic name.  there are many reasons we\u0027d want a service worker, and we might want more than one.  the name should be scoped to its task/purpose.\n\nif it\u0027s just a stub for pwa\u0027s, give it a name as such.",
+      "parentUuid": "3435ba40_8ff8f4ff",
+      "revId": "a4abd2ae579d1727b2b87831dbc7fd4734fca44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d21e45b6_6ef203c7",
+        "filename": "nassh/js/service-worker.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-02T10:51:42Z",
+      "side": 1,
+      "message": "the new copyright style is:\n\n```\n// Copyright 2022 The ChromiumOS Authors.\n```",
+      "revId": "a4abd2ae579d1727b2b87831dbc7fd4734fca44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f062120_4314df89",
+        "filename": "nassh/webapp_manifest.json",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-02T10:51:42Z",
+      "side": 1,
+      "message": "does this force fullscreen ?  normally we prefer to start off windowed and let the user decide what to do next.",
       "revId": "a4abd2ae579d1727b2b87831dbc7fd4734fca44d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
