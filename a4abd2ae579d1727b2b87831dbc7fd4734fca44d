@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c10fa464_d6d4f4a1",
+        "filename": "nassh/html/nassh.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-02T20:40:24Z",
+      "side": 1,
+      "message": "it\u0027s the same manifest a PWA would use, and will make the page be installable as a PWA if run in a normal tab\n\nlong term we\u0027ll need to programatically inject the manifest link if we want to switch between a manifest with the dev vs production icons",
+      "parentUuid": "2db70275_61c2cf04",
+      "revId": "a4abd2ae579d1727b2b87831dbc7fd4734fca44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42591e65_3ee7fd1a",
         "filename": "nassh/js/nassh_main.js",
         "patchSetId": 11
