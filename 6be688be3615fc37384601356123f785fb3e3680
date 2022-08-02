@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9769592_7a2b4329",
+        "filename": "nassh/html/nassh.html",
+        "patchSetId": 15
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-02T23:28:35Z",
+      "side": 1,
+      "message": "Mike had also asked for a comment here, maybe something like:\n\n`\u003c!-- Manifest used to make the page installable as a PWA. --\u003e`",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 56
+      },
+      "revId": "6be688be3615fc37384601356123f785fb3e3680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f4bce9e_39706e07",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-02T23:28:35Z",
+      "side": 1,
+      "message": "\"service worker\" not \"manifest\"",
+      "range": {
+        "startLine": 53,
+        "startChar": 19,
+        "endLine": 53,
+        "endChar": 27
+      },
+      "revId": "6be688be3615fc37384601356123f785fb3e3680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
