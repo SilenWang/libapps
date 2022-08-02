@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d57d4d9_9104f6e5",
+        "filename": "nassh/html/nassh.html",
+        "patchSetId": 13
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-02T21:25:10Z",
+      "side": 1,
+      "message": "./bin/lint --fix   should handle this for you. It\u0027s probably a good idea to run that before running git cl upload.",
+      "parentUuid": "5e3546c5_92370d10",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 4
+      },
+      "revId": "9500ebb568bf0c13b702e2e26cc755c0ca5a736e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ddb4dbf_ddc0992d",
         "filename": "nassh/js/nassh_main.js",
         "patchSetId": 13
@@ -83,6 +107,29 @@
       "writtenOn": "2022-08-02T21:20:59Z",
       "side": 1,
       "message": "Rename this to have underscores instead of dashes.",
+      "revId": "9500ebb568bf0c13b702e2e26cc755c0ca5a736e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb87776_f039b93d",
+        "filename": "nassh/webapp_manifest.json",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-02T21:25:10Z",
+      "side": 1,
+      "message": "add a comma at the end here",
+      "range": {
+        "startLine": 18,
+        "startChar": 24,
+        "endLine": 18,
+        "endChar": 26
+      },
       "revId": "9500ebb568bf0c13b702e2e26cc755c0ca5a736e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
