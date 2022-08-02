@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e3546c5_92370d10",
+        "filename": "nassh/html/nassh.html",
+        "patchSetId": 13
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-02T21:20:59Z",
+      "side": 1,
+      "message": "remove the trailing whitespace",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 4
+      },
+      "revId": "9500ebb568bf0c13b702e2e26cc755c0ca5a736e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ddb4dbf_ddc0992d",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-02T21:20:59Z",
+      "side": 1,
+      "message": "add period",
+      "range": {
+        "startLine": 53,
+        "startChar": 32,
+        "endLine": 53,
+        "endChar": 36
+      },
+      "revId": "9500ebb568bf0c13b702e2e26cc755c0ca5a736e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c64a42b_7aacf040",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-02T21:20:59Z",
+      "side": 1,
+      "message": "This needs to be updated to match the new name of the service worker.",
+      "range": {
+        "startLine": 55,
+        "startChar": 44,
+        "endLine": 55,
+        "endChar": 58
+      },
+      "revId": "9500ebb568bf0c13b702e2e26cc755c0ca5a736e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "589ff7da_52f394b4",
+        "filename": "nassh/js/pwa-service-worker.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-02T21:20:59Z",
+      "side": 1,
+      "message": "Rename this to have underscores instead of dashes.",
+      "revId": "9500ebb568bf0c13b702e2e26cc755c0ca5a736e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
