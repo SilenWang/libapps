@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2db70275_61c2cf04",
+        "filename": "nassh/html/nassh.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-02T20:37:04Z",
+      "side": 1,
+      "message": "yes, it\u0027s possible (using the wassh code) to have this work on the open web.  i\u0027ve done a poc of it, and am aiming on polishing it more.  in fact, a bunch of changes you\u0027ve been landing to fix chrome.xxx API usage i had hacked up locally already but didn\u0027t do properly so it was nice to drop those :).\n\nis this manifest different from a PWA ?",
+      "parentUuid": "88da12e7_7650e108",
+      "revId": "a4abd2ae579d1727b2b87831dbc7fd4734fca44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42591e65_3ee7fd1a",
         "filename": "nassh/js/nassh_main.js",
         "patchSetId": 11
