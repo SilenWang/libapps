@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07fda496_0c825479",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-02T13:55:19Z",
+      "side": 1,
+      "message": "the terminal tests are hanging now in kokoro \u0026 locally for me.  can you take a look ?\nhttp://sponge2.corp.google.com/646572e8-a7f8-4f3e-9c8a-992035092d68",
+      "revId": "353a19c7583dd24ba41df727501d1723e3ebd078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
