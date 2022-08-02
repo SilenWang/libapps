@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d47ea4d6_dcb0dacb",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-02T00:36:27Z",
+      "side": 1,
+      "message": "seems like this logic belongs in the constructor above",
+      "range": {
+        "startLine": 1148,
+        "startChar": 0,
+        "endLine": 1150,
+        "endChar": 60
+      },
+      "revId": "8b78ee92d1b55a119bc76a581450ddcc96422a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
