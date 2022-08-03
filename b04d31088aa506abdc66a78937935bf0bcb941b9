@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e70faacc_c6741eb4",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-03T19:07:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77d81ab3_19eb43f0",
+      "revId": "b04d31088aa506abdc66a78937935bf0bcb941b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "951137cd_71bc2455",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-03T00:17:22Z",
       "side": 1,
       "message": "add comment \u0026 typing info please",
+      "revId": "b04d31088aa506abdc66a78937935bf0bcb941b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22fcf5f2_f8ab0d78",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-03T19:07:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "951137cd_71bc2455",
       "revId": "b04d31088aa506abdc66a78937935bf0bcb941b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
