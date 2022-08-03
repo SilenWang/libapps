@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc073e28_e4649da7",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-03T22:23:38Z",
+      "side": 1,
+      "message": "You should be able to replace this with `innerText \u003d \u0027\u0027;`",
+      "revId": "9f6749e09507522e11a021d1d0f85c0ae29fac50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
