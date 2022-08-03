@@ -108,6 +108,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ab09f1f_c7e73ae2",
+        "filename": "nassh/html/nassh.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-03T00:07:59Z",
+      "side": 1,
+      "message": "i suspect we\u0027ll eventually want a service worker in both cases.  we\u0027ve moved logic to the background page because it runs outside of specific tab context, and some of that functionality we\u0027d want for PWA or IWA.  but certainly doesn\u0027t have to happen now.  i\u0027m going to have to clean up some of the logic to migrate from MV2 to MV3.",
+      "parentUuid": "10747284_fe91b644",
+      "revId": "a4abd2ae579d1727b2b87831dbc7fd4734fca44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42591e65_3ee7fd1a",
