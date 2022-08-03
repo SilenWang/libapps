@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cd4d5b7_3f8c2101",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-03T16:54:04Z",
+      "side": 1,
+      "message": "can you add the prefix `nassh: FAQ:`\n\ni\u0027d make the change but it messes up git details and upsets Google\u0027s security pipeline :/",
+      "revId": "20ca5b1f18cb3000d38378ef193c5a0416ca9b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
