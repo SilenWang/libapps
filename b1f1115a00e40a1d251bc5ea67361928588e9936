@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58d4d6cd_2ab5a7af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-08-03T09:42:33Z",
+      "side": 1,
+      "message": "I add a TODO for test for now.",
+      "parentUuid": "42b8eecc_7701937a",
+      "revId": "b1f1115a00e40a1d251bc5ea67361928588e9936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18a13a7f_dcc09ea6",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-08-03T07:56:07Z",
       "side": 1,
       "message": "works",
+      "range": {
+        "startLine": 94,
+        "startChar": 11,
+        "endLine": 94,
+        "endChar": 15
+      },
+      "revId": "b1f1115a00e40a1d251bc5ea67361928588e9936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dfe2408_edb7942d",
+        "filename": "terminal/js/terminal_emulator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-08-03T09:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18a13a7f_dcc09ea6",
       "range": {
         "startLine": 94,
         "startChar": 11,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d771bf1_2dcf2588",
+        "filename": "terminal/js/terminal_emulator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-08-03T09:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82ade5ff_3fcff2aa",
+      "range": {
+        "startLine": 276,
+        "startChar": 22,
+        "endLine": 276,
+        "endChar": 33
+      },
+      "revId": "b1f1115a00e40a1d251bc5ea67361928588e9936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5ed0831_6c67f56d",
@@ -94,6 +160,24 @@
       "writtenOn": "2022-08-03T07:56:07Z",
       "side": 1,
       "message": "Does this make the default \u0027xterm.js\u0027 which is the first in the list?  Should we make \u0027hterm\u0027 the default.\n\n  const defaultEmulator \u003d \u0027hterm\u0027;\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/terminal/js/terminal_common.js;l\u003d27-30;drc\u003d9dc49ca44a9b658e33b48216860c6720626360f2",
+      "revId": "b1f1115a00e40a1d251bc5ea67361928588e9936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad8a507f_2f759925",
+        "filename": "terminal/js/terminal_emulator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-08-03T09:42:33Z",
+      "side": 1,
+      "message": "Yes and no. The idea is that if the user turns on the \"alternative emulator\" flag, we will by default use xterm.js. I don\u0027t want to require the user to do one more step and change it in the terminal settings. If the flag is not on, we will always use hterm.",
+      "parentUuid": "f5ed0831_6c67f56d",
       "revId": "b1f1115a00e40a1d251bc5ea67361928588e9936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d16f62c_3fce4727",
+        "filename": "terminal/js/terminal_emulator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-08-03T09:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e69082e_1e72fb95",
+      "range": {
+        "startLine": 282,
+        "startChar": 1,
+        "endLine": 283,
+        "endChar": 61
+      },
+      "revId": "b1f1115a00e40a1d251bc5ea67361928588e9936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f8db736_655f6a7e",
@@ -134,6 +242,30 @@
       "writtenOn": "2022-08-03T07:56:07Z",
       "side": 1,
       "message": "We could also just make \u0027hterm\u0027 the default branch.  I don\u0027t mind either way.\n\n  default:\n    return new hterm.Terminal(...);",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 51
+      },
+      "revId": "b1f1115a00e40a1d251bc5ea67361928588e9936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aed5c9f_ff85d9b9",
+        "filename": "terminal/js/terminal_emulator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-08-03T09:42:33Z",
+      "side": 1,
+      "message": "I changed the code a bit to be defensive against corrupted prefs, so I don\u0027t think we need to be also defensive here.",
+      "parentUuid": "3f8db736_655f6a7e",
       "range": {
         "startLine": 300,
         "startChar": 0,
