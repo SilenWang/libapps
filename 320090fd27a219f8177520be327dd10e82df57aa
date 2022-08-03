@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d819bfd1_d518464d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-03T00:17:22Z",
+      "side": 1,
+      "message": "i\u0027ve been contemplating that a bit.  i figured since you have a 3rd class coming up (using direct sockets), we could wait for that to decide how best to refactor \u0026 unify.  so i think moving forward with this CL as-is is OK.",
+      "parentUuid": "995ce70f_1ba656ca",
+      "revId": "320090fd27a219f8177520be327dd10e82df57aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8840a58_9de74b8b",
         "filename": "wassh/js/syscall_handler.js",
         "patchSetId": 10
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "Done. Also, I made ChromeTcpSocket.eventRouter_ private, please let me know if that\u0027s okay.",
       "parentUuid": "b8840a58_9de74b8b",
+      "revId": "320090fd27a219f8177520be327dd10e82df57aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11957477_3816cbd5",
+        "filename": "wassh/js/syscall_handler.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-03T00:17:22Z",
+      "side": 1,
+      "message": "either is fine",
+      "parentUuid": "0991639b_67f14416",
       "revId": "320090fd27a219f8177520be327dd10e82df57aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
