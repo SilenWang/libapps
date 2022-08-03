@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "354b5636_5a8fe955",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-08-03T07:38:31Z",
+      "side": 1,
+      "message": "PTAL. I am also happy to chat if it makes your review easier. Note that `XtermTerminal` emulates both `hterm.Terminal` and `hterm.Terminal.IO`. I probably will fix this and use the real `hterm.Terminal.IO` later.",
+      "revId": "b1f1115a00e40a1d251bc5ea67361928588e9936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
