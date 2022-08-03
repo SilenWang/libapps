@@ -59,6 +59,19 @@ lib.resource.get = function(name, defaultValue) {
 };
 
 /**
+ * @param {string} name The name of the resource to get.
+ * @return {string} The resource data.
+ */
+lib.resource.getText = function(name) {
+  if (!(name in lib.resource.resources_) ||
+      !(lib.resource.resources_[name].type.startsWith('text/'))) {
+    throw 'Error: must be of type string';
+  }
+
+  return String(lib.resource.resources_[name].data);
+}
+
+/**
  * Retrieve resource data.
  *
  * @param {string} name The name of the resource to get.
