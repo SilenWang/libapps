@@ -16,6 +16,132 @@
       "message": "PTAL. I am also happy to chat if it makes your review easier. Note that `XtermTerminal` emulates both `hterm.Terminal` and `hterm.Terminal.IO`. I probably will fix this and use the real `hterm.Terminal.IO` later.",
       "revId": "b1f1115a00e40a1d251bc5ea67361928588e9936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42b8eecc_7701937a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-08-03T07:56:07Z",
+      "side": 1,
+      "message": "This generally looks good.  I\u0027m happy to get some code started and we can mould it as we build it out.  It would be great if you could land at least 1 unit test either with this code, or followup.",
+      "revId": "b1f1115a00e40a1d251bc5ea67361928588e9936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18a13a7f_dcc09ea6",
+        "filename": "terminal/js/terminal_emulator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-08-03T07:56:07Z",
+      "side": 1,
+      "message": "works",
+      "range": {
+        "startLine": 94,
+        "startChar": 11,
+        "endLine": 94,
+        "endChar": 15
+      },
+      "revId": "b1f1115a00e40a1d251bc5ea67361928588e9936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82ade5ff_3fcff2aa",
+        "filename": "terminal/js/terminal_emulator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-08-03T07:56:07Z",
+      "side": 1,
+      "message": "createEmulator, getEmulator, selectEmulator?",
+      "range": {
+        "startLine": 276,
+        "startChar": 22,
+        "endLine": 276,
+        "endChar": 33
+      },
+      "revId": "b1f1115a00e40a1d251bc5ea67361928588e9936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5ed0831_6c67f56d",
+        "filename": "terminal/js/terminal_emulator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-08-03T07:56:07Z",
+      "side": 1,
+      "message": "Does this make the default \u0027xterm.js\u0027 which is the first in the list?  Should we make \u0027hterm\u0027 the default.\n\n  const defaultEmulator \u003d \u0027hterm\u0027;\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/terminal/js/terminal_common.js;l\u003d27-30;drc\u003d9dc49ca44a9b658e33b48216860c6720626360f2",
+      "revId": "b1f1115a00e40a1d251bc5ea67361928588e9936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e69082e_1e72fb95",
+        "filename": "terminal/js/terminal_emulator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-08-03T07:56:07Z",
+      "side": 1,
+      "message": "It might be safer to have:\n\n  config \u003d TERMINAL_EMULATORS.get(await storage.getItem(prefKey)) ||\n      TERMINAL_EMULATORS.get(defaultEmulator);\n      \nThis way if the prefs get corrupted, we should still always get a valid config.",
+      "range": {
+        "startLine": 282,
+        "startChar": 1,
+        "endLine": 283,
+        "endChar": 61
+      },
+      "revId": "b1f1115a00e40a1d251bc5ea67361928588e9936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f8db736_655f6a7e",
+        "filename": "terminal/js/terminal_emulator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-08-03T07:56:07Z",
+      "side": 1,
+      "message": "We could also just make \u0027hterm\u0027 the default branch.  I don\u0027t mind either way.\n\n  default:\n    return new hterm.Terminal(...);",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 51
+      },
+      "revId": "b1f1115a00e40a1d251bc5ea67361928588e9936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
