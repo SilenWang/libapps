@@ -25,6 +25,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f68c43d_af075746",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-03T21:10:31Z",
+      "side": 1,
+      "message": "the parens are needed only if multiple types are used\n\nyou\u0027re missing the name of the parameter.  you can just call it `options` here.",
+      "revId": "299e9278cc288bd4e79951ebf42ba42bb3f8bd82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cc39fb6a_43a1b047",
