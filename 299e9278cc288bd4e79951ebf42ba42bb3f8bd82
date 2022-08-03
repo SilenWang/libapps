@@ -44,6 +44,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d6c281a1_48445f77",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-03T21:14:33Z",
+      "side": 1,
+      "message": "Ahh, I see. Thank you!",
+      "parentUuid": "3f68c43d_af075746",
+      "revId": "299e9278cc288bd4e79951ebf42ba42bb3f8bd82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cc39fb6a_43a1b047",
         "filename": "wassh/js/sockets.js",
         "patchSetId": 14
