@@ -22,6 +22,30 @@
       },
       "revId": "7c7a91e71d769432c03edb2978e7a1826f708c8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f62f851_89be2820",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-03T00:04:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa64fb03_b3258f43",
+      "range": {
+        "startLine": 115,
+        "startChar": 11,
+        "endLine": 115,
+        "endChar": 23
+      },
+      "revId": "7c7a91e71d769432c03edb2978e7a1826f708c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
