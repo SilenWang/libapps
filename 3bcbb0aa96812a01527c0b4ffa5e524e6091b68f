@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8326211_72070afa",
+        "filename": "hterm/js/hterm.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-04T00:21:03Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this anymore.",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 15
+      },
+      "revId": "3bcbb0aa96812a01527c0b4ffa5e524e6091b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6be87214_8790d032",
+        "filename": "libdot/js/lib_resource.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-04T00:21:03Z",
+      "side": 1,
+      "message": "You can remove these outer parenthesis now",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 63
+      },
+      "revId": "3bcbb0aa96812a01527c0b4ffa5e524e6091b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c3182f9_80ee766a",
+        "filename": "libdot/js/lib_resource.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-04T00:21:03Z",
+      "side": 1,
+      "message": "maybe `Resource \u0027${name}\u0027 is not of type string`?",
+      "range": {
+        "startLine": 68,
+        "startChar": 18,
+        "endLine": 68,
+        "endChar": 40
+      },
+      "revId": "3bcbb0aa96812a01527c0b4ffa5e524e6091b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
