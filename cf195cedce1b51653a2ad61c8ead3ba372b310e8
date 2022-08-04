@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa9d5bb7_026cc107",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-04T19:10:12Z",
+      "side": 1,
+      "message": "works for me",
+      "parentUuid": "ed337630_c630ce5d",
+      "range": {
+        "startLine": 496,
+        "startChar": 26,
+        "endLine": 496,
+        "endChar": 30
+      },
+      "revId": "cf195cedce1b51653a2ad61c8ead3ba372b310e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1bade2c_4e5b0b7e",
