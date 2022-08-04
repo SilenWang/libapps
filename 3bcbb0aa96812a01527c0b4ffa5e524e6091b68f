@@ -68,6 +68,23 @@
       },
       "revId": "3bcbb0aa96812a01527c0b4ffa5e524e6091b68f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bf11992_7aba2204",
+        "filename": "libdot/js/lib_resource.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-04T00:32:05Z",
+      "side": 1,
+      "message": "this error is being thrown if the resource doesn\u0027t exist\n\n```\nconst resource \u003d lib.resource.resources_[name];\nif (resource \u003d\u003d\u003d undefined) {\n  return `Error: resource \"${name}\" does not exist`;\n}\nif (!resource.type.startsWith(\u0027text/\u0027)) {\n...\n```",
+      "revId": "3bcbb0aa96812a01527c0b4ffa5e524e6091b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
