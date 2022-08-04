@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95e30852_dc39daeb",
+        "filename": "libdot/js/lib_resource.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-04T02:32:35Z",
+      "side": 1,
+      "message": "the `else` isn\u0027t wrong, but it isn\u0027t necessary, and imo makes it more readable when you omit it.  especially because this check is causing the unittest failures.\n\n```\nif (!resource.type.startsWith(\u0027text/\u0027) \u0026\u0026\n    !resource.type.startsWith(\u0027image/svg\u0027)) {\n```",
+      "revId": "b9dfd5553b5fe07d0d988e4f3b036dfc6a3e1e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
