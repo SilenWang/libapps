@@ -389,9 +389,7 @@ export class RelaySocket extends Socket {
     return /** @type {!chrome.socket.SocketInfo} **/ ({
       // Only works when connected is set to false.
       connected: false,
-      paused: false,
-      persistent: false,
-      socketId: -1,
+      socketType: 'tcp',
     });
   }
 
@@ -462,6 +460,210 @@ export class RelaySocket extends Socket {
     }
 
     return WASI.errno.ENOPROTOOPT;
+  }
+}
+
+/**
+ * A TCP/IP based socket backed by the Direct Sockets API.
+ *
+ * @see https://wicg.github.io/direct-sockets/
+ */
+ export class WebTcpSocket extends Socket {
+  /**
+   * @param {number} domain
+   * @param {number} type
+   * @param {number} protocol
+   */
+  constructor(domain, type, protocol) {
+    super(domain, type, protocol);
+
+    this.socket_ = null;
+    this.writer_ = null;
+
+    this.tcpKeepAlive_ = false;
+    this.tcpNoDelay_ = false;
+  }
+
+  /** @override */
+  async connect(address, port) {
+    if (this.address !== null) {
+      return WASI.errno.EISCONN;
+    }
+
+    const result = await new Promise((resolve) => {
+      this.socket_ = new TCPSocket(address, port, {
+        'noDelay': this.tcpNoDelay_,
+        'keepAliveDelay': 1000,
+      });
+    });
+
+    try {
+      const {writable} = await this.socket_.opened;
+      this.writer_ = writable.getWriter();
+    } catch (err) {
+      console.log(err);
+      return WASI.errno.ENETUNREACH;
+    }
+
+    this.address = address;
+    this.port = port;
+
+    this.pollData_();
+
+    return WASI.errno.ESUCCESS;
+  }
+
+  /**
+   * Wait for  data from the reader, then notify the socket upon receiving data.
+   */
+  async pollData()_ {
+    const {readable} = await this.socket_.opened;
+    const reader = readable.getReader();
+
+    while (true) {
+      const {value, done} = await reader.read();
+      if (done) {
+        break;
+      }
+      this.onRecv(value);
+    }
+
+    reader.releaseLock();
+  }
+
+  /** @override */
+  async close() {
+    const {readable, writable} = await this.socket_.opened;
+    const reader = readable.getReader();
+
+    await reader.cancel();
+    this.writer_.releaseLock();
+    await this.writer_.abort();
+    try {
+      await socket.close();
+    } catch (err) {
+      throw new Error(`Error: ${err}`);
+    }
+
+    this.address = null;
+    this.port = null;
+  }
+
+  /** @override */
+  async write(buf) {
+    try {
+      await this.writer_.ready;
+      await this.writer_.write(buf.buffer);
+
+      return {
+        nwritten: buf.buffer.byteLength
+      };
+    } catch (err) {
+      console.log('Chunk error:', err);
+      return WASI.errno.EIO;
+    }
+  }
+
+  /**
+   * @return {!Promise<!chrome.socket.SocketInfo>}
+   */
+  async getSocketInfo() {
+    // Return a stub socketInfo.
+    if (this.socket_ === null) {
+      return /** @type {!chrome.socket.SocketInfo} */ ({
+        connected: false,
+        socketType: 'tcp',
+      })
+    }
+
+    const info = await this.socket_.opened;
+
+    return /** @type {!chrome.socket.SocketInfo} **/ ({
+      connected: true,
+      localAddress: info.localAddress,
+      localPort: info.localPort,
+      peerAddress: info.remoteAddress,
+      peerPort: info.remotePort,
+      socketType: 'tcp',
+    });
+  }
+
+  /**
+   * @param {number} level
+   * @param {number} name
+   * @return {!Promise<{option: number}>}
+   */
+  async getSocketOption(level, name) {
+    switch (level) {
+      case SOL_SOCKET: {
+        switch (name) {
+          case SO_KEEPALIVE:
+            return {option: this.tcpKeepAlive_ ? 1 : 0};
+        }
+        break;
+      }
+
+      case IPPROTO_TCP: {
+        switch (name) {
+          case TCP_NODELAY:
+            return {option: this.tcpNoDelay_ ? 1 : 0};
+        }
+        break;
+      }
+    }
+
+    return WASI.errno.ENOPROTOOPT;
+  }
+
+  /**
+   * @param {number} level
+   * @param {number} name
+   * @param {number} value
+   * @return {!Promise<!WASI_t.errno>}
+   */
+  async setSocketOption(level, name, value) {
+    switch (level) {
+      case SOL_SOCKET: {
+        switch (name) {
+          case SO_KEEPALIVE: {
+            this.tcpKeepAlive_ = value;
+            return WASI.errno.ESUCCESS;
+          }
+        }
+        break;
+      }
+
+      case IPPROTO_IP: {
+        switch (name) {
+          case IP_TOS: {
+            console.warn(`Ignoring IP_TOS=${value}`);
+            return WASI.errno.ESUCCESS;
+          }
+        }
+        break;
+      }
+
+      case IPPROTO_TCP: {
+        switch (name) {
+          case TCP_NODELAY: {
+            this.tcpNoDelay_ = value;
+            return WASI.errno.ESUCCESS;
+          }
+        }
+        break;
+      }
+    }
+
+    return WASI.errno.ENOPROTOOPT;
+  }
+
+  /**
+   * Checks if Direct Sockets API is available to use.
+   *
+   * @return {boolean}
+   */
+   static isSupported() {
+    return window?.TCPSocket !== undefined;
   }
 }
 
