@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0377ff01_a6704ed2",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1252033
+      },
+      "writtenOn": "2022-08-04T16:31:56Z",
+      "side": 1,
+      "message": "It would be good to have this value as a constant. Maybe as \n```\n/** @const {number} Match the default Linux TCP_KEEPINTVL of 75 seconds. */\nconst TCP_KEEPINTVL \u003d 75000;\n```\n\n@Mike, WDYT?",
+      "range": {
+        "startLine": 496,
+        "startChar": 26,
+        "endLine": 496,
+        "endChar": 30
+      },
+      "revId": "cf195cedce1b51653a2ad61c8ead3ba372b310e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1bade2c_4e5b0b7e",
         "filename": "wassh/js/sockets.js",
         "patchSetId": 2
