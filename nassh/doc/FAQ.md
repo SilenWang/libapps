@@ -1250,7 +1250,9 @@ The prompt makes it sound like it will delete & reset everything, but it won't.
   Under [tmux](https://github.com/tmux/tmux/blob/HEAD/tools/ansicode.txt),
   you can use a DCS sequence too, but using the `tmux` subcommand.  Replace
   the `...` part with what you want to send (and remember to escape the
-  escapes).
+  escapes). For tmux newer than 3.3, you might need to turn the
+  "allow-passthrough" option on (e.g. put `set -g allow-passthrough on` in your
+  tmux config file).
 
     # A DCS sequence terminated by a ST.
     $ printf '\033Ptmux;...\033\\'
