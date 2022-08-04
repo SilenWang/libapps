@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c16a596f_f21cc836",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-04T23:48:14Z",
+      "side": 1,
+      "message": "72 characters",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 74
+      },
+      "revId": "e937d457f831b1a5c75a0d01fd2a136de2c59456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "246d6b00_11024eba",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-04T23:48:14Z",
+      "side": 1,
+      "message": "Mike, if connect fails should we support calling connect again, or is the socket forever in an error state at that point? If you can call connect again, we should set socket_ to null here.",
+      "range": {
+        "startLine": 513,
+        "startChar": 6,
+        "endLine": 513,
+        "endChar": 43
+      },
+      "revId": "e937d457f831b1a5c75a0d01fd2a136de2c59456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02949db7_0f5609de",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-04T23:48:14Z",
+      "side": 1,
+      "message": "This can fail, but I\u0027m not sure if there\u0027s a good way to handle it.\n\nMike, if this fails should the client\u0027s read() call in the future fail?",
+      "range": {
+        "startLine": 533,
+        "startChar": 41,
+        "endLine": 533,
+        "endChar": 45
+      },
+      "revId": "e937d457f831b1a5c75a0d01fd2a136de2c59456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
