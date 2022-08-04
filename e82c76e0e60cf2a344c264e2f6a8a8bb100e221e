@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "303375f9_e98b3537",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-04T19:02:08Z",
+      "side": 1,
+      "message": "I forgot that 0 wasn\u0027t the default value, so my suggestion doesn\u0027t make sense.",
+      "parentUuid": "d6b9bb5e_728fe066",
+      "range": {
+        "startLine": 501,
+        "startChar": 4,
+        "endLine": 505,
+        "endChar": 5
+      },
+      "revId": "e82c76e0e60cf2a344c264e2f6a8a8bb100e221e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f1df581_8a6ba42a",
