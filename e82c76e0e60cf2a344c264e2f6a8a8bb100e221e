@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a4cf8d7_f5a62359",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-04T18:54:41Z",
+      "side": 1,
+      "message": "Ack\nMight just leave it since it\u0027s more descriptive as is.",
+      "parentUuid": "6f7f374d_b06244cb",
+      "range": {
+        "startLine": 501,
+        "startChar": 4,
+        "endLine": 505,
+        "endChar": 5
+      },
+      "revId": "e82c76e0e60cf2a344c264e2f6a8a8bb100e221e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f1df581_8a6ba42a",
@@ -61,6 +85,30 @@
       "writtenOn": "2022-08-04T17:55:27Z",
       "side": 1,
       "message": "you never call resolve, so I don\u0027t think this will ever return.",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 507,
+        "endChar": 51
+      },
+      "revId": "e82c76e0e60cf2a344c264e2f6a8a8bb100e221e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d441e4a1_efecabc4",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-04T18:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f1df581_8a6ba42a",
       "range": {
         "startLine": 507,
         "startChar": 0,
