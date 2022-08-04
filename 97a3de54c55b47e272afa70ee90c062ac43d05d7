@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa04e64d_a21e1318",
+        "filename": "libdot/js/lib_resource.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-04T01:13:49Z",
+      "side": 1,
+      "message": "\u0027Resource\u0027 to match the other message?",
+      "range": {
+        "startLine": 68,
+        "startChar": 11,
+        "endLine": 68,
+        "endChar": 26
+      },
+      "revId": "97a3de54c55b47e272afa70ee90c062ac43d05d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
