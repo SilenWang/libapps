@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af16b8f6_cdddaa2e",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-04T06:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c10598d8_5cd6e029",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a87c98c_44af8dd7",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-04T04:08:25Z",
       "side": 1,
       "message": "since this is a new thing not part of the web platform, can you link to the spec here ?\n\n```\n * @see https://wicg.github.io/direct-sockets/\n```",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5165cd4_1666d3f7",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-04T06:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a87c98c_44af8dd7",
       "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b1b6f10_870d4a45",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-04T06:20:32Z",
+      "side": 1,
+      "message": "I tried to implement the same awaiting technique used in ChromeTcpSocket. Please let me know if it is valid Javascript.",
+      "parentUuid": "c21aa03c_62f3c2b4",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24cb529b_55c4c4a3",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-08-04T04:08:25Z",
       "side": 1,
       "message": "you should be passing `this.tcpNoDelay_` instead of hardcoding `false`",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4934800_1ddad74d",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-04T06:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24cb529b_55c4c4a3",
       "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1a96cf8_9e6a90c6",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-04T06:20:32Z",
+      "side": 1,
+      "message": "Actually, do we need this as a part of the constructor at all? If so, what value should I set it to? The most similar field I see is this.tcpKeepAlive_, which is a boolean.",
+      "parentUuid": "3e9a4cdc_67f6f9a8",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dfad4b32_97023f30",
         "filename": "wassh/js/sockets.js",
         "patchSetId": 1
@@ -99,6 +189,24 @@
       "writtenOn": "2022-08-04T04:08:25Z",
       "side": 1,
       "message": "if the connection fails, this promise is rejected, and this code is not prepared to handle it:\n\u003e https://wicg.github.io/direct-sockets/#constructor-method\n\u003e If this fails for any reason, queue a global task on the relevant global object of this using the TCP socket task source to run the following steps:\n\u003e Reject the [[openedPromise]] with a \"NetworkError\" DOMException.\n\u003e Reject the [[closedPromise]] with a \"NetworkError\" DOMException.\n\nso you need a try/catch block here and return `WASI.errno.ENETUNREACH` (since i assume we don\u0027t get any details whether the host was unreachable or port wasn\u0027t open).",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bd5e38d_d08f150c",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-04T06:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfad4b32_97023f30",
       "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65276444_0e10bc6e",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-04T06:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b5683c9_f72bd426",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cec2a810_87ff8785",
@@ -133,6 +259,24 @@
       "writtenOn": "2022-08-04T04:08:25Z",
       "side": 1,
       "message": "we omit the spaces when destructuring.  this comes up elsewhere in the CL too, so check them all please.\n\n```\nconst {writable} \u003d await this.socket_.opened;\n```",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba3b373e_af2b4be7",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-04T06:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cec2a810_87ff8785",
       "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04f3721a_576127aa",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-04T06:20:32Z",
+      "side": 1,
+      "message": "Done, please let me know if I implemented the try-catch appropriately",
+      "parentUuid": "cc65e9d1_a5c9b65f",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f28525f5_6403ade9",
@@ -167,6 +329,24 @@
       "writtenOn": "2022-08-04T04:08:25Z",
       "side": 1,
       "message": "looks like you can delete this debug comment",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caea8657_67704335",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-04T06:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f28525f5_6403ade9",
       "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +368,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "453aca78_d34264e7",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-04T06:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a97fb42e_39ec5592",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63ea3221_dd7bac8e",
@@ -201,6 +399,24 @@
       "writtenOn": "2022-08-04T04:08:25Z",
       "side": 1,
       "message": "this isn\u0027t a WebSocket",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c511ca22_a0f41131",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-04T06:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63ea3221_dd7bac8e",
       "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -222,6 +438,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "237dcb68_d5298c00",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-04T06:20:32Z",
+      "side": 1,
+      "message": "Done, please let me know if you have a better description in mind",
+      "parentUuid": "0c7b2cbe_a5390218",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19aa0fb9_a4f21ff7",
@@ -235,6 +469,24 @@
       "writtenOn": "2022-08-04T04:08:25Z",
       "side": 1,
       "message": "this returns an object when it should be a bool, so compare it to `!\u003d\u003d undefined`",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0d54c55_8e88cba1",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-04T06:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19aa0fb9_a4f21ff7",
       "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
