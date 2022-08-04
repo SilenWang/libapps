@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c10598d8_5cd6e029",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-04T04:08:25Z",
+      "side": 1,
+      "message": "single quotes\n\nthis comes up a bunch of times in the CL, so please fix them all",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a87c98c_44af8dd7",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-04T04:08:25Z",
+      "side": 1,
+      "message": "since this is a new thing not part of the web platform, can you link to the spec here ?\n\n```\n * @see https://wicg.github.io/direct-sockets/\n```",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c21aa03c_62f3c2b4",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-04T04:08:25Z",
+      "side": 1,
+      "message": "these should be set after the connection is established.  see below, and see how ChromeTcpSocket.connect doesn\u0027t do it unless success has been confirmed.",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24cb529b_55c4c4a3",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-04T04:08:25Z",
+      "side": 1,
+      "message": "you should be passing `this.tcpNoDelay_` instead of hardcoding `false`",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e9a4cdc_67f6f9a8",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-04T04:08:25Z",
+      "side": 1,
+      "message": "the spec says it\u0027s `keepAliveDelay`, and it\u0027s an integer:\nhttps://wicg.github.io/direct-sockets/#tcpsocketoptions-dictionary",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfad4b32_97023f30",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-04T04:08:25Z",
+      "side": 1,
+      "message": "if the connection fails, this promise is rejected, and this code is not prepared to handle it:\n\u003e https://wicg.github.io/direct-sockets/#constructor-method\n\u003e If this fails for any reason, queue a global task on the relevant global object of this using the TCP socket task source to run the following steps:\n\u003e Reject the [[openedPromise]] with a \"NetworkError\" DOMException.\n\u003e Reject the [[closedPromise]] with a \"NetworkError\" DOMException.\n\nso you need a try/catch block here and return `WASI.errno.ENETUNREACH` (since i assume we don\u0027t get any details whether the host was unreachable or port wasn\u0027t open).",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b5683c9_f72bd426",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-04T04:08:25Z",
+      "side": 1,
+      "message": "all funcs should have jsdoc comment blocks\n\nalso, this looks like it should be private, so add a `_` suffix",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cec2a810_87ff8785",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-04T04:08:25Z",
+      "side": 1,
+      "message": "we omit the spaces when destructuring.  this comes up elsewhere in the CL too, so check them all please.\n\n```\nconst {writable} \u003d await this.socket_.opened;\n```",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc65e9d1_a5c9b65f",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-04T04:08:25Z",
+      "side": 1,
+      "message": "the docs say this can reject in which case it\u0027ll crash the code.  you need to catch that.\n\n\u003e https://wicg.github.io/direct-sockets/#dom-tcpsocket-closed\n\u003e Note that closed will be automatically rejected or resolved once both [[readable]] and [[writable]] reach a closed or errored state.",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f28525f5_6403ade9",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-04T04:08:25Z",
+      "side": 1,
+      "message": "looks like you can delete this debug comment",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a97fb42e_39ec5592",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-04T04:08:25Z",
+      "side": 1,
+      "message": "if this socket has been constructed, this is not a valid errno.  if a write randomly fails, EIO would be better.",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63ea3221_dd7bac8e",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-04T04:08:25Z",
+      "side": 1,
+      "message": "this isn\u0027t a WebSocket",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c7b2cbe_a5390218",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-04T04:08:25Z",
+      "side": 1,
+      "message": "all funcs should have jsdoc comment blocks",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19aa0fb9_a4f21ff7",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-04T04:08:25Z",
+      "side": 1,
+      "message": "this returns an object when it should be a bool, so compare it to `!\u003d\u003d undefined`",
+      "revId": "70b2542323025b23e2b0b6c45e551cf2ff596fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
