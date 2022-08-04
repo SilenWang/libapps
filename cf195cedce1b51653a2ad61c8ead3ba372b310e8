@@ -16,6 +16,103 @@
       "message": "Thank you!",
       "revId": "cf195cedce1b51653a2ad61c8ead3ba372b310e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1bade2c_4e5b0b7e",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-04T07:02:54Z",
+      "side": 1,
+      "message": "i think we largely use `e` in catch blocks\n\ncomes up below too",
+      "range": {
+        "startLine": 503,
+        "startChar": 13,
+        "endLine": 503,
+        "endChar": 16
+      },
+      "revId": "cf195cedce1b51653a2ad61c8ead3ba372b310e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a9ff17e_763e3332",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-04T07:02:54Z",
+      "side": 1,
+      "message": "if we log this, it should have a little context like `Connecting failed`",
+      "revId": "cf195cedce1b51653a2ad61c8ead3ba372b310e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "091b419f_0050319e",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-04T07:02:54Z",
+      "side": 1,
+      "message": "only one space",
+      "range": {
+        "startLine": 517,
+        "startChar": 13,
+        "endLine": 517,
+        "endChar": 15
+      },
+      "revId": "cf195cedce1b51653a2ad61c8ead3ba372b310e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a65996f8_dd7dde6d",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-04T07:02:54Z",
+      "side": 1,
+      "message": "creating a socket \u0026 then immediately closing it w/out calling connect is valid.  you shouldn\u0027t attempt to use `this.socket_` if it hasn\u0027t been set up yet.  see ChromeTcpSocket.close for details.",
+      "revId": "cf195cedce1b51653a2ad61c8ead3ba372b310e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08b56c6b_0438af93",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-04T07:02:54Z",
+      "side": 1,
+      "message": "we shouldn\u0027t throw exceptions as it\u0027ll blow up the stack.  also see ChromeTcpSocket.close\u0027s comment about \"never fail\".",
+      "revId": "cf195cedce1b51653a2ad61c8ead3ba372b310e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
