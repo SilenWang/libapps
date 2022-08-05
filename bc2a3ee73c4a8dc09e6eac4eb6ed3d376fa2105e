@@ -34,6 +34,24 @@
       "parentUuid": "66fdbca3_f62fc065",
       "revId": "bc2a3ee73c4a8dc09e6eac4eb6ed3d376fa2105e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c17c5b5f_32095e8b",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-05T16:03:51Z",
+      "side": 0,
+      "message": "Terminal is incorrectly omitting the mime type, and it\u0027s incorrectly missing SAB\u0027s\n\nfor the former, i wouldn\u0027t spend time on it since we\u0027re killing off NaCl this year",
+      "parentUuid": "c254ce0a_cd8f863c",
+      "revId": "bc2a3ee73c4a8dc09e6eac4eb6ed3d376fa2105e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
