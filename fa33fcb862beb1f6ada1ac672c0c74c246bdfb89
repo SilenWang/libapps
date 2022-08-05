@@ -16,6 +16,24 @@
       "message": "since this context is delayed by 2 seconds, `this.socket_` will be non-null but also not usable.  should we reset that back to `null` after closing it above ?",
       "revId": "fa33fcb862beb1f6ada1ac672c0c74c246bdfb89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb6af3f_79ee88be",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-08-05T06:26:31Z",
+      "side": 1,
+      "message": "I don\u0027t think it makes any difference.  I\u0027ll leave code as-is for now since I\u0027ve verified it.",
+      "parentUuid": "098c8a51_36c38f6a",
+      "revId": "fa33fcb862beb1f6ada1ac672c0c74c246bdfb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
