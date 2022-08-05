@@ -56,9 +56,11 @@ export function CommandInstance({io, ...argv}) {
   // Parsed extension manifest.
   this.manifest_ = null;
 
-  // The version of the ssh client to load.
-  this.sshClientVersion_ = 'pnacl';
-
+  // WASM requires SABs, so if they aren't available, fallback to NaCl still.
+  const naclSupported =
+      window.SharedArrayBuffer === undefined ||
+      navigator.mimeTypes['application/x-pnacl'] !== undefined;
+  
   // Application ID of auth agent.
   this.authAgentAppID_ = null;
 
