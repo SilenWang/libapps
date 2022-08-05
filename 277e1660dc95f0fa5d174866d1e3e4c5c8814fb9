@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f419e117_762dc96d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-08-05T06:00:43Z",
+      "side": 1,
+      "message": "GRUE sends close packet, but then doesn\u0027t tear down TCP.  kthorrez is looking into this, but if it turns out to be frontend servers keeping tcp open, we might not be able to change it.\n\nWhen this happens, chrome waits 2s, and then gives 1006 code.  But chrome team seem happy to accept my patch to fix that crrev.com/c/3809972.",
+      "parentUuid": "3616d22b_411bce7e",
+      "revId": "277e1660dc95f0fa5d174866d1e3e4c5c8814fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "402d92ae_52b15517",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "527f0eac_03c9956e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-08-05T06:00:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "402d92ae_52b15517",
+      "revId": "277e1660dc95f0fa5d174866d1e3e4c5c8814fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8878a65_ba2d0c8b",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-08-05T05:26:24Z",
       "side": 1,
       "message": "it\u0027s odd to comment here, but then inline said comment somewhere else.  this feels like we should make it a module constant.",
+      "revId": "277e1660dc95f0fa5d174866d1e3e4c5c8814fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb910607_43ac5c77",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-08-05T06:00:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8878a65_ba2d0c8b",
       "revId": "277e1660dc95f0fa5d174866d1e3e4c5c8814fb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e6f8b4a_a31b7cf6",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-08-05T06:00:43Z",
+      "side": 1,
+      "message": "This is what clang gives.  I\u0027ve changed double-indent to single indent.  Is that what were you expecting?",
+      "parentUuid": "c1d9363e_cbfe013f",
+      "revId": "277e1660dc95f0fa5d174866d1e3e4c5c8814fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1e68464_7d0602fd",
         "filename": "nassh/js/nassh_stream_relay_corpv4.js",
         "patchSetId": 2
@@ -82,6 +154,24 @@
       "writtenOn": "2022-08-05T05:26:24Z",
       "side": 1,
       "message": "adding some color as to why would help",
+      "revId": "277e1660dc95f0fa5d174866d1e3e4c5c8814fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "212b0fbc_f4ccc189",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-08-05T06:00:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1e68464_7d0602fd",
       "revId": "277e1660dc95f0fa5d174866d1e3e4c5c8814fb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -99,6 +189,24 @@
       "writtenOn": "2022-08-05T05:26:24Z",
       "side": 1,
       "message": "it would help to explain where this constant is coming from.  maybe another module constant with a comment block.",
+      "revId": "277e1660dc95f0fa5d174866d1e3e4c5c8814fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba948d1_7649c8d4",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-08-05T06:00:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bb834eb_025cfb98",
       "revId": "277e1660dc95f0fa5d174866d1e3e4c5c8814fb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
