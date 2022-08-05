@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "375c94fd_41360c06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-05T06:16:41Z",
+      "side": 1,
+      "message": "if we have confirmation from the GRUE folks that things are not behaving correctly there, i\u0027m on board",
+      "parentUuid": "f419e117_762dc96d",
+      "revId": "277e1660dc95f0fa5d174866d1e3e4c5c8814fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "402d92ae_52b15517",
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "This is what clang gives.  I\u0027ve changed double-indent to single indent.  Is that what were you expecting?",
       "parentUuid": "c1d9363e_cbfe013f",
+      "revId": "277e1660dc95f0fa5d174866d1e3e4c5c8814fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55accd69_39c30ec2",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-05T06:16:41Z",
+      "side": 1,
+      "message": "not sure what you mean by \"double indent\" or \"single indent\".  Google JS style guide says to uses 2 spaces per block of indentation.  your PS2 used 2 spaces for the first block, but then only 1 space for the 2nd.\n\ni don\u0027t know what tool is doing this, but it\u0027s def bad as i\u0027m not aware of any that reasonably does \"first block is 2 spaces, second block is 3 spaces\".\n\n```\n// 2 spaces here.  that\u0027s correct.\n  if (!this.resume_ || ++this.reconnectCount_ \u003e 3 || !this.sid_) {\n// 3 spaces here (total) but should be 4.\n   console.warn(`Not reconnecting, resume\u003d${this.resume_}, sid\u003d${\n```\n\nthe hanging indent with console.warn is weird.  i think you could argue for 2 or 4, but i\u0027m kind of inclined to say 4 ?  or don\u0027t argue and use multiple strings.\n\n```\n    console.warn(`Not reconnecting, resume\u003d${this.resume_}, ` +\n                 `sid\u003d${!!this.sid_} count\u003d${this.reconnectCount_}`);\n```",
+      "parentUuid": "6e6f8b4a_a31b7cf6",
       "revId": "277e1660dc95f0fa5d174866d1e3e4c5c8814fb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
