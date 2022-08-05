@@ -69,6 +69,23 @@
       "parentUuid": "3a376736_e7fa8386",
       "revId": "4677298d3c730b6493df075c199ecfd29aa51b81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f894f4e_00e9455f",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-05T19:57:31Z",
+      "side": 0,
+      "message": "should keep the comment too ...\n\n```\n  // WASM requires SABs, so if they aren\u0027t available, fallback to NaCl still.\n  const naclSupported \u003d\n      window.SharedArrayBuffer \u003d\u003d\u003d undefined ||\n      navigator.mimeTypes[\u0027application/x-pnacl\u0027] !\u003d\u003d undefined;\n  // The version of the ssh client to load.\n  this.sshClientVersion_ \u003d naclSupported ? \u0027pnacl\u0027 : \u0027wasm\u0027;\n```",
+      "revId": "4677298d3c730b6493df075c199ecfd29aa51b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
