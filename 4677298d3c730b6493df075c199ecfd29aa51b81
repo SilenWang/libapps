@@ -34,6 +34,23 @@
       "parentUuid": "362821e0_35106075",
       "revId": "4677298d3c730b6493df075c199ecfd29aa51b81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a376736_e7fa8386",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-05T18:35:34Z",
+      "side": 0,
+      "message": "this is incorrect.  look at what you did in PS1.",
+      "revId": "4677298d3c730b6493df075c199ecfd29aa51b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
