@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "362821e0_35106075",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-05T18:01:51Z",
+      "side": 0,
+      "message": "looks like you delete this by accident",
+      "revId": "4677298d3c730b6493df075c199ecfd29aa51b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
