@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77dfec93_2f701eb4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-08-05T17:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31a4055a_2d8b2420",
+      "revId": "3570d3e0fe0002b597250dd2b74d0de428bbaac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3037536b_9e4dd653",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-08-05T17:52:23Z",
       "side": 1,
       "message": "you want:\n\n```\n// WASM requires SABs, so if they aren\u0027t available, fallback to NaCl still.\nnaclSupported \u003d\n      window.SharedArrayBuffer \u003d\u003d\u003d undefined ||\n      navigator.mimeTypes[\u0027application/x-pnacl\u0027] !\u003d\u003d undefined;\n```\n\ni know that\u0027s not what i said previously :P, but i tested this in Terminal and that works",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 45
+      },
+      "revId": "3570d3e0fe0002b597250dd2b74d0de428bbaac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ae53f5_a6a24d08",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-08-05T17:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3037536b_9e4dd653",
       "range": {
         "startLine": 60,
         "startChar": 0,
