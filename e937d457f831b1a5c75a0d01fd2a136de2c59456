@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb8635dd_cc7d0a73",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-05T01:42:23Z",
+      "side": 1,
+      "message": "it is valid to call connect, have it fail (e.g. remote is dead), then call connect again, and have it work (e.g. remote is now alive)\n\nsetting `this.socket_ \u003d null` in this error path prob makes sense",
+      "parentUuid": "246d6b00_11024eba",
+      "range": {
+        "startLine": 513,
+        "startChar": 6,
+        "endLine": 513,
+        "endChar": 43
+      },
+      "revId": "e937d457f831b1a5c75a0d01fd2a136de2c59456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02949db7_0f5609de",
         "filename": "wassh/js/sockets.js",
         "patchSetId": 5
@@ -60,6 +84,30 @@
       "writtenOn": "2022-08-04T23:48:14Z",
       "side": 1,
       "message": "This can fail, but I\u0027m not sure if there\u0027s a good way to handle it.\n\nMike, if this fails should the client\u0027s read() call in the future fail?",
+      "range": {
+        "startLine": 533,
+        "startChar": 41,
+        "endLine": 533,
+        "endChar": 45
+      },
+      "revId": "e937d457f831b1a5c75a0d01fd2a136de2c59456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e16ffd36_3cd0e7b4",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-05T01:42:23Z",
+      "side": 1,
+      "message": "the read should drain the buffer that it has, and then return nothing",
+      "parentUuid": "02949db7_0f5609de",
       "range": {
         "startLine": 533,
         "startChar": 41,
