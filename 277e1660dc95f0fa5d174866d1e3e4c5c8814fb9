@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3616d22b_411bce7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-05T05:26:24Z",
+      "side": 1,
+      "message": "what\u0027s supposed to happen is that GRUE would close it with a status code that we should be able to check, but it seems like that isn\u0027t happening ?  is it Chrome muddling things ?",
+      "revId": "277e1660dc95f0fa5d174866d1e3e4c5c8814fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "402d92ae_52b15517",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-05T05:26:24Z",
+      "side": 1,
+      "message": "i think this is https://crbug.com/1314801 ?",
+      "revId": "277e1660dc95f0fa5d174866d1e3e4c5c8814fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8878a65_ba2d0c8b",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-05T05:26:24Z",
+      "side": 1,
+      "message": "it\u0027s odd to comment here, but then inline said comment somewhere else.  this feels like we should make it a module constant.",
+      "revId": "277e1660dc95f0fa5d174866d1e3e4c5c8814fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d9363e_cbfe013f",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-05T05:26:24Z",
+      "side": 1,
+      "message": "bad indent",
+      "revId": "277e1660dc95f0fa5d174866d1e3e4c5c8814fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1e68464_7d0602fd",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-05T05:26:24Z",
+      "side": 1,
+      "message": "adding some color as to why would help",
+      "revId": "277e1660dc95f0fa5d174866d1e3e4c5c8814fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bb834eb_025cfb98",
+        "filename": "nassh/js/nassh_stream_relay_corpv4.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-05T05:26:24Z",
+      "side": 1,
+      "message": "it would help to explain where this constant is coming from.  maybe another module constant with a comment block.",
+      "revId": "277e1660dc95f0fa5d174866d1e3e4c5c8814fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
