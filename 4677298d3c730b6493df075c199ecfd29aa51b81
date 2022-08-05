@@ -51,6 +51,24 @@
       "message": "this is incorrect.  look at what you did in PS1.",
       "revId": "4677298d3c730b6493df075c199ecfd29aa51b81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "467deb39_6dc774e7",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-08-05T19:10:14Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "3a376736_e7fa8386",
+      "revId": "4677298d3c730b6493df075c199ecfd29aa51b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

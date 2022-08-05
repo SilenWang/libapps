@@ -16,6 +16,24 @@
       "message": "no trailing whitespace",
       "revId": "d743fb8890ff7b927572f9b631d2b76d8b66caf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae387a5_bf266089",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-08-05T19:10:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a38e2dfb_7e75faeb",
+      "revId": "d743fb8890ff7b927572f9b631d2b76d8b66caf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
