@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31ac4e35_aae8b231",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-08T19:20:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c16a596f_f21cc836",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 74
+      },
+      "revId": "e937d457f831b1a5c75a0d01fd2a136de2c59456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "246d6b00_11024eba",
@@ -71,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4555dc0_8b6b2785",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-08T19:20:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb8635dd_cc7d0a73",
+      "range": {
+        "startLine": 513,
+        "startChar": 6,
+        "endLine": 513,
+        "endChar": 43
+      },
+      "revId": "e937d457f831b1a5c75a0d01fd2a136de2c59456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02949db7_0f5609de",
@@ -108,6 +156,30 @@
       "side": 1,
       "message": "the read should drain the buffer that it has, and then return nothing",
       "parentUuid": "02949db7_0f5609de",
+      "range": {
+        "startLine": 533,
+        "startChar": 41,
+        "endLine": 533,
+        "endChar": 45
+      },
+      "revId": "e937d457f831b1a5c75a0d01fd2a136de2c59456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ab34920_abe75c0a",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-08T19:20:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e16ffd36_3cd0e7b4",
       "range": {
         "startLine": 533,
         "startChar": 41,
