@@ -1,0 +1,316 @@
+diff --git a/nassh/js/nassh.js b/nassh/js/nassh.js
+index f1eb92fb..c758b6eb 100644
+--- a/nassh/js/nassh.js
++++ b/nassh/js/nassh.js
+@@ -381,3 +381,23 @@ export function getSyncStorage() {
+   }
+   return new lib.Storage.Local();
+ }
++
++/**
++ * Sanitizes the given URL source into a TrustedScriptURL, or a string if the
++ * Trusted Types API is not available.
++ *
++ * For now, we wrap the given URL into a TrustedScriptURL without modifying it.
++ *
++ * @param {!TrustedScriptURL|string} url
++ */
++export function sanitizeScriptUrl(url) {
++  if (window?.trustedTypes?.createPolicy) {
++    if (!sanitizeScriptUrl.policy) {
++      sanitizeScriptUrl.policy = trustedTypes.createPolicy('nassh', {
++        createScriptURL: (url) => url,
++      });
++    }
++    return sanitizeScriptUrl.policy.createScriptURL(url);
++  }
++  return url;
++}
+diff --git a/nassh/js/nassh_plugin_wasm.js b/nassh/js/nassh_plugin_wasm.js
+index be6bc85e..c0884cf6 100644
+--- a/nassh/js/nassh_plugin_wasm.js
++++ b/nassh/js/nassh_plugin_wasm.js
+@@ -9,6 +9,7 @@
+ 
+ import {Agent} from './nassh_agent.js';
+ import {Relay} from './nassh_relay.js';
++import {sanitizeScriptUrl} from './nassh.js';
+ import {Stream} from './nassh_stream.js';
+ import {StreamSet} from './nassh_stream_set.js';
+ import {SshAgentStream} from './nassh_stream_sshagent.js';
+@@ -78,7 +79,8 @@ export class Plugin {
+     };
+     await settings.handler.init();
+     this.plugin_ = new WasshProcess.Background(
+-        `../wassh/js/worker.js?trace=${this.trace_}`, settings);
++        sanitizeScriptUrl(`../wassh/js/worker.js?trace=${this.trace_}`),
++        settings);
+   }
+ 
+   /**
+diff --git a/wassh/js/sockets.js b/wassh/js/sockets.js
+index e8f09ee0..3da2d9c2 100644
+--- a/wassh/js/sockets.js
++++ b/wassh/js/sockets.js
+@@ -126,6 +126,7 @@ export class ChromeTcpSocket extends Socket {
+    */
+   constructor(domain, type, protocol) {
+     super(domain, type, protocol);
++    console.log('Creating ChromeTcpSocket');
+ 
+     /** @type {number} */
+     this.socketId_ = -1;
+@@ -332,6 +333,7 @@ export class RelaySocket extends Socket {
+    */
+   constructor(domain, type, protocol, open) {
+     super(domain, type, protocol);
++    console.log('Creating RelaySocket');
+ 
+     this.open_ = open;
+ 
+@@ -468,6 +470,223 @@ export class RelaySocket extends Socket {
+   }
+ }
+ 
++/**
++ * A TCP/IP based socket backed by the Direct Sockets API.
++ *
++ * @see https://wicg.github.io/direct-sockets/
++ */
++ export class WebTcpSocket extends Socket {
++  /**
++   * @param {number} domain
++   * @param {number} type
++   * @param {number} protocol
++   */
++  constructor(domain, type, protocol) {
++    super(domain, type, protocol);
++    console.log('Creating WebTcpSocket');
++
++    this.socket_ = null;
++    this.writer_ = null;
++
++    this.tcpKeepAlive_ = false;
++    this.tcpNoDelay_ = false;
++  }
++
++  /** @override */
++  async connect(address, port) {
++    if (this.address !== null) {
++      return WASI.errno.EISCONN;
++    }
++    console.log('Connecting to WebTcpSocket');
++
++    const options = {
++      noDelay: this.tcpNoDelay_,
++    };
++    // Keep alive is disabled by default, so don't specify it if it's disabled.
++    if (this.tcpKeepAlive_) {
++      // Default to 75 seconds to match default Linux TCP_KEEPINTVL.
++      options.keepAliveDelay = 75000;
++    }
++
++    this.socket_ = new TCPSocket(address, port, options);
++
++    try {
++      const openInfo = await this.socket_.opened;
++      console.log(this.socket_, this.socket_.opened, openInfo);
++      const writable = openInfo.writable;
++      this.writer_ = writable.getWriter();
++    } catch (e) {
++      this.socket_ = null;
++      console.log('Connecting failed.', e);
++      return WASI.errno.ENETUNREACH;
++    }
++
++    this.address = address;
++    this.port = port;
++
++    this.pollData_();
++
++    return WASI.errno.ESUCCESS;
++  }
++
++  /**
++   * Wait for data from the reader, then notify the socket upon receiving data.
++   */
++  async pollData_() {
++    const {readable} = await this.socket_.opened;
++    const reader = readable.getReader();
++
++    while (true) {
++      const {value, done} = await reader.read();
++      if (done) {
++        break;
++      }
++      this.onRecv(value);
++    }
++
++    reader.releaseLock();
++  }
++
++  /** @override */
++  async close() {
++    if (this.socket_ === null) {
++      return;
++    }
++
++    const {readable, writable} = await this.socket_.opened;
++    const reader = readable.getReader();
++
++    await reader.cancel();
++    this.writer_.releaseLock();
++    await this.writer_.abort();
++    try {
++      await socket.close();
++    } catch (e) {
++      console.log('Error with closing socket.', e);
++    }
++
++    this.address = null;
++    this.port = null;
++  }
++
++  /** @override */
++  async write(buf) {
++    try {
++      await this.writer_.ready;
++      await this.writer_.write(buf.buffer);
++
++      return {
++        nwritten: buf.buffer.byteLength
++      };
++    } catch (e) {
++      console.log('Chunk error:', e);
++      return WASI.errno.EIO;
++    }
++  }
++
++  /**
++   * @return {!Promise<!chrome.socket.SocketInfo>}
++   */
++  async getSocketInfo() {
++    // Return a stub socketInfo.
++    if (this.socket_ === null) {
++      return /** @type {!chrome.socket.SocketInfo} */ ({
++        connected: false,
++        socketType: 'tcp',
++      })
++    }
++
++    const info = await this.socket_.opened;
++
++    return /** @type {!chrome.socket.SocketInfo} **/ ({
++      connected: true,
++      localAddress: info.localAddress,
++      localPort: info.localPort,
++      peerAddress: info.remoteAddress,
++      peerPort: info.remotePort,
++      socketType: 'tcp',
++    });
++  }
++
++  /**
++   * @param {number} level
++   * @param {number} name
++   * @return {!Promise<{option: number}>}
++   */
++  async getSocketOption(level, name) {
++    switch (level) {
++      case SOL_SOCKET: {
++        switch (name) {
++          case SO_KEEPALIVE:
++            return {option: this.tcpKeepAlive_ ? 1 : 0};
++        }
++        break;
++      }
++
++      case IPPROTO_TCP: {
++        switch (name) {
++          case TCP_NODELAY:
++            return {option: this.tcpNoDelay_ ? 1 : 0};
++        }
++        break;
++      }
++    }
++
++    return WASI.errno.ENOPROTOOPT;
++  }
++
++  /**
++   * @param {number} level
++   * @param {number} name
++   * @param {number} value
++   * @return {!Promise<!WASI_t.errno>}
++   */
++  async setSocketOption(level, name, value) {
++    switch (level) {
++      case SOL_SOCKET: {
++        switch (name) {
++          case SO_KEEPALIVE: {
++            this.tcpKeepAlive_ = value;
++            return WASI.errno.ESUCCESS;
++          }
++        }
++        break;
++      }
++
++      case IPPROTO_IP: {
++        switch (name) {
++          case IP_TOS: {
++            console.warn(`Ignoring IP_TOS=${value}`);
++            return WASI.errno.ESUCCESS;
++          }
++        }
++        break;
++      }
++
++      case IPPROTO_TCP: {
++        switch (name) {
++          case TCP_NODELAY: {
++            this.tcpNoDelay_ = value;
++            return WASI.errno.ESUCCESS;
++          }
++        }
++        break;
++      }
++    }
++
++    return WASI.errno.ENOPROTOOPT;
++  }
++
++  /**
++   * Checks if Direct Sockets API is available to use.
++   *
++   * @return {boolean}
++   */
++   static isSupported() {
++    return window?.TCPSocket !== undefined;
++  }
++}
++
+ /**
+  * A local/UNIX socket.
+  */
+@@ -480,6 +699,8 @@ export class UnixSocket extends Socket {
+    */
+   constructor(domain, type, protocol, open) {
+     super(domain, type, protocol);
++    console.log('Creating UnixSocket');
++
+     this.open_ = open;
+     /**
+      * @type {?{
+diff --git a/wassh/js/syscall_handler.js b/wassh/js/syscall_handler.js
+index 698c9ec3..949c52d9 100644
+--- a/wassh/js/syscall_handler.js
++++ b/wassh/js/syscall_handler.js
+@@ -457,6 +457,8 @@ export class RemoteReceiverWasiPreview1 extends SyscallHandler.Base {
+               handle = new Sockets.RelaySocket(
+                   domain, type, protocol, this.tcpSocketsOpen_);
+               this.firstConnection_ = false;
++            } else if (Sockets.WebTcpSocket.isSupported()) {
++              handle = new Sockets.WebTcpSocket(domain, type, protocol);
+             } else {
+               handle = new Sockets.ChromeTcpSocket(domain, type, protocol);
+             }

@@ -9,6 +9,7 @@
 
 import {Agent} from './nassh_agent.js';
 import {Relay} from './nassh_relay.js';
+import { sanitizeScriptUrl } from './nassh.js';
 import {Stream} from './nassh_stream.js';
 import {StreamSet} from './nassh_stream_set.js';
 import {SshAgentStream} from './nassh_stream_sshagent.js';
@@ -78,7 +79,8 @@ export class Plugin {
     };
     await settings.handler.init();
     this.plugin_ = new WasshProcess.Background(
-        `../wassh/js/worker.js?trace=${this.trace_}`, settings);
+        sanitizeScriptUrl(`../wassh/js/worker.js?trace=${this.trace_}`),
+        settings);
   }
 
   /**
