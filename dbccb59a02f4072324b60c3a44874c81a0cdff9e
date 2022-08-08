@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b633d74_0faee5b9",
+        "filename": "libdot/bin/load_tests",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-08-08T03:49:53Z",
+      "side": 1,
+      "message": "I think 8000 could be a better base so we have range [8000,8999] rather than [8080,9080].  But either is fine.",
+      "range": {
+        "startLine": 83,
+        "startChar": 29,
+        "endLine": 83,
+        "endChar": 33
+      },
+      "revId": "dbccb59a02f4072324b60c3a44874c81a0cdff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
