@@ -86,6 +86,24 @@
       "message": "should keep the comment too ...\n\n```\n  // WASM requires SABs, so if they aren\u0027t available, fallback to NaCl still.\n  const naclSupported \u003d\n      window.SharedArrayBuffer \u003d\u003d\u003d undefined ||\n      navigator.mimeTypes[\u0027application/x-pnacl\u0027] !\u003d\u003d undefined;\n  // The version of the ssh client to load.\n  this.sshClientVersion_ \u003d naclSupported ? \u0027pnacl\u0027 : \u0027wasm\u0027;\n```",
       "revId": "4677298d3c730b6493df075c199ecfd29aa51b81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82e98780_1f5ab50c",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-08T22:26:52Z",
+      "side": 0,
+      "message": "Based on Joel\u0027s comment in crbug.com/1350479#c3, this should be updated to:\n\n```\n  // WASM requires SABs, so if they aren\u0027t available, fallback to NaCl.\n  // chrome-untrusted:// doesn\u0027t have access to any socket APIs yet, so\n  // fallback to NaCl there as well.\n  const naclSupported \u003d\n      navigator.mimeTypes[\u0027application/x-pnacl\u0027] !\u003d\u003d undefined ||\n      window.SharedArrayBuffer \u003d\u003d\u003d undefined ||\n      location.href.startsWith(\u0027chrome-untrusted://\u0027);\n  // The version of the ssh client to load.\n  this.sshClientVersion_ \u003d naclSupported ? \u0027pnacl\u0027 : \u0027wasm\u0027;\n```",
+      "parentUuid": "9f894f4e_00e9455f",
+      "revId": "4677298d3c730b6493df075c199ecfd29aa51b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
