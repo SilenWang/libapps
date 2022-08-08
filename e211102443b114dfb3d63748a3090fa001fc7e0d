@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "49d02643_98202465",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-08T20:44:30Z",
+      "side": 1,
+      "message": "Try putting `/** @suppress {undefinedVars} */` above this line and see if ./bin/lint still complains.",
+      "parentUuid": "c0995d33_68c00578",
+      "range": {
+        "startLine": 508,
+        "startChar": 23,
+        "endLine": 508,
+        "endChar": 23
+      },
+      "revId": "e211102443b114dfb3d63748a3090fa001fc7e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a79fe315_1357afe6",
