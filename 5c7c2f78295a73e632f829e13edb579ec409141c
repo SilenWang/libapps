@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e2ee93b_64ddfeea",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-08T23:09:50Z",
+      "side": 1,
+      "message": "why the rename to more verbose properties ?  this class is (basically) \"directsocket\", so adding \"directsocket\" to the start of internal variables is overly verbose.",
+      "revId": "5c7c2f78295a73e632f829e13edb579ec409141c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf316bc_1ae1eadc",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-08T23:09:50Z",
+      "side": 1,
+      "message": "while not necessarily wrong, it\u0027s unrelated, so let\u0027s avoid whitespace noise",
+      "revId": "5c7c2f78295a73e632f829e13edb579ec409141c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
