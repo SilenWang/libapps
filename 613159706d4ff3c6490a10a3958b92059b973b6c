@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f326075_03da6225",
+        "filename": "nassh/js/nassh_main.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-08T23:16:21Z",
+      "side": 1,
+      "message": "unrelated style change -- please omit",
+      "revId": "613159706d4ff3c6490a10a3958b92059b973b6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
