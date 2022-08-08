@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c067108f_704a829d",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-08T23:57:39Z",
+      "side": 1,
+      "message": "There is apparently a \"reader_\" field of the Socket class. I renamed this to avoid a name conflict since the code would otherwise error. Do you have any better name suggestions?",
+      "parentUuid": "9e2ee93b_64ddfeea",
+      "revId": "5c7c2f78295a73e632f829e13edb579ec409141c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3cf316bc_1ae1eadc",
         "filename": "wassh/js/sockets.js",
         "patchSetId": 11
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-08T23:09:50Z",
       "side": 1,
       "message": "while not necessarily wrong, it\u0027s unrelated, so let\u0027s avoid whitespace noise",
+      "revId": "5c7c2f78295a73e632f829e13edb579ec409141c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c93840df_42f7a1cf",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-08T23:57:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cf316bc_1ae1eadc",
       "revId": "5c7c2f78295a73e632f829e13edb579ec409141c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
