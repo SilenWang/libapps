@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "3488a84d0efd6bbc7fc5744b35824fabf7230307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "163fd204_fb9bbcbe",
+        "filename": "libdot/externs/browser.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-09T23:25:13Z",
+      "side": 1,
+      "message": "please add a new dedicated externs file for this instead.  call it \"direct-sockets.js\" or something else obvious.",
+      "revId": "3488a84d0efd6bbc7fc5744b35824fabf7230307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
