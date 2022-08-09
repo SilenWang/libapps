@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9588ae6_6928e9a1",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-09T00:08:49Z",
+      "side": 1,
+      "message": "hrm, if we\u0027re scoping it to avoid conflicts with the base class, that\u0027s fine",
+      "parentUuid": "c067108f_704a829d",
+      "revId": "5c7c2f78295a73e632f829e13edb579ec409141c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cf316bc_1ae1eadc",
