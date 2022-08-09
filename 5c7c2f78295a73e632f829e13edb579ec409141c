@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4033853f_71a8da8d",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-09T00:24:10Z",
+      "side": 1,
+      "message": "Another option is to rename Socket.reader_ to Socket.waitingReader_.",
+      "parentUuid": "c9588ae6_6928e9a1",
+      "revId": "5c7c2f78295a73e632f829e13edb579ec409141c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cf316bc_1ae1eadc",
