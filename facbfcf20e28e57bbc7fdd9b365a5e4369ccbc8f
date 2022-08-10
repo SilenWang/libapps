@@ -16,6 +16,24 @@
       "message": "new files should be:\n\n`Copyright 2022 The ChromiumOS Authors.`",
       "revId": "facbfcf20e28e57bbc7fdd9b365a5e4369ccbc8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "817ecefd_281621e3",
+        "filename": "libdot/externs/direct-sockets.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-10T22:31:47Z",
+      "side": 1,
+      "message": "Ahh, thank you. I was conflicted on what year to put, was not exactly sure how copyright works.",
+      "parentUuid": "a3a0f50e_ef028228",
+      "revId": "facbfcf20e28e57bbc7fdd9b365a5e4369ccbc8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
