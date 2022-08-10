@@ -16,6 +16,29 @@
       "message": "kokoro rerun",
       "revId": "4a4d85dcd103766bfac802ca069c9c10b7163208",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "692f0cb5_6460a4f1",
+        "filename": "terminal/js/terminal_main.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-08-10T12:18:35Z",
+      "side": 1,
+      "message": "Move this to the top of this function so that it is also run for the \"home page\"? I think we will also want to await the function. We will also want to add this to terminal_settings_main.js https://osscs.corp.google.com/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/terminal/js/terminal_settings_main.js;l\u003d37;drc\u003d95d241ec3c411a25b5460648a99ed04bde3075a4",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 42
+      },
+      "revId": "4a4d85dcd103766bfac802ca069c9c10b7163208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
