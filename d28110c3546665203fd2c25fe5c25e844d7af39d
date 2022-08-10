@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ec47bdd_f47057f5",
+        "filename": "libdot/externs/direct-sockets.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-10T17:18:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "656935a6_291bcc2b",
+      "revId": "d28110c3546665203fd2c25fe5c25e844d7af39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd5b8967_d568671b",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-10T07:40:17Z",
       "side": 1,
       "message": "2 space indent",
+      "revId": "d28110c3546665203fd2c25fe5c25e844d7af39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91895a0a_6441228f",
+        "filename": "libdot/externs/direct-sockets.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-10T17:18:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd5b8967_d568671b",
       "revId": "d28110c3546665203fd2c25fe5c25e844d7af39d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
