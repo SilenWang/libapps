@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3a0f50e_ef028228",
+        "filename": "libdot/externs/direct-sockets.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-10T21:07:33Z",
+      "side": 1,
+      "message": "new files should be:\n\n`Copyright 2022 The ChromiumOS Authors.`",
+      "revId": "facbfcf20e28e57bbc7fdd9b365a5e4369ccbc8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
