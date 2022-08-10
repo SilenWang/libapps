@@ -33,6 +33,69 @@
       "message": "Jason is more familiar with this.",
       "revId": "d7347a94002346f6efd280587a3598e1c3051e91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2776b6ac_40bdfc69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-08-10T12:19:16Z",
+      "side": 1,
+      "message": "I also added some comments on some previous cls",
+      "revId": "d7347a94002346f6efd280587a3598e1c3051e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb33e6e4_28867d81",
+        "filename": "nassh/js/nassh_fs.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-08-10T12:19:16Z",
+      "side": 1,
+      "message": "nit: I think we should prefer awaiting for the result instead of chaining it with `then`?",
+      "range": {
+        "startLine": 211,
+        "startChar": 47,
+        "endLine": 211,
+        "endChar": 51
+      },
+      "revId": "d7347a94002346f6efd280587a3598e1c3051e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e380c519_89eac895",
+        "filename": "nassh/js/nassh_fs.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-08-10T12:19:16Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this function awaits for the delete to finish like what it used to do?",
+      "range": {
+        "startLine": 227,
+        "startChar": 2,
+        "endLine": 227,
+        "endChar": 3
+      },
+      "revId": "d7347a94002346f6efd280587a3598e1c3051e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
