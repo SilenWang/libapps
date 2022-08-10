@@ -33,6 +33,24 @@
       "message": "please add a new dedicated externs file for this instead.  call it \"direct-sockets.js\" or something else obvious.",
       "revId": "3488a84d0efd6bbc7fc5744b35824fabf7230307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a7db87c_a2a29c1e",
+        "filename": "libdot/externs/browser.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1546407
+      },
+      "writtenOn": "2022-08-10T07:37:06Z",
+      "side": 1,
+      "message": "Good idea, done",
+      "parentUuid": "163fd204_fb9bbcbe",
+      "revId": "3488a84d0efd6bbc7fc5744b35824fabf7230307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
