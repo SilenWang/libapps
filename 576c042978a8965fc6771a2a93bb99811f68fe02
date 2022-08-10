@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f26755a1_696c954b",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1495,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-08-10T12:16:20Z",
+      "side": 1,
+      "message": "Maybe also do this at the end of `secureInput()`? Otherwise, when the user connects to a new host multiple times, we will keep asking them to confirm the host key until they close one of the connection.",
+      "range": {
+        "startLine": 1495,
+        "startChar": 6,
+        "endLine": 1495,
+        "endChar": 38
+      },
+      "revId": "576c042978a8965fc6771a2a93bb99811f68fe02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
