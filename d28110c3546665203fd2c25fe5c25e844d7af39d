@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "656935a6_291bcc2b",
+        "filename": "libdot/externs/direct-sockets.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-10T07:40:17Z",
+      "side": 1,
+      "message": "please add license and copyright header like other files",
+      "revId": "d28110c3546665203fd2c25fe5c25e844d7af39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd5b8967_d568671b",
+        "filename": "libdot/externs/direct-sockets.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-10T07:40:17Z",
+      "side": 1,
+      "message": "2 space indent",
+      "revId": "d28110c3546665203fd2c25fe5c25e844d7af39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
