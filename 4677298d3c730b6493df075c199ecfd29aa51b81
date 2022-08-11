@@ -104,6 +104,24 @@
       "parentUuid": "9f894f4e_00e9455f",
       "revId": "4677298d3c730b6493df075c199ecfd29aa51b81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33689298_6c4effde",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1546375
+      },
+      "writtenOn": "2022-08-11T22:43:24Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "82e98780_1f5ab50c",
+      "revId": "4677298d3c730b6493df075c199ecfd29aa51b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
