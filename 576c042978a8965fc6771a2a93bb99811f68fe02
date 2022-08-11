@@ -70,6 +70,30 @@
       },
       "revId": "576c042978a8965fc6771a2a93bb99811f68fe02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "badc7bf6_16f0845b",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1495,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-11T23:25:23Z",
+      "side": 1,
+      "message": "i agree it\u0027s not 100%, but i\u0027m not really going for 100% here.  this is code that we\u0027re actively working to kill off this year.  there are cases where it will end up double prompting, but i expect they\u0027ll all eventually sort themselves out for users.\n\ni\u0027m not aware of the FileSystem APIs providing any \"onchange\" or related events.  so we\u0027d basically have to implement a poller to constantly check the contents, and that is a waste of resources.\nhttps://developer.mozilla.org/en-US/docs/Web/API/File_and_Directory_Entries_API\n\nwe could probe the string passed to secureInput, but from reading the OpenSSH code, there\u0027s multiple ones to test for (i see at least 3, and i only looked at the current release).  and i see there\u0027s even more scenarios where the function is used than the ones i listed above (e.g. ssh-agent interaction).  even if the string was reliable, saving immediately after that call wouldn\u0027t help -- that function is simply returning user input to ssh.  ssh wouldn\u0027t have had a chance yet to save the updated file to disk.\n\nsecureInput could check the message and then register a callback with like a 1 second timeout.  but that still doesn\u0027t fully fix file clobbering:\n* client 1 starts up and syncs indexeddb-\u003edom\n* client 1 keys don\u0027t need syncing as they were already in the db\n* client 2 starts up and syncs indexeddb-\u003edom\n* client 2 prompts for keys and syncs dom-\u003eindexeddb immediately\n* client 1 triggers a prompt (ssh console or ssh-agent interaction)\n* client 1 syncs dom-\u003eindexeddb and clobbers client 2 changes\n\nthis scenario probably occurs less often than the sync-on-exit, but it\u0027s still there.  so i\u0027d rather aim for KISS \u0026 assuming eventual consistency.\n\nbefore you ask about checking the file contents as to what ssh is doing and trying to do partial syncs, it\u0027s not always appending new entries to the file.  there are scenarios where it updates existing host key entries (when the server adds new key types), or updates the hostname/ip combo, or replaces entries (if the user config has opted in to such behavior).",
+      "parentUuid": "b767e20a_a640515a",
+      "range": {
+        "startLine": 1495,
+        "startChar": 6,
+        "endLine": 1495,
+        "endChar": 38
+      },
+      "revId": "576c042978a8965fc6771a2a93bb99811f68fe02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
