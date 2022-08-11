@@ -22,6 +22,30 @@
       },
       "revId": "576c042978a8965fc6771a2a93bb99811f68fe02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3286d43a_6c623263",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1495,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-11T01:02:54Z",
+      "side": 1,
+      "message": "an interesting idea, but i don\u0027t think it\u0027ll work as well as we\u0027d hope\n\nsecureInput isn\u0027t used only by known hosts prompt.  it\u0027s used whenever OpenSSH wants secure input from the user.  off the top of my head, that\u0027s:\n\n* known host keys prompt\n* password inputs\n* the ssh escape console (~C)\n\nso you\u0027re right that we wouldn\u0027t sync the keys right away with the way it\u0027s written currently, but i think that would eventually resolve itself (after the user connects a few times), and this would go away entirely once we punt NaCl since WASM doesn\u0027t need this code path at all.",
+      "parentUuid": "f26755a1_696c954b",
+      "range": {
+        "startLine": 1495,
+        "startChar": 6,
+        "endLine": 1495,
+        "endChar": 38
+      },
+      "revId": "576c042978a8965fc6771a2a93bb99811f68fe02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
