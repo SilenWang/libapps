@@ -46,6 +46,30 @@
       },
       "revId": "576c042978a8965fc6771a2a93bb99811f68fe02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b767e20a_a640515a",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1495,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-08-11T06:53:47Z",
+      "side": 1,
+      "message": "Another issue is that if the users connects to two different new hosts, I think only the host key of the last closed one will survive in the known_hosts file.\n\nI agree that these issues aren\u0027t critical, but it would be good if we can avoid them. Is there a way to monitor files change? Or maybe we can do some heuristic (e.g. check the message pass to secureInput()) to decide whether to sync the files.",
+      "parentUuid": "3286d43a_6c623263",
+      "range": {
+        "startLine": 1495,
+        "startChar": 6,
+        "endLine": 1495,
+        "endChar": 38
+      },
+      "revId": "576c042978a8965fc6771a2a93bb99811f68fe02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
