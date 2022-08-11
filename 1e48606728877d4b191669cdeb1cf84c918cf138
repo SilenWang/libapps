@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8663e90f_b1e1860b",
+        "filename": "terminal/js/terminal_settings_main.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-08-11T06:32:19Z",
+      "side": 1,
+      "message": "add `async`",
+      "range": {
+        "startLine": 38,
+        "startChar": 18,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "1e48606728877d4b191669cdeb1cf84c918cf138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
