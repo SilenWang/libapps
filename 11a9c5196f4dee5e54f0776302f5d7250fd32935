@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee18c298_2651c87b",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2022-08-11T23:27:12Z",
+      "side": 1,
+      "message": "Remove the trailing whitespace here and on line 68. You can either do this manually or run `./bin/lint --fix` from the nassh folder, which should take care of it for you.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 2
+      },
+      "revId": "11a9c5196f4dee5e54f0776302f5d7250fd32935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
