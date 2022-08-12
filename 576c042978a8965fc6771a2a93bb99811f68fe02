@@ -94,6 +94,30 @@
       },
       "revId": "576c042978a8965fc6771a2a93bb99811f68fe02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd76352_0a49b3a7",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1495,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-08-12T01:54:19Z",
+      "side": 1,
+      "message": "Hopefully, we can switch to WASM soon to get rid of this issue 😊",
+      "parentUuid": "badc7bf6_16f0845b",
+      "range": {
+        "startLine": 1495,
+        "startChar": 6,
+        "endLine": 1495,
+        "endChar": 38
+      },
+      "revId": "576c042978a8965fc6771a2a93bb99811f68fe02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
