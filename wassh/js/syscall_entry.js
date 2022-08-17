@@ -20,6 +20,18 @@ export class WasshExperimental extends SyscallEntry.Base {
     this.namespace = 'wassh_experimental';
   }
 
+  sys_sock_accept(sock, newsock_ptr) {
+    const ret = this.handle_sock_accept(sock);
+    if (typeof ret === 'number') {
+      return ret;
+    }
+
+    const dv = this.getView_(newsock_ptr, 4);
+    dv.setFd(0, ret.socket, true);
+
+    return WASI.errno.ESUCCESS;
+  }
+
   sys_sock_bind(sock, domain, addr_ptr, port) {
     let address;
     switch (domain) {
