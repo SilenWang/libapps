@@ -16,6 +16,24 @@
       "message": "I\u0027ve seen `await 0` for this",
       "revId": "dfb3e108762bfd9d43954f75a3f5b66d9736de9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82029b6f_c53f2558",
+        "filename": "terminal/js/terminal_common_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-08-17T07:41:56Z",
+      "side": 1,
+      "message": "Just tried. I also thought it would work, but it didn\u0027t... I think there might be some difference between this and the `setTimeout()` which `sleep()` uses.",
+      "parentUuid": "18eb2c06_4402d0fe",
+      "revId": "dfb3e108762bfd9d43954f75a3f5b66d9736de9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
