@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ed7b4c42_fdb6c7a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-08-24T07:53:51Z",
+      "side": 1,
+      "message": "This fixes it for me:\n\n```\n--- a/wassh/bin/lint\n+++ b/wassh/bin/lint\n@@ -57,6 +57,7 @@ def main(argv):\n             f\"--externs\u003d{os.path.relpath(x)}\"\n             for x in sorted(wasi_externs.glob(\"*.js\"))\n         ]\n+        + [\"--externs\u003d../nassh/externs/indexeddb-fs.js\"]\n     )\n     return libdot.lint.main(\n         argv,\n```",
+      "revId": "c064d449ca5c0992f5572b1d8b993e2b67339e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "684536dd_fcb8bae3",
         "filename": "wassh/js/vfs.js",
         "patchSetId": 1
