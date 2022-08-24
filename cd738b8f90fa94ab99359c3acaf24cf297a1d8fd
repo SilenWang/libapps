@@ -22,6 +22,30 @@
       },
       "revId": "cd738b8f90fa94ab99359c3acaf24cf297a1d8fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "759383ea_5aafd2e6",
+        "filename": "wassh/js/vfs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-08-24T07:41:04Z",
+      "side": 1,
+      "message": "Done\n\nAs it is currently, dirpath ends up being just \u0027/\u0027 so dirpath+path ends up being correct.\n\nI notice calling mkdir(\"./foo\") in C code will end up calling this.mkdir(\u0027/./foo\u0027) in JS.",
+      "parentUuid": "6b0e8753_c1b8af44",
+      "range": {
+        "startLine": 596,
+        "startChar": 24,
+        "endLine": 596,
+        "endChar": 25
+      },
+      "revId": "cd738b8f90fa94ab99359c3acaf24cf297a1d8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
