@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0e8753_c1b8af44",
+        "filename": "wassh/js/vfs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-08-24T06:19:45Z",
+      "side": 1,
+      "message": "Is dirpath guaranteed to end in \u0027/\u0027 ?",
+      "range": {
+        "startLine": 596,
+        "startChar": 24,
+        "endLine": 596,
+        "endChar": 25
+      },
+      "revId": "cd738b8f90fa94ab99359c3acaf24cf297a1d8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
