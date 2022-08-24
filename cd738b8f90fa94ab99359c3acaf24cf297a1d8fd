@@ -46,6 +46,30 @@
       },
       "revId": "cd738b8f90fa94ab99359c3acaf24cf297a1d8fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9a95157_c991f40e",
+        "filename": "wassh/js/vfs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-08-24T12:12:35Z",
+      "side": 1,
+      "message": "right, since we set the cwd to `/`, that\u0027s ok\n\ni have a CL locally to post that harmonizes this path logic and i think would address your concerns",
+      "parentUuid": "759383ea_5aafd2e6",
+      "range": {
+        "startLine": 596,
+        "startChar": 24,
+        "endLine": 596,
+        "endChar": 25
+      },
+      "revId": "cd738b8f90fa94ab99359c3acaf24cf297a1d8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
