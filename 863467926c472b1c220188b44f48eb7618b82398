@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4e43c72_a9456e4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-08-30T06:00:07Z",
+      "side": 1,
+      "message": "Change looks good but confuses closure e.g.:\n\njs/syscall_entry.js:476:13: ERROR - [JSC_TYPE_MISMATCH] inconsistent return type\nfound   : (number|{path: string})\nrequired: number\n  476|       return ret;\n                    ^^^\n\njs/syscall_entry.js:489:13: ERROR - [JSC_TYPE_MISMATCH] inconsistent return type\nfound   : (number|{path: string})\nrequired: number\n  489|       return ret;\n                    ^^^\n\njs/syscall_entry.js:540:17: ERROR - [JSC_TYPE_MISMATCH] inconsistent return type\nfound   : (number|{buf: Uint8Array}|{nread: number})\nrequired: number\n  540|           return ret;\n                        ^^^\n\njs/syscall_entry.js:569:13: ERROR - [JSC_TYPE_MISMATCH] inconsistent return type\nfound   : (number|{length: number})\nrequired: number\n  569|       return ret;\n                    ^^^",
+      "revId": "863467926c472b1c220188b44f48eb7618b82398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
