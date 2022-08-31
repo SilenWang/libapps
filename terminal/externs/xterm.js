@@ -16,6 +16,9 @@ class Terminal$$module$js$xterm {
     this.cols;
     /** @type {number} */
     this.rows;
+    this.unicode = {
+      activeVersion: '',
+    };
   }
 
   /**
