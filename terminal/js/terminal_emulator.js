@@ -13,7 +13,7 @@ import {LitElement, css, html} from './lit.js';
 import {FontManager, ORIGINAL_URL, TERMINAL_EMULATORS, delayedScheduler,
   fontManager, getOSInfo, sleep} from './terminal_common.js';
 import {ICON_COPY} from './terminal_icons.js';
-import {FitAddon, Terminal, Unicode11Addon, WebLinksAddon, WebglAddon}
+import {Terminal, Unicode11Addon, WebLinksAddon, WebglAddon}
     from './xterm.js';
 
 
@@ -77,15 +77,10 @@ const ANSI_COLOR_NAMES = [
     'brightWhite',
 ];
 
-const PrefToXtermOptions = {
-  'font-family': 'fontFamily',
-};
-
 /**
  * @typedef {{
  *   term: !Terminal,
  *   fontManager: !FontManager,
- *   fitAddon: !FitAddon,
  * }}
  */
 export let XtermTerminalTestParams;
@@ -167,15 +162,11 @@ export class XtermTerminal {
     // TODO: we should probably pass the initial prefs to the ctor.
     this.term = testParams?.term || new Terminal();
     this.fontManager_ = testParams?.fontManager || fontManager;
-    this.fitAddon = testParams?.fitAddon || new FitAddon();
 
-    this.term.loadAddon(this.fitAddon);
-    this.scheduleFit_ = delayedScheduler(
-        () => {
-          if (this.inited_) {
-            this.fitAddon.fit();
-          }
-        },
+    /** @type {?Element} */
+    this.container_;
+
+    this.scheduleFit_ = delayedScheduler(() => this.fit_(),
         testParams ? 0 : 250);
 
     this.term.loadAddon(new WebLinksAddon());
@@ -333,11 +324,16 @@ export class XtermTerminal {
    * @override
    */
   decorate(elem) {
+    this.container_ = elem;
     (async () => {
       await new Promise((resolve) => this.prefs_.readStorage(resolve));
       // This will trigger all the observers to set the terminal options before
       // we call `this.term.open()`.
       this.prefs_.notifyAll();
+
+      const screenPaddingSize = /** @type {number} */(
+          this.prefs_.get('screen-padding-size'));
+      elem.style.paddingTop = elem.style.paddingLeft = `${screenPaddingSize}px`;
 
       this.inited_ = true;
       this.term.open(elem);
@@ -406,12 +402,6 @@ export class XtermTerminal {
   onTerminalReady() {}
 
   observePrefs_() {
-    for (const pref in PrefToXtermOptions) {
-      this.prefs_.addObserver(pref, (v) => {
-        this.updateOption_(PrefToXtermOptions[pref], v);
-      });
-    }
-
     // This is for this.notificationCenter_.
     const setHtermCSSVariable = (name, value) => {
       document.body.style.setProperty(`--hterm-${name}`, value);
@@ -424,22 +414,24 @@ export class XtermTerminal {
     };
 
     this.prefs_.addObserver('font-size', (v) => {
-      this.updateOption_('fontSize', v);
+      this.updateOption_('fontSize', v, true);
       setHtermCSSVariable('font-size', `${v}px`);
     });
 
-    // Theme-related preference items.
+    // TODO(lxj): support option "lineHeight", "scrollback".
     this.prefs_.addObservers(null, {
+      'audible-bell-sound': (v) => {
+        if (v) {
+          this.updateOption_('bellStyle', 'sound', false);
+          this.updateOption_('bellSound', lib.resource.getDataUrl(
+              'hterm/audio/bell'), false);
+        } else {
+          this.updateOption_('bellStyle', 'none', false);
+        }
+      },
       'background-color': (v) => {
         this.updateTheme_({background: v});
         setHtermColorCSSVariable('background-color', v);
-      },
-      'foreground-color': (v) => {
-        this.updateTheme_({foreground: v});
-        setHtermColorCSSVariable('foreground-color', v);
-      },
-      'cursor-color': (v) => {
-        this.updateTheme_({cursor: v});
       },
       'color-palette-overrides': (v) => {
         if (!(v instanceof Array)) {
@@ -453,12 +445,56 @@ export class XtermTerminal {
         }
         this.updateTheme_(colors);
       },
+      'cursor-blink': (v) => this.updateOption_('cursorBlink', v, false),
+      'cursor-color': (v) => this.updateTheme_({cursor: v}),
+      'cursor-shape': (v) => {
+        let shape;
+        if (v === 'BEAM') {
+          shape = 'bar';
+        } else {
+          shape = v.toLowerCase();
+        }
+        this.updateOption_('cursorStyle', shape, false);
+      },
+      'font-family': (v) => this.updateFont_(v),
+      'foreground-color': (v) => {
+        // TODO(lxj): setting the cursorAccent to the foreground color mimics
+        // what hterm does, but I think it is better to expose this option.
+        this.updateTheme_({foreground: v, cursorAccent: v});
+        setHtermColorCSSVariable('foreground-color', v);
+      },
     });
 
     for (const name of ['keybindings-os-defaults', 'pass-ctrl-n', 'pass-ctrl-t',
         'pass-ctrl-w', 'pass-ctrl-tab', 'pass-ctrl-number', 'pass-alt-number',
         'ctrl-plus-minus-zero-zoom', 'ctrl-c-copy', 'ctrl-v-paste']) {
       this.prefs_.addObserver(name, this.scheduleResetKeyDownHandlers_);
+    }
+  }
+
+  /**
+   * Fit the terminal to the containing HTML element.
+   */
+  fit_() {
+    if (!this.inited_) {
+      return;
+    }
+
+    const screenPaddingSize = /** @type {number} */(
+        this.prefs_.get('screen-padding-size'));
+
+    const calc = (size, cellSize) => {
+      return Math.floor((size - 2 * screenPaddingSize) / cellSize);
+    };
+
+    // Unfortunately, it looks like we have to use private API from xterm.js.
+    // Maybe we should patch the FitAddon so that it works for us.
+    const dimensions = this.term._core._renderService.dimensions;
+    const cols = calc(this.container_.offsetWidth, dimensions.actualCellWidth);
+    const rows = calc(this.container_.offsetHeight,
+        dimensions.actualCellHeight);
+    if (cols >= 0 && rows >= 0) {
+      this.term.resize(cols, rows);
     }
   }
 
@@ -484,20 +520,20 @@ export class XtermTerminal {
   }
 
   /**
-   * Update one xterm.js option. Use updateTheme_() for theme.
+   * Update one xterm.js option. Use updateTheme_()/updateFont_() for
+   * theme/font.
    *
    * @param {string} key
    * @param {*} value
+   * @param {boolean} scheduleFit
    */
-  updateOption_(key, value) {
-    if (key === 'fontFamily') {
-      this.updateFont_(/** @type {string} */(value));
-      return;
-    }
+  updateOption_(key, value, scheduleFit) {
     // TODO: xterm supports updating multiple options at the same time. We
     // should probably do that.
     this.term.options[key] = value;
-    this.scheduleFit_();
+    if (scheduleFit) {
+      this.scheduleFit_();
+    }
   }
 
   /**
@@ -622,7 +658,7 @@ export class XtermTerminal {
         break;
     }
 
-    this.updateOption_('fontSize', Math.max(1, newFontSize));
+    this.updateOption_('fontSize', Math.max(1, newFontSize), true);
   }
 
   /** @param {!KeyboardEvent} ev */
