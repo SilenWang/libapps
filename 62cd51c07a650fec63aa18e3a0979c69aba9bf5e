@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26b83177_04c1b0ca",
+        "filename": "wassh/test/stat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-09-06T08:57:04Z",
+      "side": 1,
+      "message": "i think the prob might be with your invocation below in stat.js.  you aren\u0027t setting up argv with argv[0] set.  look at how wasi-js-bindings/test/random.js sets it up for example.",
+      "parentUuid": "f5058774_afb712a1",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 34
+      },
+      "revId": "62cd51c07a650fec63aa18e3a0979c69aba9bf5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8cfe30d_34358ddc",
         "filename": "wassh/test/stat.c",
         "patchSetId": 1
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90135fb6_ad8e773f",
+        "filename": "wassh/test/stat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-09-06T08:57:04Z",
+      "side": 1,
+      "message": "the VFS stat funcs are pretty thin atm ... i\u0027ve only implemented enough to make ssh (seem to) work.  i\u0027m sure there are things missing.",
+      "parentUuid": "f8cfe30d_34358ddc",
+      "range": {
+        "startLine": 58,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 20
+      },
+      "revId": "62cd51c07a650fec63aa18e3a0979c69aba9bf5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "869af31b_2eadb219",
         "filename": "wassh/test/stat.js",
         "patchSetId": 1
@@ -77,6 +125,30 @@
       "writtenOn": "2022-06-02T07:05:34Z",
       "side": 1,
       "message": "I\u0027m confused by RemoteReceiverWasiPreview1 vs DirectWasiPreview1.",
+      "range": {
+        "startLine": 17,
+        "startChar": 53,
+        "endLine": 17,
+        "endChar": 79
+      },
+      "revId": "62cd51c07a650fec63aa18e3a0979c69aba9bf5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4527e2ef_6bac77d4",
+        "filename": "wassh/test/stat.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-09-06T08:57:04Z",
+      "side": 1,
+      "message": "wjb.DirectWasiPreview1 implements callbacks synchronously \u0026 directly or does nothing.  wassh.RemoteReceiverWasiPreview1 is meant to only ever execute in a background thread so it can leverage async APIs.  although i supposed there\u0027s probably nothing stopping it from being used in the main thread.",
+      "parentUuid": "869af31b_2eadb219",
       "range": {
         "startLine": 17,
         "startChar": 53,
