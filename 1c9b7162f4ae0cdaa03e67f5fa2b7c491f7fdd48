@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15bb0713_37653e11",
+        "filename": "ssh_client/wassh-libc-sup/docs/WASI-extensions.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-09-07T03:30:45Z",
+      "side": 1,
+      "message": "Nit: should this be relative i.e. ../../../wassh ?",
+      "range": {
+        "startLine": 188,
+        "startChar": 9,
+        "endLine": 188,
+        "endChar": 15
+      },
+      "revId": "1c9b7162f4ae0cdaa03e67f5fa2b7c491f7fdd48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
