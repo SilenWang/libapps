@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2cd98e8_09f4f71c",
+        "filename": "wassh/docs/signals.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-09-07T03:26:57Z",
+      "side": 1,
+      "message": "Nit: if",
+      "range": {
+        "startLine": 35,
+        "startChar": 73,
+        "endLine": 35,
+        "endChar": 76
+      },
+      "revId": "45a138385e6f6fb43f5b86f1c2bccf36299122fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
