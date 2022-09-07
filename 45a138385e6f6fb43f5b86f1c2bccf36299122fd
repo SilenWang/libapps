@@ -22,6 +22,30 @@
       },
       "revId": "45a138385e6f6fb43f5b86f1c2bccf36299122fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b11cfcaf_57e2a9e8",
+        "filename": "wassh/docs/signals.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-09-07T07:05:15Z",
+      "side": 1,
+      "message": "if you mean i typoed \"if\", then nope, \"iff\" is what i meant:\nhttps://en.wikipedia.org/wiki/If_and_only_if\n\nif you mean \"iff\" isn\u0027t necessary here and \"if\" suffices, you\u0027re prob correct.  i was trying to emphasize \"we really don\u0027t want to make changes to the codebase\" by writing \"iff\".",
+      "parentUuid": "a2cd98e8_09f4f71c",
+      "range": {
+        "startLine": 35,
+        "startChar": 73,
+        "endLine": 35,
+        "endChar": 76
+      },
+      "revId": "45a138385e6f6fb43f5b86f1c2bccf36299122fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
