@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0c082e3_21f3d501",
+        "filename": ".npmrc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-09-07T07:07:42Z",
+      "side": 1,
+      "message": "phase\n\nor just drop this word",
+      "range": {
+        "startLine": 10,
+        "startChar": 69,
+        "endLine": 10,
+        "endChar": 75
+      },
+      "revId": "4f692b4ec75ea310d5227ec9461b2d3c783c5e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
