@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecab692c_6fe39265",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-09-13T04:14:09Z",
+      "side": 1,
+      "message": "Needs @override\n\nAlso 2x in the next file.",
+      "range": {
+        "startLine": 53,
+        "startChar": 22,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "revId": "e3f5c9961b4ac93daa7c72fbf5f7c4f4b052fcf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
