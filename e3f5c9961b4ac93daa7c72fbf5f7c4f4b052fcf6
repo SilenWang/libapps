@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c1e298a8_97b38077",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-09-13T09:40:40Z",
+      "side": 1,
+      "message": "eagle eye\n\ni should see if i can improve kokoro to run its linters on upload instead of on CR+2",
+      "parentUuid": "ecab692c_6fe39265",
+      "range": {
+        "startLine": 53,
+        "startChar": 22,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "revId": "e3f5c9961b4ac93daa7c72fbf5f7c4f4b052fcf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f3db93bb_139b4cdb",
         "filename": "wassh/js/sockets.js",
         "patchSetId": 1
