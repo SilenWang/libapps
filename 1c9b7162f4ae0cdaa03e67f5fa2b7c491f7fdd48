@@ -22,6 +22,30 @@
       },
       "revId": "1c9b7162f4ae0cdaa03e67f5fa2b7c491f7fdd48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63630002_075b8a48",
+        "filename": "ssh_client/wassh-libc-sup/docs/WASI-extensions.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-09-14T09:42:33Z",
+      "side": 1,
+      "message": "both would work.  i\u0027ve been using the convention \"if the projects are at the same level, going up one relative level is fine, but any more depth than that switch to absolute anchors\".  i figured in the top-level README\u0027s things will be pretty stable, but once you get deeper than that, things can move around more, and i didn\u0027t want to double check all those relative links.  it\u0027s also less cognitive load to compute absolute paths vs multiple relative paths (whereas one relative path should be pretty trivial).\n\nall subjective to be sure",
+      "parentUuid": "15bb0713_37653e11",
+      "range": {
+        "startLine": 188,
+        "startChar": 9,
+        "endLine": 188,
+        "endChar": 15
+      },
+      "revId": "1c9b7162f4ae0cdaa03e67f5fa2b7c491f7fdd48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
