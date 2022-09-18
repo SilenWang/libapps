@@ -297,7 +297,7 @@ export class Background extends Base {
       }
     }
     this.lock.setRetcode(ret);
-    this.lock.unlock();
+    this.lock.unlock(syscall);
   }
 
   /**

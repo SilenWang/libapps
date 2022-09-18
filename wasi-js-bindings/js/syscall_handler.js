@@ -69,11 +69,11 @@ export class ProxyWasiPreview1 extends Base {
   }
 
   dispatch_(...args) {
-    if (!this.syscallLock.lock()) {
+    if (!this.syscallLock.lock(args[0])) {
       throw new Error('Overlapped syscall');
     }
     this.worker.postMessage('syscall', ...args);
-    this.syscallLock.wait();
+    this.syscallLock.wait(args[0]);
     const ret = this.syscallLock.getRetcode();
     if (ret == -1) {
       return this.syscallLock.getData();

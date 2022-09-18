@@ -51,14 +51,20 @@ export class SyscallLock {
                                      64 * 1024 - this.sabArr.byteLength);
   }
 
+  debug(...args) {
+    console.debug('SyscallLock', ...args);
+  }
+
   /**
    * Sets |lockIndex| to LOCKED, the caller must *not* already hold the lock
    * when making this call.
    *
+   * @param {string} syscall The syscall that is trying to lock.
    * @return {boolean} True if the lock was acquired, False otherwise.
    */
-  lock() {
+  lock(syscall) {
     // TODO(ajws@): Check if the lock is already held.
+    this.debug('lock', syscall);
     return Atomics.compareExchange(
         this.sabArr, this.lockIndex, this.UNLOCKED, this.LOCKED) ===
         this.UNLOCKED;
@@ -67,16 +73,22 @@ export class SyscallLock {
   /**
    * Blocks execution of the caller while lockIndex remains in the LOCKED
    * state.
+   *
+   * @param {string} syscall The syscall that is waiting for the lock.
    */
-  wait() {
+  wait(syscall) {
+    this.debug('wait', syscall);
     Atomics.wait(this.sabArr, this.lockIndex, this.LOCKED);
   }
 
   /**
    * Unlock lockIndex, this does not check to see if the lock is currenly held
    * by anyone.
+   *
+   * @param {string} syscall The syscall that is releasing the lock.
    */
-  unlock() {
+  unlock(syscall) {
+    this.debug('unlock', syscall);
     Atomics.store(this.sabArr, this.lockIndex, this.UNLOCKED);
     Atomics.notify(this.sabArr, this.lockIndex);
   }
