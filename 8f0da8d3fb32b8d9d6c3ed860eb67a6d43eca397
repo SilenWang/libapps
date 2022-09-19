@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de821cc0_7c73972e",
+        "filename": "wasi-js-bindings/js/process.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-09-19T05:04:00Z",
+      "side": 1,
+      "message": "Missing ,",
+      "range": {
+        "startLine": 115,
+        "startChar": 32,
+        "endLine": 115,
+        "endChar": 33
+      },
+      "revId": "8f0da8d3fb32b8d9d6c3ed860eb67a6d43eca397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
