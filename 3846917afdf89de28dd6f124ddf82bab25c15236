@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0ba226a_019ec417",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-09-19T04:57:43Z",
+      "side": 1,
+      "message": "Nit: REUSEADDR isn\u0027t a Type Of Service, how about just \"Ignoring REUSEADDR\"",
+      "range": {
+        "startLine": 295,
+        "startChar": 35,
+        "endLine": 295,
+        "endChar": 41
+      },
+      "revId": "3846917afdf89de28dd6f124ddf82bab25c15236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
