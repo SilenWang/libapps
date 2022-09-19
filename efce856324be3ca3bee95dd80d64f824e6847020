@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cf88121_5a504ce9",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-09-19T05:00:29Z",
+      "side": 1,
+      "message": "@override",
+      "range": {
+        "startLine": 272,
+        "startChar": 8,
+        "endLine": 272,
+        "endChar": 23
+      },
+      "revId": "efce856324be3ca3bee95dd80d64f824e6847020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
