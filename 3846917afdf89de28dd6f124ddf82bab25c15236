@@ -22,6 +22,30 @@
       },
       "revId": "3846917afdf89de28dd6f124ddf82bab25c15236",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83029a1d_eac78063",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-09-19T08:41:04Z",
+      "side": 1,
+      "message": "lazy copy \u0026 paste is lazy",
+      "parentUuid": "a0ba226a_019ec417",
+      "range": {
+        "startLine": 295,
+        "startChar": 35,
+        "endLine": 295,
+        "endChar": 41
+      },
+      "revId": "3846917afdf89de28dd6f124ddf82bab25c15236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
