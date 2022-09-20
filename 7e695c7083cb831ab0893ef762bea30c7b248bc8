@@ -22,6 +22,30 @@
       },
       "revId": "7e695c7083cb831ab0893ef762bea30c7b248bc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b74c0a8a_96d29433",
+        "filename": "wassh/js/syscall_handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-09-20T08:17:04Z",
+      "side": 1,
+      "message": "i haven\u0027t figured out why closure sometimes requires this and sometimes does not.  my preference would be that async funcs don\u0027t require the !Promise\u003c...\u003e boilerplate.  i usually omit them and then only add it when closure-compiler throws errors that it wants them.\n\ni can sprinkle it around to at least be consistent even if closure-compiler isn\u0027t requiring it here.",
+      "parentUuid": "a9bd7da5_6d79150a",
+      "range": {
+        "startLine": 464,
+        "startChar": 14,
+        "endLine": 464,
+        "endChar": 27
+      },
+      "revId": "7e695c7083cb831ab0893ef762bea30c7b248bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
