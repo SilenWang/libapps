@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76260950_e2476bc5",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-09-20T09:00:24Z",
+      "side": 1,
+      "message": "what does this do?",
+      "range": {
+        "startLine": 357,
+        "startChar": 4,
+        "endLine": 357,
+        "endChar": 20
+      },
+      "revId": "58f9dcdbb681f25a5e1e1ae94ad24b32dcbea1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
