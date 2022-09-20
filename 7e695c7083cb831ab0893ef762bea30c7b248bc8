@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9bd7da5_6d79150a",
+        "filename": "wassh/js/syscall_handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-09-20T07:29:30Z",
+      "side": 1,
+      "message": "How come this isn\u0027t more like !Promise\u003c!WASI_t.errno|{socket: etc}\u003e",
+      "range": {
+        "startLine": 464,
+        "startChar": 14,
+        "endLine": 464,
+        "endChar": 27
+      },
+      "revId": "7e695c7083cb831ab0893ef762bea30c7b248bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
