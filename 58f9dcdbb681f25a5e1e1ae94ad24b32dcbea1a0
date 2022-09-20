@@ -22,6 +22,30 @@
       },
       "revId": "58f9dcdbb681f25a5e1e1ae94ad24b32dcbea1a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "209b7e9d_1e0461ff",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-09-20T09:09:24Z",
+      "side": 1,
+      "message": "Consume the promise result (i.e. convert the promise type from Promise\u003cArray\u003c*\u003e\u003e to Promise\u003cvoid\u003e)",
+      "parentUuid": "76260950_e2476bc5",
+      "range": {
+        "startLine": 357,
+        "startChar": 4,
+        "endLine": 357,
+        "endChar": 20
+      },
+      "revId": "58f9dcdbb681f25a5e1e1ae94ad24b32dcbea1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
