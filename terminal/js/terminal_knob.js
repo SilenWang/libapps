@@ -28,7 +28,7 @@ export class TerminalKnob extends LitElement {
         }
 
         :host(:focus-visible), :host-context(terminal-slider[focusVisible]) {
-          box-shadow: 0 0 0 3px var(--focus-shadow-color), 0 0 0 1px #5F6368;
+          box-shadow: 0 0 0 3px var(--cros-color-prominent), 0 0 0 1px var(--cros-color-secondary);
         }
     `;
   }

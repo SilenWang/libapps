@@ -50,7 +50,7 @@ class TerminalSettingsRow extends LitElement {
         }
 
         #label {
-          color: #212121;
+          color: var(--cros-color-primary);
           flex-grow: 1;
           font-weight: 400;
           line-height: 24px;

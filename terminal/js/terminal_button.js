@@ -9,7 +9,6 @@
  */
 
 import {LitElement, css, html} from './lit.js';
-import {stylesVars} from './terminal_settings_styles.js';
 
 export class TerminalButtonElement extends LitElement {
   /** @override */
@@ -24,29 +23,18 @@ export class TerminalButtonElement extends LitElement {
   /** @override */
   static get styles() {
     // The styling follows chrome's <cr-button>
-    return [stylesVars, css`
+    return css`
         :host {
-          --button-bg: white;
-          --button-bg-action: var(--google-blue-600);
-          --button-border-color: var(--google-grey-300);
-          --button-hover-bg: rgba(var(--google-blue-refresh-500-rgb), .04);
-          --button-hover-bg-action: rgba(var(--google-blue-600-rgb), .9);
-          --button-text-color: var(--google-blue-600);
-          --button-text-color-action: white;
-          --button-disabled-bg-action: var(--google-grey-100);
-          --button-disabled-bg: white;
-          --button-disabled-border-color: var(--google-grey-100);
-          --button-disabled-text-color: var(--google-grey-600);
-          --button-focus-shadow-color: var(--focus-shadow-color);
+          --button-focus-shadow-color: var(--cros-text-highlight-color);
         }
 
         button {
-          background-color: var(--button-bg);
-          border: 1px solid var(--button-border-color);
+          background-color: var(--cros-bg-color);
+          border: 1px solid var(--cros-button-stroke-color-secondary);
           border-radius: 4px;
-          color: var(--button-text-color);
+          color: var(--cros-button-label-color-secondary);
           cursor: pointer;
-          font-family: var(--font);
+          font-family: var(--cros-body-1-font-family);
           font-weight: 500;
           min-width: 5.14em;
           outline: none;
@@ -54,20 +42,20 @@ export class TerminalButtonElement extends LitElement {
         }
 
         button:focus-visible {
-          box-shadow: 0 0 0 2px var(--button-focus-shadow-color);
+          box-shadow: 0 0 0 2px var(--cros-color-prominent);
         }
 
         button:hover {
-          background-color: var(--button-hover-bg);
+          background-color: var(--cros-button-background-color-secondary-hover);
         }
 
         :host(.action) > button {
-          background-color: var(--button-bg-action);
-          color: var(--button-text-color-action);
+          background-color: var(--cros-button-background-color-primary);
+          color: var(--cros-button-label-color-primary);
         }
 
         :host(.action) > button:hover {
-          background-color: var(--button-hover-bg-action);
+          background-color: rgba(var(--cros-button-background-color-primary-rgb), .9);
         }
 
         :host(.cancel) {
@@ -75,18 +63,17 @@ export class TerminalButtonElement extends LitElement {
         }
 
         :host([disabled]) > button {
-          background-color: var(--button-disabled-bg);
-          border-color: var(--button-disabled-border-color);
-          color: var(--button-disabled-text-color);
+          border-color: var(--cros-button-stroke-color-secondary-disabled);
+          color: var(--cros-button-label-color-secondary-disabled);
           cursor: auto;
           pointer-events: none;
         }
 
         :host(.action[disabled]) > button {
-          background-color: var(--button-disabled-bg-action);
+          background-color: var(--cros-button-background-color-primary-disabled);
           border-color: transparent;
         }
-    `];
+    `;
   }
 
   /** @override */
