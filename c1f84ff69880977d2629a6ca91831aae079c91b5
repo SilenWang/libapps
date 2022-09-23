@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f93df47_7c55cb1f",
+        "filename": "wassh/js/syscall_entry.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-09-23T04:10:07Z",
+      "side": 1,
+      "message": "Nit: \"false if the user\u0027s input should be hidden.\"",
+      "range": {
+        "startLine": 317,
+        "startChar": 31,
+        "endLine": 317,
+        "endChar": 43
+      },
+      "revId": "c1f84ff69880977d2629a6ca91831aae079c91b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
