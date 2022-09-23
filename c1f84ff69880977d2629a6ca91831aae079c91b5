@@ -22,6 +22,30 @@
       },
       "revId": "c1f84ff69880977d2629a6ca91831aae079c91b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "078c2478_b4538e73",
+        "filename": "wassh/js/syscall_entry.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-09-23T09:45:28Z",
+      "side": 1,
+      "message": "hmm, how about \"Whether the user\u0027s input should be displayed.\"  that would align with true\u003dshow, false\u003dhide.",
+      "parentUuid": "2f93df47_7c55cb1f",
+      "range": {
+        "startLine": 317,
+        "startChar": 31,
+        "endLine": 317,
+        "endChar": 43
+      },
+      "revId": "c1f84ff69880977d2629a6ca91831aae079c91b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
