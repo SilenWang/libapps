@@ -104,6 +104,21 @@ export class Plugin {
   }
 
   /**
+   * Write data to the plugin.
+   *
+   * @param {number} fd The file handle to write to.
+   * @param {!ArrayBuffer} data The content to write.
+   */
+  writeTo(fd, data) {
+    const handle = this.plugin_.handler.vfs.fds_.get(fd);
+    if (handle) {
+      handle.write(data);
+    } else {
+      console.error(`Unable to write to plugin fd ${fd}`);
+    }
+  }
+
+  /**
    * Hijack initial TCP connection if relay is requested.
    *
    * @param {string} address The remote server to connect to.
