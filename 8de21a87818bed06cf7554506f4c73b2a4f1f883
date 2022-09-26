@@ -216,6 +216,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82ada148_57fb5196",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-09-26T12:16:42Z",
+      "side": 1,
+      "message": "i don\u0027t think there is a pref one way or the other.  ideally the vim script could handle both flows.  i don\u0027t know if there\u0027s a way to detect the current tmux behavior and change accordingly.",
+      "parentUuid": "b51d8024_87957b20",
+      "revId": "8de21a87818bed06cf7554506f4c73b2a4f1f883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73a2583b_573d8e00",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
