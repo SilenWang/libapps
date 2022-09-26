@@ -89,12 +89,15 @@ function! s:get_OSC52_DCS (str)
 endfunction
 
 " Echo a string to the terminal without munging the escape sequences.
-"
-" This function causes the terminal to flash as a side effect.  It would be
-" better if it didn't, but I can't figure out how.
 function! s:rawecho (str)
-  exec("silent! !echo " . shellescape(a:str))
-  redraw!
+    if filewritable('/dev/fd/2')
+      " This will prevent a flicker from occuring.
+      call writefile([a:str], '/dev/fd/1', 'b')
+    else
+      " This will cause a flicker to occur, but we will use as fallback. 
+      exec("silent! !echo " . shellescape(a:str))
+      redraw!
+    endif
 endfunction
 
 " Lookup table for s:b64encode.
