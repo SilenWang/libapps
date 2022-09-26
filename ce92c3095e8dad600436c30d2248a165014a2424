@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2620fba_f09c8f01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-09-26T12:15:38Z",
+      "side": 1,
+      "message": "it seems you haven\u0027t set up ~/.gitconfig to use your name ...",
+      "revId": "ce92c3095e8dad600436c30d2248a165014a2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
