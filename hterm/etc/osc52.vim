@@ -54,10 +54,10 @@ endfunction
 " This function base64's the entire string and wraps it in a single OSC52 for
 " tmux.
 "
-" This is for `tmux` sessions which filters OSC 52 locally.
+" Tmux supports OSC 52, however using "c" doesn't work. 
 function! s:get_OSC52_tmux (str)
   let b64 = s:b64encode(a:str, 0)
-  let rv = "\ePtmux;\e\e]52;c;" . b64 . "\x07\e\\"
+  let rv = "\e]52;;" . b64 . "\x07"
   return rv
 endfunction
 
