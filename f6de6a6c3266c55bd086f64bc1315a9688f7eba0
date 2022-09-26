@@ -39,6 +39,30 @@
       },
       "revId": "f6de6a6c3266c55bd086f64bc1315a9688f7eba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08e72c1_8278b56f",
+        "filename": "nassh/js/nassh_plugin_wasm.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-09-26T16:13:58Z",
+      "side": 1,
+      "message": "yeah, i had to rework things a little to get around it",
+      "parentUuid": "1dc57d17_04d52a42",
+      "range": {
+        "startLine": 113,
+        "startChar": 40,
+        "endLine": 113,
+        "endChar": 44
+      },
+      "revId": "f6de6a6c3266c55bd086f64bc1315a9688f7eba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
