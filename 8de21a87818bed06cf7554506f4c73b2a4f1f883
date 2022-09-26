@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92846106_6732ef49",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1532972
+      },
+      "writtenOn": "2022-09-26T09:25:34Z",
+      "side": 1,
+      "message": "I see thanks! `set -g allow-passthrough on` does appear to make the original command work so this might not be neceessary.\n\nTmux does appear to support the OSC-52 command without having to prefix it with a tmux specific code, now but I\u0027m not really sure what version that was implemented in.",
+      "parentUuid": "79c7b474_6e93ca1f",
+      "revId": "8de21a87818bed06cf7554506f4c73b2a4f1f883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73a2583b_573d8e00",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
