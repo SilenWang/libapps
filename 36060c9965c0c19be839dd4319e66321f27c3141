@@ -16,6 +16,24 @@
       "message": "is there a reason we can\u0027t use the builtin echo ?\nhttps://renenyffenegger.ch/notes/development/vim/script/vimscript/functions/echo",
       "revId": "36060c9965c0c19be839dd4319e66321f27c3141",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5445fca7_5b4d9a15",
+        "filename": "hterm/etc/osc52.vim",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-09-26T11:06:56Z",
+      "side": 0,
+      "message": "looks like you answered this below.  add a comment explaining why we don\u0027t use that.",
+      "parentUuid": "e9628429_4c455132",
+      "revId": "36060c9965c0c19be839dd4319e66321f27c3141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
