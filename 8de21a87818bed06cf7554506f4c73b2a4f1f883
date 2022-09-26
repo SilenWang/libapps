@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa3e3eb_a1fee7fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1532972
+      },
+      "writtenOn": "2022-09-26T11:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7df96bc_7d2b6149",
+      "revId": "8de21a87818bed06cf7554506f4c73b2a4f1f883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8abe6e9d_63c2ad85",
@@ -179,6 +197,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "94998b57_26f9890f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1532972
+      },
+      "writtenOn": "2022-09-26T11:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73a2583b_573d8e00",
+      "revId": "8de21a87818bed06cf7554506f4c73b2a4f1f883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4010fd59_9d461dcc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -207,6 +243,24 @@
       "writtenOn": "2022-09-26T04:03:22Z",
       "side": 1,
       "message": "this just writes to stderr.  the other one writes to stdout (by execing a shell i guess?).  sounds like this vim logic should write to stdout directly.  is there a builtin echo command ?",
+      "revId": "8de21a87818bed06cf7554506f4c73b2a4f1f883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d495a88_e8800633",
+        "filename": "hterm/etc/osc52.vim",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1532972
+      },
+      "writtenOn": "2022-09-26T11:02:26Z",
+      "side": 1,
+      "message": "Continued here: https://crrev.com/c/3917684/4/hterm/etc/osc52.vim#93",
+      "parentUuid": "8b7dea1f_20676fdb",
       "revId": "8de21a87818bed06cf7554506f4c73b2a4f1f883",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
