@@ -234,6 +234,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31e785fa_683a40eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1532972
+      },
+      "writtenOn": "2022-09-26T12:46:46Z",
+      "side": 1,
+      "message": "I see, I don\u0027t think the current behaviour is a \"bug\", I just missed a line in the FAQ that told me to add a tmux config to allow passthrough.\n\nI\u0027ll just abandon this change, since there isn\u0027t really anything to fix.",
+      "parentUuid": "82ada148_57fb5196",
+      "revId": "8de21a87818bed06cf7554506f4c73b2a4f1f883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73a2583b_573d8e00",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
