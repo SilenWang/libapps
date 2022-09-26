@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "586fa30e_fedaf945",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1532972
+      },
+      "writtenOn": "2022-09-26T09:49:07Z",
+      "side": 1,
+      "message": "I found this changelog for `CHANGES FROM 2.3 TO 2.4, 20 April 2017`\n: https://github.com/tmux/tmux/blob/master/CHANGES#L1344\n\n`* OSC 52 support has been added for programs inside tmux to set a tmux buffer.`\n\nIts possible this is the version. I\u0027ll try and get my hands on an older version of tmux to see if that is true.",
+      "parentUuid": "92846106_6732ef49",
+      "revId": "8de21a87818bed06cf7554506f4c73b2a4f1f883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73a2583b_573d8e00",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
