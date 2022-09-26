@@ -198,6 +198,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b51d8024_87957b20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1532972
+      },
+      "writtenOn": "2022-09-26T11:09:17Z",
+      "side": 1,
+      "message": "I think if setting \"allow-passthrough on\" and skip the tmux buffer is preferrable to having people modify \"set-clipboard on\" and actually modify the tmux buffer, it will probably make sense to abandon my current change.",
+      "parentUuid": "530c18ad_73cce760",
+      "revId": "8de21a87818bed06cf7554506f4c73b2a4f1f883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73a2583b_573d8e00",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
