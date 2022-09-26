@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f02463a_52d36107",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-09-26T04:28:02Z",
+      "side": 1,
+      "message": "This change looks OK to me but closure is confused.",
+      "revId": "f6de6a6c3266c55bd086f64bc1315a9688f7eba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc57d17_04d52a42",
+        "filename": "nassh/js/nassh_plugin_wasm.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2022-09-26T04:28:02Z",
+      "side": 1,
+      "message": "Closure complains about \"Property vfs never defined on this.plugin_.handler\"\n\nhandler has type WasshSyscallHandler.RemoteReceiverWasiPreview1 (which has a vfs property), but trying to cast or otherwise annotate it gets me \"Bad type annotation. Unknown type module$wassh$js$syscall_handler.RemoteReceiverWasiPreview1\" - yet the type is recognized just fine on L72 above.\n\nI\u0027m not sure what\u0027s going on here.",
+      "range": {
+        "startLine": 113,
+        "startChar": 40,
+        "endLine": 113,
+        "endChar": 44
+      },
+      "revId": "f6de6a6c3266c55bd086f64bc1315a9688f7eba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
