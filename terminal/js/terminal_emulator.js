@@ -393,6 +393,18 @@ export class XtermTerminal {
    */
   decorate(elem) {
     this.container_ = elem;
+
+    // Add a handler for middle mouse button paste.
+    elem.addEventListener('auxclick', (e) => {
+      if (e.button !== 1) {
+        return;
+      }
+      // Middle mouse button was clicked.
+      if (navigator.clipboard && navigator.clipboard.readText) {
+        navigator.clipboard.readText().then((text) => this.term.paste(text));
+      }
+    });
+
     (async () => {
       await new Promise((resolve) => this.prefs_.readStorage(resolve));
       // This will trigger all the observers to set the terminal options before
