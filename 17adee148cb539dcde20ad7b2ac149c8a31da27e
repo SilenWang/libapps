@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d14efa4_dce5bf94",
+        "filename": "terminal/js/terminal_emulator.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-09-28T03:40:16Z",
+      "side": 1,
+      "message": "I think we need to handle mouse mode like hterm does --- 1) when mouse mode is enabled in the terminal, we should not do the pasting, but instead send the mouse escape sequence code (xterm.js should already be sending the code); 2) when mouse mode is disabled, we should prevent xterm.js from getting the mouse event and do the pasting.\n \nI believe we have discussed how to achieve these last week, but feel free to ping me and chat if needed. Also, for testing, you can do something like this:\n \n```\necho -e \u0027\\003[?1002h\u0027  # enable \"Cell Motion Mouse Tracking\"\ncat -v # then click the mouse button to observe the escape code\necho -e \u0027\\003[?1002l\u0027  # disable mouse mode\n```\n \nyou can also use vim (enable/disable mouse mode with `set mouse\u003d...`)",
+      "range": {
+        "startLine": 396,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 0
+      },
+      "revId": "17adee148cb539dcde20ad7b2ac149c8a31da27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
