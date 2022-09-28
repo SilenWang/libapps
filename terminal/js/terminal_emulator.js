@@ -392,7 +392,27 @@ export class XtermTerminal {
    * @override
    */
   decorate(elem) {
+    // Block right-click context menu from popping up.
+    elem.oncontextmenu = () => false;
     this.container_ = elem;
+
+    // Add a handler for pasting with the mouse.
+    elem.addEventListener('mousedown', (e) => {
+      if (this.term.modes.mouseTrackingMode !== 'none') {
+        // xterm.js is in mouse mode and will handle the event.
+        return;
+      }
+      const MIDDLE = 1;
+      const RIGHT = 2;
+      if (e.button === MIDDLE || (e.button === RIGHT &&
+              this.prefs_.getBoolean('mouse-right-click-paste'))) {
+        // Paste.
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          navigator.clipboard.readText().then((text) => this.term.paste(text));
+        }
+      }
+    });
+
     (async () => {
       await new Promise((resolve) => this.prefs_.readStorage(resolve));
       // This will trigger all the observers to set the terminal options before
