@@ -14,11 +14,13 @@ describe('terminal_settings_fonts_tests.js', () => {
   beforeEach(async function() {
     window.preferenceManager =
       new lib.PreferenceManager(new lib.Storage.Memory());
-    window.preferenceManager.definePreference('font-family',
-        DEFAULT_FONT_FAMILY);
+    window.preferenceManager.definePreference(
+      'font-family', DEFAULT_FONT_FAMILY);
+    window.preferenceManager.definePreference(
+      'terminal-emulator', 'xterm.js');
 
     this.fontInfo = new Map();
-    for (const font of SUPPORTED_FONT_FAMILIES.keys()) {
+    for (const font of SUPPORTED_FONT_FAMILIES) {
       let resolve, reject;
       const promise = new Promise((resolve2, reject2) => {
         resolve = resolve2;
