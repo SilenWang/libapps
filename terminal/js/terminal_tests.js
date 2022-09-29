@@ -49,7 +49,9 @@ beforeEach(function() {
   document.body.appendChild(div);
   mockTerminalPrivateController = MockTerminalPrivate.start();
   mockTerminalPrivate = mockTerminalPrivateController.instance;
-  mockTerminalPrivate.prefs['crostini.terminal_settings'] = {};
+  mockTerminalPrivate.prefs['crostini.terminal_settings'] = {
+    '/hterm/profiles/default/terminal-emulator': 'hterm',
+  };
   mockTerminalPrivate.prefs['settings.accessibility'] = false;
 
   window.localStorage.clear();
@@ -79,6 +81,8 @@ it('opens-process-in-init', async function() {
 });
 
 [true, false].map((value) => it(`set-a11y-in-init-to-${value}`, async () => {
+  mockTerminalPrivate.prefs['/hterm/profiles/default/terminal-emulator'] =
+    'hterm';
   mockTerminalPrivate.prefs['settings.accessibility'] = value;
   const term = await terminal.init(div, newFakeLaunchInfo());
   await waitForPrefLoaded('settings.accessibility');
