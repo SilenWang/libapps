@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b1b5249_d49b96e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521607
+      },
+      "writtenOn": "2022-09-29T17:38:01Z",
+      "side": 1,
+      "message": "Hello,\n\nThe Cloudtop service is migrating to a different platform, I\u0027m updating the endpoints so we can keep collecting metrics (dashboard: http://shortn/_zgrG0SILvQ).\n\nAny idea when this would be released?\n\nThanks :)",
+      "revId": "113351eae595872eb91e023235a4cd5527767e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
