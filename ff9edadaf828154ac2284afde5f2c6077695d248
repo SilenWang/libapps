@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faef21f2_e70475f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-09-29T02:01:59Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "ff9edadaf828154ac2284afde5f2c6077695d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12d2cc96_821e3aa2",
+        "filename": "terminal/js/terminal_emulator.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-09-29T02:01:59Z",
+      "side": 1,
+      "message": "I think it is better to do `elem.addEventListener(\u0027contextmenu\u0027, (e) \u003d\u003e e.preventDefault())`.",
+      "range": {
+        "startLine": 396,
+        "startChar": 0,
+        "endLine": 396,
+        "endChar": 37
+      },
+      "revId": "ff9edadaf828154ac2284afde5f2c6077695d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e1dbe29_887a6f3b",
+        "filename": "terminal/js/terminal_emulator.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-09-29T02:01:59Z",
+      "side": 1,
+      "message": "Move all the new code just above the line `this.onTerminalReady()` below. I want to keep all/most of the code inside the anonymous function.",
+      "range": {
+        "startLine": 399,
+        "startChar": 4,
+        "endLine": 400,
+        "endChar": 9
+      },
+      "revId": "ff9edadaf828154ac2284afde5f2c6077695d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c518bf5_1b00d84c",
+        "filename": "terminal/js/terminal_emulator.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-09-29T02:01:59Z",
+      "side": 1,
+      "message": "can we just make this whole function async and do await here? We generally prefer async than callback.",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 411,
+        "endChar": 79
+      },
+      "revId": "ff9edadaf828154ac2284afde5f2c6077695d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
