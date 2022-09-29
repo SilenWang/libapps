@@ -8,8 +8,8 @@
  * @suppress {moduleLoad}
  */
 import {html, LitElement} from './lit.js';
-import {SUPPORTED_FONT_FAMILIES, fontFamilyToCSS, fontManager}
-    from './terminal_common.js';
+import {SUPPORTED_FONT_FAMILIES, fontFamilyToCSS, fontManager,
+  getSupportedFontFamilies} from './terminal_common.js';
 import './terminal_dropdown.js';
 
 export class TerminalSettingsFonts extends LitElement {
@@ -28,6 +28,8 @@ export class TerminalSettingsFonts extends LitElement {
     this.loadedFonts_ = [];
     // Tests might overwrite this.
     this.fontManager_ = fontManager;
+    window.preferenceManager.addObserver(
+      'terminal-emulator', () => this.requestUpdate());
   }
 
   /** @override */
@@ -35,7 +37,7 @@ export class TerminalSettingsFonts extends LitElement {
     super.connectedCallback();
 
     if (this.loadedFonts_.length === 0) {
-      for (const font of SUPPORTED_FONT_FAMILIES.keys()) {
+      for (const font of SUPPORTED_FONT_FAMILIES) {
         this.fontManager_.loadFont(font).then(() => {
           this.loadedFonts_.push(font);
           this.requestUpdate();
@@ -46,9 +48,10 @@ export class TerminalSettingsFonts extends LitElement {
 
   /** @override */
   render() {
-    const options = Array.from(SUPPORTED_FONT_FAMILIES.keys()).map(
+    const fonts = getSupportedFontFamilies(window.preferenceManager);
+    const options = fonts.map(
         (font) => ({
-          value: fontFamilyToCSS(font),
+          value: fontFamilyToCSS(window.preferenceManager, font),
           label: font,
           style: `font-family: ${font}`,
           disabled: !this.loadedFonts_.includes(font),
