@@ -34,6 +34,24 @@
       "parentUuid": "7b1b5249_d49b96e3",
       "revId": "113351eae595872eb91e023235a4cd5527767e4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "133a3e8d_10a00b68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-09-29T17:40:01Z",
+      "side": 1,
+      "message": "\u003e Any idea when this would be released?\n\nthe dev version will be within 24hrs\n\nmost likely there won\u0027t be a stable version until after thanksgiving",
+      "parentUuid": "d4d01990_05cccd6a",
+      "revId": "113351eae595872eb91e023235a4cd5527767e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
