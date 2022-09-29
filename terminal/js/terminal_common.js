@@ -10,18 +10,39 @@ import {migrateFilesystemFromDomToIndexeddb} from './nassh_fs.js';
 
 // The value of an entry is true if it is a web font from fonts.google.com,
 // otherwise it is a local font. Note that the UI shows the fonts in the same
-// order as the entries'.
+// order as the entries'.  When using xterm.js we can use the full set of fonts
+// since xterm.js will provide powerline glyphs, otherwise we use the minimal.
 //
 // @type {!Map<string, boolean>}
-export const SUPPORTED_FONT_FAMILIES = new Map([
-  // The first font is the default font. It must be a local font.
+const SUPPORTED_FONT_FAMILIES_MINIMAL = new Map([
   ['Noto Sans Mono', false],
   ['Cousine', false],
   ['Roboto Mono', true],
   ['Inconsolata', true],
   ['Source Code Pro', true],
 ]);
-export const DEFAULT_FONT_FAMILY = SUPPORTED_FONT_FAMILIES.keys().next().value;
+// @type {!Map<string, boolean>}
+const SUPPORTED_FONT_FAMILIES = new Map([
+  ['Anonymous Pro', true],
+  ['Courier Prime', true],
+  ['Cousine', false],
+  ['Cutive Mono', true],
+  ['Fira Code', true],
+  ['Fira Mono', true],
+  ['IBM Plex Mono', true],
+  ['Inconsolata', true],
+  ['JetBrains Mono', true],
+  ['Nanum Gothic Coding', true],
+  ['Noto Sans Mono', false],
+  ['PT Mono', true],
+  ['Roboto Mono', true],
+  ['Share Tech Mono', true],
+  ['Source Code Pro', true],
+  ['Space Mono', true],
+  ['Ubuntu Mono', true],
+]);
+// 'Noto Sans Mono' is the default local font.
+export const DEFAULT_FONT_FAMILY = 'Noto Sans Mono';
 export const SUPPORTED_FONT_SIZES = [10, 11, 12, 13, 14, 16, 18, 20];
 export const SUPPORTED_LINE_HEIGHT_PADDINGS = [-2, -1.5, -1, -0.5, 0, 0.5, 1,
   1.5, 2, 3, 4, 5];
@@ -79,17 +100,38 @@ export const TMUX_PARAM_NAME = 'tmux';
 export const ORIGINAL_URL = new URL(document.location.href);
 
 /**
+ * Returns whether we are using xterm.js for emulator.
+ *
+ * @return {boolean}
+ */
+export function isXtermJs() {
+  return !!getOSInfo().alternative_emulator &&
+    window.preferenceManager?.get('terminal-emulator') === 'xterm.js';
+}
+
+/**
+ * Return supported fonts.
+ *
+ * @return {!Map<string, boolean>}
+ */
+export function getSupportedFontFamilies() {
+  if (isXtermJs()) {
+    return SUPPORTED_FONT_FAMILIES;
+  }
+  return SUPPORTED_FONT_FAMILIES_MINIMAL;
+}
+
+/**
  * Convert a font family to a CSS string.
  *
  * @param {string} fontFamily one of the font in SUPPORTED_FONT_FAMILIES.
  * @return {string}
  */
 export function fontFamilyToCSS(fontFamily) {
-  if (fontFamily === DEFAULT_FONT_FAMILY) {
-    return `'${fontFamily}', 'Powerline For ${fontFamily}'`;
-  }
-  return `'${fontFamily}', 'Powerline For ${fontFamily}', ` +
-      `'${DEFAULT_FONT_FAMILY}'`;
+  const powerline = isXtermJs() ? '' : `, 'Powerline For ${fontFamily}'`;
+  const fallback =
+      fontFamily === DEFAULT_FONT_FAMILY ? '' : `, '${DEFAULT_FONT_FAMILY}'`;
+  return `'${fontFamily}'${powerline}${fallback}`;
 }
 
 /**
@@ -118,6 +160,12 @@ export function normalizeCSSFontFamily(cssFontFamily) {
  * @param {!lib.PreferenceManager} prefs The preference manager.
  */
 export function definePrefs(prefs) {
+  // Add new prefs.
+  prefs.definePreference('theme', DEFAULT_THEME);
+  prefs.definePreference('theme-variations', {});
+  prefs.definePreference('terminal-emulator',
+      TERMINAL_EMULATORS.keys().next().value);
+
   // Set terminal default overrides from hterm.
   prefs.definePreference('audible-bell-sound', '');
   prefs.definePreference('background-color', DEFAULT_BACKGROUND_COLOR);
@@ -131,12 +179,6 @@ export function definePrefs(prefs) {
   prefs.definePreference('pass-ctrl-number', false);
   prefs.definePreference('pass-ctrl-tab', true);
   prefs.definePreference('screen-padding-size', DEFAULT_SCREEN_PADDING_SIZE);
-
-  // Add new prefs.
-  prefs.definePreference('theme', DEFAULT_THEME);
-  prefs.definePreference('theme-variations', {});
-  prefs.definePreference('terminal-emulator',
-      TERMINAL_EMULATORS.keys().next().value);
 }
 
 /**
@@ -319,6 +361,7 @@ async function prefetchOSInfo() {
   } else {
     // Set it to something approriate for the testing environment.
     OS_INFO = {
+      alternative_emulator: true,
       multi_profile: true,
     };
   }
