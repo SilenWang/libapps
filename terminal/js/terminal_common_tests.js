@@ -6,40 +6,51 @@
  * @fileoverview unit tests for terminal_common.js
  */
 
-import {DEFAULT_BACKGROUND_COLOR, SUPPORTED_FONT_FAMILIES, delayedScheduler,
-  definePrefs, fontFamilyToCSS, normalizeCSSFontFamily, normalizePrefsInPlace,
-  sleep} from './terminal_common.js';
-
-const FONT_FAMILIES = Array.from(SUPPORTED_FONT_FAMILIES.keys());
+import {DEFAULT_BACKGROUND_COLOR, SUPPORTED_FONT_FAMILIES,
+  SUPPORTED_FONT_FAMILIES_MINIMAL, delayedScheduler, definePrefs,
+  fontFamilyToCSS, getSupportedFontFamilies, normalizeCSSFontFamily,
+  normalizePrefsInPlace, sleep} from './terminal_common.js';
 
 describe('terminal_common_tests.js', () => {
   beforeEach(function() {
-    this.preferenceManager = new lib.PreferenceManager(
+    window.preferenceManager = new lib.PreferenceManager(
         new lib.Storage.Memory());
-    this.preferenceManager.definePreference('font-family', 'invalid');
+    window.preferenceManager.definePreference('font-family', 'invalid');
+    window.preferenceManager.definePreference('terminal-emulator', 'xterm.js');
+  });
+
+  it('getSupportedFontFamilies', function() {
+    window.preferenceManager.set('terminal-emulator', 'xterm.js');
+    assert.equal(getSupportedFontFamilies(), SUPPORTED_FONT_FAMILIES);
+    window.preferenceManager.set('terminal-emulator', 'hterm');
+    assert.equal(getSupportedFontFamilies(), SUPPORTED_FONT_FAMILIES_MINIMAL);
   });
 
   it('fontFamilyToCSS', function() {
-    assert.equal(fontFamilyToCSS(FONT_FAMILIES[0]),
+    window.preferenceManager.set('terminal-emulator', 'xterm.js');
+    assert.equal(fontFamilyToCSS('Noto Sans Mono'), `'Noto Sans Mono'`);
+    assert.equal(fontFamilyToCSS('Cousine'), `'Cousine', 'Noto Sans Mono'`);
+
+    window.preferenceManager.set('terminal-emulator', 'hterm');
+    assert.equal(fontFamilyToCSS('Noto Sans Mono'),
         `'Noto Sans Mono', 'Powerline For Noto Sans Mono'`);
-    assert.equal(fontFamilyToCSS(FONT_FAMILIES[1]),
+    assert.equal(fontFamilyToCSS('Cousine'),
         `'Cousine', 'Powerline For Cousine', 'Noto Sans Mono'`);
   });
 
   it('normalizeCSSFontFamily', function() {
-    assert.equal(normalizeCSSFontFamily('invalid'), FONT_FAMILIES[0]);
-    assert.equal(normalizeCSSFontFamily(FONT_FAMILIES[1]), FONT_FAMILIES[1]);
+    assert.equal(normalizeCSSFontFamily('invalid'), 'Noto Sans Mono');
+    assert.equal(normalizeCSSFontFamily(`'Cousine'`), 'Cousine');
     assert.equal(normalizeCSSFontFamily(
-        `invalid, ${FONT_FAMILIES[1]}, ${FONT_FAMILIES[0]}`),
-        FONT_FAMILIES[1]);
+        `invalid, 'Roboto Mono', 'Cousine'`), 'Roboto Mono');
   });
 
   it('normalizePrefsInPlace', function() {
     const assertNormalizationResult = (pref, before, after) => {
-      definePrefs(this.preferenceManager);
-      this.preferenceManager.set(pref, before);
-      normalizePrefsInPlace(this.preferenceManager);
-      assert.equal(this.preferenceManager.get(pref), after);
+      definePrefs(window.preferenceManager);
+      window.preferenceManager.set(pref, before);
+      normalizePrefsInPlace(window.preferenceManager);
+      assert.equal(window.preferenceManager.get(pref), after);
     };
 
     assertNormalizationResult(
