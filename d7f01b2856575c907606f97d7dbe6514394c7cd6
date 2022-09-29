@@ -22,6 +22,30 @@
       },
       "revId": "d7f01b2856575c907606f97d7dbe6514394c7cd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85402722_a254d9c5",
+        "filename": "wassh/js/vfs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-09-29T04:48:47Z",
+      "side": 1,
+      "message": "tableist",
+      "parentUuid": "42781e34_e7d5c8c9",
+      "range": {
+        "startLine": 612,
+        "startChar": 54,
+        "endLine": 612,
+        "endChar": 58
+      },
+      "revId": "d7f01b2856575c907606f97d7dbe6514394c7cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
