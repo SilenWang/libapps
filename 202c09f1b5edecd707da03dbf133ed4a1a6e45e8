@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8726dfe_41e80f61",
+        "filename": "terminal/js/terminal_settings_fonts.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-09-30T03:45:57Z",
+      "side": 1,
+      "message": "I am not sure why you change this from patch 3.",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 48
+      },
+      "revId": "202c09f1b5edecd707da03dbf133ed4a1a6e45e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
