@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8cf8de53_80a5245d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-09-30T07:33:08Z",
+      "side": 1,
+      "message": "ugh, forgot that Chrome externs are not automatically synced.  sent a cl/ to the closure folks to update.  i don\u0027t think i can override it locally in the meantime.",
+      "revId": "db6378450b59c885a232e68ca695a6c3a8de71b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b6c176be_3160ae92",
         "filename": "wassh/js/sockets.js",
         "patchSetId": 1
