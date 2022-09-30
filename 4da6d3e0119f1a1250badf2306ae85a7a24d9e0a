@@ -39,6 +39,30 @@
       },
       "revId": "4da6d3e0119f1a1250badf2306ae85a7a24d9e0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6c06317_4f64b0e0",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-09-30T02:24:53Z",
+      "side": 1,
+      "message": "I agree globals are not great.\n\nBut terminal and settings both set preferenceManager on window, so it is ok to rely on it.\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/terminal/js/terminal_main.js;l\u003d36;drc\u003d598e801d0f6fad4b99e5e2cd8e3d03cf27e1f87e\n\nI originally had |prefs| as a param, but it just messes up code, and forces terminal_settings_fonts.js to pull |window.preferenceManager| out of thin air.  At least if I just put it here, we will delete this function soon, and no other places have to refer to globals.",
+      "parentUuid": "d807db63_f92b7d2d",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 121,
+        "endChar": 29
+      },
+      "revId": "4da6d3e0119f1a1250badf2306ae85a7a24d9e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
