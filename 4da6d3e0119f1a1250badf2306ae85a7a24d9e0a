@@ -16,6 +16,29 @@
       "message": "This is a lot of fonts.  I wonder if it is too many?",
       "revId": "4da6d3e0119f1a1250badf2306ae85a7a24d9e0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d807db63_f92b7d2d",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-09-30T01:27:58Z",
+      "side": 1,
+      "message": "Take the preference manager from a parameter? Two reasons:\n\n- terminal_common.js is suppose\tto be used by both the terminal and the settings page. This won\u0027t work for the terminal page since we don\u0027t have that global variables.\n- we should prefer using less global variables if possible\n\nAfter this change, you should also change the `window.preferenceManager` back to `this.preferenceManager` in `terminal_common_tests.js`.",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 121,
+        "endChar": 29
+      },
+      "revId": "4da6d3e0119f1a1250badf2306ae85a7a24d9e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

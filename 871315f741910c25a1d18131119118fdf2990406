@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48eeb4bc_c3e84813",
+        "filename": "terminal/js/terminal_common_tests.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-09-30T01:27:58Z",
+      "side": 1,
+      "message": "This will fail in your new patch, right? And why not just `assert.equal(fonts, SUPPORTED_FONT_FAMILY{,_MINIMUM})`",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 35
+      },
+      "revId": "871315f741910c25a1d18131119118fdf2990406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ec51ba9_49d05a91",
+        "filename": "terminal/js/terminal_common_tests.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-09-30T01:27:58Z",
+      "side": 1,
+      "message": "This seems fragile. It might be better to just hard code the name instead",
+      "range": {
+        "startLine": 25,
+        "startChar": 33,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "871315f741910c25a1d18131119118fdf2990406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
