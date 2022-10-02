@@ -36,7 +36,7 @@ class SymlinkNasshFiles:
     def __enter__(self):
         paths = {
             p
-            for p in (NASSH_DIR / "js").glob("nas*.js")
+            for p in (NASSH_DIR / "js").glob("*.js")
             if "test" not in p.name
         }
         # Manually adding them since they might not exist until mkdeps() is run.
