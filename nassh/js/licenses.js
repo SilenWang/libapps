@@ -10,7 +10,7 @@ import {setupForWebApp} from './nassh.js';
  */
 window.addEventListener('DOMContentLoaded', (event) => {
   setupForWebApp();
-  lib.init().then(() => {
+  hterm.initPromise.then(() => {
     hterm.messageManager.processI18nAttributes(document);
   });
 

@@ -14,10 +14,8 @@ import {
  * so we do it like this instead.
  */
 window.addEventListener('DOMContentLoaded', (event) => {
-  lib.init().then(() => {
-    // Save a handle for debugging.
-    window.popup_ = new popup();
-  });
+  // Save a handle for debugging.
+  window.popup_ = new popup();
 });
 
 /**

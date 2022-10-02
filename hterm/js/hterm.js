@@ -95,8 +95,6 @@ hterm.init_ = async function() {
  */
 hterm.initPromise = hterm.init_();
 
-lib.registerInit('hterm', () => hterm.initPromise);
-
 /**
  * Sanitizes the given HTML source into a TrustedHTML, or a string if the
  * Trusted Types API is not available.

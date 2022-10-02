@@ -161,5 +161,5 @@ window.addEventListener('DOMContentLoaded', async (event) => {
 
   disableTabDiscarding();
   setupForWebApp();
-  lib.init(console.log.bind(console)).then(execNaSSH);
+  execNaSSH();
 });

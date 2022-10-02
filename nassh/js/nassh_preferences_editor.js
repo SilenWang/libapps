@@ -112,7 +112,7 @@ window.addEventListener('DOMContentLoaded', (event) => {
     }
   }
 
-  lib.init().then(setupPreferences);
+  setupPreferences();
 });
 
 /**

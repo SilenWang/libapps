@@ -95,10 +95,8 @@ ConnectDialog.onWindowMessage = function(e) {
   window.removeEventListener('message', ConnectDialog.onWindowMessage);
 
   setupForWebApp();
-  lib.init().then(() => {
-    window.dialog_ = new ConnectDialog(e.data.argv[0].messagePort);
-    loadWebFonts(document);
-  });
+  window.dialog_ = new ConnectDialog(e.data.argv[0].messagePort);
+  loadWebFonts(document);
 };
 
 // Register the message listener.
