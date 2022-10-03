@@ -6,6 +6,8 @@
  * @fileoverview Initializes global state used in terminal.
  */
 
+import {hterm} from './deps_local.concat.js';
+
 import {terminal} from './terminal.js';
 import {definePrefs, init, watchColors} from './terminal_common.js';
 import './terminal_home_app.js';

@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import {hterm} from './deps_local.concat.js';
+
 import {DEFAULT_VM_NAME, DEFAULT_CONTAINER_NAME, ORIGINAL_URL,
     SETTINGS_PROFILE_PARAM_NAME, TMUX_PARAM_NAME} from './terminal_common.js';
 
