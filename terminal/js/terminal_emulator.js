@@ -440,7 +440,7 @@ let xtermTerminalStringsLoaded = false;
 export class XtermTerminal {
   /**
    * @param {{
-   *   storage: !lib.Storage,
+   *   storage: !libdot.Storage,
    *   profileId: string,
    *   testParams: (!XtermTerminalTestParams|undefined),
    * }} args
@@ -1736,7 +1736,7 @@ class HtermTerminal extends hterm.Terminal {
  * preference value.
  *
  * @param {{
- *   storage: !lib.Storage,
+ *   storage: !libdot.Storage,
  *   profileId: string,
  * }} args
  * @return {!Promise<!hterm.Terminal>}

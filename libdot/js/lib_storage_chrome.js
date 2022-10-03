@@ -9,7 +9,7 @@
  * with other lib.Storage.* implementations.
  *
  * @param {!StorageArea} storage The backing storage.
- * @implements {lib.Storage}
+ * @implements {libdot.Storage}
  * @constructor
  */
 lib.Storage.Chrome = function(storage) {

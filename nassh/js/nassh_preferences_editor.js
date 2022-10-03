@@ -120,7 +120,7 @@ globalThis.addEventListener('DOMContentLoaded', async (event) => {
 /**
  * Class for editing hterm profiles.
  *
- * @param {!lib.Storage} storage Where to store preferences.
+ * @param {!libdot.Storage} storage Where to store preferences.
  * @param {string=} profileId Profile name to read settings from.
  * @constructor
  */

@@ -9,7 +9,7 @@
  * other lib.Storage.* implementations.
  *
  * @constructor
- * @implements {lib.Storage}
+ * @implements {libdot.Storage}
  */
 lib.Storage.Memory = function() {
   this.observers_ = [];

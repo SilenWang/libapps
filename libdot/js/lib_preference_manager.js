@@ -15,7 +15,7 @@
  * may be a chrome api to store sync-able name/value pairs, and we'd want
  * that.
  *
- * @param {!lib.Storage} storage The storage object to use as a backing
+ * @param {!libdot.Storage} storage The storage object to use as a backing
  *     store.
  * @param {string=} prefix The optional prefix to be used for all preference
  *     names.  The '/' character should be used to separate levels of hierarchy,

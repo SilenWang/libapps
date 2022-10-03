@@ -23,7 +23,7 @@
  *
  * @param {{
  *   profileId: (?string|undefined),
- *   storage: (!lib.Storage|undefined),
+ *   storage: (!libdot.Storage|undefined),
  * }=} options Various settings to control behavior.
  *     profileId: The preference profile name.  Defaults to "default".
  *     storage: The backing storage for preferences.  Defaults to local.

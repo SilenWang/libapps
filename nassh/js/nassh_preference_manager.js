@@ -9,7 +9,7 @@ import {lib} from './deps_local.concat.js';
  *
  * This is currently just an ordered list of known connection profiles.
  *
- * @param {!lib.Storage} storage
+ * @param {!libdot.Storage} storage
  * @constructor
  * @extends {lib.PreferenceManager}
  */
@@ -132,7 +132,7 @@ ProfilePreferenceManager.constructor = ProfilePreferenceManager;
  * Most code should use PreferenceManager instead which syncs user
  * settings between systems.
  *
- * @param {!lib.Storage=} storage
+ * @param {!libdot.Storage=} storage
  * @constructor
  * @extends {lib.PreferenceManager}
  */

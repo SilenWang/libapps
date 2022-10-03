@@ -375,7 +375,7 @@ export function getManifest() {
  * Returns a Storage instance that syncs between devices, falling back
  * to local storage if no sync storage API is available.
  *
- * @return {!lib.Storage}
+ * @return {!libdot.Storage}
  */
 export function getSyncStorage() {
   if (isCrOSSystemApp()) {

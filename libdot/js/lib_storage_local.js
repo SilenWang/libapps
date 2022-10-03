@@ -9,7 +9,7 @@
  * interchangeable with other lib.Storage.* implementations.
  *
  * @param {!Storage=} storage The backing storage.
- * @implements {lib.Storage}
+ * @implements {libdot.Storage}
  * @constructor
  */
 lib.Storage.Local = function(storage = undefined) {

@@ -13,7 +13,7 @@ import {
  * The singleton app instance for the nassh packaged app, created by the
  * background page.
  *
- * @param {!lib.Storage} storage Storage for sync settings.
+ * @param {!libdot.Storage} storage Storage for sync settings.
  * @constructor
  */
 export function App(storage) {

@@ -9,7 +9,7 @@
  *
  * This is currently just an ordered list of known connection profiles.
  *
- * @param {!lib.Storage} storage Where to store preferences.
+ * @param {!libdot.Storage} storage Where to store preferences.
  * @param {string=} profileId Uses 'default' if not specified.
  * @extends {lib.PreferenceManager}
  * @constructor
@@ -32,7 +32,7 @@ hterm.PreferenceManager.prefix_ = '/hterm/profiles/';
 /**
  * List all the defined profiles.
  *
- * @param {!lib.Storage} storage Where to look for profiles.
+ * @param {!libdot.Storage} storage Where to look for profiles.
  * @param {function(!Array<string>)} callback Called with the list of profiles.
  */
 hterm.PreferenceManager.listProfiles = function(storage, callback) {

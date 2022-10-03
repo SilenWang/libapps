@@ -15,7 +15,7 @@
  *  onPrefChanged: !ChromeEvent,
  * }=} storage
  * @constructor
- * @implements {lib.Storage}
+ * @implements {libdot.Storage}
  */
 lib.Storage.TerminalPrivate = function(
     prefPath = 'crostini.terminal_settings',
