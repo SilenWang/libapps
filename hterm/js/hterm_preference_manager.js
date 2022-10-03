@@ -11,7 +11,7 @@
  *
  * @param {!libdot.Storage} storage Where to store preferences.
  * @param {string=} profileId Uses 'default' if not specified.
- * @extends {lib.PreferenceManager}
+ * @extends {libdot.PreferenceManager}
  * @constructor
  */
 hterm.PreferenceManager = function(

@@ -11,7 +11,7 @@ import {lib} from './deps_local.concat.js';
  *
  * @param {!libdot.Storage} storage
  * @constructor
- * @extends {lib.PreferenceManager}
+ * @extends {libdot.PreferenceManager}
  */
 export function PreferenceManager(storage) {
   lib.PreferenceManager.call(this, storage, '/nassh/');
@@ -58,10 +58,10 @@ PreferenceManager.prototype.getProfile = function(id) {
 /**
  * lib.PreferenceManager subclass managing per-connection preferences.
  *
- * @param {!lib.PreferenceManager} parent
+ * @param {!libdot.PreferenceManager} parent
  * @param {string} id
  * @constructor
- * @extends {lib.PreferenceManager}
+ * @extends {libdot.PreferenceManager}
  */
 export function ProfilePreferenceManager(parent, id) {
   lib.PreferenceManager.call(this, parent.storage,
@@ -134,7 +134,7 @@ ProfilePreferenceManager.constructor = ProfilePreferenceManager;
  *
  * @param {!libdot.Storage=} storage
  * @constructor
- * @extends {lib.PreferenceManager}
+ * @extends {libdot.PreferenceManager}
  */
 export function LocalPreferenceManager(storage = undefined) {
   if (!storage) {
@@ -225,10 +225,10 @@ LocalPreferenceManager.prototype.getProfile = function(id) {
 /**
  * lib.PreferenceManager subclass managing per-connection preferences.
  *
- * @param {!lib.PreferenceManager} parent
+ * @param {!libdot.PreferenceManager} parent
  * @param {string} id
  * @constructor
- * @extends {lib.PreferenceManager}
+ * @extends {libdot.PreferenceManager}
  */
 export function ProfileLocalPreferenceManager(parent, id) {
   lib.PreferenceManager.call(this, parent.storage, `/nassh/profiles/${id}`);

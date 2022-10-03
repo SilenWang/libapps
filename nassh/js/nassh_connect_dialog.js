@@ -139,7 +139,7 @@ ConnectDialog.prototype.onPreferencesReady_ = function() {
  *
  * @this {ConnectDialog}
  * @param {string} id
- * @param {?lib.PreferenceManager} prefs
+ * @param {?libdot.PreferenceManager} prefs
  * @param {string=} textContent
  * @constructor
  */

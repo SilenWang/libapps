@@ -48,10 +48,6 @@ export function MessageManager(languages, useCrlf = false) {
 
   this.useCrlf = useCrlf;
 
-  /**
-   * @private {!Object<string, string>}
-   * @const
-   */
   this.messages_ = {};
 }
 

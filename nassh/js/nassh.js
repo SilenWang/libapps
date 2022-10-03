@@ -56,7 +56,7 @@ export function setupForWebApp() {
  * Add a listener to 'background-color' pref and set it on the outer body.
  * to update tab and frame colors.
  *
- * @param {!lib.PreferenceManager} prefs The preference manager.
+ * @param {!libdot.PreferenceManager} prefs The preference manager.
  */
 export function watchBackgroundColor(prefs) {
   document.body.style.backgroundColor = prefs.getString('background-color');
