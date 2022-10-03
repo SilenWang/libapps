@@ -22,6 +22,30 @@
       },
       "revId": "360b804043a384abebb6da5a4b4b5b5692b76e37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ede504_fd19b676",
+        "filename": "nassh/js/crosh.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-03T06:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3be4125c_d0dbc4f2",
+      "range": {
+        "startLine": 252,
+        "startChar": 23,
+        "endLine": 252,
+        "endChar": 25
+      },
+      "revId": "360b804043a384abebb6da5a4b4b5b5692b76e37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
