@@ -21,6 +21,7 @@
  *     '\r\n'.  This fixes the translation process which discards '\r'
  *     characters.
  * @constructor
+ * @implements {libdot.MessageManager}
  */
 lib.MessageManager = function(languages, useCrlf = false) {
   /**
@@ -54,24 +55,7 @@ lib.MessageManager = function(languages, useCrlf = false) {
   this.messages_ = {};
 };
 
-/**
- * @typedef {!Object<string, {
- *     message: string,
- *     description: (string|undefined),
- *     placeholders: ({content: string, example: string}|undefined),
- * }>}
- */
-lib.MessageManager.Messages;
-
-/**
- * Add message definitions to the message manager.
- *
- * This takes an object of the same format of a Chrome messages.json file.  See
- * <https://developer.chrome.com/extensions/i18n-messages>.
- *
- * @param {!lib.MessageManager.Messages} defs The message to add to the
- *     database.
- */
+/** @override */
 lib.MessageManager.prototype.addMessages = function(defs) {
   for (const key in defs) {
     const def = defs[key];
@@ -90,13 +74,7 @@ lib.MessageManager.prototype.addMessages = function(defs) {
   }
 };
 
-/**
- * Load language message bundles.  Loads in reverse order so that higher
- * priority languages overwrite lower priority.
- *
- * @param {string} pattern A url pattern containing a "$1" where the locale
- *     name should go.
- */
+/** @override */
 lib.MessageManager.prototype.findAndLoadMessages = async function(pattern) {
   if (lib.i18n.browserSupported()) {
     return;
@@ -115,18 +93,13 @@ lib.MessageManager.prototype.findAndLoadMessages = async function(pattern) {
   }
 };
 
-/**
- * Load messages from a messages.json file.
- *
- * @param {string} url The URL to load the messages from.
- * @return {!Promise<void>}
- */
+/** @override */
 lib.MessageManager.prototype.loadMessages = function(url) {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.onload = () => {
       try {
-        this.addMessages(/** @type {!lib.MessageManager.Messages} */ (
+        this.addMessages(/** @type {!libdot.MessageManager.Messages} */ (
             JSON.parse(xhr.responseText)));
         resolve();
       } catch (e) {
@@ -141,15 +114,7 @@ lib.MessageManager.prototype.loadMessages = function(url) {
   });
 };
 
-/**
- * Get a message by name, optionally replacing arguments too.
- *
- * @param {string} msgname String containing the name of the message to get.
- * @param {!Array<string>=} args Optional array containing the argument values.
- * @param {string=} fallback Optional value to return if the msgname is not
- *     found.  Returns the message name by default.
- * @return {string} The formatted translation.
- */
+/** @override */
 lib.MessageManager.prototype.get = function(msgname, args, fallback) {
   // First try the integrated browser getMessage.  We prefer that over any
   // registered messages as only the browser supports translations.
@@ -171,14 +136,7 @@ lib.MessageManager.prototype.get = function(msgname, args, fallback) {
   return message;
 };
 
-/**
- * Process all of the "i18n" html attributes found in a given element.
- *
- * The real work happens in processI18nAttribute.
- *
- * @param {!HTMLDocument|!Element} node The element whose nodes will be
- *     translated.
- */
+/** @override */
 lib.MessageManager.prototype.processI18nAttributes = function(node) {
   const nodes = node.querySelectorAll('[i18n]');
 
@@ -187,28 +145,7 @@ lib.MessageManager.prototype.processI18nAttributes = function(node) {
   }
 };
 
-/**
- * Process the "i18n" attribute in the specified node.
- *
- * The i18n attribute should contain a JSON object.  The keys are taken to
- * be attribute names, and the values are message names.
- *
- * If the JSON object has a "_" (underscore) key, its value is used as the
- * textContent of the element.
- *
- * Message names can refer to other attributes on the same element with by
- * prefixing with a dollar sign.  For example...
- *
- *   <button id='send-button'
- *           i18n='{"aria-label": "$id", "_": "SEND_BUTTON_LABEL"}'
- *           ></button>
- *
- * The aria-label message name will be computed as "SEND_BUTTON_ARIA_LABEL".
- * Notice that the "id" attribute was appended to the target attribute, and
- * the result converted to UPPER_AND_UNDER style.
- *
- * @param {!Element} node The element to translate.
- */
+/** @override */
 lib.MessageManager.prototype.processI18nAttribute = function(node) {
   // Convert the "lower-and-dashes" attribute names into
   // "UPPER_AND_UNDER" style.

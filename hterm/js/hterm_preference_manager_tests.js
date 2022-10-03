@@ -33,7 +33,7 @@ it('pref-messages-sync', async function() {
     this.skip();
     return;
   }
-  const messages = /** @type {!lib.MessageManager.Messages} */
+  const messages = /** @type {!libdot.MessageManager.Messages} */
       (JSON.parse(td.decode(await response.arrayBuffer())));
   hterm.messageManager.addMessages(messages);
 

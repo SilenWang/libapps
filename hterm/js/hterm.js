@@ -72,7 +72,7 @@ hterm.initOs_ = function() {
  */
 hterm.desktopNotificationTitle = '\u266A %(title) \u266A';
 
-/** @type {?lib.MessageManager} */
+/** @type {?libdot.MessageManager} */
 hterm.messageManager = null;
 
 /**
