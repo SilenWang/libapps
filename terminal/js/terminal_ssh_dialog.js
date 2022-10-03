@@ -6,6 +6,8 @@
  * @fileoverview Export an element: terminal-ssh-dialog
  */
 
+import {hterm} from './deps_local.concat.js';
+
 import {
   deleteIdentityFiles, getIdentityFileNames, getIndexeddbFileSystem,
   importIdentityFiles,
