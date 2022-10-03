@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aadd79aa_91e5d546",
+        "filename": "nassh/js/lib_credential_cache.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-03T20:40:58Z",
+      "side": 1,
+      "message": "Do you want to rename the file to nassh_credential_cache.js?",
+      "revId": "ff1bbcabd0662c44692fd1dc898c03be35bf9634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
