@@ -16,6 +16,24 @@
       "message": "Do you want to rename the file to nassh_credential_cache.js?",
       "revId": "ff1bbcabd0662c44692fd1dc898c03be35bf9634",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ded583_631fd6b8",
+        "filename": "nassh/js/lib_credential_cache.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-04T15:28:22Z",
+      "side": 1,
+      "message": "i\u0027m thinking the `nassh_*` space is too crowded.  i was going to keep `lib_*` for generic modules like this that aren\u0027t nassh specific.",
+      "parentUuid": "aadd79aa_91e5d546",
+      "revId": "ff1bbcabd0662c44692fd1dc898c03be35bf9634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
