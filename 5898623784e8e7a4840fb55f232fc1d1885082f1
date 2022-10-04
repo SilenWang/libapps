@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b1bdee0_a9121f28",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-10-04T23:07:08Z",
+      "side": 1,
+      "message": "I suspect that this won\u0027t work as expected. We call definePrefs() before calling `prefs.readStorage()` (at least in terminal_main.js), which means that `terminal-emulator` pref will probably always have the default value (i.e. \"xterm.js\") here --- so the default font family will *not* have the powerline font even if the emulator is hterm.\n\nCan we simply always add the powerline font? I think this will work for all the cases (even if we don\u0027t provide the powerline font). It will also simplify the logic. We can add a todo comment to remove all the powerline font stuff once the migration is done.",
+      "range": {
+        "startLine": 183,
+        "startChar": 21,
+        "endLine": 183,
+        "endChar": 42
+      },
+      "revId": "5898623784e8e7a4840fb55f232fc1d1885082f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b8f4438_90d0775f",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-10-04T23:07:08Z",
+      "side": 1,
+      "message": "Remove this? This is always true since `fontFamily` is normalized.",
+      "range": {
+        "startLine": 270,
+        "startChar": 8,
+        "endLine": 270,
+        "endChar": 53
+      },
+      "revId": "5898623784e8e7a4840fb55f232fc1d1885082f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6b4484f_756d03bb",
+        "filename": "terminal/js/terminal_settings_fonts.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-10-04T23:07:08Z",
+      "side": 1,
+      "message": "nit: it might be better to put this in `connectedCallback()`",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 55
+      },
+      "revId": "5898623784e8e7a4840fb55f232fc1d1885082f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
