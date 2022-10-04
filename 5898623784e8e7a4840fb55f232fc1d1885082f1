@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd1895d3_90d52da3",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-04T23:32:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b1bdee0_a9121f28",
+      "range": {
+        "startLine": 183,
+        "startChar": 21,
+        "endLine": 183,
+        "endChar": 42
+      },
+      "revId": "5898623784e8e7a4840fb55f232fc1d1885082f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b8f4438_90d0775f",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6fa0732_81facbcf",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-04T23:32:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b8f4438_90d0775f",
+      "range": {
+        "startLine": 270,
+        "startChar": 8,
+        "endLine": 270,
+        "endChar": 53
+      },
+      "revId": "5898623784e8e7a4840fb55f232fc1d1885082f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6b4484f_756d03bb",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-04T23:07:08Z",
       "side": 1,
       "message": "nit: it might be better to put this in `connectedCallback()`",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 55
+      },
+      "revId": "5898623784e8e7a4840fb55f232fc1d1885082f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af632dd2_4baa50f7",
+        "filename": "terminal/js/terminal_settings_fonts.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-04T23:32:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6b4484f_756d03bb",
       "range": {
         "startLine": 31,
         "startChar": 0,
