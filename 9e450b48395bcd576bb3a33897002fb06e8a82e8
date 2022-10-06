@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eebd6db_21ff8670",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-06T20:44:37Z",
+      "side": 1,
+      "message": "Do you have a link to the crashing bug or the fix CL - I\u0027m just curious.",
+      "revId": "9e450b48395bcd576bb3a33897002fb06e8a82e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
