@@ -1527,8 +1527,9 @@ CommandInstance.prototype.initNaclPlugin_ = function(argv, onComplete) {
     onExit: (code) => {
       syncFilesystemFromDomToIndexeddb();
 
-      this.onPluginExit(code);
-      this.exit(code, /* noReconnect= */ false);
+      this.onPluginExit(code).then(() => {
+        this.exit(code, /* noReconnect= */ false);
+      });
     },
     secureInput: (...args) => this.secureInput(...args),
     authAgent: this.authAgent_,
@@ -1557,8 +1558,8 @@ CommandInstance.prototype.initPlugin_ = async function(argv, onComplete) {
       trace: argv.debugTrace,
     });
     this.io.println(localize('PLUGIN_LOADING_COMPLETE'));
-    this.plugin_.run().then((code) => {
-      this.onPluginExit(code);
+    this.plugin_.run().then(async (code) => {
+      await this.onPluginExit(code);
       this.exit(code, /* noReconnect= */ false);
     });
     onComplete();
@@ -1869,8 +1870,9 @@ CommandInstance.prototype.secureInput = function(prompt, buf_len, echo) {
  * plugin exits.
  *
  * @param {number} code The exit code.
+ * @return {!Promise<void>}
  */
-CommandInstance.prototype.onPluginExit = function(code) {};
+CommandInstance.prototype.onPluginExit = async function(code) {};
 
 /**
  * A user should override this if they want to handle resetting the terminal.
