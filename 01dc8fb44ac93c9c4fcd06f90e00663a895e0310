@@ -16,6 +16,23 @@
       "message": "+cc vapier for the change in nassh_command_instance: I change onPluginExit() to be async. It is only used by the terminal.",
       "revId": "01dc8fb44ac93c9c4fcd06f90e00663a895e0310",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7d6cbec_ed82e8c2",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-11T04:39:14Z",
+      "side": 1,
+      "message": "You could make this:\n\n  onExit: async (code) \u003d\u003e {\n    ...\n    await this.onPluginExit(code);\n    this.exit(...)\n  }",
+      "revId": "01dc8fb44ac93c9c4fcd06f90e00663a895e0310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
