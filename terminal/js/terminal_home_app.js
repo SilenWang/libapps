@@ -11,8 +11,8 @@
 import {LitElement, css, html, when} from './lit.js';
 import './terminal_button.js';
 import {DEFAULT_VM_NAME, getOSInfo} from './terminal_common.js';
-import {ICON_CODE, ICON_EDIT, ICON_LINUX, ICON_OPEN_IN_NEW, ICON_PLUS,
-    ICON_SETTINGS, ICON_SSH} from './terminal_icons.js';
+import {ICON_CODE, ICON_EDIT, ICON_LINUX, ICON_MOUNT, ICON_OPEN_IN_NEW,
+  ICON_PLUS, ICON_SETTINGS, ICON_SFTP, ICON_SSH} from './terminal_icons.js';
 import './terminal_linux_dialog.js';
 import {ProfileType, cleanupLostValues, deleteProfile, getProfileIds,
   getProfileValues, setProfileIds, setProfileValues}
@@ -112,11 +112,6 @@ export class TerminalHomeApp extends LitElement {
         border-bottom: 1px solid rgb(var(--foreground-color-rgb), 0.14);
       }
 
-      mwc-icon-button {
-        --mdc-icon-size: 20px;
-        margin: 0 10px;
-      }
-
       section {
         background-color: rgba(var(--foreground-color-rgb), 0.06);
         border-radius: 8px;
@@ -135,7 +130,7 @@ export class TerminalHomeApp extends LitElement {
       ul {
         list-style-type: none;
         margin: 0;
-        padding: 0 0 0 20px;
+        padding: 0 4px 0 20px;
       }
 
       .button-icon > svg {
@@ -266,12 +261,13 @@ export class TerminalHomeApp extends LitElement {
             <li class="row">
               ${link(c)}
               ${when(!!getOSInfo().multi_profile, () => html`
-                <mwc-icon-button
+                <button
+                    title="${msg('TERMINAL_HOME_EDIT_LINUX')}"
                     aria-label="${msg('TERMINAL_HOME_EDIT_LINUX')}"
                     class="icon-fill-svg"
                     @click="${(e) => this.openLinuxDialog(c.vshProfileId)}">
-                  ${ICON_EDIT}
-                </mwc-icon-button>
+                  <span class="row-icon icon-fill-svg">${ICON_EDIT}</span>
+                </button>
               `)}
             </li>
           `)}
@@ -292,23 +288,30 @@ export class TerminalHomeApp extends LitElement {
     } else if (this.sshConnections.length === 0) {
       sublabel = msg('TERMINAL_HOME_SSH_EMPTY');
     }
+
+    const enc = encodeURIComponent;
+    const href = (c, params = []) => {
+      if (c.settingsProfileId !== hterm.Terminal.DEFAULT_PROFILE_ID) {
+        params.push(`settings_profile=${enc(c.settingsProfileId)}`);
+      }
+      const p = params.length > 0 ? `?${params.join('&')}` : '';
+      return `terminal_ssh.html${p}#profile-id:${enc(c.id)}`;
+    };
+
     const text = (c) => html`
       <span class="row-icon icon-fill-svg">${ICON_SSH}</span>
       <h4>${c.description}</h4>
    `;
-    const enc = encodeURIComponent;
-    const link = (c) => {
-      let param = '';
-      if (c.settingsProfileId !== hterm.Terminal.DEFAULT_PROFILE_ID) {
-        param = `?settings_profile=${enc(c.settingsProfileId)}`;
-      }
-      return html`
-        <a class="row full-width" target="_blank"
-            href="terminal_ssh.html${param}#profile-id:${enc(c.id)}">
-          ${text(c)}
-        </a>
-      `;
-    };
+    const button = (c, linkParams, label, icon) => html`
+      <a href="${href(c, linkParams)}" target="_blank">
+        <button
+            title="${msg(label)}"
+            aria-label="${msg(label)}"
+            class="icon-fill-svg">
+          <span class="row-icon icon-fill-svg">${icon}</span>
+        </button>
+      </a>
+   `;
 
     return html`
       <section>
@@ -326,13 +329,23 @@ export class TerminalHomeApp extends LitElement {
           <ul>
           ${this.sshConnections.map((c) => html`
             <li class="row">
-              ${this.sshAllowed ? link(c) : text(c)}
-              <mwc-icon-button
+              ${when(this.sshAllowed, () => html`
+                <a class="row full-width" target="_blank" href="${href(c)}">
+                  ${text(c)}
+                </a>
+                ${when(!!getOSInfo().sftp, () => html`
+                  ${button(c, ['mount=true'], 'MOUNT_BUTTON_LABEL', ICON_MOUNT)}
+                  ${button(c, ['sftp=true'], 'SFTP_CLIENT_BUTTON_LABEL',
+                      ICON_SFTP)}
+                `)}
+              `, () => text(c))}
+              <button
+                  title="${msg('TERMINAL_HOME_EDIT_SSH')}"
                   aria-label="${msg('TERMINAL_HOME_EDIT_SSH')}"
                   class="icon-fill-svg"
                   @click="${(e) => this.openSSHDialog(c.id)}">
-                ${ICON_EDIT}
-              </mwc-icon-button>
+                <span class="row-icon icon-fill-svg">${ICON_EDIT}</span>
+              </button>
             </li>
           `)}
           </ul>
