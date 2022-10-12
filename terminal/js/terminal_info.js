@@ -40,6 +40,8 @@ export let VshLaunchInfo;
 /**
  * @typedef {{
  *   needRedirect: boolean,
+ *   isMount: boolean,
+ *   isSftp: boolean,
  *   hash: string,
  * }}
  */
@@ -229,8 +231,10 @@ export function resolveLaunchInfo(parentLaunchInfo, url = ORIGINAL_URL) {
 
   if (url.pathname === '/html/terminal_ssh.html') {
     if (url.hash) {
+      const isMount = url.searchParams.get('mount') === 'true';
+      const isSftp = url.searchParams.get('sftp') === 'true';
       return {
-        ssh: {needRedirect: false, hash: url.hash},
+        ssh: {needRedirect: false, isMount, isSftp, hash: url.hash},
         settingsProfileId: url.searchParams.get('settings_profile') ||
             parentLaunchInfo?.settingsProfileId,
       };
@@ -247,22 +251,9 @@ export function resolveLaunchInfo(parentLaunchInfo, url = ORIGINAL_URL) {
   // url does not have search param.)
   if (!url.search && parentLaunchInfo) {
     if (parentLaunchInfo.ssh) {
-      return {
-        ssh: {needRedirect: true, hash: parentLaunchInfo.ssh.hash},
-        settingsProfileId: parentLaunchInfo.settingsProfileId,
-      };
+      parentLaunchInfo.ssh.needRedirect = true;
     }
-
-    if (parentLaunchInfo.tmux) {
-      return {
-        tmux: {driverChannelName: parentLaunchInfo.tmux.driverChannelName},
-        settingsProfileId: parentLaunchInfo.settingsProfileId,
-      };
-    }
-
-    if (parentLaunchInfo.home) {
-      return {home: {}};
-    }
+    return parentLaunchInfo;
   }
 
   if (url.searchParams.has(TMUX_PARAM_NAME)) {

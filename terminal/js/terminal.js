@@ -10,7 +10,8 @@
 import {composeTmuxUrl, getOSInfo, watchColors} from './terminal_common.js';
 import {createEmulator} from './terminal_emulator.js';
 import {terminalImport} from './terminal_import.js';
-import {LaunchInfo, getTerminalInfoTracker} from './terminal_info.js';
+import {LaunchInfo, SSHLaunchInfo, getTerminalInfoTracker}
+    from './terminal_info.js';
 import {ClientWindow as TmuxClientWindow, TmuxControllerDriver}
     from './terminal_tmux.js';
 
@@ -117,10 +118,8 @@ terminal.init = async function(element, launchInfo) {
   const profileId = launchInfo.settingsProfileId ||
       hterm.Terminal.DEFAULT_PROFILE_ID;
 
-  const term = await createEmulator({
-    storage: new lib.Storage.TerminalPrivate(),
-    profileId,
-  });
+  const storage = new lib.Storage.TerminalPrivate();
+  const term = await createEmulator({storage, profileId});
 
   term.decorate(element);
   term.installKeyboard();
@@ -182,7 +181,7 @@ terminal.init = async function(element, launchInfo) {
     if (launchInfo.ssh) {
       // We handle the needRedirect case in another place.
       if (!launchInfo.ssh.needRedirect) {
-        runNassh(term, launchInfo.ssh.hash, tmuxControllerDriver);
+        runNassh(term, storage, launchInfo.ssh, tmuxControllerDriver);
       }
       return;
     }
@@ -383,26 +382,61 @@ terminal.watchBackgroundImage = function(term) {
 
 /**
  * @param {!hterm.Terminal} term
- * @param {string} hash This is normally taken from the url's hash. It looks
- *     like '#profile-id:xxxx'.
+ * @param {!lib.Storage} storage
+ * @param {!SSHLaunchInfo} ssh
  * @param {?TmuxControllerDriver} tmuxControllerDriver
  */
-async function runNassh(term, hash, tmuxControllerDriver) {
+async function runNassh(term, storage, ssh, tmuxControllerDriver) {
   // Load nassh modules and ensure gnubby extension lookup is complete.
   const {CommandInstance} = await terminalImport('./nassh_command_instance.js');
   await lib.init();
+
+  if (ssh.isMount) {
+    const {addListeners} = await terminalImport('./nassh_sftp_fsp.js');
+    addListeners();
+  }
 
   let environment = term.getPrefs().get('environment');
   if (typeof environment !== 'object' || environment === null) {
     environment = {};
   }
 
+  const profileId = ssh.hash.substr(1);
+  const id = profileId.split(':')[1] || profileId;
+  const displayName =
+      await storage.getItem(`/nassh/profiles/${id}/description`);
+  const mountOptions = ssh.isMount ? {
+      fileSystemId: profileId,
+      displayName,
+      writable: true,
+    } : null;
+
   /** @suppress {undefinedVars|missingProperties} */
   const nasshCommand = new CommandInstance({
     io: term.io,
     syncStorage: new lib.Storage.TerminalPrivate(),
-    args: [hash.substr(1)],
+    args: [profileId],
     environment: environment,
+    isMount: ssh.isMount,
+    mountOptions,
+    isSftp: ssh.isMount || ssh.isSftp,
+    onMountComplete: (err) => {
+      if (err) {
+        term.io.println(err);
+      } else {
+        const msg = terminal.msg('MOUNTED_MESSAGE');
+        term.io.showOverlay(`${msg}: ${displayName}`, null);
+        window.addEventListener('beforeunload', () => {
+          chrome.fileSystemProvider.unmount(
+              {fileSystemId: profileId}, () => {
+                const err = lib.f.lastError();
+                if (err) {
+                  console.warn(err);
+                }
+              });
+        });
+      }
+    },
     onExit: async (code) => {
       if (term.getPrefs().get('close-on-exit')) {
         // We are not able to use `window.close()` here because 1) nassh

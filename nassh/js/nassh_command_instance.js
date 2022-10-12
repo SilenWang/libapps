@@ -90,6 +90,11 @@ export function CommandInstance({io, ...argv}) {
   // Mount options for a SFTP instance.
   this.mountOptions = argv.mountOptions || null;
 
+  // Callback to receive any error message when mount completes.
+  this.onMountComplete = (err) => {
+    argv?.onMountComplete(err);
+  };
+
   // Session storage (can accept another hterm tab's sessionStorage).
   this.sessionStorage = argv.sessionStorage || window.sessionStorage;
 
@@ -1723,30 +1728,36 @@ CommandInstance.prototype.onConnectDialog_.connectToProfile = function(
 /**
  * SFTP Initialization handler. Mounts the SFTP connection as a file system.
  *
- * @param {function()=} callback Callback when initialization finishes.
+ * @param {function(boolean)=} callback Callback when initialization finishes.
  */
-CommandInstance.prototype.onSftpInitialised = function(callback) {
+CommandInstance.prototype.onSftpInitialised = function(callback = () => {}) {
   if (this.isMount) {
     this.mountOptions['persistent'] = false;
 
     // Mount file system.
-    chrome.fileSystemProvider.mount(this.mountOptions);
+    chrome.fileSystemProvider.mount(this.mountOptions, () => {
+      const err = lib.f.lastError();
+      if (err) {
+        console.error('Error mounting:', err);
+      } else {
+        // Add this instance to list of SFTP instances.
+        fsp.sftpInstances[this.mountOptions.fileSystemId] = {
+          sftpClient: lib.notNull(this.sftpClient),
+          exit: this.exit.bind(this),
+        };
+      }
 
-    // Add this instance to list of SFTP instances.
-    fsp.sftpInstances[this.mountOptions.fileSystemId] = {
-      sftpClient: lib.notNull(this.sftpClient),
-      exit: this.exit.bind(this),
-    };
+      callback(!!err);
+      this.onMountComplete(err);
+    });
   } else {
     // Interactive SFTP client case.
     this.sftpCli_ = new nasftpCli(this);
 
     // Useful for console debugging.
     this.terminalWindow.nasftp_ = this.sftpCli_;
-  }
 
-  if (callback) {
-    callback();
+    callback(false);
   }
 };
 
