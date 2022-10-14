@@ -470,7 +470,10 @@ export class XtermTerminal {
     this.keyboard.keyMap.keyDefs[78] = {};
 
     const methodNames = [
+        'eraseLine',
+        'setAccessibilityEnabled',
         'setBackgroundImage',
+        'setCursorColumn',
         'setCursorPosition',
         'setCursorVisible',
     ];
