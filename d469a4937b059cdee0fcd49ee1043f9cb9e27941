@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36832a4a_116db669",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-14T13:25:48Z",
+      "side": 1,
+      "message": "fairly certain using `?.` doesn\u0027t help here.  it\u0027ll expand into `undefined`, and then you try to call that as a function which fails.\n\nalso, the way it\u0027s written above is that `argv` is guaranteed to be defined as an object (since it uses the spread operator).  and the rest of this init code assumes it exists.\n\njust assign `this.onMountComplete` to `argv.onMountComplete` directly and leave the \"is it a valid func\" check to where it\u0027s called below.",
+      "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d62ba40d_48d2c56f",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-14T13:25:48Z",
+      "side": 1,
+      "message": "no one will see this error message.  calling `this.exit()` takes care of displaying an error message to the user (as well as shutting down this command instance).",
+      "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa91f09_0def20cd",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-14T13:25:48Z",
+      "side": 1,
+      "message": "there\u0027s way too much reaching into internals here, and below.\n\ndoes this runtime model even work ?  the secure shell extension has a background page that stays running even when the UI is closed.  it seems like if the user mounts a connection and then closes the terminal UI, the mount is broken ?",
+      "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
