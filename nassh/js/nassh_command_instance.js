@@ -114,6 +114,9 @@ export function CommandInstance(argv) {
   // Mount options for a SFTP instance.
   this.mountOptions = argv.mountOptions || null;
 
+  // Callback to receive any error message when mount completes.
+  this.onMountComplete = argv.onMountComplete;
+
   // Session storage (can accept another hterm tab's sessionStorage).
   this.sessionStorage = argv.sessionStorage || globalThis.sessionStorage;
 
@@ -1748,19 +1751,28 @@ CommandInstance.prototype.onConnectDialog_.connectToProfile = function(
 /**
  * SFTP Initialization handler. Mounts the SFTP connection as a file system.
  *
- * @param {function()=} callback Callback when initialization finishes.
+ * @param {function(boolean)=} callback Callback when initialization finishes.
+ *    Called with true for success.
  */
-CommandInstance.prototype.onSftpInitialised = function(callback) {
+CommandInstance.prototype.onSftpInitialised = function(callback = () => {}) {
   if (this.isMount) {
     this.mountOptions['persistent'] = false;
 
     // Mount file system.
-    chrome.fileSystemProvider.mount(this.mountOptions);
+    chrome.fileSystemProvider.mount(this.mountOptions, () => {
+      const err = lib.f.lastError();
+      if (!err) {
+        // Add this instance to list of SFTP instances.
+        this.fsp.addMount(this.mountOptions.fileSystemId, {
+          sftpClient: lib.notNull(this.sftpClient),
+          exit: this.exit.bind(this),
+        });
+      }
 
-    // Add this instance to list of SFTP instances.
-    this.fsp.addMount(this.mountOptions.fileSystemId, {
-      sftpClient: lib.notNull(this.sftpClient),
-      exit: this.exit.bind(this),
+      callback(!err);
+      if (this.onMountComplete) {
+        this.onMountComplete(err);
+      }
     });
   } else {
     // Interactive SFTP client case.
@@ -1768,10 +1780,8 @@ CommandInstance.prototype.onSftpInitialised = function(callback) {
 
     // Useful for console debugging.
     this.terminalWindow.nasftp_ = this.sftpCli_;
-  }
 
-  if (callback) {
-    callback();
+    callback(true);
   }
 };
 
