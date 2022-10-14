@@ -40,6 +40,7 @@ export let VshLaunchInfo;
 /**
  * @typedef {{
  *   needRedirect: boolean,
+ *   isMount: boolean,
  *   isSftp: boolean,
  *   hash: string,
  * }}
@@ -230,10 +231,12 @@ export function resolveLaunchInfo(parentLaunchInfo, url = ORIGINAL_URL) {
 
   if (url.pathname === '/html/terminal_ssh.html') {
     if (url.hash) {
+      const isMount = url.searchParams.get('mount') === 'true' ||
+          parentLaunchInfo?.ssh?.isMount;
       const isSftp = url.searchParams.get('sftp') === 'true' ||
           parentLaunchInfo?.ssh?.isSftp;
       return {
-        ssh: {needRedirect: false, isSftp, hash: url.hash},
+        ssh: {needRedirect: false, isMount, isSftp, hash: url.hash},
         settingsProfileId: url.searchParams.get('settings_profile') ||
             parentLaunchInfo?.settingsProfileId,
       };
