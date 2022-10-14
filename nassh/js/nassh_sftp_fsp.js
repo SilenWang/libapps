@@ -668,8 +668,10 @@ export function onConfigureRequested(options, onSuccess, onError) {
  */
 export function checkInstanceExists(fsId, onError) {
   if (!fsp.sftpInstances[fsId]) {
-    console.warn('SFTP Instance for file system id "' + fsId + '" not found!');
-    onError(chrome.fileSystemProvider.ProviderError.FAILED);
+    // FSP events are broadcast to all listeners for a given extension or URL
+    // origin.  Extensions should only have a single bg page listening, however
+    // CrOS Terminal app may have multiple tabs with mounts, and any unknown
+    // events should be ignored without sending errors.
     return false;
   }
   return true;

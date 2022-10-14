@@ -118,10 +118,8 @@ terminal.init = async function(element, launchInfo) {
   const profileId = launchInfo.settingsProfileId ||
       hterm.Terminal.DEFAULT_PROFILE_ID;
 
-  const term = await createEmulator({
-    storage: new lib.Storage.TerminalPrivate(),
-    profileId,
-  });
+  const storage = new lib.Storage.TerminalPrivate();
+  const term = await createEmulator({storage, profileId});
 
   term.decorate(element);
   term.installKeyboard();
@@ -183,7 +181,7 @@ terminal.init = async function(element, launchInfo) {
     if (launchInfo.ssh) {
       // We handle the needRedirect case in another place.
       if (!launchInfo.ssh.needRedirect) {
-        runNassh(term, launchInfo.ssh, tmuxControllerDriver);
+        runNassh(term, storage, launchInfo.ssh, tmuxControllerDriver);
       }
       return;
     }
@@ -384,30 +382,60 @@ terminal.watchBackgroundImage = function(term) {
 
 /**
  * @param {!hterm.Terminal} term
+ * @param {!lib.Storage} storage
  * @param {!SSHLaunchInfo} ssh
  * @param {?TmuxControllerDriver} tmuxControllerDriver
  */
-async function runNassh(term, ssh, tmuxControllerDriver) {
+async function runNassh(term, storage, ssh, tmuxControllerDriver) {
   // Load nassh modules and ensure gnubby extension lookup is complete.
   const {CommandInstance} = await terminalImport('./nassh_command_instance.js');
   await lib.init();
 
   const profileId = ssh.hash.substr(1);
+  let mountOptions;
+  let onMountComplete;
+
+  if (ssh.isMount) {
+    const {App} = await terminalImport('./nassh_app.js');
+    new App(storage).installFsp();
+
+    const id = profileId.split(':')[1] || profileId;
+    const displayName =
+        await storage.getItem(`/nassh/profiles/${id}/description`);
+    mountOptions = {fileSystemId: id, displayName, writable: true};
+    onMountComplete = (err) => {
+      if (err) {
+        term.io.println(err);
+      } else {
+        const msg = terminal.msg('MOUNTED_MESSAGE');
+        term.io.showOverlay(`${msg}: ${displayName}`, null);
+        window.addEventListener(
+            'beforeunload',
+            /** @suppress {missingProperties} */
+            () => {
+              chrome.fileSystemProvider.onUnmountRequested.dispatch(
+                  mountOptions, () => {}, () => {});
+            });
+      }
+    };
+  }
 
   let environment = term.getPrefs().get('environment');
   if (typeof environment !== 'object' || environment === null) {
     environment = {};
   }
 
-  /** @suppress {undefinedVars|missingProperties} */
   const nasshCommand = new CommandInstance({
     io: term.io,
     syncStorage: new lib.Storage.TerminalPrivate(),
     args: [profileId],
     environment: environment,
-    isSftp: ssh.isSftp,
+    isSftp: ssh.isMount || ssh.isSftp,
+    isMount: ssh.isMount,
+    mountOptions,
+    onMountComplete,
     onExit: async (code) => {
-      if (term.getPrefs().get('close-on-exit')) {
+      if (!ssh.isMount && term.getPrefs().get('close-on-exit')) {
         // We are not able to use `window.close()` here because 1) nassh
         // redirect the page and 2) blink forbids `window.close()` when the
         // history length > 1. See
