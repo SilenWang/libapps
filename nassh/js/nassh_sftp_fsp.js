@@ -8,6 +8,7 @@
  *                handled by their respective SFTP clients.
  */
 
+import {isCrOSSystemApp} from './nassh.js';
 import {Client as sftpClient} from './nassh_sftp_client.js';
 import {
   File, FileAttrs, OpenFlags, StatusCodes,
@@ -668,6 +669,13 @@ export function onConfigureRequested(options, onSuccess, onError) {
  */
 export function checkInstanceExists(fsId, onError) {
   if (!fsp.sftpInstances[fsId]) {
+    // FSP events are broadcast to all listeners for a given extension or URL
+    // origin.  Extensions should only have a single bg page listening, however
+    // CrOS Terminal app may have multiple tabs with mounts, and any unknown
+    // events should be ignored without sending errors.
+    if (isCrOSSystemApp()) {
+      return false;
+    }
     console.warn('SFTP Instance for file system id "' + fsId + '" not found!');
     onError(chrome.fileSystemProvider.ProviderError.FAILED);
     return false;
