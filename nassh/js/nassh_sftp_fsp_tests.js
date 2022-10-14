@@ -106,51 +106,33 @@ it('fsp-known-methods', function() {
 });
 
 /**
- * Check all calls w/invalid or unknown filesystem ids fail.
+ * Check all calls w/invalid or unknown filesystem ids are ignored.
  *
  * This shows up when the Files app state is out of sync with us.
  */
 it('fsp-invalid-fsid', function() {
-  let count = 0;
   providerMethods.forEach((method) => {
     // onMountRequested doesn't make callbacks.
     if (method.name === 'onMountRequested') {
-      ++count;
       return;
     }
 
-    method({}, assert.fail, (error) => {
-      assert.equal('FAILED', error);
-      ++count;
-    });
+    method({}, assert.fail, assert.fail);
   });
-
-  // Make sure every error callback was actually called.
-  assert.equal(count, providerMethods.length);
 });
 
 /**
  * Verify the checkInstanceExists utility function.
  */
 it('fsp-instance-check', function() {
-  let called;
-  let ret;
-
-  // Unknown ids should error.
-  called = false;
-  ret = checkInstanceExists('1234', (error) => {
-    assert.equal('FAILED', error);
-    called = true;
-  });
-  assert.isTrue(called);
-  assert.isFalse(ret);
+  // Unknown ids should be ignored.
+  assert.isFalse(checkInstanceExists('1234', assert.fail));
 
   // Valid ids should pass.
   fsp.sftpInstances['1234'] = {
     sftpClient: /** @type {!sftpClient} */ ({}),
   };
-  ret = checkInstanceExists('1234', assert.fail);
-  assert.isTrue(ret);
+  assert.isTrue(checkInstanceExists('1234', assert.fail));
 });
 
 /**
