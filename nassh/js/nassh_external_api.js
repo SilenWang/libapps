@@ -642,8 +642,8 @@ function(port) {
           post({error: false, command: 'exit', status});
           port.disconnect();
         };
-        connectOptions.sftpCallback = () => {
-          post({error: false, command: 'done'});
+        connectOptions.sftpCallback = (success) => {
+          post({error: !success, command: 'done'});
           port.disconnect();
         };
         instance = new CommandInstance(argv);
