@@ -11,7 +11,7 @@
 import {LitElement, css, html, when} from './lit.js';
 import './terminal_button.js';
 import {DEFAULT_VM_NAME, getOSInfo} from './terminal_common.js';
-import {ICON_CODE, ICON_EDIT, ICON_LINUX, ICON_OPEN_IN_NEW,
+import {ICON_CODE, ICON_EDIT, ICON_LINUX, ICON_MOUNT, ICON_OPEN_IN_NEW,
   ICON_PLUS, ICON_SETTINGS, ICON_SFTP, ICON_SSH} from './terminal_icons.js';
 import './terminal_linux_dialog.js';
 import {ProfileType, cleanupLostValues, deleteProfile, getProfileIds,
@@ -339,6 +339,7 @@ export class TerminalHomeApp extends LitElement {
                   ${text(c)}
                 </a>
                 ${when(!!getOSInfo().sftp, () => html`
+                  ${button(c, ['mount=true'], 'MOUNT_BUTTON_LABEL', ICON_MOUNT)}
                   ${button(c, ['sftp=true'], 'SFTP_CLIENT_BUTTON_LABEL',
                       ICON_SFTP)}
                 `)}
