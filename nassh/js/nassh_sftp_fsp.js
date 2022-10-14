@@ -217,9 +217,11 @@ export class SftpFsp {
    * Remove mount.
    *
    * @param {string} fileSystemId
+   * @param {function()} onSuccess
+   * @param {function(!chrome.fileSystemProvider.ProviderError)} onError
    */
-  removeMount(fileSystemId) {
-    this.mounts_.delete(fileSystemId);
+  unmount(fileSystemId, onSuccess, onError) {
+    this.onUnmountRequested({fileSystemId}, onSuccess, onError);
   }
 
   /**
