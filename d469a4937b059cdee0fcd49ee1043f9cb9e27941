@@ -104,6 +104,24 @@
       "parentUuid": "9fa91f09_0def20cd",
       "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac6dd14a_32deac29",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-15T16:06:15Z",
+      "side": 1,
+      "message": "i\u0027m kind of inclined to not make mounting support available until we figure things out.  the SFTP CLI on the other hand should be fairly straight forward and prove out most of the SFTP layers.\n\nmany Chrome APIs that use listeners, while not really documented, broadcast all events to all registered listeners.  for example:\n* crosh\u0027s chrome.terminalPrivate.onProcessOutput callback has to start with `id \u003d\u003d\u003d this.id_` check\n* wassh\u0027s ChromeTcpSocketEventRouter chrome.sockets.tcp.onReceive callback takes care of mapping events to known sockets and ignoring the rest\n* all of nassh\u0027s fsp chrome.fileSystemProvider.* callbacks start with a call to checkInstanceExists\n\ni\u0027ll point out that last one in particular assumes that there is only one instance that has registered FSP listeners.  you can see it throwing errors when events come in for connections it is unfamiliar with.\n\nthe Secure Shell extension originally took the \"don\u0027t close the tab\" approach and users hated it.  i don\u0027t see why users would respond any differently with Terminal.  if anything, the dedicated tab interface seems like it\u0027d make it even more annoying.",
+      "parentUuid": "fef20144_00a773b4",
+      "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
