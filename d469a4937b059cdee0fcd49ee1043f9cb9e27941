@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "013b4b3e_ec190f62",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-17T09:41:24Z",
+      "side": 1,
+      "message": "nassh uses `exit(code)` for more than the plugin exiting.  it\u0027s for the \"command\" (which is `CommandInstance`) \"exiting\".  we use `EXIT_INTERNAL_ERROR` to differentiate between the plugin or any other JS/Chrome API failures.\n\ni\u0027m not against reworking these APIs in general.  i\u0027d like to kill off many of these callbacks in nassh and switch them to async/promises instead.",
+      "parentUuid": "678af158_af60c51f",
+      "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9fa91f09_0def20cd",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 1
@@ -174,6 +192,24 @@
       "side": 1,
       "message": "Both sftp and mount are behind flag crrev.com/c/3954844.\n\nIt helps to get some working code even if the UX is not ideal.  By launching behind a flag we are not committing to anything and can roll everything back if needed.  But I\u0027m sure we\u0027ll get something that is usable.\n\nThanks for the note about the broadcast events.  I\u0027ve updated checkInstanceExists() to ignore unknown events rather than send errors.  When sending errors, you get race conditions between different mounts, and you are lucky if even one of them works.  But by ignoring unknown events, the relevant listeners respond with either success or error.",
       "parentUuid": "ac6dd14a_32deac29",
+      "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe86607_b8446646",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-17T09:41:24Z",
+      "side": 1,
+      "message": "partly my concern is the UX/runtime, and partly the bleeding of internals between the two projects.  i agree UX/runtime is fine, but i don\u0027t like nassh internals getting (more) out of control.  it makes it harder to change nassh without breaking terminal.\n\nwrt broadcasting, i don\u0027t have a sense of how much we can improve this.  i\u0027m not familiar enough with the native Chrome internals to know if we can do better.  is that something you could take a look at ?  it only gets worse as users have more active connections :/.  like some way of saying \"this listener is only interested in events for resources created in this runtime\" and then we wouldn\u0027t get callbacks for any other ones.",
+      "parentUuid": "66db31eb_643df07b",
       "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

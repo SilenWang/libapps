@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d971cb5a_5933707c",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1759,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-17T09:41:24Z",
+      "side": 1,
+      "message": "i get that, in theory, this function can fail.  but like, how does it actually fail ?  what caused you to add this extra logic ?",
+      "revId": "f9d9f4de34c41052cb8439d40fc9d633a5dff196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d869f414_7fe3324b",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-17T09:41:24Z",
+      "side": 1,
+      "message": "this doesn\u0027t clean up the same state that nassh does.  see onUnmountRequested.",
+      "revId": "f9d9f4de34c41052cb8439d40fc9d633a5dff196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
