@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d24dc702_c6a15d68",
+        "filename": "terminal/js/terminal_emulator.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-17T04:55:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05fa4504_8a6d79b7",
+      "range": {
+        "startLine": 474,
+        "startChar": 9,
+        "endLine": 474,
+        "endChar": 32
+      },
+      "revId": "f646088776cf3d05ef367dd173b686592dd035b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa96f85f_f26a19a5",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-17T01:35:57Z",
       "side": 1,
       "message": "why change from mwc-icon-button? This will lose the styling (e.g. hover color, click ripple effect)",
+      "range": {
+        "startLine": 264,
+        "startChar": 17,
+        "endLine": 264,
+        "endChar": 23
+      },
+      "revId": "f646088776cf3d05ef367dd173b686592dd035b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc858028_b0752f82",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-17T04:55:24Z",
+      "side": 1,
+      "message": "I needed to modify the mwc-icon-button size and I didn\u0027t notice that it was providing anything.  I\u0027ve put it back.",
+      "parentUuid": "fa96f85f_f26a19a5",
       "range": {
         "startLine": 264,
         "startChar": 17,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d269efff_fd92d4bc",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-17T04:55:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3d31344f_b8577411",
+      "range": {
+        "startLine": 298,
+        "startChar": 6,
+        "endLine": 298,
+        "endChar": 12
+      },
+      "revId": "f646088776cf3d05ef367dd173b686592dd035b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52c89b6b_cc52f0e5",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-10-17T01:35:57Z",
       "side": 1,
       "message": "I don\u0027t think this will work for tmux. When the user clicks a new tab button, the new tab should only inherit the \"driverChannelName\" but not the \"windowChannelName\". Inheriting the \"windowChannelName\" will cause the new tab to share the same tmux window instead of requesting a new tmux window (see [this](https://osscs.corp.google.com/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/terminal/js/terminal.js;l\u003d157;drc\u003dc48f743164caed612471d40a3dc0eadb67de25cc).\n\nAlso, I don\u0027t think it is a good idea to modify a param. I would recommend reverting to the old code, and you can do this for ssh:\n\n```\n    if (parentLaunchInfo.ssh) {\n      return {\n        ssh: {...parentLaunchInfo.ssh, needRedirect: true},\n        settingsProfileId: parentLaunchInfo.settingsProfileId,\n      };\n    }\n```",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 28
+      },
+      "revId": "f646088776cf3d05ef367dd173b686592dd035b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92276dff_2ac3793c",
+        "filename": "terminal/js/terminal_info.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-17T04:55:24Z",
+      "side": 1,
+      "message": "closure compiler gets confused by this",
+      "parentUuid": "52c89b6b_cc52f0e5",
       "range": {
         "startLine": 256,
         "startChar": 0,
