@@ -16,6 +16,23 @@
       "message": "I\u0027ve split sftp and mount",
       "revId": "576e1fff654627ed29cd2c296013ee3f4b27b060",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e57add29_dbe669f1",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-17T08:25:45Z",
+      "side": 1,
+      "message": "did you mean to set this to false ?",
+      "revId": "576e1fff654627ed29cd2c296013ee3f4b27b060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
