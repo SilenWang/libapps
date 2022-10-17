@@ -33,6 +33,24 @@
       "message": "did you mean to set this to false ?",
       "revId": "576e1fff654627ed29cd2c296013ee3f4b27b060",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "122185fb_2c81c09b",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-17T11:35:01Z",
+      "side": 1,
+      "message": "no.  When I load the pages in a regular browser, I want to see the sftp option for dev / testing",
+      "parentUuid": "e57add29_dbe669f1",
+      "revId": "576e1fff654627ed29cd2c296013ee3f4b27b060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
