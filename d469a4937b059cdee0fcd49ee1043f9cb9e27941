@@ -122,6 +122,24 @@
       "parentUuid": "fef20144_00a773b4",
       "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b512fcc6_eb80f775",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-10-17T01:35:57Z",
+      "side": 1,
+      "message": "Maybe we can get this working first and then improve it? I chatted with Jiewei from SWA team previously, and he said that maybe we could just hide the tab.",
+      "parentUuid": "ac6dd14a_32deac29",
+      "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
