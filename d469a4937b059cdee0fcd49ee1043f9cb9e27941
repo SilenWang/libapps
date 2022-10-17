@@ -140,6 +140,24 @@
       "parentUuid": "ac6dd14a_32deac29",
       "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "557cb3c1_db075750",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-17T03:43:03Z",
+      "side": 1,
+      "message": "if you hide the tab and there are no others, the SWA closes. or if the only tab left is the default connection selector, users might close that which closes the SWA.\n\nyou should be able to check for active mounts before letting the SWA close automatically.",
+      "parentUuid": "b512fcc6_eb80f775",
+      "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
