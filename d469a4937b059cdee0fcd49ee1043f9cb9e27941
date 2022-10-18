@@ -212,6 +212,24 @@
       "parentUuid": "66db31eb_643df07b",
       "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7fefe34_319cc2df",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-18T05:38:09Z",
+      "side": 1,
+      "message": "For broadcasting, the only way to fix is to use mojo instead of extension functions.  I doubt that will ever happen.  So far for terminal, this hasn\u0027t been a big issue.\n\nFor internal access, is it just the\n\n   const {addListeners, onUnmountRequested} \u003d\n        await terminalImport(\u0027./nassh_sftp_fsp.js\u0027);\n\nOr are there other functions / params?\n\nI can replace `addListeners` with:\n    const {App} \u003d await terminalImport(\u0027./nassh_app.js\u0027);\n    new App(storage).installFsp();\n\nAnd I can replace `onUnmountRequested` with:\n              chrome.fileSystemProvider.onUnmountRequested.dispatch(\n                  mountOptions, () \u003d\u003e {}, () \u003d\u003e {});\n\nDo you think either of those are better?  I\u0027m not fussed either way.  I think having well defined closure annotations is the most important thing (e.g. TerminalCommandArgv) so that closure can detect if we break things in a refactor.",
+      "parentUuid": "ffe86607_b8446646",
+      "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
