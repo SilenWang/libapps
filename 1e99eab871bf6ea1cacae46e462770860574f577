@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cc580c4_f4f45617",
+        "filename": "terminal/js/terminal_info.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-10-18T00:50:34Z",
+      "side": 1,
+      "message": "You said that doing `ssh: {...parentLaunchInfo.ssh, needRedirect: true}` confuses closure compiler. Does adding type cast fix it? (i.e. `ssh: /** @type {!SSHLaunchInfo} */({...})`",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 10
+      },
+      "revId": "1e99eab871bf6ea1cacae46e462770860574f577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
