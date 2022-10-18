@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbea68cb_f5005cf9",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-10-18T01:21:32Z",
+      "side": 1,
+      "message": "it seems that this is passed to CommandInstance.prototype.onSftpInitialised(), and the callback should accept a boolean indicating whether it is successful or not (not whether there is an error or not).",
+      "range": {
+        "startLine": 633,
+        "startChar": 23,
+        "endLine": 633,
+        "endChar": 35
+      },
+      "revId": "33ff3c76f69e4b5c3a38b2b5d8cb61a34ccb80e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
