@@ -230,6 +230,24 @@
       "parentUuid": "ffe86607_b8446646",
       "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a169a1a_afe12bbb",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-18T05:41:44Z",
+      "side": 1,
+      "message": "I meant `CommandInstanceArgv`.",
+      "parentUuid": "d7fefe34_319cc2df",
+      "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
