@@ -284,6 +284,24 @@
       "parentUuid": "9207b8c0_04288090",
       "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dca7ce7_0397c806",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-19T06:59:02Z",
+      "side": 1,
+      "message": "what i mean is that we create a new class (e.g. FspEventRouter) to export for people to use and remove the install listeners export (it\u0027d be internal to the new class).\n\nthen instead of accessing sftpInstances, that would be handled by the class via register/unregister methods.\n\nall like we do now with the sockets APIs.",
+      "parentUuid": "b98baa2f_73ee2522",
+      "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
