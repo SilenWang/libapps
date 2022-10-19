@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2689df2_5514d128",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-10-19T06:08:28Z",
+      "side": 1,
+      "message": "lgtm (but I still think serializing LaunchInfo is the better solution --- we will have less code, and less type annotations)",
+      "revId": "11190579538c6065270a7613ebb4ccc66af20c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
