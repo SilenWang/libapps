@@ -248,6 +248,24 @@
       "parentUuid": "d7fefe34_319cc2df",
       "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9207b8c0_04288090",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-19T03:19:33Z",
+      "side": 1,
+      "message": "\u003e For broadcasting, the only way to fix is to use mojo instead of extension functions. I doubt that will ever happen.\n\nwhy not ?  is there something significant holding it up, or is it a non-trivial migration, and the FSP owners most likely won\u0027t be interested in doing it ?\n\n\u003e I can replace addListeners with:\n\nwhat if we created an event router class like we have in wassh/js/sockets.js ?  i think that would allow us to internalize everything in the fsp file.  i know nasftp_cli.js is still reaching deep in there to provide unittest coverage, but let\u0027s not worry about that for now.",
+      "parentUuid": "4a169a1a_afe12bbb",
+      "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
