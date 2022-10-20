@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a5bdd92_f789560c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-20T10:30:29Z",
+      "side": 1,
+      "message": "i like this, but i\u0027m pretty sure this goes beyond what i was suggesting :)",
+      "revId": "bdb14083ba09b5d3974c3354ae0a07fe5de3041a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3899cbc8_784d8e27",
+        "filename": "nassh/js/nassh_sftp_fsp.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-20T10:30:29Z",
+      "side": 1,
+      "message": "should we call these \"mounts\" instead of \"instances\" ?  \"mount\" seems more appropriate, but i\u0027m OK with either ...",
+      "revId": "bdb14083ba09b5d3974c3354ae0a07fe5de3041a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ce034c5_bf2f1d9b",
+        "filename": "nassh/js/nassh_sftp_fsp.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-20T10:30:29Z",
+      "side": 1,
+      "message": "why is the fsid allowed to be null ?",
+      "range": {
+        "startLine": 33,
+        "startChar": 22,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "bdb14083ba09b5d3974c3354ae0a07fe5de3041a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edfdba7d_c62892cc",
+        "filename": "nassh/js/nassh_sftp_fsp.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-20T10:30:29Z",
+      "side": 1,
+      "message": "the class is already named \"SftpFsp\", so putting \"Sftp\" into property \u0026 method names is redundant\n\nif we were to generalize it to handle other protocols, then maybe having \"Sftp\" in here would make sense, but i don\u0027t think we\u0027ll be doing that.  and i\u0027m not sure we\u0027d squish the sftp \u0026 non-sftp logic together in that case.",
+      "revId": "bdb14083ba09b5d3974c3354ae0a07fe5de3041a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "433feecf_6870c297",
+        "filename": "nassh/js/nassh_sftp_fsp.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-20T10:30:29Z",
+      "side": 1,
+      "message": "i think i\u0027d prefer to stick with `fsid` for the name here.  do you feel strongly otherwise ?",
+      "revId": "bdb14083ba09b5d3974c3354ae0a07fe5de3041a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68424b5d_133b57d9",
+        "filename": "nassh/js/nassh_sftp_fsp.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-20T10:30:29Z",
+      "side": 1,
+      "message": "i think this should stay as a sep utility function.  it\u0027s not relying on `this.` anywhere.",
+      "revId": "bdb14083ba09b5d3974c3354ae0a07fe5de3041a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "337ab499_3dff8911",
+        "filename": "nassh/js/nassh_sftp_fsp.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-20T10:30:29Z",
+      "side": 1,
+      "message": "i\u0027m going to assume the bodies of all these \"on\" methods are just indented (and reworked to use `this` state rather than global state), and not look too closely at them.  if there\u0027s something you want me to double check, lmk.",
+      "revId": "bdb14083ba09b5d3974c3354ae0a07fe5de3041a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dafddded_52ef2303",
+        "filename": "nassh/js/nassh_sftp_fsp.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-20T10:30:29Z",
+      "side": 1,
+      "message": "we should have a corresponding `removeListeners` to clean things up.  unless you plan on doing that in the next CL.",
+      "revId": "bdb14083ba09b5d3974c3354ae0a07fe5de3041a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
