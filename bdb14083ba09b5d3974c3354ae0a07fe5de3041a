@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5daf5170_cd654285",
+        "filename": "nassh/js/nassh_sftp_fsp.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-20T22:53:58Z",
+      "side": 1,
+      "message": "I like mount",
+      "parentUuid": "3899cbc8_784d8e27",
+      "revId": "bdb14083ba09b5d3974c3354ae0a07fe5de3041a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ce034c5_bf2f1d9b",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-10-20T10:30:29Z",
       "side": 1,
       "message": "why is the fsid allowed to be null ?",
+      "range": {
+        "startLine": 33,
+        "startChar": 22,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "bdb14083ba09b5d3974c3354ae0a07fe5de3041a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "061d660c_e70ef337",
+        "filename": "nassh/js/nassh_sftp_fsp.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-20T22:53:58Z",
+      "side": 1,
+      "message": "I copied this from old L25.  Null doesn\u0027t make sense.",
+      "parentUuid": "9ce034c5_bf2f1d9b",
       "range": {
         "startLine": 33,
         "startChar": 22,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c033328e_055f93ec",
+        "filename": "nassh/js/nassh_sftp_fsp.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-20T22:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edfdba7d_c62892cc",
+      "revId": "bdb14083ba09b5d3974c3354ae0a07fe5de3041a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "433feecf_6870c297",
@@ -88,6 +148,24 @@
       "writtenOn": "2022-10-20T10:30:29Z",
       "side": 1,
       "message": "i think i\u0027d prefer to stick with `fsid` for the name here.  do you feel strongly otherwise ?",
+      "revId": "bdb14083ba09b5d3974c3354ae0a07fe5de3041a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a5cc4c1_f3c93e27",
+        "filename": "nassh/js/nassh_sftp_fsp.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-20T22:53:58Z",
+      "side": 1,
+      "message": "I\u0027ve gone with fileSystemId since it matches the MountOptions property name.",
+      "parentUuid": "433feecf_6870c297",
       "revId": "bdb14083ba09b5d3974c3354ae0a07fe5de3041a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "447f3c56_605193de",
+        "filename": "nassh/js/nassh_sftp_fsp.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-20T22:53:58Z",
+      "side": 1,
+      "message": "Done, and also copyFile() and copyDirectory().",
+      "parentUuid": "68424b5d_133b57d9",
+      "revId": "bdb14083ba09b5d3974c3354ae0a07fe5de3041a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "337ab499_3dff8911",
@@ -126,6 +222,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91976af1_d8403b2c",
+        "filename": "nassh/js/nassh_sftp_fsp.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-20T22:53:58Z",
+      "side": 1,
+      "message": "Yes, I did just indent and change very little.",
+      "parentUuid": "337ab499_3dff8911",
+      "revId": "bdb14083ba09b5d3974c3354ae0a07fe5de3041a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dafddded_52ef2303",
@@ -139,6 +253,24 @@
       "writtenOn": "2022-10-20T10:30:29Z",
       "side": 1,
       "message": "we should have a corresponding `removeListeners` to clean things up.  unless you plan on doing that in the next CL.",
+      "revId": "bdb14083ba09b5d3974c3354ae0a07fe5de3041a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4146836_1e931893",
+        "filename": "nassh/js/nassh_sftp_fsp.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-20T22:53:58Z",
+      "side": 1,
+      "message": "I can add it in another, but there would be no callers.",
+      "parentUuid": "dafddded_52ef2303",
       "revId": "bdb14083ba09b5d3974c3354ae0a07fe5de3041a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
