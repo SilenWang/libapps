@@ -7,9 +7,6 @@
  *
  * @suppress {moduleLoad}
  */
-
-import {hterm} from './deps_local.concat.js';
-
 import {html, LitElement} from './lit.js';
 import {SUPPORTED_FONT_FAMILIES, fontFamilyToCSS, fontManager,
   getSupportedFontFamilies} from './terminal_common.js';

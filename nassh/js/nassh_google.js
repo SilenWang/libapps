@@ -6,8 +6,6 @@
  * @fileoverview Misc logic for Google-specific integration.
  */
 
-import {hterm} from './deps_local.concat.js';
-
 import {localize, runtimeSendMessage} from './nassh.js';
 
 /**

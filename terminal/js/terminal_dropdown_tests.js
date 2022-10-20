@@ -6,8 +6,6 @@
  * @fileoverview Terminal Settings Dropdown Element unit tests.
  */
 
-import {lib} from './deps_local.concat.js';
-
 import {listenForPrefChange} from './terminal_test.js';
 import {TerminalSettingsDropdownElement} from './terminal_dropdown.js';
 
