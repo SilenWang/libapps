@@ -302,6 +302,24 @@
       "parentUuid": "b98baa2f_73ee2522",
       "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94ec8520_6ca9ee5c",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-20T03:25:49Z",
+      "side": 1,
+      "message": "Converted SftpFsp class in crrev.com/c/3963874",
+      "parentUuid": "7dca7ce7_0397c806",
+      "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
