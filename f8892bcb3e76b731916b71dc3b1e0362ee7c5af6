@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7308219e_5237e162",
+        "filename": "nassh/js/nassh_external_api.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-21T18:47:41Z",
+      "side": 1,
+      "message": "nassh_command_instance.js mountProfile expects a message to be passed back when there\u0027s an error, but there isn\u0027t one here",
+      "revId": "f8892bcb3e76b731916b71dc3b1e0362ee7c5af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41cc0991_58ccaa77",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-21T18:47:41Z",
+      "side": 1,
+      "message": "terminal shouldn\u0027t be reaching into nassh state like this.  nassh has a PreferenceManager API and such for accessing these properly.\n\nthis isn\u0027t a theory ... i\u0027ve been trying/planning on reworking nassh pref management for a while because we\u0027re running into chrome sync storage limits, and that assumes people aren\u0027t digging into nassh internals like this.",
+      "revId": "f8892bcb3e76b731916b71dc3b1e0362ee7c5af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7415a93c_bee04900",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-21T18:47:41Z",
+      "side": 1,
+      "message": "this should be in the overlay too",
+      "revId": "f8892bcb3e76b731916b71dc3b1e0362ee7c5af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

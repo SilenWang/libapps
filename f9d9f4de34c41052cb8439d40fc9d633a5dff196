@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53727f35_4308b3f2",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1759,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-21T18:47:41Z",
+      "side": 1,
+      "message": "the connection UI checks for existing mounts, but you could open multiple dialogs first to trigger it",
+      "parentUuid": "bcc528c6_fd7708b0",
+      "revId": "f9d9f4de34c41052cb8439d40fc9d633a5dff196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d869f414_7fe3324b",
         "filename": "terminal/js/terminal.js",
         "patchSetId": 6
