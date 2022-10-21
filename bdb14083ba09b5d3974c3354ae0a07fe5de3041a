@@ -170,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80fcfa6_aaec35d5",
+        "filename": "nassh/js/nassh_sftp_fsp.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-21T18:12:01Z",
+      "side": 1,
+      "message": "i\u0027m fine with either.  `fsid` is nicer \u0026 shorter w/out losing fidelity.  but if you prefer the more verbose.",
+      "parentUuid": "9a5cc4c1_f3c93e27",
+      "revId": "bdb14083ba09b5d3974c3354ae0a07fe5de3041a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68424b5d_133b57d9",
@@ -271,6 +289,24 @@
       "side": 1,
       "message": "I can add it in another, but there would be no callers.",
       "parentUuid": "dafddded_52ef2303",
+      "revId": "bdb14083ba09b5d3974c3354ae0a07fe5de3041a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2db1b87e_5ee81926",
+        "filename": "nassh/js/nassh_sftp_fsp.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-21T18:12:01Z",
+      "side": 1,
+      "message": "the fsp lifecycle should match the listeners.  JS unfortunately doesn\u0027t have \"deconstructors\" which means we have to manage it ourselves.\n\nin your other CL, runNassh instantiates SftpFsp, but basically leaks it.",
+      "parentUuid": "b4146836_1e931893",
       "revId": "bdb14083ba09b5d3974c3354ae0a07fe5de3041a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
