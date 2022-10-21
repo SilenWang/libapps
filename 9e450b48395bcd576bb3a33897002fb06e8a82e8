@@ -16,6 +16,24 @@
       "message": "Do you have a link to the crashing bug or the fix CL - I\u0027m just curious.",
       "revId": "9e450b48395bcd576bb3a33897002fb06e8a82e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31006830_95cb9d45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-21T15:43:22Z",
+      "side": 1,
+      "message": "https://crrev.com/c/3930195 \u0026 https://crbug.com/1370943",
+      "parentUuid": "0eebd6db_21ff8670",
+      "revId": "9e450b48395bcd576bb3a33897002fb06e8a82e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22427440_6e046124",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-21T15:43:22Z",
+      "side": 1,
+      "message": "all the required CLs have landed now, but going to hold on merging until R108 goes stable.  prob land mid/late Dec.",
+      "revId": "636610ead385a43408387b0740caad7858ae5c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
