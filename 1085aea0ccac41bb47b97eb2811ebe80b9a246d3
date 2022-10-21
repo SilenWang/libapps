@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26808c49_f69152d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-21T15:40:35Z",
+      "side": 1,
+      "message": "had to backfill the closure externs.  posted an internal CL to update, but that sometimes takes a while to propagate, so i\u0027ll dupe them here temporarily.  once it lands upstream, i\u0027ll clean it up here.",
+      "revId": "1085aea0ccac41bb47b97eb2811ebe80b9a246d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
