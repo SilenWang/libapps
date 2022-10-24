@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a11e61fb_0416e260",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-24T04:39:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "013b4b3e_ec190f62",
+      "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fa91f09_0def20cd",
@@ -318,6 +336,24 @@
       "side": 1,
       "message": "Converted SftpFsp class in crrev.com/c/3963874",
       "parentUuid": "7dca7ce7_0397c806",
+      "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3963bf34_89246f19",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-24T04:39:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "94ec8520_6ca9ee5c",
       "revId": "d469a4937b059cdee0fcd49ee1043f9cb9e27941",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
