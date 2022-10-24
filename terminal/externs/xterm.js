@@ -38,6 +38,9 @@ class IBuffer {
   constructor() {
     this.cursorY = 0;
     this.cursorX = 0;
+    this.baseY = 0;
+    this.viewportY = 0;
+    this.length = 0;
   }
 
   /**
