@@ -1,6 +1,74 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "38794440_dd7fcd1a",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-25T05:49:10Z",
+      "side": 1,
+      "message": "this is only called once at startup. at \"startup\" to its name?",
+      "revId": "499e8be252d4bf454b2752f8e04258160d011511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e610f2e_1a5bc618",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-25T05:49:10Z",
+      "side": 1,
+      "message": "\"sftp startup status\"?",
+      "revId": "499e8be252d4bf454b2752f8e04258160d011511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30b9095_c48884c6",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-25T05:49:10Z",
+      "side": 1,
+      "message": "we require this to be set if isMount is set",
+      "revId": "499e8be252d4bf454b2752f8e04258160d011511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad5484f1_53ae158b",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 1629,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-25T05:49:10Z",
+      "side": 1,
+      "message": "the on* Duncan are meant to be the interfaces with the Chrome FSP APIs. it\u0027s awkward to use them ourselves. seems like we should have an unmount method that did the unmount \u0026 remove call.",
+      "revId": "499e8be252d4bf454b2752f8e04258160d011511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2a2f584c_0f926681",
