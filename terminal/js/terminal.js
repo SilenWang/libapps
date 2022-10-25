@@ -380,6 +380,7 @@ async function runNassh(term, ssh, tmuxControllerDriver) {
   /** @suppress {undefinedVars|missingProperties} */
   const nasshCommand = new CommandInstance({
     io: term.io,
+    showWelcome: false,
     syncStorage: new lib.Storage.TerminalPrivate(),
     args: [profileId],
     environment: environment,

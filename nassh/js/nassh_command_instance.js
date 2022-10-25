@@ -47,6 +47,7 @@ import {Cli as nasftpCli} from './nasftp_cli.js';
  *   onMountComplete: (function((string|null))|undefined),
  *   onExit: (function(number)|undefined),
  *   sessionStorage: (!lib.Storage|undefined),
+ *   showWelcome: (boolean|undefined),
  *   syncStorage: (!lib.Storage),
  *   terminalLocation: (!Location|undefined),
  *   terminalWindow: (!Object|undefined),
@@ -113,6 +114,8 @@ export function CommandInstance(argv) {
 
   // Mount options for a SFTP instance.
   this.mountOptions = argv.mountOptions || null;
+
+  this.showWelcome = argv.showWelcome ?? true;
 
   // Session storage (can accept another hterm tab's sessionStorage).
   this.sessionStorage = argv.sessionStorage || globalThis.sessionStorage;
@@ -188,7 +191,9 @@ CommandInstance.prototype.run = async function() {
     this.io.print('\x1b]0;' + this.manifest_.name + ' ' +
                     this.manifest_.version + '\x07');
 
-    showWelcome();
+    if (this.showWelcome) {
+      showWelcome();
+    }
 
     // Wait for the probing results before we connect to a remote.
     await probePromise;
