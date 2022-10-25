@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e3d9d9d_a0ae34fe",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-25T03:50:19Z",
+      "side": 1,
+      "message": "agreed it should be a param here, but should be a positive name like \"showWelcome\" that defaults to true",
+      "parentUuid": "78f51c77_349ce6d9",
+      "revId": "479274a6191496d92ea624f7b8172c65bc00e09d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9a0ffe2_8166be7d",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 1
@@ -48,6 +66,23 @@
       "writtenOn": "2022-10-25T02:41:58Z",
       "side": 1,
       "message": "I think this is better to be in CommandInstanceArgv as suppressWelcome which is false by default when undefined",
+      "revId": "479274a6191496d92ea624f7b8172c65bc00e09d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "630a08e5_357c3791",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-25T03:50:19Z",
+      "side": 1,
+      "message": "the welcome screen is part of ssh that users can choose to disable. terminal should not be doing this for them. the output is not specific to the extension, it\u0027s about ssh.",
       "revId": "479274a6191496d92ea624f7b8172c65bc00e09d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
