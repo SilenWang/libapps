@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b21ce9a3_f7dcec34",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-10-25T04:48:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e3d9d9d_a0ae34fe",
+      "revId": "479274a6191496d92ea624f7b8172c65bc00e09d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9a0ffe2_8166be7d",
@@ -49,6 +67,24 @@
       "writtenOn": "2022-10-25T02:41:58Z",
       "side": 1,
       "message": "this.supressWelcome_ \u003d argv.suppressWelcom || false;",
+      "revId": "479274a6191496d92ea624f7b8172c65bc00e09d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbfe0bc3_2556e00d",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-10-25T04:48:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9a0ffe2_8166be7d",
       "revId": "479274a6191496d92ea624f7b8172c65bc00e09d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -70,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54e79e69_a0c8c04c",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-10-25T04:48:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9e50b7e_a150d68e",
+      "revId": "479274a6191496d92ea624f7b8172c65bc00e09d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "630a08e5_357c3791",
@@ -83,6 +137,24 @@
       "writtenOn": "2022-10-25T03:50:19Z",
       "side": 1,
       "message": "the welcome screen is part of ssh that users can choose to disable. terminal should not be doing this for them. the output is not specific to the extension, it\u0027s about ssh.",
+      "revId": "479274a6191496d92ea624f7b8172c65bc00e09d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "614ba169_ef44070b",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-10-25T04:48:41Z",
+      "side": 1,
+      "message": "Some of the content does not apply for terminal: e.g. the tip \"Connect from the omnibox by typing \u0027ssh\u003cTab\u003e\u003cprofile name\u003e\u0027\". The linked pages are also written in the perspective of hterm and the extenion, which might not apply to the terminal.\n\nI think it is better to hide it for now to avoid confusing the user.",
+      "parentUuid": "630a08e5_357c3791",
       "revId": "479274a6191496d92ea624f7b8172c65bc00e09d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
