@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f51c77_349ce6d9",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-25T02:41:58Z",
+      "side": 1,
+      "message": "* suppressWelcome: (boolean|undefined),",
+      "revId": "479274a6191496d92ea624f7b8172c65bc00e09d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9a0ffe2_8166be7d",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-25T02:41:58Z",
+      "side": 1,
+      "message": "this.supressWelcome_ \u003d argv.suppressWelcom || false;",
+      "revId": "479274a6191496d92ea624f7b8172c65bc00e09d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9e50b7e_a150d68e",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-25T02:41:58Z",
+      "side": 1,
+      "message": "I think this is better to be in CommandInstanceArgv as suppressWelcome which is false by default when undefined",
+      "revId": "479274a6191496d92ea624f7b8172c65bc00e09d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
