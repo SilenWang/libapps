@@ -157,8 +157,11 @@ const EXIT_INTERNAL_ERROR = -1;
  * Start the nassh command.
  *
  * Instance run method invoked by the CommandInstance ctor.
+ *
+ * @param {boolean=} shouldShowWelcome Whether to show the welcome message at
+ *     the beginning.
  */
-CommandInstance.prototype.run = async function() {
+CommandInstance.prototype.run = async function(shouldShowWelcome = true) {
   // Useful for console debugging.
   window.nassh_ = this;
 
@@ -183,7 +186,9 @@ CommandInstance.prototype.run = async function() {
     this.io.print('\x1b]0;' + this.manifest_.name + ' ' +
                     this.manifest_.version + '\x07');
 
-    showWelcome();
+    if (shouldShowWelcome) {
+      showWelcome();
+    }
 
     // Wait for the probing results before we connect to a remote.
     await probePromise;

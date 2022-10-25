@@ -403,5 +403,5 @@ async function runNassh(term, ssh, tmuxControllerDriver) {
     };
   }
 
-  nasshCommand.run();
+  nasshCommand.run(/*shouldShowWelcome=*/false);
 }
