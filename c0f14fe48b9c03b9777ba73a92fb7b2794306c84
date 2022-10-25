@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a84d485_c96be876",
+        "filename": "nassh/js/nassh_sftp_fsp.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-25T08:38:30Z",
+      "side": 0,
+      "message": "doesn\u0027t this cause an infinite loop ?",
+      "revId": "c0f14fe48b9c03b9777ba73a92fb7b2794306c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

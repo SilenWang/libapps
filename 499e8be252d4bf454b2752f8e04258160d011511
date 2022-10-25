@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9702eb82_68106217",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-10-25T08:38:30Z",
+      "side": 1,
+      "message": "you wrote this comment in the constructor:\n\n```\n  // SFTP FSP.  Must be provided if isMount is true.\n```\n\nit sounds like that comment is wrong ?",
+      "parentUuid": "45298638_16e3d8e4",
+      "revId": "499e8be252d4bf454b2752f8e04258160d011511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad5484f1_53ae158b",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 22
