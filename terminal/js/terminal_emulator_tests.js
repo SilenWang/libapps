@@ -148,7 +148,7 @@ describe('terminal_emulator_tests.js', function() {
       this.terminal = new Terminal({cols: 80, rows: ROWS,
         allowProposedApi: true});
       this.htermA11yReaderMock = new MockObject();
-      this.a11yButtons = new A11yButtons(this.terminal, this.elem,
+      this.a11yButtons = new A11yButtons(this.terminal,
           /** @type {!hterm.AccessibilityReader} */(
               this.htermA11yReaderMock.proxy));
 
