@@ -16,6 +16,24 @@
       "message": "doesn\u0027t this cause an infinite loop ?",
       "revId": "c0f14fe48b9c03b9777ba73a92fb7b2794306c84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92e675ad_eba6c492",
+        "filename": "nassh/js/nassh_sftp_fsp.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-25T21:05:41Z",
+      "side": 0,
+      "message": "Yes, but someone has already noticed and takes care of it:\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/nassh/js/nassh_command_instance.js;l\u003d1610-1614;drc\u003d51b4f869e0aa8e75853759d504db6a4a8800a6ef",
+      "parentUuid": "2a84d485_c96be876",
+      "revId": "c0f14fe48b9c03b9777ba73a92fb7b2794306c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

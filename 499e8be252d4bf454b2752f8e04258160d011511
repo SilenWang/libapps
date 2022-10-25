@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "064edd92_d1d80f5b",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-10-25T21:05:41Z",
+      "side": 1,
+      "message": "The comment is still correct for the ctor, and useful to inform callers.\n\nThings get complicated because we create instances of CommandInstance in both fg when connect-dialog page is loaded and also in bg when external-api is called to do a mount.\n\nThe fg page creates CommandInstance with isMount\u003dfalse, but later changes the isMount property when connect-dialog sends \u0027mountProfile\u0027.  The fg then sends postMessage to bg with args to be used for the CommandInstance which is created in bg:\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/nassh/js/nassh_command_instance.js;l\u003d640-652;drc\u003d51b4f869e0aa8e75853759d504db6a4a8800a6ef\n\nThe fg page does not and should not create an SftpFsp object.  The old code where it was touching the static fsp was wrong, but luckily it did nothing.\n\nThe bg page creates CommandInstance with a combination of the args sent from fg, and it adds in the singleton SftpFtp that it holds.\n\nWhen there is an error mounting, this exit() function gets called in fg, and we have to be able to deal with the fact that we have isMount\u003dtrue, but do not have fsp object.",
+      "parentUuid": "9702eb82_68106217",
+      "revId": "499e8be252d4bf454b2752f8e04258160d011511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad5484f1_53ae158b",
