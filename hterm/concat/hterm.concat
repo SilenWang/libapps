@@ -12,7 +12,6 @@ hterm/js/hterm.js
 hterm/js/hterm_accessibility_reader.js
 hterm/js/hterm_contextmenu.js
 hterm/js/hterm_find_bar.js
-hterm/js/hterm_frame.js
 hterm/js/hterm_keyboard.js
 hterm/js/hterm_keyboard_bindings.js
 hterm/js/hterm_keyboard_keymap.js
