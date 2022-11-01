@@ -225,18 +225,14 @@ export function watchColors(prefs) {
   const esc = encodeURIComponent;
   const updateFavicon = (fg, bg) => {
     const link = document.querySelector('head link[rel="icon"]');
-    if (!getOSInfo().multi_profile) {
-      link.href = '../images/terminal-icon.svg';
-      return;
-    }
     link.href = `data:image/svg+xml,
       <svg xmlns="http://www.w3.org/2000/svg" width="48px" height="48px"
           viewBox="0 0 48 48">
-        <circle cx="24" cy="24" r="24" fill="${esc(bg)}"/>
+        <circle cx="24" cy="24" r="24" fill="${esc(fg)}"/>
         <polyline points="7,17 20,24 7,31" stroke-width="5" fill="none"
-            stroke="${esc(fg)}"/>
+            stroke="${esc(bg)}"/>
         <line x1="23" y1="36" x2="38" y2="36" stroke-width="5"
-            stroke="${esc(fg)}"/>
+            stroke="${esc(bg)}"/>
       </svg>`;
   };
   prefs.addObserver('foreground-color', (color) => {
