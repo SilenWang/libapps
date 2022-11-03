@@ -137,8 +137,8 @@ export class XtermInternal {
   getActualCellDimensions() {
     const dimensions = this.core_._renderService.dimensions;
     return {
-      width: dimensions.actualCellWidth,
-      height: dimensions.actualCellHeight,
+      width: dimensions.css.cell.width,
+      height: dimensions.css.cell.height,
     };
   }
 

@@ -17,7 +17,7 @@ import libdot
 # Allow a long line for easy automated updating.
 # pylint: disable=line-too-long
 NODE_MODULES_HASH = (
-    "58a84c94cbbc35f0f76d0d4195cee8a9a6607fc8a202f38e0b7ceff0c81f408d"
+    "10a1c997e79c55f765aaddd04f0bed2314beebf6c167e20d0ab719bfd4337989"
 )
 # pylint: enable=line-too-long
 
