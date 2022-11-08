@@ -539,7 +539,9 @@ export class XtermTerminal {
 
   /** @override */
   setAccessibilityEnabled(enabled) {
-    if (enabled === this.a11yEnabled_) {
+    // Once it is turned on, do not allow it to be turned off until the window
+    // is closed.  This is used for tast testing.
+    if (!enabled || enabled === this.a11yEnabled_) {
       return;
     }
     this.a11yEnabled_ = enabled;
@@ -547,12 +549,8 @@ export class XtermTerminal {
     this.a11yButtons_.setEnabled(enabled);
     this.htermA11yReader_.setAccessibilityEnabled(enabled);
 
-    if (enabled) {
-      this.xtermInternal_.enableA11y(this.a11yButtons_.pageUpButton,
-          this.a11yButtons_.pageDownButton);
-    } else {
-      this.xtermInternal_.disableA11y();
-    }
+    this.xtermInternal_.enableA11y(
+        this.a11yButtons_.pageUpButton, this.a11yButtons_.pageDownButton);
   }
 
   hasBackgroundImage() {
