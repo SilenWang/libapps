@@ -142,6 +142,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b9bd595_0818a5dd",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-11-21T10:30:07Z",
+      "side": 1,
+      "message": "i think this is emblematic of the code not being ready for wider use.  you\u0027ve refactored enough at this point to probably not make it much worse, so i\u0027m ok with merging, but this is something we need to start paying down.  i\u0027m working on a doc for it that hopefully i can have out soonish, but we need to start decoupling things, not couple more.",
+      "parentUuid": "064edd92_d1d80f5b",
+      "revId": "499e8be252d4bf454b2752f8e04258160d011511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad5484f1_53ae158b",

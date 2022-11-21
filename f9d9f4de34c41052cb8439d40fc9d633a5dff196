@@ -141,6 +141,24 @@
       "parentUuid": "4a538b14_56df262f",
       "revId": "f9d9f4de34c41052cb8439d40fc9d633a5dff196",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47e82c4e_282e1fa0",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-11-21T10:30:07Z",
+      "side": 1,
+      "message": "i still think this code is doing more than it should, especially with error/exit/messaging.  these things belong in the mount logic only, not in the caller.  the answer isn\u0027t to duplicate more between nassh \u0026 terminal.",
+      "parentUuid": "1ab569cc_0354045b",
+      "revId": "f9d9f4de34c41052cb8439d40fc9d633a5dff196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
