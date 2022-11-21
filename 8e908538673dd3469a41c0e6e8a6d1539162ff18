@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9011b8e9_738f440e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-11-21T22:39:45Z",
+      "side": 1,
+      "message": "Sorry, I should have included reference to\ncrbug.com/1379771 - wassh: port forwarding is slow and broken",
+      "parentUuid": "2bfb07e6_3df9f259",
+      "revId": "8e908538673dd3469a41c0e6e8a6d1539162ff18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebbf80d5_7c92c497",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2022-11-21T10:30:13Z",
       "side": 1,
       "message": "this opts out all runs, not just dev channel.  the code here is opting in 0.5% of stable runs \u0026 100% of dev channel runs.",
+      "revId": "8e908538673dd3469a41c0e6e8a6d1539162ff18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ca72bf3_dda4da93",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-11-21T22:39:45Z",
+      "side": 1,
+      "message": "The intention was to opt-out Terminal system app completely, but leave nassh configured as you had it.",
+      "parentUuid": "ebbf80d5_7c92c497",
       "revId": "8e908538673dd3469a41c0e6e8a6d1539162ff18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
