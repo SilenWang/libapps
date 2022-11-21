@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bfb07e6_3df9f259",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-11-21T10:30:13Z",
+      "side": 1,
+      "message": "there\u0027s no explanation here",
+      "revId": "8e908538673dd3469a41c0e6e8a6d1539162ff18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebbf80d5_7c92c497",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-11-21T10:30:13Z",
+      "side": 1,
+      "message": "this opts out all runs, not just dev channel.  the code here is opting in 0.5% of stable runs \u0026 100% of dev channel runs.",
+      "revId": "8e908538673dd3469a41c0e6e8a6d1539162ff18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
