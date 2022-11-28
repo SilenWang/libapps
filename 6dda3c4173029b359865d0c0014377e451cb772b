@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1188a34a_3d0cf668",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-11-28T05:41:04Z",
+      "side": 1,
+      "message": "you\u0027ll need to update the ebuild first.  it\u0027s why i hadn\u0027t gotten around to landing the 0.51 update.",
+      "revId": "6dda3c4173029b359865d0c0014377e451cb772b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
