@@ -16,6 +16,24 @@
       "message": "you\u0027ll need to update the ebuild first.  it\u0027s why i hadn\u0027t gotten around to landing the 0.51 update.",
       "revId": "6dda3c4173029b359865d0c0014377e451cb772b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ab2d85_3e0e0349",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-11-28T06:08:49Z",
+      "side": 1,
+      "message": "thanks, I knew there must have been a reason we weren\u0027t using latest.  I better revert this right now.",
+      "parentUuid": "1188a34a_3d0cf668",
+      "revId": "6dda3c4173029b359865d0c0014377e451cb772b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
