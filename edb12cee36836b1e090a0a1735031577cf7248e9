@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3bc0d49_da8885d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-12-01T00:05:45Z",
+      "side": 1,
+      "message": "R108 is in stable now.  grabbing the first one is prob fine vs waiting to see if they push out any more ?",
+      "revId": "edb12cee36836b1e090a0a1735031577cf7248e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
