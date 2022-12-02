@@ -16,6 +16,24 @@
       "message": "R108 is in stable now.  grabbing the first one is prob fine vs waiting to see if they push out any more ?",
       "revId": "edb12cee36836b1e090a0a1735031577cf7248e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83971cb1_03338348",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-12-02T07:22:02Z",
+      "side": 1,
+      "message": "looks like new xterm.js tests use webgl, but Chromium changed behavior in R96 in headless mode and that\u0027s breaking things.  it\u0027s supposed to be overridable, but i think there\u0027s bug in Chromium preventing this :/.\n\nwrt xterm.js test coverage, is webgl required ?  does it affect performance ?",
+      "parentUuid": "e3bc0d49_da8885d9",
+      "revId": "edb12cee36836b1e090a0a1735031577cf7248e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
