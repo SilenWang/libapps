@@ -34,6 +34,24 @@
       "parentUuid": "7161745d_451939bf",
       "revId": "8bb9e0c8a5b4103b0a440cbc53dc6f46dcb9c72f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f012bbf8_b9ba15bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2022-12-05T03:24:33Z",
+      "side": 1,
+      "message": "I think Joel just picked a number that would work for xterm.js. I suspect 1 is not going to work.\n\nDo you want me to add some comment to the code? Alternatively, if you don\u0027t want the magic number in the hterm code, I can make it an argument to `hterm.NotificationCenter`\u0027s ctor, and we can pass that number from the terminal code.",
+      "parentUuid": "d24f3fb9_17cc34f1",
+      "revId": "8bb9e0c8a5b4103b0a440cbc53dc6f46dcb9c72f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
