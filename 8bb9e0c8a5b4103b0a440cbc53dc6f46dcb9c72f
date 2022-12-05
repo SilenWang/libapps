@@ -16,6 +16,24 @@
       "message": "where are you pulling \"10\" from ?  this seems pretty arbitrary without any documentation.\n\ni agree it should be larger than 0, but we\u0027ve just been using \"1\" when we need it to be above hterm itself.",
       "revId": "8bb9e0c8a5b4103b0a440cbc53dc6f46dcb9c72f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d24f3fb9_17cc34f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-12-05T01:37:14Z",
+      "side": 1,
+      "message": "ping ...",
+      "parentUuid": "7161745d_451939bf",
+      "revId": "8bb9e0c8a5b4103b0a440cbc53dc6f46dcb9c72f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
