@@ -70,6 +70,24 @@
       "parentUuid": "f012bbf8_b9ba15bd",
       "revId": "8bb9e0c8a5b4103b0a440cbc53dc6f46dcb9c72f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7c62afb_b5a93e56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2022-12-11T19:29:31Z",
+      "side": 1,
+      "message": "Jason is right that I needed a number that would work for xterm.  I tested all values and I think I could have got away with lower like 7 or 8, but 1 did not work, so I went with 10 just to be a round number and a bit higher.",
+      "parentUuid": "de8010c5_7d2518b7",
+      "revId": "8bb9e0c8a5b4103b0a440cbc53dc6f46dcb9c72f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
