@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df22128e_1bd3b130",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1133254
+      },
+      "writtenOn": "2022-12-21T12:05:13Z",
+      "side": 1,
+      "message": "I\u0027d like to request initial review from dkess@google.com, but Gerrit does not appear to accept that address in the Reviewers field, so let\u0027s go to vapier@chromium.org directly instead.",
+      "revId": "808f723809417e2170b770e677b447e787c24321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
