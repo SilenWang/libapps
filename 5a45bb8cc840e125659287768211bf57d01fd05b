@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1d46f08_0484e432",
+        "filename": "terminal/js/terminal_ssh_dialog.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-01-10T08:38:47Z",
+      "side": 1,
+      "message": "nit: can you continue to use `when()`? I think it makes more sense to not render an element at all if it is not necessary. Then you will need to check if `this.settingsProfileDropdownRef_.value` is undefined before using it though.",
+      "range": {
+        "startLine": 288,
+        "startChar": 9,
+        "endLine": 289,
+        "endChar": 74
+      },
+      "revId": "5a45bb8cc840e125659287768211bf57d01fd05b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
