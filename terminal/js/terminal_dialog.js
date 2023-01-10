@@ -79,6 +79,7 @@ export class TerminalDialog extends LitElement {
   render() {
     return html`
         <dialog @close=${this.onNativeClose_}>
+          <slot name="icon"></slot>
           <slot name="title"></slot>
           <div id="content">
             <slot></slot>
