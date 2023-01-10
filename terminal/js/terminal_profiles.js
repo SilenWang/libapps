@@ -119,3 +119,20 @@ export async function cleanupLostValues(profileType) {
                !ids.includes(parts[3]);
       }));
 }
+
+/**
+ * Reset all NASSH and VSH profiles to use default terminal-profile.
+ *
+ * @param {string} profile
+ * @return {!Promise<void>}
+ */
+export async function resetTerminalProfileToDefault(profile) {
+  const profileTypes = [ProfileType.NASSH, ProfileType.VSH];
+  const items = await window.storage.getItems(null);
+  await window.storage.removeItems(
+      Object.entries(items).filter(([key, value]) => {
+        const parts = key.split('/');
+        return profileTypes.includes(parts[1]) && parts[2] === 'profiles' &&
+             parts[4] === 'terminal-profile' && value === profile;
+      }).map(([key, value]) => key));
+}
