@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a6b1302_5c3c85a5",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-01-10T08:38:06Z",
+      "side": 1,
+      "message": "nits:\n\n1. Is `terminal-settings-profile-header` a better name?\n2. you might want to shrink the \"+\" button size a bit. The hover circle background seems too big to me.",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 40
+      },
+      "revId": "b487743932dd16cf479dd5462a8232d337686223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
