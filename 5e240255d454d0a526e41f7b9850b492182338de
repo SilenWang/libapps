@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "687795a1_2f425677",
+        "filename": "terminal/js/terminal_profiles.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-01-11T06:16:33Z",
+      "side": 1,
+      "message": "... using `terminalProfile` to use the default terminal profile\n\nand then change the variable name `profile` to `terminalProfile`?",
+      "range": {
+        "startLine": 124,
+        "startChar": 35,
+        "endLine": 124,
+        "endChar": 67
+      },
+      "revId": "5e240255d454d0a526e41f7b9850b492182338de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
