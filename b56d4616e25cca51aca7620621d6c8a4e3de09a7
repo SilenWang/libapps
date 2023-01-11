@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2de3a24_ca8092e7",
+        "filename": "terminal/js/terminal_profiles.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-01-11T05:37:27Z",
+      "side": 1,
+      "message": "nit: this function resets the profile to default if the value equal to `profile`. It does not really care about whether `profile` is deleted or not. I would just remove `WhenDeleted` from the name and doc to avoid confusion.",
+      "range": {
+        "startLine": 130,
+        "startChar": 51,
+        "endLine": 130,
+        "endChar": 62
+      },
+      "revId": "b56d4616e25cca51aca7620621d6c8a4e3de09a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d7d89c6_9bd0858d",
+        "filename": "terminal/js/terminal_settings_profile_item.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-01-11T05:37:27Z",
+      "side": 1,
+      "message": "do we actually need the icon slot? Can we just put the icon inside the title \u003cdiv\u003e?",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 26
+      },
+      "revId": "b56d4616e25cca51aca7620621d6c8a4e3de09a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
