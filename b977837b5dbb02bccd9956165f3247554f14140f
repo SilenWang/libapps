@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "115e44bf_83179146",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-01-11T05:53:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a3f359d1_6dd072d4",
+      "range": {
+        "startLine": 219,
+        "startChar": 10,
+        "endLine": 219,
+        "endChar": 43
+      },
+      "revId": "b977837b5dbb02bccd9956165f3247554f14140f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39e3f305_8851af1b",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-11T05:20:55Z",
       "side": 1,
       "message": "remove space",
+      "range": {
+        "startLine": 225,
+        "startChar": 45,
+        "endLine": 225,
+        "endChar": 46
+      },
+      "revId": "b977837b5dbb02bccd9956165f3247554f14140f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "617d7af4_1f42d7f3",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-01-11T05:53:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39e3f305_8851af1b",
       "range": {
         "startLine": 225,
         "startChar": 45,
