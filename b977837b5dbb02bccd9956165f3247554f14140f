@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f359d1_6dd072d4",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-01-11T05:20:55Z",
+      "side": 1,
+      "message": "optional: logically, it makes more sense to put this inside `\u003cterminal-settings-category-selector\u003e` and above the first `\u003cterminal-settings-profile-item\u003e`. I think this can be achieved by adding a special attribute (e.g. `inactive`) to the header so that the \"category-selector\" will not consider it to be selectable",
+      "range": {
+        "startLine": 219,
+        "startChar": 10,
+        "endLine": 219,
+        "endChar": 43
+      },
+      "revId": "b977837b5dbb02bccd9956165f3247554f14140f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e3f305_8851af1b",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-01-11T05:20:55Z",
+      "side": 1,
+      "message": "remove space",
+      "range": {
+        "startLine": 225,
+        "startChar": 45,
+        "endLine": 225,
+        "endChar": 46
+      },
+      "revId": "b977837b5dbb02bccd9956165f3247554f14140f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
