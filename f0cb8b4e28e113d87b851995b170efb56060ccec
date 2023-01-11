@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f2aa0a4_10723966",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-01-11T04:37:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91c45def_647ec8b7",
+      "range": {
+        "startLine": 262,
+        "startChar": 49,
+        "endLine": 262,
+        "endChar": 61
+      },
+      "revId": "f0cb8b4e28e113d87b851995b170efb56060ccec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8931008_e77b57c1",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f102e022_0d5f650c",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-01-11T04:37:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8931008_e77b57c1",
+      "range": {
+        "startLine": 627,
+        "startChar": 8,
+        "endLine": 627,
+        "endChar": 23
+      },
+      "revId": "f0cb8b4e28e113d87b851995b170efb56060ccec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35f2e43e_c095b755",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-01-10T08:38:06Z",
       "side": 1,
       "message": "\"change to\" or \"switch to\"?",
+      "range": {
+        "startLine": 641,
+        "startChar": 31,
+        "endLine": 641,
+        "endChar": 37
+      },
+      "revId": "f0cb8b4e28e113d87b851995b170efb56060ccec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d120b25_0d990a2f",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-01-11T04:37:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35f2e43e_c095b755",
       "range": {
         "startLine": 641,
         "startChar": 31,
@@ -133,6 +205,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63456142_2dbc30b8",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-01-11T04:37:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d90fdda1_bddcf1ba",
+      "range": {
+        "startLine": 680,
+        "startChar": 43,
+        "endLine": 680,
+        "endChar": 70
+      },
+      "revId": "f0cb8b4e28e113d87b851995b170efb56060ccec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c974d476_7f545557",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-01-11T04:37:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5f704aea_fcc32ffa",
+      "range": {
+        "startLine": 680,
+        "startChar": 43,
+        "endLine": 680,
+        "endChar": 70
+      },
+      "revId": "f0cb8b4e28e113d87b851995b170efb56060ccec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d76f66d_6b0b524e",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-01-10T08:38:06Z",
       "side": 1,
       "message": "remove?",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 14
+      },
+      "revId": "f0cb8b4e28e113d87b851995b170efb56060ccec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df2d8bef_00403688",
+        "filename": "terminal/js/terminal_settings_profile_add.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-01-11T04:37:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d76f66d_6b0b524e",
       "range": {
         "startLine": 78,
         "startChar": 0,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d83222_e94dd753",
+        "filename": "terminal/js/terminal_settings_profile_item.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-01-11T04:37:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41c1b5e7_a26d4f33",
+      "range": {
+        "startLine": 59,
+        "startChar": 59,
+        "endLine": 59,
+        "endChar": 65
+      },
+      "revId": "f0cb8b4e28e113d87b851995b170efb56060ccec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffe7ecf5_03e39e54",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-01-10T08:38:06Z",
       "side": 1,
       "message": "nit: do you have to put this at the beginning? It is a bit weird since it is not the left most element. Same for the \u003c...-profile-add\u003e element",
+      "range": {
+        "startLine": 72,
+        "startChar": 9,
+        "endLine": 72,
+        "endChar": 25
+      },
+      "revId": "f0cb8b4e28e113d87b851995b170efb56060ccec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45f84fe0_bf1821f5",
+        "filename": "terminal/js/terminal_settings_profile_item.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-01-11T04:37:03Z",
+      "side": 1,
+      "message": "By putting it first and floating it right, it gives exactly the layout I want.",
+      "parentUuid": "ffe7ecf5_03e39e54",
       "range": {
         "startLine": 72,
         "startChar": 9,
