@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d51cdf_9e01b6f4",
+        "filename": "terminal/js/terminal_profiles.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-01-11T05:51:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2de3a24_ca8092e7",
+      "range": {
+        "startLine": 130,
+        "startChar": 51,
+        "endLine": 130,
+        "endChar": 62
+      },
+      "revId": "b56d4616e25cca51aca7620621d6c8a4e3de09a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d7d89c6_9bd0858d",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-11T05:37:27Z",
       "side": 1,
       "message": "do we actually need the icon slot? Can we just put the icon inside the title \u003cdiv\u003e?",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 26
+      },
+      "revId": "b56d4616e25cca51aca7620621d6c8a4e3de09a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0ab9aa2_50402192",
+        "filename": "terminal/js/terminal_settings_profile_item.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-01-11T05:51:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d7d89c6_9bd0858d",
       "range": {
         "startLine": 85,
         "startChar": 8,
