@@ -22,6 +22,30 @@
       },
       "revId": "5a45bb8cc840e125659287768211bf57d01fd05b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2552734_0e9a602d",
+        "filename": "terminal/js/terminal_ssh_dialog.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-01-11T04:05:15Z",
+      "side": 1,
+      "message": "Doing this breaks the dialog when profile goes from having 1 to multiple.\n\nThe next time dialog.show() is called, we update the list of profiles which will trigger a new render().  But the ref doesn\u0027t exist at this point.  So after render, the dropdown doesn\u0027t have any value.",
+      "parentUuid": "f1d46f08_0484e432",
+      "range": {
+        "startLine": 288,
+        "startChar": 9,
+        "endLine": 289,
+        "endChar": 74
+      },
+      "revId": "5a45bb8cc840e125659287768211bf57d01fd05b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
