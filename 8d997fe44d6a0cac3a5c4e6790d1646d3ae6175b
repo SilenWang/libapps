@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "316afed0_797e7338",
+        "filename": "terminal/js/terminal_context_menu.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-01-12T08:25:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "127838e6_573d97ff",
+      "range": {
+        "startLine": 43,
+        "startChar": 28,
+        "endLine": 43,
+        "endChar": 61
+      },
+      "revId": "8d997fe44d6a0cac3a5c4e6790d1646d3ae6175b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a98652ac_c3cec86b",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-12T07:22:03Z",
       "side": 1,
       "message": "So the message is \"Remove $PROFILE$?\". Is it better to support the profile name with quotes?",
+      "range": {
+        "startLine": 557,
+        "startChar": 9,
+        "endLine": 557,
+        "endChar": 54
+      },
+      "revId": "8d997fe44d6a0cac3a5c4e6790d1646d3ae6175b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d41225a4_a30985c5",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-01-12T08:25:44Z",
+      "side": 1,
+      "message": "This message used to have quotes, but the UI spec from Tim was to remove them.",
+      "parentUuid": "a98652ac_c3cec86b",
       "range": {
         "startLine": 557,
         "startChar": 9,
