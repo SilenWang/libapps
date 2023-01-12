@@ -2007,6 +2007,10 @@
 		"description": "Label to manage Linux developer settings.",
 		"message": "Manage"
 	},
+	"TERMINAL_HOME_MOUNT": {
+		"description": "The label for the mount button. Used to access (mount) remote directories over SSH.  Mounting will add a new entry to the Files app.  Note, translate 'Files' as the ChromeOS Files app.",
+		"message": "Mount to Files"
+	},
 	"TERMINAL_HOME_NEW_LINUX": {
 		"description": "Title for a dialog to create a New Linux container.",
 		"message": "New Linux"
