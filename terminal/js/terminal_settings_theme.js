@@ -339,7 +339,7 @@ export class TerminalSettingsThemeElement extends LitElement {
 
       .theme[active-theme] .label {
         background-color: var(--cros-highlight-color);
-        color: var(--google-blue-600);
+        color: var(--cros-color-prominent);
       }
 
       .reset {
