@@ -16,6 +16,24 @@
       "message": "Hi Joel, it looks like you also need to update the tast code? At least for the DeleteSSHConnection() function https://osscs.corp.google.com/chromiumos/chromiumos/codesearch/+/main:src/platform/tast-tests/src/chromiumos/tast/local/crostini/ui/terminalapp/terminalapp.go;l\u003d155;drc\u003d98d40b4b44215a7f50d1b7d67663032715925231",
       "revId": "cdeb390161ab38dcb42dd9da0a2b99fdfff8cbde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39dc681e_3c598231",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-01-17T20:43:50Z",
+      "side": 1,
+      "message": "thanks",
+      "parentUuid": "a0083ba0_7fe003e5",
+      "revId": "cdeb390161ab38dcb42dd9da0a2b99fdfff8cbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
