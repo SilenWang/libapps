@@ -29,6 +29,13 @@ export class TerminalContextMenu extends LitElement {
      * @public {!Array<{name: string, action: function()}>}
      */
     this.items = [];
+
+    this.onClick_ = () => this.hide();
+    this.onKeydown_ = () => {
+      if (event.key === 'Escape') {
+        this.hide();
+      }
+    };
   }
 
   /** @override */
@@ -78,10 +85,17 @@ export class TerminalContextMenu extends LitElement {
   show(cursorPosition) {
     positionElementWithinWindow(this, cursorPosition);
     this.style.visibility = 'visible';
+    // Delay adding listeners until any existing events have finished.
+    setTimeout(() => {
+      this.ownerDocument.addEventListener('click', this.onClick_);
+      this.ownerDocument.addEventListener('keydown', this.onKeydown_);
+    });
   }
 
   hide() {
     this.style.visibility = 'hidden';
+    this.ownerDocument.removeEventListener('click', this.onClick_);
+    this.ownerDocument.removeEventListener('keydown', this.onKeydown_);
   }
 
   /** @override */
