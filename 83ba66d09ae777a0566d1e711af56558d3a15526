@@ -22,6 +22,30 @@
       },
       "revId": "83ba66d09ae777a0566d1e711af56558d3a15526",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdabe602_3b64ea40",
+        "filename": "terminal/js/terminal_context_menu.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-01-20T05:06:43Z",
+      "side": 1,
+      "message": "1. thanks, capture fixed it\n2. done\n3. irrelevant now, but keyCode is the only way to make shortcuts work correctly across different language keyboards and different layouts like dvorak.",
+      "parentUuid": "1984d993_baf15059",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 43
+      },
+      "revId": "83ba66d09ae777a0566d1e711af56558d3a15526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
