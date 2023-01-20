@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1984d993_baf15059",
+        "filename": "terminal/js/terminal_context_menu.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-01-20T04:25:00Z",
+      "side": 1,
+      "message": "1. This does not seems to be working in the terminal. I think the reason is that xterm.js will stop the keyboard event from propagation. I think maybe we should listen the event at the capture phrase (i.e. `addEventListener(..., ..., {capture: true})`)\n\n2. I am thinking maybe we should hide the menu on any keystroke?\n3. nit: maybe use do `event.key \u003d\u003d\u003d \"Escape\"` instead. It is more readable and not deprecated",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 43
+      },
+      "revId": "83ba66d09ae777a0566d1e711af56558d3a15526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
