@@ -81,17 +81,20 @@ export class TerminalContextMenu extends LitElement {
     positionElementWithinWindow(this, cursorPosition);
     this.style.visibility = 'visible';
     // Delay adding listeners until any existing events have finished.
+    const options = {capture: true};
+    const onEvent = () => {
+      this.ownerDocument.removeEventListener('click', onEvent, options);
+      this.ownerDocument.removeEventListener('keydown', onEvent, options);
+      this.hide();
+    };
     setTimeout(() => {
-      const options = {capture: true};
-      this.ownerDocument.addEventListener('click', this.hideBound_, options);
-      this.ownerDocument.addEventListener('keydown', this.hideBound_, options);
+      this.ownerDocument.addEventListener('click', onEvent, options);
+      this.ownerDocument.addEventListener('keydown', onEvent, options);
     });
   }
 
   hide() {
     this.style.visibility = 'hidden';
-    this.ownerDocument.removeEventListener('click', this.hideBound_);
-    this.ownerDocument.removeEventListener('keydown', this.hideBound_);
   }
 
   /** @override */
