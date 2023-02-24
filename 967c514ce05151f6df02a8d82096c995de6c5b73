@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eba24ca_0c2d1c5c",
+        "filename": "terminal/js/terminal_context_menu.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-02-24T04:50:09Z",
+      "side": 1,
+      "message": "tested ok",
+      "parentUuid": "387677a2_c9d21af8",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 30
+      },
+      "revId": "967c514ce05151f6df02a8d82096c995de6c5b73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03f2b73d_6c75228a",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-24T04:34:30Z",
       "side": 1,
       "message": "maybe double check that if we have scrolled the page (e.g. there are a lot of connections, and we scrolled to the bottom of the page), clicking the button still position the menu correctly.\n\nI am also not sure if it will work well when we scroll the page and the menu has already opened. Although this might not be too important.",
+      "range": {
+        "startLine": 590,
+        "startChar": 0,
+        "endLine": 590,
+        "endChar": 74
+      },
+      "revId": "967c514ce05151f6df02a8d82096c995de6c5b73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25785da8_10f83add",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-02-24T04:50:09Z",
+      "side": 1,
+      "message": "When a menu is at the bottom of the page, we do position the menu correctly to still be in the page bounds.\n\nMenu does not work if we scroll, but I think this is not important for now.",
+      "parentUuid": "03f2b73d_6c75228a",
       "range": {
         "startLine": 590,
         "startChar": 0,
