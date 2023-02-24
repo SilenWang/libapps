@@ -584,6 +584,7 @@ export class TerminalHomeApp extends LitElement {
       action: () => this.openSSHDeleteDialog(sshConnection),
     });
 
+    this.sshConnectionMenuRef_.value.label = msg('HTERM_OPTIONS_BUTTON_LABEL');
     this.sshConnectionMenuRef_.value.items = items;
     this.sshConnectionMenuRef_.value.show({x: event.clientX, y: event.clientY});
   }
