@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "724b676f_4c599566",
+        "filename": "terminal/js/terminal_settings_theme.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-03-06T23:58:28Z",
+      "side": 1,
+      "message": "nit: why create a variable when it is only used once",
+      "range": {
+        "startLine": 383,
+        "startChar": 10,
+        "endLine": 383,
+        "endChar": 15
+      },
+      "revId": "cf3e5e61b47bd6cb7b21e3a690a752871a69c657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
