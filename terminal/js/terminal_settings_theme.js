@@ -380,12 +380,14 @@ export class TerminalSettingsThemeElement extends LitElement {
     const span = (color, text) => {
       return html`<span style="color:${color};font-weight:bold">${text}</span>`;
     };
+    const title = msg('TERMINAL_TITLE_THEME');
     return html`
         <div id="themes">${Object.values(THEMES).map((t) => html`
           <div id="${t.id}" class="theme"
               ?active-theme="${this.theme_.id === t.id}"
               ?reset-theme="${this.theme_.hasVariations()}">
             <div class="theme-inner" tabindex="0"
+                aria-label="${title} ${msg(t.translationKey)}"
                 @click="${this.onClicked_}"
                 @keydown="${this.onKeydown_}">
               <div class="preview" aria-hidden="true"
