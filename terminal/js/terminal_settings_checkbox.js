@@ -25,6 +25,10 @@ export class TerminalSettingsCheckboxElement extends TerminalSettingsElement {
       preference: {
         type: String,
       },
+      dataAriaLabel: {
+        type: String,
+        attribute: 'data-aria-label',
+      },
       // The preference value, which does not have to be a boolean. See property
       // |converter|.
       value: {
@@ -110,6 +114,7 @@ export class TerminalSettingsCheckboxElement extends TerminalSettingsElement {
   render() {
     return html`
         <input id="checkbox" type="checkbox" @change="${this.onUiChanged_}"
+            aria-label="${this.dataAriaLabel}"
             .checked="${this.converter.toChecked(this.value)}" />
     `;
   }
