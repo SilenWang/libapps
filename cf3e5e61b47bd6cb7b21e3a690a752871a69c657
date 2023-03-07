@@ -22,6 +22,30 @@
       },
       "revId": "cf3e5e61b47bd6cb7b21e3a690a752871a69c657",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eee7406_6f7166a9",
+        "filename": "terminal/js/terminal_settings_theme.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-03-07T00:17:43Z",
+      "side": 1,
+      "message": "It is mostly to help formatting, but I\u0027ve removed this var since you asked.",
+      "parentUuid": "724b676f_4c599566",
+      "range": {
+        "startLine": 383,
+        "startChar": 10,
+        "endLine": 383,
+        "endChar": 15
+      },
+      "revId": "cf3e5e61b47bd6cb7b21e3a690a752871a69c657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
