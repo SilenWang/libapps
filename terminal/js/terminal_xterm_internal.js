@@ -234,10 +234,16 @@ export class XtermInternal {
     const terminalElement = this.terminal_.element;
     const xtermA11yElement = terminalElement.querySelector(
         '.xterm-accessibility');
+    const xtermScreenElement = terminalElement.querySelector(
+        '.xterm-screen');
+
+    for (const canvas of terminalElement.querySelectorAll('canvas')) {
+      canvas.ariaHidden = true;
+    }
 
     // Surround xtermA11yElement with the buttons.
     xtermA11yElement.insertAdjacentElement('beforebegin', a11yPageUpButton);
-    xtermA11yElement.insertAdjacentElement('afterend', a11yPageDownButton);
+    xtermScreenElement.insertAdjacentElement('afterend', a11yPageDownButton);
 
     // When a screen reader user move the focus (away from the terminal input
     // field), they normally move it upwards because the history output are at
