@@ -22,7 +22,8 @@ describe('terminal_home_app_tests.js', () => {
       for (let i = 0; i < 3; i++) {
         await this.el.updateComplete;
       }
-      return this.el.shadowRoot.querySelectorAll('h3, h4');
+      return this.el.shadowRoot.querySelectorAll(
+          'h3, h4, .rowlabel, .sublabel');
     };
   });
 
