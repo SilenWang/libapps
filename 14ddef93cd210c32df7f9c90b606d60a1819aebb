@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b562f654_440a5a07",
+        "filename": "terminal/js/terminal_context_menu.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-03-21T04:50:58Z",
+      "side": 1,
+      "message": "nit: it is easier to read to put this in a method instead of inlining it",
+      "range": {
+        "startLine": 124,
+        "startChar": 11,
+        "endLine": 124,
+        "endChar": 18
+      },
+      "revId": "14ddef93cd210c32df7f9c90b606d60a1819aebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ea8c217_a9034d71",
+        "filename": "terminal/js/terminal_context_menu.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-03-21T04:50:58Z",
+      "side": 1,
+      "message": "super nit: switch is a bit cleaner",
+      "range": {
+        "startLine": 125,
+        "startChar": 12,
+        "endLine": 125,
+        "endChar": 14
+      },
+      "revId": "14ddef93cd210c32df7f9c90b606d60a1819aebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
