@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "574fe638_956d39d2",
+        "filename": "terminal/js/terminal_context_menu.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-03-21T05:02:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b562f654_440a5a07",
+      "range": {
+        "startLine": 124,
+        "startChar": 11,
+        "endLine": 124,
+        "endChar": 18
+      },
+      "revId": "14ddef93cd210c32df7f9c90b606d60a1819aebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ea8c217_a9034d71",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-21T04:50:58Z",
       "side": 1,
       "message": "super nit: switch is a bit cleaner",
+      "range": {
+        "startLine": 125,
+        "startChar": 12,
+        "endLine": 125,
+        "endChar": 14
+      },
+      "revId": "14ddef93cd210c32df7f9c90b606d60a1819aebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f496276b_7cf09aa6",
+        "filename": "terminal/js/terminal_context_menu.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-03-21T05:02:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ea8c217_a9034d71",
       "range": {
         "startLine": 125,
         "startChar": 12,
