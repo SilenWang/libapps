@@ -108,7 +108,7 @@ export class TerminalContextMenu extends LitElement {
     };
     this.ownerDocument.addEventListener('click', onClick, options);
     this.ownerDocument.addEventListener('keydown', onKeydown, options);
-    this.renderRoot.querySelector('li').focus();
+    this.renderRoot.querySelector('ul').focus();
   }
 
   hide() {
@@ -118,7 +118,18 @@ export class TerminalContextMenu extends LitElement {
   /** @override */
   render() {
     return html`
-      <ul tabindex="0" role="menu" aria-label="${this.label}">
+      <ul tabindex="0" role="menu" aria-label="${this.label}"
+          @keydown=${(e) => {
+            if (e.code === 'ArrowUp') {
+              e.target.lastElementChild.focus();
+            } else if (e.code === 'ArrowDown') {
+              e.target.firstElementChild.focus();
+            } else {
+              return;
+            }
+            e.preventDefault();
+            e.stopPropagation();
+          }}>
         ${this.items.map((i) => html`
           <li tabindex="0" role="menuitem"
               @click=${(e) => {
@@ -129,16 +140,17 @@ export class TerminalContextMenu extends LitElement {
                 if (['Enter', 'Space'].includes(e.code)) {
                   this.hide();
                   i.action();
-                }
-                if (e.code === 'ArrowUp') {
-                  e.preventDefault();
+                } else if (e.code === 'ArrowUp') {
                   (e.target.previousElementSibling ||
                    e.target.parentElement.lastElementChild).focus();
                 } else if (e.code === 'ArrowDown') {
-                  e.preventDefault();
                   (e.target.nextElementSibling ||
                    e.target.parentElement.firstElementChild).focus();
+                } else {
+                  return;
                 }
+                e.preventDefault();
+                e.stopPropagation();
               }
           }>
           ${i.name}
