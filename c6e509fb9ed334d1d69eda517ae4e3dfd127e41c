@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d61bda8_b886a667",
+        "filename": "terminal/js/terminal_context_menu.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-03-21T04:11:41Z",
+      "side": 1,
+      "message": "what do you think about always handling the keydown event on the \u003cul\u003e? You can still check e.target or the current focus element to figure out which item is selected.\n\nA even better solution is to extract the menu part from TerminalDropdownElement, which already handles keyboard navigation. But this might require more work.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 29
+      },
+      "revId": "c6e509fb9ed334d1d69eda517ae4e3dfd127e41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
