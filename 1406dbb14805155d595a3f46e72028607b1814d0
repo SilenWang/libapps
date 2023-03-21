@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9492fcb1_8eddf732",
+        "filename": "terminal/js/terminal_context_menu.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-03-21T05:14:02Z",
+      "side": 1,
+      "message": "optional nit: I think onKeydown (or onUlKeydown) is a better name",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 17
+      },
+      "revId": "1406dbb14805155d595a3f46e72028607b1814d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
