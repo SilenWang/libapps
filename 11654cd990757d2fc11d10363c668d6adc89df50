@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46aa2d10_4dc3ffe6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-03-24T00:44:04Z",
+      "side": 1,
+      "message": "UX have asked to remove circle from icon.",
+      "revId": "11654cd990757d2fc11d10363c668d6adc89df50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
