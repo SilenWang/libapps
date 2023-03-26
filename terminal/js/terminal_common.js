@@ -191,6 +191,15 @@ export function definePrefs(prefs) {
   prefs.definePreference('theme', DEFAULT_THEME);
   prefs.definePreference('theme-variations', {});
   prefs.definePreference('line-height', 1);
+
+  // Background image multi-profile migration.
+  // TODO(joelhockey): Remove after M120.
+  const key = 'background-image';
+  const img = window.localStorage.getItem(key);
+  if (img) {
+    window.localStorage.setItem('/hterm/profiles/default/' + key, img);
+    window.localStorage.removeItem(key);
+  }
 }
 
 /**
