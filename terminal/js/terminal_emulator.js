@@ -373,6 +373,7 @@ class BackgroundImageWatcher {
   constructor(prefs, onChange) {
     this.prefs_ = prefs;
     this.onChange_ = onChange;
+    this.localStorageKey_ = prefs.prefix + BACKGROUND_IMAGE_KEY;
   }
 
   /**
@@ -380,7 +381,7 @@ class BackgroundImageWatcher {
    */
   watch() {
     window.addEventListener('storage', (e) => {
-      if (e.key === BACKGROUND_IMAGE_KEY) {
+      if (e.key === this.localStorageKey_) {
         this.onChange_(this.getBackgroundImage());
       }
     });
@@ -390,7 +391,7 @@ class BackgroundImageWatcher {
   }
 
   getBackgroundImage() {
-    const image = window.localStorage.getItem(BACKGROUND_IMAGE_KEY);
+    const image = window.localStorage.getItem(this.localStorageKey_);
     if (image) {
       return `url(${image})`;
     }

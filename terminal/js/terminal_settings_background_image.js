@@ -65,9 +65,20 @@ export class TerminalSettingsBackgroundImageElement extends LitElement {
   constructor() {
     super();
     /** @private {string} */
-    this.imagePreviewSrc_ = window.localStorage.getItem(PREFERENCE) || '';
+    this.key_ = '';
+    /** @private {string} */
+    this.imagePreviewSrc_ = '';
     /** @private {string} */
     this.errorMsg_ = '';
+    const boundProfileChanged = this.profileChanged_.bind(this);
+    window.preferenceManager.addPrefixObserver(boundProfileChanged);
+    this.profileChanged_();
+  }
+
+  /** @private */
+  profileChanged_() {
+    this.key_ = window.preferenceManager.prefix + PREFERENCE;
+    this.imagePreviewSrc_ = window.localStorage.getItem(this.key_) || '';
   }
 
   /** @override */
@@ -107,7 +118,7 @@ export class TerminalSettingsBackgroundImageElement extends LitElement {
   onRemove_(event) {
     this.imagePreviewSrc_ = '';
     this.errorMsg_ = '';
-    window.localStorage.removeItem(PREFERENCE);
+    window.localStorage.removeItem(this.key_);
   }
 
   /** @param {!Event} event */
@@ -124,7 +135,7 @@ export class TerminalSettingsBackgroundImageElement extends LitElement {
   /** @param {string} dataUrl */
   onFileLoad_(dataUrl) {
     try {
-      window.localStorage.setItem(PREFERENCE, dataUrl);
+      window.localStorage.setItem(this.key_, dataUrl);
       this.imagePreviewSrc_ = dataUrl;
     } catch (e) {
       console.error(e);
