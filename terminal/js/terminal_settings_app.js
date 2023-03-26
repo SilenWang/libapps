@@ -763,11 +763,17 @@ export class TerminalSettingsApp extends LitElement {
    * @private
    */
   async onSettingsProfileDelete_(e) {
+    const deleted = e.detail.profile;
+    // Clear any background images.
+    window.localStorage.removeItem(
+      `/hterm/profiles/${deleted}/background-image`);
+
+    // Set new active profile.
     let active = this.activeSettingsProfile_;
     const activeIndex = this.settingsProfiles_.indexOf(active);
     await this.updateSettingsProfiles_();
     // If active profile is deleted, then select previous.
-    if (active === e.detail.profile) {
+    if (active === deleted) {
       active = this.settingsProfiles_[activeIndex - 1];
     }
     this.clickProfile_(active);
