@@ -22,6 +22,30 @@
       },
       "revId": "9aadaf4a8de9d17d6e1efa54a284fbfd718e07ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b33d00d3_3551644c",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-03-27T05:14:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7bd8e31e_f040ec3b",
+      "range": {
+        "startLine": 463,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 28
+      },
+      "revId": "9aadaf4a8de9d17d6e1efa54a284fbfd718e07ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
