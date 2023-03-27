@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8938a4f2_4a387a52",
+        "filename": "terminal/js/terminal_linux_dialog.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-03-27T05:06:31Z",
+      "side": 1,
+      "message": "There two do not seem to be used",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 36
+      },
+      "revId": "7c62d7f8d7a92f5803e6b39d1c51e869830bdd86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2ea51a5_6bbf191c",
+        "filename": "terminal/js/terminal_profiles.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-03-27T05:06:31Z",
+      "side": 1,
+      "message": "indent",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 4
+      },
+      "revId": "7c62d7f8d7a92f5803e6b39d1c51e869830bdd86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
