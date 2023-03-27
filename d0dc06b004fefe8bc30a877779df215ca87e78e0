@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2a8af97_35f1a880",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-03-27T04:55:44Z",
+      "side": 1,
+      "message": "Sorry for the back and forth. But can we also have a `backgroundImageLocalStorageKeyForProfileId()` so that TerminalSettingsApp also does not need to construct the key by itself?\n\nI am thinking we can have this code here:\n\n```\nexport function backgroundImageLocalStorageKey(prefs) {\n    return backgroundImageLocalStorageKeyForProfileId(\n        // The prefix is \u0027/hterm/profile/${profileId}/\u0027\n        prefs.prefix.split(\u0027/\u0027)[3]);\n}\n\nexport function backgroundImageLocalStorageKeyForProfileId(profileId) {\n    return `background-image-${profileID}`;\n}\n```\n\nI don\u0027t quite care about the code in definePrefs() because it is going to be removed soon anyway.",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 1
+      },
+      "revId": "d0dc06b004fefe8bc30a877779df215ca87e78e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
