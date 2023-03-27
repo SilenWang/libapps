@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b86f4967_a2270c0f",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-03-27T03:11:38Z",
+      "side": 1,
+      "message": "I am hoping that we can always rely on the common function to get the key. I see that the problem is we don\u0027t have the hterm pref prefix available here. We can add a static function hterm.PreferenceManager.getPrefix(profileId) to solve this. \n\nAlternatively, we can forget about hterm pref path and use something like `background-image-{profileId}` as the key. I think `backgroundImageLocalStorageKey(prefs)` can extract the profileId from the last component of `prefs.prefix`",
+      "range": {
+        "startLine": 769,
+        "startChar": 6,
+        "endLine": 769,
+        "endChar": 51
+      },
+      "revId": "90299e5466334ffa977a45a23163fd005ddeb48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
