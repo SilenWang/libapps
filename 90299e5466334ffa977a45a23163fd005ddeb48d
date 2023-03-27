@@ -22,6 +22,30 @@
       },
       "revId": "90299e5466334ffa977a45a23163fd005ddeb48d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ef53a2_1a41b798",
+        "filename": "terminal/js/terminal_settings_app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-03-27T04:11:50Z",
+      "side": 1,
+      "message": "Done\n\nUsing background-image-{profileId}",
+      "parentUuid": "b86f4967_a2270c0f",
+      "range": {
+        "startLine": 769,
+        "startChar": 6,
+        "endLine": 769,
+        "endChar": 51
+      },
+      "revId": "90299e5466334ffa977a45a23163fd005ddeb48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
