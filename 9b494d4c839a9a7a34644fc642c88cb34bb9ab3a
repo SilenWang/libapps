@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6445307d_6ec131d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-03-27T01:14:21Z",
+      "side": 1,
+      "message": "It looks like we don\u0027t remove the image in localstroage when a profile is removed. Can we add that?",
+      "revId": "9b494d4c839a9a7a34644fc642c88cb34bb9ab3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58f09efe_647072a0",
+        "filename": "terminal/js/terminal_emulator.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-03-27T01:14:21Z",
+      "side": 1,
+      "message": "We have a few places that needs this storage key. It is better to centralize it into a function in terminal_common.js.",
+      "range": {
+        "startLine": 376,
+        "startChar": 9,
+        "endLine": 376,
+        "endChar": 25
+      },
+      "revId": "9b494d4c839a9a7a34644fc642c88cb34bb9ab3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ee45ca_c5e45d88",
+        "filename": "terminal/js/terminal_settings_background_image.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-03-27T01:14:21Z",
+      "side": 1,
+      "message": "nit: just inline the expression?",
+      "range": {
+        "startLine": 73,
+        "startChar": 10,
+        "endLine": 73,
+        "endChar": 29
+      },
+      "revId": "9b494d4c839a9a7a34644fc642c88cb34bb9ab3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
