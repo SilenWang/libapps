@@ -775,6 +775,26 @@ export class RelaySocket extends Socket {
     this.tcpNoDelay_ = false;
   }
 
+  /**
+   * @param {TCPSocket} socket
+   */
+  async setTCPSocket(socket) {
+    this.socket_ = socket;
+    try {
+      const {readable, writable, remoteAddress, remotePort} =
+        await this.socket_.opened;
+      this.directSocketsReader_ = readable.getReader();
+      this.directSocketsWriter_ = writable.getWriter();
+      this.address = remoteAddress;
+      this.port = remotePort;
+    } catch (e) {
+      this.socket_ = null;
+      console.warn('setTCPSocket failed.', e);
+      return WASI.errno.ENETUNREACH;
+    }
+    return WASI.errno.ESUCCESS;
+  }
+
   /** @override */
   async connect(address, port) {
     this.debug(`connect(${address}, ${port})`);
@@ -792,24 +812,18 @@ export class RelaySocket extends Socket {
       options.keepAliveDelay = 75000;
     }
 
-    this.socket_ = new TCPSocket(address, port, options);
-
-    try {
-      const {readable, writable} = await this.socket_.opened;
-      this.directSocketsReader_ = readable.getReader();
-      this.directSocketsWriter_ = writable.getWriter();
-    } catch (e) {
-      this.socket_ = null;
-      console.warn('Connecting failed.', e);
-      return WASI.errno.ENETUNREACH;
-    }
-
-    this.address = address;
-    this.port = port;
-
+    this.setTCPSocket(new TCPSocket(address, port, options));
     this.pollData_();
 
     return WASI.errno.ESUCCESS;
+  }
+
+  /** @override */
+  async bind(address, port) {
+    const handle = new WebTCPServerSocket(
+      this.domain, this.filetype, this.protocol);
+    await handle.bind(address, port);
+    return handle;
   }
 
   /**
@@ -967,6 +981,128 @@ export class RelaySocket extends Socket {
   /** @override */
   static isSupported() {
     return window?.TCPSocket !== undefined;
+  }
+}
+
+/*
+* A TCP/IP based server socket backed by the
+* Direct Sockets API - TCPServerSocket.
+*/
+export class WebTCPServerSocket extends Socket {
+  /**
+   * @param {number} domain
+   * @param {number} type
+   * @param {number} protocol
+   */
+  constructor(domain, type, protocol) {
+    super(domain, type, protocol);
+
+    this.socket_ = null;
+
+    this.incomingConnectionReader_ = null;
+
+    this.tcpKeepAlive_ = false;
+    this.tcpNoDelay_ = false;
+
+    this.clients_ = [];
+    this.callback_ = null;
+  }
+
+  /** @override */
+  async bind(address, port) {
+    this.address = address;
+    this.port = port;
+    return this;
+  }
+
+
+  /** @override */
+  async listen(backlog_) {
+    if (this.address == null || this.port == null) {
+      return WASI.errno.EINVAL;
+    }
+    this.socket_ = new TCPServerSocket(
+      this.address, {localPort : this.port, backlog : backlog_});
+    try {
+      const {readable, localAddress, localPort} = await this.socket_.opened;
+      // Update the local address/port with
+      // the actual address/port from TCPServerSocketOpenInfo.
+      this.address = localAddress;
+      this.port = localPort;
+      this.incomingConnectionReader_ = readable.getReader();
+      this.pollConnection_();
+      return WASI.errno.ESUCCESS;
+    } catch (e) {
+      this.socket_ = null;
+      console.warn('listen failed. ', e);
+      return WASI.errno.ENETUNREACH;
+    }
+  }
+
+  /** 
+   * Polls incoming connection.
+   * Addes created connection to clients_.
+   */
+  async pollConnection_() {
+    while (true) {
+      const {value:acceptedSocket, done} =
+        await this.incomingConnectionReader_.read();
+      if (done) {
+        break;
+      }
+      if (acceptedSocket !== undefined) {
+        const socket = new WebTcpSocket(
+          this.domain, this.filetype, this.protocol);
+        await socket.setTCPSocket(acceptedSocket);
+        socket.pollData_();
+        this.clients_.push(socket);
+        if (this.callback_) {
+          this.callback_();
+        }
+        if (this.receiveListener_) {
+          this.receiveListener_();
+        }
+      }
+    }
+  }
+
+  /** @override */
+  async accept() {
+    const result = this.clients_.shift();
+    if (result !== undefined) {
+      return result;
+    }
+
+    return new Promise((resolve) => {
+      this.callback_ = () => {
+        resolve(this.clients_.shift());
+        this.callback_ = null;
+      };
+    });
+  }
+
+  /** @override */
+  async close() {
+    if (this.socket_ === null) {
+      return;
+    }
+
+    if (this.incomingConnectionReader_ !== null) {
+      this.incomingConnectionReader_.releaseLock();
+    }
+
+    this.incomingConnectionReader_ = null;
+
+    try {
+      this.socket_.close();
+      await this.socket_.closed;
+      this.socket_ = null;
+    } catch (e) {
+      console.warn('Error with closing socket.', e);
+    }
+
+    this.address = null;
+    this.port = null;
   }
 }
 
