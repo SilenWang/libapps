@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "818b8ee3_589487ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1556502
+      },
+      "writtenOn": "2023-03-31T21:06:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6ac2a6e_274069f2",
+      "revId": "5822af9c5bd09667ac79753ab5f89551ffddce98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a75e9fae_fa2a2bab",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-03-31T20:44:14Z",
       "side": 1,
       "message": "maybe check the bind return value like ChromeTcpSocket does, and make WebTcpServerSocket.bind return ESUCCESS?",
+      "range": {
+        "startLine": 825,
+        "startChar": 4,
+        "endLine": 825,
+        "endChar": 37
+      },
+      "revId": "5822af9c5bd09667ac79753ab5f89551ffddce98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3becd0b8_ba261343",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1556502
+      },
+      "writtenOn": "2023-03-31T21:06:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a75e9fae_fa2a2bab",
       "range": {
         "startLine": 825,
         "startChar": 4,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd4aff76_61675ceb",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1556502
+      },
+      "writtenOn": "2023-03-31T21:06:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e12b5dc_d4134861",
+      "range": {
+        "startLine": 994,
+        "startChar": 0,
+        "endLine": 996,
+        "endChar": 2
+      },
+      "revId": "5822af9c5bd09667ac79753ab5f89551ffddce98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2d2f576_be0d6b82",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-03-31T20:44:14Z",
       "side": 1,
       "message": "these aren\u0027t used",
+      "range": {
+        "startLine": 1010,
+        "startChar": 0,
+        "endLine": 1011,
+        "endChar": 29
+      },
+      "revId": "5822af9c5bd09667ac79753ab5f89551ffddce98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "387976d7_a8970818",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1556502
+      },
+      "writtenOn": "2023-03-31T21:06:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2d2f576_be0d6b82",
       "range": {
         "startLine": 1010,
         "startChar": 0,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f448477_8df42c54",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1556502
+      },
+      "writtenOn": "2023-03-31T21:06:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61faea8a_a4ecfd24",
+      "range": {
+        "startLine": 1026,
+        "startChar": 15,
+        "endLine": 1026,
+        "endChar": 23
+      },
+      "revId": "5822af9c5bd09667ac79753ab5f89551ffddce98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "242bc8dc_889e89d4",
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "637da0e5_91df7f7b",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1556502
+      },
+      "writtenOn": "2023-03-31T21:06:15Z",
+      "side": 1,
+      "message": "I think the only possible thing that could fail TCPServerSocket is `EADDRINUSE`. \nAll the other error code should be unreachable.\nhttps://man7.org/linux/man-pages/man2/listen.2.html",
+      "parentUuid": "242bc8dc_889e89d4",
+      "range": {
+        "startLine": 1044,
+        "startChar": 24,
+        "endLine": 1044,
+        "endChar": 35
+      },
+      "revId": "5822af9c5bd09667ac79753ab5f89551ffddce98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "146415a5_c67ca6d6",
@@ -146,6 +284,30 @@
       "writtenOn": "2023-03-31T20:44:14Z",
       "side": 1,
       "message": "nit: Adds",
+      "range": {
+        "startLine": 1050,
+        "startChar": 5,
+        "endLine": 1050,
+        "endChar": 10
+      },
+      "revId": "5822af9c5bd09667ac79753ab5f89551ffddce98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "369a808d_c06cd749",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1556502
+      },
+      "writtenOn": "2023-03-31T21:06:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "146415a5_c67ca6d6",
       "range": {
         "startLine": 1050,
         "startChar": 5,
