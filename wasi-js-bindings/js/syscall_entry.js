@@ -850,14 +850,38 @@ export class WasiPreview1 extends Base {
     return this.handle_sched_yield();
   }
 
-  /** @override */
-  sys_sock_recv(fd, ri_data, ri_flags, ro_datalen_ptr, ro_flags_ptr) {
-    return WASI.errno.ENOSYS;
+  /**
+   * @override
+   * @param {!WASI_t.fd} fd
+   * @param {!WASI_t.pointer} ri_data_ptr
+   * @param {!WASI_t.size} ri_data_len
+   * @param {!WASI_t.u16} ri_flags
+   * @param {!WASI_t.pointer} ro_datalen_ptr
+   * @param {!WASI_t.pointer} ro_flags_ptr
+   * @return {!WASI_t.errno}
+   */
+  sys_sock_recv(fd, ri_data_ptr, ri_data_len, ri_flags, ro_datalen_ptr,
+                ro_flags_ptr) {
+    if (ri_flags !== 0) {
+      return WASI.errno.ENOTSUP;
+    }
+    return this.sys_fd_read(fd, ri_data_ptr, ri_data_len, ro_datalen_ptr);
   }
 
-  /** @override */
-  sys_sock_send(fd, si_data, si_flags, so_datalen_ptr) {
-    return WASI.errno.ENOSYS;
+  /**
+   * @override
+   * @param {!WASI_t.fd} fd
+   * @param {!WASI_t.pointer} si_data_ptr
+   * @param {!WASI_t.size} si_data_len
+   * @param {!WASI_t.u16} si_flags
+   * @param {!WASI_t.pointer} so_datalen_ptr
+   * @return {!WASI_t.errno}
+   */
+  sys_sock_send(fd, si_data_ptr, si_data_len, si_flags, so_datalen_ptr) {
+    if (si_flags !== 0) {
+      return WASI.errno.ENOTSUP;
+    }
+    return this.sys_fd_write(fd, si_data_ptr, si_data_len, so_datalen_ptr);
   }
 
   /** @override */
