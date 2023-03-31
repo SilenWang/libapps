@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6ac2a6e_274069f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2023-03-31T20:44:14Z",
+      "side": 1,
+      "message": "They like to prefix their commits with what part of the codebase they\u0027re changing, so this should be:\nwassh: sockets: Add WebTcpServerSocket based on TCPServerSocket",
+      "revId": "5822af9c5bd09667ac79753ab5f89551ffddce98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a75e9fae_fa2a2bab",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2023-03-31T20:44:14Z",
+      "side": 1,
+      "message": "maybe check the bind return value like ChromeTcpSocket does, and make WebTcpServerSocket.bind return ESUCCESS?",
+      "range": {
+        "startLine": 825,
+        "startChar": 4,
+        "endLine": 825,
+        "endChar": 37
+      },
+      "revId": "5822af9c5bd09667ac79753ab5f89551ffddce98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e12b5dc_d4134861",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2023-03-31T20:44:14Z",
+      "side": 1,
+      "message": "nit: indent one space",
+      "range": {
+        "startLine": 994,
+        "startChar": 0,
+        "endLine": 996,
+        "endChar": 2
+      },
+      "revId": "5822af9c5bd09667ac79753ab5f89551ffddce98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2d2f576_be0d6b82",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2023-03-31T20:44:14Z",
+      "side": 1,
+      "message": "these aren\u0027t used",
+      "range": {
+        "startLine": 1010,
+        "startChar": 0,
+        "endLine": 1011,
+        "endChar": 29
+      },
+      "revId": "5822af9c5bd09667ac79753ab5f89551ffddce98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61faea8a_a4ecfd24",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2023-03-31T20:44:14Z",
+      "side": 1,
+      "message": "nit: no underscore\n\nThe TCPServerSocket options below can be `{localPort: this.port, backlog}`.",
+      "range": {
+        "startLine": 1026,
+        "startChar": 15,
+        "endLine": 1026,
+        "endChar": 23
+      },
+      "revId": "5822af9c5bd09667ac79753ab5f89551ffddce98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "242bc8dc_889e89d4",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2023-03-31T20:44:14Z",
+      "side": 1,
+      "message": "can we add a TODO to map the exception to more specific error codes?",
+      "range": {
+        "startLine": 1044,
+        "startChar": 24,
+        "endLine": 1044,
+        "endChar": 35
+      },
+      "revId": "5822af9c5bd09667ac79753ab5f89551ffddce98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "146415a5_c67ca6d6",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2023-03-31T20:44:14Z",
+      "side": 1,
+      "message": "nit: Adds",
+      "range": {
+        "startLine": 1050,
+        "startChar": 5,
+        "endLine": 1050,
+        "endChar": 10
+      },
+      "revId": "5822af9c5bd09667ac79753ab5f89551ffddce98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
