@@ -34,6 +34,41 @@
       "parentUuid": "cdef90da_751e2df1",
       "revId": "eb720f0f3538fe013fe8073aea3a0ef39cfca5b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8e6065b_c68beaa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-02T05:35:29Z",
+      "side": 1,
+      "message": "adding functionality to this module that isn\u0027t explicitly used by openssh is fine.  i just didn\u0027t think this syscall was wired up anywhere in wasi-libc.",
+      "parentUuid": "6ad57366_7995d91f",
+      "revId": "eb720f0f3538fe013fe8073aea3a0ef39cfca5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50532c2a_8b8a0c36",
+        "filename": "wasi-js-bindings/js/syscall_entry.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-02T05:35:29Z",
+      "side": 1,
+      "message": "these types \u0026 updated signature belong in externs/70-syscall_entry.js",
+      "revId": "eb720f0f3538fe013fe8073aea3a0ef39cfca5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
