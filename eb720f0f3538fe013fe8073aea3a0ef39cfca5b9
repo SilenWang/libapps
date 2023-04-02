@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdef90da_751e2df1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-02T01:02:17Z",
+      "side": 1,
+      "message": "why do you need to implement these at all ?  the WASM code shouldn\u0027t be hitting these syscalls at all afaik.",
+      "revId": "eb720f0f3538fe013fe8073aea3a0ef39cfca5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
