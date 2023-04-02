@@ -16,6 +16,24 @@
       "message": "why do you need to implement these at all ?  the WASM code shouldn\u0027t be hitting these syscalls at all afaik.",
       "revId": "eb720f0f3538fe013fe8073aea3a0ef39cfca5b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ad57366_7995d91f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2023-04-02T01:47:11Z",
+      "side": 1,
+      "message": "As part of a team hackathon thing we\u0027re building an HTTP server on the Direct Sockets API and are using the Secure Shell infrastructure instead of emscripten. The server we\u0027re using uses send/recv.\n\nWhat\u0027s your opinion on implementing things that aren\u0027t needed by openssh, but make the WASI implementation more complete?",
+      "parentUuid": "cdef90da_751e2df1",
+      "revId": "eb720f0f3538fe013fe8073aea3a0ef39cfca5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
