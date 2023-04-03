@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9351cdcc_9d59f573",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2023-04-03T16:40:14Z",
+      "side": 1,
+      "message": "They\u0027re hooked up here:\nhttps://github.com/WebAssembly/wasi-libc/blob/6cd1be1f88cd90f17114b95d3ee7e106694aa92b/libc-bottom-half/cloudlibc/src/libc/sys/socket/send.c",
+      "parentUuid": "e8e6065b_c68beaa1",
+      "revId": "eb720f0f3538fe013fe8073aea3a0ef39cfca5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50532c2a_8b8a0c36",
@@ -67,6 +85,24 @@
       "writtenOn": "2023-04-02T05:35:29Z",
       "side": 1,
       "message": "these types \u0026 updated signature belong in externs/70-syscall_entry.js",
+      "revId": "eb720f0f3538fe013fe8073aea3a0ef39cfca5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "155aee66_b6772739",
+        "filename": "wasi-js-bindings/js/syscall_entry.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2023-04-03T16:40:14Z",
+      "side": 1,
+      "message": "The types didn\u0027t actually change, so I just removed these.",
+      "parentUuid": "50532c2a_8b8a0c36",
       "revId": "eb720f0f3538fe013fe8073aea3a0ef39cfca5b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
