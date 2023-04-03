@@ -712,6 +712,12 @@ export class VFS {
       dirpath += '/';
     }
 
+    // Don't include a trailing '.'.
+    if (path === '.') {
+      path = '';
+    }
+
+
     return `/${dirpath}${path}`;
   }
 
