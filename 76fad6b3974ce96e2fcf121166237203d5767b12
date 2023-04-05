@@ -304,6 +304,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d6364f0_14a2cb18",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1556502
+      },
+      "writtenOn": "2023-04-05T21:33:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1f926c7_0c142ae7",
+      "revId": "76fad6b3974ce96e2fcf121166237203d5767b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da28f498_8f44fd2f",
