@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b37394a_11ed9447",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1556502
+      },
+      "writtenOn": "2023-04-05T21:22:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3655329_76a4fedc",
+      "revId": "76fad6b3974ce96e2fcf121166237203d5767b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58301339_5ffc968c",
@@ -82,6 +100,24 @@
       "writtenOn": "2023-04-05T03:23:55Z",
       "side": 1,
       "message": "use `\u003d\u003d\u003d`",
+      "revId": "76fad6b3974ce96e2fcf121166237203d5767b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a9e48a_ee24220b",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1556502
+      },
+      "writtenOn": "2023-04-05T21:22:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58301339_5ffc968c",
       "revId": "76fad6b3974ce96e2fcf121166237203d5767b12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +139,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e10ea60_6da6d241",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1556502
+      },
+      "writtenOn": "2023-04-05T21:22:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43b59294_0971c60a",
+      "revId": "76fad6b3974ce96e2fcf121166237203d5767b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b4a85ed_904d3b43",
@@ -116,6 +170,30 @@
       "writtenOn": "2023-04-05T03:23:55Z",
       "side": 1,
       "message": "i don\u0027t think `TCPServerSocket` adds anything here",
+      "range": {
+        "startLine": 998,
+        "startChar": 24,
+        "endLine": 998,
+        "endChar": 39
+      },
+      "revId": "76fad6b3974ce96e2fcf121166237203d5767b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd598fb2_c52ee9cb",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1556502
+      },
+      "writtenOn": "2023-04-05T21:22:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b4a85ed_904d3b43",
       "range": {
         "startLine": 998,
         "startChar": 24,
@@ -149,6 +227,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ff3e8f7_a5d83754",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1556502
+      },
+      "writtenOn": "2023-04-05T21:22:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c19f56f_00c03050",
+      "range": {
+        "startLine": 1000,
+        "startChar": 13,
+        "endLine": 1000,
+        "endChar": 31
+      },
+      "revId": "76fad6b3974ce96e2fcf121166237203d5767b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54f2fca8_1a81a5c8",
@@ -162,6 +264,24 @@
       "writtenOn": "2023-04-05T03:23:55Z",
       "side": 1,
       "message": "just write `/** @override */`",
+      "revId": "76fad6b3974ce96e2fcf121166237203d5767b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea2ac001_c55b4838",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1556502
+      },
+      "writtenOn": "2023-04-05T21:22:48Z",
+      "side": 1,
+      "message": "I\u0027m trying to match the format of other socket child classes. Their constructors are all documented this way.",
+      "parentUuid": "54f2fca8_1a81a5c8",
       "revId": "76fad6b3974ce96e2fcf121166237203d5767b12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -197,6 +317,24 @@
       "side": 1,
       "message": "For the TCPServerSocket undeclared error, add the API to:\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/libdot/externs/direct-sockets.js",
       "parentUuid": "da28f498_8f44fd2f",
+      "revId": "76fad6b3974ce96e2fcf121166237203d5767b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fb5f045_5cb71daa",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1556502
+      },
+      "writtenOn": "2023-04-05T21:22:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "782104ff_a54e805e",
       "revId": "76fad6b3974ce96e2fcf121166237203d5767b12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
