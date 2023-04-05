@@ -128,6 +128,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c19f56f_00c03050",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2023-04-05T17:29:27Z",
+      "side": 1,
+      "message": "nit: this should probably be `WebTcpServerSocket`, even though the underlying API is TCPServerSocket.",
+      "range": {
+        "startLine": 1000,
+        "startChar": 13,
+        "endLine": 1000,
+        "endChar": 31
+      },
+      "revId": "76fad6b3974ce96e2fcf121166237203d5767b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54f2fca8_1a81a5c8",
         "filename": "wassh/js/sockets.js",
         "patchSetId": 6
@@ -156,6 +179,24 @@
       "writtenOn": "2023-04-05T03:23:55Z",
       "side": 1,
       "message": "please run `./wassh/bin/lint` on your CLs before posting so we don\u0027t have to check style problems",
+      "revId": "76fad6b3974ce96e2fcf121166237203d5767b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "782104ff_a54e805e",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2023-04-05T17:29:27Z",
+      "side": 1,
+      "message": "For the TCPServerSocket undeclared error, add the API to:\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/libdot/externs/direct-sockets.js",
+      "parentUuid": "da28f498_8f44fd2f",
       "revId": "76fad6b3974ce96e2fcf121166237203d5767b12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
