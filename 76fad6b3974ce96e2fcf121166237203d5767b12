@@ -33,6 +33,131 @@
       "message": "@vapier@chromium.org Gentle ping to have a look at this change.",
       "revId": "76fad6b3974ce96e2fcf121166237203d5767b12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "346f73c3_3ffd4251",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-05T03:23:55Z",
+      "side": 1,
+      "message": "i\u0027ll do another pass once linting errors are addressed",
+      "revId": "76fad6b3974ce96e2fcf121166237203d5767b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3655329_76a4fedc",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-05T03:23:55Z",
+      "side": 1,
+      "message": "call it `result` to match existing code",
+      "revId": "76fad6b3974ce96e2fcf121166237203d5767b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58301339_5ffc968c",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-05T03:23:55Z",
+      "side": 1,
+      "message": "use `\u003d\u003d\u003d`",
+      "revId": "76fad6b3974ce96e2fcf121166237203d5767b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43b59294_0971c60a",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-05T03:23:55Z",
+      "side": 1,
+      "message": "jsdocs use `/**` to start",
+      "revId": "76fad6b3974ce96e2fcf121166237203d5767b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b4a85ed_904d3b43",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-05T03:23:55Z",
+      "side": 1,
+      "message": "i don\u0027t think `TCPServerSocket` adds anything here",
+      "range": {
+        "startLine": 998,
+        "startChar": 24,
+        "endLine": 998,
+        "endChar": 39
+      },
+      "revId": "76fad6b3974ce96e2fcf121166237203d5767b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f2fca8_1a81a5c8",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-05T03:23:55Z",
+      "side": 1,
+      "message": "just write `/** @override */`",
+      "revId": "76fad6b3974ce96e2fcf121166237203d5767b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da28f498_8f44fd2f",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-05T03:23:55Z",
+      "side": 1,
+      "message": "please run `./wassh/bin/lint` on your CLs before posting so we don\u0027t have to check style problems",
+      "revId": "76fad6b3974ce96e2fcf121166237203d5767b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
