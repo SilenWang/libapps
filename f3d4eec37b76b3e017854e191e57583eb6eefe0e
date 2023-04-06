@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e99f39_c60ff6e4",
+        "filename": "libdot/externs/direct-sockets.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1284610
+      },
+      "writtenOn": "2023-04-06T01:27:46Z",
+      "side": 1,
+      "message": "Indentation here and below. libdot has a bin/lint as well",
+      "revId": "f3d4eec37b76b3e017854e191e57583eb6eefe0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
