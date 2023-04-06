@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b8fab8e_47211010",
+        "filename": "libdot/externs/direct-sockets.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-06T03:49:15Z",
+      "side": 1,
+      "message": "can we add a @see tag here with https://wicg.github.io/direct-sockets/ ?",
+      "revId": "adc51c3c4fda1b485331049e782b12073bf80bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46bbbfc8_46471322",
+        "filename": "libdot/externs/direct-sockets.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-06T03:49:15Z",
+      "side": 1,
+      "message": "only one blank line",
+      "revId": "adc51c3c4fda1b485331049e782b12073bf80bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91ce608b_45233a9d",
+        "filename": "libdot/externs/direct-sockets.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-06T03:49:15Z",
+      "side": 1,
+      "message": "missing trailing new line.  i thought our linter caught this.",
+      "revId": "adc51c3c4fda1b485331049e782b12073bf80bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45acb029_c44e66e1",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-06T03:49:15Z",
+      "side": 1,
+      "message": "`setTcpSocket`.  i know it\u0027s matching the type, but this is our own API, and we should follow our styleguides where TLA\u0027s are treated as a word.",
+      "revId": "adc51c3c4fda1b485331049e782b12073bf80bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dd5b0bf_e54f2dda",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-06T03:49:15Z",
+      "side": 1,
+      "message": "this is an internal method, not a public API, so use `_` suffix to indicate that",
+      "revId": "adc51c3c4fda1b485331049e782b12073bf80bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb762b9_dbcd35ab",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-06T03:49:15Z",
+      "side": 1,
+      "message": "hanging indent is 4 space, not 2",
+      "revId": "adc51c3c4fda1b485331049e782b12073bf80bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01040d6c_06eb207a",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-06T03:49:15Z",
+      "side": 1,
+      "message": "as noted below, this should be after the catch block so it always runs",
+      "revId": "adc51c3c4fda1b485331049e782b12073bf80bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a022aaa_0d800986",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-06T03:49:15Z",
+      "side": 1,
+      "message": "pretty sure this comment fits on one line",
+      "revId": "adc51c3c4fda1b485331049e782b12073bf80bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "316db3ba_a00c9bc2",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-06T03:49:15Z",
+      "side": 1,
+      "message": "4 space hanging indent",
+      "revId": "adc51c3c4fda1b485331049e782b12073bf80bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb268b18_e9ca53bb",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-06T03:49:15Z",
+      "side": 1,
+      "message": "this doesn\u0027t fit on one line, but normally we fill up the line before wrapping to the next one",
+      "revId": "adc51c3c4fda1b485331049e782b12073bf80bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b94b3df_66ded546",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-06T03:49:15Z",
+      "side": 1,
+      "message": "4 space hanging indent",
+      "revId": "adc51c3c4fda1b485331049e782b12073bf80bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3173dd6_073a127c",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-06T03:49:15Z",
+      "side": 1,
+      "message": "this should be 4 spaces total as the base indentation",
+      "revId": "adc51c3c4fda1b485331049e782b12073bf80bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db1716d8_62292f88",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-06T03:49:15Z",
+      "side": 1,
+      "message": "this should always be cleared, so move it after the catch block",
+      "revId": "adc51c3c4fda1b485331049e782b12073bf80bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32fc5e9e_2c00fa40",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-04-06T03:49:15Z",
+      "side": 1,
+      "message": "blank line above this to match WebTcpSocket",
+      "revId": "adc51c3c4fda1b485331049e782b12073bf80bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
