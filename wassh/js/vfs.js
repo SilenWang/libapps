@@ -291,6 +291,19 @@ export class DirectoryHandle extends PathHandle {
   async read(length) {
     return WASI.errno.EISDIR;
   }
+
+  /**
+   * Returns a list of objects containing the file name and type of each entry
+   * within this directory.
+   *
+   * @return {!Promise<!WASI_t.errno|!Array<{
+   *   name: string,
+   *   type: !WASI_t.filetype
+   * }>>}
+   */
+  async readdir() {
+    return WASI.errno.ENOTSUP;
+  }
 }
 
 /**

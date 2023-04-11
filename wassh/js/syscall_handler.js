@@ -299,6 +299,19 @@ export class RemoteReceiverWasiPreview1 extends SyscallHandler.Base {
   }
 
   /** @override */
+  async handle_fd_readdir(fd) {
+    const fh = this.vfs.getFileHandle(fd);
+    if (fh === undefined) {
+      return WASI.errno.EBADF;
+    }
+    if (fh.filetype !== WASI.filetype.DIRECTORY) {
+      return WASI.errno.ENOTDIR;
+    }
+
+    return fh.readdir();
+  }
+
+  /** @override */
   handle_path_create_directory(fd, path) {
     return this.vfs.mkdirat(fd, path);
   }

@@ -153,11 +153,9 @@ class SyscallHandler {
 
   /**
    * @param {!WASI_t.fd} fd
-   * @param {!TypedArray} buf
-   * @param {!WASI_t.dircookie} cookie
-   * @return {!WASI_t.errno|{length: !WASI_t.size}}
+   * @return {!WASI_t.errno|Array<{name: !string, type: !WASI_t.filetype}>}
    */
-  handle_fd_readdir(fd, buf, cookie) {}
+  handle_fd_readdir(fd) {}
 
   /**
    * @param {!WASI_t.fd} fd

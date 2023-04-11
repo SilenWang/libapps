@@ -553,14 +553,43 @@ export class WasiPreview1 extends Base {
 
   /** @override */
   sys_fd_readdir(fd, buf_ptr, buf_len, cookie, size_ptr) {
-    const buf = this.getMem_(buf_ptr, buf_ptr + buf_len);
-    const ret = this.handle_fd_readdir(fd, buf, cookie);
-    if (typeof ret === 'number') {
-      return ret;
+    const entries = this.handle_fd_readdir(fd);
+    if (typeof entries === 'number') {
+      return entries;
     }
 
-    const dv = this.getView_(size_ptr);
-    dv.setUint32(0, ret.length, true);
+    const dvDirent = this.getView_(buf_ptr);
+    const textEncoder = new TextEncoder();
+    let offset = 0;
+    for (let i = cookie; i < entries.length; i++) {
+      // If there's not enough space for this dirent, return a buffer with
+      // a truncated dirent entry to signal that there's more data.
+      const entry = entries[Number(i)];
+      if (offset + WasiView.dirent_t.struct_size > buf_len) {
+        offset++;
+        break;
+      }
+
+      // Try to write the entry name first so we know dirent's d_namlen field.
+      const nameBufStart = buf_ptr + offset + WasiView.dirent_t.struct_size;
+      const nameBuf = this.getMem_(nameBufStart, buf_ptr + buf_len);
+      const nameEncoding = textEncoder.encodeInto(entry.name, nameBuf);
+      if (nameEncoding.read < entry.name.length) {
+        offset++;
+        break;
+      }
+
+      dvDirent.setDirent(offset, {
+        d_next: i + 1n,
+        d_ino: 0n,
+        d_namlen: nameEncoding.written,
+        d_type: entry.type,
+      }, true);
+      offset += WasiView.dirent_t.struct_size + nameEncoding.written;
+    }
+
+    const dvSize = this.getView_(size_ptr);
+    dvSize.setUint32(0, offset, true);
     return WASI.errno.ESUCCESS;
   }
 
