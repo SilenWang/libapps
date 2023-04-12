@@ -68,9 +68,10 @@ export class PathHandler {
 
   /**
    * @see https://github.com/WebAssembly/WASI/blob/HEAD/phases/snapshot/docs.md#filestat
+   * @param {string} path The absolute path of the file to get information for.
    * @return {!Promise<!WASI_t.filestat>}
    */
-  async stat() {
+  async stat(path) {
     return /** @type {!WASI_t.filestat} */ ({
       filetype: this.filetype,
     });
@@ -409,10 +410,10 @@ export class IndexeddbFsDirectoryHandler extends DirectoryHandler {
   }
 
   /** @override */
-  async stat() {
+  async stat(path) {
     let details = null;
     try {
-      details = await this.fs_.details(this.path);
+      details = await this.fs_.details(path);
     } catch (e) {
       return WASI.errno.ENOENT;
     }
@@ -423,7 +424,7 @@ export class IndexeddbFsDirectoryHandler extends DirectoryHandler {
     // side (as in, O(KB)).
     let size = 0n;
     if (details.type === 'file') {
-      const str = await this.fs_.readFile(this.path);
+      const str = await this.fs_.readFile(path);
       if (typeof str === 'string') {
         const te = new TextEncoder();
         const data = te.encode(str);
@@ -747,7 +748,7 @@ export class VFS {
     if (typeof handler === 'number') {
       return handler;
     }
-    return handler.stat();
+    return handler.stat(path);
   }
 
   /**
