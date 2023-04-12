@@ -68,9 +68,10 @@ export class PathHandler {
 
   /**
    * @see https://github.com/WebAssembly/WASI/blob/HEAD/phases/snapshot/docs.md#filestat
+   * @param {string} path The path of the file to return the status of.
    * @return {!Promise<!WASI_t.filestat>}
    */
-  async stat() {
+  async stat(path) {
     return /** @type {!WASI_t.filestat} */ ({
       filetype: this.filetype,
     });
@@ -409,7 +410,12 @@ export class IndexeddbFsDirectoryHandler extends DirectoryHandler {
   }
 
   /** @override */
-  async stat() {
+  async stat(path) {
+    if (path !== this.path) {
+      // TODO: If a sub-path was given, look up the file it represents.
+      return WASI.errno.ENOENT;
+    }
+
     let details = null;
     try {
       details = await this.fs_.details(this.path);
@@ -747,7 +753,7 @@ export class VFS {
     if (typeof handler === 'number') {
       return handler;
     }
-    return handler.stat();
+    return handler.stat(path);
   }
 
   /**
