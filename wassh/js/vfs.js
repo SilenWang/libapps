@@ -275,6 +275,9 @@ export class DirectoryHandler extends PathHandler {
 export class DirectoryHandle extends PathHandle {
   constructor(path) {
     super(path, WASI.filetype.DIRECTORY);
+
+    /** @type {?Array<{name: string, type: !WASI_t.filetype}>} */
+    this.entries_ = null;
   }
 
   /** @override */
@@ -290,6 +293,42 @@ export class DirectoryHandle extends PathHandle {
   /** @override */
   async read(length) {
     return WASI.errno.EISDIR;
+  }
+
+  /**
+   * Returns a list of objects containing the file name and type of each entry
+   * within this directory.
+   *
+   * Child classes should typically override readdirAll_ instead of this.
+   *
+   * @return {!Promise<!WASI_t.errno|!Array<{
+   *   name: string,
+   *   type: !WASI_t.filetype,
+   * }>>}
+   */
+  async readdir() {
+    // Fill the cache if it doesn't exist.
+    if (this.entries_ === null) {
+      const ret = await this.readdirAll_();
+      if (typeof ret === 'number') {
+        return ret;
+      }
+      this.entries_ = ret;
+    }
+
+    return this.entries_;
+  }
+
+  /**
+   * See readdir.
+   *
+   * @return {!Promise<!WASI_t.errno|!Array<{
+   *   name: string,
+   *   type: !WASI_t.filetype,
+   * }>>}
+   */
+  async readdirAll_() {
+    return WASI.errno.ENOTSUP;
   }
 }
 
