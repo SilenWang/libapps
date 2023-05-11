@@ -58,7 +58,7 @@ print_seq() {
     tmux_dcs "${seq}"
     ;;
   *)
-    echo "${seq}"
+    echo -n "${seq}"
     ;;
   esac
 }
