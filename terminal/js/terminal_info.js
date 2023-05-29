@@ -30,12 +30,14 @@ export let TmuxLaunchInfo;
  * - `hasCwd` indicates whether there is a cwd argument in `args`.
  * - `terminalId` is not set initially. It should be set when we get it from
  *   chrome.terminalPrivate.openVmShellProcess().
+ * - `exec` is an optional command to execute at startup.
  *
  * @typedef {{
  *   args: !Array<string>,
  *   containerId: !ContainerId,
  *   hasCwd: boolean,
  *   terminalId: (string|undefined),
+ *   exec: (string|undefined),
  * }}
  */
 export let VshLaunchInfo;
@@ -286,8 +288,10 @@ export function resolveLaunchInfo(parentLaunchInfo, url = ORIGINAL_URL) {
   let containerId = {};
   let inputArgsHasCwd = false;
   let outputArgsHasCwd = false;
+  let exec;
 
-  for (const arg of args) {
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
     if (arg.startsWith('--vm_name=')) {
       const value = arg.split('=', 2)[1];
       if (value) {
@@ -306,6 +310,13 @@ export function resolveLaunchInfo(parentLaunchInfo, url = ORIGINAL_URL) {
     if (arg.startsWith('--cwd=')) {
       inputArgsHasCwd = outputArgsHasCwd = true;
     }
+
+    if (arg == '--') {
+      // Swallow all following args and stop parsing.
+      exec = args.splice(i + 1).join(' ');
+      break;
+    }
+
     outputArgs.push(arg);
   }
 
@@ -343,6 +354,7 @@ export function resolveLaunchInfo(parentLaunchInfo, url = ORIGINAL_URL) {
       args: outputArgs,
       containerId,
       hasCwd: outputArgsHasCwd,
+      exec,
     },
     settingsProfileId: url.searchParams.get(PARAM_NAME_SETTINGS_PROFILE) ||
         parentLaunchInfo?.settingsProfileId,
