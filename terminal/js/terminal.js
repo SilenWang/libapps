@@ -309,6 +309,11 @@ terminal.Command.prototype.run = function(launchInfo) {
     this.onTerminalResize_(
         this.io_.terminal_.screenSize.width,
         this.io_.terminal_.screenSize.height);
+
+    // Execute command at startup if specified.
+    if (launchInfo.vsh?.args) {
+      this.sendString_(launchInfo.vsh.exec + '\n');
+    }
   };
 
   if (launchInfo.crosh) {
