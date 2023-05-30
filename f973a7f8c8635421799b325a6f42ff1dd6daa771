@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a944856_e581844b",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-05-30T01:14:07Z",
+      "side": 1,
+      "message": "so, what this does is that we first launch the default shell (e.g. bash), and then we fake an input of the command? I don\u0027t think this is the right way to do it. We should pass the command as an argument to `vsh`, and let it `exec` the command without running the shell at all. This should also allow terminal to close itself after the command exits (e.g. doing `:q\u003ccr\u003e` in vim) instead of leaving the user with a shell. Also see this comment: https://crbug.com/853560#c7",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 51
+      },
+      "revId": "f973a7f8c8635421799b325a6f42ff1dd6daa771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
