@@ -46,6 +46,30 @@
       },
       "revId": "f973a7f8c8635421799b325a6f42ff1dd6daa771",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eb6e4b3_1f21a5a5",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-05-30T03:44:28Z",
+      "side": 1,
+      "message": "NP 😊\nDo we need to change vsh? Or it already supports running the arguments as a command?",
+      "parentUuid": "b68a0ced_b1d3e583",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 51
+      },
+      "revId": "f973a7f8c8635421799b325a6f42ff1dd6daa771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81dbf46c_27500c49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-05-30T03:44:28Z",
+      "side": 1,
+      "message": "lgtm % nits and questions",
+      "revId": "88e7a013bba3d92bed19b125ebeccbf564540177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae16da89_586343a3",
+        "filename": "terminal/js/terminal_info.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-05-30T03:44:28Z",
+      "side": 1,
+      "message": "nit: somethinkg like passthroughArgs?",
+      "range": {
+        "startLine": 286,
+        "startChar": 6,
+        "endLine": 286,
+        "endChar": 20
+      },
+      "revId": "88e7a013bba3d92bed19b125ebeccbf564540177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
