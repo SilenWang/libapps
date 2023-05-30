@@ -94,6 +94,30 @@
       },
       "revId": "f973a7f8c8635421799b325a6f42ff1dd6daa771",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa1670f4_082fe13b",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-05-30T03:58:00Z",
+      "side": 1,
+      "message": "The fact that it already supports is like the best part of this whole change.  I had thought about trying to use vsh like you suggested, but I got myself all confused thinking that I would need to add hooks into tremplin to do `lxc exec` rather than `lxc run` and crazy stuff like that.  This change is now quite elegant.",
+      "parentUuid": "7211a2a4_78274344",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 51
+      },
+      "revId": "f973a7f8c8635421799b325a6f42ff1dd6daa771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
