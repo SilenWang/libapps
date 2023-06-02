@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "979231d4_8f5ae835",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-06-02T02:59:41Z",
+      "side": 1,
+      "message": "this isn\u0027t terminal, this is nassh relay code",
+      "revId": "85dd536dcb0bb2e36b63ae2d071056bb31dbaa9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7bf6907_c9fb846e",
         "filename": "nassh/js/nassh_command_instance.js",
         "patchSetId": 7
@@ -44,6 +61,47 @@
         "endLine": 1458,
         "endChar": 28
       },
+      "revId": "85dd536dcb0bb2e36b63ae2d071056bb31dbaa9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55491a81_f3ae074b",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-06-02T02:59:41Z",
+      "side": 1,
+      "message": "the way the code is written, users can override it.  that\u0027s the point of this Object.assign -- it takes defaults and overlays what the user has specified.",
+      "parentUuid": "90c21f71_4a61b5ca",
+      "range": {
+        "startLine": 1458,
+        "startChar": 7,
+        "endLine": 1458,
+        "endChar": 28
+      },
+      "revId": "85dd536dcb0bb2e36b63ae2d071056bb31dbaa9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47b34837_9277bcbe",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-06-02T02:59:41Z",
+      "side": 1,
+      "message": "please document new options in docs/options.md",
       "revId": "85dd536dcb0bb2e36b63ae2d071056bb31dbaa9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
