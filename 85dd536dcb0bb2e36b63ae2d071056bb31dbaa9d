@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c39c6127_d47d55c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-06-02T03:43:08Z",
+      "side": 1,
+      "message": "The code only relates to terminal, but I\u0027ve updated prefix to nassh.",
+      "parentUuid": "979231d4_8f5ae835",
+      "revId": "85dd536dcb0bb2e36b63ae2d071056bb31dbaa9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7bf6907_c9fb846e",
@@ -102,6 +120,24 @@
       "writtenOn": "2023-06-02T02:59:41Z",
       "side": 1,
       "message": "please document new options in docs/options.md",
+      "revId": "85dd536dcb0bb2e36b63ae2d071056bb31dbaa9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31fddbd5_7a9f5891",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-06-02T03:43:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47b34837_9277bcbe",
       "revId": "85dd536dcb0bb2e36b63ae2d071056bb31dbaa9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
