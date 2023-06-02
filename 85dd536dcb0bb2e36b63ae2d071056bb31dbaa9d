@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2de86d31_170daaf7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-06-02T13:58:51Z",
+      "side": 1,
+      "message": "relay-method\u003ddirect isn\u0027t restricted to terminal",
+      "parentUuid": "c39c6127_d47d55c5",
+      "revId": "85dd536dcb0bb2e36b63ae2d071056bb31dbaa9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7bf6907_c9fb846e",
