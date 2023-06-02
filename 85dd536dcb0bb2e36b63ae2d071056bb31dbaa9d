@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7bf6907_c9fb846e",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-06-02T01:36:18Z",
+      "side": 1,
+      "message": "do we also want to let user specify this in the argument text field? If yes, do we need to change some other code so that this argument is accepted?",
+      "range": {
+        "startLine": 1458,
+        "startChar": 7,
+        "endLine": 1458,
+        "endChar": 28
+      },
+      "revId": "85dd536dcb0bb2e36b63ae2d071056bb31dbaa9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
