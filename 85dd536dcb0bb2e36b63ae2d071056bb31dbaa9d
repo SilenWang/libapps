@@ -22,6 +22,30 @@
       },
       "revId": "85dd536dcb0bb2e36b63ae2d071056bb31dbaa9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c21f71_4a61b5ca",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-06-02T01:55:56Z",
+      "side": 1,
+      "message": "There is no need to allow users to set this since they can already set --proxy-host if they want a specific host.",
+      "parentUuid": "c7bf6907_c9fb846e",
+      "range": {
+        "startLine": 1458,
+        "startChar": 7,
+        "endLine": 1458,
+        "endChar": 28
+      },
+      "revId": "85dd536dcb0bb2e36b63ae2d071056bb31dbaa9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
