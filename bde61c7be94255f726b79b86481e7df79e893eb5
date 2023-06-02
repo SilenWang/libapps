@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae73f92f_748c1738",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1175069
+      },
+      "writtenOn": "2023-06-02T00:45:00Z",
+      "side": 1,
+      "message": "Do we want this cl even though the problem can probably be solved by making a change to the relay?\nb/285351914#comment8",
+      "revId": "bde61c7be94255f726b79b86481e7df79e893eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f1349c_84ca2186",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1175069
+      },
+      "writtenOn": "2023-06-02T00:45:00Z",
+      "side": 1,
+      "message": "Previously, if the call to /enpoint failed, it would use this.proxyHost as the endpoint.\nNow, if the first call to /endpoint fails, and proxyHostFallback is configured and the call to proxyHostFallback/endpoint fails, will will use this.proxyHostFallback as the endpoint.\n\nI don\u0027t think this is a problem, but I wanted to call out this change.",
+      "revId": "bde61c7be94255f726b79b86481e7df79e893eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eac2076_b0a9fae5",
+        "filename": "nassh/js/nassh_relay_corp.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1175069
+      },
+      "writtenOn": "2023-06-02T00:45:00Z",
+      "side": 1,
+      "message": "one of the proxy hosts from the config instead of from the /endpoint response.",
+      "range": {
+        "startLine": 202,
+        "startChar": 35,
+        "endLine": 202,
+        "endChar": 56
+      },
+      "revId": "bde61c7be94255f726b79b86481e7df79e893eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
