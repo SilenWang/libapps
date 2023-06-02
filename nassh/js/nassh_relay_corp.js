@@ -21,6 +21,7 @@ export class Corp extends Relay {
   /** @inheritDoc */
   constructor(io, options, location, storage, localPrefs) {
     super(io, options, location, storage, localPrefs);
+    this.proxyHostFallback = options['--proxy-host-fallback'];
     this.useSecure = options['--use-ssl'];
     this.useWebsocket = !options['--use-xhr'];
     this.reportAckLatency = options['--report-ack-latency'];
@@ -204,6 +205,14 @@ export class Corp extends Relay {
       endpoint = await this.fetchEndpoint(proxyUrl);
     } catch (e) {
       console.warn('Query endpoint failed', e);
+      if (this.proxyHostFallback) {
+        endpoint = `${this.proxyHostFallback}:${this.proxyPort}`;
+        proxyUrl = `${protocol}://${endpoint}/endpoint`;
+        endpoint = await this.fetchEndpoint(proxyUrl);
+      }
+      catch (e) {
+        console.warn('Fallback query endpoint failed', e);
+      }
     }
 
     // Validate cookie. This will fail if ticket or full cookie not set.
