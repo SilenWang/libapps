@@ -1251,7 +1251,7 @@
 		"message": "Du kan binde taster/hurtigtaster på nytt: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Bruk Yubikeys og andre smartkort for ssh-autentisering: https://goo.gl/Hu2o3v"
+		"message": "Bruk Yubikeys og andre smartkort for ssh-autentisering: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Vis bilder innebygd: https://goo.gl/MnSysj"

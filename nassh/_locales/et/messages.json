@@ -1242,7 +1242,7 @@
 		"message": "Klahve/otseteid saab uuesti siduda: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Kasutage SSH autentimiseks Yubikeysid ja teisi kiipkaarte: https://goo.gl/Hu2o3v"
+		"message": "Kasutage SSH autentimiseks Yubikeysid ja teisi kiipkaarte: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Kujutised kuvatakse tekstisiseselt: https://goo.gl/MnSysj"

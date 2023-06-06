@@ -1260,7 +1260,7 @@
 		"message": "Vous pouvez associer de nouvelles fonctionnalités aux raccourcis (https://goo.gl/LWRndr)"
 	},
 	"tip_12": {
-		"message": "Utiliser des clés YubiKeys ou d'autres clés de sécurité pour l'authentification SSH : https://goo.gl/Hu2o3v"
+		"message": "Utiliser des clés YubiKeys ou d'autres clés de sécurité pour l'authentification SSH : https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Affichez des images intégrées : https://goo.gl/MnSysj"

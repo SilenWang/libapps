@@ -1257,7 +1257,7 @@
 		"message": "Voit yhdistää painikkeita tai pikakomentoja uudelleen: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Käytä Yubikeysia ja muita älykortteja SSH-todennukseen: https://goo.gl/Hu2o3v"
+		"message": "Käytä Yubikeysia ja muita älykortteja SSH-todennukseen: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Näytä upotetut kuvat: https://goo.gl/MnSysj"

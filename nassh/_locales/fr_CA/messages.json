@@ -1239,7 +1239,7 @@
 		"message": "Vous pouvez recombiner des touches et des raccourcis : https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Utilisez des Yubikeys et d'autres cartes intelligentes pour l'authentification SSH : https://goo.gl/Hu2o3v"
+		"message": "Utilisez des Yubikeys et d'autres cartes intelligentes pour l'authentification SSH : https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Affichez des images intégrées : https://goo.gl/MnSysj"

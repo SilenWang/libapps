@@ -1290,7 +1290,7 @@
 		"message": "Jy kan sleutels/kortpaaie herbind: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Gebruik Yubikeys en ander slimkaarte vir ssh-stawing: https://goo.gl/Hu2o3v"
+		"message": "Gebruik Yubikeys en ander slimkaarte vir ssh-stawing: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Wys prente direk: https://goo.gl/MnSysj"

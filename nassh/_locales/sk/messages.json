@@ -1254,7 +1254,7 @@
 		"message": "Klávesom alebo skratkám môžete pridružiť nové funkcie: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Na overenie totožnosti prostredníctvom protokolu ssh použite Yubikey a ďalšie inteligentné karty: https://goo.gl/Hu2o3v"
+		"message": "Na overenie totožnosti prostredníctvom protokolu ssh použite Yubikey a ďalšie inteligentné karty: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Zobrazujte vložené obrázky na https://goo.gl/MnSysj"

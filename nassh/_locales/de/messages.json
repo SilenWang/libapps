@@ -1245,7 +1245,7 @@
 		"message": "Tasten/Tastenkombinationen können neu zugewiesen werden: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Es können Yubikeys und andere Smartcards für die SSH-Authentifizierung verwendet werden: https://goo.gl/Hu2o3v"
+		"message": "Es können Yubikeys und andere Smartcards für die SSH-Authentifizierung verwendet werden: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Bilder inline anzeigen: https://goo.gl/MnSysj"

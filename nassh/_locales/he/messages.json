@@ -1257,7 +1257,7 @@
 		"message": "אפשר לקשר מחדש מקשים/מקשי קיצור: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "כדאי להשתמש ב-Yubikeys ובכרטיסים חכמים אחרים לאימות ssh‏: https://goo.gl/Hu2o3v"
+		"message": "כדאי להשתמש ב-Yubikeys ובכרטיסים חכמים אחרים לאימות ssh‏: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "טוב לדעת: ניתן להציג תמונות במצב מוטבע, פרטים בכתובת https://goo.gl/MnSysj"

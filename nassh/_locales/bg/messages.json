@@ -1251,7 +1251,7 @@
 		"message": "Можете да преконфигурирате клавиши/клавишни комбинации: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Използвайте Yubikey и други смарткарти за удостоверяване през ssh: https://goo.gl/Hu2o3v"
+		"message": "Използвайте Yubikey и други смарткарти за удостоверяване през ssh: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Показване на изображенията в текста: https://goo.gl/MnSysj"

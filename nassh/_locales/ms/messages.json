@@ -1248,7 +1248,7 @@
 		"message": "Anda boleh mengikat semula kekunci/pintasan: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Gunakan Yubikey dan kad pintar lain untuk pengesahan ssh: https://goo.gl/Hu2o3v"
+		"message": "Gunakan Yubikey dan kad pintar lain untuk pengesahan ssh: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Paparkan imej dalam baris: https://goo.gl/MnSysj"

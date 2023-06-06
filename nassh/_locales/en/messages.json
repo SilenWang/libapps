@@ -2367,7 +2367,7 @@
 	},
 	"TIP_12": {
 		"description": "Helpful tip shown to user advertising features. Do not translate 'Yubikeys' as it's a product name.",
-		"message": "Use Yubikeys and other smart cards for ssh authentication: https://goo.gl/Hu2o3v"
+		"message": "Use Yubikeys and other smart cards for ssh authentication: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"TIP_13": {
 		"description": "Helpful tip shown to user advertising features. 'inline' means the images will be displayed directly instead of being downloaded.",

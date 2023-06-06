@@ -1263,7 +1263,7 @@
 		"message": "Teklak edo lasterbideak berriro esleitzeko, joan https://goo.gl/LWRndr helbidera"
 	},
 	"tip_12": {
-		"message": "SSHren autentifikaziorako Yubikey-ak eta beste txartel adimendun batzuk erabiltzeko, joan https://goo.gl/Hu2o3v helbidera"
+		"message": "SSHren autentifikaziorako Yubikey-ak eta beste txartel adimendun batzuk erabiltzeko, joan https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md helbidera"
 	},
 	"tip_13": {
 		"message": "Irudi txertatuak bistaratzeko, joan https://goo.gl/MnSysj helbidera"

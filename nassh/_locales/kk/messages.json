@@ -1251,7 +1251,7 @@
 		"message": "Пернелерді/тіркесімдерді қайта байланыстыруға болады: https://goo.gl/LWRndr."
 	},
 	"tip_12": {
-		"message": "ssh аутентификациясы үшін Yubikeys және басқа да смарт карталарды қолдану: https://goo.gl/Hu2o3v."
+		"message": "ssh аутентификациясы үшін Yubikeys және басқа да смарт карталарды қолдану: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md."
 	},
 	"tip_13": {
 		"message": "Ендірілген кескіндерді көрсету: https://goo.gl/MnSysj."

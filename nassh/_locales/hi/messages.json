@@ -1314,7 +1314,7 @@
 		"message": "आप बटनों/शॉर्टकट की कार्रवाई को बदल सकते हैं: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "SSH की पुष्टि करने के लिए Yubikeys और दूसरे स्मार्ट कार्ड का इस्तेमाल करें: https://goo.gl/Hu2o3v"
+		"message": "SSH की पुष्टि करने के लिए Yubikeys और दूसरे स्मार्ट कार्ड का इस्तेमाल करें: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "इनलाइन इमेज दिखाएं: https://goo.gl/MnSysj"

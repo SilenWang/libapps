@@ -1326,7 +1326,7 @@
 		"message": "Unaweza kuunganisha tena funguo au njia za mkato: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Tumia Yubikeys na kadi zingine mahiri kwa uthibitishaji wa ssh: https://goo.gl/Hu2o3v"
+		"message": "Tumia Yubikeys na kadi zingine mahiri kwa uthibitishaji wa ssh: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Onyesha picha kulingana na maandishi: https://goo.gl/MnSysj"

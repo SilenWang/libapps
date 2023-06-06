@@ -1335,7 +1335,7 @@
 		"message": "Tipke/prečace možete ponovo povezati: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Za SSH autentifikaciju koristite Yubikeys i druge pametne kartice: https://goo.gl/Hu2o3v"
+		"message": "Za SSH autentifikaciju koristite Yubikeys i druge pametne kartice: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Za prikaz ugrađenih slika: https://goo.gl/MnSysj"

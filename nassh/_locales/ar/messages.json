@@ -1275,7 +1275,7 @@
 		"message": "يمكنك إعادة ربط المفاتيح/الاختصارات: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "يمكنك استخدام \"Yubikeys\" وغيره من البطاقات الذكية من أجل مصادقة \"SSH\" عن طريق: https://goo.gl/Hu2o3v"
+		"message": "يمكنك استخدام \"Yubikeys\" وغيره من البطاقات الذكية من أجل مصادقة \"SSH\" عن طريق: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "عرض الصور المضمّنة من خلال: https://goo.gl/MnSysj"

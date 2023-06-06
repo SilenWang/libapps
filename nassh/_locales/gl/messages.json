@@ -1251,7 +1251,7 @@
 		"message": "Podes vincular teclas e atallos de novo: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Utiliza Yubikeys e outras tarxetas intelixentes para a autenticación ssh: https://goo.gl/Hu2o3v"
+		"message": "Utiliza Yubikeys e outras tarxetas intelixentes para a autenticación ssh: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Mostra imaxes inseridas: https://goo.gl/MnSysj"

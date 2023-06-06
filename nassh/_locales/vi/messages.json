@@ -1257,7 +1257,7 @@
 		"message": "Bạn có thể liên kết lại phím/phím tắt: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Sử dụng Yubikeys và các thẻ thông minh khác để xác thực SSH: https://goo.gl/Hu2o3v"
+		"message": "Sử dụng Yubikeys và các thẻ thông minh khác để xác thực SSH: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Hiển thị hình ảnh cùng dòng: https://goo.gl/MnSysj"

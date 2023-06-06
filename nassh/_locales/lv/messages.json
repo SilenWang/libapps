@@ -1260,7 +1260,7 @@
 		"message": "Varat atkārtoti saistīt īsinājumtaustiņus šeit: https://goo.gl/LWRndr."
 	},
 	"tip_12": {
-		"message": "Izmantojiet Yubikeys un citas viedkartes SSH autentifikācijai: https://goo.gl/Hu2o3v."
+		"message": "Izmantojiet Yubikeys un citas viedkartes SSH autentifikācijai: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md."
 	},
 	"tip_13": {
 		"message": "Rādīt iekļautus attēlus: https://goo.gl/MnSysj"

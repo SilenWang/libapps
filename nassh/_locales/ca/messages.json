@@ -1239,7 +1239,7 @@
 		"message": "Pots reassignar les tecles o dreceres: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Fes servir Yubikeys i altres targetes intel·ligents per a l'autenticació SSH: https://goo.gl/Hu2o3v"
+		"message": "Fes servir Yubikeys i altres targetes intel·ligents per a l'autenticació SSH: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md."
 	},
 	"tip_13": {
 		"message": "Mostra les imatges entre línies: https://goo.gl/MnSysj"

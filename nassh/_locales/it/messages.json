@@ -1248,7 +1248,7 @@
 		"message": "Riassocia tasti/scorciatoie: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Usa Yubikeys e altre smart card per l'autenticazione ssh: https://goo.gl/Hu2o3v"
+		"message": "Usa Yubikeys e altre smart card per l'autenticazione ssh: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Visualizza le immagini in linea: https://goo.gl/MnSysj"

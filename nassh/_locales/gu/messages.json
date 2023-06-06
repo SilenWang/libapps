@@ -1248,7 +1248,7 @@
 		"message": "તમે કી/શૉર્ટકટને રિબાઇન્ડ કરી શકો છો: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "ssh પ્રમાણીકરણ માટે Yubikeys અને અન્ય સ્માર્ટ કાર્ડનો ઉપયોગ કરો: https://goo.gl/Hu2o3v"
+		"message": "ssh પ્રમાણીકરણ માટે Yubikeys અને અન્ય સ્માર્ટ કાર્ડનો ઉપયોગ કરો: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "છબીઓ ઇનલાઇન ડિસ્પ્લે કરો: https://goo.gl/MnSysj"

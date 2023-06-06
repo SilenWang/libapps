@@ -1260,7 +1260,7 @@
 		"message": "你可以重新繫結按鍵/快速鍵：https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "使用 Yubikeys 和其他智慧型卡片進行 SSH 驗證：https://goo.gl/Hu2o3v"
+		"message": "使用 Yubikeys 和其他智慧型卡片進行 SSH 驗證：https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "以內嵌的方式顯示圖片：https://goo.gl/MnSysj"

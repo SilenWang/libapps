@@ -1233,7 +1233,7 @@
 		"message": "Puteți să asociați din nou tastele / comenzile rapide: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Folosiți Yubikeys și alte carduri inteligente pentru autentificare ssh: https://goo.gl/Hu2o3v"
+		"message": "Folosiți Yubikeys și alte carduri inteligente pentru autentificare ssh: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Afișați imaginile inline: https://goo.gl/MnSysj"

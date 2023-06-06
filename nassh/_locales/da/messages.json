@@ -1341,7 +1341,7 @@
 		"message": "Du kan ændre tilknytningen mellem taster og genveje: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Brug Yubikeys og andre smartkort til ssh-godkendelse: https://goo.gl/Hu2o3v"
+		"message": "Brug Yubikeys og andre smartkort til ssh-godkendelse: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Vis billeder indlejret: https://goo.gl/MnSysj"

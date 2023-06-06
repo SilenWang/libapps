@@ -1245,7 +1245,7 @@
 		"message": "Je kunt de functionaliteit van toetsen/sneltoetsen aanpassen: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Gebruik Yubikeys en andere smartcards voor SSH-verificatie: https://goo.gl/Hu2o3v"
+		"message": "Gebruik Yubikeys en andere smartcards voor SSH-verificatie: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Afbeeldingen inline tonen: https://goo.gl/MnSysj"

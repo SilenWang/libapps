@@ -1254,7 +1254,7 @@
 		"message": "О том, как изменить быстрые клавиши, рассказано на странице https://goo.gl/LWRndr."
 	},
 	"tip_12": {
-		"message": "Используйте YubiKey или другие смарт-карты для SSH-аутентификации (https://goo.gl/Hu2o3v)."
+		"message": "Используйте YubiKey или другие смарт-карты для SSH-аутентификации (https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md)."
 	},
 	"tip_13": {
 		"message": "Показывайте встроенные изображения (https://goo.gl/MnSysj)."

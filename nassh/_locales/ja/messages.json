@@ -1257,7 +1257,7 @@
 		"message": "キーやショートカットをバインドし直すことができます: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "YubiKey や他のスマートカードを使用して SSH 認証を行います: https://goo.gl/Hu2o3v"
+		"message": "YubiKey や他のスマートカードを使用して SSH 認証を行います: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "画像をインライン表示します: https://goo.gl/MnSysj"

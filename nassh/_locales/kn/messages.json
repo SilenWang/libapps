@@ -1320,7 +1320,7 @@
 		"message": "ನೀವು ಕೀಗಳನ್ನು/ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ರೀಬೈಂಡ್ ಮಾಡಬಹುದು: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "ssh ಪ್ರಮಾಣೀಕರಣಕ್ಕಾಗಿ Yubikeys ಮತ್ತು ಇತರ ಸ್ಮಾರ್ಟ್‌ ಕಾರ್ಡ್‌ಗಳನ್ನು ಬಳಸಿ: https://goo.gl/Hu2o3v"
+		"message": "ssh ಪ್ರಮಾಣೀಕರಣಕ್ಕಾಗಿ Yubikeys ಮತ್ತು ಇತರ ಸ್ಮಾರ್ಟ್‌ ಕಾರ್ಡ್‌ಗಳನ್ನು ಬಳಸಿ: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "ಚಿತ್ರಗಳನ್ನು ಇನ್‌ಲೈನ್‌ನಲ್ಲಿ ಪ್ರದರ್ಶಿಸಿ: https://goo.gl/MnSysj"

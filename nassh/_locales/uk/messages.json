@@ -1320,7 +1320,7 @@
 		"message": "Ви можете повторно призначати клавіші або комбінації клавіш: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Використовуйте ключ Yubikey чи інші смарт-картки для автентифікації SSH: https://goo.gl/Hu2o3v"
+		"message": "Використовуйте ключ Yubikey чи інші смарт-картки для автентифікації SSH: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Показуйте вбудовані зображення: https://goo.gl/MnSysj"

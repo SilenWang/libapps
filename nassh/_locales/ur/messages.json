@@ -1299,7 +1299,7 @@
 		"message": "آپ کلیدوں/شارٹ کٹس کو ری بائنڈ کر سکتے ہیں: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "ssh کی تصدیق کیلئے Yubikeys اور دیگر اسمارٹ کارڈز استعمال کریں: https://goo.gl/Hu2o3v"
+		"message": "ssh کی تصدیق کیلئے Yubikeys اور دیگر اسمارٹ کارڈز استعمال کریں: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "تصاویر ان لائن ڈسپلے کریں: https://goo.gl/MnSysj"

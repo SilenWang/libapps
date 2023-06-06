@@ -1254,7 +1254,7 @@
 		"message": "আপনি কী/শর্টকাটের আচরণে পরিবর্তন করতে পারেন: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "ssh যাচাইকরণের জন্য Yubikeys এবং অন্যান্য স্মার্ট কার্ড ব্যবহার করুন: https://goo.gl/Hu2o3v"
+		"message": "ssh যাচাইকরণের জন্য Yubikeys এবং অন্যান্য স্মার্ট কার্ড ব্যবহার করুন: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "ইনলাইনে ছবি প্রদর্শন করুন: https://goo.gl/MnSysj"

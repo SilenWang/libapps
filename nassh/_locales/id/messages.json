@@ -1263,7 +1263,7 @@
 		"message": "Anda dapat mengubah binding kunci/pintasan: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Gunakan Yubikeys dan kartu smart lain untuk autentikasi ssh: https://goo.gl/Hu2o3v"
+		"message": "Gunakan Yubikeys dan kartu smart lain untuk autentikasi ssh: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Tampilkan gambar inline: https://goo.gl/MnSysj"

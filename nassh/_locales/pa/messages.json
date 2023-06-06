@@ -1245,7 +1245,7 @@
 		"message": "ਇੱਥੇ ਤੁਸੀਂ ਕੁੰਜੀਆਂ ਨੂੰ ਮੁੜ-ਨਿਰਧਾਰਤ/ਸ਼ਾਰਟਕੱਟ ਬਣਾ ਸਕਦੇ ਹੋ: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "ssh ਪ੍ਰਮਾਣੀਕਰਨ ਲਈ Yubikeys ਅਤੇ ਹੋਰ ਸਮਾਰਟ ਕਾਰਡ ਵਰਤੋ: https://goo.gl/Hu2o3v"
+		"message": "ssh ਪ੍ਰਮਾਣੀਕਰਨ ਲਈ Yubikeys ਅਤੇ ਹੋਰ ਸਮਾਰਟ ਕਾਰਡ ਵਰਤੋ: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "ਚਿੱਤਰ ਇਨਲਾਈਨ ਦਿਖਾਓ: https://goo.gl/MnSysj"

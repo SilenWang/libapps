@@ -1260,7 +1260,7 @@
 		"message": "Módosíthatja a billentyűket/billentyűparancsokat: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Az SSH-hitelesítéshez használhat YubiKeyt és egyéb intelligens kártyákat: https://goo.gl/Hu2o3v"
+		"message": "Az SSH-hitelesítéshez használhat YubiKeyt és egyéb intelligens kártyákat: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Képek szövegközi megjelenítése: https://goo.gl/MnSysj"

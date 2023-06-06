@@ -1248,7 +1248,7 @@
 		"message": "Přiřazení kláves a zkratek můžete změnit: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "K ověření SSH používejte autentizační zařízení Yubikey nebo čipové karty: https://goo.gl/Hu2o3v"
+		"message": "K ověření SSH používejte autentizační zařízení Yubikey nebo čipové karty: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Zobrazovat obrázky v obsahu: https://goo.gl/MnSysj"

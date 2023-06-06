@@ -1242,7 +1242,7 @@
 		"message": "მალსახმობი კლავიშების შესახებ ვრცლად შეგიძლიათ გეცნოთ აქ: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "SSH-ავტორიზაციისთვის YubiKey და სხვა გონიერი ბარათების გამოყენება. ვრცლად: https://goo.gl/Hu2o3v"
+		"message": "SSH-ავტორიზაციისთვის YubiKey და სხვა გონიერი ბარათების გამოყენება. ვრცლად: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "სურათების ჩართული სახით ჩვენება: https://goo.gl/MnSysj"

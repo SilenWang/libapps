@@ -1260,7 +1260,7 @@
 		"message": "អ្នកអាចប្ដូរសកម្មភាពគ្រាប់ចុច/ផ្លូវកាត់បាន៖ https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "ប្រើ Yubikey និងកាតឆ្លាតវៃផ្សេងទៀតសម្រាប់ការផ្ទៀងផ្ទាត់ ssh៖ https://goo.gl/Hu2o3v"
+		"message": "ប្រើ Yubikey និងកាតឆ្លាតវៃផ្សេងទៀតសម្រាប់ការផ្ទៀងផ្ទាត់ ssh៖ https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "បង្ហាញរូបភាពក្នុងជួរ៖ https://goo.gl/MnSysj"

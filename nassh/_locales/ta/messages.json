@@ -1314,7 +1314,7 @@
 		"message": "பின்வரும் இணைப்பில் விசைகள்/ஷார்ட்கட்களை மீண்டும் இணைக்கலாம்: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "ssh அங்கீகரிப்புக்கு, Yubikeys மற்றும் பிற ஸ்மார்ட் கார்டுகளைப் பயன்படுத்தவும்: https://goo.gl/Hu2o3v"
+		"message": "ssh அங்கீகரிப்புக்கு, Yubikeys மற்றும் பிற ஸ்மார்ட் கார்டுகளைப் பயன்படுத்தவும்: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "படங்களின் இன்லைனைக் காட்டும்: https://goo.gl/MnSysj"

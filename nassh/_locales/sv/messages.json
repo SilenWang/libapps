@@ -1248,7 +1248,7 @@
 		"message": "Du kan ändra funktionen för tangenter/kortkommandon: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Använd smartkort från till exempel Yubikey för autentisering med ssh: https://goo.gl/Hu2o3v"
+		"message": "Använd smartkort från till exempel Yubikey för autentisering med ssh: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Visa infogade bilder: https://goo.gl/MnSysj"

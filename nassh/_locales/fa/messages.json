@@ -1317,7 +1317,7 @@
 		"message": "می‌توانید کلیدها/ میان‌برها را دوباره مرتبط کنید: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "برای اصالت‌سنجی ssh از Yubikeys و سایر کارت‌های هوشمند استفاده می‌کند: https://goo.gl/Hu2o3v"
+		"message": "برای اصالت‌سنجی ssh از Yubikeys و سایر کارت‌های هوشمند استفاده می‌کند: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "نمایش به‌خط تصاویر: https://goo.gl/MnSysj"

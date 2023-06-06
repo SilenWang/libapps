@@ -1272,7 +1272,7 @@
 		"message": "ቁልፎች/አቋራጮችን ዳግም ማስተሳሰር ይችላሉ፦ https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "ለssh ማረጋገጫ Yubikeysን እና ሌሎች ዘመናዊ ካርዶችን ይጠቀሙ፦ https://goo.gl/Hu2o3v"
+		"message": "ለssh ማረጋገጫ Yubikeysን እና ሌሎች ዘመናዊ ካርዶችን ይጠቀሙ፦ https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "ምስሎችን በውስጠ-መስመር አሳይ፦ https://goo.gl/MnSysj"

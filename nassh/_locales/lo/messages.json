@@ -1293,7 +1293,7 @@
 		"message": "ທ່ານສາມາດຜູກມັດປຸ່ມ/ທາງລັດຄືນໃໝ່ໄດ້ທີ່: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "ໃຊ້ Yubikey ແລະ ບັດອັດສະລິຍະອື່ນສຳລັບການພິສູດຢືນຢັນ: https://goo.gl/Hu2o3v"
+		"message": "ໃຊ້ Yubikey ແລະ ບັດອັດສະລິຍະອື່ນສຳລັບການພິສູດຢືນຢັນ: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "ສະແດງຮູບໃນແຖວ: https://goo.gl/MnSysj"

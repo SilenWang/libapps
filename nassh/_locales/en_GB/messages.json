@@ -399,7 +399,7 @@
 		"message": "Too much output to announce; navigate to rows manually to read."
 	},
 	"tip_12": {
-		"message": "Use Yubikeys and other smart cards for SSH authentication: https://goo.gl/Hu2o3v"
+		"message": "Use Yubikeys and other smart cards for SSH authentication: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_14": {
 		"message": "Holding Ctrl (Cmd on macOS) while right-clicking brings up a context menu."

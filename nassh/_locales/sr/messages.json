@@ -1257,7 +1257,7 @@
 		"message": "Можете поново да повежете тастере/пречице: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Користите Yubikeys и друге паметне картице за ssh потврду идентитета: https://goo.gl/Hu2o3v"
+		"message": "Користите Yubikeys и друге паметне картице за ssh потврду идентитета: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Прикажите слике у тексту: https://goo.gl/MnSysj"

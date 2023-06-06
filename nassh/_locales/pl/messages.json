@@ -1254,7 +1254,7 @@
 		"message": "Możesz ponownie powiązać klawisze/skróty: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Używanie Yubikey i innych kart inteligentnych do uwierzytelniania ssh: https://goo.gl/Hu2o3v"
+		"message": "Używanie Yubikey i innych kart inteligentnych do uwierzytelniania ssh: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Wyświetlanie obrazów w tekście: https://goo.gl/MnSysj"

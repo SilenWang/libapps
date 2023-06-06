@@ -1284,7 +1284,7 @@
 		"message": "तुम्ही की/शॉर्टकट रिबाइंड करू शकता: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "ssh ऑथेंटिकेशनसाठी Yubikeys आणि इतर स्मार्ट कार्डे वापरा: https://goo.gl/Hu2o3v"
+		"message": "ssh ऑथेंटिकेशनसाठी Yubikeys आणि इतर स्मार्ट कार्डे वापरा: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "इमेज इनलाइन डिस्प्ले करा: https://goo.gl/MnSysj"

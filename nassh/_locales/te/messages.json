@@ -1320,7 +1320,7 @@
 		"message": "మీరు ఈ లింక్‌లో కీలు/షార్ట్‌కట్‌లను పునర్నిర్వచించవచ్చు: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "ssh ప్రమాణీకరణ కోసం Yubikeys మరియు ఇతర స్మార్ట్ కార్డ్‌లను ఉపయోగించండి: https://goo.gl/Hu2o3v"
+		"message": "ssh ప్రమాణీకరణ కోసం Yubikeys మరియు ఇతర స్మార్ట్ కార్డ్‌లను ఉపయోగించండి: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "రేఖాకృతికి అనుగుణమైన ప్రదర్శన ఇమేజ్‌లు: https://goo.gl/MnSysj"

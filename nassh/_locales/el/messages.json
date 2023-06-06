@@ -1263,7 +1263,7 @@
 		"message": "Μπορείτε να δημιουργήσετε νέους συνδυασμούς πλήκτρων/συντομεύσεων: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Χρησιμοποιήστε Yubikey και άλλες έξυπνες κάρτες για έλεγχο ταυτότητας ssh: https://goo.gl/Hu2o3v"
+		"message": "Χρησιμοποιήστε Yubikey και άλλες έξυπνες κάρτες για έλεγχο ταυτότητας ssh: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Προβολή εικόνων εντός του κειμένου: https://goo.gl/MnSysj"

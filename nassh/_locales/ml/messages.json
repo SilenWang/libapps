@@ -1248,7 +1248,7 @@
 		"message": "നിങ്ങൾക്ക് കീകൾ/കുറുക്കുവഴികൾ റീബൈൻഡ് ചെയ്യാനാകും: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "ssh പരിശോധിച്ചുറപ്പിക്കലിന് Yubikeys, മറ്റ് സ്‌മാർട്ട്‌ കാർഡുകൾ എന്നിവ ഉപയോഗിക്കുക: https://goo.gl/Hu2o3v"
+		"message": "ssh പരിശോധിച്ചുറപ്പിക്കലിന് Yubikeys, മറ്റ് സ്‌മാർട്ട്‌ കാർഡുകൾ എന്നിവ ഉപയോഗിക്കുക: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "ഇൻലൈനിൽ ചിത്രങ്ങൾ പ്രദർശിപ്പിക്കുക: https://goo.gl/MnSysj"

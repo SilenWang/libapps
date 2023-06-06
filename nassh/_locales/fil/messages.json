@@ -1230,7 +1230,7 @@
 		"message": "Puwede mong i-rebind ang mga key/shortcut sa: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Gamitin ang Yubikeys at iba pang smart card para sa pag-authenticate ng ssh: https://goo.gl/Hu2o3v"
+		"message": "Gamitin ang Yubikeys at iba pang smart card para sa pag-authenticate ng ssh: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Magpakita ng mga larawan inline: https://goo.gl/MnSysj"

@@ -1326,7 +1326,7 @@
 		"message": "ඔබට යතුරු/කෙටිමං යළි බැඳිය හැක: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "ssh සත්‍යාපනය සඳහා Yubikeys සහ අනෙකුත් ස්මාර්ට් කාඩ්පත් භාවිත කරන්න: https://goo.gl/Hu2o3v"
+		"message": "ssh සත්‍යාපනය සඳහා Yubikeys සහ අනෙකුත් ස්මාර්ට් කාඩ්පත් භාවිත කරන්න: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "රූප පේළිගතව සංදර්ශන කරන්න: https://goo.gl/MnSysj"

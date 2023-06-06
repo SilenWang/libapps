@@ -1308,7 +1308,7 @@
 		"message": "Galite pakartotinai susieti raktus ar sparčiuosius klavišus: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Naudokite „Yubikeys“ ir kitas išmaniąsias korteles SSH tapatybei nustatyti: https://goo.gl/Hu2o3v"
+		"message": "Naudokite „Yubikeys“ ir kitas išmaniąsias korteles SSH tapatybei nustatyti: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Pateikite įterptų vaizdų: https://goo.gl/MnSysj"

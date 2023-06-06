@@ -1314,7 +1314,7 @@
 		"message": "Hægt er að endurtengja lykla/flýtileiðir: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Nota YubiKey-lykla og aðra snjallkortalesara fyrir SSH-sannvottun: https://goo.gl/Hu2o3v"
+		"message": "Nota YubiKey-lykla og aðra snjallkortalesara fyrir SSH-sannvottun: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Birta innfelldar myndir: https://goo.gl/MnSysj"

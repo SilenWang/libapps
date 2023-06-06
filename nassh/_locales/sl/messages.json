@@ -1347,7 +1347,7 @@
 		"message": "Tipke/bližnjice lahko znova povežete: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Uporaba pametnih kartic Yubikey in drugih za preverjanje pristnosti za ssh: https://goo.gl/Hu2o3v"
+		"message": "Uporaba pametnih kartic Yubikey in drugih za preverjanje pristnosti za ssh: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Prikaz slik v vrstici: https://goo.gl/MnSysj"

@@ -1251,7 +1251,7 @@
 		"message": "Tuşları/kısayolları yeniden birleştirebilirsiniz: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "ssh kimlik doğrulaması için Yubikeys'i ve diğer akıllı kartları kullanın: https://goo.gl/Hu2o3v"
+		"message": "ssh kimlik doğrulaması için Yubikeys'i ve diğer akıllı kartları kullanın: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Resimleri satır içinde görüntüleyin: https://goo.gl/MnSysj"

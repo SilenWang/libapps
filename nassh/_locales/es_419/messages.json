@@ -1236,7 +1236,7 @@
 		"message": "Puedes reasignar las teclas o las combinaciones de teclas: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Usa Yubikeys y otras tarjetas inteligentes para la autenticación SSH: https://goo.gl/Hu2o3v"
+		"message": "Usa Yubikeys y otras tarjetas inteligentes para la autenticación SSH: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Muestra imágenes entre líneas: https://goo.gl/MnSysj"

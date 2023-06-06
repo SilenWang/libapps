@@ -1251,7 +1251,7 @@
 		"message": "Pode voltar a vincular teclas/atalhos: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Utilize Yubikeys e outros cartões inteligentes para autenticação SSH: https://goo.gl/Hu2o3v"
+		"message": "Utilize Yubikeys e outros cartões inteligentes para autenticação SSH: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Apresente imagens inline: https://goo.gl/MnSysj"

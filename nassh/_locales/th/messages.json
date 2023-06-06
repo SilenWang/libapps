@@ -1248,7 +1248,7 @@
 		"message": "คุณจะเชื่อมโยงแป้น/แป้นพิมพ์ลัดอีกครั้งได้ที่ https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "ใช้ Yubikey และสมาร์ทการ์ดอื่นๆ สำหรับการตรวจสอบสิทธิ์ SSH: https://goo.gl/Hu2o3v"
+		"message": "ใช้ Yubikey และสมาร์ทการ์ดอื่นๆ สำหรับการตรวจสอบสิทธิ์ SSH: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "แสดงรูปภาพในบรรทัด: https://goo.gl/MnSysj"

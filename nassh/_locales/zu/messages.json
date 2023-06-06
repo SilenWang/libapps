@@ -1293,7 +1293,7 @@
 		"message": "Ungashintsha ukuziphatha kokhiye/izinqamuleli: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Sebenzisa i-Yubikeys namanye amakhadi asmathi ukufakazela ubuqiniso be-ssh: https://goo.gl/Hu2o3v"
+		"message": "Sebenzisa i-Yubikeys namanye amakhadi asmathi ukufakazela ubuqiniso be-ssh: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Bonisa izithombe emgqeni: https://goo.gl/MnSysj"

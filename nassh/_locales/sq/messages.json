@@ -1263,7 +1263,7 @@
 		"message": "Mund ta ndryshosh sjelljen e tasteve/shkurtoreve: https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "Përdor Yubikeys dhe karta të tjera inteligjente për vërtetimin e SSH-së: https://goo.gl/Hu2o3v"
+		"message": "Përdor Yubikeys dhe karta të tjera inteligjente për vërtetimin e SSH-së: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "Shfaq imazhet e ndërfutura: https://goo.gl/MnSysj"

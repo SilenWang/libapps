@@ -1263,7 +1263,7 @@
 		"message": "您可以重新绑定组合键/快捷键：https://goo.gl/LWRndr"
 	},
 	"tip_12": {
-		"message": "使用 Yubikey 和其他智能卡进行 SSH 身份验证：https://goo.gl/Hu2o3v"
+		"message": "使用 Yubikey 和其他智能卡进行 SSH 身份验证：https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md"
 	},
 	"tip_13": {
 		"message": "内嵌显示图片：https://goo.gl/MnSysj"
