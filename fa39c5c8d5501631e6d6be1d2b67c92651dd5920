@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b585df31_a86825d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-06-07T04:47:07Z",
+      "side": 1,
+      "message": "thx for the heads up, but i don\u0027t think we want to hardocde the full URL here.  we can leverage hterm.org to create stable shortlinks now.  there\u0027s some other goo.gl links that need updating too it seems.",
+      "revId": "fa39c5c8d5501631e6d6be1d2b67c92651dd5920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
