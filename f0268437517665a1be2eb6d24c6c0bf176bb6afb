@@ -16,6 +16,24 @@
       "message": "Drive-by: the RegExp created via the `pattern` attribute value already implicitly comes with `^` and `$` — there’s no need to add it yourself. The pattern is:\n\n    first \"^(?:\"\n    followed by the attribute value\n    followed by \")$\"\n\nSee step 5 in https://html.spec.whatwg.org/multipage/input.html#the-pattern-attribute.\n\nThis can be used to simplify all the uses of `pattern` in this file.",
       "revId": "f0268437517665a1be2eb6d24c6c0bf176bb6afb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c8c7a3f_56cc0fba",
+        "filename": "nassh/html/nassh_connect_dialog.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-06-09T18:50:11Z",
+      "side": 1,
+      "message": "thanks for the heads up.  in general, unless the API is obvious that it\u0027s for a substring search (e.g. `.match()` or `.split()`), i prefer to use `^` and `$` explicitly so the reader doesn\u0027t have to look up specs, or remember which API is implicitly anchored.  especially since it doesn\u0027t cost anything perf wise.",
+      "parentUuid": "10c48062_8d42ae9e",
+      "revId": "f0268437517665a1be2eb6d24c6c0bf176bb6afb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
