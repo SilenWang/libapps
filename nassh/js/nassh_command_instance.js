@@ -1107,15 +1107,15 @@ CommandInstance.prototype.connectTo = async function(params, finalize) {
 
   // If the user has requested a proxy relay, load it up.
   if (options['--proxy-mode'] === 'websockify') {
-    this.relay_ = new RelayWebsockify(this.io, options, this.terminalLocation,
-                                      this.sessionStorage, this.localPrefs_);
+    this.relay_ = new RelayWebsockify(this.io, params.hostname, options,
+        this.terminalLocation, this.sessionStorage, this.localPrefs_);
   } else if (!options['--proxy-host']) {
     // Do nothing when disabled.  We check this first to avoid excessive
     // indentation or redundant checking of the proxy-host setting below.
   } else if (options['--proxy-mode'] == 'ssh-fe@google.com') {
     this.relay_ = new RelaySshfe(
-        this.io, options, this.terminalLocation, this.sessionStorage,
-        this.localPrefs_);
+        this.io, params.hostname, options, this.terminalLocation,
+        this.sessionStorage, this.localPrefs_);
     this.io.println(localize(
         'FOUND_RELAY',
         [`${this.relay_.proxyHost}:${this.relay_.proxyPort}`]));
@@ -1123,11 +1123,11 @@ CommandInstance.prototype.connectTo = async function(params, finalize) {
   } else if (options['--proxy-mode'] == 'corp-relay@google.com' ||
              options['--proxy-mode'] == 'corp-relay-v4@google.com') {
     if (options['--proxy-mode'] == 'corp-relay@google.com') {
-      this.relay_ = new RelayCorp(this.io, options, this.terminalLocation,
-                                  this.sessionStorage, this.localPrefs_);
+      this.relay_ = new RelayCorp(this.io, params.hostname, options,
+          this.terminalLocation, this.sessionStorage, this.localPrefs_);
     } else {
-      this.relay_ = new RelayCorpv4(this.io, options, this.terminalLocation,
-                                    this.sessionStorage, this.localPrefs_);
+      this.relay_ = new RelayCorpv4(this.io, params.hostname, options,
+          this.terminalLocation, this.sessionStorage, this.localPrefs_);
     }
 
     this.io.println(localize(
@@ -1446,11 +1446,11 @@ export function postProcessOptions(options, hostname, username, isMount) {
       '.c.googlers.com', '.internal.gcpnode.com', '.proxy.gcpnode.com',
     ].reduce((ret, host) => ret || hostname.endsWith(host), false);
     const proxyHost = useSupSshRelay ?
-        'sup-ssh-relay.corp.google.com' : 'ssh-relay.corp.google.com';
+        'ssh-relay-router.corp.google.com' : 'ssh-relay.corp.google.com';
     const proxyMode = useSupSshRelay ?
         'corp-relay-v4@google.com' : 'corp-relay@google.com';
-    const proxyHostFallback =
-        useSupSshRelay ? undefined : 'ssh-relay-fallback.corp.google.com';
+    const proxyHostFallback = useSupSshRelay ?
+        'sup-ssh-relay.corp.google.com' : 'ssh-relay-fallback.corp.google.com';
 
     rv = Object.assign({
       'auth-agent-forward': forwardAgent,
