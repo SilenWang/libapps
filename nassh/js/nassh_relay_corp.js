@@ -19,8 +19,8 @@ import {RelayCorpWsStream,
  */
 export class Corp extends Relay {
   /** @inheritDoc */
-  constructor(io, options, location, storage, localPrefs) {
-    super(io, options, location, storage, localPrefs);
+  constructor(io, sshHost, options, location, storage, localPrefs) {
+    super(io, sshHost, options, location, storage, localPrefs);
     this.proxyHostFallback = options['--proxy-host-fallback'];
     this.useSecure = options['--use-ssl'];
     this.useWebsocket = !options['--use-xhr'];
@@ -40,6 +40,7 @@ export class Corp extends Relay {
   cookieServerPattern() {
     let template = '%(protocol)://%(host):%(port)/cookie' +
         '?ext=%encodeURIComponent(return_to)' +
+        '&host=%(ssh_host)' +
         '&path=html/nassh_google_relay.html';
     if (this.relayProtocol === 'v2') {
       template += '&version=2&method=js-redirect';
@@ -63,6 +64,7 @@ export class Corp extends Relay {
         // This returns us to nassh_google_relay.html so we can pick the relay
         // host out of the reply.  From there we continue on to the resumePath.
         return_to: this.location.host,
+        ssh_host: this.sshHost,
       });
 
     // Since the proxy settings are coming from the user, make sure we catch bad
@@ -185,7 +187,7 @@ export class Corp extends Relay {
   async authenticateDirect() {
     const protocol = this.useSecure ? 'https' : 'http';
     let endpoint = `${this.proxyHost}:${this.proxyPort}`;
-    let proxyUrl = `${protocol}://${endpoint}/endpoint`;
+    let proxyUrl = `${protocol}://${endpoint}/endpoint?host=${this.sshHost}`;
 
     // Since the proxy settings are coming from the user, make sure we catch bad
     // values (hostnames/etc...) directly.
@@ -208,7 +210,7 @@ export class Corp extends Relay {
       if (this.proxyHostFallback) {
         try {
           endpoint = `${this.proxyHostFallback}:${this.proxyPort}`;
-          proxyUrl = `${protocol}://${endpoint}/endpoint`;
+          proxyUrl = `${protocol}://${endpoint}/endpoint?host=${this.sshHost}`;
           endpoint = await this.fetchEndpoint(proxyUrl);
         } catch (e) {
           console.warn('Fallback query endpoint failed', e);
