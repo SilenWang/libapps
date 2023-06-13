@@ -1,3 +1,7 @@
+# 0.41, 2023-06-13, Fix iframe usage again.
+
+* nassh: Switch iframe settings to manifest csp.
+
 # 0.40, 2021-12-17, Restyle icons.
 
 * manifest & icons: Make them visually different from the extension.

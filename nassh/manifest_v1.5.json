@@ -4,7 +4,7 @@
   "manifest_version": 2,
   "content_security_policy": "frame-ancestors 'self'; script-src 'self'; object-src 'self'",
   "name": "DEPRECATED __MSG_nassh_product_name__ App (tot)",
-  "version": "0.40",
+  "version": "0.41",
   "default_locale": "en",
   "icons": {
     "128": "images/dev/icon-128.png",
