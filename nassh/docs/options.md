@@ -36,6 +36,11 @@ The host to use as a fallback relay server for `--relay-method=direct` when
 
 The port to connect to on the relay server.
 
+## `--proxy-remote-host=<hostname>`
+
+The host optionally used by the proxy to select the best gelocated proxy. This
+should be the same as the ssh server.
+
 ## `--proxy-user=<username>`
 
 The username to use when talking to the relay server itself.

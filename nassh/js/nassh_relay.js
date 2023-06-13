@@ -35,6 +35,8 @@ export class Relay {
     this.proxyHost = options['--proxy-host'];
     /** @type {number} */
     this.proxyPort = options['--proxy-port'] || this.defaultProxyPort;
+    /** @type {string|undefined} */
+    this.remoteHost = options['--proxy-remote-host'];
     /** @type {string} */
     this.username = options['--proxy-user'];
     /** @type {boolean} */
