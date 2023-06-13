@@ -21,6 +21,7 @@ export class Relay {
   /**
    * @param {!hterm.Terminal.IO} io Interface for showing updates.  Only output
    *     via print or overlays is utilized.
+   * @param {string} sshHost Hostname for SSH server.
    * @param {!Object} options Command line options controlling proxy behavior.
    * @param {!Location} location Interface for redirecting to auth pages.
    * @param {!Storage} storage Temporary storage for relays when redirecting.
@@ -28,9 +29,11 @@ export class Relay {
    * @param {!LocalPreferenceManager} localPrefs Manager of nassh preferences
    *     that are not synced between systems.
    */
-  constructor(io, options, location, storage, localPrefs) {
+  constructor(io, sshHost, options, location, storage, localPrefs) {
     /** @type {!hterm.Terminal.IO} */
     this.io_ = io;
+    /** @type {string} */
+    this.sshHost = sshHost;
     /** @type {string} */
     this.proxyHost = options['--proxy-host'];
     /** @type {number} */
