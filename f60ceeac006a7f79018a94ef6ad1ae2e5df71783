@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8218715b_cfedf385",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-06-14T04:46:02Z",
+      "side": 1,
+      "message": "not all relays use the hostname, so forcing them to pass it in feels wrong when it doesn\u0027t make sense.  it\u0027s also weird that we post the host to the Relay when creating it, and then pass it again here when connecting.\n\nshould this be passed in via the existing options object ?  that would have the advantage of allowing people to override it for testing purposes.",
+      "revId": "f60ceeac006a7f79018a94ef6ad1ae2e5df71783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd8c162b_dfa79ef0",
+        "filename": "nassh/js/nassh_relay.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-06-14T04:46:02Z",
+      "side": 1,
+      "message": "drop \"ssh\".  call it \"remoteServer\" or \"remoteHost\" or something.  nothing in the relay code is ssh-specific.",
+      "revId": "f60ceeac006a7f79018a94ef6ad1ae2e5df71783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
