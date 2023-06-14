@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "171e7d88_cb36ece3",
+        "filename": "nassh/js/nassh_relay.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-06-14T06:06:54Z",
+      "side": 1,
+      "message": "let\u0027s add a comment clarifying its usage \u0026 relationship to `host` in the `openSocket` call.  namely that this is provided to the relay init logic only for diagnostic purposes, and isn\u0027t used when making the actual connection.",
+      "revId": "8345a9b8d1e58dcd81622c3dd4f2d5bd73949aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
