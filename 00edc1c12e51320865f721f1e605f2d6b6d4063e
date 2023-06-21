@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3810270_78821898",
+        "filename": "terminal/js/terminal_common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-06-21T01:53:57Z",
+      "side": 1,
+      "message": "don\u0027t you need to add this to `params`\u0027s jsdoc?",
+      "range": {
+        "startLine": 489,
+        "startChar": 58,
+        "endLine": 489,
+        "endChar": 67
+      },
+      "revId": "00edc1c12e51320865f721f1e605f2d6b6d4063e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
