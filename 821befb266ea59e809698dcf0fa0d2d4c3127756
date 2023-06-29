@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0c05d4a_05c5d4ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-06-29T05:04:25Z",
+      "side": 1,
+      "message": "hi Joel, ptal. I have also run the SSH tast over this cl to make sure that it would not cause issue.",
+      "revId": "821befb266ea59e809698dcf0fa0d2d4c3127756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
