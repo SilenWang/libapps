@@ -56,6 +56,7 @@ export class TerminalFindBar extends LitElement {
         input {
           background-color: inherit;
           border: none;
+          font-family: Arial;
           flex-grow: 1;
           margin: 8px 0;
           min-width: 100px;
@@ -64,6 +65,7 @@ export class TerminalFindBar extends LitElement {
 
         #counter {
           color: var(--google-grey-800);
+          font-family: Arial;
           font-size: smaller;
           user-select: none;
         }
