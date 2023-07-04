@@ -110,3 +110,11 @@ export const ICON_SETTINGS = html`<svg xmlns="http://www.w3.org/2000/svg" viewBo
  * @type {!TemplateResult}
  */
 export const ICON_SSH = html`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M17.5 3H2.5C1.6 3 1 3.7 1 4.55556V13.5C1 14.3556 1.6 15 2.5 15H7H8V16H6V18H14V16H12V15H13H17.5C18.4 15 19 14.3556 19 13.5V4.5C19 3.64444 18.4 3 17.5 3ZM17 13H3V5H17V13Z"/></svg>`;
+
+/**
+ * Enterprise policy icon.
+ * From https://chromium.googlesource.com/chromium/src/+/1108a3371b975ac75279816a0c68169c11d0b5e2/ui/webui/resources/cr_elements/icons.html#26
+ *
+ * @type {!TemplateResult}
+ */
+export const ICON_DOMAIN = html`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M2,3 L2,17 L11.8267655,17 L13.7904799,17 L18,17 L18,7 L12,7 L12,3 L2,3 Z M8,13 L10,13 L10,15 L8,15 L8,13 Z M4,13 L6,13 L6,15 L4,15 L4,13 Z M8,9 L10,9 L10,11 L8,11 L8,9 Z M4,9 L6,9 L6,11 L4,11 L4,9 Z M12,9 L16,9 L16,15 L12,15 L12,9 Z M12,11 L14,11 L14,13 L12,13 L12,11 Z M8,5 L10,5 L10,7 L8,7 L8,5 Z M4,5 L6,5 L6,7 L4,7 L4,5 Z"/></svg>`;

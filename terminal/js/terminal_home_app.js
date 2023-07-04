@@ -15,7 +15,7 @@ import './terminal_button.js';
 import {DEFAULT_VM_NAME, composeSshUrl} from './terminal_common.js';
 import './terminal_context_menu.js';
 import {ICON_CODE, ICON_EDIT, ICON_LINUX, ICON_MORE_VERT, ICON_OPEN_IN_NEW,
-  ICON_PLUS, ICON_SETTINGS, ICON_SSH} from './terminal_icons.js';
+  ICON_PLUS, ICON_SETTINGS, ICON_SSH, ICON_DOMAIN} from './terminal_icons.js';
 import './terminal_linux_dialog.js';
 import {ProfileType, cleanupVshSyncPrefs, deleteProfile, getProfileIds,
   getVshProfiles, setVshProfiles} from './terminal_profiles.js';
@@ -244,6 +244,12 @@ export class TerminalHomeApp extends LitElement {
     const text = (c) => html`
       <span class="row-icon icon-fill-path">${ICON_LINUX}</span>
       <div class="rowlabel">${containerLabel(c)}</div>
+      ${when(!c.terminal_policy_allowed, () => html`
+        <span class="row-icon icon-fill-path"
+              title="${msg(`TERMINAL_DISABLED_TOOLTIP`)}">
+          ${ICON_DOMAIN}
+        </span>
+      `)}
    `;
     const href = (c) => {
       const enc = encodeURIComponent;
@@ -253,9 +259,14 @@ export class TerminalHomeApp extends LitElement {
           }&args[]=${enc(`--target_container=${c.container_name}`)}`;
     };
     const link = (c) => html`
-      <a class="row full-width" target="_blank" href="${href(c)}">
-        ${text(c)}
-      </a>
+      ${c.terminal_policy_allowed ?
+        html`<a class="row full-width" target="_blank" href="${href(c)}">
+          ${text(c)}
+        </a>` :
+        html`<div class="row full-width">
+          ${text(c)}
+        </div>`
+      }
     `;
 
     return html`
