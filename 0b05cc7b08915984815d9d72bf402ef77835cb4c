@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c64a3571_668b0766",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-07-04T23:14:35Z",
+      "side": 1,
+      "message": "As per crrev.com/c/4663916, could we make this terminal_policy_disabled so that things will keep working fine if we have any issues migrating old prefs or anything like that.",
+      "revId": "0b05cc7b08915984815d9d72bf402ef77835cb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e53b73f7_b1b4ec79",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-07-04T23:14:35Z",
+      "side": 1,
+      "message": "revert this code back, and below we can decide between text() and link().",
+      "revId": "0b05cc7b08915984815d9d72bf402ef77835cb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95861bf0_4e3b9f81",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-07-04T23:14:35Z",
+      "side": 1,
+      "message": "${c.terminal_policy_disabled ? text(c) : link(c)}",
+      "revId": "0b05cc7b08915984815d9d72bf402ef77835cb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6fff174_3581d2ca",
+        "filename": "terminal/js/terminal_icons.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-07-04T23:14:35Z",
+      "side": 1,
+      "message": "move it up below ICON_COPY to be in order",
+      "revId": "0b05cc7b08915984815d9d72bf402ef77835cb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
