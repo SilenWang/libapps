@@ -16,6 +16,24 @@
       "message": "Should 0 also be unlimited?",
       "revId": "9e86b979da2538180b78ceaf5763976f2abfbc98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d1e9fb_c60f6b6c",
+        "filename": "terminal/js/terminal_emulator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-07-05T06:45:46Z",
+      "side": 1,
+      "message": "Good question! But I think the answer is no. So 0 means that there is no scrollback at all --- you only get your current screen/viewport. Xterm.js will even stop interpretting scrolling as scrolling the viewport --- instead, it lets the shell handles it, which normally means \"scrolling\" the command history.\n\nI think it should be obvious that they can just clear the textfield to get \"unlimited\". Or they can just set a really large number.",
+      "parentUuid": "ee9fd27f_383617f6",
+      "revId": "9e86b979da2538180b78ceaf5763976f2abfbc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
