@@ -34,6 +34,24 @@
       "parentUuid": "ee9fd27f_383617f6",
       "revId": "9e86b979da2538180b78ceaf5763976f2abfbc98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68b529a0_c7694ce2",
+        "filename": "terminal/js/terminal_emulator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-07-05T06:46:36Z",
+      "side": 1,
+      "message": "And the \"0\" behavior might just be what some people want.",
+      "parentUuid": "17d1e9fb_c60f6b6c",
+      "revId": "9e86b979da2538180b78ceaf5763976f2abfbc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
