@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5835116_4a3a9c19",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-07-10T00:48:46Z",
+      "side": 1,
+      "message": "fix indent",
+      "revId": "c874480c53a9d7ef2e680223a1083c24d23f7895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
