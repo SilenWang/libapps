@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa9a10a0_48f9761f",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1309946
+      },
+      "writtenOn": "2023-07-10T00:45:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c64a3571_668b0766",
+      "revId": "0b05cc7b08915984815d9d72bf402ef77835cb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e53b73f7_b1b4ec79",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-04T23:14:35Z",
       "side": 1,
       "message": "revert this code back, and below we can decide between text() and link().",
+      "revId": "0b05cc7b08915984815d9d72bf402ef77835cb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2387199f_f9554b41",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1309946
+      },
+      "writtenOn": "2023-07-10T00:45:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e53b73f7_b1b4ec79",
       "revId": "0b05cc7b08915984815d9d72bf402ef77835cb4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea844faa_3f6c7b51",
+        "filename": "terminal/js/terminal_home_app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1309946
+      },
+      "writtenOn": "2023-07-10T00:45:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95861bf0_4e3b9f81",
+      "revId": "0b05cc7b08915984815d9d72bf402ef77835cb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6fff174_3581d2ca",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-07-04T23:14:35Z",
       "side": 1,
       "message": "move it up below ICON_COPY to be in order",
+      "revId": "0b05cc7b08915984815d9d72bf402ef77835cb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c0d6702_174de416",
+        "filename": "terminal/js/terminal_icons.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1309946
+      },
+      "writtenOn": "2023-07-10T00:45:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6fff174_3581d2ca",
       "revId": "0b05cc7b08915984815d9d72bf402ef77835cb4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
