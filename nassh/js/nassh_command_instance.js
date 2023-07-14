@@ -653,6 +653,7 @@ CommandInstance.prototype.mountProfile = function(profileID) {
           isSftp: true,
           basePath: prefs.get('mount-path'),
           isMount: true,
+          sshClientVersion: this.sshClientVersion_,
           // Mount options are passed directly to Chrome's FSP mount(),
           // so don't add fields here that would otherwise collide.
           mountOptions: {
