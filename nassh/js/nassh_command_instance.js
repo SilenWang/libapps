@@ -1175,11 +1175,11 @@ CommandInstance.prototype.connectTo = async function(params, finalize) {
   const refresh = options['cert-refresh'] ?
       gcseRefreshCert(this.io) : Promise.resolve();
   // Even if refreshing went horribly, attempt the connection anyways.
-  refresh.finally(() => {
+  return refresh.finally(() => {
     if (finalize) {
-      finalize(params, options);
+      return finalize(params, options);
     } else {
-      this.connectToFinalize_(params, options);
+      return this.connectToFinalize_(params, options);
     }
   });
 };
