@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55b1328e_24d67111",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-07-17T23:35:35Z",
+      "side": 1,
+      "message": "fix",
+      "range": {
+        "startLine": 347,
+        "startChar": 41,
+        "endLine": 347,
+        "endChar": 73
+      },
+      "revId": "5dca1e3d0f8afddf8ac0a1aba11b91771b6cd4fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
