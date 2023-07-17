@@ -16,6 +16,24 @@
       "message": "Add sshClientVersion here.",
       "revId": "21b2a5dbce8bff26e25c06bfd6fb9195e66c990a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "110355db_e3a632a5",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-07-17T23:32:56Z",
+      "side": 1,
+      "message": "Maybe also add at https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/libapps/nassh/js/nassh_plugin_nacl.js;l\u003d30;drc\u003d7f5a37d7c2626c5abd8bf1e33ebe8acfc7616104",
+      "parentUuid": "57755b77_15af8f76",
+      "revId": "21b2a5dbce8bff26e25c06bfd6fb9195e66c990a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
