@@ -34,6 +34,24 @@
       "parentUuid": "57755b77_15af8f76",
       "revId": "21b2a5dbce8bff26e25c06bfd6fb9195e66c990a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9217c1e4_09e838e3",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-07-18T05:04:31Z",
+      "side": 1,
+      "message": "nassh_plugin_nacl.js already has it in its param spec as the 2nd option\n\ni\u0027ll fix it here though",
+      "parentUuid": "110355db_e3a632a5",
+      "revId": "21b2a5dbce8bff26e25c06bfd6fb9195e66c990a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
