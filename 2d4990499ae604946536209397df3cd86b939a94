@@ -34,6 +34,24 @@
       "parentUuid": "fa17df36_89ddd3a7",
       "revId": "2d4990499ae604946536209397df3cd86b939a94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8958759e_2283531a",
+        "filename": "terminal/js/terminal_icons.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-08-01T03:37:59Z",
+      "side": 1,
+      "message": "OK, I thought that maybe it might not be possible to refer to a variable which is declared later.  I don\u0027t really care what you do here.  duplication is fine by me.  Also putting it back out of order is ok.",
+      "parentUuid": "3aba2bb7_16f6e18e",
+      "revId": "2d4990499ae604946536209397df3cd86b939a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
