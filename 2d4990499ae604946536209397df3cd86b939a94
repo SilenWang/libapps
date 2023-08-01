@@ -16,6 +16,24 @@
       "message": "Can this go up as the first var before ICON_CANCEL to keep things in alphabetical order?",
       "revId": "2d4990499ae604946536209397df3cd86b939a94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aba2bb7_16f6e18e",
+        "filename": "terminal/js/terminal_icons.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1521413
+      },
+      "writtenOn": "2023-08-01T03:18:34Z",
+      "side": 1,
+      "message": "Done by duplicating the SVG. Or do you think I should make ICON_DOMAIN point at ICON_BRUSCHETTA?\n\n(I feel like either way gzip will take care of the duplication)",
+      "parentUuid": "fa17df36_89ddd3a7",
+      "revId": "2d4990499ae604946536209397df3cd86b939a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
