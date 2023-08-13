@@ -37,7 +37,7 @@
     "git-revision-webpack-plugin": "~5",
     "html-loader": "~4",
     "http-server": "~14",
-    "indexeddb-fs": "~1",
+    "indexeddb-fs": "~2",
     "jsdoc-to-markdown": "~8",
     "license-checker": "~25",
     "lit": "^2.2.1",
