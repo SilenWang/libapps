@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bca626bc_b92f457e",
+        "filename": "terminal/js/terminal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2023-08-16T07:15:29Z",
+      "side": 0,
+      "message": "These two lines are just removed. They have never been necessary.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 32
+      },
+      "revId": "6a1d657a31dbeeaa99faf11a0766c8459c1ef2bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
