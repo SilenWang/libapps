@@ -58,6 +58,13 @@ def main(argv):
             # TODO(vapier): We want to turn this on at some point.
             "--jscomp_off=strictMissingProperties",
             "../libdot/index.js",
+        ]
+        + sorted(
+            os.path.relpath(x)
+            for x in libdot.DIR.glob("js/*.js")
+            if "_test" not in x.name and x.name.startswith("lib")
+        )
+        + [
             "../hterm/index.js",
         ]
     )

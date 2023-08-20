@@ -5,6 +5,7 @@
 /**
  * @fileoverview Shim to export resources used by hterm.
  * @suppress {moduleLoad}
+ * @suppress {undefinedVars}
  */
 
 import auBell from '../audio/bell.ogg';
