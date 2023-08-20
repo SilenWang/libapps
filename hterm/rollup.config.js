@@ -61,22 +61,15 @@ let targets = [
 
   // Code that hterm depends on from outside of the hterm/ directory.
   {
-    input: 'dist/.concat.hterm_deps.js',
+    input: '../libdot/dist/js/libdot.js',
     output: {
       ...output,
+      format: 'iife',
+      name: 'lib',
       file: 'dist/js/hterm_deps.js',
+      outro: 'return lib;',
     },
-    plugins: [
-      concat({
-        groupedFiles: [
-          {
-            files: ['../libdot/dist/js/libdot.js'],
-            outputFile: 'dist/.concat.hterm_deps.js',
-          },
-        ],
-      }),
-      ...plugins,
-    ],
+    plugins,
   },
 
   // Main lib.
