@@ -14,6 +14,7 @@ import libdot
 
 
 JS_DIR = nassh.DIR / "js"
+HTERM_DIR = libdot.LIBAPPS_DIR / "hterm"
 WASSH_DIR = libdot.LIBAPPS_DIR / "wassh"
 WJB_DIR = libdot.LIBAPPS_DIR / "wasi-js-bindings"
 
@@ -64,7 +65,15 @@ def main(argv):
             if "_test" not in x.name and x.name.startswith("lib")
         )
         + [
-            os.path.relpath(libdot.LIBAPPS_DIR / "hterm" / "index.js"),
+            os.path.relpath(HTERM_DIR / "index.js"),
+        ]
+        + sorted(
+            os.path.relpath(x)
+            for x in HTERM_DIR.glob("js/*.js")
+            if "_test" not in x.name and x.name.startswith("hterm")
+        )
+        + [
+            os.path.relpath(HTERM_DIR / "third_party" / "wcwidth" / "wc.js"),
             # Let closure compiler itself do the expansion.
             WJB_DIR / "js" / "**.js",
             WASSH_DIR / "js" / "**.js",
