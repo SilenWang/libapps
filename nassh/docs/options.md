@@ -49,14 +49,14 @@ This is not the same username used to connect to the ssh server.
 Not all relay servers need or use this setting.
 If not specified, it will default to the ssh server username.
 
-## `--use-ssl=<bool>`
+## `--[no-]use-ssl`
 
 Whether to use HTTPS (the default) or HTTP when communicating with the relay
 server.
 
 Even if you use HTTP, the actual ssh session will still be encrypted.
 
-## `--use-xhr`
+## `--[no-]use-xhr`
 
 Use XML HTTP requests (XHR) when communicating with the relay server instead of
 WebSockets.  Use of this depends on your relay server implementation.
@@ -67,19 +67,23 @@ Authentication mode to use for relay. Default is `js-redirct`, set to `direct`
 to use relay `method=direct`.
 For more details, see the [Relay Protocol] document.
 
-## `--report-ack-latency`
+## `--[no-]report-ack-latency`
 
 Report ACK latency to the relay server.
 If you don't know what this is for, then just ignore it.
 
-## `--report-connect-attempts`
+## `--[no-]report-connect-attempts`
 
 Report connection attempt counts to the relay server.
 If you don't know what this is for, then just ignore it.
 
-## `--resume-connection`
+## `--[no-]resume-connection`
 
 Whether to try to auto-resume broken relay connections.
+
+## `--[no-]auth-agent-forward`
+
+Whether to use `-A` agent forwarding with openssh.
 
 ## `--ssh-agent=<backend ID>,<backend ID>,...`
 
@@ -124,11 +128,15 @@ Here are some versions that might be available:
 * `pnacl`: The default OpenSSH version built for NaCl most people should use.
 * `pnacl-openssh-7.5p1`: An older OpenSSH release.
 
-## `--welcome`
+## `--[no-]welcome`
 
 Display the normal welcome/tips/etc... messages when loading a connection.
 Users are probably interested in the `--no-welcome` inverse to automatically
 clear all of this when connecting.
+
+## `--[no-]cert-refresh`
+
+Refresh machine certificate. Only used with `--config=google`.
 
 ## `--field-trial-xxx`
 
