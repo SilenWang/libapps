@@ -531,7 +531,7 @@ describe('default-ssh-agent', () => {
     it(`forwarding for ${host}`, () => {
       let rv = tokenizeOptions('--config=google');
       rv = postProcessOptions(rv, host, '', false);
-      assert.equal(rv['auth-agent-forward'], expected);
+      assert.equal(rv['--auth-agent-forward'], expected);
     });
   });
 });
