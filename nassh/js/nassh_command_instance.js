@@ -1176,7 +1176,7 @@ CommandInstance.prototype.connectTo = async function(params, finalize) {
   }
 
   // Attempt to refresh certificates if need be.
-  const refresh = options['cert-refresh'] ?
+  const refresh = options['--cert-refresh'] ?
       gcseRefreshCert(this.io) : Promise.resolve();
   // Even if refreshing went horribly, attempt the connection anyways.
   return refresh.finally(() => {
@@ -1251,7 +1251,7 @@ CommandInstance.prototype.connectToFinalize_ = async function(params, options) {
 
   if (params.authAgentAppID) {
     argv.authAgentAppID = params.authAgentAppID;
-    if (options['auth-agent-forward']) {
+    if (options['--auth-agent-forward']) {
       argv.arguments.push('-A');
     }
   }
@@ -1457,7 +1457,7 @@ export function postProcessOptions(options, hostname, username, isMount) {
     const proxyRemoteHost = useSupSshRelay ? hostname : '';
 
     rv = Object.assign({
-      'auth-agent-forward': forwardAgent,
+      '--auth-agent-forward': forwardAgent,
       '--proxy-host': proxyHost,
       '--proxy-host-fallback': proxyHostFallback,
       '--proxy-port': '443',
@@ -1468,7 +1468,7 @@ export function postProcessOptions(options, hostname, username, isMount) {
       '--report-connect-attempts': true,
       '--relay-protocol': 'v2',
       '--ssh-agent': 'gnubby',
-      'cert-refresh': true,
+      '--cert-refresh': true,
     }, rv);
 
     // Default enable connection resumption when using newer proxy mode.
