@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4caa830e_d9897e3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-08-25T11:51:20Z",
+      "side": 1,
+      "message": "as noted in the bug, auth-agent-forward can already be disabled by using `-a` on the ssh command line\n\nthe cert-refresh option doesn\u0027t seem that useful to disable for Googlers ?  is it a speed thing or something ?  or just trying to make every option behave the same ?",
+      "revId": "e4f1bb42559465fd297d1faad09ca4a7401f1a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
