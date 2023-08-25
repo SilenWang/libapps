@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a8cde0_0f9653fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-08-25T15:09:15Z",
+      "side": 1,
+      "message": "i\u0027ll hold on merging this pending your ssh-agent/cert-refresh CL",
+      "revId": "a813ef0e3ce340fcfa00edab6f1e99f4c26c4b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
