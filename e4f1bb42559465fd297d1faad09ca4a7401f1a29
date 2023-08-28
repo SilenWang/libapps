@@ -34,6 +34,24 @@
       "parentUuid": "4caa830e_d9897e3f",
       "revId": "e4f1bb42559465fd297d1faad09ca4a7401f1a29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a4a427a_47013d53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-08-28T00:14:56Z",
+      "side": 1,
+      "message": "`--config\u003dgoogle` implies adding `-A` to the ssh command line (for some hosts).  hence using `-a` manually is keeping it behaving the same.  the only reason we stuff it into `options[\u0027auth-agent-forward\u0027]` is out of laziness of how the existing code handles `options` and merging with the google config settings.  we could change it to an array called `default-ssh-options` and have it append `-A` instead.  but that\u0027s just internal logic.  externally, users have always had full control here, and i don\u0027t think it\u0027s been communicated in a confusing way.  \"Google configs forward the ssh-agent by default, so if you don\u0027t like that, disable ssh-agent forwarding like you would any other ssh connection.\"\n\nthere is somewhat of an argument for exposing `cert-refresh`, but i\u0027ve been reluctant about that because it\u0027s the only option that is really Google specific, and afaik, there is no Google system where you\u0027d connect with --config\u003dgoogle and not need an up-to-date cert.  i couldn\u0027t think of a way of generalizing this, or writing the protocol in a way that others could implement it (since it\u0027s really tightly bound to how the skey stores certs), so i left it stuffed.  not a great argument, but it\u0027s not a great situation, and i don\u0027t see it improving.  we could call it `--google-cert-refresh` at least to make it clear it only makes sense for Googlers ?",
+      "parentUuid": "34d9cc8c_e1ab3f43",
+      "revId": "e4f1bb42559465fd297d1faad09ca4a7401f1a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
