@@ -282,6 +282,42 @@ it('nasftp-get-fetch-one-missing', async function() {
   assert.deepStrictEqual(checked, ['./foo']);
 });
 
+it('nasftp-get-almost-fetch-one', async function() {
+  // The stat passes, so we start the process, but thent he open call fails,
+  // so we clean up & return.
+  this.client.fileStatus.return = (path) => {
+    return {
+      size: 1 * 1024 * 1024,
+    };
+  };
+  const chunks = [];
+  let closed = false;
+  // Enough of a stub to handle open & close.  If we want to test deeper, should
+  // expand & formalize this mock a bit more.
+  globalThis.showDirectoryPicker = () => {
+    return {
+      getFileHandle: async (name, options) => {
+        return {
+          getFile: async () => {
+            return {
+              size: 1024 * 1024,
+            };
+          },
+          createWritable: async () => {
+            return {
+              write: async (chunk) => chunks.push(chunk),
+              truncate: async (size) => {},
+              close: async () => closed = true,
+            };
+          },
+        };
+      },
+    };
+  };
+  await this.cli.dispatchCommand_('get foo');
+  assert.isTrue(closed);
+});
+
 /**
  * Check help command.
  */
