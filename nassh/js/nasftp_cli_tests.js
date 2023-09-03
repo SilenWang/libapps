@@ -96,6 +96,7 @@ after(function() {
  * Reset the terminal back to a good state before each run.
  */
 beforeEach(function() {
+  delete globalThis.showDirectoryPicker;
   this.terminal.reset();
   this.instance = new MockSftpCommandInstance(this.terminal);
   this.cli = new Cli(this.instance);
@@ -267,6 +268,7 @@ it('nasftp-get-not-enough-args', async function() {
     assert.fail();
   };
   await this.cli.dispatchCommand_('get');
+  await this.cli.dispatchCommand_('reget');
 });
 
 it('nasftp-get-fetch-one-missing', async function() {
@@ -279,6 +281,19 @@ it('nasftp-get-fetch-one-missing', async function() {
      }, 'fileStatus');
   };
   await this.cli.dispatchCommand_('get foo');
+  assert.deepStrictEqual(checked, ['./foo']);
+});
+
+it('nasftp-reget-fetch-one-missing', async function() {
+  const checked = [];
+  this.client.fileStatus.return = (path) => {
+    checked.push(path);
+    throw new StatusError({
+      'code': StatusCodes.NO_SUCH_FILE,
+      'message': path,
+     }, 'fileStatus');
+  };
+  await this.cli.dispatchCommand_('reget foo');
   assert.deepStrictEqual(checked, ['./foo']);
 });
 
@@ -327,6 +342,64 @@ it('nasftp-help', function(done) {
 });
 
 /**
+ * Check lcd command.
+ */
+it('nasftp-lcd', async function() {
+  globalThis.showDirectoryPicker = async () => 'foo';
+  await this.cli.dispatchCommand_('lcd');
+  assert.equal(this.cli.lcwd, 'foo');
+
+  globalThis.showDirectoryPicker = async () => 'bar';
+  await this.cli.dispatchCommand_('lchdir');
+  assert.equal(this.cli.lcwd, 'bar');
+});
+
+it('nasftp-lcd-extra-args', async function() {
+  globalThis.showDirectoryPicker = async () => 'foo';
+  await this.cli.dispatchCommand_('lcd bar');
+  assert.isNull(this.cli.lcwd);
+});
+
+it('nasftp-lcd-no-fs-access-api', async function() {
+  delete globalThis.showDirectoryPicker;
+  await this.cli.dispatchCommand_('lcd');
+  assert.isNull(this.cli.lcwd);
+});
+
+/**
+ * Check llist command.
+ */
+it('nasftp-llist', async function() {
+  this.cli.lcwd = new Map([['file', {}], ['dir', {}]]);
+  await this.cli.dispatchCommand_('llist');
+});
+
+it('nasftp-llist-no-lcwd', async function() {
+  assert.isNull(this.cli.lcwd);
+  await this.cli.dispatchCommand_('llist');
+  await this.cli.dispatchCommand_('lls');
+  await this.cli.dispatchCommand_('ldir');
+});
+
+it('nasftp-llist-extra-args', async function() {
+  // An invalid value to trigger crashes.
+  this.cli.lcwd = 1;
+  await this.cli.dispatchCommand_('llist .');
+  await this.cli.dispatchCommand_('lls .');
+  await this.cli.dispatchCommand_('ldir .');
+});
+
+/**
+ * Check lpwd command.
+ */
+it('nasftp-lpwd', async function() {
+  assert.isNull(this.cli.lcwd);
+  await this.cli.dispatchCommand_('lpwd');
+  this.cli.lcwd = 'foo';
+  await this.cli.dispatchCommand_('lpwd');
+});
+
+/**
  * Check mget command.
  */
 it('nasftp-mget-not-enough-args', async function() {
@@ -335,6 +408,7 @@ it('nasftp-mget-not-enough-args', async function() {
     assert.fail();
   };
   await this.cli.dispatchCommand_('mget');
+  await this.cli.dispatchCommand_('mreget');
 });
 
 it('nasftp-mget-fetch-many-missing', async function() {
@@ -347,6 +421,19 @@ it('nasftp-mget-fetch-many-missing', async function() {
      }, 'fileStatus');
   };
   await this.cli.dispatchCommand_('mget a b c');
+  assert.deepStrictEqual(checked, ['./a', './b', './c']);
+});
+
+it('nasftp-mreget-fetch-many', async function() {
+  const checked = [];
+  this.client.fileStatus.return = (path) => {
+    checked.push(path);
+    throw new StatusError({
+      'code': StatusCodes.NO_SUCH_FILE,
+      'message': path,
+     }, 'fileStatus');
+  };
+  await this.cli.dispatchCommand_('mreget a b c');
   assert.deepStrictEqual(checked, ['./a', './b', './c']);
 });
 
@@ -663,6 +750,29 @@ it('nasftp-complete-remote-paths', async function() {
 });
 
 /**
+ * Check subcommands that don't offer.
+ */
+describe('nasftp-no-complete-commands', () => {
+  const commands = [
+    'lcd',
+    'lchdir',
+    'ldir',
+    'llist',
+    'lls',
+    'lpwd',
+  ];
+  for (const command of commands) {
+    it(command, async function() {
+      mockCompleteRemotePath.call(this);
+      this.cli.stdin_ = `${command} b`;
+      this.cli.onTabKey_();
+      await sleep();
+      assert.equal(this.cli.stdin_, `${command} b`);
+    });
+  }
+});
+
+/**
  * Helper for running subcommand completions.
  *
  * @param {!Array<!Array<string>>} tests The tests to run.
@@ -864,6 +974,21 @@ describe('nasftp-complete-mget-command', async function() {
     ['mget sys/ s s', 'mget sys/ s sys/'],
     // Complete files -- should auto include a trailing space.
     ['mget .vim', 'mget .vimrc '],
+  ]);
+});
+
+/**
+ * Check get subcommand completion.
+ */
+describe('nasftp-complete-mreget-command', async function() {
+  completeCommandTests([
+    // Complete all args as remote paths.
+    ['mreget s', 'mreget sys/'],
+    ['mreget sys/ s', 'mreget sys/ sys/'],
+    ['mreget sys/ 1', 'mreget sys/ 1'],
+    ['mreget sys/ s s', 'mreget sys/ s sys/'],
+    // Complete files -- should auto include a trailing space.
+    ['mreget .vim', 'mreget .vimrc '],
   ]);
 });
 
