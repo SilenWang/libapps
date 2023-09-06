@@ -16,6 +16,23 @@
       "message": "sorry for the churn.  i was a bit lazy in the first run and was only checking existing tests.  i forgot that i had written a decent amount of test coverage for nasftp previously, so i put in the time to cover most of the new code too.",
       "revId": "82626407d85a7006bc447c42c8aba90b52b32036",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f45c3a3_26323c42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-09-06T13:44:06Z",
+      "side": 1,
+      "message": "kokoro rerun",
+      "revId": "82626407d85a7006bc447c42c8aba90b52b32036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
