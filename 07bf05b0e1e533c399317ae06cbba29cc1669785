@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff0f8234_85c733f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-09-11T01:12:29Z",
+      "side": 1,
+      "message": "had to reorder to get linting \u0026 testing working for each in isolation.  this should be ready to merge now.",
+      "revId": "07bf05b0e1e533c399317ae06cbba29cc1669785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
