@@ -1215,6 +1215,7 @@ export class UnixSocket extends Socket {
 class ChromeTcpSocketEventRouter {
   constructor() {
     this.socketMap_ = new Map();
+    this.manager_ = new ChromeSocketsResourceManager('tcp');
 
     const socketTcpRecv = this.onSocketTcpRecv_.bind(this);
     chrome.sockets.tcp.onReceive.addListener(socketTcpRecv);
@@ -1231,6 +1232,7 @@ class ChromeTcpSocketEventRouter {
    */
   register(socketId, socket) {
     this.socketMap_.set(socketId, socket);
+    this.manager_.add(socketId);
   }
 
   /**
@@ -1240,6 +1242,7 @@ class ChromeTcpSocketEventRouter {
    */
   unregister(socketId) {
     this.socketMap_.delete(socketId);
+    this.manager_.delete(socketId);
   }
 
   /**
@@ -1269,6 +1272,7 @@ class ChromeTcpSocketEventRouter {
 class ChromeTcpListenSocketEventRouter {
   constructor() {
     this.socketMap_ = new Map();
+    this.manager_ = new ChromeSocketsResourceManager('tcpServer');
 
     const listener = this.onSocketTcpAccept_.bind(this);
     chrome.sockets.tcpServer.onAccept.addListener(listener);
@@ -1285,6 +1289,7 @@ class ChromeTcpListenSocketEventRouter {
    */
   register(socketId, socket) {
     this.socketMap_.set(socketId, socket);
+    this.manager_.add(socketId);
   }
 
   /**
@@ -1294,6 +1299,7 @@ class ChromeTcpListenSocketEventRouter {
    */
   unregister(socketId) {
     this.socketMap_.delete(socketId);
+    this.manager_.delete(socketId);
   }
 
   /**
@@ -1314,5 +1320,48 @@ class ChromeTcpListenSocketEventRouter {
     }
 
     handle.onAccept(clientSocketId);
+  }
+}
+
+/**
+ * Wrapper around nassh sockets-resource-manager API.
+ */
+class ChromeSocketsResourceManager {
+  /**
+   * @type {string} group The Chrome sockets group.
+   */
+  constructor(group) {
+    this.group_ = group;
+    try {
+      this.reconnect_();
+    } catch (e) {
+      console.error('Connect to resource manager filed; sockets might leak', e);
+    }
+  }
+
+  reconnect_() {
+    console.log(`Reconnecting sockets manager ${this.group_}`);
+    this.port_ = chrome.runtime.connect({name: 'sockets-resource-manager'});
+    this.port_.onDisconnect.addListener(this.reconnect_.bind(this));
+  }
+
+  add(socket) {
+    if (this.port_) {
+      this.port_.postMessage({
+        command: 'add',
+        group: this.group_,
+        socket: socket,
+      });
+    }
+  }
+
+  delete(socket) {
+    if (this.port_) {
+      this.port_.postMessage({
+        command: 'delete',
+        group: this.group_,
+        socket: socket,
+      });
+    }
   }
 }

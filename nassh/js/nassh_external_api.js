@@ -657,6 +657,65 @@ function(port) {
   });
 });
 
+CONNECTIONS.set('sockets-resource-manager',
+/**
+ * Manage the lifetime of Chrome sockets.
+ *
+ * The Chrome sockets API is per-extension, not per-tab.  If a tab/window is
+ * closed by the user, Chrome does not close/free any sockets.  Thus we need
+ * to manage this ourselves.
+ *
+ * When a new ssh instance is created, it'll open a connection to this endpoint.
+ * When a socket is opened, it's registered here.  When a socket is closed, it's
+ * unregistered here.  When the ssh instance or window is closed, the connection
+ * is broken, and we close any sockets still registered with us.
+ *
+ * @param {!Port} port The new communication channel.
+ */
+function(port) {
+  const {sender} = port;
+  const responseBase = {error: false, internal: sender.internal, id: sender.id};
+  const sockets = {
+    'tcp': new Set(),
+    'tcpServer': new Set(),
+    'udp': new Set(),
+  };
+
+  // Post a message.  On failure, just disconnect.
+  const post = (msg) => {
+    try {
+      port.postMessage(msg);
+    } catch (e) {
+      port.disconnect();
+    }
+  };
+
+  // Process each incoming message.
+  port.onMessage.addListener((msg) => {
+    const {command, group, socket} = msg;
+    switch (command) {
+      case 'add':
+        sockets[group].add(socket);
+        break;
+      case 'delete':
+        sockets[group].delete(socket);
+        break;
+      default:
+        post({...responseBase, error: true,
+              message: `sorry, i do not understand "${msg}"`});
+        port.disconnect();
+        break;
+    }
+  });
+
+  // Release the sockets.
+  port.onDisconnect.addListener(() => {
+    sockets.tcp.forEach((s) => chrome.sockets.tcp.close(s));
+    sockets.tcpServer.forEach((s) => chrome.sockets.tcpServer.close(s));
+    sockets.udp.forEach((s) => chrome.sockets.udp.close(s));
+  });
+});
+
 /**
  * Common connect dispatcher.
  *
