@@ -889,5 +889,5 @@ hterm.PreferenceManager.constructor = hterm.PreferenceManager;
  */
 hterm.PreferenceManager.prototype.setProfile = function(profileId, callback) {
   lib.PreferenceManager.prototype.setPrefix.call(
-      this, hterm.PreferenceManager.prefix_ + profileId, callback);
+      this, hterm.PreferenceManager.prefix_ + profileId).then(callback);
 };
