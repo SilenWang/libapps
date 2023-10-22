@@ -122,16 +122,13 @@ lib.PreferenceManager.Record.prototype.get = function() {
  * all pref observers with new values.
  *
  * @param {string} prefix
- * @param {function()=} callback Optional function to invoke when completed.
+ * @return {!Promise<void>} When prefix has finished updating.
  */
-lib.PreferenceManager.prototype.setPrefix = function(prefix, callback) {
+lib.PreferenceManager.prototype.setPrefix = async function(prefix) {
   if (!prefix.endsWith('/')) {
     prefix += '/';
   }
   if (prefix === this.prefix) {
-    if (callback) {
-      callback();
-    }
     return;
   }
 
@@ -141,13 +138,9 @@ lib.PreferenceManager.prototype.setPrefix = function(prefix, callback) {
     this.prefRecords_[name].currentValue = this.DEFAULT_VALUE;
   }
 
-  this.readStorage().then(() => {
-    this.onPrefixChange(this.prefix, this);
-    this.notifyAll();
-    if (callback) {
-      callback();
-    }
-  });
+  await this.readStorage();
+  this.onPrefixChange(this.prefix, this);
+  this.notifyAll();
 };
 
 /**
