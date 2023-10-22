@@ -724,14 +724,14 @@ hterm.Terminal.prototype.setProfile = function(
     },
   });
 
-  this.prefs_.readStorage(function() {
+  this.prefs_.readStorage().then(() => {
     this.prefs_.notifyAll();
 
     if (callback) {
       this.ready_ = true;
       callback();
     }
-  }.bind(this));
+  });
 };
 
 /**
