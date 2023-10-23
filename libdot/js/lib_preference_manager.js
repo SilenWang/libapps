@@ -21,12 +21,15 @@ import {lib} from '../index.js';
  *     names.  The '/' character should be used to separate levels of hierarchy,
  *     if you're going to have that kind of thing.  If provided, the prefix
  *     should start with a '/'.  If not provided, it defaults to '/'.
+ * @param {{
+ * }=} options
  * @constructor
  */
-lib.PreferenceManager = function(storage, prefix = '/') {
+lib.PreferenceManager = function(storage, prefix = '/', {finegrain = true} = {}) {
   this.storage = storage;
   this.storageObserver_ = this.onStorageChange_.bind(this);
   this.storage.addObserver(this.storageObserver_);
+  this.finegrain_ = finegrain;
 
   this.trace = false;
 
@@ -160,26 +163,62 @@ lib.PreferenceManager.prototype.setPrefix = async function(prefix) {
  */
 lib.PreferenceManager.prototype.readStorage = async function() {
   const keys = Object.keys(this.prefRecords_).map((el) => this.prefix + el);
+  keys.push(this.prefix);
+  const items = await this.storage.getItems(keys);
 
   if (this.trace) {
     console.log('Preferences read: ' + this.prefix);
   }
 
-  const items = await this.storage.getItems(keys);
-  const prefixLength = this.prefix.length;
+  const loadItems = async (items, prefixLength = 0) => {
+    for (const key in items) {
+      const value = items[key];
+      const name = key.substr(prefixLength);
+      const needSync = (
+          name in this.childLists_ &&
+          (JSON.stringify(value) !=
+           JSON.stringify(this.prefRecords_[name].currentValue)));
 
-  for (const key in items) {
-    const value = items[key];
-    const name = key.substr(prefixLength);
-    const needSync = (
-        name in this.childLists_ &&
-        (JSON.stringify(value) !=
-         JSON.stringify(this.prefRecords_[name].currentValue)));
+      this.prefRecords_[name].currentValue = value;
 
-    this.prefRecords_[name].currentValue = value;
+      if (needSync) {
+        await this.syncChildList(name);
+      }
+    }
+  };
 
-    if (needSync) {
-      await this.syncChildList(name);
+  // See if all of these settings live in a single object.
+  const item = items[this.prefix];
+  delete items[this.prefix];
+  const foundKeys = Object.keys(items);
+
+  if (this.finegrain_) {
+    // Load the fine grained settings.
+    if (!foundKeys.length) {
+      // Handle coarse -> fine grained storage.
+      if (item !== undefined) {
+        await loadItems(item);
+        // TODO: save to storage.
+      }
+    } else {
+      await loadItems(items, this.prefix.length);
+    }
+
+    if (item !== undefined) {
+      await this.storage.removeItem(this.prefix);
+    }
+  } else {
+    // Load the single object settings.
+    if (foundKeys.length) {
+      // Handle fine grained -> coarse storage.
+      if (item === undefined) {
+        await loadItems(items, this.prefix.length);
+        this.saveToStorage_();
+      }
+
+      await this.storage.removeItems(foundKeys);
+    } else {
+      await loadItems(item);
     }
   }
 };
@@ -635,6 +674,26 @@ lib.PreferenceManager.prototype.changeDefaults = function(map) {
   }
 };
 
+lib.PreferenceManager.prototype.saveToStorage_ = function() {
+  const items = {};
+  const item = {};
+  for (const name in this.prefRecords_) {
+    if (this.prefRecords_[name].currentValue !== this.DEFAULT_VALUE) {
+      if (this.finegrain_) {
+        items[this.prefix + name] = this.prefRecords_[name].currentValue;
+      } else {
+        item[name] = this.prefRecords_[name].currentValue;
+      }
+    }
+  }
+
+  if (this.finegrain_) {
+    this.storage.setItems(items);
+  } else {
+    this.storage.setItem(this.prefix, item);
+  }
+};
+
 /**
  * Set a preference to a specific value.
  *
@@ -665,12 +724,20 @@ lib.PreferenceManager.prototype.set = function(
   if (this.diff(record.defaultValue, newValue)) {
     record.currentValue = newValue;
     if (saveToStorage) {
-      this.storage.setItem(this.prefix + name, newValue);
+      if (this.finegrain_) {
+        this.storage.setItem(this.prefix + name, newValue);
+      } else {
+        this.saveToStorage_();
+      }
     }
   } else {
     record.currentValue = this.DEFAULT_VALUE;
     if (saveToStorage) {
-      this.storage.removeItem(this.prefix + name);
+      if (this.finegrain_) {
+        this.storage.removeItem(this.prefix + name);
+      } else {
+        this.saveToStorage_();
+      }
     }
   }
 
