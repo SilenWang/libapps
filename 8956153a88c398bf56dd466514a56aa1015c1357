@@ -51,6 +51,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ae69e466_8afa3b35",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-11-18T00:17:12Z",
+      "side": 1,
+      "message": "I have CLs pending internally to update closure-compiler externs. will revisit once that land.",
+      "parentUuid": "76d2c040_b8b172d7",
+      "range": {
+        "startLine": 671,
+        "startChar": 4,
+        "endLine": 671,
+        "endChar": 4
+      },
+      "revId": "8956153a88c398bf56dd466514a56aa1015c1357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "76f1aca2_99795010",
         "filename": "wassh/js/sockets.js",
         "patchSetId": 1
