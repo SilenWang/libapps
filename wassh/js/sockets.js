@@ -320,6 +320,9 @@ export class ChromeTcpSocket extends Socket {
       const info = await new Promise(async (resolve) => {
         chrome.sockets.tcp.create({
           name: await getChromeSocketsName(),
+          // NB: Should be smaller than the SharedArrayBuffer used to pass data
+          // from the worker's syscall handler.
+          bufferSize: 32 * 1024,
         }, resolve);
       });
 
