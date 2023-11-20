@@ -16,6 +16,24 @@
       "message": "not sure why we insist on restricting in the first place",
       "revId": "525d198ff52f6d9d29caded5ad4a97ce2ed206a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc5f75a9_dd54e9ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-11-20T08:04:23Z",
+      "side": 1,
+      "message": "Terminal app included product and UX input.  Overall it was beneficial to have this support, but there are some places like this where we restricted things and I would have preferred to keep more flexibility.",
+      "parentUuid": "14e92753_5be2e67d",
+      "revId": "525d198ff52f6d9d29caded5ad4a97ce2ed206a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
