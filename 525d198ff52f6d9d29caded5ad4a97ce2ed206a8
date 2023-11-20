@@ -34,6 +34,24 @@
       "parentUuid": "14e92753_5be2e67d",
       "revId": "525d198ff52f6d9d29caded5ad4a97ce2ed206a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "558b3f11_2fa94a52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-11-20T12:31:41Z",
+      "side": 1,
+      "message": "sounds like product/UX made a mistake and restricted too much\n\nchrome://settings/appearance has a high level font size using human descriptions, and a \"Customize fonts\" subsection for finer grained expansion.  maybe we should duplicate that approach to balance simple w/more choices.",
+      "parentUuid": "cc5f75a9_dd54e9ae",
+      "revId": "525d198ff52f6d9d29caded5ad4a97ce2ed206a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
