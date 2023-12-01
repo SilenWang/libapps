@@ -14,7 +14,7 @@ export class PreferenceManager extends lib.PreferenceManager {
    * @param {!lib.Storage} storage
    */
   constructor(storage) {
-    super(storage, '/nassh/');
+    super(storage, '/nassh/', {finegrain: false});
 
     this.defineChildren('profile-ids', function(parent, id) {
       return new ProfilePreferenceManager(parent, id);
@@ -63,7 +63,7 @@ export class ProfilePreferenceManager extends lib.PreferenceManager {
    * @param {string} id
    */
   constructor(parent, id) {
-    super(parent.storage, `/nassh/profiles/${id}`);
+    super(parent.storage, `/nassh/profiles/${id}`, {finegrain: false});
 
     this.id = id;
 

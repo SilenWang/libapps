@@ -132,7 +132,7 @@ export class PreferenceManager extends lib.PreferenceManager {
    * @param {!lib.Storage} storage
    */
   constructor(storage) {
-    super(storage, '/nasftp/');
+    super(storage, '/nasftp/', {finegrain: false});
 
     this.definePreferences([
       /**
