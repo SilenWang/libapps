@@ -63,7 +63,10 @@ export class ProfilePreferenceManager extends lib.PreferenceManager {
    * @param {string} id
    */
   constructor(parent, id) {
-    super(parent.storage, `/nassh/profiles/${id}`);
+    super(parent.storage, `/nassh/profiles/${id}`, {
+      // Condense only if underlying storage has quota limits.
+      finegrain: parent.storage.storage_?.MAX_ITEMS === undefined,
+    });
 
     this.id = id;
 

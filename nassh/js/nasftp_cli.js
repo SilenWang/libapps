@@ -132,7 +132,10 @@ export class PreferenceManager extends lib.PreferenceManager {
    * @param {!lib.Storage} storage
    */
   constructor(storage) {
-    super(storage, '/nasftp/');
+    super(storage, '/nasftp/', {
+      // Condense only if underlying storage has quota limits.
+      finegrain: storage.storage_?.MAX_ITEMS === undefined,
+    });
 
     this.definePreferences([
       /**
