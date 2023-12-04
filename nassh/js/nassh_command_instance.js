@@ -310,25 +310,27 @@ CommandInstance.prototype.run = async function() {
  * @return {boolean}
  */
 CommandInstance.prototype.isDevVersion = function() {
-  // For Terminal, opt in R108 in dev/canary channel.  We don't have access to
-  // the channels, so time-delay it to prevent slipping into stable.  We go by
-  // the branch date in https://chromiumdash.appspot.com/schedule.
+  // For Terminal, opt in dev/canary channel until feature freeze.  We don't
+  // have access to the channels, so time-delay it to prevent slipping into
+  // stable.  We go by the date in https://chromiumdash.appspot.com/schedule.
   const version = parseInt(this.manifest_.version, 10);
   if (version >= 108) {
-    const now = new Date();
-    switch (version) {
-      case 108:
-        return now < new Date(2022, 10, 13);
-      case 109:
-        return now < new Date(2022, 11, 10);
-      case 110:
-        return now < new Date(2022, 12, 15);
-      case 111:
-        return now < new Date(2023, 1, 26);
-      case 112:
-        return now < new Date(2023, 2, 23);
+    // NB: The month is zero based.
+    const featureFreeze = {
+      122: [2024, 0, 8],
+      123: [2024, 1, 5],
+      124: [2024, 2, 4],
+      125: [2024, 3, 1],
+      126: [2024, 3, 29],
+      127: [2024, 4, 27],
+      128: [2024, 5, 24],
+      129: [2024, 7, 5],
+      130: [2024, 8, 2],
+      131: [2024, 8, 30],
+    }[version];
+    if (version !== undefined) {
+      return new Date() < new Date(...featureFreeze);
     }
-    // Hopefully we'll have a better solution by R113.
     return false;
   }
 
@@ -1140,8 +1142,7 @@ CommandInstance.prototype.connectToFinalize_ = async function(params, options) {
   if (options['--ssh-client-version']) {
     this.sshClientVersion_ = options['--ssh-client-version'];
   } else if (this.sshClientVersion_ === 'pnacl') {
-    if (!isCrOSSystemApp() &&
-        (lib.f.randomInt(0, 100) < 5 || this.isDevVersion())) {
+    if (lib.f.randomInt(0, 100) < 5 || this.isDevVersion()) {
       this.io.println(sgrText(
           'Opting in to WASM for this session.  Please report issues.\n\r' +
           'Use --ssh-client-version=pnacl to temporarily opt-out.\n\r',
