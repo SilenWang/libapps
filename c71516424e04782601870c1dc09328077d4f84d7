@@ -16,6 +16,24 @@
       "message": "Does wasm tunnel socket performance match nacl now?  I only want to start Terminal on wasm when tunnel performance is ok.",
       "revId": "c71516424e04782601870c1dc09328077d4f84d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "437ad3bd_73bad95e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-12-05T22:41:06Z",
+      "side": 1,
+      "message": "i landed a CL for 0.62 that increases network thruput by 10x.  not sure if Jason or Emil have rerun tests.",
+      "parentUuid": "d067943f_7063d35f",
+      "revId": "c71516424e04782601870c1dc09328077d4f84d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
