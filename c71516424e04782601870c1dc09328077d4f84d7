@@ -34,6 +34,24 @@
       "parentUuid": "d067943f_7063d35f",
       "revId": "c71516424e04782601870c1dc09328077d4f84d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7be25e4_5c7808e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2023-12-10T22:37:22Z",
+      "side": 1,
+      "message": "I just ran a test now, and the connection locks up for wasm.\n\nssh config pnacl:\njoelhockey@joelhockey-p920-l.syd.corp.google.com  -R:5201:localhost:5201\n--config\u003dgoogle --ssh-client-version\u003dpnacl\n\nssh config wasm:\njoelhockey@joelhockey-p920-l.syd.corp.google.com  -R:5202:localhost:5201\n--config\u003dgoogle --ssh-client-version\u003dwasm\n\npenguin on cros device:\niperf3 -s\n\nCommands from joelhockey-p920-l glinux:\ntest pnacl:\niperf3 -c localhost -p 5201\niperf3 -c localhost -p 5201 -R\n\ntest wasm:\niperf3 -c localhost -p 5202\niperf3 -c localhost -p 5202 -R\n\nTesting pnacl is able to saturate my home internet speed 50Mbits/sec\nWhen testing wasm, I see speeds of 30Mbits/sec for a few seconds, then the connection locks up.",
+      "parentUuid": "437ad3bd_73bad95e",
+      "revId": "c71516424e04782601870c1dc09328077d4f84d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
