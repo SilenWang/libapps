@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60d4e6ae_eabdb2db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3160013
+      },
+      "writtenOn": "2023-12-11T09:21:46Z",
+      "side": 1,
+      "message": "Hi, sorry for rolling this back, but it prevents me from working from home, as Ctrl+Shift+N is a very important mapping for Emacs.\n\nI filed https://b.corp.google.com/issues/313861151 and also found https://b.corp.google.com/issues/311289651.\n\nCan we temporary revert this until we figure out a way to override Ctrl+Shift+N?",
+      "revId": "bb3279009845123135330be4f19dce82ebe7584c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
