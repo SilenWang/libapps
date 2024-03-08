@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f58075e7_18e76437",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2024-03-08T01:34:05Z",
+      "side": 1,
+      "message": "pylint failures are due to changes in depot_tools, not your CL",
+      "revId": "2529d9aea0f4aade3a6d5dfd6c935372f476bc1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
