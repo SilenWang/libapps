@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f5f968_e4270ed8",
+        "filename": "terminal/js/terminal_emulator.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2024-04-08T09:50:39Z",
+      "side": 1,
+      "message": "This loses the ♪ (musical note) around the title.\n\nMaybe we could do:\n\n\n```suggestion\n  return hterm.notify({title: `♪ ${title} ♪`, body});\n```",
+      "revId": "e2ccce8e2bef909a2c11ebe6c07c43d280571a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
