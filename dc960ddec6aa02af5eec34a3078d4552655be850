@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bce5f254_1b127ca3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2024-04-09T06:46:31Z",
+      "side": 1,
+      "message": "doesn\u0027t this result in the title being set to `\\u266A ♪ ${title} ♪ \\u266A` (where `♪` is just `\\u266A` ?  `hterm.notify` expands the title into `hterm.desktopNotificationTitle` and the latter includes `\\u266A`.\n\nso at this point, i\u0027m not sure why we have `createNotification` at all -- there\u0027s two callers of this func, and they could switch to `hterm.notify` directly.",
+      "revId": "dc960ddec6aa02af5eec34a3078d4552655be850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
