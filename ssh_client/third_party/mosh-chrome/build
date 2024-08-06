@@ -15,7 +15,7 @@ import ssh_client  # pylint: disable=wrong-import-position
 
 
 ARCHIVES = ("%(P)s.tar.gz",)
-PATCHES = (
+_PATCHES = (
     "%(pn)s-private-net.patch",
     "%(pn)s-0.5.6-mosh-main.patch",
     "%(pn)s-0.5.6-hterm-update.patch",
@@ -34,6 +34,12 @@ PATCHES = (
     "%(pn)s-mosh-update.patch",
     "%(pn)s-connect.patch",
 )
+
+
+def src_unpack(metadata):
+    sourcedir = metadata["S"]
+    ssh_client.run(["rsync", "-a", "--delete", #"--exclude=.git",
+     "/usr/local/src/extensions/apps/libapps/ssh_client/third_party/mosh-chrome/mosh-chrome/", f"{sourcedir}/"])
 
 
 def src_compile(_metadata):
