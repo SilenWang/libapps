@@ -41,6 +41,7 @@ tc_pkgs=(
   gnuconfig
   mandoc
   bazel-5
+  protobuf
 
   # WASM toolchain.
   binaryen
@@ -49,7 +50,7 @@ tc_pkgs=(
   wasmtime
 )
 for tc_pkg in "${tc_pkgs[@]}"; do
-  ./third_party/${tc_pkg}/build
+  ./third_party/${tc_pkg}/build --toolchain build
 done
 
 # The plugin packages.
