@@ -222,26 +222,35 @@ def _toolchain_wasm_env():
         "ac_cv_func_malloc_0_nonnull": "yes",
         "ac_cv_func_realloc_0_nonnull": "yes",
         "CHOST": "wasm32-wasi",
-        "CC": f"{bin_dir / 'clang'} --sysroot={sysroot}",
-        "CXX": f"{bin_dir / 'clang++'} --sysroot={sysroot}",
+        "CC": f"{bin_dir / 'clang'} --sysroot={sysroot} -target wasm32-wasip1",
+        "CXX": f"{bin_dir / 'clang++'} --sysroot={sysroot} -target wasm32-wasip1",
         "AR": str(bin_dir / "llvm-ar"),
         "RANLIB": str(bin_dir / "llvm-ranlib"),
         "STRIP": str(BUILD_BINDIR / "wasm-strip"),
         "PKG_CONFIG_SYSROOT_DIR": str(sysroot),
         "PKG_CONFIG_LIBDIR": str(pcdir),
         "SYSROOT": str(sysroot),
-        "CPPFLAGS": " ".join((f'-isystem {incdir / "wassh-libc-sup"}',)),
+        "CPPFLAGS": " ".join(
+            (
+                f'-isystem {incdir / "wassh-libc-sup"}',
+                "-D_WASI_EMULATED_GETPID",
+                "-D_WASI_EMULATED_PROCESS_CLOCKS",
+                "-D_WASI_EMULATED_SIGNAL",
+            )
+        ),
         "LDFLAGS": " ".join(
-            [
+            (
                 f"-L{libdir}",
                 "-lwassh-libc-sup",
+                "-lwasi-emulated-getpid",
+                "-lwasi-emulated-process-clocks",
                 "-lwasi-emulated-signal",
                 (
                     "-Wl,--allow-undefined-file="
                     f"{libdir / 'wassh-libc-sup.imports'}"
                 ),
                 "-Wl,--export=__wassh_signal_deliver",
-            ]
+            )
         ),
     }
 
