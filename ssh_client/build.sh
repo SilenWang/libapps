@@ -64,6 +64,7 @@ wasm_pkgs=(
   "${pkgs[@]}"
   ncurses
   protobuf
+  mosh
 )
 
 ./wassh-libc-sup/build
@@ -106,6 +107,15 @@ WASM_OPT = ${PWD}/bin/wasm-opt
 
 all:
 EOF
+emit_wasm_opt_rule() {
+  local src="$1"
+  local dst="$2"
+  (
+    echo "all: ${dst}"
+    echo "${dst}: ${src}"
+    printf '\t$(WASM_OPT) ${WASM_OPTS} $< -o $@\n'
+  ) >>Makefile.wasm-opt
+}
 first="true"
 for version in "${SSH_VERSIONS[@]}"; do
   if [[ "${first}" == "true" ]]; then
@@ -117,14 +127,14 @@ for version in "${SSH_VERSIONS[@]}"; do
   mkdir -p "${dir}"
 
   for prog in scp sftp ssh ssh-keygen; do
-    (
-      echo "all: ${dir}/${prog}.wasm"
-      echo "${dir}/${prog}.wasm:" \
-        build/wasm/openssh-${version}*/work/openssh-*/${prog}
-      printf '\t$(WASM_OPT) ${WASM_OPTS} $< -o $@\n'
-    ) >>Makefile.wasm-opt
+    emit_wasm_opt_rule \
+      build/wasm/openssh-${version}*/work/openssh-*/${prog} \
+      "${dir}/${prog}.wasm"
   done
 done
+emit_wasm_opt_rule \
+  build/wasm/mosh-*/work/mosh-*/src/frontend/mosh-client \
+  plugin/wasm/mosh-client.wasm
 make -f Makefile.wasm-opt -j${ncpus} -O
 popd >/dev/null
 
