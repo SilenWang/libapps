@@ -75,7 +75,7 @@ def src_configure(metadata):
         "-fgnu-inline-asm",
         "-D_GNU_SOURCE",
         "-DNO_SYSLOG",
-    ] + env["CPPFLAGS"].split()
+    ] + env.get("CFLAGS", "").split() + env["CPPFLAGS"].split()
 
     ssh_client.run(cmd, env=env)
     ssh_client.emake("depend", "DIRS=crypto ssl", env=env)
