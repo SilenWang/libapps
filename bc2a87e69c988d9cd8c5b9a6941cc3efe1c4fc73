@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f156b05d_ee9ff25c",
+        "filename": "nassh/js/nassh_command_instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2024-10-25T23:13:00Z",
+      "side": 1,
+      "message": "nit: unless you really think this ws is helpful, better to remove it and avoid churn",
+      "fixSuggestions": [
+        {
+          "fixId": "971bb40f_23044a50",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "nassh/js/nassh_command_instance.js",
+              "range": {
+                "startLine": 1390,
+                "startChar": 0,
+                "endLine": 1390,
+                "endChar": 0
+              },
+              "replacement": "    // TODO(b/271111111): Remove the fallback host once the new relay is\n    // fully rolled out.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bc2a87e69c988d9cd8c5b9a6941cc3efe1c4fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c16fca1_e4361574",
+        "filename": "nassh/js/nassh_command_instance_tests.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2024-10-25T23:13:00Z",
+      "side": 1,
+      "message": "these look like they are in order, move up after config",
+      "fixSuggestions": [
+        {
+          "fixId": "fb96fb4c_f1f54038",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "nassh/js/nassh_command_instance_tests.js",
+              "range": {
+                "startLine": 324,
+                "startChar": 0,
+                "endLine": 324,
+                "endChar": 0
+              },
+              "replacement": "    \u0027--egress-domain\u0027,\n    \u0027--no-egress-domain\u0027,\n"
+            },
+            {
+              "path": "nassh/js/nassh_command_instance_tests.js",
+              "range": {
+                "startLine": 336,
+                "startChar": 0,
+                "endLine": 338,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "bc2a87e69c988d9cd8c5b9a6941cc3efe1c4fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
