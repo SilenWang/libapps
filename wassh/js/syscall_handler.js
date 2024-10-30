@@ -557,7 +557,11 @@ export class RemoteReceiverWasiPreview1 extends SyscallHandler.Base {
       console.warn(`shutdown(${handle}, ${how}): Assuming SHUT_RDWR`);
     }
 
-    await handle.close();
+    try {
+      await handle.close();
+    } catch (e) {
+      console.warn('Error with closing socket.', e);
+    }
     return WASI.errno.ESUCCESS;
   }
 
