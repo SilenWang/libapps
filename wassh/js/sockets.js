@@ -33,6 +33,7 @@ const CHROME_NET_ERROR_TO_ERRNO = {
   // NB: Sorted by NetErrorList value.
   [NetErrorList.INVALID_ARGUMENT]: WASI.errno.EINVAL,
   [NetErrorList.TIMED_OUT]: WASI.errno.ETIMEDOUT,
+  [NetErrorList.SOCKET_NOT_CONNECTED]: WASI.errno.ENOTCONN,
   [NetErrorList.SUCCESS]: WASI.errno.ESUCCESS,
   [NetErrorList.CONNECTION_REFUSED]: WASI.errno.ECONNREFUSED,
   [NetErrorList.NAME_NOT_RESOLVED]: WASI.errno.EHOSTUNREACH,
@@ -159,6 +160,13 @@ export class Socket extends VFS.PathHandle {
     throw new Error('onData(): unimplemented');
   }
 
+  /**
+   * @param {number} Chrome network error when receiving
+   */
+  onReceiveError(resultCode) {
+    throw new Error('onReceiveError(): unimplemented');
+  }
+
   /** @override */
   async stat() {
     return /** @type {!WASI_t.fdstat} */ ({
@@ -247,6 +255,16 @@ export class Socket extends VFS.PathHandle {
 }
 
 /**
+ * @param {number} Chrome error
+ */
+function readConvertChromeErrorToErrnoOrEof(chromeError) {
+  if (chromeError === NetErrorList.CONNECTION_CLOSED) {
+    return {buf: new Uint8Array(0)};  // EOF
+  }
+  return netErrorToErrno(chromeError);
+}
+
+/**
  * Base class for all stream socket types.
  */
 export class StreamSocket extends Socket {
@@ -256,6 +274,7 @@ export class StreamSocket extends Socket {
 
     // TODO(vapier): Make this into a stream.
     this.data = new Uint8Array(0);
+    this.receiveError = 0;
   }
 
   /** @override */
@@ -266,6 +285,16 @@ export class StreamSocket extends Socket {
     newData.set(u8, this.data.length);
     this.data = newData;
 
+    this.notifyReaders_();
+  }
+
+  /** @override */
+  onReceiveError(resultCode) {
+    this.receiveError = resultCode;
+    this.notifyReaders_();
+  }
+
+  notifyReaders_() {
     // If there are any readers waiting, wake them up.
     if (this.reader_) {
       this.reader_();
@@ -280,10 +309,16 @@ export class StreamSocket extends Socket {
   /** @override */
   async read(length, block = true) {
     if (this.data.length === 0) {
+      if (this.receiveError !== 0) {
+        return readConvertChromeErrorToErrnoOrEof(this.receiveError);
+      }
       if (!block) {
         return WASI.errno.EAGAIN;
       }
       await new Promise((resolve) => this.reader_ = resolve);
+      if (this.data.length === 0 && this.receiveError !== 0) {
+        return readConvertChromeErrorToErrnoOrEof(this.receiveError);
+      }
     }
 
     const buf = this.data.slice(0, length);
@@ -1557,6 +1592,7 @@ class ChromeTcpSocketEventRouter extends ChromeSocketsEventRouter {
     super();
 
     chrome.sockets.tcp.onReceive.addListener(this.onSocketRecv_.bind(this));
+    chrome.sockets.tcp.onReceiveError.addListener(this.onSocketReceiveError_.bind(this));
   }
 
   /**
@@ -1577,6 +1613,15 @@ class ChromeTcpSocketEventRouter extends ChromeSocketsEventRouter {
     }
 
     handle.onRecv(data);
+  }
+
+  onSocketReceiveError_({socketId, resultCode}) {
+    const handle = this.socketMap_.get(socketId);
+    if (handle === undefined) {
+      return;
+    }
+
+    handle.onReceiveError(resultCode);
   }
 }
 

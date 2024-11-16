@@ -428,7 +428,8 @@ export class RemoteReceiverWasiPreview1 extends SyscallHandler.Base {
                      handle.filetype === WASI.filetype.CHARACTER_DEVICE) {
             // If it's a socket, see if any data is available.
             if (subscription.tag === WASI.eventtype.FD_READ) {
-              if (handle.data.length || handle?.clients_?.length) {
+              if (handle.data.length || handle?.clients_?.length ||
+                  handle.receiveError) {
                 events.push(eventBase);
               }
             } else if (subscription.tag === WASI.eventtype.FD_WRITE) {
