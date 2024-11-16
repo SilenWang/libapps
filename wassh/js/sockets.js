@@ -963,8 +963,10 @@ export class RelaySocket extends StreamSocket {
     }
 
     this.callback_.onDataAvailable = (data) => this.onRecv(data);
+    this.callback_.onClose = () => { this.callbackClosed = true; };
     this.address = address;
     this.port = port;
+    this.callbackClosed = false;
     return WASI.errno.ESUCCESS;
   }
 
@@ -980,10 +982,14 @@ export class RelaySocket extends StreamSocket {
 
     this.address = null;
     this.port = null;
+    this.callbackClosed = true;
   }
 
   /** @override */
   async write(buf) {
+    if (this.callbackClosed) {
+      return WASI.errno.ECONNRESET;
+    }
     await this.callback_.asyncWrite(buf);
     return {nwritten: buf.length};
   }
