@@ -1,6 +1,41 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7422bed_1c8ba6a7",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2024-11-17T23:21:54Z",
+      "side": 1,
+      "message": "You need to declare the var within the constructor:\n\nthis.callbackClosed_ \u003d false;",
+      "fixSuggestions": [
+        {
+          "fixId": "3b0db6d3_741f8c4c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "wassh/js/sockets.js",
+              "range": {
+                "startLine": 428,
+                "startChar": 0,
+                "endLine": 428,
+                "endChar": 0
+              },
+              "replacement": "    this.callbackClosed_ \u003d false;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c7ae1d4f2d6eb43432bacf221ec0f375911a09fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "30e59b1f_ed4c8710",
