@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "80662235_83fb751e",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 3733537
+      },
+      "writtenOn": "2024-11-20T03:38:40Z",
+      "side": 1,
+      "message": "Done (removed the variable instead, per vapier@\u0027s suggestion)",
+      "parentUuid": "a7422bed_1c8ba6a7",
+      "revId": "c7ae1d4f2d6eb43432bacf221ec0f375911a09fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "30e59b1f_ed4c8710",
         "filename": "wassh/js/sockets.js",
         "patchSetId": 3
@@ -241,6 +259,24 @@
       "writtenOn": "2024-11-17T23:46:01Z",
       "side": 1,
       "message": "do you need a new variable ?  can\u0027t you check `this.callback_ \u003d\u003d\u003d null` ?",
+      "revId": "c7ae1d4f2d6eb43432bacf221ec0f375911a09fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ab98f11_48fa6fd8",
+        "filename": "wassh/js/sockets.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 3733537
+      },
+      "writtenOn": "2024-11-20T03:38:40Z",
+      "side": 1,
+      "message": "Sure, done.",
+      "parentUuid": "c216c950_4d1f5659",
       "revId": "c7ae1d4f2d6eb43432bacf221ec0f375911a09fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
