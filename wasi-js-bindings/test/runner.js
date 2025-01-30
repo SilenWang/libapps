@@ -16,7 +16,8 @@ chai.config.showDiff = true;
 chai.config.truncateThreshold = 0;
 
 // Add a global shortcut to the assert API.
-globalThis['assert'] = chai.assert;
+import {assert} from '../../node_modules/chai/chai.js';
+globalThis['assert'] = assert;
 
 // Catch any random errors before the test runner runs.
 let earlyError = null;
