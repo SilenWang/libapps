@@ -52,6 +52,24 @@
       "parentUuid": "437ad3bd_73bad95e",
       "revId": "c71516424e04782601870c1dc09328077d4f84d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9197c869_d1ef90a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-02-01T15:48:52Z",
+      "side": 1,
+      "message": "the decision has been made for us now with NaCl shutdown happening",
+      "parentUuid": "c7be25e4_5c7808e8",
+      "revId": "c71516424e04782601870c1dc09328077d4f84d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
