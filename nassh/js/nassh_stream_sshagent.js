@@ -7,8 +7,6 @@
  *     backends.
  */
 
-import {lib} from '../../libdot/index.js';
-
 import {concatTyped} from './lib_array.js';
 import {Agent} from './nassh_agent.js';
 import {Stream} from './nassh_stream.js';
@@ -80,9 +78,7 @@ SshAgentStream.prototype.trySendPacket_ = function() {
   this.pendingMessageSize_ = null;
 
   this.authAgent_.handleRequest(reqData)
-      .then(
-          (response) => this.onDataAvailable(
-              btoa(lib.codec.codeUnitArrayToString(response.rawMessage()))));
+      .then((response) => this.onDataAvailable(response.rawMessage()));
 };
 
 /**
@@ -102,5 +98,7 @@ SshAgentStream.prototype.asyncWrite = function(data, onSuccess) {
   setTimeout(this.trySendPacket_.bind(this), 0);
 
   // Note: report binary length written.
-  onSuccess(data.byteLength);
+  if (onSuccess) {
+    onSuccess(data.byteLength);
+  }
 };
