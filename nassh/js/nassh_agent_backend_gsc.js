@@ -1098,6 +1098,7 @@ SmartCardManager.prototype.execute_ = function(sCardPromise) {
  */
 SmartCardManager.prototype.establishContext = async function() {
   if (!await this.hasValidContext()) {
+    await GSC.initializeAPIContext();
     this.context_ = await this.execute_(GSC.API.SCardEstablishContext(
         GoogleSmartCard.PcscLiteClient.API.SCARD_SCOPE_SYSTEM, null, null));
   }

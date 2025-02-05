@@ -7,6 +7,8 @@
  * @suppress {moduleLoad}
  */
 
+import {lib} from '../../libdot/index.js';
+
 import {localize} from './nassh.js';
 import {StreamSet} from './nassh_stream_set.js';
 import {SftpStream} from './nassh_stream_sftp.js';
@@ -348,7 +350,7 @@ export class Plugin {
     }
 
     stream.onDataAvailable = (data) => {
-      this.send('onRead', [fd, data]);
+      this.send('onRead', [fd, btoa(lib.codec.codeUnitArrayToString(data))]);
     };
 
     stream.onClose = () => {
