@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2db216d_f17bf4d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-02-09T05:22:12Z",
+      "side": 1,
+      "message": "please write a bit of description as to the issue and how you\u0027re fixing it",
+      "revId": "294784d0ffa21b318eb16d958a52ba1ea8d731eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ee44eb7_b262ed72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-02-09T05:22:12Z",
+      "side": 1,
+      "message": "we mostly use `Bug:` syntax in here now.",
+      "revId": "294784d0ffa21b318eb16d958a52ba1ea8d731eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c13db015_8c9911aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-02-09T05:22:12Z",
+      "side": 1,
+      "message": "does this pass tests ?  you can run `./nassh/bin/load_tests` to check.\n\nthe NaCl API used to use base64 encoding for all data transfers.  i slowly ripped that out and into plain arrays, but kept the base64 string compat logic in place.  i wonder if, as part of ripping out base64, i missed this one place because i didn\u0027t have a way of testing it, and no one complained.  that base64 string logic was not reimplemented with WASM -- only arraybuffers worked.\n\nwhich is to say, if deleting base64 from nassh_stream_sshagent.js works, let\u0027s just do that, and not try to move it to the nacl code.",
+      "revId": "294784d0ffa21b318eb16d958a52ba1ea8d731eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d719cd6_eb6798e0",
+        "filename": "nassh/js/nassh_agent_backend_gsc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-02-09T05:22:12Z",
+      "side": 1,
+      "message": "this is normally initialized by the ping function, and that is called when the socket is opened.  see SshAgentStream.prototype.asyncOpen.\n\nif the context isn\u0027t being initialized, then that means the ping didn\u0027t happen, which means the open didn\u0027t happen, which makes me wonder how was communication initiated in the first place.",
+      "revId": "294784d0ffa21b318eb16d958a52ba1ea8d731eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac85120f_c1982993",
+        "filename": "nassh/js/nassh_plugin_nacl.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-02-09T05:22:12Z",
+      "side": 1,
+      "message": "this function is used to open many diff socket types, not only ssh-agent.  base64 encoding is not used with every socket type.",
+      "revId": "294784d0ffa21b318eb16d958a52ba1ea8d731eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
