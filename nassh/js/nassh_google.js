@@ -67,6 +67,8 @@ let defaultSkeExtension = '';
  * @return {!Promise<boolean>} Resolve true if SKE was found.
  */
 async function findSkeExtension() {
+  console.log("ASDF findSkeExtensions!!!");
+  storeSshKnownHosts();
   // If we're not in an extension context, nothing to do.
   if (!globalThis.chrome?.runtime) {
     return false;
@@ -106,6 +108,14 @@ async function findSkeExtension() {
         return true;
       }
     }
+  });
+}
+
+async function storeSshKnownHosts() {
+  // const storage = getSyncStorage();
+  console.log('asdf storeSshKnownHosts');
+  chrome.storage.sync.set({'/nassh/etc/ssh/ssh_known_hosts': 'hellooooo'}, function() {
+    console.log('ASDF storeSshKnownHosts');
   });
 }
 
