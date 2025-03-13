@@ -62,6 +62,7 @@ if (globalThis.chrome?.omnibox) {
  * reached from the background page's JS console.
  */
 function init() {
+  console.log("ASDF init!!!");
   const fsp = new SftpFsp();
   externalApi_.init(fsp);
 
@@ -112,6 +113,7 @@ function init() {
  * Migrate from localStorage to chrome.storage.local.
  */
 function migrateLocalPreferences() {
+  console.log('ASDF migrateLocalPreferences');
   if (globalThis.localStorage === undefined ||
       globalThis.chrome?.storage?.local === undefined) {
     // Migration only works when we have access to both APIs.
@@ -129,6 +131,7 @@ function migrateLocalPreferences() {
     } catch (e) { /**/ }
     globalThis.localStorage.removeItem(key);
   }
+  console.log('ASDF prefs', prefs);
   chrome.storage.local.set(prefs);
 }
 
