@@ -56,6 +56,8 @@ export class PreferenceManager extends lib.PreferenceManager {
        * How many times we've shown the current release notes.
        */
       ['welcome/show-count', 0],
+
+      ['welcome/known_hosts', 'default hosts'],
     ]);
   }
 
