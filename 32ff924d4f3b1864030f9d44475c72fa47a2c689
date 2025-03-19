@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab176995_4c44febd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-03-19T19:12:52Z",
+      "side": 1,
+      "message": "changes to nassh/ should be prefixed with `nassh:`.  since this change is specific to the gnubby/ske/google flow, you could further add one of those.  `nassh: goog:` or `nassh: ske:` or similar.  i don\u0027t have strong opinions at that point.",
+      "revId": "32ff924d4f3b1864030f9d44475c72fa47a2c689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76cdbf04_c31fd63e",
+        "filename": "nassh/js/nassh_google.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-03-19T19:12:52Z",
+      "side": 1,
+      "message": "line too long",
+      "revId": "32ff924d4f3b1864030f9d44475c72fa47a2c689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
