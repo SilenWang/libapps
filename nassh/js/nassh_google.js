@@ -75,6 +75,7 @@ async function findSkeExtension() {
   // The possible extensions.
   // The order matches the SKE team preferences: https://crbug.com/1275205
   const extensions = [
+    'pebbhcjfokadbgbnlmogdkkaahmamnap',  // v3 ext (local)
     'ckcendljdlmgnhghiaomidhiiclmapok',  // v3 ext (dev)
     'lfboplenmmjcmpbkeemecobbadnmpfhi',  // v3 ext (stable)
   ];
@@ -103,10 +104,24 @@ async function findSkeExtension() {
       if (results.includes(extId)) {
         defaultSkeExtension = defaultGnubbyExtension = defaultGcseExtension =
             extId;
+        storeSshKnownHosts();
         return true;
       }
     }
   });
+}
+
+async function storeSshKnownHosts() {
+  runtimeSendMessage(
+    defaultSkeExtension, {
+      type: 'get_ssh_known_hosts_request',
+      slot: gnubbySlot.CORP_NORMAL_CERT_SLOT,
+    }).then((result) => {
+      // Testing
+      chrome.storage.sync.set({'/nassh/etc/ssh/ssh_known_hosts': result.data}, function() {
+        console.log('SSH known hosts stored', result);
+      });
+    });
 }
 
 /**
