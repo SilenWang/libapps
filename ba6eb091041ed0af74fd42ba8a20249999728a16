@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6abb5e01_b9ba751d",
+        "filename": "nassh/js/nassh_google.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-03-19T20:47:16Z",
+      "side": 1,
+      "message": "no tabs\n\nif you run `./bin/lint` under nassh/, it should check for these issues for you",
+      "revId": "ba6eb091041ed0af74fd42ba8a20249999728a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

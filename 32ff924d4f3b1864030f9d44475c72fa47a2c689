@@ -69,6 +69,24 @@
       "parentUuid": "76cdbf04_c31fd63e",
       "revId": "32ff924d4f3b1864030f9d44475c72fa47a2c689",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a88782fa_6d0722c4",
+        "filename": "nassh/js/nassh_google.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-03-19T20:47:16Z",
+      "side": 1,
+      "message": "the whole file should be compliant with our styleguide/linter already ... so no need to reformat",
+      "parentUuid": "8758f5c4_8dea8a5f",
+      "revId": "32ff924d4f3b1864030f9d44475c72fa47a2c689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
