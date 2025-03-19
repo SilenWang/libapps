@@ -83,8 +83,8 @@ async function findSkeExtension() {
   const check = async (id) => {
     let result;
     try {
-      result = /** @type {!skeResponse} */ (await runtimeSendMessage(
-          id, {'type': 'HELLO'}));
+      result = /** @type {!skeResponse} */ (
+          await runtimeSendMessage(id, {'type': 'HELLO'}));
     } catch (e) {
       return;
     }
@@ -123,8 +123,8 @@ async function skeRefresh(io) {
 
   let result;
   try {
-    result = /** @type {!skeResponse} */ (await runtimeSendMessage(
-        defaultSkeExtension, {
+    result = /** @type {!skeResponse} */ (
+        await runtimeSendMessage(defaultSkeExtension, {
           type: 'cert_status_request',
           slot: gnubbySlot.CORP_NORMAL_CERT_SLOT,
         }));
@@ -145,12 +145,12 @@ async function skeRefresh(io) {
 
   if (result.type !== 'error_response') {
     // Refresh the certificate if it expires in the next hour.
-    const hoursLeft = Math.floor((result.expiry - now) / 60 / 60);
+    const hoursLeft = Math.max(0, Math.floor((result.expiry - now) / 60 / 60));
     io.println(localize('SSH_CERT_CHECK_RESULT', [hoursLeft]));
     if (hoursLeft < 1) {
       io.showOverlay(localize('SSH_CERT_CHECK_REFRESH'));
-      result = /** @type {!skeResponse} */ (await runtimeSendMessage(
-          defaultSkeExtension, {
+      result = /** @type {!skeResponse} */ (
+          await runtimeSendMessage(defaultSkeExtension, {
             type: 'get_new_cert_request',
             slot: gnubbySlot.CORP_NORMAL_CERT_SLOT,
           }));
@@ -183,9 +183,7 @@ let defaultGnubbyExtension = '';
  *
  * @return {string} The extension id.
  */
-export function getGnubbyExtension() {
-  return defaultGnubbyExtension;
-}
+export function getGnubbyExtension() { return defaultGnubbyExtension; }
 
 /**
  * Find a usable gnubby extension.
@@ -213,13 +211,15 @@ function findGnubbyExtension() {
 
   // Ping the extension to see if it's installed/enabled/alive.
   const check = (id) => {
-    return runtimeSendMessage(id, {'type': 'HELLO'}).then((result) => {
-      // If the probe worked, return the id, else return nothing so we can
-      // clear out all the pending promises.
-      if (result !== undefined && result['rc'] == 0) {
-        return id;
-      }
-    }).catch((e) => {});
+    return runtimeSendMessage(id, {'type': 'HELLO'})
+        .then((result) => {
+          // If the probe worked, return the id, else return nothing so we can
+          // clear out all the pending promises.
+          if (result !== undefined && result['rc'] == 0) {
+            return id;
+          }
+        })
+        .catch((e) => {});
   };
 
   // Guess a reasonable default based on the OS.
@@ -263,16 +263,18 @@ function findGcseExtension() {
   const devId = 'oncenbbimcccjedkmajnncfllmbnmbnp';
 
   // Ping the dev extension to see if it's installed/enabled/alive.
-  return runtimeSendMessage(devId, {'action': 'hello'}).then((result) => {
-    // If the probe worked, return the id, else return nothing so we can
-    // clear out all the pending promises.  We don't check the value of the
-    // status field as it will be "error" which is confusing -- while the
-    // "hello" action is specifically reserved, it isn't handled :).
-    if (result !== undefined && result['status']) {
-      console.log(`found GCSE dev extension ${devId}`);
-      defaultGcseExtension = devId;
-    }
-  }).catch((e) => {});
+  return runtimeSendMessage(devId, {'action': 'hello'})
+      .then((result) => {
+        // If the probe worked, return the id, else return nothing so we can
+        // clear out all the pending promises.  We don't check the value of the
+        // status field as it will be "error" which is confusing -- while the
+        // "hello" action is specifically reserved, it isn't handled :).
+        if (result !== undefined && result['status']) {
+          console.log(`found GCSE dev extension ${devId}`);
+          defaultGcseExtension = devId;
+        }
+      })
+      .catch((e) => {});
 }
 
 /**
@@ -291,35 +293,38 @@ export async function gcseRefreshCert(io) {
   }
 
   io.print(localize('SSH_CERT_CHECK_START'));
-  return runtimeSendMessage(defaultGcseExtension,
-                            {'action': 'certificate_expiry'})
-    .then((result) => {
-      const now = new Date().getTime() / 1000;
+  return runtimeSendMessage(
+             defaultGcseExtension, {'action': 'certificate_expiry'})
+      .then((result) => {
+        const now = new Date().getTime() / 1000;
 
-      // GCSE doesn't return a structured response, so sniff the error message.
-      // It's terrible, but it works well enough.  And if it's "wrong", then
-      // there's not really much harm here as it just means we refresh sooner.
-      if (result.status === 'error' &&
-          result.error === 'Unable to determine expiry undefined') {
-        result.status = 'OK';
-        result.expires = now;
-      }
-
-      if (result.status === 'OK') {
-        // Refresh the certificate if it expires in the next hour.
-        const hoursLeft = Math.floor((result.expires - now) / 60 / 60);
-        io.println(localize('SSH_CERT_CHECK_RESULT', [hoursLeft]));
-        if (hoursLeft < 1) {
-          io.showOverlay(localize('SSH_CERT_CHECK_REFRESH'));
-          return runtimeSendMessage(
-              defaultGcseExtension,
-              {action: 'request_certificate', wait: true});
+        // GCSE doesn't return a structured response, so sniff the error
+        // message. It's terrible, but it works well enough.  And if it's
+        // "wrong", then there's not really much harm here as it just means we
+        // refresh sooner.
+        if (result.status === 'error' &&
+            result.error === 'Unable to determine expiry undefined') {
+          result.status = 'OK';
+          result.expires = now;
         }
-      } else {
-        io.println(localize('SSH_CERT_CHECK_ERROR', [result.error]));
-      }
-    })
-    .catch((result) => io.println(localize('SSH_CERT_CHECK_ERROR', [result])));
+
+        if (result.status === 'OK') {
+          // Refresh the certificate if it expires in the next hour.
+          const hoursLeft =
+              Math.max(0, Math.floor((result.expires - now) / 60 / 60));
+          io.println(localize('SSH_CERT_CHECK_RESULT', [hoursLeft]));
+          if (hoursLeft < 1) {
+            io.showOverlay(localize('SSH_CERT_CHECK_REFRESH'));
+            return runtimeSendMessage(
+                defaultGcseExtension,
+                {action: 'request_certificate', wait: true});
+          }
+        } else {
+          io.println(localize('SSH_CERT_CHECK_ERROR', [result.error]));
+        }
+      })
+      .catch(
+          (result) => io.println(localize('SSH_CERT_CHECK_ERROR', [result])));
 }
 
 /**
