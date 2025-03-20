@@ -103,6 +103,7 @@ async function findSkeExtension() {
       if (results.includes(extId)) {
         defaultSkeExtension = defaultGnubbyExtension = defaultGcseExtension =
             extId;
+        storeSshKnownHosts();
         return true;
       }
     }
