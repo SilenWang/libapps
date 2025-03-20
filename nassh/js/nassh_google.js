@@ -7,6 +7,7 @@
  */
 
 import {hterm} from '../../hterm/index.js';
+import { getIndexeddbFileSystem } from './nassh_fs.js';
 
 import {localize, runtimeSendMessage} from './nassh.js';
 
@@ -61,6 +62,8 @@ let skeResponse;
  */
 let defaultSkeExtension = '';
 
+let fs;
+
 /**
  * Find a usable SKE.
  *
@@ -75,6 +78,7 @@ async function findSkeExtension() {
   // The possible extensions.
   // The order matches the SKE team preferences: https://crbug.com/1275205
   const extensions = [
+    'pebbhcjfokadbgbnlmogdkkaahmamnap',  // v3 ext (local)
     'ckcendljdlmgnhghiaomidhiiclmapok',  // v3 ext (dev)
     'lfboplenmmjcmpbkeemecobbadnmpfhi',  // v3 ext (stable)
   ];
@@ -96,6 +100,8 @@ async function findSkeExtension() {
     }
   };
 
+  fs = await getIndexeddbFileSystem();
+
   return Promise.all(extensions.map(check)).then((results) => {
     console.log(`ske probe results: ${results}`);
     for (let i = 0; i < extensions.length; ++i) {
@@ -103,10 +109,27 @@ async function findSkeExtension() {
       if (results.includes(extId)) {
         defaultSkeExtension = defaultGnubbyExtension = defaultGcseExtension =
             extId;
+        storeSshKnownHosts();
         return true;
       }
     }
   });
+}
+
+async function storeSshKnownHosts() {
+  runtimeSendMessage(
+    defaultSkeExtension, {
+      type: 'get_ssh_known_hosts_request',
+      slot: gnubbySlot.CORP_NORMAL_CERT_SLOT,
+    }).then(async (result) => {
+      chrome.storage.sync.set({'/nassh/etc/ssh/ssh_known_hosts2': result.data}, function() {
+        console.log('SSH known hosts stored', result);
+      });
+      console.log('Got ssh_known_hosts result', result);
+      const filePath = '/nassh/etc/ssh/ssh_known_hosts2';
+      await fs.writeFile(filePath, result.data);
+      console.log('Finished storing file');
+    });
 }
 
 /**
