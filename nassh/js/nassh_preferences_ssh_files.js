@@ -254,6 +254,9 @@ globalThis.addEventListener('DOMContentLoaded', async (event) => {
   watched.etcSshKnownHosts = new StorageFileWatcher(
       'ssh-files-etc-ssh-known-hosts', storage,
       '/nassh/etc/ssh/ssh_known_hosts');
+  watched.etcSshKnownHosts2 = new StorageFileWatcher(
+    'ssh-files-etc-ssh-known-hosts2', storage,
+    '/nassh/etc/ssh/ssh_known_hosts2');
 
   // Load all the ~/.ssh files into the UI.
   getIndexeddbFileSystem().then((fs) => {
