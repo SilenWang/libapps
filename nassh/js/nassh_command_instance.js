@@ -250,6 +250,7 @@ CommandInstance.prototype.run = async function() {
       this.prefs_.set('welcome/show-count', 0);
       this.prefs_.set('welcome/notes-version', notes.length);
     }
+    this.prefs_.set('welcome/known_hosts', 'some known hosts');
     // Figure out how many times we've shown this.
     const notesShowCount = this.prefs_.getNumber('welcome/show-count');
     if (notesShowCount < 10) {
@@ -264,6 +265,8 @@ CommandInstance.prototype.run = async function() {
           'WELCOME_CHANGELOG',
           [sgrText(osc8Link('/html/changelog.html'), style)]));
     }
+
+    console.log('prefs', this.prefs_);
 
     // Display a random tip every time they launch to advertise features.
     const num = lib.f.randomInt(1, 14);

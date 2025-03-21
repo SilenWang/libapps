@@ -33,6 +33,7 @@ export async function exportPreferences() {
   await nasshPrefs.readStorage();
   // Export all the connection settings.
   rv.nassh = nasshPrefs.exportAsJson();
+  console.log(rv.nassh);
 
   // Export nasftp if it has any content.
   const nasftpPrefs = new NasftpPreferenceManager(storage);

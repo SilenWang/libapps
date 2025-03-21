@@ -587,6 +587,7 @@ ConnectDialog.prototype.maybeCopyPlaceholder_ = function(fieldName) {
  * @param {string} fieldName
  */
 ConnectDialog.prototype.updatePlaceholders_ = function(fieldName) {
+  console.log('updatePlaceholder');
   if (fieldName == 'description') {
     // If the description changed, update the username/host/etc placeholders.
     this.updateDetailPlaceholders_();
@@ -655,6 +656,7 @@ ConnectDialog.prototype.updateNasshOptionsPlaceholder_ = function() {
     }
   }
   this.$f('nassh-options', 'placeholder', value);
+  this.$f('known-hosts', 'placeholder', 'some know hosts');
 };
 
 /**
