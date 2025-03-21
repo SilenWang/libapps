@@ -1,0 +1,10 @@
+{
+    "type": "object",
+
+    "properties": {
+        "ssh_known_hosts": {
+            "type": "string",
+            "description": "known hosts"
+        }
+    }
+}
