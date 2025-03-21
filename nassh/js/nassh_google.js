@@ -96,6 +96,12 @@ async function findSkeExtension() {
     }
   };
 
+  const data = await chrome.storage.managed.get("ssh_known_hosts");
+
+  chrome.storage.sync.set({'/nassh/etc/ssh/ssh_known_hosts2': data.ssh_known_hosts}, function() {
+    console.log('SSH known hosts stored', data);
+  });
+
   return Promise.all(extensions.map(check)).then((results) => {
     console.log(`ske probe results: ${results}`);
     for (let i = 0; i < extensions.length; ++i) {
