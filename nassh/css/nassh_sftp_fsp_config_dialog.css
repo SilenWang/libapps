@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 The Chromium OS Authors. All rights reserved.
+ * Copyright 2019 The ChromiumOS Authors
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
@@ -8,19 +8,12 @@
  * Styles used by the config dialog box.
  */
 
-/* Default colors here will be updated on the fly. */
-:root {
-  --nassh-bg-color: rgb(16, 16, 16);
-  --nassh-fg-color: rgb(240, 240, 240);
-  --nassh-cursor-color: rgba(255, 0, 0, 0.5);
-}
-
 body {
   margin: 0;
   padding: 0.5em;
   background-color: var(--nassh-bg-color);
   color: var(--nassh-fg-color);
-  font-family: courier;
+  font-family: var(--nassh-font-family);
   font-size: smaller;
 }
 
@@ -34,8 +27,22 @@ input, select {
   background-color: rgba(255, 255, 255, 0.95); /* yes, white */
 }
 
+/**
+ * The various settings that we want to keep visually aligned.
+ */
+table#aligned-dialog-fields {
+  border: 0px;
+  width: 100%;
+}
+
 .aligned-dialog-labels {
   text-align: right;
-  display: block;
   white-space: nowrap;
+  /* NB: Keep in sync with .aligned-dialog-fullwidth width. */
+  width: 1%;
+}
+
+.aligned-dialog-fullwidth {
+  /* NB: Keep in sync with .aligned-dialog-labels width. */
+  width: 99%;
 }

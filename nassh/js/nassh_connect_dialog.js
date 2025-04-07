@@ -1,8 +1,30 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+/**
+ * @fileoverview The connection dialog.
+ * @suppress {moduleLoad}
+ */
+
+import {lib} from '../../libdot/index.js';
+
+import {hterm} from '../../hterm/index.js';
+
+import {cleanupChromeSockets} from '../wassh/js/sockets.js';
+
+import {
+  getSyncStorage, loadWebFonts, localize, openOptionsPage,
+  registerProtocolHandler, runtimeSendMessage, sendFeedback, setupForWebApp,
+} from './nassh.js';
+import {ColumnList} from './nassh_column_list.js';
+import {
+  deleteIdentityFiles, getIdentityFileNames, getIndexeddbFileSystem,
+  importIdentityFiles,
+} from './nassh_fs.js';
+import {
+  LocalPreferenceManager, PreferenceManager,
+} from './nassh_preference_manager.js';
 
 /**
  * Constructor a new ConnectDialog instance.
@@ -10,33 +32,22 @@
  * There should only be one of these, and it assumes the connect dialog is
  * the only thing in the current window.
  *
- * @param {!MessagePort} messagePort The HTML5 message port we should use to
- *     communicate with the nassh instance.
  * @constructor
  */
-nassh.ConnectDialog = function(messagePort) {
-
-  // Message port back to the terminal.
-  this.messagePort_ = messagePort;
-  this.messagePort_.onmessage = this.onMessage_.bind(this);
-  this.messagePort_.start();
-
-  // Turn off spellcheck everywhere.
-  const ary = document.querySelectorAll('input[type="text"]');
-  for (let i = 0; i < ary.length; i++) {
-    ary[i].setAttribute('spellcheck', 'false');
-  }
-
-  // The Message Manager instance, null until the messages have loaded.
-  this.mm_ = null;
+function ConnectDialog() {
+  this.location_ = document.location;
+  this.sessionStorage_ = globalThis.sessionStorage;
 
   // The nassh global pref manager.
-  this.prefs_ = new nassh.PreferenceManager();
-  this.localPrefs_ = new nassh.LocalPreferenceManager();
-  this.prefs_.readStorage(() => {
-    this.syncProfiles_(this.onPreferencesReady_.bind(this));
-    this.localPrefs_.readStorage(() => {
-      this.localPrefs_.syncProfiles(this.prefs_);
+  const storage = getSyncStorage();
+  this.prefs_ = new PreferenceManager(storage);
+  this.localPrefs_ = new LocalPreferenceManager();
+  this.prefs_.readStorage().then(() => {
+    this.syncProfiles_(() => {
+      this.localPrefs_.readStorage().then(() => {
+        this.localPrefs_.syncProfiles(this.prefs_);
+        this.onPreferencesReady_();
+      });
     });
   });
 
@@ -45,17 +56,18 @@ nassh.ConnectDialog = function(messagePort) {
 
   // The 'new' profile is special in that it doesn't have a real id or
   // prefs object until it is saved for the first time.
-  this.emptyProfileRecord_ = new nassh.ConnectDialog.ProfileRecord(
+  this.emptyProfileRecord_ = new ConnectDialog.ProfileRecord(
       'new', null, '[New Connection]');
 
-  // Map of id->nassh.ConnectDialog.ProfileRecord.
+  // Map of id->ConnectDialog.ProfileRecord.
   this.profileMap_ = {};
 
-  // Array of nassh.ConnectDialog.ProfileRecord instances in display order.
+  // Array of ConnectDialog.ProfileRecord instances in display order.
   this.profileList_ = [];
 
   // Cached DOM nodes.
   this.form_ = lib.notNull(document.querySelector('form'));
+  this.moshAppButton_ = lib.notNull(document.querySelector('#mosh-app'));
   this.mountButton_ = lib.notNull(document.querySelector('#mount'));
   this.unmountButton_ = lib.notNull(document.querySelector('#unmount'));
   this.sftpClientButton_ = lib.notNull(document.querySelector('#sftp-client'));
@@ -63,37 +75,50 @@ nassh.ConnectDialog = function(messagePort) {
   this.deleteButton_ = lib.notNull(document.querySelector('#delete'));
   this.optionsButton_ = lib.notNull(document.querySelector('#options'));
   this.feedbackButton_ = lib.notNull(document.querySelector('#feedback'));
-};
+}
 
 /**
- * Global window message handler, uninstalled after proper handshake.
- *
- * @param {!Event} e
+ * Global window startup.
  */
-nassh.ConnectDialog.onWindowMessage = function(e) {
-  if (e.data.name != 'ipc-init') {
-    console.warn('Unknown message from terminal:', e.data);
-    return;
-  }
+ConnectDialog.onWindowStartup = async function() {
+  cleanupChromeSockets();
+  await setupForWebApp();
+  const dialog = new ConnectDialog();
 
-  window.removeEventListener('message', nassh.ConnectDialog.onWindowMessage);
+  hterm.messageManager.processI18nAttributes(document);
+  dialog.updateDetailPlaceholders_();
+  dialog.updateDescriptionPlaceholder_();
 
-  nassh.loadWebFonts(document);
-  lib.init().then(() => {
-    window.dialog_ = new nassh.ConnectDialog(e.data.argv[0].messagePort);
-  });
+  const sendVisible = () => {
+    if (!dialog.shortcutList_) {
+      setTimeout(sendVisible, 1);
+      return;
+    }
+
+    // Focus the connection dialog.
+    if (dialog.profileList_.length == 1) {
+      // Just one profile record?  It's the "New..." profile, focus the form.
+      dialog.$f('description').focus();
+    } else {
+      dialog.shortcutList_.focus();
+    }
+  };
+  sendVisible();
+
+  // Make available for debugging.
+  globalThis.dialog_ = dialog;
+  loadWebFonts(document);
 };
 
-// Register the message listener.
-window.addEventListener('message', nassh.ConnectDialog.onWindowMessage);
+globalThis.addEventListener('DOMContentLoaded', ConnectDialog.onWindowStartup);
 
 /**
  * Called by the preference manager when we've retrieved the current preference
  * values from storage.
  */
-nassh.ConnectDialog.prototype.onPreferencesReady_ = function() {
+ConnectDialog.prototype.onPreferencesReady_ = function() {
   // Create and draw the shortcut list.
-  this.shortcutList_ = new nassh.ColumnList(
+  this.shortcutList_ = new ColumnList(
       lib.notNull(document.querySelector('#shortcut-list')),
       this.profileList_);
 
@@ -105,7 +130,7 @@ nassh.ConnectDialog.prototype.onPreferencesReady_ = function() {
   const profileIndex = lib.f.clamp(
       this.getProfileIndex_(lastProfileId), 0, this.profileList_.length);
 
-  // Make sure the buttons initial state is sane if we don't switch profiles
+  // Make sure the buttons initial state is correct if we don't switch profiles
   // (which refreshes the UI for us).
   if (profileIndex === 0) {
     this.syncButtons_();
@@ -114,19 +139,19 @@ nassh.ConnectDialog.prototype.onPreferencesReady_ = function() {
   // The shortcut list will eventually do this async, but we want it now...
   this.setCurrentProfileRecord(this.profileList_[profileIndex]);
 
-  nassh.getFileSystem().then(this.onFileSystemFound_.bind(this));
+  getIndexeddbFileSystem().then(this.onFileSystemFound_.bind(this));
 };
 
 /**
  * Simple struct to collect data about a profile.
  *
- * @this {nassh.ConnectDialog}
+ * @this {ConnectDialog}
  * @param {string} id
  * @param {?lib.PreferenceManager} prefs
  * @param {string=} textContent
  * @constructor
  */
-nassh.ConnectDialog.ProfileRecord = function(id, prefs, textContent) {
+ConnectDialog.ProfileRecord = function(id, prefs, textContent) {
   this.id = id;
   this.prefs = prefs;
   this.textContent = textContent || prefs.get('description');
@@ -138,37 +163,17 @@ nassh.ConnectDialog.ProfileRecord = function(id, prefs, textContent) {
  * This converts all message name to UPPER_AND_UNDER format, since that's
  * pretty handy in the connect dialog.
  *
- * @this {nassh.ConnectDialog}
- * @param {string} name
- * @param {!Object=} args
+ * @param {string} name The name of the message to return.
  * @return {string}
  */
-nassh.ConnectDialog.prototype.msg = function(name, args) {
-  if (!this.mm_) {
-    return 'loading...';
-  }
-
-  return this.mm_.get(name.toUpperCase().replace(/-/g, '_'), args);
-};
-
-/**
- * Align the bottom fields.
- *
- * We want a grid-like layout for these fields.  This is not easily done with
- * box layout, but since we're using a fixed width font it's a simple hack.
- */
-nassh.ConnectDialog.prototype.alignLabels_ = function() {
-  const labels = document.querySelectorAll('.aligned-dialog-labels');
-
-  let maxWidth = 0;
-  labels.forEach((el) => maxWidth = Math.max(maxWidth, el.clientWidth));
-  labels.forEach((el) => el.style.width = `${maxWidth}px`);
+ConnectDialog.prototype.msg = function(name) {
+  return localize(name.toUpperCase().replace(/-/g, '_'));
 };
 
 /**
  * Install various event handlers.
  */
-nassh.ConnectDialog.prototype.installHandlers_ = function() {
+ConnectDialog.prototype.installHandlers_ = function() {
   /**
    * Small utility to connect DOM events.
    *
@@ -222,6 +227,8 @@ nassh.ConnectDialog.prototype.installHandlers_ = function() {
   this.deleteButton_.addEventListener('keypress',
                                       this.onButtonKeypress_.bind(this));
 
+  this.moshAppButton_.addEventListener('click',
+                                       this.onMoshAppClick_.bind(this));
   this.mountButton_.addEventListener('click',
                                      this.onMountClick_.bind(this));
   this.unmountButton_.addEventListener('click',
@@ -295,7 +302,7 @@ nassh.ConnectDialog.prototype.installHandlers_ = function() {
  * @param {string=} attrValue
  * @return {!Element|string|undefined}
  */
-nassh.ConnectDialog.prototype.$f = function(name, attrName, attrValue) {
+ConnectDialog.prototype.$f = function(name, attrName, attrValue) {
   const node = document.querySelector('#field-' + name);
   if (!node) {
     throw new Error('Can\'t find: #field-' + name);
@@ -315,10 +322,9 @@ nassh.ConnectDialog.prototype.$f = function(name, attrName, attrValue) {
 /**
  * Change the active profile.
  *
- * @param {?nassh.ConnectDialog.ProfileRecord} profileRecord
+ * @param {?ConnectDialog.ProfileRecord} profileRecord
  */
-nassh.ConnectDialog.prototype.setCurrentProfileRecord = function(
-    profileRecord) {
+ConnectDialog.prototype.setCurrentProfileRecord = function(profileRecord) {
   if (!profileRecord) {
     throw new Error('null profileRecord.');
   }
@@ -327,7 +333,7 @@ nassh.ConnectDialog.prototype.setCurrentProfileRecord = function(
   this.syncForm_();
 
   // For console debugging.
-  window.p_ = profileRecord;
+  globalThis.p_ = profileRecord;
 };
 
 /**
@@ -339,7 +345,7 @@ nassh.ConnectDialog.prototype.setCurrentProfileRecord = function(
  * @param {!Element} button
  * @param {boolean} state
  */
-nassh.ConnectDialog.prototype.enableButton_ = function(button, state) {
+ConnectDialog.prototype.enableButton_ = function(button, state) {
   if (state) {
     button.removeAttribute('disabled');
     button.setAttribute('tabindex', '0');
@@ -356,7 +362,7 @@ nassh.ConnectDialog.prototype.enableButton_ = function(button, state) {
  * @param {boolean} state
  * @param {string=} style
  */
-nassh.ConnectDialog.prototype.displayButton_ = function(
+ConnectDialog.prototype.displayButton_ = function(
     button, state, style = 'inline') {
   if (state) {
     button.style.display = style;
@@ -372,11 +378,11 @@ nassh.ConnectDialog.prototype.displayButton_ = function(
  *
  * @param {boolean} state
  */
-nassh.ConnectDialog.prototype.displayMountButton_ = function(state) {
+ConnectDialog.prototype.displayMountButton_ = function(state) {
   this.displayButton_(
       lib.notNull(document.querySelector('#mount-path')),
       state,
-      'flex');
+      'revert');
   if (!state) {
     this.displayButton_(this.mountButton_, false);
     this.displayButton_(this.unmountButton_, false);
@@ -399,7 +405,7 @@ nassh.ConnectDialog.prototype.displayMountButton_ = function(state) {
 /**
  * Persist the current form to prefs, even if it's invalid.
  */
-nassh.ConnectDialog.prototype.save = function() {
+ConnectDialog.prototype.save = function() {
   if (!this.$f('description').value) {
     return;
   }
@@ -442,7 +448,7 @@ nassh.ConnectDialog.prototype.save = function() {
     if (!prefs) {
       prefs = this.prefs_.createProfile();
       this.localPrefs_.createProfile(prefs.id);
-      const rec = new nassh.ConnectDialog.ProfileRecord(
+      const rec = new ConnectDialog.ProfileRecord(
           prefs.id, prefs, changedFields['description']);
       this.currentProfileRecord_ = rec;
 
@@ -464,38 +470,47 @@ nassh.ConnectDialog.prototype.save = function() {
 /**
  * Helper for starting a connection.
  *
- * @param {string} message The message to send to the main window to startup.
  * @param {string} proto The URI schema to try and register.
  */
-nassh.ConnectDialog.prototype.startup_ = function(message, proto) {
+ConnectDialog.prototype.startup_ = function(proto) {
   this.maybeCopyPlaceholders_();
   this.save();
 
   // Since the user has initiated this connection, register the protocol.
-  nassh.registerProtocolHandler(proto);
+  registerProtocolHandler(proto);
 
-  this.localPrefs_.set(
-      'connectDialog/lastProfileId', this.currentProfileRecord_.id);
+  const id = this.currentProfileRecord_.id;
+  this.localPrefs_.set('connectDialog/lastProfileId', id);
 
   if (this.form_.checkValidity()) {
-    this.postMessage(message, [this.currentProfileRecord_.id]);
+    const uri = lib.f.getURL('/html/nassh.html');
+    this.location_.replace(`${uri}?profile-id=${id}`);
   } else {
     this.form_.reportValidity();
   }
 };
 
 /**
+ * Switch to old NaCl mosh app.
+ */
+ConnectDialog.prototype.moshApp = function() {
+  this.location_.replace('/plugin/mosh/mosh_client.html');
+};
+
+/**
  * Mount the selected profile.
  */
-nassh.ConnectDialog.prototype.mount = function() {
-  this.startup_('mountProfile', 'ssh');
+ConnectDialog.prototype.mount = function() {
+  this.sessionStorage_.setItem('nassh.isMount', 'true');
+  this.sessionStorage_.setItem('nassh.isSftp', 'true');
+  this.startup_('ssh');
 };
 
 /**
  * Unmount the SFTP connection.
  */
-nassh.ConnectDialog.prototype.unmount = function() {
-  nassh.runtimeSendMessage({
+ConnectDialog.prototype.unmount = function() {
+  runtimeSendMessage({
     command: 'unmount', fileSystemId: this.currentProfileRecord_.id,
   })
     .then(({error, message}) => {
@@ -510,25 +525,16 @@ nassh.ConnectDialog.prototype.unmount = function() {
 /**
  * Start a SFTP session with the selected profile.
  */
-nassh.ConnectDialog.prototype.sftpConnect = function() {
-  this.startup_('sftpConnectToProfile', 'sftp');
+ConnectDialog.prototype.sftpConnect = function() {
+  this.sessionStorage_.setItem('nassh.isSftp', 'true');
+  this.startup_('sftp');
 };
 
 /**
  * Connect to the selected profile.
  */
-nassh.ConnectDialog.prototype.connect = function() {
-  this.startup_('connectToProfile', 'ssh');
-};
-
-/**
- * Send a message back to the terminal.
- *
- * @param {string} name
- * @param {?Object=} argv
- */
-nassh.ConnectDialog.prototype.postMessage = function(name, argv = null) {
-  this.messagePort_.postMessage({name: name, argv: argv});
+ConnectDialog.prototype.connect = function() {
+  this.startup_('ssh');
 };
 
 /**
@@ -537,7 +543,7 @@ nassh.ConnectDialog.prototype.postMessage = function(name, argv = null) {
  *
  * @param {string} fieldName
  */
-nassh.ConnectDialog.prototype.maybeDirty_ = function(fieldName) {
+ConnectDialog.prototype.maybeDirty_ = function(fieldName) {
   if (this.currentProfileRecord_.prefs) {
     if (this.$f(fieldName).value !=
         this.currentProfileRecord_.prefs.get(fieldName)) {
@@ -554,7 +560,7 @@ nassh.ConnectDialog.prototype.maybeDirty_ = function(fieldName) {
  * Invoke the maybeCopyPlaceholder_ method for the fields we're willing
  * to bulk-default.
  */
-nassh.ConnectDialog.prototype.maybeCopyPlaceholders_ = function() {
+ConnectDialog.prototype.maybeCopyPlaceholders_ = function() {
   ['description', 'username', 'hostname', 'port', 'nassh-options',
   ].forEach(this.maybeCopyPlaceholder_.bind(this));
   this.syncButtons_();
@@ -566,11 +572,11 @@ nassh.ConnectDialog.prototype.maybeCopyPlaceholders_ = function() {
  *
  * @param {string} fieldName
  */
-nassh.ConnectDialog.prototype.maybeCopyPlaceholder_ = function(fieldName) {
+ConnectDialog.prototype.maybeCopyPlaceholder_ = function(fieldName) {
   const field = this.$f(fieldName);
   const placeholder = field.getAttribute('placeholder');
-  if (!field.value && placeholder != this.msg('FIELD_' + fieldName +
-                                              '_PLACEHOLDER')) {
+  if (!field.value &&
+      placeholder != this.msg(`FIELD_${fieldName}_PLACEHOLDER`)) {
     field.value = placeholder;
   }
 };
@@ -580,7 +586,7 @@ nassh.ConnectDialog.prototype.maybeCopyPlaceholder_ = function(fieldName) {
  *
  * @param {string} fieldName
  */
-nassh.ConnectDialog.prototype.updatePlaceholders_ = function(fieldName) {
+ConnectDialog.prototype.updatePlaceholders_ = function(fieldName) {
   if (fieldName == 'description') {
     // If the description changed, update the username/host/etc placeholders.
     this.updateDetailPlaceholders_();
@@ -597,7 +603,7 @@ nassh.ConnectDialog.prototype.updatePlaceholders_ = function(fieldName) {
 /**
  * Update the placeholders in the detail (username, hostname, etc) fields.
  */
-nassh.ConnectDialog.prototype.updateDetailPlaceholders_ = function() {
+ConnectDialog.prototype.updateDetailPlaceholders_ = function() {
   // Try to split the description up into the sub-fields.
   // This supports basic user[@hostname[:port]] strings, and the hostname match
   // is a best effort will remaining simple.
@@ -617,7 +623,7 @@ nassh.ConnectDialog.prototype.updateDetailPlaceholders_ = function() {
   ].forEach((name) => {
     let value = ary.shift();
     if (!value) {
-      value = this.msg('FIELD_' + name + '_PLACEHOLDER');
+      value = this.msg(`FIELD_${name}_PLACEHOLDER`);
     }
 
     this.$f(name, 'placeholder', value);
@@ -627,7 +633,7 @@ nassh.ConnectDialog.prototype.updateDetailPlaceholders_ = function() {
 /**
  * Update the nassh-options placeholder.
  */
-nassh.ConnectDialog.prototype.updateNasshOptionsPlaceholder_ = function() {
+ConnectDialog.prototype.updateNasshOptionsPlaceholder_ = function() {
   // Google-specific relay hack.  This feels dirty.  We can revert this once
   // we support managed default configs.  http://b/28205376 & related docs.
   let value = this.msg('FIELD_NASSH_OPTIONS_PLACEHOLDER');
@@ -654,7 +660,7 @@ nassh.ConnectDialog.prototype.updateNasshOptionsPlaceholder_ = function() {
 /**
  * Update the description placeholder.
  */
-nassh.ConnectDialog.prototype.updateDescriptionPlaceholder_ = function() {
+ConnectDialog.prototype.updateDescriptionPlaceholder_ = function() {
   const username = this.$f('username').value;
   const hostname = this.$f('hostname').value;
 
@@ -677,7 +683,7 @@ nassh.ConnectDialog.prototype.updateDescriptionPlaceholder_ = function() {
 /**
  * Sync the form with the current profile record.
  */
-nassh.ConnectDialog.prototype.syncForm_ = function() {
+ConnectDialog.prototype.syncForm_ = function() {
   ['description', 'username', 'hostname', 'port', 'argstr', 'nassh-options',
    'identity', 'terminal-profile', 'mount-path',
   ].forEach((n) => {
@@ -706,14 +712,14 @@ nassh.ConnectDialog.prototype.syncForm_ = function() {
  *
  * @return {boolean}
  */
-nassh.ConnectDialog.prototype.checkMountable_ = function() {
+ConnectDialog.prototype.checkMountable_ = function() {
   return chrome.fileSystemProvider !== undefined;
 };
 
 /**
  * Sync the states of the buttons.
  */
-nassh.ConnectDialog.prototype.syncButtons_ = function() {
+ConnectDialog.prototype.syncButtons_ = function() {
   this.enableButton_(
       this.deleteButton_,
       this.shortcutList_.activeIndex != 0);
@@ -727,8 +733,7 @@ nassh.ConnectDialog.prototype.syncButtons_ = function() {
  * @param {function()=} onSuccess
  * @return {!Promise}
  */
-nassh.ConnectDialog.prototype.syncIdentityDropdown_ = function(onSuccess) {
-  const keyfileNames = new Set();
+ConnectDialog.prototype.syncIdentityDropdown_ = async function(onSuccess) {
   const identitySelect = this.$f('identity');
 
   let selectedName;
@@ -738,75 +743,40 @@ nassh.ConnectDialog.prototype.syncIdentityDropdown_ = function(onSuccess) {
     selectedName = identitySelect.value;
   }
 
-  const onReadError = () => {
+  let keyfileNames = [];
+  try {
+    keyfileNames = await getIdentityFileNames(this.fileSystem_);
+  } catch (e) {
+    console.error('Loading keys failed', e);
+  }
+
+  // Reset the list with the current set of keys.
+  while (identitySelect.firstChild) {
+    identitySelect.removeChild(identitySelect.firstChild);
+  }
+
+  const option = document.createElement('option');
+  option.textContent = '[default]';
+  option.value = '';
+  identitySelect.appendChild(option);
+
+  keyfileNames.sort().forEach((keyfileName) => {
     const option = document.createElement('option');
-    option.textContent = 'Error!';
+    const idx = keyfileName.lastIndexOf('/');
+    const key = keyfileName.substr(idx + 1);
+    option.textContent = key;
+    option.value = keyfileName;
     identitySelect.appendChild(option);
-  };
-
-  const onReadSuccess = (entries) => {
-    // Create a set of the filenames which is all we care about.
-    const fileNames = new Set(
-        entries.filter((entry) => entry.isFile).map((entry) => entry.name));
-    fileNames.forEach((name) => {
-      const ary = name.match(/^(.*)\.pub/);
-      if (ary && fileNames.has(ary[1])) {
-        keyfileNames.add(ary[1]);
-      } else if (name.startsWith('id_') && !name.endsWith('.pub')) {
-        keyfileNames.add(name);
-      }
-    });
-  };
-
-  const onFinalLoad = () => {
-    // Reset the list with the current set of keys.
-    while (identitySelect.firstChild) {
-      identitySelect.removeChild(identitySelect.firstChild);
+    if (keyfileName == selectedName) {
+      identitySelect.selectedIndex = identitySelect.length - 1;
     }
+  });
 
-    const option = document.createElement('option');
-    option.textContent = '[default]';
-    option.value = '';
-    identitySelect.appendChild(option);
+  this.syncForm_();
 
-    Array.from(keyfileNames).sort().forEach((keyfileName) => {
-      const option = document.createElement('option');
-      const idx = keyfileName.lastIndexOf('/');
-      const key = keyfileName.substr(idx + 1);
-      option.textContent = key;
-      option.value = keyfileName;
-      identitySelect.appendChild(option);
-      if (keyfileName == selectedName) {
-        identitySelect.selectedIndex = identitySelect.length - 1;
-      }
-    });
-
-    this.syncForm_();
-
-    if (onSuccess) {
-      onSuccess();
-    }
-  };
-
-  return Promise.all([
-    // Load legacy/filtered keys from /.ssh/.
-    // TODO: Delete this at some point after Aug 2019.  Jan 2021 should be long
-    // enough for users to migrate.
-    lib.fs.readDirectory(this.fileSystem_.root, '/.ssh/')
-      .then(onReadSuccess).catch(onReadError),
-
-    // Load new keys from /.ssh/identity/.
-    lib.fs.readDirectory(this.fileSystem_.root, '/.ssh/identity/')
-      .then((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isFile && !entry.name.endsWith('-cert.pub')) {
-            keyfileNames.add(entry.name);
-          }
-        });
-      }),
-  ])
-  .catch((e) => console.error('Loading keys failed', e))
-  .finally(onFinalLoad);
+  if (onSuccess) {
+    onSuccess();
+  }
 };
 
 /**
@@ -815,27 +785,8 @@ nassh.ConnectDialog.prototype.syncIdentityDropdown_ = function(onSuccess) {
  * @param {string} identityName
  * @return {!Promise}
  */
-nassh.ConnectDialog.prototype.deleteIdentity_ = function(identityName) {
-  const removeFile = (file) => {
-    // We swallow the rejection because we try to delete paths that are
-    // often not there (e.g. missing .pub file).
-    return lib.fs.removeFile(this.fileSystem_.root, file).catch(() => {});
-  };
-
-  const files = [
-    // Delete the private & public key halves for this identity from the .ssh/
-    // and .ssh/identity/ dirs.  We used to require importing the pub file in
-    // order to update the display, but that's no longer required.  We used to
-    // import keys into .ssh/, but that made enumeration messy.  To migrate from
-    // the old world state to the new world state, delete all the files!  We can
-    // delete after Jan 2021.
-    `/.ssh/${identityName}`,
-    `/.ssh/${identityName}.pub`,
-    `/.ssh/identity/${identityName}`,
-    `/.ssh/identity/${identityName}.pub`,
-    `/.ssh/identity/${identityName}-cert.pub`,
-  ];
-  return Promise.all(files.map(removeFile))
+ConnectDialog.prototype.deleteIdentity_ = function(identityName) {
+  return deleteIdentityFiles(this.fileSystem_, identityName)
     .finally(() => this.syncIdentityDropdown_());
 };
 
@@ -844,7 +795,7 @@ nassh.ConnectDialog.prototype.deleteIdentity_ = function(identityName) {
  *
  * @param {string} deadID ID of profile to delete.
  */
-nassh.ConnectDialog.prototype.deleteProfile_ = function(deadID) {
+ConnectDialog.prototype.deleteProfile_ = function(deadID) {
   if (this.currentProfileRecord_.id == deadID) {
     // The actual profile removal and list-updating will happen async.
     // Rather than come up with a fancy hack to update the selection when
@@ -868,7 +819,7 @@ nassh.ConnectDialog.prototype.deleteProfile_ = function(deadID) {
  * @param {string} id
  * @return {number} -1 if the id is not found.
  */
-nassh.ConnectDialog.prototype.getProfileIndex_ = function(id) {
+ConnectDialog.prototype.getProfileIndex_ = function(id) {
   for (let i = 0; i < this.profileList_.length; i++) {
     if (this.profileList_[i].id == id) {
       return i;
@@ -883,7 +834,7 @@ nassh.ConnectDialog.prototype.getProfileIndex_ = function(id) {
  *
  * @param {function()=} callback
  */
-nassh.ConnectDialog.prototype.syncProfiles_ = function(callback) {
+ConnectDialog.prototype.syncProfiles_ = function(callback) {
   const ids = this.prefs_.get('profile-ids');
 
   this.profileList_.length = 0;
@@ -910,7 +861,7 @@ nassh.ConnectDialog.prototype.syncProfiles_ = function(callback) {
     deadProfiles.splice(deadProfiles.indexOf(id), 1);
 
     if (!p) {
-      p = this.profileMap_[id] = new nassh.ConnectDialog.ProfileRecord(
+      p = this.profileMap_[id] = new ConnectDialog.ProfileRecord(
           id, this.prefs_.getProfile(id));
     } else if (p.prefs) {
       p.textContent = p.prefs.get('description');
@@ -951,24 +902,21 @@ nassh.ConnectDialog.prototype.syncProfiles_ = function(callback) {
 
   this.profileList_.forEach((profile) => {
     if (profile.prefs) {
-      profile.prefs.readStorage(onRead.bind(this, profile));
+      profile.prefs.readStorage().then(onRead.bind(this, profile));
     }
   });
 };
 
 /**
- * Success callback for lib.fs.getFileSystem().
+ * Success callback for getIndexeddbFileSystem().
  *
  * Kick off the "Identity" dropdown now that we have access to the filesystem.
  *
- * @param {!FileSystem} fileSystem
+ * @param {!IndexeddbFs} fileSystem
  */
-nassh.ConnectDialog.prototype.onFileSystemFound_ = function(fileSystem) {
+ConnectDialog.prototype.onFileSystemFound_ = function(fileSystem) {
   this.fileSystem_ = fileSystem;
   this.syncIdentityDropdown_();
-
-  // Tell the parent we're ready to roll.
-  this.postMessage('ipc-init-ok');
 };
 
 /**
@@ -980,27 +928,11 @@ nassh.ConnectDialog.prototype.onFileSystemFound_ = function(fileSystem) {
  * @param {!Event} e
  * @return {boolean}
  */
-nassh.ConnectDialog.prototype.onImportFiles_ = function(e) {
-  const promises = [];
+ConnectDialog.prototype.onImportFiles_ = function(e) {
   const input = this.importFileInput_;
 
-  // Create promises for all the file imports.
-  for (let i = 0; i < input.files.length; ++i) {
-    const file = input.files[i];
-
-    // Skip pub key halves as we don't need/use them.
-    // Except ssh has a naming convention for certificate files.
-    if (file.name.endsWith('.pub') && !file.name.endsWith('-cert.pub')) {
-      continue;
-    }
-
-    const targetPath = `/.ssh/identity/${file.name}`;
-    promises.push(lib.fs.overwriteFile(
-        this.fileSystem_.root, targetPath, file));
-  }
-
   // Resolve all the imports before syncing the UI.
-  Promise.all(promises)
+  importIdentityFiles(this.fileSystem_, input.files)
     .finally(() => {
       // If the import doesn't fully work (skip files/etc...), reset the UI
       // back to whatever the user has currently selected.
@@ -1036,7 +968,7 @@ nassh.ConnectDialog.prototype.onImportFiles_ = function(e) {
  * @param {!KeyboardEvent} e The user keydown event to process.
  * @return {boolean} Whether to keep processing the event.
  */
-nassh.ConnectDialog.prototype.onDocumentKeyDown_ = function(e) {
+ConnectDialog.prototype.onDocumentKeyDown_ = function(e) {
   const key = String.fromCharCode(e.keyCode);
   const lowerKey = key.toLowerCase();
   let cancel = false;
@@ -1048,7 +980,10 @@ nassh.ConnectDialog.prototype.onDocumentKeyDown_ = function(e) {
     case 'p':  // Chrome print (!shift) and OS print (shift).
     case 'o':  // Open (!shift) and bookmark manager (shift).
     case 't':  // New tab (!shift) and new incognito tab (shift).
-      if (e.ctrlKey && !e.altKey && !e.metaKey) {
+      // macOS puts these shortcuts behind the command (meta) key.
+      if (((hterm.os !== 'mac' && e.ctrlKey && !e.metaKey) ||
+           (hterm.os === 'mac' && !e.ctrlKey && e.metaKey)) &&
+          !e.altKey) {
         cancel = true;
       }
       break;
@@ -1058,7 +993,11 @@ nassh.ConnectDialog.prototype.onDocumentKeyDown_ = function(e) {
     case 'h':  // History.
     case 's':  // Save.
     case 'u':  // View source.
-      if (e.ctrlKey && !e.altKey && !e.metaKey && !e.shiftKey) {
+      // These are the shortcuts on most platforms, but not macOS.  Since the
+      // macOS versions are much more complicated, don't bother trying to block
+      // them as it's much less likely they pressed them by accident.
+      if (hterm.os !== 'mac' && e.ctrlKey &&
+          !e.altKey && !e.metaKey && !e.shiftKey) {
         cancel = true;
       }
       break;
@@ -1078,7 +1017,7 @@ nassh.ConnectDialog.prototype.onDocumentKeyDown_ = function(e) {
  *
  * @param {!Event} e
  */
-nassh.ConnectDialog.prototype.onShortcutListKeyDown_ = function(e) {
+ConnectDialog.prototype.onShortcutListKeyDown_ = function(e) {
   const isNewConnection =
       this.currentProfileRecord_ == this.emptyProfileRecord_;
   if (e.keyCode == 46) {
@@ -1102,16 +1041,16 @@ nassh.ConnectDialog.prototype.onShortcutListKeyDown_ = function(e) {
 };
 
 /** @param {!Event} e */
-nassh.ConnectDialog.prototype.onShortcutListDblClick_ = function(e) {
+ConnectDialog.prototype.onShortcutListDblClick_ = function(e) {
   this.onConnectClick_();
 };
 
 /**
  * Called when the ColumnList says the active profile changed.
  *
- * @param {!nassh.ColumnList.ActiveIndexChangedEvent} e
+ * @param {!ColumnList.ActiveIndexChangedEvent} e
  */
-nassh.ConnectDialog.prototype.onProfileIndexChanged = function(e) {
+ConnectDialog.prototype.onProfileIndexChanged = function(e) {
   this.setCurrentProfileRecord(this.profileList_[e.now]);
   this.syncButtons_();
 };
@@ -1121,30 +1060,37 @@ nassh.ConnectDialog.prototype.onProfileIndexChanged = function(e) {
  *
  * @param {!Event} e
  */
-nassh.ConnectDialog.prototype.onButtonKeypress_ = function(e) {
+ConnectDialog.prototype.onButtonKeypress_ = function(e) {
   if (e.charCode == 13 || e.charCode == 32) {
     e.srcElement.click();
   }
 };
 
 /**
+ * Someone clicked on the mosh app button.
+ */
+ConnectDialog.prototype.onMoshAppClick_ = function() {
+  this.moshApp();
+};
+
+/**
  * Someone clicked on the mount button.
  */
-nassh.ConnectDialog.prototype.onMountClick_ = function() {
+ConnectDialog.prototype.onMountClick_ = function() {
   this.mount();
 };
 
 /**
  * Someone clicked on the unmount button.
  */
-nassh.ConnectDialog.prototype.onUnmountClick_ = function() {
+ConnectDialog.prototype.onUnmountClick_ = function() {
   this.unmount();
 };
 
 /**
  * Someone clicked on the connect button.
  */
-nassh.ConnectDialog.prototype.onConnectClick_ = function() {
+ConnectDialog.prototype.onConnectClick_ = function() {
   if (this.connectButton_.getAttribute('disabled')) {
     return;
   }
@@ -1157,7 +1103,7 @@ nassh.ConnectDialog.prototype.onConnectClick_ = function() {
  *
  * @param {!Event} e
  */
-nassh.ConnectDialog.prototype.onSftpClientClick_ = function(e) {
+ConnectDialog.prototype.onSftpClientClick_ = function(e) {
   if (this.sftpClientButton_.getAttribute('disabled')) {
     return;
   }
@@ -1170,7 +1116,7 @@ nassh.ConnectDialog.prototype.onSftpClientClick_ = function(e) {
  *
  * @param {!Event} e
  */
-nassh.ConnectDialog.prototype.onDeleteClick_ = function(e) {
+ConnectDialog.prototype.onDeleteClick_ = function(e) {
   if (this.deleteButton_.getAttribute('disabled')) {
     return;
   }
@@ -1186,21 +1132,21 @@ nassh.ConnectDialog.prototype.onDeleteClick_ = function(e) {
 /**
  * Someone clicked on the options button.
  */
-nassh.ConnectDialog.prototype.onOptionsClick_ = function() {
-  nassh.openOptionsPage();
+ConnectDialog.prototype.onOptionsClick_ = function() {
+  openOptionsPage();
 };
 
 /**
  * Someone clicked on the feedback button.
  */
-nassh.ConnectDialog.prototype.onFeedbackClick_ = nassh.sendFeedback;
+ConnectDialog.prototype.onFeedbackClick_ = sendFeedback;
 
 /**
  * KeyUp on the form element.
  *
  * @param {!Event} e
  */
-nassh.ConnectDialog.prototype.onFormKeyUp_ = function(e) {
+ConnectDialog.prototype.onFormKeyUp_ = function(e) {
   if (e.keyCode == 13) {  // ENTER
     this.connect();
   } else if (e.keyCode == 27) {  // ESC
@@ -1218,7 +1164,7 @@ nassh.ConnectDialog.prototype.onFormKeyUp_ = function(e) {
  *
  * @param {!Event} e
  */
-nassh.ConnectDialog.prototype.onFormFocusChange_ = function(e) {
+ConnectDialog.prototype.onFormFocusChange_ = function(e) {
   this.syncButtons_();
   this.save();
 };
@@ -1226,7 +1172,7 @@ nassh.ConnectDialog.prototype.onFormFocusChange_ = function(e) {
 /**
  * Pref callback invoked when the global 'profile-ids' changed.
  */
-nassh.ConnectDialog.prototype.onProfileListChanged_ = function() {
+ConnectDialog.prototype.onProfileListChanged_ = function() {
   this.syncProfiles_(() => this.shortcutList_.redraw());
 };
 
@@ -1237,89 +1183,9 @@ nassh.ConnectDialog.prototype.onProfileListChanged_ = function() {
  * @param {string} name
  * @param {!Object} prefs
  */
-nassh.ConnectDialog.prototype.onDescriptionChanged_ = function(
-    value, name, prefs) {
+ConnectDialog.prototype.onDescriptionChanged_ = function(value, name, prefs) {
   if (this.profileMap_[prefs.id]) {
     this.profileMap_[prefs.id].textContent = value;
     this.shortcutList_.scheduleRedraw();
   }
-};
-
-/**
- * Handle a message from the terminal.
- *
- * @param {!Event} e
- */
-nassh.ConnectDialog.prototype.onMessage_ = function(e) {
-  if (e.data.name in this.onMessageName_) {
-    this.onMessageName_[e.data.name].apply(this, e.data.argv);
-  } else {
-    console.warn('Unhandled message: ' + e.data.name, e.data);
-  }
-};
-
-/**
- * Terminal message handlers.
- *
- * @suppress {lintChecks}
- */
-nassh.ConnectDialog.prototype.onMessageName_ = {};
-
-/**
- * terminal-info: The terminal introduces itself.
- *
- * @this {nassh.ConnectDialog}
- * @param {!Object} info
- */
-nassh.ConnectDialog.prototype.onMessageName_['terminal-info'] = function(info) {
-  this.mm_ = new lib.MessageManager(info.acceptLanguages);
-  this.mm_.processI18nAttributes(document.body);
-  this.updateDetailPlaceholders_();
-  this.updateDescriptionPlaceholder_();
-
-  document.body.style.fontFamily = info.fontFamily;
-  document.body.style.fontSize = info.fontSize + 'px';
-
-  const fg = lib.notNull(lib.colors.normalizeCSS(info.foregroundColor));
-  const bg = lib.notNull(lib.colors.normalizeCSS(info.backgroundColor));
-  const cursor = lib.notNull(lib.colors.normalizeCSS(info.cursorColor));
-
-  const vars = {
-    '--nassh-bg-color': bg,
-    '--nassh-fg-color': fg,
-    '--nassh-cursor-color': cursor,
-  };
-
-  for (let i = 10; i < 100; i += 5) {
-    vars['--nassh-bg-color-' + i] = lib.colors.setAlpha(bg, i / 100);
-    vars['--nassh-fg-color-' + i] = lib.colors.setAlpha(fg, i / 100);
-    vars['--nassh-cursor-color-' + i] = lib.colors.setAlpha(cursor, i / 100);
-  }
-
-  for (const key in vars) {
-    if (key.startsWith('--nassh-')) {
-      document.documentElement.style.setProperty(key, vars[key]);
-    }
-  }
-
-  // Tell the parent we've finished loading all the terminal details.
-  this.postMessage('terminal-info-ok');
-};
-
-/**
- * We're now visible, so do all the things that require visibility.
- *
- * @this {nassh.ConnectDialog}
- */
-nassh.ConnectDialog.prototype.onMessageName_['visible'] = function() {
-  // Focus the connection dialog.
-  if (this.profileList_.length == 1) {
-    // Just one profile record?  It's the "New..." profile, focus the form.
-    this.$f('description').focus();
-  } else {
-    this.shortcutList_.focus();
-  }
-
-  // Now that we're visible and can calculate font metrics, align the labels.
-  this.alignLabels_();
 };

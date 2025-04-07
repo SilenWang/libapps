@@ -1,74 +1,84 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import {lib} from '../../libdot/index.js';
 
-/**
- * Namespace for the whole nassh project.
- *
- * We export this with 'var' as we access it across background pages.
- * It's messy and probably should be cleaned up at some point.
- */
-// eslint-disable-next-line no-var
-var nassh = {};
+import {hterm} from '../../hterm/index.js';
 
 /**
  * Non-null if nassh is running as an extension.
  */
-nassh.browserAction =
-    window.browser && browser.browserAction ? browser.browserAction :
-    window.chrome && chrome.browserAction ? chrome.browserAction :
+export const browserAction =
+    globalThis.browser?.browserAction ? browser.browserAction :
+    globalThis.chrome?.browserAction ? chrome.browserAction :
+    globalThis.chrome?.action ? chrome.action :
     null;
 
-lib.registerInit(
-    'nassh',
-    /**
-     * Register a static initializer for nassh.*.
-     */
-    () => {
-      // Since our translation process only preserves \n (and discards \r), we
-      // have to manually insert them ourselves.
-      hterm.messageManager.useCrlf = true;
-    });
+hterm.initPromise.then(() => {
+  // Since our translation process only preserves \n (and discards \r), we
+  // have to manually insert them ourselves.
+  hterm.messageManager.useCrlf = true;
+});
 
 /**
- * Modify if running in chrome-untrusted://.  We will use
- * lib.Storage.TerminalPrivate as the default storage, load messages via XHR,
- * and polyfill chrome.runtime.getManifest.
+ * Returns true if this is running as a ChromeOS System App such as Terminal
+ * or crosh at chrome-untrusted://.
+ *
+ * @return {boolean}
  */
-nassh.setupForWebApp = function() {
-  // Modifications if running as a web app.
-  if (location.href.startsWith('chrome-untrusted://')) {
-    lib.registerInit('terminal-private-storage', () => {
-      hterm.defaultStorage = new lib.Storage.TerminalPrivate();
-    });
-    lib.registerInit('messages', nassh.loadMessages);
-    // Polyfill chrome.runtime.getManifest since it is not available when
-    // We require name, version, and icons.
-    if (chrome && chrome.runtime && !chrome.runtime.getManifest) {
-      chrome.runtime.getManifest = () => {
-        return /** @type {!chrome.runtime.Manifest} */ ({
-          'name': 'Terminal',
-          'version': 'system',
-          'icons': {'192': '/images/dev/crostini-192.png'},
-        });
+export function isCrOSSystemApp() {
+  return location.href.startsWith('chrome-untrusted://');
+}
+
+/**
+ * Modify if nassh is running within ChromeOS Terminal System App. We will
+ * use lib.Storage.TerminalPrivate as the default storage, load messages via
+ * XHR, and polyfill chrome.runtime.getManifest().
+ *
+ * @return {!Promise<void>}
+ */
+export function setupForWebApp() {
+  // Modifications if running as ChromeOS Terminal SWA.
+  if (isCrOSSystemApp()) {
+    if (chrome?.runtime && !chrome.runtime.sendMessage) {
+      chrome.runtime.sendMessage = (message, callback) => {
+        setTimeout(/** @type {function(!Object)} */ (callback), 0, {});
       };
     }
+
+    return loadMessages();
   }
-};
+
+  // This tracks the message manager setup like above.
+  return hterm.initPromise;
+}
+
+/**
+ * Add a listener to 'background-color' pref and set it on the outer body.
+ * to update tab and frame colors.
+ *
+ * @param {!lib.PreferenceManager} prefs The preference manager.
+ */
+export function watchBackgroundColor(prefs) {
+  document.body.style.backgroundColor = prefs.getString('background-color');
+  prefs.addObserver('background-color', (color) => {
+    document.body.style.backgroundColor = /** @type {string} */ (color);
+  });
+}
 
 /**
  * Loads messages for when chrome.i18n is not available.
  *
  * This should only be used in contexts outside of extensions/apps.
  */
-nassh.loadMessages = async function() {
+export async function loadMessages() {
   // Load hterm.messageManager from /_locales/<lang>/messages.json.
+  await hterm.initPromise;
   hterm.messageManager.useCrlf = true;
   const url = lib.f.getURL('/_locales/$1/messages.json');
   await hterm.messageManager.findAndLoadMessages(url);
-};
+}
 
 /**
  * Return a formatted message in the current locale.
@@ -77,139 +87,21 @@ nassh.loadMessages = async function() {
  * @param {!Array=} args The message arguments, if required.
  * @return {string} The localized & formatted message.
  */
-nassh.msg = function(name, args) {
+export function localize(name, args) {
   return hterm.messageManager.get(name, args, name);
-};
-
-/**
- * Request the persistent HTML5 filesystem for this extension.
- *
- * This will also create the /.ssh/ directory if it does not exits.
- *
- * @return {!Promise<!FileSystem>} The root filesystem handle.
- */
-nassh.getFileSystem = function() {
-  const requestFS = window.requestFileSystem || window.webkitRequestFileSystem;
-
-  return new Promise((resolve, reject) => {
-    function onFileSystem(fileSystem) {
-      // We create /.ssh/identity/ subdir for storing keys.  We need a dedicated
-      // subdir for users to import files to avoid collisions with standard ssh
-      // config files.
-      lib.fs.getOrCreateDirectory(fileSystem.root, '/.ssh/identity')
-        .then(() => resolve(fileSystem))
-        .catch(reject);
-    }
-
-    requestFS(window.PERSISTENT,
-              16 * 1024 * 1024,
-              onFileSystem,
-              (e) => {
-                console.error(`Error initializing filesystem: ${e}`);
-                reject(e);
-              });
-  });
-};
-
-/**
- * Export the current list of nassh connections, and any hterm profiles
- * they reference.
- *
- * This is method must be given a completion callback because the hterm
- * profiles need to be loaded asynchronously.
- *
- * @param {function(!Object)} onComplete Callback to be invoked when export is
- *     complete.
- *   The callback will receive a plain JS object representing the state of
- *   nassh preferences.  The object can be passed back to
- *   nassh.importPreferences.
- */
-nassh.exportPreferences = function(onComplete) {
-  let pendingReads = 0;
-  const rv = {};
-
-  const onReadStorage = function(profile, prefs) {
-    rv.hterm[profile] = prefs.exportAsJson();
-    if (--pendingReads < 1) {
-      onComplete(rv);
-    }
-  };
-
-  rv.magic = 'nassh-prefs';
-  rv.version = 1;
-
-  const nasshPrefs = new nassh.PreferenceManager();
-  nasshPrefs.readStorage(function() {
-    // Export all the connection settings.
-    rv.nassh = nasshPrefs.exportAsJson();
-
-    // Save all the profiles.
-    rv.hterm = {};
-    hterm.PreferenceManager.listProfiles(nasshPrefs.storage, (profiles) => {
-      profiles.forEach((profile) => {
-        rv.hterm[profile] = null;
-        const prefs = new hterm.PreferenceManager(profile);
-        prefs.readStorage(onReadStorage.bind(null, profile, prefs));
-        pendingReads++;
-      });
-
-      if (profiles.length == 0) {
-        onComplete(rv);
-      }
-    });
-  });
-};
-
-/**
- * Import a preferences object.
- *
- * This will not overwrite any existing preferences.
- *
- * @param {!Object} prefsObject A preferences object created with
- *     nassh.exportPreferences.
- * @param {function()=} onComplete A callback to be invoked when the import is
- *     complete.
- */
-nassh.importPreferences = function(prefsObject, onComplete) {
-  let pendingReads = 0;
-
-  const onReadStorage = function(terminalProfile, prefs) {
-    prefs.importFromJson(prefsObject.hterm[terminalProfile]);
-    if (--pendingReads < 1 && onComplete) {
-      onComplete();
-    }
-  };
-
-  if (prefsObject.magic != 'nassh-prefs') {
-    throw new Error('Not a JSON object or bad value for \'magic\'.');
-  }
-
-  if (prefsObject.version != 1) {
-    throw new Error('Bad version, expected 1, got: ' + prefsObject.version);
-  }
-
-  const nasshPrefs = new nassh.PreferenceManager();
-  nasshPrefs.importFromJson(prefsObject.nassh, () => {
-    for (const terminalProfile in prefsObject.hterm) {
-      const prefs = new hterm.PreferenceManager(terminalProfile);
-      prefs.readStorage(onReadStorage.bind(null, terminalProfile, prefs));
-      pendingReads++;
-    }
-  });
-};
+}
 
 /**
  * Create a new window to the options page for customizing preferences.
  *
  * @param {string=} page The specific options page to navigate to.
  */
-nassh.openOptionsPage = function(page = '') {
+export function openOptionsPage(page = '') {
   const fallback = () => {
     lib.f.openWindow(`/html/nassh_preferences_editor.html#${page}`);
   };
 
-  if (!page && window.chrome && chrome.runtime &&
-      chrome.runtime.openOptionsPage) {
+  if (!page && globalThis.chrome?.runtime?.openOptionsPage) {
     // This is a bit convoluted because, in some scenarios (e.g. crosh), the
     // openOptionsPage helper might fail.  If it does, fallback to a tab.
     chrome.runtime.openOptionsPage(() => {
@@ -222,14 +114,15 @@ nassh.openOptionsPage = function(page = '') {
   } else {
     fallback();
   }
-};
+}
 
 /**
  * Trigger the flow for sending feedback.
  */
-nassh.sendFeedback = function() {
-  lib.f.openWindow('https://goo.gl/vb94JY');
-};
+export function sendFeedback() {
+  const manifest = getManifest();
+  lib.f.openWindow(`https://hterm.org/x/newbug?labels=ver-${manifest.version}`);
+}
 
 /**
  * Register this extension to handle URIs like ssh://.
@@ -241,12 +134,12 @@ nassh.sendFeedback = function() {
  *
  * @param {string} proto The protocol name to register.
  */
-nassh.registerProtocolHandler = function(proto) {
+export function registerProtocolHandler(proto) {
   try {
     navigator.registerProtocolHandler(
         proto,
-        chrome.runtime.getURL('/html/nassh.html#uri:%s'),
-        chrome.runtime.getManifest().name);
+        lib.f.getURL('/html/nassh.html#uri:%s'),
+        getManifest().name);
   } catch (e) {
     console.error(`Unable to register '${proto}' handler:`, e);
   }
@@ -254,9 +147,9 @@ nassh.registerProtocolHandler = function(proto) {
   // Not all runtimes allow direct registration, so also register with the
   // 'web+' prefix just in case.
   if (!proto.startsWith('web+')) {
-    nassh.registerProtocolHandler(`web+${proto}`);
+    registerProtocolHandler(`web+${proto}`);
   }
-};
+}
 
 /**
  * Disable automatic tab discarding for our windows.
@@ -269,13 +162,13 @@ nassh.registerProtocolHandler = function(proto) {
  * Note: This code updates tab properties asynchronously, but that should be
  * fine for our usage as we don't generally create windows/tabs on the fly.
  */
-nassh.disableTabDiscarding = function() {
-  if (window.chrome && chrome.tabs) {
+export function disableTabDiscarding() {
+  if (globalThis.chrome?.tabs?.getCurrent) {
     chrome.tabs.getCurrent((tab) => {
       chrome.tabs.update(tab.id, {autoDiscardable: false});
     });
   }
-};
+}
 
 /**
  * Convert a base64url encoded string to the base64 encoding.
@@ -295,7 +188,7 @@ nassh.disableTabDiscarding = function() {
  * @param {string} data The base64url encoded data.
  * @return {string} The data in base64 encoding.
  */
-nassh.base64UrlToBase64 = function(data) {
+export function base64UrlToBase64(data) {
   const replacements = {'-': '+', '_': '/'};
   let ret = data.replace(/[-_]/g, (ch) => replacements[ch]);
 
@@ -313,82 +206,22 @@ nassh.base64UrlToBase64 = function(data) {
   }
 
   return ret;
-};
+}
 
 /**
  * Convert a base64 encoded string to the base64url encoding.
  *
- * This is the inverse of nassh.base64UrlToBase64.
+ * This is the inverse of base64UrlToBase64.
  *
  * We strip off any = padding characters too.
  *
  * @param {string} data The base64 encoded data.
  * @return {string} The data in base64url encoding.
  */
-nassh.base64ToBase64Url = function(data) {
+export function base64ToBase64Url(data) {
   const replacements = {'+': '-', '/': '_', '=': ''};
   return data.replace(/[+/=]/g, (ch) => replacements[ch]);
-};
-
-/**
- * Workaround missing chrome.runtime in older versions of Chrome.
- *
- * As detailed in https://crbug.com/925118, the chrome.runtime object might be
- * missing when we run.  In order to workaround it, we need to reload the page.
- * While this is fixed in R72+, we unfortunately have EOL Chromebooks that will
- * never be able to upgrade to that version, so we have to keep this around for
- * a long time -- once we update minimum_chrome_version in the manifest to 72+.
- *
- * @return {boolean} True if bug was detected and the caller should halt all
- *     processing.
- */
-nassh.workaroundMissingChromeRuntime = function() {
-  // Chrome has a bug where it sometimes doesn't initialize chrome.runtime.
-  // Try and workaround it by forcing a refresh.  https://crbug.com/924656
-  if (window.chrome && !window.chrome.runtime) {
-    console.warn('chrome.runtime is undefined; reloading to workaround ' +
-                 'https://crbug.com/925118');
-    document.location.reload();
-    return true;
-  }
-
-  return false;
-};
-
-/**
- * Helper to get the background page once it's fully initialized.
- *
- * If the background page doesn't exist yet (fresh startup, or it's gone quiet
- * and Chrome automatically exited it), then the getBackgroundPage helper will
- * create a new instance on the fly and return it.  Unfortunately, we will often
- * then try to call funcs in it directly before it's finished initializing which
- * will cause random failures as it hits race conditions.
- *
- * @return {!Promise<!Window>} A promise resolving to the background page once
- *     it is fully initialized.
- */
-nassh.getBackgroundPage = function() {
-  if (!window.chrome || !chrome.runtime || !chrome.runtime.getBackgroundPage) {
-    return Promise.reject();
-  }
-
-  return new Promise((resolve, reject) => {
-    chrome.runtime.getBackgroundPage((bg) => {
-      if (bg === undefined) {
-        return reject();
-      }
-
-      const checkInitialized = () => {
-        if (bg.loaded) {
-          return resolve(bg);
-        }
-        console.log('Background page not initialized; retrying');
-        setTimeout(checkInitialized, 100);
-      };
-      checkInitialized();
-    });
-  });
-};
+}
 
 /**
  * Generate an SGR escape sequence.
@@ -396,7 +229,7 @@ nassh.getBackgroundPage = function() {
  * @param {!Object=} settings
  * @return {string} The SGR escape sequence.
  */
-nassh.sgrSequence = function(
+export function sgrSequence(
     {bold, faint, italic, underline, blink, fg, bg} = {}) {
   const parts = [];
   if (bold) {
@@ -425,7 +258,7 @@ nassh.sgrSequence = function(
     parts.push(bg);
   }
   return `\x1b[${parts.join(';')}m`;
-};
+}
 
 /**
  * Apply SGR styling to text.
@@ -436,9 +269,9 @@ nassh.sgrSequence = function(
  * @param {!Object=} settings The SGR settings to apply.
  * @return {string} The text wrapped in SGR escape sequences.
  */
-nassh.sgrText = function(text, settings) {
-  return nassh.sgrSequence(settings) + text + nassh.sgrSequence();
-};
+export function sgrText(text, settings) {
+  return sgrSequence(settings) + text + sgrSequence();
+}
 
 /**
  * Generate a hyperlink using OSC-8 escape sequence.
@@ -447,12 +280,12 @@ nassh.sgrText = function(text, settings) {
  * @param {string=} text The user visible text.
  * @return {string} The hyperlink with OSC-8 escape sequences.
  */
-nassh.osc8Link = function(url, text = url) {
+export function osc8Link(url, text = url) {
   if (url.startsWith('/')) {
     url = lib.f.getURL(url);
   }
   return `\x1b]8;;${url}\x07${text}\x1b]8;;\x07`;
-};
+}
 
 /**
  * @typedef {{
@@ -460,10 +293,10 @@ nassh.osc8Link = function(url, text = url) {
  *     isWebFont: boolean,
  * }}
  */
-nassh.Font;
+let Font;
 
-/** @type {!Array<!nassh.Font>} */
-nassh.FONTS = [
+/** @type {!Array<!Font>} */
+const FONTS = [
   {name: 'Noto Sans Mono', isWebFont: false},
   {name: 'Cousine', isWebFont: true},
   {name: 'Inconsolata', isWebFont: true},
@@ -476,10 +309,10 @@ nassh.FONTS = [
  *
  * @param {!Document} document The document to load into.
  */
-nassh.loadWebFonts = function(document) {
+export function loadWebFonts(document) {
   const imports = [];
   const fontFaces = [];
-  for (const font of nassh.FONTS) {
+  for (const font of FONTS) {
     if (font.isWebFont) {
       // Load normal (400) and bold (700).
       imports.push(`@import url('https://fonts.googleapis.com/css2?family=` +
@@ -500,7 +333,7 @@ nassh.loadWebFonts = function(document) {
   const style = document.createElement('style');
   style.textContent = imports.join('\n') + fontFaces.join('');
   document.head.appendChild(style);
-};
+}
 
 /**
  * A Promise wrapper for the chrome.runtime.sendMessage API.
@@ -508,7 +341,7 @@ nassh.loadWebFonts = function(document) {
  * @param {*} args The arguments to sendMessage.
  * @return {!Promise<*>} A promise to resolve with the remote's response.
  */
-nassh.runtimeSendMessage = function(...args) {
+export function runtimeSendMessage(...args) {
   return new Promise((resolve, reject) => {
     chrome.runtime.sendMessage(...args, (response) => {
       // If the remote side doesn't exist (which is normal), Chrome complains
@@ -521,4 +354,58 @@ nassh.runtimeSendMessage = function(...args) {
       }
     });
   });
-};
+}
+
+/**
+ * Returns the manifest (or a manifest polyfill if loaded as a web page).
+ *
+ * @return {!chrome.runtime.Manifest}
+ */
+export function getManifest() {
+  if (globalThis.chrome?.runtime?.getManifest) {
+    return chrome.runtime.getManifest();
+  } else {
+    return /** @type {!chrome.runtime.Manifest} */ ({
+      'name': 'SSH',
+      'version': lib.f.getChromeMilestone().toString(),
+      'icons': {'192': '/images/dev/crostini-192.png'},
+    });
+  }
+}
+
+/**
+ * Returns a Storage instance that syncs between devices, falling back
+ * to local storage if no sync storage API is available.
+ *
+ * @return {!lib.Storage}
+ */
+export function getSyncStorage() {
+  if (isCrOSSystemApp()) {
+    return new lib.Storage.TerminalPrivate();
+  }
+  if (globalThis.chrome?.storage?.sync) {
+    return new lib.Storage.Chrome(chrome.storage.sync);
+  }
+  return new lib.Storage.Local();
+}
+
+/**
+ * Sanitizes the given URL source into a TrustedScriptURL, or a string if the
+ * Trusted Types API is not available.
+ *
+ * For now, we wrap the given URL into a TrustedScriptURL without modifying it.
+ *
+ * @param {string} url
+ * @return {!TrustedScriptURL|string}
+ */
+ export function sanitizeScriptUrl(url) {
+  if (globalThis.trustedTypes?.createPolicy) {
+    if (!sanitizeScriptUrl.policy) {
+      sanitizeScriptUrl.policy = trustedTypes.createPolicy('nassh', {
+        createScriptURL: (url) => url,
+      });
+    }
+    return sanitizeScriptUrl.policy.createScriptURL(url);
+  }
+  return url;
+}

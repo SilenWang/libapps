@@ -1,20 +1,31 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import {lib} from '../../libdot/index.js';
+
+import {hterm} from '../../hterm/index.js';
+
+import {
+  disableTabDiscarding, getSyncStorage, isCrOSSystemApp, loadWebFonts,
+  openOptionsPage, osc8Link, sendFeedback, setupForWebApp, sgrText,
+} from './nassh.js';
 
 /**
  * CSP means that we can't kick off the initialization from the html file,
  * so we do it like this instead.
  */
-window.addEventListener('DOMContentLoaded', (event) => {
-  // Workaround https://crbug.com/928045.
-  if (nassh.workaroundMissingChromeRuntime()) {
+globalThis.addEventListener('DOMContentLoaded', async (event) => {
+  // If we're being opened by a link from another page, clear the opener setting
+  // so we can't reach back into them.  They should have used noopener, but help
+  // cover if they don't.
+  if (globalThis.opener !== null) {
+    globalThis.opener = null;
+    globalThis.location.reload();
     return;
   }
 
-  const params = new URLSearchParams(document.location.search);
+  const params = new URLSearchParams(globalThis.location.search);
 
   // Make it easy to re-open as a window.
   const openas = params.get('openas');
@@ -23,31 +34,39 @@ window.addEventListener('DOMContentLoaded', (event) => {
       // Delete the 'openas' string so we don't get into a loop.  We want to
       // preserve the rest of the query string when opening the window.
       params.delete('openas');
-      const url = new URL(document.location.toString());
+      const url = new URL(globalThis.location.toString());
       url.search = params.toString();
-      Crosh.openNewWindow_(url.href).then(() => window.close());
+      Crosh.openNewWindow_(url.href).then(() => globalThis.close());
       return;
     }
 
     case 'fullscreen':
     case 'maximized':
-      chrome.windows.getCurrent((win) => {
-        chrome.windows.update(win.id, {state: openas});
+      chrome.windows.getCurrent({populate: true}, (win) => {
+        if (win.tabs.length > 1) {
+          // If the current window has multiple tabs, create a new window and
+          // move this tab to it.  This avoids confusion if the current window
+          // has non-secure shell tabs in it.
+          chrome.tabs.getCurrent((tab) => {
+            chrome.windows.create({
+              focused: win.focused,
+              state: openas,
+              tabId: tab.id,
+            });
+          });
+        } else {
+          // If the current window only has 1 tab, reuse the window.
+          chrome.windows.update(win.id, {state: openas});
+        }
       });
       break;
   }
 
-  nassh.disableTabDiscarding();
+  disableTabDiscarding();
 
-  // Modifications if crosh is running as a web app.
-  if (Crosh.isWebApp()) {
-    lib.registerInit('terminal-private-storage', () => {
-      hterm.defaultStorage = new lib.Storage.TerminalPrivate();
-    });
-    lib.registerInit('messages', nassh.loadMessages);
-  }
+  await setupForWebApp();
 
-  lib.init().then(Crosh.init);
+  Crosh.init();
 });
 
 /**
@@ -55,38 +74,28 @@ window.addEventListener('DOMContentLoaded', (event) => {
  *
  * This class defines a command that can be run in an hterm.Terminal instance.
  * The Crosh command uses terminalPrivate extension API to create and use crosh
- * process on Chrome OS machine.
+ * process on ChromeOS machine.
  *
  * @param {{
-     commandName: string,
+ *   commandName: string,
+ *   terminal: !hterm.Terminal,
  *   args: !Array<string>,
  * }} argv The argument object passed in from the Terminal.
  * @constructor
  */
-function Crosh(argv) {
-  this.commandName = argv.commandName;
-  this.argv_ = argv;
-  this.io = null;
-  this.keyboard_ = null;
+function Crosh({commandName, terminal, args}) {
+  this.commandName = commandName;
+  this.terminal = terminal;
+  this.io = terminal.io;
+  this.args = args;
   this.id_ = null;
 }
 
 /**
  * The extension id of "crosh_builtin", the version of crosh that ships with
- * the Chromium OS system image.
+ * the ChromiumOS system image.
  */
 Crosh.croshBuiltinId = 'nkoccljplnhpfnfiajclkommnmllphnl';
-
-/**
- * Returns true if this is running as a web app in
- * chrome-untrusted://[crosh|terminal]/, or false if this is running as a nassh
- * app/extension.
- *
- * @return {boolean}
- */
-Crosh.isWebApp = function() {
-  return location.href.startsWith('chrome-untrusted://');
-};
 
 /**
  * Return a formatted message in the current locale.
@@ -108,57 +117,60 @@ Crosh.msg = function(name, args) {
  * @return {boolean}
  */
 Crosh.init = function() {
-  const params = new URLSearchParams(document.location.search);
+  const params = new URLSearchParams(globalThis.location.search);
   const profileId = params.get('profile');
-  const terminal = new hterm.Terminal({profileId});
+  const storage = getSyncStorage();
+  const terminal = new hterm.Terminal({profileId, storage});
   // Use legacy pasting when running as an extension to avoid prompt.
   // TODO(crbug.com/1063219) We need this to not prompt the user for clipboard
   // permission.
-  terminal.alwaysUseLegacyPasting = !Crosh.isWebApp();
+  terminal.alwaysUseLegacyPasting = !isCrOSSystemApp();
 
   // If we want to execute something other than the default crosh.
-  const commandName = params.get('command') || 'crosh';
-  window.document.title = commandName;
+  // Since Terminal has shipped and supports Crostini now, we don't need to
+  // support anything else, so hardcode crosh.
+  const commandName = 'crosh';
+  globalThis.document.title = commandName;
 
   terminal.decorate(lib.notNull(document.querySelector('#terminal')));
+  terminal.installKeyboard();
   const runCrosh = function() {
     terminal.keyboard.bindings.addBinding('Ctrl+Shift+P', function() {
-      nassh.openOptionsPage();
+      openOptionsPage();
       return hterm.Keyboard.KeyActions.CANCEL;
     });
 
-    terminal.onOpenOptionsPage = nassh.openOptionsPage;
+    terminal.onOpenOptionsPage = openOptionsPage;
     terminal.setCursorPosition(0, 0);
     terminal.setCursorVisible(true);
-    terminal.runCommandClass(Crosh, commandName, params.getAll('args[]'));
-
-    terminal.command.keyboard_ = terminal.keyboard;
+    const crosh = new Crosh({
+      commandName,
+      terminal,
+      args: params.getAll('args[]'),
+    });
+    crosh.run();
   };
   terminal.onTerminalReady = function() {
-    nassh.loadWebFonts(terminal.getDocument());
-    // TODO(crbug.com/1019034): chrome.terminalPrivate a11y was added in M82.
-    // We can migrate fully to it and remove chrome.accessibilityFeatures once
-    // M82 is stable.
-    if (chrome.terminalPrivate.onA11yStatusChanged &&
-        chrome.terminalPrivate.getA11yStatus) {
-      chrome.terminalPrivate.onA11yStatusChanged.addListener(
-          (enabled) => terminal.setAccessibilityEnabled(enabled));
-      chrome.terminalPrivate.getA11yStatus((enabled) => {
-        terminal.setAccessibilityEnabled(enabled);
-          runCrosh();
-        });
-    } else if (
-        chrome.accessibilityFeatures &&
-        chrome.accessibilityFeatures.spokenFeedback) {
-      chrome.accessibilityFeatures.spokenFeedback.onChange.addListener(
-          (details) => terminal.setAccessibilityEnabled(details.value));
-      chrome.accessibilityFeatures.spokenFeedback.get({}, function(details) {
-        terminal.setAccessibilityEnabled(details.value);
-        runCrosh();
-      });
-    } else {
+    loadWebFonts(terminal.getDocument());
+
+    // TODO(b/223076712): Avoid errors for nassh-crosh running on pre-M101.
+    // Can be removed when stable is M101+.
+    if (!chrome.terminalPrivate.getPrefs) {
       runCrosh();
+      return;
     }
+
+    const prefKey = 'settings.accessibility';
+    const prefChanged = (prefs) => {
+      if (prefs.hasOwnProperty(prefKey)) {
+        terminal.setAccessibilityEnabled(prefs[prefKey]);
+      }
+    };
+    chrome.terminalPrivate.onPrefChanged.addListener(prefChanged);
+    chrome.terminalPrivate.getPrefs([prefKey], (prefs) => {
+      prefChanged(prefs);
+      runCrosh();
+    });
   };
 
   terminal.contextMenu.setItems([
@@ -169,23 +181,20 @@ Crosh.init = function() {
     {name: Crosh.msg('NEW_WINDOW_MENU_LABEL'),
      action: function() {
        // Preserve the full URI in case it has args like for vmshell.
-       Crosh.openNewWindow_(document.location.href);
+       Crosh.openNewWindow_(globalThis.location.href);
      }},
     {name: Crosh.msg('FAQ_MENU_LABEL'),
      action: function() {
-       lib.f.openWindow('https://goo.gl/muppJj', '_blank');
+       lib.f.openWindow('https://hterm.org/x/ssh/faq', '_blank');
      }},
     {name: Crosh.msg('HTERM_OPTIONS_BUTTON_LABEL'),
-     action: function() { nassh.openOptionsPage(); }},
+     action: function() { openOptionsPage(); }},
     {name: Crosh.msg('SEND_FEEDBACK_LABEL'),
-     action: nassh.sendFeedback},
+     action: sendFeedback},
   ]);
 
   // Useful for console debugging.
-  window.term_ = terminal;
-  console.log(Crosh.msg(
-      'CONSOLE_CROSH_OPTIONS_NOTICE',
-      ['Ctrl+Shift+P', lib.f.getURL('/html/nassh_preferences_editor.html')]));
+  globalThis.term_ = terminal;
 
   return true;
 };
@@ -207,8 +216,8 @@ Crosh.openNewWindow_ = function(url) {
   return new Promise((resolve) => {
     chrome.windows.create({
       url: url,
-      width: window.innerWidth,
-      height: window.innerHeight,
+      width: globalThis.innerWidth,
+      height: globalThis.innerHeight,
       focused: true,
       type: 'popup',
     }, resolve);
@@ -222,9 +231,9 @@ Crosh.openNewWindow_ = function(url) {
  * @param {string} type Type of the event.
  *             'stdout': Process output detected.
  *             'exit': Process has exited.
- * @param {string} text Text that was detected on process output.
+ * @param {string|!ArrayBuffer} data Data that was detected on process output.
  */
-Crosh.prototype.onProcessOutput_ = function(id, type, text) {
+Crosh.prototype.onProcessOutput_ = function(id, type, data) {
   if (this.id_ === null || id !== this.id_) {
     return;
   }
@@ -233,27 +242,32 @@ Crosh.prototype.onProcessOutput_ = function(id, type, text) {
     this.exit(0);
     return;
   }
-  this.io.print(text);
+  if (data instanceof ArrayBuffer) {
+    this.io.writeUTF8(data);
+  } else {
+    // Older version of terminal private api gives strings.
+    //
+    // TODO(1260289): Remove this.
+    this.io.print(data);
+  }
 };
 
 /**
  * Start the crosh command.
- *
- * This is invoked by the terminal as a result of terminal.runCommandClass().
  */
 Crosh.prototype.run = function() {
-  this.io = this.argv_.io.push();
-
   // We're not currently a window, so show a message to the user with a link to
   // open as a new window.
-  if (hterm.windowType != 'popup' && !Crosh.isWebApp()) {
-    const params = new URLSearchParams(document.location.search);
+  if (hterm.windowType !== 'app' &&
+      hterm.windowType !== 'popup' &&
+      !isCrOSSystemApp()) {
+    const params = new URLSearchParams(globalThis.location.search);
     params.set('openas', 'window');
-    const url = new URL(document.location.toString());
+    const url = new URL(globalThis.location.toString());
     url.search = params.toString();
     this.io.println(Crosh.msg(
         'OPEN_AS_WINDOW_TIP',
-        [nassh.sgrText(nassh.osc8Link(url.href, '[crosh]'), {bold: true})]));
+        [sgrText(osc8Link(url.href, '[crosh]'), {bold: true})]));
     this.io.println('');
   }
 
@@ -278,7 +292,7 @@ Crosh.prototype.run = function() {
       return;
     }
 
-    window.onbeforeunload = this.onBeforeUnload_.bind(this);
+    globalThis.onbeforeunload = this.onBeforeUnload_.bind(this);
     this.id_ = id;
 
     // Setup initial window size.
@@ -287,7 +301,7 @@ Crosh.prototype.run = function() {
   };
 
   chrome.terminalPrivate.openTerminalProcess(
-      this.commandName, this.argv_.args, pidInit);
+      this.commandName, this.args, pidInit);
 };
 
 /**
@@ -354,13 +368,16 @@ Crosh.prototype.onTerminalResize_ = function(width, height) {
  */
 Crosh.prototype.exit = function(code) {
   this.close_();
-  window.onbeforeunload = null;
+  globalThis.onbeforeunload = null;
+
+  const onExit = () => {
+    if (this.terminal.getPrefs().get('close-on-exit')) {
+      globalThis.close();
+    }
+  };
 
   if (code == 0) {
-    this.io.pop();
-    if (this.argv_.onExit) {
-      this.argv_.onExit(code);
-    }
+    onExit();
     return;
   }
 
@@ -370,21 +387,18 @@ Crosh.prototype.exit = function(code) {
     const ch = string.toLowerCase();
     if (ch == 'r' || ch == ' ' || ch == '\x0d' /* enter */ ||
         ch == '\x12' /* ctrl-r */) {
-      document.location.reload();
+      globalThis.location.reload();
       return;
     }
 
     if (ch == 'c') {
-      document.location = '/html/nassh.html';
+      globalThis.location.replace('/html/nassh_connect_dialog.html');
       return;
     }
 
     if (ch == 'e' || ch == 'x' || ch == '\x1b' /* ESC */ ||
         ch == '\x17' /* C-w */) {
-      this.io.pop();
-      if (this.argv_.onExit) {
-        this.argv_.onExit(code);
-      }
+      onExit();
     }
   };
 };

@@ -1,4 +1,4 @@
-// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Copyright 2020 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -7,11 +7,14 @@
  *
  * @suppress {moduleLoad}
  */
-import {LitElement, css, html, unsafeCSS} from './lit_element.js';
+
+import {lib} from '../../libdot/index.js';
+import {hterm} from '../../hterm/index.js';
+
+import {LitElement, css, html, unsafeCSS} from './lit.js';
 import {DEFAULT_THEME, DEFAULT_ANSI_COLORS, DEFAULT_BACKGROUND_COLOR,
     DEFAULT_CURSOR_COLOR, DEFAULT_FOREGROUND_COLOR} from './terminal_common.js';
-import {stylesVars} from './terminal_settings_styles.js';
-import './terminal_settings_button.js';
+import './terminal_button.js';
 import './terminal_dialog.js';
 
 /** @typedef {!Object<string, *>} */
@@ -238,6 +241,7 @@ export class TerminalSettingsThemeElement extends LitElement {
 
     /** @private {!Theme} */
     this.theme_;
+    this.boundProfileChanged_ = this.profileChanged_.bind(this);
     this.boundPreferenceChanged_ = this.preferenceChanged_.bind(this);
   }
 
@@ -245,11 +249,9 @@ export class TerminalSettingsThemeElement extends LitElement {
   connectedCallback() {
     super.connectedCallback();
 
-    Object.values(THEMES).forEach((t) => {
-      t.init(window.preferenceManager);
-    });
-    this.preferenceChanged_(
-        window.preferenceManager.get('theme'), 'theme');
+    this.profileChanged_();
+    window.preferenceManager.onPrefixChange.addListener(
+        this.boundProfileChanged_);
     PREFS.forEach((p) => {
       window.preferenceManager.addObserver(
           p, this.boundPreferenceChanged_);
@@ -260,6 +262,8 @@ export class TerminalSettingsThemeElement extends LitElement {
   disconnectedCallback() {
     super.disconnectedCallback();
 
+    window.preferenceManager.onPrefixChange.removeListener(
+        this.boundProfileChanged_);
     PREFS.forEach((p) => {
       window.preferenceManager.removeObserver(
         p, this.boundPreferenceChanged_);
@@ -268,7 +272,7 @@ export class TerminalSettingsThemeElement extends LitElement {
 
   /** @override */
   static get styles() {
-    return [stylesVars, css`
+    return css`
       #themes {
         display: flex;
         flex-wrap: wrap;
@@ -284,7 +288,7 @@ export class TerminalSettingsThemeElement extends LitElement {
       }
 
       .theme-inner {
-        border: 1px solid #E5E5E5;
+        border: 1px solid var(--cros-separator-color);
         border-radius: 8px;
         cursor: pointer;
         height: 88px;
@@ -295,7 +299,7 @@ export class TerminalSettingsThemeElement extends LitElement {
       }
 
       .theme-inner:focus-visible {
-        box-shadow: 0 0 0 2px var(--focus-shadow-color);
+        box-shadow: 0 0 0 2px var(--cros-color-prominent);
       }
 
       .theme:nth-child(-n+4) > .theme-inner {
@@ -320,9 +324,9 @@ export class TerminalSettingsThemeElement extends LitElement {
       }
 
       .label {
-        background-color: #FFF;
+        background-color: var(--cros-bg-color);
         bottom: 0;
-        color: #202124;
+        color: var(--cros-color-primary);
         font-weight: 400;
         line-height: 40px;
         position: absolute;
@@ -331,18 +335,18 @@ export class TerminalSettingsThemeElement extends LitElement {
 
       .label p {
         margin: 0 10px;
-        overflow: hidden; 
+        overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
       }
 
       .theme[active-theme] .label {
-        background-color: var(--active-bg);
-        color: var(--google-blue-600);
+        background-color: var(--cros-highlight-color);
+        color: var(--cros-color-prominent);
       }
 
       .reset {
-        background-color: rgba(0, 0, 0, 0.6);
+        background-color: rgba(var(--cros-app-shield-color-rgb), 0.6);
         bottom: 0;
         color: #fff;
         display: none;
@@ -370,20 +374,23 @@ export class TerminalSettingsThemeElement extends LitElement {
       .theme[active-theme][reset-theme] .reset {
         display: block;
       }
-    `];
+    `;
   }
 
   /** @override */
   render() {
     const msg = hterm.messageManager.get.bind(hterm.messageManager);
-    const span = (color, text) =>
-        html`<span style="color:${color};font-weight:bold">${text}</span>`;
+    const span = (color, text) => {
+      return html`<span style="color:${color};font-weight:bold">${text}</span>`;
+    };
     return html`
         <div id="themes">${Object.values(THEMES).map((t) => html`
           <div id="${t.id}" class="theme"
               ?active-theme="${this.theme_.id === t.id}"
               ?reset-theme="${this.theme_.hasVariations()}">
             <div class="theme-inner" tabindex="0"
+                aria-label="${
+                    msg('TERMINAL_TITLE_THEME')} ${msg(t.translationKey)}"
                 @click="${this.onClicked_}"
                 @keydown="${this.onKeydown_}">
               <div class="preview" aria-hidden="true"
@@ -449,6 +456,15 @@ ${span(t.ansi[10], 'joel@penguin')}:${span(t.ansi[12], '~')
         event.preventDefault();
         break;
     }
+  }
+
+  /** @private */
+  profileChanged_() {
+    Object.values(THEMES).forEach((t) => {
+      t.init(window.preferenceManager);
+    });
+    this.preferenceChanged_(
+        window.preferenceManager.get('theme'), 'theme');
   }
 
   /**

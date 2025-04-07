@@ -1,23 +1,32 @@
-// Copyright 2018 The Chromium OS Authors. All rights reserved.
+// Copyright 2018 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
- * nassh.External provides a remote API for external apps/extensions.
+ * @fileoverview A remote API for external apps/extensions.
  */
-nassh.External = {};
+
+import {lib} from '../../libdot/index.js';
+
+import {hterm} from '../../hterm/index.js';
+
+import {overwriteFile} from './lib_fs.js';
+import {getSyncStorage} from './nassh.js';
+import {exportPreferences, importPreferences} from './nassh_background.js';
+import {CommandInstance} from './nassh_command_instance.js';
+import {getDomFileSystem} from './nassh_fs.js';
+import {Client as sftpClient} from './nassh_sftp_client.js';
+import {SftpFsp} from './nassh_sftp_fsp.js';
 
 /**
  * Commands available.
  */
-nassh.External.COMMANDS = new Map();
+const COMMANDS = new Map();
 
 /**
  * Our own extension ids.
  */
-nassh.External.SelfExtIds = new Set([
+const selfExtIds = new Set([
   'pnhechapfaindjhompbnflcldabbghjo',  // Secure Shell App (stable).
   'okddffdblfhhnmhodogpojmfkjmhinfp',  // Secure Shell App (dev).
   'iodihamcpbpeioajjeobimgagajmlibd',  // Secure Shell Extension (stable).
@@ -25,7 +34,7 @@ nassh.External.SelfExtIds = new Set([
   'nkoccljplnhpfnfiajclkommnmllphnl',  // Crosh.
 ]);
 
-nassh.External.COMMANDS.set('hello',
+COMMANDS.set('hello',
 /**
  * Probe the extension.
  *
@@ -47,16 +56,16 @@ function(request, sender, sendResponse) {
  *
  * @const
  */
-nassh.External.ROOT_DIR = '/external';
+const ROOT_DIR = '/external';
 
 /**
  * Unique identifier for each session.
  *
  * @private
  */
-nassh.External.sessionCounter_ = 0;
+let sessionCounter_ = 0;
 
-nassh.External.COMMANDS.set('mount',
+COMMANDS.set('mount',
 /**
  * Performs SFTP mount.
  *
@@ -67,48 +76,51 @@ nassh.External.COMMANDS.set('mount',
  * @param {function(!Object=)} sendResponse called to send response.
  */
 function(request, sender, sendResponse) {
-  const sessionId = nassh.External.sessionCounter_++;
-  const knownHosts = `${nassh.External.ROOT_DIR}/${sessionId}.known_hosts`;
-  const identityFile = `${nassh.External.ROOT_DIR}/${sessionId}.identity_file`;
+  const sessionId = sessionCounter_++;
+  const knownHosts = `${ROOT_DIR}/${sessionId}.known_hosts`;
+  const identityFile = `${ROOT_DIR}/${sessionId}.identity_file`;
   /**
    * @param {string} filename The filename to write to.
    * @param {string} content The data to write out.
    * @return {!Promise<void>} A promise completing when the write finishes.
    */
   const writeFile = (filename, content) => {
-    return lib.fs.overwriteFile(
-        nassh.External.fileSystem_.root, filename, content);
+    // TODO(vapier): Move to indexeddb-fs once SFTP works w/WASM.
+    return overwriteFile(this.fileSystem_.root, filename, content);
   };
   Promise.all([
       writeFile(knownHosts, request.knownHosts),
       writeFile(identityFile, request.identityFile),
-  ]).then(() => {
-    const args = {
-      argv: {
-        terminalIO: nassh.External.io_,
-        isSftp: true,
-        mountOptions: {
-          fileSystemId: request.fileSystemId,
-          displayName: request.displayName,
-          writable: true,
-        },
-      },
-      connectOptions: {
-        username: request.username,
-        hostname: request.hostname,
-        port: request.port,
-        argstr: `-i${identityFile} -oUserKnownHostsFile=${knownHosts}`,
+  ]).then(async () => {
+    const argv = {
+      io: this.io_,
+      syncStorage: getSyncStorage(),
+      isSftp: true,
+      isMount: true,
+      fsp: lib.notNull(this.fsp_),
+      mountOptions: {
+        fileSystemId: request.fileSystemId,
+        displayName: request.displayName,
+        writable: true,
       },
     };
-    const success = nassh.sftp.fsp.createSftpInstance(args);
-    sendResponse({error: !success, message: 'createSftpInstance'});
+    const connectOptions = {
+      username: request.username,
+      hostname: request.hostname,
+      port: request.port,
+      argstr: `-i${identityFile} -oUserKnownHostsFile=${knownHosts}`,
+    };
+    const instance = new CommandInstance(argv);
+    await instance.connectTo(connectOptions);
+    // TODO(vapier): Plumb back up success/failure.
+    sendResponse({error: false, message: 'createSftpInstance'});
   }).catch((e) => {
     console.error(e);
     sendResponse({error: true, message: e.message, stack: e.stack});
   });
 });
 
-nassh.External.COMMANDS.set('unmount',
+COMMANDS.set('unmount',
 /**
  * Unmount an existing SFTP mount.
  *
@@ -120,7 +132,7 @@ function(request, sender, sendResponse) {
   const {fileSystemId} = request;
   // Always call the unmount API.  It will handle unknown mounts for us, and
   // will clean up FSP state that Chrome knows about but we don't.
-  nassh.sftp.fsp.onUnmountRequested(
+  this.fsp_.onUnmountRequested(
       {fileSystemId},
       () => sendResponse({error: false, message: `unmounted ${fileSystemId}`}),
       (message) => sendResponse({error: true, message: message}));
@@ -129,9 +141,9 @@ function(request, sender, sendResponse) {
 /**
  * Container for holding mount information.
  */
-nassh.External.MountInfo = class {
+export class MountInfo {
   /**
-   * @param {!nassh.sftp.Client=} client Where to get info from.
+   * @param {!sftpClient=} client Where to get info from.
    */
   constructor(client = undefined) {
     /** @type {string} */
@@ -163,7 +175,7 @@ nassh.External.MountInfo = class {
   /**
    * Extract details from a mount.
    *
-   * @param {!nassh.sftp.Client} client The mount client to read.
+   * @param {!sftpClient} client The mount client to read.
    */
   fromClient(client) {
     this.basePath = client.basePath_;
@@ -182,8 +194,8 @@ nassh.External.MountInfo = class {
   /**
    * Update configurable mount settings.
    *
-   * @param {!nassh.External.MountInfo} info The settings to update from.
-   * @param {!nassh.sftp.Client} client The mount client to update.
+   * @param {!MountInfo} info The settings to update from.
+   * @param {!sftpClient} client The mount client to update.
    */
   static toClient(info, client) {
     if (info.basePath !== undefined) {
@@ -211,9 +223,9 @@ nassh.External.MountInfo = class {
       client.writeChunkSize = info.writeChunkSize;
     }
   }
-};
+}
 
-nassh.External.COMMANDS.set('getMountInfo',
+COMMANDS.set('getMountInfo',
 /**
  * Get information about an existing mount.
  *
@@ -222,14 +234,14 @@ nassh.External.COMMANDS.set('getMountInfo',
  * @param {function(!Object=)} sendResponse called to send response.
  */
 function(request, sender, sendResponse) {
-  if (!sender.internal && !nassh.External.SelfExtIds.has(sender.id)) {
+  if (!sender.internal && !selfExtIds.has(sender.id)) {
     sendResponse(
         {error: true, message: 'getMountInfo: External access not allowed'});
     return;
   }
 
   const {fileSystemId} = request;
-  const sftpInstance = nassh.sftp.fsp.sftpInstances[fileSystemId];
+  const sftpInstance = this.fsp_.getMount(fileSystemId);
   if (sftpInstance === undefined) {
     sendResponse({error: true, message: `mount ${fileSystemId} not found`});
     return;
@@ -238,34 +250,34 @@ function(request, sender, sendResponse) {
   sendResponse({
     error: false,
     message: `info for ${fileSystemId} found`,
-    info: new nassh.External.MountInfo(sftpInstance.sftpClient),
+    info: new MountInfo(sftpInstance.sftpClient),
   });
 });
 
-nassh.External.COMMANDS.set('setMountInfo',
+COMMANDS.set('setMountInfo',
 /**
  * Set information in an existing mount.
  *
- * @param {{fileSystemId:string, info:!nassh.External.MountInfo}} request
- *     Request to find and update the mount.
+ * @param {{fileSystemId:string, info:!MountInfo}} request Request to find and
+ *     update the mount.
  * @param {!MessageSender} sender chrome.runtime.MessageSender
  * @param {function(!Object=)} sendResponse called to send response.
  */
 function(request, sender, sendResponse) {
-  if (!sender.internal && !nassh.External.SelfExtIds.has(sender.id)) {
+  if (!sender.internal && !selfExtIds.has(sender.id)) {
     sendResponse(
         {error: true, message: 'setMountInfo: External access not allowed'});
     return;
   }
 
   const {fileSystemId, info} = request;
-  const sftpInstance = nassh.sftp.fsp.sftpInstances[fileSystemId];
+  const sftpInstance = this.fsp_.getMount(fileSystemId);
   if (sftpInstance === undefined) {
     sendResponse({error: true, message: `mount ${fileSystemId} not found`});
     return;
   }
 
-  nassh.External.MountInfo.toClient(info, sftpInstance.sftpClient);
+  MountInfo.toClient(info, sftpInstance.sftpClient);
   sendResponse({error: false, message: `mount ${fileSystemId} updated`});
 });
 
@@ -276,43 +288,26 @@ function(request, sender, sendResponse) {
  *     height: (number|undefined),
  * }}
  */
-nassh.External.NewWindowSettings;
+export let NewWindowSettings;
 
 /**
  * Opens a new window.
  *
  * @param {!Object} response The response to send back to the caller.
- * @param {!nassh.External.NewWindowSettings} request Customize the new window
- *     behavior.
+ * @param {!NewWindowSettings} request Customize the new window behavior.
  * @param {!MessageSender} sender chrome.runtime.MessageSender.
  * @param {function(!Object=)} sendResponse called to send response.
  */
-nassh.External.newWindow_ = function(
-    response, request, sender, sendResponse) {
-  // Set up some default values.
-  request = /** @type {!nassh.External.NewWindowSettings} */ (Object.assign({
-    width: 735,
-    height: 440,
-  }, request));
-
-  const checkNumber = (field) => {
-    const number = request[field];
-    if (typeof number == 'number') {
-      return number;
-    } else {
-      sendResponse(
-          {error: true, message: `${field}: invalid number: ${number}`});
-      return false;
-    }
-  };
-
-  const width = checkNumber('width');
-  if (width === false) {
+function newWindow_(response, request, sender, sendResponse) {
+  const width = request.width ?? 735;
+  if (typeof width !== 'number') {
+    sendResponse({error: true, message: `width: invalid number: ${width}`});
     return;
   }
 
-  const height = checkNumber('height');
-  if (height === false) {
+  const height = request.height ?? 440;
+  if (typeof height !== 'number') {
+    sendResponse({error: true, message: `height: invalid number: ${height}`});
     return;
   }
 
@@ -320,14 +315,13 @@ nassh.External.newWindow_ = function(
                    'chrome=no,close=yes,resize=yes,scrollbars=yes,' +
                    `minimizable=yes,width=${width},height=${height}`);
   sendResponse(response);
-};
+}
 
-nassh.External.COMMANDS.set('crosh',
+COMMANDS.set('crosh',
 /**
  * Opens a new crosh window.
  *
- * @param {!nassh.External.NewWindowSettings} request Customize the new window
- *     behavior.
+ * @param {!NewWindowSettings} request Customize the new window behavior.
  * @param {!MessageSender} sender chrome.runtime.MessageSender.
  * @param {function(!Object=)} sendResponse called to send response.
  */
@@ -336,21 +330,20 @@ function(request, sender, sendResponse) {
     delete request.url;
   }
 
-  request = /** @type {!nassh.External.NewWindowSettings} */ (Object.assign({
+  request = /** @type {!NewWindowSettings} */ (Object.assign({
     url: lib.f.getURL('/html/crosh.html'),
   }, request));
 
-  nassh.External.newWindow_(
+  newWindow_(
       {error: false, message: 'openCrosh'},
       request, sender, sendResponse);
 });
 
-nassh.External.COMMANDS.set('nassh',
+COMMANDS.set('nassh',
 /**
  * Opens a new nassh window.
  *
- * @param {!nassh.External.NewWindowSettings} request Customize the new window
- *     behavior.
+ * @param {!NewWindowSettings} request Customize the new window behavior.
  * @param {!MessageSender} sender chrome.runtime.MessageSender.
  * @param {function(!Object=)} sendResponse called to send response.
  */
@@ -359,16 +352,16 @@ function(request, sender, sendResponse) {
     delete request.url;
   }
 
-  request = /** @type {!nassh.External.NewWindowSettings} */ (Object.assign({
-    url: lib.f.getURL('/html/nassh.html'),
+  request = /** @type {!NewWindowSettings} */ (Object.assign({
+    url: lib.f.getURL('/html/nassh_connect_dialog.html'),
   }, request));
 
-  nassh.External.newWindow_(
+  newWindow_(
       {error: false, message: 'openNassh'},
       request, sender, sendResponse);
 });
 
-nassh.External.COMMANDS.set('prefsImport',
+COMMANDS.set('prefsImport',
 /**
  * Import new preferences.
  *
@@ -376,8 +369,8 @@ nassh.External.COMMANDS.set('prefsImport',
  * @param {!MessageSender} sender chrome.runtime.MessageSender
  * @param {function(!Object=)} sendResponse called to send response.
  */
-function(request, sender, sendResponse) {
-  if (!sender.internal && !nassh.External.SelfExtIds.has(sender.id)) {
+async function(request, sender, sendResponse) {
+  if (!sender.internal && !selfExtIds.has(sender.id)) {
     sendResponse(
         {error: true, message: 'prefsImport: External access not allowed'});
     return;
@@ -391,12 +384,11 @@ function(request, sender, sendResponse) {
     lib.assert(typeof request.prefs == 'object');
     prefs = request.prefs;
   }
-  nassh.importPreferences(prefs, () => {
-    sendResponse({error: false, message: 'prefsImport'});
-  });
+  await importPreferences(prefs);
+  sendResponse({error: false, message: 'prefsImport'});
 });
 
-nassh.External.COMMANDS.set('prefsExport',
+COMMANDS.set('prefsExport',
 /**
  * Export existing preferences.
  *
@@ -404,22 +396,21 @@ nassh.External.COMMANDS.set('prefsExport',
  * @param {!MessageSender} sender chrome.runtime.MessageSender
  * @param {function(!Object=)} sendResponse called to send response.
  */
-function(request, sender, sendResponse) {
-  if (!sender.internal && !nassh.External.SelfExtIds.has(sender.id)) {
+async function(request, sender, sendResponse) {
+  if (!sender.internal && !selfExtIds.has(sender.id)) {
     sendResponse(
         {error: true, message: 'prefsExport: External access not allowed'});
     return;
   }
 
-  nassh.exportPreferences((prefs) => {
-    if (request.asJson) {
-      prefs = JSON.stringify(prefs);
-    }
-    sendResponse({error: false, message: 'prefsExport', prefs: prefs});
-  });
+  let prefs = await exportPreferences();
+  if (request.asJson) {
+    prefs = JSON.stringify(prefs);
+  }
+  sendResponse({error: false, message: 'prefsExport', prefs: prefs});
 });
 
-nassh.External.COMMANDS.set('openProtoReg',
+COMMANDS.set('openProtoReg',
 /**
  * Show the protocol registration dialog.
  *
@@ -433,32 +424,25 @@ function(request, sender, sendResponse) {
   sendResponse({error: false, message: 'openProtoReg'});
 });
 
-/**
- * Whether we've initialized enough for message handlers.
- *
- * @private
- */
-let messageHandlersReady = false;
-
 /** @typedef {{command:string}} */
-nassh.External.OnMessageRequest;
+const OnMessageRequest = undefined;
 
 /**
  * Common message dispatcher.
  *
  * @param {boolean} internal Whether the sender is this own extension.
- * @param {!nassh.External.OnMessageRequest} request
+ * @param {!OnMessageRequest} request
  * @param {!MessageSender} sender chrome.runtime.MessageSender.
  * @param {function(!Object=)} sendResponse called to send response.
  * @return {boolean} Whether sendResponse will be called asynchronously.
+ * @this {ExternalApi}
  * @private
  */
-nassh.External.dispatchMessage_ = (internal, request, sender, sendResponse) => {
+function dispatchMessage_(internal, request, sender, sendResponse) {
   // If we aren't ready yet, reschedule the call.
-  if (!messageHandlersReady) {
-    window.setTimeout(
-        nassh.External.dispatchMessage_.bind(
-            this, internal, request, sender, sendResponse),
+  if (!this.handlersReady_) {
+    setTimeout(
+        dispatchMessage_.bind(this, internal, request, sender, sendResponse),
         100);
     return true;
   }
@@ -470,16 +454,16 @@ nassh.External.dispatchMessage_ = (internal, request, sender, sendResponse) => {
   if (typeof request != 'object') {
     sendResponse({error: true, message: `invalid request: ${request}`});
     return false;
-  } else if (!nassh.External.COMMANDS.has(request.command)) {
+  } else if (!COMMANDS.has(request.command)) {
     sendResponse(
         {error: true, message: `unsupported command '${request.command}'`});
     return false;
   }
   const senderInfo = `[id:${sender.id} internal:${sender.internal} ` +
                      `url:${sender.url} origin:${sender.origin}]`;
-  console.log(`API: ${request.command} from ${senderInfo}`);
+  console.log(`API: message '${request.command}' from ${senderInfo}`);
   try {
-    nassh.External.COMMANDS.get(request.command).call(
+    COMMANDS.get(request.command).call(
         this, request, sender, sendResponse);
 
     // Return true to allow async sendResponse.
@@ -489,11 +473,11 @@ nassh.External.dispatchMessage_ = (internal, request, sender, sendResponse) => {
     sendResponse({error: true, message: e.message, stack: e.stack});
     return false;
   }
-};
+}
 
 /**
  * Invoked when external app/extension calls chrome.runtime.sendMessage.
- * https://developer.chrome.com/apps/runtime#event-onMessageExternal.
+ * https://developer.chrome.com/extensions/runtime#event-onMessageExternal.
  *
  * @param {*} request
  * @param {!MessageSender} sender chrome.runtime.MessageSender.
@@ -501,15 +485,15 @@ nassh.External.dispatchMessage_ = (internal, request, sender, sendResponse) => {
  * @return {boolean} Whether sendResponse will be called asynchronously.
  * @private
  */
-nassh.External.onMessageExternal_ = (request, sender, sendResponse) => {
-  return nassh.External.dispatchMessage_.call(
-      this, false, /** @type {!nassh.External.OnMessageRequest} */ (request),
+function onMessageExternal_(request, sender, sendResponse) {
+  return dispatchMessage_.call(
+      this, false, /** @type {!OnMessageRequest} */ (request),
       sender, /** @type {function(!Object=)} */ (sendResponse));
-};
+}
 
 /**
  * Invoked when internal code calls chrome.runtime.sendMessage.
- * https://developer.chrome.com/apps/runtime#event-onMessage.
+ * https://developer.chrome.com/extensions/runtime#event-onMessage.
  *
  * @param {*} request
  * @param {!MessageSender} sender chrome.runtime.MessageSender.
@@ -517,47 +501,323 @@ nassh.External.onMessageExternal_ = (request, sender, sendResponse) => {
  * @return {boolean} Whether sendResponse will be called asynchronously.
  * @private
  */
-nassh.External.onMessage_ = (request, sender, sendResponse) => {
-  return nassh.External.dispatchMessage_.call(
-      this, true, /** @type {!nassh.External.OnMessageRequest} */ (request),
+function onMessage_(request, sender, sendResponse) {
+  return dispatchMessage_.call(
+      this, true, /** @type {!OnMessageRequest} */ (request),
       sender, /** @type {function(!Object=)} */ (sendResponse));
-};
+}
 
-// Initialize nassh.External.
-lib.registerInit('external api', () => {
-  // Create hterm.Terminal.IO required for SFTP using a mock hterm.Terminal.
-  // External API calls will not require user IO to enter password, etc.
-  /** @private */
-  nassh.External.io_ = new hterm.Terminal.IO(/** @type {!hterm.Terminal} */ ({
+/**
+ * Commands available.
+ */
+const CONNECTIONS = new Map();
+
+CONNECTIONS.set('hello',
+/**
+ * Probe the extension.
+ *
+ * @param {!Port} port The new communication channel.
+ */
+function(port) {
+  const {sender} = port;
+  const responseBase = {error: false, internal: sender.internal, id: sender.id};
+
+  // Post a message.  On failure, just disconnect.
+  const post = (msg) => {
+    try {
+      port.postMessage(msg);
+    } catch (e) {
+      console.log(`API: hello: postMessage failed: ${e}`);
+      port.disconnect();
+    }
+  };
+
+  // Process each incoming message.
+  port.onMessage.addListener((msg) => {
+    switch (msg) {
+      case 'hello':
+        post({...responseBase, message: 'hello indeed'});
+        break;
+      case 'hi':
+        post({...responseBase, message: 'おはよう'});
+        break;
+      case 'bye':
+        post({...responseBase, message: 'tschüß!'});
+        port.disconnect();
+        break;
+      default:
+        post({...responseBase, error: true,
+              message: `sorry, i do not understand "${msg}"`});
+        port.disconnect();
+        break;
+    }
+  });
+});
+
+CONNECTIONS.set('mount',
+/**
+ * Performs interactive mount.
+ *
+ * @param {!Port} port The new communication channel.
+ */
+function(port) {
+  // Post a message.  On failure, just disconnect.
+  const post = (msg) => {
+    try {
+      port.postMessage(msg);
+    } catch (e) {
+      console.log(`API: mount: postMessage failed: ${e}`);
+      port.disconnect();
+    }
+  };
+
+  // Not sure we want to open this up to anyone else (yet?).
+  const {sender} = port;
+  if (!sender.internal && !selfExtIds.has(sender.id)) {
+    post({error: true, message: 'mount: External access not allowed'});
+    port.disconnect();
+    return;
+  }
+
+  // The CommandInstance pokes the terminal a little more than it should.
+  // Until we clean that up, set up a stub object.
+  const stubTerminal = /** @type {!hterm.Terminal} */ ({
+    interpret: (message) => {
+      // SSH wants to send something to the user (terminal).
+      post({error: false, command: 'write', message});
+    },
+    clearHome: () => {},
     setProfile: () => {},
     screenSize: {width: 0, height: 0},
-    showOverlay: () => {},
-  }));
+    showOverlay: (message, timeout) => {
+      post({error: false, command: 'overlay', message, timeout});
+    },
+  });
+  const pipeIo = new hterm.Terminal.IO(stubTerminal);
+  stubTerminal.io = pipeIo;
 
-  // Get handle on FileSystem, cleanup files, and register listener.
-  return nassh.getFileSystem().then((fileSystem) => {
-    /** @private */
-    nassh.External.fileSystem_ = fileSystem;
-    return new Promise((deleteDone) => {
-      // Remove existing contents of '/external/' before registering listener.
-      fileSystem.root.getDirectory(
-          nassh.External.ROOT_DIR,
-          {},
-          (f) => { f.removeRecursively(deleteDone, deleteDone); },
-          deleteDone);
-    }).then(() => {
-      // We can start processing messages now.
-      messageHandlersReady = true;
-    });
+  let instance;
+  let inputResolve;
+
+  // Process each incoming message.
+  port.onMessage.addListener((msg) => {
+    const {command} = msg;
+    switch (command) {
+      case 'connect': {
+        // UI wants us to start a connection.
+        const {argv, connectOptions} = msg;
+        argv.io = pipeIo;
+        argv.fsp = this.fsp_;
+        argv.syncStorage = getSyncStorage();
+        argv.onExit = (status) => {
+          post({error: false, command: 'exit', status});
+          port.disconnect();
+        };
+        argv.sftpStartupCallback = (success, message) => {
+          post({error: !success, command: 'done', message});
+          port.disconnect();
+        };
+        instance = new CommandInstance(argv);
+        instance.secureInput = (message, buf_len, echo) => {
+          post({error: false, command: 'input', message, echo, buf_len});
+          return new Promise((resolve) => {
+            inputResolve = resolve;
+          });
+        };
+        instance.connectTo(connectOptions).catch((e) => {
+          console.error(e);
+          post({error: true, message: e.message, stack: e.stack});
+        });
+        break;
+      }
+
+      case 'write': {
+        // UI (probably the user) wants to send something to ssh.
+        if (instance === undefined) {
+          post({error: true, message: 'not connected'});
+          port.disconnect();
+          return;
+        }
+        pipeIo.sendString(msg.data);
+        break;
+      }
+
+      case 'input': {
+        inputResolve(msg.data);
+        inputResolve = null;
+        break;
+      }
+
+      default:
+        post({error: true, message: `unknown command '${command}'`});
+        port.disconnect();
+        break;
+    }
   });
 });
 
 /**
- * Register listeners to receive messages.
+ * Common connect dispatcher.
+ *
+ * @param {boolean} internal Whether the sender is this own extension.
+ * @param {!Port} port The new communication channel.
+ * @return {?boolean} Whether we were able to initiate the connection.
+ * @this {ExternalApi}
+ * @private
  */
-nassh.External.addListeners = function() {
-  chrome.runtime.onMessageExternal.addListener(
-      nassh.External.onMessageExternal_.bind(this));
-  chrome.runtime.onMessage.addListener(
-      nassh.External.onMessage_.bind(this));
-};
+function dispatchConnect_(internal, port) {
+  // If we aren't ready yet, reschedule the call.
+  if (!this.handlersReady_) {
+    setTimeout(dispatchConnect_.bind(this, internal, port), 100);
+    return null;
+  }
+
+  const {name, sender} = port;
+
+  // Pass the internal setting down so the handler can easily detect.
+  sender.internal = internal;
+
+  // If the requested endpoint doesn't exist, abort.
+  if (!CONNECTIONS.has(name)) {
+    try {
+      port.postMessage({
+        error: true,
+        message: `unsupported connection '${name}'`,
+      });
+    } catch (e) {
+      console.log('API: ignoring error during early disconnect', e);
+    }
+    port.disconnect();
+    return false;
+  }
+
+  const senderInfo = `[id:${sender.id} internal:${sender.internal} ` +
+                     `url:${sender.url} origin:${sender.origin}]`;
+  console.log(`API: connect '${name}' from ${senderInfo}`);
+
+  port.onDisconnect.addListener(() => {
+    const err = lib.f.lastError();
+    if (err) {
+      console.warn(
+          `API: disconnect '${name}' from ${senderInfo} failed: ${err}`);
+    } else {
+      console.log(`API: disconnect '${name}' from ${senderInfo}`);
+    }
+  });
+
+  // Execute specified connection.
+  try {
+    CONNECTIONS.get(name).call(this, port);
+
+    // Return true to allow async sendResponse.
+    return true;
+  } catch (e) {
+    console.error(e);
+    try {
+      port.postMessage({error: true, message: e.message, stack: e.stack});
+    } catch (e) {
+      console.log('API: ignoring error during late disconnect', e);
+    }
+    port.disconnect();
+    return false;
+  }
+}
+
+/**
+ * Invoked when external app/extension calls chrome.runtime.connect.
+ * https://developer.chrome.com/extensions/runtime#event-onConnectExternal.
+ *
+ * @param {!Port} port The new communication channel.
+ * @private
+ */
+function onConnectExternal_(port) {
+  dispatchConnect_.call(this, false, port);
+}
+
+/**
+ * Invoked when internal code calls chrome.runtime.connect.
+ * https://developer.chrome.com/extensions/runtime#event-onConnect.
+ *
+ * @param {!Port} port The new communication channel.
+ * @private
+ */
+function onConnect_(port) {
+  dispatchConnect_.call(this, true, port);
+}
+
+/**
+ * Class for managing our API.
+ */
+export class ExternalApi {
+  constructor() {
+    /**
+     * Mock to satisfy SFTP APIs.  This is a hack that should get fixed someday.
+     *
+     * External API calls will not require user IO to enter password, etc.
+     */
+     this.io_ = new hterm.Terminal.IO(/** @type {!hterm.Terminal} */ ({
+       setProfile: () => {},
+       screenSize: {width: 0, height: 0},
+       showOverlay: () => {},
+     }));
+
+    /**
+     * Whether we've initialized enough to process requests.
+     */
+    this.handlersReady_ = false;
+
+    /**
+     * SftpFsp instance.
+     *
+     * @type {?SftpFsp}
+     */
+    this.fsp_ = null;
+
+    /**
+     * Filesystem handle for accessing /.ssh files.
+     *
+     * @type {?FileSystem}
+     */
+    this.fileSystem_ = null;
+  }
+
+  /**
+   * Initialize runtime state that requires callbacks.
+   *
+   * @param {!SftpFsp} fsp
+   * @return {!Promise<void>} When init has finished.
+   */
+  async init(fsp) {
+    this.fsp_ = fsp;
+
+    // Get handle on FileSystem & cleanup files.
+    try {
+      this.fileSystem_ = await getDomFileSystem() ?? null;
+      if (this.fileSystem_) {
+        await new Promise((deleteDone) => {
+          // Remove existing contents of '/external/' before registering.
+          this.fileSystem_.root.getDirectory(
+              ROOT_DIR,
+              {},
+              (f) => { f.removeRecursively(deleteDone, deleteDone); },
+              deleteDone);
+        });
+      }
+    } catch (e) {
+      console.warn(`Setting up DOM fs failed`, e);
+    }
+
+    // We can start processing messages now.
+    this.handlersReady_ = true;
+  }
+
+  /**
+   * Register listeners to receive messages.
+   */
+  addListeners() {
+    chrome.runtime.onConnectExternal.addListener(onConnectExternal_.bind(this));
+    chrome.runtime.onConnect.addListener(onConnect_.bind(this));
+    chrome.runtime.onMessageExternal.addListener(onMessageExternal_.bind(this));
+    chrome.runtime.onMessage.addListener(onMessage_.bind(this));
+  }
+}

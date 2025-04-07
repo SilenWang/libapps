@@ -1,5 +1,10 @@
 # libdot
 
+*** note
+**Warning: This document is old & has moved.  Please update any links:**<br>
+https://chromium.googlesource.com/apps/libapps/+/HEAD/libdot/
+***
+
 This is a small set of custom JS utility libraries initially developed as part
 of hterm, now available as shared code.  It provides a base layer for web
 applications.  The code is intended to work in any modern browser, in either a
@@ -18,10 +23,10 @@ The [chromium-hterm mailing list] can be used to contact other users and
 developers for questions.
 
 Our existing set of bugs/feature requests can be found at
-<https://goo.gl/VkasRC>.
+<https://hterm.org/x/bugs>.
 
-To file an actual report, you can use <https://goo.gl/vb94JY>.  This will route
-to the right people.
+To file an actual report, you can use <https://hterm.org/x/newbug>.
+This will route to the right people.
 
 # Mirrors & Packaging
 
@@ -32,6 +37,6 @@ to the right people.
 
 # Documentation
 
-* [ChangeLog](./doc/ChangeLog.md) -- List of interesting changes in each release
+* [ChangeLog](./docs/ChangeLog.md) -- List of interesting changes in each release
 
 [chromium-hterm mailing list]: https://groups.google.com/a/chromium.org/forum/?fromgroups#!forum/chromium-hterm

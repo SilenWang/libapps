@@ -1,8 +1,6 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
 
 /**
  * @fileoverview VT test suite.
@@ -12,31 +10,11 @@
  * the terminal to verify that everyone did the right thing.
  */
 
-/**
- * Create a MouseEvent/WheelEvent that the VT layer expects.
- *
- * The Terminal layer adds some extra fields to it.  We can't create an object
- * in the same way as the runtime doesn't allow it (for no real good reason).
- * i.e. these methods fail:
- * (1) MouseEvent.apply(this, [...]) -> DOM object constructor cannot be called
- * (2) https://developers.google.com/web/updates/2015/04/DOM-attributes-now-on-the-prototype-chain
- *     m = new MouseEvent(...); Object.assign(this, m); -> attrs omitted
- *
- * @param {string} type The name of the new DOM event type (e.g. 'mouseup').
- * @param {!Object=} options Fields to set in the new event.
- * @return {!MouseEvent|!WheelEvent} The new fully initialized event.
- */
-const MockTerminalMouseEvent = function(type, options = {}) {
-  let ret;
-  if (type == 'wheel') {
-    ret = new WheelEvent(type, options);
-  } else {
-    ret = new MouseEvent(type, options);
-  }
-  ret.terminalRow = options.terminalRow || 0;
-  ret.terminalColumn = options.terminalColumn || 0;
-  return ret;
-};
+import {lib} from '../../libdot/index.js';
+
+import {hterm} from '../index.js';
+import {MockNotification} from './hterm_mock_notification.js';
+import {MockTerminalMouseEvent} from './hterm_mock_terminal_mouseevent.js';
 
 describe('hterm_vt_tests.js', () => {
 
@@ -52,7 +30,7 @@ before(function() {
  * Called before each test case in this suite.
  */
 beforeEach(function(done) {
-  this.document = window.document;
+  this.document = globalThis.document;
 
   const div = this.document.createElement('div');
   div.style.position = 'absolute';
@@ -62,14 +40,14 @@ beforeEach(function(done) {
 
   this.div = div;
 
-  this.terminal = new hterm.Terminal();
+  this.terminal = new hterm.Terminal({storage: new lib.Storage.Memory()});
 
   this.terminal.decorate(div);
-  this.terminal.setWidth(this.visibleColumnCount);
-  this.terminal.setHeight(this.visibleRowCount);
   this.terminal.onTerminalReady = () => {
     this.terminal.setCursorPosition(0, 0);
     this.terminal.setCursorVisible(true);
+    this.terminal.setWidth(this.visibleColumnCount);
+    this.terminal.setHeight(this.visibleRowCount);
     done();
   };
 
@@ -89,10 +67,10 @@ afterEach(function() {
 });
 
 /**
- * Basic sanity test to make sure that when we insert plain text it appears
+ * Basic smoke test to make sure that when we insert plain text it appears
  * on the screen and scrolls into the scrollback buffer correctly.
  */
-it('sanity', function() {
+it('smoke', function() {
     this.terminal.interpret('0\r\n1\r\n2\r\n3\r\n4\r\n5\r\n6\r\n' +
                             '7\r\n8\r\n9\r\n10\r\n11\r\n12');
 
@@ -108,31 +86,39 @@ it('sanity', function() {
  * characters.
  */
 it('utf8', function() {
-    // 11100010 10000000 10011001 split over two writes.
-    this.terminal.io.writeUTF8('\xe2\x80');
-    this.terminal.io.writeUTF8('\x99\r\n');
+  // 11100010 10000000 10011001 split over two writes.
+  this.terminal.io.writeUTF8([0xe2, 0x80]);
+  this.terminal.io.writeUTF8([0x99]);
+  this.terminal.io.writeUTF8([0x0d, 0x0a]);
 
-    // Interpret some invalid UTF-8. xterm and gnome-terminal are
-    // inconsistent about the number of replacement characters. We
-    // match xterm.
-    this.terminal.io.writelnUTF8('a\xf1\x80\x80\xe1\x80\xc2b\x80c\x80\xbfd');
+  // Interpret some invalid UTF-8. xterm and gnome-terminal are
+  // inconsistent about the number of replacement characters. We
+  // match xterm.
+  this.terminal.io.writelnUTF8([
+    0x61, 0xf1, 0x80, 0x80, 0xe1, 0x80, 0xc2,
+    0x62, 0x80,
+    0x63, 0x80, 0xbf,
+    0x64,
+  ]);
 
-    // Surrogate pairs turn into replacements.
-    this.terminal.io.writeUTF8('\xed\xa0\x80' +  // D800
-                               '\xed\xad\xbf' +  // D87F
-                               '\xed\xae\x80' +  // DC00
-                               '\xed\xbf\xbf');  // DFFF
+  // Surrogate pairs turn into replacements.
+  this.terminal.io.writeUTF8([
+    0xed, 0xa0, 0x80,  // D800
+    0xed, 0xad, 0xbf,  // D87F
+    0xed, 0xae, 0x80,  // DC00
+    0xed, 0xbf, 0xbf,  // DFFF
+  ]);
 
-    // Write some text to finish flushing the decoding stream.
-    this.terminal.io.writeUTF8('\r\ndone');
+  // Write some text to finish flushing the decoding stream.
+  this.terminal.io.writeUTF8([0x0d, 0x0a, 0x64, 0x6f, 0x6e, 0x65]);
 
-    const text = this.terminal.getRowsText(0, 4);
-    assert.equal(text,
-                 '\u2019\n' +
-                 'a\ufffd\ufffd\ufffdb\ufffdc\ufffd\ufffdd\n' +
-                 '\ufffd'.repeat(12) +
-                 '\ndone');
-  });
+  const text = this.terminal.getRowsText(0, 4);
+  assert.equal(text,
+               '\u2019\n' +
+               'a\ufffd\ufffd\ufffdb\ufffdc\ufffd\ufffdd\n' +
+               '\ufffd'.repeat(12) +
+               '\ndone');
+});
 
 /**
  * Verify we can write ArrayBuffers of UTF-8 data.
@@ -172,7 +158,7 @@ it('utf8-arraybuffer', function() {
  * should follow "real" characters, not escape sequences that we filter out.
  * So you could argue that this should be âbc or abĉ.  We happen to (almost)
  * produce âbc currently, but if logic changes in hterm that makes it more
- * difficult to pull off, that's OK.  This test is partially a sanity check
+ * difficult to pull off, that's OK.  This test is partially a smoke check
  * to make sure we don't significantly regress (like we have in the past) by
  * producing something like "âc".
  */
@@ -1070,14 +1056,14 @@ it('mode-bits', function() {
 
     this.terminal.interpret('\x1b[?25l');
     assert.isFalse(this.terminal.options_.cursorVisible);
-    assert.equal(this.terminal.cursorNode_.style.opacity, '0');
+    assert.equal(this.terminal.cursorNode_.getAttribute('visible'), 'false');
 
     this.terminal.interpret('\x1b[?25h');
     assert.isTrue(this.terminal.options_.cursorVisible);
 
     // Turn off blink so we know the cursor should be on.
     this.terminal.interpret('\x1b[?12l');
-    assert.equal(this.terminal.cursorNode_.style.opacity, '1');
+    assert.equal(this.terminal.cursorNode_.getAttribute('visible'), 'true');
 
     this.terminal.interpret('\x1b[?45h');
     assert.isTrue(this.terminal.options_.reverseWraparound);
@@ -1900,11 +1886,19 @@ it('OSC-12', function() {
     const foreColor = this.terminal.getForegroundColor();
     const backColor = this.terminal.getBackgroundColor();
 
+    // Start with known color -- black.
+    this.terminal.setCursorColor('rgb(0, 0, 0)');
+
     this.terminal.interpret('\x1b]12;red\x07');
     assert.equal('rgb(255, 0, 0)', this.terminal.getCursorColor());
 
     this.terminal.interpret('\x1b]12;white\x07');
     assert.equal('rgb(255, 255, 255)', this.terminal.getCursorColor());
+
+    // Check alpha channel is preserved.
+    this.terminal.setCursorColor('rgba(1, 1, 1, 0.5)');
+    this.terminal.interpret('\x1b]12;black\x07');
+    assert.equal('rgba(0, 0, 0, 0.5)', this.terminal.getCursorColor());
 
     // Make sure other colors aren't changed by accident.
     assert.equal(foreColor, this.terminal.getForegroundColor());
@@ -1915,6 +1909,9 @@ it('OSC-12', function() {
  * Verify chaining color change requests.
  */
 it('OSC-10-11-12', function() {
+    // Start with known color -- black.
+    this.terminal.setCursorColor('rgb(0, 0, 0)');
+
     // Set 10-11-12 at once.
     this.terminal.interpret('\x1b]10;red;green;blue\x07');
     assert.equal('rgb(255, 0, 0)', this.terminal.getForegroundColor());
@@ -2112,6 +2109,9 @@ it('OSC-112', function() {
   // Make sure other colors aren't changed by accident.
   const foreColor = this.terminal.getForegroundColor();
   const backColor = this.terminal.getBackgroundColor();
+
+  // Start with known color -- black.
+  this.terminal.setCursorColor('rgb(0, 0, 0)');
 
   this.terminal.interpret('\x1b]12;red\x07');
   assert.equal('rgb(255, 0, 0)', this.terminal.getCursorColor());
@@ -2373,7 +2373,7 @@ it('character-maps', function() {
 
     this.terminal.setWidth(line.length);
 
-    // Start with sanity check -- no translations are active.
+    // Start with smoke check -- no translations are active.
     this.terminal.clearHome();
     this.terminal.interpret(line);
     assert.equal(this.terminal.getRowText(0), line);
@@ -2392,6 +2392,17 @@ it('character-maps', function() {
       this.terminal.interpret('\x1b(' + map + line);
       assert.equal(this.terminal.getRowText(0), gl(line));
     }
+  });
+
+/**
+ * Test that a broken command to switch character maps is correctly ignored:
+ * ESC /  (missing charset, should be e.g. ESC / A)
+ * ESC 1m (bold, gets processed)
+ * hello  (is echoed)
+ */
+it('escape-during-scs', function() {
+    this.terminal.interpret('\x1b/\x1b[1mhello');
+    assert.equal(this.terminal.getRowText(0), 'hello');
   });
 
 /**
@@ -3438,7 +3449,22 @@ it('csi-j-3', function() {
 });
 
 /**
- * Verify CSI-N DECSTBM (set scrolling region) works.
+ * Verify CSI-t-16 (report cell size) works.
+ */
+it('csi-t-16', function() {
+  const terminal = this.terminal;
+  let resultString;
+  terminal.io.sendString = (str) => resultString = str;
+
+  terminal.interpret('\x1b[16t');
+  // The exact pixel sizes can change depending on browser runtime.
+  // eslint-disable-next-line no-control-regex
+  const match = resultString.match(/^\x1b\[6;[0-9]+;[0-9]+t/);
+  assert.isNotNull(match);
+});
+
+/**
+ * Verify CSI-r DECSTBM (set scrolling region) works.
  */
 it('scroll-region', function() {
   const terminal = this.terminal;
@@ -3485,6 +3511,89 @@ it('scroll-region', function() {
     assert.isNull(terminal.vtScrollTop_);
     assert.isNull(terminal.vtScrollBottom_);
   });
+});
+
+/**
+ * Verify DCS with no arguments works.
+ */
+it('dcs-nop', function() {
+  const terminal = this.terminal;
+  const dcs = '\x1bP';
+  const st = '\x1b\\';
+
+  // DCS start and then immediate ST.
+  this.terminal.interpret(dcs + st);
+  assert.equal(0, terminal.getCursorRow());
+  assert.equal(0, terminal.getCursorColumn());
+  assert.equal('', terminal.getRowText(0));
+  assert(terminal.vt.parseState_.isComplete());
+
+  // Find a command that isn't registered.
+  const cmd = 'X';
+  assert.isUndefined(hterm.VT.DCS[cmd]);
+
+  // DCS start, then an unknown command, then ST.
+  this.terminal.interpret(dcs + cmd + st);
+  assert.equal(0, terminal.getCursorRow());
+  assert.equal(0, terminal.getCursorColumn());
+  assert.equal('', terminal.getRowText(0));
+  assert(terminal.vt.parseState_.isComplete());
+
+  // DCS start, then some arguments, then an unknown command, then ST.
+  this.terminal.interpret(dcs + '0;1;2;3;999' + cmd + st);
+  assert.equal(0, terminal.getCursorRow());
+  assert.equal(0, terminal.getCursorColumn());
+  assert.equal('', terminal.getRowText(0));
+  assert(terminal.vt.parseState_.isComplete());
+
+  // DCS start, then arguments, then an unknown command, then data, then ST.
+  this.terminal.interpret(dcs + '0;1;2;3;999' + cmd + 'asdf' + st);
+  assert.equal(0, terminal.getCursorRow());
+  assert.equal(0, terminal.getCursorColumn());
+  assert.equal('', terminal.getRowText(0));
+  assert(terminal.vt.parseState_.isComplete());
+});
+
+/**
+ * Verify tmux DCS sequence works.
+ */
+it('dcs-tmux', function() {
+  const terminal = this.terminal;
+  const tmuxDcs = '\x1bP1000p';
+  const st = '\x1b\\';
+  const data = tmuxDcs + 'hello\r\nworld\r\n' + st;
+
+  // If the handler is not set, all data should be comsumed until ST.
+  this.terminal.interpret(data);
+  assert.equal(0, terminal.getCursorRow());
+  assert.equal(0, terminal.getCursorColumn());
+  assert.equal('', terminal.getRowText(0));
+
+  // Data go to the handler if it is set.
+  const lines = [];
+  this.terminal.onTmuxControlModeLine = (line) => {
+    lines.push(line);
+  };
+  this.terminal.interpret(data);
+  assert.equal(0, terminal.getCursorRow());
+  assert.equal(0, terminal.getCursorColumn());
+  assert.equal('', terminal.getRowText(0));
+  assert.deepEqual(lines, ['hello', 'world', null]);
+
+  // Check that it works well when data comes from multiple interpret() calls.
+  lines.length = 0;
+  this.terminal.interpret(tmuxDcs);
+  this.terminal.interpret('hello\r');
+  this.terminal.interpret('world\r');
+  this.terminal.interpret('\nabc');
+  this.terminal.interpret('\r');
+  this.terminal.interpret('\n');
+  this.terminal.interpret('def\r');
+  this.terminal.interpret('\n' + st[0]);
+  this.terminal.interpret(st[1] + 'other data');
+  assert.deepEqual(lines, ['hello\rworld', 'abc', 'def', null]);
+  assert.equal(0, terminal.getCursorRow());
+  assert.equal('other data', terminal.getRowText(0));
 });
 
 });

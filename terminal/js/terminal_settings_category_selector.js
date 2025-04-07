@@ -1,4 +1,4 @@
-// Copyright 2019 The Chromium OS Authors. All rights reserved.
+// Copyright 2019 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -7,7 +7,7 @@
  *
  * @suppress {moduleLoad}
  */
-import {css, LitElement, html} from './lit_element.js';
+import {css, LitElement, html} from './lit.js';
 
 export class TerminalSettingsCategorySelectorElement extends LitElement {
   static get is() { return 'terminal-settings-category-selector'; }
@@ -15,8 +15,7 @@ export class TerminalSettingsCategorySelectorElement extends LitElement {
   /** @override */
   static get styles() {
     return css`
-      ::slotted(div) {
-        border: 1px solid rgba(0, 0, 0, 0);
+      ::slotted(*) {
         border-radius: 0 16px 16px 0;
         cursor: pointer;
         font-size: 13px;
@@ -28,19 +27,41 @@ export class TerminalSettingsCategorySelectorElement extends LitElement {
         user-select: none;
       }
 
-      ::slotted(div:hover) {
-        background-color: rgb(240, 240, 240);
+      ::slotted(:hover), ::slotted(:focus) {
+        background-color: var(--cros-textfield-background-color);
       }
 
-      ::slotted(div[active]) {
-        background-color: var(--active-bg);
-        color: rgb(26, 115, 232);
+      ::slotted([active]) {
+        background-color: var(--cros-highlight-color);
+        color: var(--cros-color-prominent);
       }
 
-      ::slotted(div:focus-visible) {
-        border-color: rgb(26, 115, 232);
+      ::slotted(:focus-visible) {
+        border-color: var(--cros-color-prominent);
       }
-    `;
+
+      ::slotted(terminal-settings-profile-item) {
+        padding-left: 52px;
+      }
+
+      :host([tabs]) {
+        border-bottom: 1px solid var(--cros-separator-color);
+        display: flex;
+        margin-top: 18px;
+      }
+
+      :host([tabs]) ::slotted(*) {
+        border-radius: 0;
+        margin: 0 16px 0 0;
+        padding: 0 8px;
+      }
+
+      :host([tabs]) ::slotted([active]) {
+        background-color: inherit;
+        border-bottom: 2px solid var(--cros-color-prominent);
+      }
+
+`;
   }
 
   constructor() {
@@ -57,18 +78,27 @@ export class TerminalSettingsCategorySelectorElement extends LitElement {
 
   /** @override */
   firstUpdated(changedProperties) {
-    super.firstUpdated(changedProperties);
-
-    for (const option of this.children) {
-      option.addEventListener('click', () => this.activate_(option));
-      option.addEventListener('keydown', (e) => {
-        if (e.code == 'Enter' || e.code == 'Space') {
-          this.activate_(option);
-        }
-      });
-      option.setAttribute('tabindex', 0);  // Make option focusable.
-      option.setAttribute('role', 'link');
-    }
+    this.addEventListener('click', (e) => {
+      if (e.target.parentElement !== this) {
+        return;
+      }
+      this.activate_(/** @type {!Element} */(e.target));
+    });
+    this.addEventListener('keydown', (e) => {
+      if (e.target.parentElement !== this) {
+        return;
+      }
+      if (e.code == 'Enter' || e.code == 'Space') {
+        this.activate_(/** @type {!Element} */(e.target));
+      }
+    });
+    this.shadowRoot.querySelector('slot').addEventListener(
+        'slotchange', (e) => {
+          for (const option of this.children) {
+            option.setAttribute('tabindex', 0);  // Make option focusable.
+            option.setAttribute('role', 'link');
+          }
+        });
     if (this.firstElementChild) {
       this.activate_(this.firstElementChild);
     }

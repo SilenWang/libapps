@@ -102,32 +102,16 @@
 		"message": "Connect"
 	},
 	"CONNECT_OR_EXIT_MESSAGE": {
-		"description": "Message displayed after a connection closes and the user cannot reconnect. Do not translate the (C) or (X) fields as they are keyboard shortcuts, although changing case is OK. Placing them after the word is OK like: Exit (X).",
+		"description": "Message displayed after a connection closes and the user cannot reconnect. We capitialize 'Choose' and 'Exit' as a hint to the reader that these are the actions they may choose from, but keeping them capitalized as such is not required. Do not translate the (C) or (X) fields as they are keyboard shortcuts. Placing them relative to the word is OK as long as it's clear what action will be taken when the keyboard button is pressed. Similarly, using parentheses is not required other than for clarity. Changing case of the key is also OK. There is an additional (E) keyboard shortcut that is the same as (X), so that may be used as an alternative if the translation uses an E but not an X. For example, these are OK: 'Exit (X)' or '[X]Exit' or '(E)xit' or whatever makes the most sense for the language. There is no default action here if the user presses Enter.",
 		"message": "(C)hoose another connection or E(x)it?"
 	},
-	"CONSOLE_CROSH_OPTIONS_NOTICE": {
-		"description": "Message shown to users who open the internal Chrome DevTools (JavaScript Developer Console). It is meant to direct them to the options page instead of having to write custom code themselves. Do not translate 'term_', but the quote style may be changed as makes sense for the language.",
-		"message": "Did you know there is a dedicated options page?\nNo need to modify 'term_' directly anymore!\nPress $SHORTCUT$ to open it, or click:\n$URL$",
-		"placeholders": {
-			"SHORTCUT": {
-				"content": "$1",
-				"example": "Ctrl+Shift+P"
-			},
-			"URL": {
-				"content": "$2",
-				"example": "chrome-extension://okddffdblfhhnmhodogpojmfkjmhinfp/html/nassh_preferences_editor.html"
-			}
-		}
+	"CWS_DESCRIPTION": {
+		"description": "Description shown in the Chrome Web Store for the stable extension.",
+		"message": "Secure Shell is an xterm-compatible terminal emulator and stand-alone ssh client for Chrome.  It uses Native-Client to connect directly to ssh servers without the need for external proxies.\n\nA SFTP command line client is included.  On ChromeOS, you can create SFTP mounts and access them from the Files app!\n\nAn alpha build of Mosh is included now too.\n\nIt has been well tested for a couple of years.\n\nPlease read the FAQ, available here: https://hterm.org/x/ssh/faq.\n\nYou can also exchange feedback in the chromium-hterm mailing list, available here: https://hterm.org/x/ssh/contact.\n\nThe changelog is available here: https://hterm.org/x/ssh/changelog"
 	},
-	"CONSOLE_NASSH_OPTIONS_NOTICE": {
-		"description": "Message shown to users who open the internal Chrome DevTools (JavaScript Developer Console). It is meant to direct them to the options page instead of having to write custom code themselves. Do not translate 'term_', but the quote style may be changed as makes sense for the language.",
-		"message": "Did you know there is a dedicated options page?\nNo need to modify 'term_' directly anymore!\n$URL$",
-		"placeholders": {
-			"URL": {
-				"content": "$1",
-				"example": "chrome-extension://okddffdblfhhnmhodogpojmfkjmhinfp/html/nassh_preferences_editor.html"
-			}
-		}
+	"CWS_DESCRIPTION_DEV": {
+		"description": "Description shown in the Chrome Web Store for the developer extension",
+		"message": "This is the development version of the Secure Shell extension.\n\nIt contains fixes & features that may not yet be available in the stable version.  Use it at your own risk.  If you're not comfortable running lightly tested code then install the stable version instead: https://chrome.google.com/webstore/detail/iodihamcpbpeioajjeobimgagajmlibd\n\nPlease read the FAQ, available here: https://hterm.org/x/ssh/faq.\n\nYou can also exchange feedback in the chromium-hterm mailing list, available here: https://hterm.org/x/ssh/contact.\n\nThe changelog is available here: https://hterm.org/x/ssh/changelog"
 	},
 	"DELETE_BUTTON_LABEL": {
 		"description": "The label for the delete button. Used to delete a specific SSH connection profile. It should be translated as a general term and not as a keyboard key reference.",
@@ -138,8 +122,8 @@
 		"message": "[DEL]"
 	},
 	"DISCONNECT_MESSAGE": {
-		"description": "Message displayed after the plugin exits, but before the reconnect message.",
-		"message": "NaCl plugin exited with status code $CODE$.",
+		"description": "Message displayed after the program exits, but before the reconnect message.",
+		"message": "Program exited with status code $CODE$.",
 		"placeholders": {
 			"CODE": {
 				"content": "$1",
@@ -261,12 +245,16 @@
 		"description": "Button label for closing the currently focused visual element.",
 		"message": "Close"
 	},
+	"HTERM_BUTTON_CLOSE_FIND_BAR": {
+		"description": "Button label for closing the find bar.",
+		"message": "Close find bar"
+	},
 	"HTERM_BUTTON_FIND": {
 		"description": "Button label for finding text in the terminal output.",
 		"message": "Find"
 	},
 	"HTERM_BUTTON_NEXT": {
-		"description": "Button label for moving to the next found entry when finding text in the terminal output.",
+		"description": "Button label for moving to the next result when searching the terminal output. The user might be searching for anything in the log, and there could be many matching results.",
 		"message": "Next"
 	},
 	"HTERM_BUTTON_PAGE_DOWN": {
@@ -278,7 +266,7 @@
 		"message": "Page up"
 	},
 	"HTERM_BUTTON_PREVIOUS": {
-		"description": "Button label for moving to the previous found entry when finding text in the terminal output.",
+		"description": "Button label for moving to the previous result when searching the terminal output. The user might be searching for anything in the log, and there could be may matching results.",
 		"message": "Previous"
 	},
 	"HTERM_FIND_COUNTER_LABEL": {
@@ -505,6 +493,10 @@
 		"description": "Label text shown for the 'keybindings-os-defaults' preference.",
 		"message": "Use default OS Keyboard bindings/shortcuts"
 	},
+	"HTERM_NAME_PREF_LINE_HEIGHT_PADDING_SIZE": {
+		"description": "Label text shown for the 'line-height-padding-size' preference.",
+		"message": "Line height padding size"
+	},
 	"HTERM_NAME_PREF_MEDIA_KEYS_ARE_FKEYS": {
 		"description": "Label text shown for the 'media-keys-are-fkeys' preference. 'Media keys' are the keyboard buttons that allow the user to control things like volume & screen brightness. 'Fkeys' refer to function keys which are the keyboard buttons F1/F2/F3/etc... Everything may be translated as makes sense.",
 		"message": "Media keys are Fkeys"
@@ -560,10 +552,6 @@
 	"HTERM_NAME_PREF_PASTE_ON_DROP": {
 		"description": "Label text shown for the 'paste-on-drop' preference.",
 		"message": "Allow drag & drop to paste"
-	},
-	"HTERM_NAME_PREF_RECEIVE_ENCODING": {
-		"description": "Label text shown for the 'receive-encoding' preference.",
-		"message": "Receive encoding"
 	},
 	"HTERM_NAME_PREF_SCREEN_BORDER_COLOR": {
 		"description": "Label text shown for the 'screen-border-color' preference.",
@@ -650,8 +638,8 @@
 		"message": "Whether to allow the remote host to display images in the terminal.\n\nBy default, we prompt until a choice is made."
 	},
 	"HTERM_PREF_ALT_BACKSPACE_IS_META_BACKSPACE": {
-		"description": "Help text shown for the 'alt-backspace-is-meta-backspace' preference. 'Alt', 'Backspace', and 'Delete' are the names of the keyboard buttons and may be translated as makes sense. By default, Chrome OS has a Alt+Backspace keyboard shortcut to behave like the Delete key, so this setting reverts that behavior.",
-		"message": "If set, undoes the Chrome OS Alt+Backspace->Delete remap, so that Alt+Backspace indeed is Alt+Backspace."
+		"description": "Help text shown for the 'alt-backspace-is-meta-backspace' preference. 'Alt', 'Backspace', and 'Delete' are the names of the keyboard buttons and may be translated as makes sense. By default, ChromeOS has a Alt+Backspace keyboard shortcut to behave like the Delete key, so this setting reverts that behavior.",
+		"message": "If set, undoes the ChromeOS Alt+Backspace->Delete remap, so that Alt+Backspace indeed is Alt+Backspace."
 	},
 	"HTERM_PREF_ALT_GR_MODE": {
 		"description": "Help text shown for the 'alt-gr-mode' preference. 'Alt' and 'AltGR' are the names of the keyboard buttons and may be translated as makes sense. Do not translate 'navigator.language' or anything else in quotes here. The quote style may be changed as makes sense for the language. The 'else' keyword here should be translated with its normal meaning. Emulation is like 'pretending' and can be translated as such.",
@@ -675,7 +663,7 @@
 	},
 	"HTERM_PREF_BACKGROUND_IMAGE": {
 		"description": "Help text shown for the 'background-image' preference. 'CSS' refers to the 'Cascading Style Sheets' web standard and may be translated if possible. The example code should not be translated.",
-		"message": "CSS value of the background image. Leave it blank for no image.\n\nFor example:\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "CSS value of the background image. Leave it blank for no image.\n\nFor example:\n  url(https://hterm.org/x/example/bg-img)\n  linear-gradient(top bottom, blue, red)"
 	},
 	"HTERM_PREF_BACKGROUND_POSITION": {
 		"description": "Help text shown for the 'background-position' preference. 'CSS' refers to the 'Cascading Style Sheets' web standard and may be translated if possible. The example code should not be translated.",
@@ -819,11 +807,15 @@
 	},
 	"HTERM_PREF_KEYBINDINGS": {
 		"description": "Help text shown for the 'keybindings' preference. The example keybindings should not be translated; you can translate the 'Hello World' text, but you must not change the quote style.",
-		"message": "A map of key sequence to key actions. Key sequences include zero or more modifier keys followed by a key code. Key codes can be decimal or hexadecimal numbers, or a key identifier. Key actions can be specified as a string to send to the host, or an action identifier. For a full explanation of the format, see https://goo.gl/LWRndr.\n\nSample keybindings:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
+		"message": "A map of key sequence to key actions. Key sequences include zero or more modifier keys followed by a key code. Key codes can be decimal or hexadecimal numbers, or a key identifier. Key actions can be specified as a string to send to the host, or an action identifier. For a full explanation of the format, see https://hterm.org/x/docs/keyboard-bindings.\n\nSample keybindings:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
 	},
 	"HTERM_PREF_KEYBINDINGS_OS_DEFAULTS": {
 		"description": "Help text shown for the 'keybindings-os-defaults' preference. 'OS' is 'operating system' and may be translated accordingly. 'hterm' should not be translated. 'own use' means that the program will capture & process the keyboard shortcuts itself and prevent the OS from doing anything.",
 		"message": "Whether common OS keyboard bindings should be respected instead of always capturing for hterm's own use."
+	},
+	"HTERM_PREF_LINE_HEIGHT_PADDING_SIZE": {
+		"description": "Help text shown for the 'line-height-padding-size' preference. The terminal screen is referring to the terminal emulator's UI which is a text interface. It is made up of rows (lines) of text.",
+		"message": "The padding size in pixels between each row of the terminal screen."
 	},
 	"HTERM_PREF_MEDIA_KEYS_ARE_FKEYS": {
 		"description": "Help text shown for the 'media-keys-are-fkeys' preference. 'Media keys' are the keyboard buttons that allow the user to control things like volume & screen brightness. 'Fkeys' refer to function keys which are the keyboard buttons F1/F2/F3/etc... Everything (including the true/false words) may be translated as makes sense.",
@@ -835,7 +827,7 @@
 	},
 	"HTERM_PREF_MOUSE_PASTE_BUTTON": {
 		"description": "Help text shown for the 'mouse-paste-button' preference. Do not translate 'X11', '0', '1', or '2'. The '==' and general layout of the message and options may be formatted however makes sense. The window manager is the user's standard desktop interface for interacting with their OS.",
-		"message": "The mouse button to use for pasting.\n\nFor autodetect, we'll use the middle mouse button for non-X11 platforms (including Chrome OS). On X11, we'll use the right mouse button (since the window manager should handle pasting via the middle mouse button).\n\n0 == left (primary) button.\n1 == middle (auxiliary) button.\n2 == right (secondary) button.\n\nThis option is independent of the setting for right-click paste.\n\nNote: The primary & secondary buttons are handled for you with left & right handed mice."
+		"message": "The mouse button to use for pasting.\n\nFor autodetect, we'll use the middle mouse button for non-X11 platforms (including ChromeOS). On X11, we'll use the right mouse button (since the window manager should handle pasting via the middle mouse button).\n\n0 == left (primary) button.\n1 == middle (auxiliary) button.\n2 == right (secondary) button.\n\nThis option is independent of the setting for right-click paste.\n\nNote: The primary & secondary buttons are handled for you with left & right handed mice."
 	},
 	"HTERM_PREF_MOUSE_RIGHT_CLICK_PASTE": {
 		"description": "Help text shown for the 'mouse-right-click-paste' preference. The quote style may be changed as needed. Do not translate 'mouse-paste-button'.",
@@ -881,10 +873,6 @@
 		"description": "Help text shown for the 'paste-on-drop' preference. 'Drag and drop' refers to the operation where users select content, then click on the selection to start a 'drag' operation by 'grabbing' it, then move that text somewhere else and release the mouse button to 'drop' it.",
 		"message": "If true, Drag and dropped text will paste into terminal.\nIf false, dropped text will be ignored."
 	},
-	"HTERM_PREF_RECEIVE_ENCODING": {
-		"description": "Help text shown for the 'receive-encoding' preference. 'utf-8' and 'raw' should not be translated. The quote style may be changed as needed.",
-		"message": "Set the expected encoding for data received from the host.\nIf the encodings do not match, visual bugs are likely to be observed.\n\nValid values are 'utf-8' and 'raw'."
-	},
 	"HTERM_PREF_SCREEN_BORDER_COLOR": {
 		"description": "Help text shown for the 'screen-border-color' preference.",
 		"message": "The color for the border around the terminal screen.\n\nThis controls the color of the border around the terminal screen to create a visible line at the edges of the screen."
@@ -894,7 +882,7 @@
 		"message": "The border size in pixels around the terminal screen.\n\nThis controls the size of the border around the terminal screen to create a visible line at the edges of the screen."
 	},
 	"HTERM_PREF_SCREEN_PADDING_SIZE": {
-		"description": "Help text shown for the 'padding-size' preference. The terminal screen is referring to the terminal emulator's UI which is a text interface.",
+		"description": "Help text shown for the 'screen-padding-size' preference. The terminal screen is referring to the terminal emulator's UI which is a text interface.",
 		"message": "The padding size in pixels around the border of the terminal screen.\n\nThis controls the size of the border around the terminal screen so the user can add some visible padding to the edges of the screen."
 	},
 	"HTERM_PREF_SCROLLBAR_VISIBLE": {
@@ -1055,20 +1043,6 @@
 		"description": "The text displayed in the identity dropdown list while we load identities (which are SSH private key filenames used to authenticate with servers).",
 		"message": "Loading..."
 	},
-	"MIGRATE_TO_EXT": {
-		"description": "Notice shown to users to get them to move off the deprecated program versions.",
-		"message": "Notice: Please migrate to the new Secure Shell extension ($EXTURL$).\nChrome Apps are deprecated, so this version will stop receiving updates.\nPlease see the migration guide ($DOCURL$) for more details.",
-		"placeholders": {
-			"DOCURL": {
-				"content": "$2",
-				"example": "[doc]"
-			},
-			"EXTURL": {
-				"content": "$1",
-				"example": "[link]"
-			}
-		}
-	},
 	"MISSING_PARAM": {
 		"description": "Error message displayed when a command is missing a parameter.",
 		"message": "Missing parameter: $NAME$",
@@ -1078,6 +1052,10 @@
 				"example": "username"
 			}
 		}
+	},
+	"MOSH_NAME": {
+		"description": "The name of the 'mosh' program. It may be localized if there is a common localization for the Mosh program (which is short for 'Mobile Shell').",
+		"message": "Mosh"
 	},
 	"MOUNTED_MESSAGE": {
 		"description": "Message displayed after a file system is mounted",
@@ -1100,16 +1078,16 @@
 		"message": "Dump a file to the terminal"
 	},
 	"NASFTP_CMD_CD": {
-		"description": "Name of the 'cd' ('change directory') command which changes the current working directory. This is the directory where files will be accessed. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
+		"description": "Name of the 'cd' ('change directory') command which changes the current remote working directory. This is the remote directory where files will be accessed (uploaded to, or downloaded from). This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
 		"message": "cd"
 	},
 	"NASFTP_CMD_CHDIR": {
-		"description": "Name of the 'chdir' ('change directory') command which changes the current working directory. This is the directory where files will be accessed. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
+		"description": "Name of the 'chdir' ('change directory') command which changes the current remote working directory. This is the remote directory where files will be accessed (uploaded to, or downloaded from). This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
 		"message": "chdir"
 	},
 	"NASFTP_CMD_CHDIR_HELP": {
-		"description": "Help text for the 'chdir' command. This is the directory where files will be accessed.",
-		"message": "Change working directory"
+		"description": "Help text for the 'chdir' ('change directory') command. This is the remote directory where files will be accessed (uploaded to, or downloaded from).",
+		"message": "Change remote working directory"
 	},
 	"NASFTP_CMD_CHGRP": {
 		"description": "Name of the 'chgrp' ('change group') command which changes the group ownership of paths. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
@@ -1141,7 +1119,7 @@
 	},
 	"NASFTP_CMD_CLEAR_HELP": {
 		"description": "Help text for the 'clear' command. This is used to clear all content from the screen.",
-		"message": "Clear the current terminal screen."
+		"message": "Clear the current terminal screen"
 	},
 	"NASFTP_CMD_CLIP": {
 		"description": "Name of the 'clip' command which copies text to the user's clipboard (for copying & pasting). This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
@@ -1166,7 +1144,7 @@
 		"message": "color"
 	},
 	"NASFTP_CMD_COLOR_HELP": {
-		"description": "Help text for the 'color' command.",
+		"description": "Help text for the 'color' command which controls use of color in program output.",
 		"message": "Toggle color usage"
 	},
 	"NASFTP_CMD_COPY": {
@@ -1174,23 +1152,23 @@
 		"message": "copy"
 	},
 	"NASFTP_CMD_COPY_HELP": {
-		"description": "Help text for the 'copy' command.",
-		"message": "Copy source to destination"
+		"description": "Help text for the 'copy' command which remotely copies files (from one place on the server to another place on the server).",
+		"message": "Copy a remote path to a different remote path"
 	},
 	"NASFTP_CMD_DEL": {
 		"description": "Name of the 'del' command which deletes files on the remote server. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
 		"message": "del"
 	},
 	"NASFTP_CMD_DEL_HELP": {
-		"description": "Help text for the 'del' command.",
+		"description": "Help text for the 'del' command which deletes files on the remote server.",
 		"message": "Delete files"
 	},
 	"NASFTP_CMD_DF": {
-		"description": "Name of the 'df' command which remotes disk statistics (free space/etc...). This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
+		"description": "Name of the 'df' ('disk free') command which displays remotes disk statistics (free space/etc...). This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
 		"message": "df"
 	},
 	"NASFTP_CMD_DF_HELP": {
-		"description": "Help text for the 'df' command.",
+		"description": "Help text for the 'df' ('disk free') command which displays remotes disk statistics (free space/etc...).",
 		"message": "Show disk statistics"
 	},
 	"NASFTP_CMD_DF_SUMMARY": {
@@ -1236,7 +1214,7 @@
 		"message": "Disconnect"
 	},
 	"NASFTP_CMD_GET": {
-		"description": "Name of the 'get' command which downloads files from the remote server. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
+		"description": "Name of the 'get' command which downloads a single file from the remote server. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
 		"message": "get"
 	},
 	"NASFTP_CMD_GET_DOWNLOAD_FILE": {
@@ -1254,8 +1232,8 @@
 		}
 	},
 	"NASFTP_CMD_GET_HELP": {
-		"description": "Help text for the 'get' command.",
-		"message": "Download files"
+		"description": "Help text for the 'get' command which downloads a single file from the remote server.",
+		"message": "Download one file"
 	},
 	"NASFTP_CMD_HELP": {
 		"description": "Name of the 'help' command which shows help text for using the program. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
@@ -1293,6 +1271,18 @@
 			}
 		}
 	},
+	"NASFTP_CMD_LCD": {
+		"description": "Name of the 'lcd' ('local change directory') command which changes the current local working directory. This is the local directory where files will be accessd (downloaded to, or uploaded from). This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
+		"message": "lcd"
+	},
+	"NASFTP_CMD_LCHDIR": {
+		"description": "Name of the 'lchdir' ('local change directory') command which changes the current local working directory. This is the local directory where files will be accessed (downloaded to, or uploaded from). This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
+		"message": "lchdir"
+	},
+	"NASFTP_CMD_LCHDIR_HELP": {
+		"description": "Help text for the 'lchdir' ('local change directory') command. This is the local directory where files will be accessed (downloaded to, or uploaded from).",
+		"message": "Change local working directory"
+	},
 	"NASFTP_CMD_LIST": {
 		"description": "Name of the 'list' command which displays (lists) details about paths on the remote server. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
 		"message": "list"
@@ -1301,20 +1291,54 @@
 		"description": "Help text for the 'list' command which displays (lists) details about paths on the remote server.",
 		"message": "List directory details"
 	},
+	"NASFTP_CMD_LLIST": {
+		"description": "Name of the 'llist' ('local list') command which displays (lists) details about paths on the local machine. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
+		"message": "llist"
+	},
+	"NASFTP_CMD_LLIST_HELP": {
+		"description": "Help text for the 'llist' ('local list') command which displays (lists) details about paths on the local machine.",
+		"message": "List local directory details"
+	},
 	"NASFTP_CMD_LN": {
-		"description": "Name of the 'ln' command which creates hard and soft links. Links are computing terms for 'shortcuts'. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
+		"description": "Name of the 'ln' ('link') command which creates hard and soft links. Links are computing terms for 'shortcuts'. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
 		"message": "ln"
 	},
 	"NASFTP_CMD_LN_HELP": {
-		"description": "Help text for the 'ln' command. 'link' is a computing term for 'shortcut'. 'path' and 'target' are file system paths the user will be entering as arguments where the path will be a hard link bound to the target.",
+		"description": "Help text for the 'ln' ('link') command. 'link' is a computing term for 'shortcut'. 'path' and 'target' are file system paths the user will be entering as arguments where the path will be a hard link bound to the target.",
 		"message": "Create a link at path pointing to the target"
 	},
+	"NASFTP_CMD_LPWD": {
+		"description": "Name of the 'lpwd' ('local print working directory') command which displays the current working directory on the local machine. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
+		"message": "lpwd"
+	},
+	"NASFTP_CMD_LPWD_HELP": {
+		"description": "Help text for the 'lpwd' ('local print working directory') command which displays the current working directory on the local machine.",
+		"message": "Show current local working directory"
+	},
+	"NASFTP_CMD_LPWD_OUTPUT": {
+		"description": "Output for the 'lpwd' ('local print working directory') command which displays the current working directory on the local machine.",
+		"message": "Local working directory: $CWD$",
+		"placeholders": {
+			"CWD": {
+				"content": "$1",
+				"example": "/home/vapier"
+			}
+		}
+	},
+	"NASFTP_CMD_MGET": {
+		"description": "Name of the 'mget' ('multiple get') command which downloads multiple files from the remote server. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
+		"message": "mget"
+	},
+	"NASFTP_CMD_MGET_HELP": {
+		"description": "Help text for the 'mget' ('multiple get') command which downloads multiple files from the remote server.",
+		"message": "Download multiple files"
+	},
 	"NASFTP_CMD_MKDIR": {
-		"description": "Name of the 'mkdir' command which creaties directories on the remote server. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
+		"description": "Name of the 'mkdir' ('make directory') command which creaties directories on the remote server. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
 		"message": "mkdir"
 	},
 	"NASFTP_CMD_MKDIR_HELP": {
-		"description": "Help text for the 'mkdir' command.",
+		"description": "Help text for the 'mkdir' ('make directory') command which creaties directories on the remote server.",
 		"message": "Create directories"
 	},
 	"NASFTP_CMD_MOVE": {
@@ -1322,8 +1346,54 @@
 		"message": "move"
 	},
 	"NASFTP_CMD_MOVE_HELP": {
-		"description": "Help text for the 'move' and 'rename' commands.",
+		"description": "Help text for the 'move' and 'rename' commands which renames files on the remote server.",
 		"message": "Rename a file"
+	},
+	"NASFTP_CMD_MPUT": {
+		"description": "Name of the 'mput' ('multiple put') command which uploads files. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
+		"message": "mput"
+	},
+	"NASFTP_CMD_MPUT_HELP": {
+		"description": "Help text for the 'mput' ('multiple put') command which uploads files.",
+		"message": "Upload multiple files"
+	},
+	"NASFTP_CMD_MREGET": {
+		"description": "Name of the 'mreget' ('multiple resume get') command which resumes download of multiple files from the remote server. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
+		"message": "mreget"
+	},
+	"NASFTP_CMD_MREGET_HELP": {
+		"description": "Help text for the 'mreget' ('multiple resume get') command which resumes download of multiple files from the remote server.",
+		"message": "Resume downloading multiple files"
+	},
+	"NASFTP_CMD_MREPUT": {
+		"description": "Name of the 'mreput' ('multiple resume put') command which resumes file uploads. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
+		"message": "mreput"
+	},
+	"NASFTP_CMD_MREPUT_HELP": {
+		"description": "Help text for the 'mreput' ('multiple resume put') command which resumes file uploads.",
+		"message": "Resume uploading multiple files"
+	},
+	"NASFTP_CMD_PREFERENCES": {
+		"description": "Name of the 'preferences' command which controls various user preferences/settings. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
+		"message": "preferences"
+	},
+	"NASFTP_CMD_PREFERENCES_HELP": {
+		"description": "Help text for the 'preferences' command which controls various user preferences/settings.",
+		"message": "Set or unset a preference"
+	},
+	"NASFTP_CMD_PREFERENCES_LINE": {
+		"description": "Line shown for each user preference (usually multiple ones). Neither value will be translated, but be internal string constants.",
+		"message": "$KEY$: $VALUE$",
+		"placeholders": {
+			"KEY": {
+				"content": "$1",
+				"example": "downloadMode"
+			},
+			"VALUE": {
+				"content": "$2",
+				"example": "fsapi"
+			}
+		}
 	},
 	"NASFTP_CMD_PROMPT": {
 		"description": "Name of the 'prompt' command which sets the user's interactive prompt string. This is the status message shown whenever the program prompts the user to enter a command. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
@@ -1338,11 +1408,11 @@
 		"message": "put"
 	},
 	"NASFTP_CMD_PUT_HELP": {
-		"description": "Help text for the 'put' command.",
+		"description": "Help text for the 'put' command which uploads files.",
 		"message": "Upload files"
 	},
 	"NASFTP_CMD_PUT_UPLOAD_FILE": {
-		"description": "Output for the 'put' command.",
+		"description": "Output for the 'put' command which uploads files.",
 		"message": "Uploading file: $SRC$ as $DST$ ($SIZE$)",
 		"placeholders": {
 			"DST": {
@@ -1365,7 +1435,7 @@
 	},
 	"NASFTP_CMD_PWD_HELP": {
 		"description": "Help text for the 'pwd' ('print working directory') command which displays the current working directory on the remote server.",
-		"message": "Show current working directory"
+		"message": "Show current remote working directory"
 	},
 	"NASFTP_CMD_PWD_OUTPUT": {
 		"description": "Output for the 'pwd' ('print working directory') command which displays the current working directory on the remote server.",
@@ -1386,7 +1456,7 @@
 		"message": "readlink"
 	},
 	"NASFTP_CMD_READLINK_HELP": {
-		"description": "Help text for the 'readlink' command.",
+		"description": "Help text for the 'readlink' command which reads symbolic links (i.e. shortcuts).",
 		"message": "Read symlinks"
 	},
 	"NASFTP_CMD_REALPATH": {
@@ -1397,32 +1467,40 @@
 		"description": "Help text for the 'realpath' command. 'Canonicalize' is the standard computing term that is like normalization.",
 		"message": "Canonicalize paths"
 	},
+	"NASFTP_CMD_REGET": {
+		"description": "Name of the 'reget' ('resume get') command which resumes download of a single file from the remote server. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
+		"message": "reget"
+	},
+	"NASFTP_CMD_REGET_HELP": {
+		"description": "Help text for the 'reget' ('resume get') command which resumes download of a single file from the remote server.",
+		"message": "Resume downloading one file"
+	},
 	"NASFTP_CMD_RENAME": {
 		"description": "Name of the 'rename' command which renames files on the remote server. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
 		"message": "rename"
 	},
 	"NASFTP_CMD_REPUT": {
-		"description": "Name of the 'reput' command which resumes file uploads. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
+		"description": "Name of the 'reput' ('resume put') command which resumes file uploads. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
 		"message": "reput"
 	},
 	"NASFTP_CMD_REPUT_HELP": {
-		"description": "Help text for the 'reput' command.",
+		"description": "Help text for the 'reput' ('resume put') command which resumes file uploads.",
 		"message": "Resume uploading files"
 	},
 	"NASFTP_CMD_RM": {
-		"description": "Name of the 'rm' command which removes files on the remote server. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
+		"description": "Name of the 'rm' ('remove') command which removes files on the remote server. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
 		"message": "rm"
 	},
 	"NASFTP_CMD_RMDIR": {
-		"description": "Name of the 'rmdir' command which deletes empty directories on the remote server. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
+		"description": "Name of the 'rmdir' ('remove directory') command which deletes empty directories on the remote server. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
 		"message": "rmdir"
 	},
 	"NASFTP_CMD_RMDIR_HELP": {
-		"description": "Help text for the 'rmdir' command.",
+		"description": "Help text for the 'rmdir' ('remove directory') command which deletes empty directories on the remote server.",
 		"message": "Delete empty directories"
 	},
 	"NASFTP_CMD_RM_HELP": {
-		"description": "Help text for the 'rm' command.",
+		"description": "Help text for the 'rm' ('remove') command which removes files on the remote server.",
 		"message": "Remove files"
 	},
 	"NASFTP_CMD_SHOW": {
@@ -1456,7 +1534,7 @@
 		}
 	},
 	"NASFTP_CMD_STAT_HELP": {
-		"description": "Help text for the 'stat' command.",
+		"description": "Help text for the 'stat' command which shows extensive path metadata (e.g. size, ownership, timestamps).",
 		"message": "Show file status"
 	},
 	"NASFTP_CMD_STAT_SUMMARY": {
@@ -1494,19 +1572,27 @@
 		}
 	},
 	"NASFTP_CMD_SYMLINK": {
-		"description": "Name of the 'symlink' command which creates symbolic links on the remote server (i.e. shortcuts). This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
+		"description": "Name of the 'symlink' ('symbolic link') command which creates symbolic links on the remote server (i.e. shortcuts). This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
 		"message": "symlink"
 	},
 	"NASFTP_CMD_SYMLINK_HELP": {
 		"description": "Help text for the 'symlink' command. 'symlink' ('symbolic link') is a computing term for 'shortcut'. 'path' and 'target' are file system paths the user will be entering as arguments where 'path' will be the symlink pointing at 'target'.",
 		"message": "Create a symlink at path pointing to the target"
 	},
+	"NASFTP_CMD_TOUCH": {
+		"description": "Name of the 'touch' command which changes access and modification times. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
+		"message": "touch"
+	},
+	"NASFTP_CMD_TOUCH_HELP": {
+		"description": "Help text for the 'touch' command which changes access and modification times.",
+		"message": "Update access and modification times of files"
+	},
 	"NASFTP_CMD_TRUNCATE": {
 		"description": "Name of the 'truncate' command which truncates files to 0 bytes. This does not need to be translated, but if it is, it must be as one word (no spaces). If a translation is provided, the original English command name will still be usable, so do not worry about 'breaking' the flow for users as they will be able to choose between the two.",
 		"message": "truncate"
 	},
 	"NASFTP_CMD_TRUNCATE_HELP": {
-		"description": "Help text for the 'truncate' command.",
+		"description": "Help text for the 'truncate' command which truncates files to 0 bytes.",
 		"message": "Truncate paths to 0 bytes"
 	},
 	"NASFTP_CMD_VERSION": {
@@ -1544,7 +1630,7 @@
 				"example": "3"
 			},
 			"SERVERVER": {
-				"content": "$1",
+				"content": "$2",
 				"example": "3"
 			}
 		}
@@ -1623,7 +1709,7 @@
 	},
 	"NASFTP_ERROR_MISSING_PROTOCOL_EXTENSION": {
 		"description": "Error message shown when a protocol extension is unavailable during this session. The extension shown is the internet standards identifier that the client/server used to communicate.",
-		"message": "$CMD$: '$EXT$' extension unavailable",
+		"message": "$CMD$: required '$EXT$' extension unavailable with this server",
 		"placeholders": {
 			"CMD": {
 				"content": "$1",
@@ -1693,6 +1779,20 @@
 			}
 		}
 	},
+	"NASFTP_ERROR_UNKNOWN_ARGUMENT": {
+		"description": "Error message shown to the user when they tried to use an unknown/invalid argument. This comes up when an argument must be one of a few known settings rather than an arbitrary value. The quote style may be changed as needed.",
+		"message": "$CMD$: unknown argument '$ARG$'",
+		"placeholders": {
+			"ARG": {
+				"content": "$2",
+				"example": "foo"
+			},
+			"CMD": {
+				"content": "$1",
+				"example": "ls"
+			}
+		}
+	},
 	"NASFTP_ERROR_UNKNOWN_CMD": {
 		"description": "An error message shown to the user when they tried to run an unknown command.",
 		"message": "$CMD$: unknown command",
@@ -1749,6 +1849,16 @@
 			}
 		}
 	},
+	"NASFTP_TIP_FILE_WRTIER_API_PREF": {
+		"description": "A tip shown to the user when newer download methods do not work.",
+		"message": "If downloading is not working, try running: $CMD$",
+		"placeholders": {
+			"CMD": {
+				"content": "$1",
+				"example": "preferences downloadMode a"
+			}
+		}
+	},
 	"NASSH_OPTIONS_ERROR": {
 		"description": "Error message shown when a user specified option is invalid. All strings here should be translated.",
 		"message": "Unknown option: $OPTION$",
@@ -1781,13 +1891,19 @@
 		"placeholders": {
 			"URL": {
 				"content": "$1",
-				"example": "https://goo.gl/mHrbej"
+				"example": "https://hterm.org/x/faq/reserved-accelerators"
 			}
 		}
 	},
 	"PLUGIN_LOADING": {
 		"description": "Status message displayed while loading the plugin.",
-		"message": "Loading NaCl plugin..."
+		"message": "Loading $NAME$ program...",
+		"placeholders": {
+			"NAME": {
+				"content": "$1",
+				"example": "wasm"
+			}
+		}
 	},
 	"PLUGIN_LOADING_COMPLETE": {
 		"description": "Appended to PLUGIN_LOADING message when loading is complete. The spacing should be retained, but it is not required.",
@@ -1812,6 +1928,14 @@
 	"PREFERENCES_HEADER_URI": {
 		"description": "Menu label to select the protocol handler registration page. This controls settings for e.g. ssh:// URIs.",
 		"message": "URI Handlers"
+	},
+	"PREFERENCES_KEY_IS_LOCAL": {
+		"description": "Text label to show this preference is not synchronized. The setting is only saved locally on this specific system.",
+		"message": "Local preference"
+	},
+	"PREFERENCES_KEY_IS_SYNCED": {
+		"description": "Text label to show this preference is synchronized. The setting is shared among all systems.",
+		"message": "Synced preference"
 	},
 	"PREFERENCES_RESET": {
 		"description": "Message displayed after all preferences (e.g. colors, fonts, etc...) are reset.",
@@ -1850,8 +1974,18 @@
 		"message": "Read Size (KiB)"
 	},
 	"RECONNECT_MESSAGE": {
-		"description": "Message displayed after a connection closes. Do not translate the (R), (C), or (X) fields as they are keyboard shortcuts. Placing them relative to the word is OK as long as it's clear what action will be taken when the keyboard button is pressed. Similarly, using parentheses is not required other than for clarity. Changing case is also OK. For example, these are OK: 'Exit (X)' or '[X]Exit' or whatever makes the most sense for the language.",
-		"message": "(R)econnect, (C)hoose another connection, or E(x)it?"
+		"description": "Message displayed after a connection closes. We capitialize 'Reconnect', 'Choose', and 'Exit' as a hint to the reader that these are the actions they may choose from, but keeping them capitalized as such is not required. Do not translate the (R), (C), or (X) fields as they are keyboard shortcuts. Placing them relative to the word is OK as long as it's clear what action will be taken when the keyboard button is pressed. Similarly, using parentheses is not required other than for clarity. Changing case is also OK. There is an additional (E) keyboard shortcut that is the same as (X), so that may be used as an alternative if the translation uses an E but not an X. For example, these are OK: 'Exit (X)' or '[X]Exit' or '(E)xit' or whatever makes the most sense for the language. The '(default)' text indicates the 'reconnect' action will be taken if the user presses Enter.",
+		"message": "(R)econnect (default), (C)hoose another connection, or E(x)it?"
+	},
+	"RELAY_AUTH_ERROR": {
+		"description": "Displayed on the screen when we fail to authenticate with the relay server (which is like a web proxy for connections).",
+		"message": "Error authenticating with relay server: $URL$",
+		"placeholders": {
+			"URL": {
+				"content": "$1",
+				"example": "http://proxy.example.com:8023/"
+			}
+		}
 	},
 	"RELAY_RETRY": {
 		"description": "Displayed in a text overlay when we experience an error talking to the relay server (which is like a web proxy for connections).",
@@ -1921,6 +2055,34 @@
 		"description": "Label for the optional ssh arguments field. These are command line flags to the ssh program itself.",
 		"message": "SSH Arguments"
 	},
+	"SSH_CERT_CHECK_ERROR": {
+		"description": "Error message shown to the user when checking the SSH certificate status failed. It is printed after a translated 'Checking...' message. The MSG parameter will come directly from the OS or other programs and might be a translated string itself.",
+		"message": " failed: $MSG$",
+		"placeholders": {
+			"MSG": {
+				"content": "$1",
+				"example": "Unable to determine expiry"
+			}
+		}
+	},
+	"SSH_CERT_CHECK_REFRESH": {
+		"description": "Status message shown to the user when we initiate the process to refresh the user's SSH certificates (credentials). This lets them know that other external programs or websites might popup that they need to navigate/approve. This is displayed in an overlay that will automatically hide itself, so no further messages will be shown or appended to it.",
+		"message": "Refreshing SSH certificate..."
+	},
+	"SSH_CERT_CHECK_RESULT": {
+		"description": "Status message shown to the user after checking the expiration time of the user's SSH certificates (credentials). It is prined after a translated 'Checking...' message. The ~ indicates the time is a rough approximation. Everything here may be translated or adjusted as makes sense.",
+		"message": " ~$HOURS$ hours until expiration",
+		"placeholders": {
+			"HOURS": {
+				"content": "$1",
+				"example": "10"
+			}
+		}
+	},
+	"SSH_CERT_CHECK_START": {
+		"description": "Status message shown to the user before we check the expiration time (how 'fresh' they are) of the user's SSH certificates (credentials). A status message will be appended after this message. Everything here may be translated as makes sense.",
+		"message": "Checking SSH certificate freshness..."
+	},
 	"STREAM_OPEN_ERROR": {
 		"description": "Error message displayed when opening a stream (e.g. a file or a network connection) fails. The stream will be a short internal identifier code (always lower case), while the error message will be an error message from the operating system itself (whose translation will be left to the OS if available). Everything may be translated.",
 		"message": "Opening stream $ID$ failed: $ERROR$",
@@ -1939,6 +2101,14 @@
 		"description": "The menu label to clear the terminal screen.",
 		"message": "Terminal Clear"
 	},
+	"TERMINAL_DISABLED_TOOLTIP": {
+		"description": "Tooltip shown over the enterprise policy icon when a guest is disabled by policy.",
+		"message": "This VM has been disabled by your administrator"
+	},
+	"TERMINAL_DROPDOWN_DELETE_ITEM_TEXT": {
+		"description": "The text which tells the user how to use the keyboard to delete an item from a dropdown menu. This could be used in a tooltip or be announced by a screen reader.",
+		"message": "Press the delete key to delete the item."
+	},
 	"TERMINAL_FONT_UNAVAILABLE": {
 		"description": "The title of the notification shown to the user when terminal fails to load a font",
 		"message": "\"$FONT$\" is not available",
@@ -1948,6 +2118,94 @@
 				"example": "Noto Sans Mono"
 			}
 		}
+	},
+	"TERMINAL_HOME_ADD_SSH": {
+		"description": "Label to add a new SSH (Secure SHell) connection.",
+		"message": "Add SSH"
+	},
+	"TERMINAL_HOME_DEFAULT_IDENTITY": {
+		"description": "Label for the default SSH (Secure SHell) identity file option.",
+		"message": "[Default]"
+	},
+	"TERMINAL_HOME_DEFAULT_LINUX_CONTAINER_LABEL": {
+		"description": "Label for default Linux container. Note to translators: 'Linux' is a well known operating system name and should likely not be translated.",
+		"message": "Linux"
+	},
+	"TERMINAL_HOME_DEVELOPER_SETTINGS": {
+		"description": "Label to open system settings at Developer (crostini) subpage.",
+		"message": "Developer Settings"
+	},
+	"TERMINAL_HOME_EDIT_LINUX": {
+		"description": "Label to edit an existing Linux container.",
+		"message": "Edit Linux"
+	},
+	"TERMINAL_HOME_EDIT_SSH": {
+		"description": "Label to edit an existing SSH (Secure SHell) connection.",
+		"message": "Edit SSH"
+	},
+	"TERMINAL_HOME_IMPORT_IDENTITY": {
+		"description": "Label to the button to import SSH identity files",
+		"message": "Import"
+	},
+	"TERMINAL_HOME_LINUX_NOT_ENABLED": {
+		"description": "Help text shown when Linux is not enabled.",
+		"message": "Visit Developer Options to manage Linux"
+	},
+	"TERMINAL_HOME_MANAGE": {
+		"description": "Label to manage Linux developer settings.",
+		"message": "Manage"
+	},
+	"TERMINAL_HOME_MOUNT": {
+		"description": "The label for the mount button. Used to access (mount) remote directories over SSH.  Mounting will add a new entry to the Files app.  Note, translate 'Files' as the ChromeOS Files app.",
+		"message": "Mount to Files"
+	},
+	"TERMINAL_HOME_MOUNTED_TAB_CLOSE_MESSAGE": {
+		"description": "Message displayed after a file system is mounted informing users that closing the current tab will unmount. Note, translate 'Files' as the ChromeOS Files app.",
+		"message": "Keep this tab open. Closing this tab will remove the mount connection from Files."
+	},
+	"TERMINAL_HOME_NEW_LINUX": {
+		"description": "Title for a dialog to create a New Linux container.",
+		"message": "New Linux"
+	},
+	"TERMINAL_HOME_NEW_SSH_CONNECTION": {
+		"description": "Title for a dialog to create a New SSH (Secure SHell) connection",
+		"message": "New SSH connection"
+	},
+	"TERMINAL_HOME_SET_UP": {
+		"description": "Label to set up Linux developer settings.",
+		"message": "Set up"
+	},
+	"TERMINAL_HOME_SSH": {
+		"description": "Label for SSH (Secure SHell) connections section.",
+		"message": "SSH"
+	},
+	"TERMINAL_HOME_SSH_COMMAND": {
+		"description": "Label for the SSH (Secure SHell) command input.",
+		"message": "Command"
+	},
+	"TERMINAL_HOME_SSH_CONNECTION_NAME": {
+		"description": "Users can give an SSH connecton a name by editing a textfield. This is the label for the textfield.",
+		"message": "Connection name"
+	},
+	"TERMINAL_HOME_SSH_DISABLED_BY_POLICY": {
+		"description": "Help text shown when SSH (Secure SHell) has been disabled by policy.",
+		"message": "SSH is disabled by your administrator"
+	},
+	"TERMINAL_HOME_SSH_EMPTY": {
+		"description": "Description shown when there are no SSH connections yet in the list.",
+		"message": "Connections to remote devices will appear here"
+	},
+	"TERMINAL_HOME_SSH_SPECIFY_DESTINATION": {
+		"description": "An error message shown under the command testfield when the user didn't input the destiniation for SSH",
+		"message": "Specify the destination with \"username@hostname\""
+	},
+	"TERMINAL_HOME_TERMINAL_SETTINGS": {
+		"description": "Label to open Terminal settings page.",
+		"message": "Terminal Settings"
+	},
+	"TERMINAL_INPUT_LABEL": {
+		"description": "The label for the terminal input element. This is for accessibility announcements.",
+		"message": "Terminal input"
 	},
 	"TERMINAL_NAME_PREF_ANSI_COLORS": {
 		"description": "Label text shown for the preference to set ANSI colors.  ANSI is an acronym for American National Standards Institute.  Terminals specify a default 16 colors for their display, this configuration allows users to override the default colors.",
@@ -1977,6 +2235,14 @@
 		"description": "Label text shown for preferences where users pick an image (e.g. background image).",
 		"message": "Image"
 	},
+	"TERMINAL_NAME_PREF_LINE_HEIGHT": {
+		"description": "Label text shown for the 'line-height' preference.",
+		"message": "Line height"
+	},
+	"TERMINAL_NAME_PREF_SCROLLBACK_LIMIT": {
+		"description": "Label text shown for the 'scrollback-limit' preference. Scrollback-limit controls how many lines of past terminal output are kept in the buffer. The user can scrollback and see those lines.",
+		"message": "Scrollback limit"
+	},
 	"TERMINAL_NAME_PREF_SHAPE": {
 		"description": "Label text shown for the preference where users pick a cursor shape.",
 		"message": "Shape"
@@ -1997,13 +2263,21 @@
 		"description": "Help text shown for the 'audible-bell-sound' preference. This toggles whether the terminal will play a sound to get the user's attention.",
 		"message": "Audible terminal bell."
 	},
+	"TERMINAL_PREF_LINE_HEIGHT": {
+		"description": "Help text shown for the 'line-height' preference. The terminal screen is referring to the terminal emulator's UI which is a text interface. It is made up of rows (lines) of text.",
+		"message": "The line height for each row of the terminal screen."
+	},
 	"TERMINAL_PREVIEW_LABEL": {
 		"description": "Label for the preview window that allows users to preview their preferences (like color and font choices).",
 		"message": "Preview"
 	},
 	"TERMINAL_PROFILE_LABEL": {
 		"description": "Label for the current terminal emulator profile name. Profiles are used to customize things like color and fonts.",
-		"message": "Current profile"
+		"message": "Profile"
+	},
+	"TERMINAL_PROFILE_NAME_LABEL": {
+		"description": "Label for the current terminal emulator profile name. Profiles are used to customize things like color and fonts.",
+		"message": "Profile name"
 	},
 	"TERMINAL_RESET_MENU_LABEL": {
 		"description": "The menu label to reset the active terminal settings.",
@@ -2040,6 +2314,24 @@
 	"TERMINAL_SETTINGS_DROPDOWN_CURSOR_SHAPE_UNDERLINE": {
 		"description": "Label for cursor shape drowdown 'Underline' option. See HTERM_PREF_CURSOR_SHAPE.",
 		"message": "Underline"
+	},
+	"TERMINAL_SETTINGS_PROFILE_CREATE_DIALOG_TITLE": {
+		"description": "Title for the create profile dialog. The dialog is shown when a user clicks to create a settings profile.",
+		"message": "Create new profile"
+	},
+	"TERMINAL_SETTINGS_PROFILE_DELETE_DIALOG_MESSAGE": {
+		"description": "Message for the delete profile dialog. The confirmation dialog is shown when a user clicks to delete a settings profile.  Do not translate the word 'default'.",
+		"message": "Any connection using this profile will be changed to the default profile"
+	},
+	"TERMINAL_SETTINGS_PROFILE_DELETE_DIALOG_TITLE": {
+		"description": "Title for the delete profile dialog. The confirmation dialog is shown when a user clicks to delete a settings profile.",
+		"message": "Remove $PROFILE$?",
+		"placeholders": {
+			"PROFILE": {
+				"content": "$1",
+				"example": "MyCustomProfile"
+			}
+		}
 	},
 	"TERMINAL_SETTINGS_RESET_DIALOG_MESSAGE": {
 		"description": "Message for the settings theme reset dialog. The confirmation dialog is shown when a user clicks to reset a theme and restore the default colors and settings.",
@@ -2189,9 +2481,25 @@
 		"description": "Title for terminal settings window",
 		"message": "Settings"
 	},
+	"TERMINAL_TITLE_TERMINAL": {
+		"description": "Title for terminal window",
+		"message": "Terminal"
+	},
 	"TERMINAL_TITLE_THEME": {
 		"description": "Title for terminal theme section.  This section shows a list of color themes for styling the terminal",
 		"message": "Theme"
+	},
+	"TERMINAL_TMUX_CONTROLLER_ENCOUNTER_ERROR": {
+		"description": "Message shown to the user when the 'tmux controller' enounters an error. We will print the details of the error after this message. 'tmux' is the name of a software, and it should not be translated.",
+		"message": "Tmux controller encountered an error:"
+	},
+	"TERMINAL_TMUX_INTEGRATION_ACTIVATED": {
+		"description": "Message shown to the user when the terminal activates the 'tmux' integration mode. 'tmux' is the name of a software, and it should not be translated.",
+		"message": "Tmux integration mode activated. Press Ctrl-C to detach tmux, or input tmux commands"
+	},
+	"TERMINAL_TOO_MUCH_OUTPUT_MESSAGE": {
+		"description": "The message to be announced by the screen reader when there is too much output.",
+		"message": "Too much output to announce, navigate to rows manually to read."
 	},
 	"TERMINAL_TRY_AGAIN_WITH_INTERNET": {
 		"description": "Message shown to the user to ask them to try again with the Internet.",
@@ -2207,15 +2515,15 @@
 	},
 	"TIP_11": {
 		"description": "Helpful tip shown to user advertising features. 'rebind' means changing the behavior of a specific shortcut.",
-		"message": "You can rebind keys/shortcuts: https://goo.gl/LWRndr"
+		"message": "You can rebind keys/shortcuts: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"TIP_12": {
 		"description": "Helpful tip shown to user advertising features. Do not translate 'Yubikeys' as it's a product name.",
-		"message": "Use Yubikeys and other smart cards for ssh authentication: https://goo.gl/Hu2o3v"
+		"message": "Use Yubikeys and other smart cards for ssh authentication: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"TIP_13": {
 		"description": "Helpful tip shown to user advertising features. 'inline' means the images will be displayed directly instead of being downloaded.",
-		"message": "Display images inline: https://goo.gl/MnSysj"
+		"message": "Display images inline: https://hterm.org/x/faq/inline-images"
 	},
 	"TIP_14": {
 		"description": "Helpful tip shown to user advertising features. Ctrl/Cmd refer to keyboard buttons. 'macOS' is Apple's operating system also known as 'Mac OS X' and should only be translated if an official translation exists. 'Right clicking' refers to clicking with the mouse. 'Context menu' is the popup menu with items for the user to pick from. Everything may be translated as makes sense.",
@@ -2223,19 +2531,19 @@
 	},
 	"TIP_2": {
 		"description": "Helpful tip shown to user advertising features. Do not translate 'hterm-notify' as it's the name of a program.",
-		"message": "Display notifications in the browser using hterm-notify: https://goo.gl/ZNxGdF"
+		"message": "Display notifications in the browser using hterm-notify: https://hterm.org/x/faq/notify-sh"
 	},
 	"TIP_3": {
-		"description": "Helpful tip shown to user advertising features. Do not translate the 'ssh' string. 'profile name' may be translated, but make it clear that the 'profile name' is something the user needs to enter/replace (like the angle brackets do in the English string). It is a user-defined description for their saved connections.",
-		"message": "Connect from the omnibox by typing 'ssh <profile name>': https://goo.gl/V7o8ki"
+		"description": "Helpful tip shown to user advertising features. Do not translate the 'ssh' string. '<Tab>' represents the keyboard Tab key which the user needs to press after typing 'ssh', and may be translaed accordingly. 'profile name' may be translated, but make it clear that the 'profile name' is something the user needs to enter/replace (like the angle brackets do in the English string). It is a user-defined description for their saved connections.",
+		"message": "Connect from the omnibox by typing 'ssh<Tab><profile name>': https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"TIP_4": {
 		"description": "Helpful tip shown to user advertising features. 'SFTP Mount' and 'Connect' refer to button labels and should be translated using the same text as the MOUNT_BUTTON_LABEL and CONNECT_BUTTON_LABEL messages.",
-		"message": "Chrome OS can mount file systems via SFTP and browse via the Files app. Use 'SFTP Mount' instead of 'Connect'."
+		"message": "ChromeOS can mount file systems via SFTP and browse via the Files app. Use 'SFTP Mount' instead of 'Connect'."
 	},
 	"TIP_5": {
 		"description": "Helpful tip shown to user advertising features. Do not translate the 'ssh://' part as it refers to a web link.",
-		"message": "Connect using ssh:// links in web pages, or save a bookmark: https://goo.gl/zS8EZD"
+		"message": "Connect using ssh:// links in web pages, or save a bookmark: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"TIP_6": {
 		"description": "Helpful tip shown to user advertising features",
@@ -2243,15 +2551,15 @@
 	},
 	"TIP_7": {
 		"description": "Helpful tip shown to user advertising features. Do not translate 'emacs' or 'vim' (they are the names of text editors), and do not translate 'OSC-52' (it refers to a terminal specification).",
-		"message": "Copy to your clipboard from emacs/vim/etc... using OSC-52: https://goo.gl/XSnyLo"
+		"message": "Copy to your clipboard from emacs/vim/etc... using OSC-52: https://hterm.org/x/faq/osc52"
 	},
 	"TIP_8": {
 		"description": "Helpful tip shown to user advertising features",
-		"message": "Chat with fellow hterm/Secure Shell users via chromium-hterm@chromium.org: https://goo.gl/RYHiK"
+		"message": "Chat with fellow hterm/Secure Shell users via chromium-hterm@chromium.org: https://hterm.org/x/contact"
 	},
 	"TIP_9": {
 		"description": "Helpful tip shown to user advertising features",
-		"message": "Found a bug?  Request a new feature?  Let us know: https://goo.gl/vb94JY"
+		"message": "Found a bug?  Request a new feature?  Let us know: https://hterm.org/x/ssh/newbug"
 	},
 	"UNEXPECTED_ERROR": {
 		"description": "Generic message displayed when we encounter an unexpected error.",
@@ -2272,7 +2580,7 @@
 		"message": "Unmount SFTP"
 	},
 	"URL_LABEL": {
-		"description": "The label for a URL. Used to label the URL of a background image. e.g. URL: https://goo.gl/anedTK",
+		"description": "The label for a URL. Used to label the URL of a background image. e.g. URL: https://hterm.org/x/example/bg-img",
 		"message": "URL"
 	},
 	"WELCOME_CHANGELOG": {
@@ -2281,7 +2589,7 @@
 		"placeholders": {
 			"URL": {
 				"content": "$1",
-				"example": "https://goo.gl/YnmXOs"
+				"example": "https://hterm.org/x/ssh/changelog"
 			}
 		}
 	},
@@ -2291,7 +2599,7 @@
 		"placeholders": {
 			"URL": {
 				"content": "$1",
-				"example": "https://goo.gl/muppJj"
+				"example": "https://hterm.org/x/ssh/faq"
 			}
 		}
 	},

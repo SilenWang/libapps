@@ -1,31 +1,35 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import {lib} from '../../libdot/index.js';
+
+import {newBuffer} from './nassh_buffer.js';
+import {Stream} from './nassh_stream.js';
 
 /**
  * Relay ssh-agent messages to another app.
  *
  * @param {number} fd
  * @constructor
- * @extends {nassh.Stream}
+ * @extends {Stream}
  */
-nassh.Stream.SSHAgentRelay = function(fd) {
-  nassh.Stream.apply(this, [fd]);
+export function SshAgentRelayStream(fd) {
+  Stream.apply(this, [fd]);
 
   this.authAgentAppID_ = null;
   this.port_ = null;
   this.pendingMessageSize_ = null;
-  this.writeBuffer_ = nassh.buffer.new(/* autoack= */ true);
-};
+  this.writeBuffer_ = newBuffer(/* autoack= */ true);
+  this.writeCount_ = 0;
+}
 
 /**
- * We are a subclass of nassh.Stream.
+ * We are a subclass of Stream.
  */
-nassh.Stream.SSHAgentRelay.prototype = Object.create(nassh.Stream.prototype);
+SshAgentRelayStream.prototype = Object.create(Stream.prototype);
 /** @override */
-nassh.Stream.SSHAgentRelay.constructor = nassh.Stream.SSHAgentRelay;
+SshAgentRelayStream.constructor = SshAgentRelayStream;
 
 /**
  * Open a connection to agent.
@@ -34,8 +38,7 @@ nassh.Stream.SSHAgentRelay.constructor = nassh.Stream.SSHAgentRelay;
  * @param {function(boolean, ?string=)} onComplete
  * @override
  */
-nassh.Stream.SSHAgentRelay.prototype.asyncOpen = function(
-    settings, onComplete) {
+SshAgentRelayStream.prototype.asyncOpen = async function(settings, onComplete) {
   this.authAgentAppID_ = settings.authAgentAppID;
   this.port_ = chrome.runtime.connect(this.authAgentAppID_);
 
@@ -75,13 +78,17 @@ nassh.Stream.SSHAgentRelay.prototype.asyncOpen = function(
     this.port_.onDisconnect.removeListener(initialDisconnect);
     this.port_.onMessage.addListener(normalOnMessage);
     this.port_.onDisconnect.addListener(normalDisconnect);
-    onComplete(true);
+    if (onComplete) {
+      onComplete(true);
+    }
   };
 
   const initialDisconnect = () => {
     this.port_.onMessage.removeListener(initialOnMessage);
     this.port_.onDisconnect.removeListener(initialDisconnect);
-    onComplete(false, lib.f.lastError());
+    if (onComplete) {
+      onComplete(false, lib.f.lastError());
+    }
   };
 
   this.port_.onMessage.addListener(initialOnMessage);
@@ -92,18 +99,18 @@ nassh.Stream.SSHAgentRelay.prototype.asyncOpen = function(
 /**
  * @override
  */
-nassh.Stream.SSHAgentRelay.prototype.close = function() {
+SshAgentRelayStream.prototype.close = function() {
   if (this.port_) {
     this.port_.disconnect();
   }
-  nassh.Stream.prototype.close.call(this);
+  Stream.prototype.close.call(this);
 };
 
 /**
  * Check whether there is enough data in the write buffer to constitute a
  * packet. If so, send packet and handle reply.
  */
-nassh.Stream.SSHAgentRelay.prototype.trySendPacket_ = function() {
+SshAgentRelayStream.prototype.trySendPacket_ = function() {
   // See if we've scanned the message length yet (first 4 bytes).
   if (this.pendingMessageSize_ === null) {
     if (this.writeBuffer_.getUnreadCount() < 4) {
@@ -145,7 +152,7 @@ nassh.Stream.SSHAgentRelay.prototype.trySendPacket_ = function() {
  * @param {function(number)} onSuccess
  * @override
  */
-nassh.Stream.SSHAgentRelay.prototype.asyncWrite = function(data, onSuccess) {
+SshAgentRelayStream.prototype.asyncWrite = function(data, onSuccess) {
   if (!data.byteLength) {
     return;
   }
@@ -155,5 +162,8 @@ nassh.Stream.SSHAgentRelay.prototype.asyncWrite = function(data, onSuccess) {
   setTimeout(this.trySendPacket_.bind(this), 0);
 
   // Note: report binary length written.
-  onSuccess(data.byteLength);
+  if (onSuccess) {
+    this.writeCount_ += data.byteLength;
+    onSuccess(this.writeCount_);
+  }
 };

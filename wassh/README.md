@@ -1,7 +1,22 @@
-# WASSH PoC
+# WASSH: WebAssembly SSH Client
 
-To experiment with this:
+This is the JS code for running an SSH client via WASM.
+It is largely a standalone module and does not include other critical parts.
+Consult the other projects in the stack:
 
-1. Run `./build.sh` in this dir.
-2. Run `npm start` in the nassh/ dir to create a web server.
-3. Visit http://127.0.0.1:8080/wassh/test.html
+* [wasi-js-bindings]: WASI JavaScript Bindings
+* [nassh]: The connection UI & overall runtime
+* [ssh_client]: Port of OpenSSH to WASM
+
+For details on how wassh implements various subsystems:
+
+* [signals](./docs/signals.md): Signal emulation.
+* [sockets](./docs/sockets.md): Network support.
+
+A presentation is also available:
+[WASI: A WASM Journey](https://docs.google.com/presentation/d/1IwykneyXqDqyJHOs0zKvHQw9_WlWVmkDg2CuFSoUCUE/preview).
+
+
+[nassh]: ../nassh/
+[ssh_client]: ../ssh_client/
+[wasi-js-bindings]: ../wasi-js-bindings/

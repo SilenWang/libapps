@@ -1,5 +1,10 @@
 # Various Test Data
 
+*** note
+**Warning: This document is old & has moved.  Please update any links:**<br>
+https://chromium.googlesource.com/apps/libapps/+/HEAD/hterm/test_data/
+***
+
 These are test files for checking behavior/rendering of hterm.
 They come from a bunch of random sources.
 
@@ -17,7 +22,7 @@ These are used by [hterm_vt_canned_tests.js](../js/hterm_vt_canned_tests.js).
 
 They were created via [Vttest](https://invisible-island.net/vttest/).
 
-See the [hacking document](../doc/hack.md) and
+See the [hacking document](../docs/hack.md) and
 [bin/vtscope.py](../bin/vtscope.py) for more details.
 
 * [charsets.log](./charsets.log)

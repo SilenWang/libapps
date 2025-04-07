@@ -1,8 +1,8 @@
-# Copyright 2018 The Chromium OS Authors. All rights reserved.
+# Copyright 2018 The ChromiumOS Authors
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-[MASTER]
+[MAIN]
 
 # Use multiple processes to speed up Pylint.
 jobs = 0
@@ -10,27 +10,22 @@ jobs = 0
 # List of plugins (as comma separated values of python modules names) to load,
 # usually to register additional checkers.
 load-plugins=
+    pylint.extensions.bad_builtin,
     pylint.extensions.docstyle,
-
-# Configure quote preferences.
-string-quote = single-avoid-escape
-triple-quote = double
-docstring-quote = double
 
 
 [MESSAGES CONTROL]
 
 # not-callable throws a lot of false positives with pylint-1.6.
 disable=
+    duplicate-code,
     fixme,
     invalid-name,
-    locally-enabled,
     locally-disabled,
     no-else-break,
     no-else-continue,
     no-else-return,
     not-callable,
-    relative-import,
     too-few-public-methods,
     too-many-arguments,
     too-many-branches,
@@ -66,10 +61,8 @@ bad-functions=
     apply,
     exit,
     filter,
-    input,
     map,
     quit,
-    raw_input,
     reduce,
 
 

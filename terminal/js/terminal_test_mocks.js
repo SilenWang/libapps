@@ -1,13 +1,6 @@
-// Copyright 2019 The Chromium OS Authors. All rights reserved.
+// Copyright 2019 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
-
-/**
- * @suppress {constantProperty} Allow tests in browsers.
- */
-window.chrome = window.chrome || {};
 
 /**
  * Mock Event.
@@ -56,19 +49,19 @@ MockEvent.prototype.dispatch = function(...args) {
  * @private
  * @constructor
  */
-function MockTerminalPrivate() {
+export function MockTerminalPrivate() {
   /**
    * @private {!Object<string, !Array<function(...*)>>}
    * @const
    */
   this.observers_ = {};
   this.onProcessOutput = new MockEvent();
-  this.onA11yStatusChanged = new MockEvent();
+  this.onPrefChanged = new MockEvent();
 
   /** @type {string} */
   this.openVmshellProcessId = '';
   this.croshSettings = {};
-  this.a11yStatus = false;
+  this.prefs = {};
 }
 
 /**
@@ -224,15 +217,16 @@ MockTerminalPrivate.prototype.onTerminalResize = function(
 };
 
 /**
- * Returns the current a11y status.
+ * Returns the specified prefs.
  *
- * @param {function(boolean)} callback Callback that will be called
- *     with the current a11y status.
+ * @param {!Array<string>} prefPaths paths of prefs to fetch.
+ * @param {function(!Object)} callback Callback that will be called
+ *     with prefs.
  */
-MockTerminalPrivate.prototype.getA11yStatus = function(callback) {
+MockTerminalPrivate.prototype.getPrefs = function(prefPaths, callback) {
   setTimeout(() => {
-    callback(this.a11yStatus);
-    this.notifyObservers_('getA11yStatus', [callback]);
+    callback(this.prefs);
+    this.notifyObservers_('getPrefs', [prefPaths, callback]);
   }, 0);
 };
 
@@ -251,12 +245,11 @@ MockTerminalPrivate.prototype.openOptionsPage = function(callback) {
 /**
  * Open the Terminal tabbed window.
  *
- * @param {function()} callback Callback that will be called when complete.
+ * @param {!Object=} data
  */
-MockTerminalPrivate.prototype.openWindow = function(callback) {
+MockTerminalPrivate.prototype.openWindow = function(data) {
   setTimeout(() => {
-    callback();
-    this.notifyObservers_('openWindow', [callback]);
+    this.notifyObservers_('openWindow', [data]);
   }, 0);
 };
 
@@ -328,3 +321,283 @@ class MockLocation {
 MockLocation.prototype.replace = function(url) {
   this.url = new URL(`${url}`, this.url);
 };
+
+/**
+ * A controller for mocking chrome.tabs.
+ */
+export class MockTabsController {
+  constructor() {
+    this.origTabs_ = chrome.tabs;
+
+    this.currentTab = {
+      id: 123,
+      active: true,
+      windowId: 456,
+    };
+
+    this.mockTabs = {
+      onActivated: new MockEvent(),
+      getCurrent: (callback) => setTimeout(callback, 0, this.currentTab),
+    };
+  }
+
+  /**
+   * Start mocking.
+   *
+   * @suppress {constantProperty} Reassigning to chrome.tabs.
+   * @suppress {checkTypes} The mock is not an exact match.
+   */
+  start() {
+    chrome.tabs = this.mockTabs;
+  }
+
+  /**
+   * Stop mocking.
+   *
+   * @suppress {constantProperty} Reassigning to chrome.tabs.
+   */
+  stop() {
+    chrome.tabs = this.origTabs_;
+  }
+}
+
+/**
+ * @typedef {{
+ *   history: !Array<!Array>,
+ *   waiter: ?{
+ *     times: number,
+ *     resolve: function(!Array<!Array>),
+ *   },
+ * }}
+ */
+let MethodData;
+
+/**
+ * Mock an object. Note that the instance itself does not mock the properties
+ * and methods. Instead, the "proxy" object does that. See the following
+ * example:
+ *
+ *     const baseObj = {a: 123, b: () => 456};
+ *     const mock = new MockObject(baseObj);
+ *     const proxy = mock.proxy;
+ *
+ *     // Access properties of baseObj.
+ *     assert.equal(proxy.a, 123);
+ *     assert.equal(proxy.b(), 456);
+ *
+ *     // Set properties.
+ *     proxy.a = proxy.c = 789;
+ *     assert.equal(proxy.a, 789);
+ *     assert.equal(proxy.c, 789);
+ *
+ *     // Anything not in `baseObj` are mocked as methods, and the calls are
+ *     // recorded.
+ *     proxy.foo(10, 'hello');
+ *     proxy.foo(20, 'world');
+ *     assert.deepEqual(mock.getMethodHistory('foo'),
+ *         [[10, 'hello'], [20, 'world']]);
+ */
+export class MockObject {
+  /**
+   * @param {!Object=} baseObj See the getter `proxy` for details.
+   */
+  constructor(baseObj) {
+    if (baseObj === undefined) {
+      baseObj = {};
+    }
+    this.baseObj = baseObj;
+
+    /** @type {!Map<string, !MethodData>} */
+    this.perMethodData_ = new Map();
+    this.proxy_ = new Proxy(baseObj, {
+      get: (baseObj, prop) => {
+        if (baseObj.hasOwnProperty(prop)) {
+          return baseObj[prop];
+        }
+        // If the property is not in the baseObj, we mock it as a method.
+        return (...args) => {
+          this.methodCalled(prop, ...args);
+        };
+      },
+
+      set: (baseObj, prop, value) => {
+        baseObj[prop] = value;
+        return true;
+      },
+    });
+  }
+
+  /**
+   * Return a proxy object.
+   *
+   * `this.proxy.foo` will return `baseObj.foo` if it exists, where `baseObj` is
+   * the argument passed to the constructor. Otherwise, `this.proxy.foo` will
+   * return a function. Calls to the function will be recorded, and you can
+   * access the call history from, for example, `this.getMethodHistory()`.
+   *
+   * `this.proxy.foo = x` will always set `baseObj.foo = x`.
+   *
+   * @return {*} The proxy. Note that we annotate the type as '*' to allow the
+   *     user to cast it to any type they want.
+   */
+  get proxy() {
+    return this.proxy_;
+  }
+
+  /**
+   * (Manually) record a call to a method.
+   *
+   * @param {string} methodName
+   * @param {!Array} args
+   */
+  methodCalled(methodName, ...args) {
+    const methodData = this.getMethodData_(methodName);
+    methodData.history.push(args);
+    if (methodData.waiter &&
+        methodData.waiter.times <= methodData.history.length) {
+      methodData.waiter.resolve(methodData.history);
+      methodData.waiter = null;
+    }
+  }
+
+  /**
+   * Return the call history of a method.
+   *
+   * @param {string} methodName
+   * @return {!Array<!Array>} The list of arguments. One entry per call.
+   */
+  getMethodHistory(methodName) {
+    return this.getMethodData_(methodName).history;
+  }
+
+  /**
+   * Like getMethodHistory(), but also clear the history.
+   *
+   * @param {string} methodName
+   * @return {!Array<!Array>} The list of arguments. One entry per call.
+   */
+  popMethodHistory(methodName) {
+    const methodData = this.getMethodData_(methodName);
+    const history = methodData.history;
+    methodData.history = [];
+    return history;
+  }
+
+  /**
+   * Return the arguments of the last call to the method.
+   *
+   * @param {string} methodName
+   * @return {!Array}
+   */
+  getMethodLastArgs(methodName) {
+    const history = this.getMethodHistory(methodName);
+    if (history.length === 0) {
+      throw new Error(`method ${methodName} hasn't been called`);
+    }
+    return history[history.length - 1];
+  }
+
+  /**
+   * Return the call history when the size of the history is larger or equal to
+   * `times`. You can pop the history before calling this to make sure that it
+   * waits for future calls.
+   *
+   * @param {string} methodName
+   * @param {number=} times
+   * @return {!Promise<!Array<!Array>>}
+   */
+  async whenCalled(methodName, times = 1) {
+    const methodData = this.getMethodData_(methodName);
+
+    if (methodData.history.length >= times) {
+      return methodData.history;
+    }
+
+    if (methodData.waiter) {
+      throw new Error('waiter is not empty');
+    }
+
+    return new Promise((resolve) => {
+      /** @suppress {checkTypes} */
+      methodData.waiter = {times, resolve};
+    });
+  }
+
+  /**
+   * @param {string} methodName
+   * @return {!MethodData}
+   */
+  getMethodData_(methodName) {
+    if (!this.perMethodData_.has(methodName)) {
+      this.perMethodData_.set(methodName, {history: [], waiter: null});
+    }
+    return this.perMethodData_.get(methodName);
+  }
+
+}
+
+/**
+ * Like MockObject, but for a function. Similarly, the instance itself is not
+ * callable, but `this.proxy` is.
+ */
+export class MockFunction {
+  constructor() {
+    this.mockObject_ = new MockObject();
+    this.name_ = 'foo';
+  }
+
+  /**
+   * (Manually) record a call.
+   *
+   * @param {!Array} args
+   */
+  called(...args) {
+    this.mockObject_.methodCalled(this.name_, ...args);
+  }
+
+  /**
+   * Return a function. Calls to the function will be recorded, and you can
+   * access the call history from, for example, `this.getHistory()`.
+   *
+   * @return {function(...*)}
+   */
+  get proxy() {
+    return this.mockObject_.proxy[this.name_];
+  }
+
+  /**
+   * Get call history.
+   *
+   * @return {!Array<!Array>} The list of arguments. One entry per call.
+   */
+  getHistory() {
+    return this.mockObject_.getMethodHistory(this.name_);
+  }
+
+  /**
+   * Like getHistory(), but also clear the history.
+   *
+   * @return {!Array<!Array>} The list of arguments. One entry per call.
+   */
+  popHistory() {
+    return this.mockObject_.popMethodHistory(this.name_);
+  }
+
+  /**
+   * Return the arguments of the last call.
+   *
+   * @return {!Array}
+   */
+  getLastArgs() {
+    return this.mockObject_.getMethodLastArgs(this.name_);
+  }
+
+  /**
+   * See MockObject.whenCalled().
+   *
+   * @param {number=} times
+   */
+  async whenCalled(times = 1) {
+    await this.mockObject_.whenCalled(this.name_, times);
+  }
+}

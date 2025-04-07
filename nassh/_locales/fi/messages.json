@@ -15,7 +15,7 @@
 		"message": "Tallennetaanko tämän SSH-käyttökerran PIN-koodi välimuistiin? (y/N):"
 	},
 	"cancel_button_label": {
-		"message": "Peruuta"
+		"message": "Peru"
 	},
 	"changelog": {
 		"message": "Muutosloki"
@@ -35,6 +35,9 @@
 	"command_startup_failed": {
 		"message": "Komento $1 epäonnistui: $2"
 	},
+	"confirm_button_label": {
+		"message": "Vahvista"
+	},
 	"connect_button_label": {
 		"message": "Yhdistä"
 	},
@@ -47,12 +50,6 @@
 	"connection_dialog_name": {
 		"message": "Yhteyden valintaikkuna"
 	},
-	"console_crosh_options_notice": {
-		"message": "Nyt voit käyttää valintojen omaa sivua\nsuorien term_-komentojen sijaan.\nAvaa se painamalla $1 tai klikkaamalla tätä:\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "Nyt voit käyttää valintojen omaa sivua\nsuorien term_‑komentojen sijaan.\n$1"
-	},
 	"del_keycap": {
 		"message": "[DEL]"
 	},
@@ -60,7 +57,7 @@
 		"message": "Poista"
 	},
 	"disconnect_message": {
-		"message": "NaCl-laajennus suljettu, tilakoodi $1"
+		"message": "Ohjelmasta poistuttu. Statuskoodi: $1"
 	},
 	"enter_keycap": {
 		"message": "[ENTER]"
@@ -107,6 +104,9 @@
 	"field_username_placeholder": {
 		"message": "käyttäjänimi"
 	},
+	"file_label": {
+		"message": "Tiedosto"
+	},
 	"found_relay": {
 		"message": "Löydetty välityspalvelin: $1"
 	},
@@ -125,11 +125,29 @@
 	"hterm_button_block": {
 		"message": "Estä"
 	},
+	"hterm_button_close": {
+		"message": "Sulje"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "Sulje hakupalkki"
+	},
+	"hterm_button_find": {
+		"message": "Etsi"
+	},
+	"hterm_button_next": {
+		"message": "Seuraava"
+	},
 	"hterm_button_page_down": {
 		"message": "Page down"
 	},
 	"hterm_button_page_up": {
 		"message": "Page up"
+	},
+	"hterm_button_previous": {
+		"message": "Edellinen"
+	},
+	"hterm_find_result_count": {
+		"message": "$1 tulosta"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "Lataus epäonnistui: $1"
@@ -242,6 +260,12 @@
 	"hterm_name_pref_environment": {
 		"message": "Ympäristömuuttujat"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "Löytyneiden tulosten korostusväri"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "Löytyneiden tulosten valittu korostusväri"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "Tekstin fonttiperhe"
 	},
@@ -266,6 +290,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "Käytä oletusarvoisia käyttöjärjestelmän sidontoja/pikanäppäimiä"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "Rivikorkeuden täytekoko"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "Medianäppäimet ovat F-näppäimiä"
 	},
@@ -282,7 +309,7 @@
 		"message": "Page Up/Down ‑näppäimen vierityskäyttäytyminen"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Alt+1–9: välilehden vaihtamiskäyttäytyminen"
+		"message": "Alt+1–9: välilehden/sovelluksen vaihtamiskäyttäytyminen"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Ctrl+N: uuden ikkunan käyttäytyminen"
@@ -308,8 +335,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "Salli liittäminen vetämällä ja pudottamalla"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "Vastaanota merkkijärjestelmä"
+	"hterm_name_pref_screen_border_color": {
+		"message": "Näytön reunuksen väri"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "Näytön reunuksen koko"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "Näytön täytteiden koko"
@@ -353,6 +383,9 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "Automaattinen valinnan pysäytys (oikealle)"
 	},
+	"hterm_notify_copy": {
+		"message": "Kopioitu"
+	},
 	"hterm_options_button_label": {
 		"message": "Valinnat"
 	},
@@ -366,7 +399,7 @@
 		"message": "Saako etäisäntä näyttää kuvia terminaalissa\n\nOletuksena lähetämme kehotteita, kunnes valinta tehdään."
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "Jos määritetty, tämä kumoaa Chrome-käyttöjärjestelmän Alt+Askelpalautin->Del-uudelleenmäärityksen, jolloin Alt+Askelpalautin on oikeasti Alt+Askelpalautin."
+		"message": "Jos määritetty, tämä kumoaa ChromeOS:n Alt+Askelpalautin->Del-uudelleenmäärityksen, jolloin Alt+Askelpalautin on oikeasti Alt+Askelpalautin."
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "Valitse heuristinen AltGr-tunnistus.\n\nnull: Tunnista automaattisesti navigator.language-arvon perusteella:\n      en-us => none, muut arvot => right-alt.\nnone: Laita kaikki AltGr-emulointi pois päältä.\nctrl-alt: Oleta, että Ctrl+Alt on AltGr.\nleft-alt: Oleta, että vasen Alt on AltGr.\nright-alt: Oleta, että oikea Alt on AltGr."
@@ -384,7 +417,7 @@
 		"message": "Tekstin taustaväri, jos muita väriattribuutteja ei ole"
 	},
 	"hterm_pref_background_image": {
-		"message": "Taustakuvan CSS-arvo Jätä se tyhjäksi, jos kuvaa ei ole.\n\nEsimerkiksi:\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "Taustakuvan CSS-arvo Jätä se tyhjäksi, jos kuvaa ei ole.\n\nEsimerkiksi:\n  url(https://hterm.org/x/example/bg-img)\n  linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "Taustakuvan sijainnin CSS-arvo\n\nEsimerkki:\n  10% 10%\n  center"
@@ -467,6 +500,12 @@
 	"hterm_pref_environment": {
 		"message": "Ympäristön alkutilan oletusmuuttujat objektina"
 	},
+	"hterm_pref_find_result_color": {
+		"message": "Taustaväri, jolla korostetaan löydetyt tulokset."
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "Taustaväri, jolla korostetaan valitut löydetyt tulokset."
+	},
 	"hterm_pref_font_family": {
 		"message": "Terminaalitekstin oletusfonttiperhe"
 	},
@@ -486,10 +525,13 @@
 		"message": "Jos tosi, Home- ja End-näppäimiä käytetään terminaalin vierityspalkin ohjaamiseen ja yhdistelmä Vaihto+Home tai Vaihto+End lähetetään etäisännälle. Jos epätosi, Home- ja End-näppäimet lähetetään etäisännälle ja Vaihto+Home tai Vaihto+End vierittävät."
 	},
 	"hterm_pref_keybindings": {
-		"message": "Näppäinyhdistelmien ja niihin liittyvien näppäintoimintojen kartta. Näppäinyhdistelmä sisältää muokkausnäppäimen painalluksia (nolla tai useampia) sekä niitä seuraavan näppäinkoodin. Näppäinkoodit voivat olla desimaali- tai heksadesimaalilukuja tai näppäintunnisteita. Näppäintoiminnot voidaan määrittää isännälle lähetettäväksi merkkijonoksi tai toimintotunnisteeksi. Voit lukea kattavan esittelyn täältä: https://goo.gl/LWRndr.\n\nEsimerkkejä:\n{\n  \"Ctrl+Alt-K\": \"clearTerminal\",\n  \"Ctrl+Shift-L\": \"PASS\",\n  \"Ctrl+H\": \"'Hei maailma'\"\n}"
+		"message": "Näppäinyhdistelmien ja niihin liittyvien näppäintoimintojen kartta. Näppäinyhdistelmä sisältää muokkausnäppäimen painalluksia (nolla tai useampia) sekä niitä seuraavan näppäinkoodin. Näppäinkoodit voivat olla desimaali- tai heksadesimaalilukuja tai näppäintunnisteita. Näppäintoiminnot voidaan määrittää isännälle lähetettäväksi merkkijonoksi tai toimintotunnisteeksi. Voit lukea kattavan esittelyn täältä: https://hterm.org/x/docs/keyboard-bindings.\n\nEsimerkkejä:\n{\n  \"Ctrl+Alt-K\": \"clearTerminal\",\n  \"Ctrl+Shift-L\": \"PASS\",\n  \"Ctrl+H\": \"'Hei maailma'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "Pitääkö yleisiä käyttöjärjestelmän sidontoja noudattaa htermin omaan käyttöön kaappauksen sijaan."
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "Terminaalinäytön rivien välissä oleva täyte pikseleinä"
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "Jos arvo on tosi, medianäppäimet muunnetaan niitä vastaaviksi F-näppäimiksi. Jos arvo on epätosi, selain käsittelee näppäimet."
@@ -498,16 +540,16 @@
 		"message": "Lähetä ESC-etuliite, kun näppäintä painetaan Meta-näppäimen ollessa painettuna.\n\nKun se on päällä, esimerkiksi Meta+K-yhdistelmä lähettää ^[k-yhdistelmän, aivan kuten Esc- ja k-näppäimen painaminen. Jos se on pois päältä, lähetetään vain k."
 	},
 	"hterm_pref_mouse_paste_button": {
-		"message": "Hiiren liittämispainike. Jos arvo on tyhjä, käytetään automaattista tunnistusta.\n\nJos painike tunnistetaan automaattisesti, muissa kuin X11-käyttöympäristöissä (myös Chrome-käyttöjärjestelmässä) käytetään hiiren keskimmäistä painiketta. X11:ssä käytetään hiiren oikeaa painiketta (sillä ikkunoiden natiivin hallintatoiminnon pitäisi käyttää liittämiseen hiiren keskimmäistä painiketta).\n\n0 == vasen (ensisijainen) painike\n1 == keskimmäinen (täydentävä) painike\n2 == oikea (toissijainen) painike\n\nTämä asetus ei riipu mouse-right-click-paste-asetuksesta.\n\nHuom. Tämä asetus toimii oikein riippumatta siitä, onko hiiri vasen- vai oikeakätinen malli."
+		"message": "Hiiren liittämispainike.\n\nJos painike tunnistetaan automaattisesti, muissa kuin X11-käyttöympäristöissä (myös ChromeOS:ssä) käytetään hiiren keskimmäistä painiketta. X11:ssä käytetään hiiren oikeaa painiketta (sillä ikkunahallinnan pitäisi käyttää liittämiseen hiiren keskimmäistä painiketta).\n\n0 == vasen (ensisijainen) painike\n1 == keskimmäinen (täydentävä) painike\n2 == oikea (toissijainen) painike\n\nTämä valinta ei riipu kakkospainikkeella liittämisen asetuksesta.\n\nHuom. Ensi- ja toissijainen painike toimivat sekä vasen- että oikeakätisellä hiirellä."
 	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "Liittäminen hiiren oikean painikkeen painalluksella\n\nTämä asetus ei riipu mouse-paste-button-asetuksesta.\n\nHuom. Tämä asetus toimii oikein riippumatta siitä, onko hiiri vasen- vai oikeakätinen malli."
+		"message": "Liittäminen hiiren oikean painikkeen painalluksella\n\nTämä asetus ei riipu mouse-paste-button-asetuksesta.\n\nHuom. Ensi- ja toissijainen painike toimivat sekä vasen- että oikeakätisellä hiirellä."
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "Jos tosi, Page Up- ja Page Down ‑näppäimiä käytetään terminaalin vierityspalkin ohjaamiseen ja Vaihto+Page Up / Vaihto+Page Down ‑yhdistelmä lähetetään etäisännälle. Jos epätosi, Page Up ja Page Down ‑painallukset lähetetään etäisännälle ja Vaihto+Page Up / Vaihto+Page Down ‑yhdistelmä vierittää."
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "Lähetetäänkö Alt+1–9-painallukset selaimelle\n\nTästä on hyötyä htermin toimiessa selaimen välilehdellä, koska voit jatkaa Chromen välilehtien pikanäppäinten käyttöä. Kun hterm ei toimi välilehdellä, näppäinpainallukset kannattaa lähettää isännälle, jotta niitä voidaan käyttää vim- tai emacs-toimintojen kanssa.\n\nJos arvo on tosi, selain käsittelee Alt+1–9-painallukset. Jos arvo on epätosi, Alt+1–9-painallukset lähetetään isännälle. Jos arvo on tyhjä, tunnistus suoritetaan automaattisesti selainympäristön ja ikkunatyypin mukaan."
+		"message": "Lähetetäänkö Alt+1–9-painallukset selaimelle\n\nTästä on hyötyä htermin toimiessa selaimen välilehdellä, koska voit jatkaa Chromen välilehtien/sovellusten pikanäppäinten käyttöä. Kun hterm ei toimi välilehdellä, näppäinpainallukset kannattaa lähettää isännälle, jotta niitä voidaan käyttää vim- tai emacs-toimintojen kanssa.\n\nJos arvo on tosi, selain käsittelee Alt+1–9-painallukset. Jos arvo on epätosi, Alt+1–9-painallukset lähetetään isännälle. Jos arvo on tyhjä, tunnistus suoritetaan automaattisesti selainympäristön ja ikkunatyypin mukaan."
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "Lähetetäänkö Ctrl+N selaimelle\n\nJos tosi, selain käsittelee Ctrl+N-komennon \"uusi ikkuna\" ‑pikanäppäimenä. Jos epätosi, Ctrl+N lähetetään isännälle."
@@ -533,8 +575,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "Jos tosi, vedetty ja pudotettu teksti liitetään terminaaliin.\nJos epätosi, pudotettu teksti ohitetaan."
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "Määritä merkkijärjestelmä, jota odotetaan isännän lähettämältä datalta. Jos merkkijärjestelmät eivät täsmää, visuaalisia virheitä voi ilmetä.\n\nKelvollisia arvoja ovat \"utf-8\" ja \"raw\"."
+	"hterm_pref_screen_border_color": {
+		"message": "Terminaalinäyttöä ympäröivän reunuksen väri.\n\nTämä vaikuttaa terminaalinäyttöä ympäröivän reunuksen väriin luoden näkyvän viivan näytön reunoille."
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "Terminaalinäyttöä ympäröivän reunuksen koko pikseleinä.\n\nTämä vaikuttaa terminaalinäyttöä ympäröivän reunuksen kokoon luoden näkyvän viivan näytön reunoille."
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "Terminaalinäytön rajoja ympäröivä täyte pikseleinä.\n\nTämä vaikuttaa terminaalinäyttöä ympäröivään rajaan, ja käyttäjä voi lisätä näytön reunoille näkyvää täytettä."
@@ -641,9 +686,6 @@
 	"loading_label": {
 		"message": "Ladataan…"
 	},
-	"migrate_to_ext": {
-		"message": "Huom. Siirry uuteen Secure Shell ‑laajennukseen ($1).\nChrome-sovellukset poistetaan käytöstä, joten tämä versio ei saa päivityksiä jatkossa.\nKatso lisätietoja siirto-oppaasta ($2)."
-	},
 	"missing_param": {
 		"message": "Puuttuva parametri: $1"
 	},
@@ -660,7 +702,7 @@
 		"message": "Vie tiedosto terminaaliin"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "Vaihda työhakemistoa"
+		"message": "Vaihda etätyöhakemistoa"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "Muuta polkujoukkoa"
@@ -672,7 +714,7 @@
 		"message": "Muuta polkujen omistajaa"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "Tyhjennä nykyinen terminaalinäyttö."
+		"message": "Tyhjennä nykyinen terminaalinäyttö"
 	},
 	"nasftp_cmd_clip_help": {
 		"message": "Kopioi tiedosto leikepöydälle (oletus: 10 MiB alussa)"
@@ -684,7 +726,7 @@
 		"message": "Värien käyttö päälle/pois"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "Kopioi lähde kohteeseen"
+		"message": "Kopioi etäpolku toiseen etäpolkuun"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "Poista tiedostot"
@@ -702,22 +744,52 @@
 		"message": "Ladataan tiedostoa: $1 ($2)"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "Lataa tiedostoja"
+		"message": "Lataa yksi tiedosto"
 	},
 	"nasftp_cmd_help_help": {
 		"message": "Tämä ohjenäyttö"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "Muuta paikallista työhakemistoa"
+	},
 	"nasftp_cmd_list_help": {
 		"message": "Näytä hakemiston tiedot"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "Lisää paikallisen hakemiston tiedot"
+	},
 	"nasftp_cmd_ln_help": {
 		"message": "Luo polkuun linkki, joka johtaa kohteeseen"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "Näytä nykyinen paikallinen työhakemisto"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "Paikallinen työhakemisto: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "Lataa useita tiedostoja"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "Luo hakemistoja"
 	},
 	"nasftp_cmd_move_help": {
 		"message": "Nimeä tiedosto uudelleen"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "Lähetä useita tiedostoja"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "Jatka useiden tiedostojen latausta"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "Jatka useiden tiedostojen lähetystä"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "asetukset"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "Valitse asetus tai poista sen valinta"
 	},
 	"nasftp_cmd_prompt_help": {
 		"message": "Aseta kehotteen merkkijono"
@@ -729,7 +801,7 @@
 		"message": "Lähetetään tiedostoa: $1 ($2) ($3)"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "Näytä nykyinen työhakemisto"
+		"message": "Näytä nykyinen etätyöhakemisto"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "Etätyöhakemisto: $1"
@@ -739,6 +811,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "Ilmoita polkuja ensisijaisiksi"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "Jatka yhden tiedoston lataamista"
 	},
 	"nasftp_cmd_reput_help": {
 		"message": "Jatka tiedostojen lähettämistä"
@@ -764,6 +839,12 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "Luo polkuun symlink, joka johtaa kohteeseen"
 	},
+	"nasftp_cmd_touch": {
+		"message": "kosketus"
+	},
+	"nasftp_cmd_touch_help": {
+		"message": "Päivitä tiedostojen pääsy- ja muokkausajat"
+	},
 	"nasftp_cmd_truncate_help": {
 		"message": "Lyhennä polut 0 tavuun"
 	},
@@ -774,7 +855,7 @@
 		"message": "Näytä nykyinen protokollaversio"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "SFTP-protokollan versiotiedot:\n  paikallinen: $1\n  palvelin: $1"
+		"message": "SFTP-protokollan versiotiedot:\n  paikallinen: $1\n  palvelin: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: tiedoston loppu"
@@ -795,7 +876,7 @@
 		"message": "VIRHE: $1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: laajennus $2 ei ole saatavilla"
+		"message": "$1: pakollinen \"$2\"-laajennus ei käytettävissä tällä palvelimella"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2: ei tavallinen tiedosto"
@@ -809,6 +890,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: liikaa argumentteja"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: tuntematon argumentti \"$2\""
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: tuntematon komento"
 	},
@@ -820,6 +904,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "$1 tavua siirretty $2 sekunnissa ($3/s)"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "Jos lataaminen ei onnistu, kokeile tätä: $1"
 	},
 	"nassh_options_error": {
 		"message": "Tuntematon vaihtoehto: $1"
@@ -840,7 +927,7 @@
 		"message": "[Pro-vinkki] Kun käytät Avaa ikkunassa- tai Koko näyttö ‑toimintoa, Ctrl+W ei sulje terminaalia.\n[Pro-vinkki] Katso lisätietoja: $1"
 	},
 	"plugin_loading": {
-		"message": "Ladataan NaCl-laajennusta…"
+		"message": "Ladataan ohjelmaa: $1…"
 	},
 	"plugin_loading_complete": {
 		"message": " valmis."
@@ -862,6 +949,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "URI-käsittelijät"
+	},
+	"preferences_key_is_local": {
+		"message": "Paikallinen asetus"
+	},
+	"preferences_key_is_synced": {
+		"message": "Synkronoitu asetus"
 	},
 	"preferences_reset": {
 		"message": "Asetukset on nollattu"
@@ -888,10 +981,16 @@
 		"message": "Lukemiskoko (KiB)"
 	},
 	"reconnect_message": {
-		"message": "Haluatko yhdistää uudelleen (r), valita toisen yhteystavan (c) vai poistua (x)?"
+		"message": "Haluatko yhdistää uudelleen (oletus, r), valita toisen yhteystavan (c) vai poistua (x)?"
+	},
+	"relay_auth_error": {
+		"message": "Välityspalvelimessa todentamisessa tapahtui virhe: $1"
 	},
 	"relay_retry": {
 		"message": "Yritetään uudelleen…"
+	},
+	"remove_label": {
+		"message": "Poista"
 	},
 	"request_pin_prompt": {
 		"message": "Avaa avaimen $1 lukitus ($2, $3) antamalla PIN-koodi ($4 yritystä jäljellä):"
@@ -901,6 +1000,9 @@
 	},
 	"save_label": {
 		"message": "Tallenna"
+	},
+	"select_label": {
+		"message": "Valitse"
 	},
 	"send_feedback_label": {
 		"message": "Lähetä palautetta"
@@ -914,14 +1016,92 @@
 	"ssh_argstr_label": {
 		"message": "SSH-argumentit"
 	},
+	"ssh_cert_check_error": {
+		"message": " epäonnistui: $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "Päivitetään SSH-varmennetta…"
+	},
+	"ssh_cert_check_result": {
+		"message": " ~$1 tuntia vanhenemiseen"
+	},
+	"ssh_cert_check_start": {
+		"message": "Tarkistetaan SSH-varmenteen voimassaoloa…"
+	},
 	"stream_open_error": {
 		"message": "Striimin $1 avaus ei onnistunut: $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "Terminaalin tyhjennys"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "Järjestelmänvalvoja on poistanut tämän virtuaalikoneen käytöstä"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "Poista kohde painamalla poistopainiketta."
+	},
 	"terminal_font_unavailable": {
 		"message": "$1 ei ole käytettävissä"
+	},
+	"terminal_home_add_ssh": {
+		"message": "Lisää SSH"
+	},
+	"terminal_home_default_identity": {
+		"message": "[Oletus]"
+	},
+	"terminal_home_developer_settings": {
+		"message": "Kehittäjän asetukset"
+	},
+	"terminal_home_edit_linux": {
+		"message": "Muokkaa Linuxia"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "Muokkaa SSH:ta"
+	},
+	"terminal_home_import_identity": {
+		"message": "Tuo"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "Katso kehittäjäasetukset, joilla voit ylläpitää Linuxia"
+	},
+	"terminal_home_manage": {
+		"message": "Ylläpidä"
+	},
+	"terminal_home_mount": {
+		"message": "Kiinnitä Tiedostot-sovellukseen"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "Pidä tämä välilehti auki. Jos suljet tämän välilehden, sen kiinnitys poistetaan Filesistä."
+	},
+	"terminal_home_new_linux": {
+		"message": "Uusi Linux"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "Uusi SSH-yhteys"
+	},
+	"terminal_home_set_up": {
+		"message": "Ota käyttöön"
+	},
+	"terminal_home_ssh_command": {
+		"message": "Komento"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "Yhteyden nimi"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "Järjestelmänvalvoja on poistanut SSH:n käytöstä"
+	},
+	"terminal_home_ssh_empty": {
+		"message": "Yhteydet etälaitteisiin näkyvät täällä"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "Määritä kohteeksi \"username@hostname\""
+	},
+	"terminal_home_terminal_settings": {
+		"message": "Terminaalin asetukset"
+	},
+	"terminal_input_label": {
+		"message": "Terminaalin sisääntulo"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "ANSI-värit"
@@ -944,6 +1124,12 @@
 	"terminal_name_pref_image": {
 		"message": "Kuva"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "Rivikorkeus"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "Taaksepäin vierittämisen raja"
+	},
 	"terminal_name_pref_shape": {
 		"message": "Muoto"
 	},
@@ -959,11 +1145,17 @@
 	"terminal_pref_bell": {
 		"message": "Terminaalin äänimerkki"
 	},
+	"terminal_pref_line_height": {
+		"message": "Terminaalinäytön rivien rivikorkeus."
+	},
 	"terminal_preview_label": {
 		"message": "Esikatselu"
 	},
 	"terminal_profile_label": {
-		"message": "Nykyinen profiili"
+		"message": "Profiili"
+	},
+	"terminal_profile_name_label": {
+		"message": "Profiilin nimi"
 	},
 	"terminal_reset_menu_label": {
 		"message": "Terminaalin nollaus"
@@ -971,8 +1163,11 @@
 	"terminal_settings_about_label": {
 		"message": "Tietoja"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "Kuva on liian suuri"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "Taustakuvan URL-osoite (alussa on oltava http:// tai https://). Jätä se tyhjäksi, jos kuvaa ei ole.\n\nEsimerkki:\n  https://goo.gl/anedTK"
+		"message": "Valitse taustakuvatiedosto tietokoneelta."
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "Automaattinen"
@@ -989,6 +1184,15 @@
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "Alleviivaa"
 	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "Luo uusi profiili"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "Kaikki tätä profiilia käyttävät yhteydet vaihdetaan default-profiiliin"
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "Poistetaanko $1?"
+	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "Haluatko varmasti palauttaa oletusteeman?"
 	},
@@ -1003,6 +1207,12 @@
 	},
 	"terminal_theme_dark_label": {
 		"message": "Tumma"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "Auringonlasku"
+	},
+	"terminal_theme_forest_label": {
+		"message": "Metsä"
 	},
 	"terminal_theme_haze_label": {
 		"message": "Usva"
@@ -1094,8 +1304,20 @@
 	"terminal_title_settings": {
 		"message": "Asetukset"
 	},
+	"terminal_title_terminal": {
+		"message": "Pääte"
+	},
 	"terminal_title_theme": {
 		"message": "Teema"
+	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "Tmux-ohjaimen virhe:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "Tmux-integrointitila aktivoitu. Irrota tmux painamalla Ctrl + C tai kirjoita tmux-komennot."
+	},
+	"terminal_too_much_output_message": {
+		"message": "Ilmoitettavaa ulostulon sisältöä on liikaa, siirry lukemaan riveille manuaalisesti."
 	},
 	"terminal_try_again_with_internet": {
 		"message": "Muodosta internetyhteys ja yritä uudelleen."
@@ -1107,40 +1329,40 @@
 		"message": "Käyttökerran aikana Ctrl+Vaihto+N avaa uuden sellaisen."
 	},
 	"tip_11": {
-		"message": "Voit yhdistää painikkeita tai pikakomentoja uudelleen: https://goo.gl/LWRndr"
+		"message": "Voit yhdistää painikkeita tai pikakomentoja uudelleen: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "Käytä Yubikeysia ja muita älykortteja SSH-todennukseen: https://goo.gl/Hu2o3v"
+		"message": "Käytä Yubikeysia ja muita älykortteja SSH-todennukseen: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "Näytä upotetut kuvat: https://goo.gl/MnSysj"
+		"message": "Näytä upotetut kuvat: https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "Kun pidät Controlin (Cmd macOS:ssä) painettuna ja klikkaat kakkospainikkeella, kontekstivalikko avautuu."
 	},
 	"tip_2": {
-		"message": "Näytä ilmoituksia selaimessa hterm-notify-ominaisuudella: https://goo.gl/ZNxGdF"
+		"message": "Näytä ilmoituksia selaimessa hterm-notify-ominaisuudella: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "Muodosta yhteys omniboxista käsin kirjoittamalla 'ssh <profiilin nimi>': https://goo.gl/V7o8ki"
+		"message": "Muodosta yhteys omniboxista käsin kirjoittamalla 'ssh<Tab><profile name>': https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
-		"message": "Voit ottaa tiedostojärjestelmiä käyttöön Chrome-käyttöjärjestelmässä SFTP:llä ja selata niitä Tiedostot-sovelluksella. Valitse SFTP-käyttöönotto Yhdistä-valinnan sijaan."
+		"message": "Voit ottaa tiedostojärjestelmiä käyttöön ChromeOS:ssä SFTP:llä ja selata niitä Tiedostot-sovelluksella. Valitse SFTP-käyttöönotto Yhdistä-valinnan sijaan."
 	},
 	"tip_5": {
-		"message": "Muodosta yhteys verkkosivuilla ssh://-linkeillä tai tallenna kirjanmerkki: https://goo.gl/zS8EZD"
+		"message": "Muodosta yhteys verkkosivuilla ssh://-linkeillä tai tallenna kirjanmerkki: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "Väritä kirjoitus tai kehotteet 16 perusvärillä, 256 värillä tai täysillä 24-bittisillä väreillä: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "Kopioi sisältöä leikepöydälle emacs/vim/etc… ‑sijainnista tai vastaavasta OSC-52:lla: https://goo.gl/XSnyLo"
+		"message": "Kopioi sisältöä leikepöydälle emacs/vim/etc… ‑sijainnista tai vastaavasta OSC-52:lla: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "Keskustele muiden htermin ja Secure Shellin käyttäjien kanssa chromium-hterm@chromium.org-ryhmässä: https://goo.gl/RYHiK"
+		"message": "Keskustele muiden htermin ja Secure Shellin käyttäjien kanssa chromium-hterm@chromium.org-ryhmässä: https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "Kerro meille virheestä tai lähetä ominaisuuspyyntö: https://goo.gl/vb94JY"
+		"message": "Löysitkö virheen?  Haluatko pyytää uutta ominaisuutta?  Kerro meille: https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "Tapahtui odottamaton virhe. Katso lisätietoja JavaScript-konsolista."
@@ -1150,6 +1372,9 @@
 	},
 	"unmount_button_label": {
 		"message": "Poista SFTP käytöstä"
+	},
+	"url_label": {
+		"message": "URL-osoite"
 	},
 	"welcome_changelog": {
 		"message": "Muutosloki/julkaisutiedot: $1"

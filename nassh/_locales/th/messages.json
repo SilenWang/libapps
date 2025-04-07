@@ -32,6 +32,9 @@
 	"command_startup_failed": {
 		"message": "เรียกใช้ $1 ไม่สำเร็จ: $2"
 	},
+	"confirm_button_label": {
+		"message": "ยืนยัน"
+	},
 	"connect_button_label": {
 		"message": "ติดต่อ"
 	},
@@ -44,12 +47,6 @@
 	"connection_dialog_name": {
 		"message": "กล่องโต้ตอบการเชื่อมต่อ"
 	},
-	"console_crosh_options_notice": {
-		"message": "คุณทราบไหมว่ามีหน้าสำหรับตัวเลือกโดยเฉพาะ ไม่ต้องแก้ไข \"term_\" โดยตรงอีกต่อไป!\nกด $1 เพื่อเปิดหรือคลิก\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "คุณทราบไหมว่ามีหน้าสำหรับตัวเลือกโดยเฉพาะ\nไม่ต้องจัดการกับ \"term_\" โดยตรงอีกต่อไป\n$1"
-	},
 	"del_keycap": {
 		"message": "[ลบ]"
 	},
@@ -57,7 +54,7 @@
 		"message": "ลบ"
 	},
 	"disconnect_message": {
-		"message": "ออกจากปลั๊กอิน NaCl แล้วโดยมีรหัสสถานะ $1"
+		"message": "ออกจากโปรแกรมแล้วโดยมีรหัสสถานะ $1"
 	},
 	"enter_keycap": {
 		"message": "[ENTER]"
@@ -104,6 +101,9 @@
 	"field_username_placeholder": {
 		"message": "ชื่อผู้ใช้"
 	},
+	"file_label": {
+		"message": "ไฟล์"
+	},
 	"found_relay": {
 		"message": "รีเลย์เซิร์ฟเวอร์ที่พบ: $1"
 	},
@@ -122,11 +122,29 @@
 	"hterm_button_block": {
 		"message": "บล็อก"
 	},
+	"hterm_button_close": {
+		"message": "ปิด"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "ปิดแถบค้นหา"
+	},
+	"hterm_button_find": {
+		"message": "ค้นหา"
+	},
+	"hterm_button_next": {
+		"message": "ถัดไป"
+	},
 	"hterm_button_page_down": {
 		"message": "เลื่อนหน้าลง"
 	},
 	"hterm_button_page_up": {
 		"message": "เลื่อนหน้าขึ้น"
+	},
+	"hterm_button_previous": {
+		"message": "ก่อนหน้า"
+	},
+	"hterm_find_result_count": {
+		"message": "ตรงกัน $1 รายการ"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "โหลด $1 ไม่สำเร็จ"
@@ -147,7 +165,7 @@
 		"message": "ดำเนินการกับแป้น Alt เหมือนเป็นแป้น Meta"
 	},
 	"hterm_name_pref_alt_sends_what": {
-		"message": "การจัดการคีย์ตัวปรับแต่งแป้น Alt"
+		"message": "การจัดการแป้นกดร่วม Alt"
 	},
 	"hterm_name_pref_audible_bell_sound": {
 		"message": "เสียงกระดิ่งแจ้งเตือน (URI)"
@@ -239,6 +257,12 @@
 	"hterm_name_pref_environment": {
 		"message": "ตัวแปรสภาพแวดล้อม"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "สีไฮไลต์สำหรับผลการค้นหา"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "สีไฮไลต์ที่เลือกสำหรับผลการค้นหา"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "ชุดแบบอักษรของข้อความ"
 	},
@@ -263,11 +287,14 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "ใช้การเชื่อมโยงแป้นพิมพ์/แป้นพิมพ์ลัดเริ่มต้นของระบบปฏิบัติการ"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "ขนาดระยะห่างจากขอบของความสูงบรรทัด"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "แป้น Media คือ Fkey"
 	},
 	"hterm_name_pref_meta_sends_escape": {
-		"message": "การจัดการคีย์ตัวปรับแต่งแป้น Meta"
+		"message": "การจัดการแป้นกดร่วม Meta"
 	},
 	"hterm_name_pref_mouse_paste_button": {
 		"message": "การวางด้วยปุ่มเมาส์"
@@ -279,7 +306,7 @@
 		"message": "ลักษณะการทำงานของการเลื่อนแป้น Page Up/Down"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "ลักษณะการทำงานของการเปลี่ยนแท็บด้วย Alt+1..9"
+		"message": "ลักษณะการทำงานของการเปลี่ยนแท็บ/แอปด้วย Alt+1..9"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "ลักษณะการทำงานของการเปิดหน้าต่างใหม่ด้วย Ctrl+N"
@@ -305,8 +332,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "อนุญาตการลากและวางเพื่อวางเนื้อหา"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "รับการเข้ารหัส"
+	"hterm_name_pref_screen_border_color": {
+		"message": "สีเส้นขอบหน้าจอ"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "ขนาดเส้นขอบหน้าจอ"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "ขนาดระยะห่างจากขอบหน้าจอ"
@@ -350,6 +380,9 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "การหยุดการเลือกโดยอัตโนมัติ (ทางด้านขวา)"
 	},
+	"hterm_notify_copy": {
+		"message": "คัดลอกแล้ว"
+	},
 	"hterm_options_button_label": {
 		"message": "ตัวเลือก"
 	},
@@ -363,7 +396,7 @@
 		"message": "ไม่ว่าจะอนุญาตให้โฮสต์ระยะไกลแสดงรูปภาพในเทอร์มินัลหรือไม่ก็ตาม\n\nโดยค่าเริ่มต้นเราจะแสดงหน้าต่างแจ้งเตือนจนกว่าคุณจะทำการเลือก"
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "หากตั้งค่า ระบบจะยกเลิกการรีแมป Chrome OS Alt+Backspace->Delete เพื่อให้ Alt+Backspace เป็น Alt+Backspace จริงๆ"
+		"message": "หากตั้งค่า ระบบจะเลิกทำการรีแมป ChromeOS Alt+Backspace->Delete เพื่อให้ Alt+Backspace เป็น Alt+Backspace จริงๆ"
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "เลือกฮิวริสติกการตรวจหา AltGr\n\n\"null\": ตรวจหาอัตโนมัติโดยอิงตาม navigator.language:\n      \"en-us\" => \"none\", else => \"right-alt\"\n\"none\": ปิดใช้การจำลอง AltGr ทั้งหมด\n\"ctrl- alt\": ให้ Ctrl+Alt หมายถึง AltGr\n\"left-alt\": ให้ Alt ทางซ้ายหมายถึง AltGr\n\"right-alt\": ให้ Alt ทางขวาหมายถึง AltGr"
@@ -381,7 +414,7 @@
 		"message": "สีพื้นหลังสำหรับข้อความที่ไม่มีแอตทริบิวต์ของสีอื่น"
 	},
 	"hterm_pref_background_image": {
-		"message": "ค่า CSS ของภาพพื้นหลัง ปล่อยว่างไว้หากไม่มีรูปภาพ\n\nตัวอย่างเช่น\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "ค่า CSS ของภาพพื้นหลัง ปล่อยว่างไว้หากไม่มีรูปภาพ\n\nตัวอย่างเช่น\n  url(https://hterm.org/x/example/bg-img)\n  linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "ค่า CSS ของตำแหน่งรูปภาพพื้นหลัง\n\nตัวอย่างเช่น\n  10% 10%\n  center"
@@ -464,6 +497,12 @@
 	"hterm_pref_environment": {
 		"message": "ชุดตัวแปรของสภาพแวดล้อมเริ่มต้นที่อยู่ในรูปแบบของออบเจ็กต์"
 	},
+	"hterm_pref_find_result_color": {
+		"message": "สีพื้นหลังเพื่อไฮไลต์ผลการค้นหา"
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "สีพื้นหลังเพื่อไฮไลต์ผลการค้นหาที่เลือก"
+	},
 	"hterm_pref_font_family": {
 		"message": "ชุดแบบอักษรเริ่มต้นสำหรับข้อความที่เทอร์มินัล"
 	},
@@ -483,10 +522,13 @@
 		"message": "หากเป็น \"จริง\" การกด Home/End จะควบคุมแถบเลื่อนเทอร์มินัลและ Shift+Home/Shift+End จะส่งไปยังโฮสต์ระยะไกล หากเป็น \"เท็จ\" การกด Home/End จะส่งไปยังโฮสต์ระยะไกล และ Shift+Home/Shift+End จะเป็นการเลื่อน"
 	},
 	"hterm_pref_keybindings": {
-		"message": "การจับคู่การกดแป้นติดต่อกันกับการทำงานของแป้น การกดแป้นติดต่อกันจะมีคีย์ตัวปรับแต่ง 0 คีย์ขึ้นไปแล้วตามด้วยรหัสคีย์ โดยรหัสคีย์อาจเป็นเลขทศนิยมหรือเลขฐานสิบหก หรือเป็นตัวระบุคีย์ก็ได้ การทำงานของแป้นอาจได้รับการกำหนดเป็นสตริงเพื่อส่งไปยังโฮสต์หรือตัวระบุการทำงาน ดูคำอธิบายโดยละเอียดเกี่ยวกับรูปแบบได้ที่ https://goo.gl/LWRndr\n\nตัวอย่างการเชื่อมโยงแป้น:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'สวัสดี'\"\n}"
+		"message": "การจับคู่การกดแป้นติดต่อกันกับการทำงานของแป้น การกดแป้นติดต่อกันจะมีแป้นกดร่วม 0 คีย์ขึ้นไปแล้วตามด้วยรหัสคีย์ โดยรหัสคีย์อาจเป็นเลขทศนิยมหรือเลขฐานสิบหก หรือเป็นตัวระบุคีย์ก็ได้ การทำงานของแป้นอาจกำหนดให้เป็นสตริงเพื่อส่งไปยังโฮสต์หรือเป็นตัวระบุการทำงานก็ได้ ดูคำอธิบายโดยละเอียดเกี่ยวกับรูปแบบได้ที่ https://hterm.org/x/docs/keyboard-bindings\n\nตัวอย่างการเชื่อมโยงแป้น\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'สวัสดีชาวโลก'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "กำหนดว่าจะให้ระบบดำเนินการตามการเชื่อมโยงแป้นพิมพ์ของระบบปฏิบัติการโดยทั่วไปแทนการบันทึกไว้ทุกครั้งเพื่อการใช้งานของ hterm เองหรือไม่"
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "ขนาดระยะห่างจากเส้นขอบระหว่างแต่ละแถวของหน้าจอเทอร์มินัลซึ่งมีหน่วยเป็นพิกเซล"
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "หากเป็น \"จริง\" ให้แปลงแป้น Media เป็นรายการที่เทียบเท่า Fkey หากเป็น \"เท็จ\" ให้เบราว์เซอร์จัดการแป้น"
@@ -495,16 +537,16 @@
 		"message": "ส่งคำนำหน้า ESC เมื่อกดแป้นระหว่างที่กดแป้น Meta ค้างไว้\n\nเช่น เมื่อเปิดใช้ การกด Meta+K จะส่ง ^[k เหมือนกับว่าคุณกด Escape แล้วตามด้วย k เมื่อปิดใช้ ระบบจะส่งเฉพาะ k ออกไป"
 	},
 	"hterm_pref_mouse_paste_button": {
-		"message": "ปุ่มวางของเมาส์หรือ Null เพื่อการตรวจหาอัตโนมัติ\n\nสำหรับการตรวจหาอัตโนมัติ เราจะใช้ปุ่มกลางของเมาส์สำหรับแพลตฟอร์มที่ไม่ใช่ X11 (ซึ่งรวมถึง Chrome OS) ใน X11 เราจะใช้ปุ่มทางขวาของเมาส์ (เนื่องจากตัวจัดการหน้าต่างเนทีฟควรวางโดยใช้ปุ่มกลางของเมาส์)\n\n0 == ปุ่มทางซ้าย (หลัก)\n1 == ปุ่มกลาง (เสริม)\n2 == ปุ่มทางขวา (รอง)\n\nตัวเลือกนี้ไม่เกี่ยวข้องกับการตั้งค่าสำหรับการวางด้วยการคลิกขวา\n\nหมายเหตุ: การตั้งค่านี้จะจัดการเมาส์แบบถนัดซ้ายและขวาอย่างถูกต้อง"
+		"message": "ปุ่มเมาส์ที่ใช้สำหรับการวาง\n\nสำหรับการตรวจหาอัตโนมัติ เราจะใช้ปุ่มกลางของเมาส์สำหรับแพลตฟอร์มที่ไม่ใช่ X11 (ซึ่งรวมถึง ChromeOS) ส่วนใน X11 เราจะใช้ปุ่มขวาของเมาส์ (เนื่องจากตัวจัดการหน้าต่างควรจัดการการวางเมื่อใช้ปุ่มกลางของเมาส์)\n\n0 == ปุ่มทางซ้าย (หลัก)\n1 == ปุ่มกลาง (เสริม)\n2 == ปุ่มทางขวา (รอง)\n\nตัวเลือกนี้ไม่เกี่ยวข้องกับการตั้งค่าสำหรับการวางด้วยการคลิกขวา\n\nหมายเหตุ: ปุ่มหลักและปุ่มรองจะจัดการด้วยเมาส์แบบถนัดซ้ายและขวา"
 	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "การวางเมื่อคลิกขวาบนเมาส์\n\nตัวเลือกนี้ไม่เกี่ยวข้องกับการตั้งค่า \"ปุ่มวางโดยใช้เมาส์\"\n\nหมายเหตุ: การตั้งค่านี้จะจัดการเมาส์แบบถนัดซ้ายและขวาอย่างถูกต้อง"
+		"message": "วางเมื่อคลิกปุ่มขวาของเมาส์\n\nตัวเลือกนี้ไม่เกี่ยวข้องกับการตั้งค่า \"mouse-paste-button\"\n\nหมายเหตุ: ปุ่มหลักและปุ่มรองจะจัดการด้วยเมาส์แบบถนัดซ้ายและขวา"
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "หากเป็น \"จริง\" การกด Page Up/Down จะควบคุมแถบเลื่อนเทอร์มินัลและ Shift+Page Up/Shift+Page Down จะส่งไปยังโฮสต์ระยะไกล หากเป็น \"เท็จ\" การกด Page Up/Page Down จะส่งไปยังโฮสต์ระยะไกล และ Shift+Page Up/Shift+Page Down จะเป็นการเลื่อน"
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "กำหนดว่าจะส่ง Alt+1..9 ไปยังเบราว์เซอร์หรือไม่\n\nการตั้งค่านี้มีประโยชน์เมื่อเรียกใช้ hterm ในแท็บเบราว์เซอร์ คุณจะได้ไม่สูญเสียแป้นพิมพ์ลัด \"เปลี่ยนไปเป็นแท็บ\" ของ Chrome เมื่อไม่ได้เรียกใช้ในแท็บ คุณควรส่งแป้นเหล่านี้ไปยังโฮสต์เพื่อจะได้ใช้แป้นใน Vim หรือ Emacs\n\nหากเป็น \"จริง\" เบราว์เซอร์จะจัดการ Alt+1..9 หากเป็น \"เท็จ\" ระบบจะส่ง Alt+1..9 ไปยังโฮสต์ หากเป็น \"Null\" การตรวจหาอัตโนมัติจะอิงตามแพลตฟอร์มของเบราว์เซอร์และประเภทหน้าต่าง"
+		"message": "กำหนดว่าจะส่ง Alt+1..9 ไปยังเบราว์เซอร์หรือไม่\n\nการตั้งค่านี้มีประโยชน์เมื่อเรียกใช้ hterm ในแท็บเบราว์เซอร์ คุณจะได้ไม่สูญเสียแป้นพิมพ์ลัด \"เปลี่ยนไปเป็นแท็บ/แอป\" ของ Chrome ทั้งนี้ คุณควรส่งแป้นเหล่านี้ไปยังโฮสต์เพื่อจะได้ใช้แป้นใน Vim หรือ Emacs เมื่อไม่ได้เรียกใช้ในแท็บ\n\nหากเป็น \"จริง\" เบราว์เซอร์จะจัดการ Alt+1..9 หากเป็น \"เท็จ\" ระบบจะส่ง Alt+1..9 ไปยังโฮสต์ หากเป็น \"Null\" การตรวจหาอัตโนมัติจะอิงตามแพลตฟอร์มของเบราว์เซอร์และประเภทหน้าต่าง"
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "กำหนดว่าจะส่งผ่าน Ctrl+N ไปยังเบราว์เซอร์หรือไม่\n\nหากเป็น \"จริง\" เบราว์เซอร์จะจัดการ Ctrl+N เหมือนเป็นแป้นพิมพ์ลัด \"หน้าต่างใหม่\" หากเป็น \"เท็จ\" ระบบจะส่ง Ctrl+N ไปยังโฮสต์"
@@ -530,8 +572,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "หากเป็น \"จริง\" ระบบจะวางข้อความที่ลากและวางลงในเทอร์มินัล\nหากเป็น \"เท็จ\" ระบบจะเพิกเฉยต่อข้อความที่วาง"
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "กำหนดการเข้ารหัสที่คาดไว้สำหรับข้อมูลที่ได้รับจากโฮสต์\nหากการเข้ารหัสไม่ตรงกัน ข้อบกพร่องด้านภาพมักจะปรากฏขึ้น\n\nค่าที่ใช้ได้คือ \"utf-8\" และ \"raw\""
+	"hterm_pref_screen_border_color": {
+		"message": "สีเส้นขอบรอบจอภาพ\n\nค่ากำหนดนี้จะควบคุมสีเส้นขอบรอบจอภาพเพื่อสร้างเส้นที่มองเห็นได้บริเวณขอบหน้าจอ"
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "ขนาดเส้นขอบรอบจอภาพซึ่งมีหน่วยเป็นพิกเซล\n\nค่ากำหนดนี้จะควบคุมขนาดเส้นขอบรอบจอภาพเพื่อสร้างเส้นที่มองเห็นได้บริเวณขอบหน้าจอ"
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "ขนาดระยะห่างจากเส้นขอบของหน้าจอเทอร์มินัลซึ่งมีหน่วยเป็นพิกเซล\n\nค่ากำหนดนี้จะควบคุมขนาดเส้นขอบรอบหน้าจอเทอร์มินัลเพื่อให้ผู้ใช้เพิ่มระยะห่างจากขอบของหน้าจอได้"
@@ -638,9 +683,6 @@
 	"loading_label": {
 		"message": "กำลังโหลด..."
 	},
-	"migrate_to_ext": {
-		"message": "ประกาศ: โปรดย้ายไปใช้ส่วนขยาย Secure Shell ใหม่ ($1)\nเนื่องจากมีการเลิกใช้งานแอป Chrome แล้ว เวอร์ชันนี้จึงจะหยุดรับการอัปเดต\nโปรดดูรายละเอียดเพิ่มเติมในคำแนะนำการย้าย ($2)"
-	},
 	"missing_param": {
 		"message": "พารามิเตอร์ที่ขาด: $1"
 	},
@@ -657,7 +699,7 @@
 		"message": "ถ่ายโอนไฟล์ไปยังเทอร์มินัล"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "เปลี่ยนไดเรกทอรีที่ใช้งานอยู่"
+		"message": "เปลี่ยนไดเรกทอรีที่ใช้งานอยู่จากระยะไกล"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "เปลี่ยนแปลงกลุ่มเส้นทาง"
@@ -684,7 +726,7 @@
 		"message": "คัดลอก"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "คัดลอกต้นทางไปยังปลายทาง"
+		"message": "คัดลอกรีโมตพาธไปยังรีโมตพาธอื่น"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "ลบไฟล์"
@@ -702,22 +744,52 @@
 		"message": "กำลังดาวน์โหลดไฟล์: $1 เป็น $2"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "ดาวน์โหลดไฟล์"
+		"message": "ดาวน์โหลด 1 ไฟล์"
 	},
 	"nasftp_cmd_help_help": {
 		"message": "หน้าจอความช่วยเหลือนี้"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "เปลี่ยนไดเรกทอรีที่ใช้งานอยู่ในเครื่อง"
+	},
 	"nasftp_cmd_list_help": {
 		"message": "แสดงรายละเอียดไดเรกทอรี"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "แสดงรายละเอียดไดเรกทอรีในเครื่อง"
+	},
 	"nasftp_cmd_ln_help": {
 		"message": "สร้างลิงก์ที่เส้นทางที่ชี้ไปยังเป้าหมาย"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "แสดงไดเรกทอรีที่ใช้งานอยู่ในเครื่องขณะนี้"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "ไดเรกทอรีที่ใช้งานอยู่ในเครื่อง: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "ดาวน์โหลดหลายไฟล์"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "สร้างไดเรกทอรี"
 	},
 	"nasftp_cmd_move_help": {
 		"message": "เปลี่ยนชื่อไฟล์"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "อัปโหลดหลายไฟล์"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "ดาวน์โหลดไฟล์หลายไฟล์ต่อ"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "อัปโหลดไฟล์หลายไฟล์ต่อ"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "การกำหนดค่า"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "ตั้งหรือยกเลิกการกำหนดค่า"
 	},
 	"nasftp_cmd_prompt_help": {
 		"message": "ตั้งค่าสตริงข้อความแจ้ง"
@@ -729,7 +801,7 @@
 		"message": "กำลังอัปโหลดไฟล์: $1 เป็น $2 ($3)"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "แสดงไดเรกทอรีที่ใช้งานในปัจจุบัน"
+		"message": "แสดงไดเรกทอรีที่ใช้งานอยู่จากระยะไกลในปัจจุบัน"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "ไดเรกทอรีที่ใช้งานอยู่จากระยะไกล: $1"
@@ -739,6 +811,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "เส้นทางที่กำหนดหน้า Canonical"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "ดาวน์โหลด 1 ไฟล์ต่อ"
 	},
 	"nasftp_cmd_reput_help": {
 		"message": "อัปโหลดไฟล์ต่อ"
@@ -764,6 +839,12 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "สร้างลิงก์สัญลักษณ์ (symlink) ที่เส้นทางที่ชี้ไปยังเป้าหมาย"
 	},
+	"nasftp_cmd_touch": {
+		"message": "แตะ"
+	},
+	"nasftp_cmd_touch_help": {
+		"message": "อัปเดตเวลาการเข้าถึงและแก้ไขไฟล์"
+	},
 	"nasftp_cmd_truncate_help": {
 		"message": "ตัดเส้นทางให้เหลือ 0 ไบต์"
 	},
@@ -774,7 +855,7 @@
 		"message": "แสดงเวอร์ชันปัจจุบันของโปรโตคอล"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "ข้อมูลเวอร์ชันโปรโตคอล SFTP:\nไคลเอ็นต์: $1\nเซิร์ฟเวอร์: $1"
+		"message": "ข้อมูลเวอร์ชันโปรโตคอล SFTP:\nไคลเอ็นต์: $1\nเซิร์ฟเวอร์: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: สิ้นสุดไฟล์"
@@ -795,7 +876,7 @@
 		"message": "ข้อผิดพลาด: $1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: ส่วนขยาย \"$2\" ไม่พร้อมใช้งาน"
+		"message": "$1: ส่วนขยาย '$2' ที่จำเป็นไม่พร้อมใช้งานกับเซิร์ฟเวอร์นี้"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2: ไม่ใช่ไฟล์ปกติ"
@@ -809,6 +890,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: มีอาร์กิวเมนต์มากเกินไป"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: อาร์กิวเมนต์ที่ไม่รู้จัก \"$2\""
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: คำสั่งที่ไม่รู้จัก"
 	},
@@ -820,6 +904,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "โอน $1 ไบต์แล้วใน $2 วินาที ($3/วินาที)"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "หากการดาวน์โหลดไม่ทำงาน ให้ลองเรียกใช้ $1"
 	},
 	"nassh_options_error": {
 		"message": "ตัวเลือกที่ไม่รู้จัก: $1"
@@ -840,7 +927,7 @@
 		"message": "[เคล็ดลับสำหรับมือโปร] ใช้ \"เปิดเป็นหน้าต่าง\" หรือ \"เต็มหน้าจอ\" เพื่อป้องกันไม่ให้ Ctrl+W ปิดเทอร์มินัล\n[เคล็ดลับสำหรับมือโปร] ดูข้อมูลเพิ่มเติมได้ที่ $1"
 	},
 	"plugin_loading": {
-		"message": "กำลังโหลดปลั๊กอิน NaCl..."
+		"message": "กำลังโหลดโปรแกรม $1..."
 	},
 	"plugin_loading_complete": {
 		"message": " เสร็จสิ้น"
@@ -862,6 +949,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "เครื่องจัดการ URI"
+	},
+	"preferences_key_is_local": {
+		"message": "ค่ากำหนดในเครื่อง"
+	},
+	"preferences_key_is_synced": {
+		"message": "ค่ากำหนดที่ซิงค์"
 	},
 	"preferences_reset": {
 		"message": "รีเซ็ตค่ากำหนดทั้งหมดแล้ว!"
@@ -888,10 +981,16 @@
 		"message": "ขนาดการอ่าน (KiB)"
 	},
 	"reconnect_message": {
-		"message": "ต้องการเชื่อมต่ออีกครั้ง (R) เลือกการเชื่อมต่ออื่น (C) หรือออก (X)"
+		"message": "ต้องการเชื่อมต่ออีกครั้ง (R) (เริ่มต้น) เลือกการเชื่อมต่ออื่น (C) หรือออก (X)"
+	},
+	"relay_auth_error": {
+		"message": "เกิดข้อผิดพลาดในการตรวจสอบสิทธิ์กับเซิร์ฟเวอร์การส่งต่อ: $1"
 	},
 	"relay_retry": {
 		"message": "กำลังลองใหม่..."
+	},
+	"remove_label": {
+		"message": "นำออก"
 	},
 	"request_pin_prompt": {
 		"message": "ป้อน PIN เพื่อปลดล็อกแป้น $1 ใน \"$2 ($3)\" (ยังพยายามได้อีก $4 ครั้ง):"
@@ -901,6 +1000,9 @@
 	},
 	"save_label": {
 		"message": "บันทึก"
+	},
+	"select_label": {
+		"message": "เลือก"
 	},
 	"send_feedback_label": {
 		"message": "ส่งความคิดเห็น"
@@ -914,14 +1016,92 @@
 	"ssh_argstr_label": {
 		"message": "อาร์กิวเมนต์ SSH"
 	},
+	"ssh_cert_check_error": {
+		"message": " ไม่สำเร็จ: $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "กำลังรีเฟรชใบรับรอง SSH..."
+	},
+	"ssh_cert_check_result": {
+		"message": " อีกประมาณ $1 ชั่วโมงจะหมดอายุ"
+	},
+	"ssh_cert_check_start": {
+		"message": "กำลังตรวจสอบเวลาหมดอายุของใบรับรอง SSH..."
+	},
 	"stream_open_error": {
 		"message": "การเปิดสตรีม $1 ไม่สำเร็จ: $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "การล้างเทอร์มินัล"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "ผู้ดูแลระบบปิดใช้ VM นี้"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "กดปุ่ม Delete เพื่อลบรายการ"
+	},
 	"terminal_font_unavailable": {
 		"message": "\"$1\" ไม่พร้อมใช้งาน"
+	},
+	"terminal_home_add_ssh": {
+		"message": "เพิ่ม SSH"
+	},
+	"terminal_home_default_identity": {
+		"message": "[ค่าเริ่มต้น]"
+	},
+	"terminal_home_developer_settings": {
+		"message": "การตั้งค่าสำหรับนักพัฒนาซอฟต์แวร์"
+	},
+	"terminal_home_edit_linux": {
+		"message": "แก้ไข Linux"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "แก้ไข SSH"
+	},
+	"terminal_home_import_identity": {
+		"message": "นำเข้า"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "ไปที่ตัวเลือกสำหรับนักพัฒนาแอปเพื่อจัดการ Linux"
+	},
+	"terminal_home_manage": {
+		"message": "จัดการ"
+	},
+	"terminal_home_mount": {
+		"message": "ต่อเชื่อมกับ Files"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "ให้เปิดแท็บนี้ทิ้งไว้ การปิดแท็บนี้จะนําการต่อเชื่อมออกจาก Files"
+	},
+	"terminal_home_new_linux": {
+		"message": "Linux ใหม่"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "การเชื่อมต่อ SSH ใหม่"
+	},
+	"terminal_home_set_up": {
+		"message": "ตั้งค่า"
+	},
+	"terminal_home_ssh_command": {
+		"message": "คำสั่ง"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "ชื่อการเชื่อมต่อ"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "ผู้ดูแลระบบปิดใช้ SSH"
+	},
+	"terminal_home_ssh_empty": {
+		"message": "การเชื่อมต่อกับอุปกรณ์ระยะไกลจะปรากฏที่นี่"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "ระบุปลายทางด้วย \"username@hostname\""
+	},
+	"terminal_home_terminal_settings": {
+		"message": "การตั้งค่าเทอร์มินัล"
+	},
+	"terminal_input_label": {
+		"message": "อินพุตเทอร์มินัล"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "สีของ ANSI"
@@ -944,6 +1124,12 @@
 	"terminal_name_pref_image": {
 		"message": "รูปภาพ"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "ความสูงของเส้นบรรทัด"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "ขีดจำกัดการเลื่อนกลับ"
+	},
 	"terminal_name_pref_shape": {
 		"message": "รูปร่าง"
 	},
@@ -959,11 +1145,17 @@
 	"terminal_pref_bell": {
 		"message": "กระดิ่งเทอร์มินัลที่มีเสียง"
 	},
+	"terminal_pref_line_height": {
+		"message": "ความสูงของเส้นบรรทัดสําหรับแต่ละแถวของหน้าจอเทอร์มินัล"
+	},
 	"terminal_preview_label": {
 		"message": "ดูตัวอย่าง"
 	},
 	"terminal_profile_label": {
-		"message": "โปรไฟล์ปัจจุบัน"
+		"message": "โปรไฟล์"
+	},
+	"terminal_profile_name_label": {
+		"message": "ชื่อโปรไฟล์"
 	},
 	"terminal_reset_menu_label": {
 		"message": "การรีเซ็ตเทอร์มินัล"
@@ -971,8 +1163,11 @@
 	"terminal_settings_about_label": {
 		"message": "เกี่ยวกับ"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "รูปภาพมีขนาดใหญ่เกินไป"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "URL ของภาพพื้นหลัง ต้องขึ้นต้นด้วย \"http://\" หรือ \"https://\" ปล่อยว่างไว้หากไม่มีรูปภาพ\n\nเช่น https://goo.gl/anedTK"
+		"message": "เลือกไฟล์ภาพพื้นหลังจากคอมพิวเตอร์ของคุณ"
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "อัตโนมัติ"
@@ -989,6 +1184,15 @@
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "ขีดเส้นใต้"
 	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "สร้างโปรไฟล์ใหม่"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "การเชื่อมต่อที่ใช้โปรไฟล์นี้จะเปลี่ยนเป็นโปรไฟล์เริ่มต้น"
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "นำ $1 ออกใช่ไหม"
+	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "คุณแน่ใจไหมว่าต้องการรีเซ็ตธีมเป็นค่าเริ่มต้น"
 	},
@@ -1003,6 +1207,12 @@
 	},
 	"terminal_theme_dark_label": {
 		"message": "มืด"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "พลบค่ำ"
+	},
+	"terminal_theme_forest_label": {
+		"message": "ป่า"
 	},
 	"terminal_theme_light_label": {
 		"message": "สีอ่อน"
@@ -1085,8 +1295,20 @@
 	"terminal_title_settings": {
 		"message": "การตั้งค่า"
 	},
+	"terminal_title_terminal": {
+		"message": "เทอร์มินัล"
+	},
 	"terminal_title_theme": {
 		"message": "ธีม"
+	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "ตัวควบคุม tmux พบข้อผิดพลาด:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "เปิดใช้งานโหมดการผสานรวมของ tmux แล้ว กด Ctrl-C เพื่อปลด tmux ออก หรือป้อนคำสั่งสำหรับ tmux"
+	},
+	"terminal_too_much_output_message": {
+		"message": "มีเอาต์พุตมากเกินกว่าที่จะแจ้งได้ โปรดไปยังแถวที่ต้องการอ่านด้วยตนเอง"
 	},
 	"terminal_try_again_with_internet": {
 		"message": "เชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง"
@@ -1098,40 +1320,40 @@
 		"message": "เมื่อเรียกใช้ในหน้าต่าง การกดปุ่ม Ctrl+Shift+N จะเปิดอีกเซสชันหนึ่งขึ้นมา"
 	},
 	"tip_11": {
-		"message": "คุณจะเชื่อมโยงแป้น/แป้นพิมพ์ลัดอีกครั้งได้ที่ https://goo.gl/LWRndr"
+		"message": "คุณสามารถเชื่อมโยงแป้น/แป้นพิมพ์ลัดอีกครั้ง: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "ใช้ Yubikey และสมาร์ทการ์ดอื่นๆ สำหรับการตรวจสอบสิทธิ์ SSH: https://goo.gl/Hu2o3v"
+		"message": "ใช้ Yubikey และสมาร์ทการ์ดอื่นๆ สำหรับการตรวจสอบสิทธิ์ SSH: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "แสดงรูปภาพในบรรทัด: https://goo.gl/MnSysj"
+		"message": "แสดงรูปภาพในบรรทัด: https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "การกด Ctrl (Cmd ใน macOS) ค้างไว้พร้อมคลิกขวาจะเปิดเมนูตามบริบท"
 	},
 	"tip_2": {
-		"message": "แสดงการแจ้งเตือนในเบราว์เซอร์โดยใช้ hterm-notify ได้ที่ https://goo.gl/ZNxGdF"
+		"message": "แสดงการแจ้งเตือนในเบราว์เซอร์โดยใช้ hterm-notify: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "เชื่อมต่อจากแถบอเนกประสงค์ด้วยการพิมพ์ \"ssh <profile name>\": https://goo.gl/V7o8ki"
+		"message": "เชื่อมต่อจากแถบอเนกประสงค์โดยพิมพ์ \"ssh<Tab><profile name>\": https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
-		"message": "Chrome OS ต่อเชื่อมระบบไฟล์ได้ผ่าน SFTP และเรียกดูได้ผ่านแอปไฟล์ ใช้ \"ต่อเชื่อม SFTP\" แทน \"เชื่อมต่อ\""
+		"message": "ChromeOS ต่อเชื่อมระบบไฟล์ได้ผ่าน SFTP และเรียกดูได้ผ่านแอป Files ใช้ \"ต่อเชื่อม SFTP\" แทน \"เชื่อมต่อ\""
 	},
 	"tip_5": {
-		"message": "เชื่อมต่อโดยใช้ลิงก์ ssh:// ในหน้าเว็บ หรือบันทึกบุ๊กมาร์กที่ https://goo.gl/zS8EZD"
+		"message": "เชื่อมต่อโดยใช้ลิงก์ ssh:// ในหน้าเว็บ หรือบันทึกบุ๊กมาร์ก: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "ให้สีเอาต์พุต/ข้อความแจ้งโดยใช้สีหลัก 16 สี 256 สี และสี 24 บิตแบบเต็มได้ที่ http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "คัดลอกจาก emacs/vim/ฯลฯ ไปที่คลิปบอร์ด... โดยใช้ OSC-52: https://goo.gl/XSnyLo"
+		"message": "คัดลอกจาก emacs/vim/ฯลฯ... ไปยังคลิปบอร์ด โดยใช้ OSC-52: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "แชทกับผู้ใช้ hterm/Secure Shell ผ่าน chromium-hterm@chromium.org ได้ที่ https://goo.gl/RYHiK"
+		"message": "แชทกับผู้ใช้ hterm/Secure Shell ผ่าน chromium-hterm@chromium.org ได้ที่ https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "หากพบข้อบกพร่องหรือต้องการส่งคำขอฟีเจอร์ใหม่ บอกเราได้ที่ https://goo.gl/vb94JY"
+		"message": "หากพบข้อบกพร่อง  หรือต้องการขอฟีเจอร์ใหม่  คุณแจ้งให้เราทราบได้ที่ https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "เกิดข้อผิดพลาดที่ไม่คาดคิด โปรดดูรายละเอียดเพิ่มเติมจากคอนโซล JavaScript"

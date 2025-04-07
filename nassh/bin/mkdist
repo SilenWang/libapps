@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright 2019 The Chromium OS Authors. All rights reserved.
+# Copyright 2019 The ChromiumOS Authors
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
@@ -7,106 +7,102 @@
 
 import datetime
 import fnmatch
-import glob
 import gzip
 import json
 import logging
 import os
+from pathlib import Path
 import re
 import shutil
 import sys
-from typing import Callable
+from typing import Callable, Iterator
 
-import nassh
+import nassh  # pylint: disable=wrong-import-order
 import libdot
 
 
 # List of files to be included in the zip file as globs.
 INCLUDE_PATTERNS = (
-    os.path.join('css', '*.css'),
-    os.path.join('fonts', '*.woff2'),
-    os.path.join('html', '*.html'),
-    os.path.join('images', '*', '*.png'),
-    os.path.join('js', '*.js'),
-    os.path.join('third_party', '*', '*.css'),
-    os.path.join('third_party', '*', '*.js'),
-    '_locales',
-    '_platform_specific',
-    'plugin',
+    "css/*.css",
+    "fonts/*.woff2",
+    "html/*.html",
+    "images/*/*.png",
+    "images/mosh-*.png",
+    "js/*.js",
+    "third_party/*/*.css",
+    "third_party/*/*.js",
+    "_locales",
+    "_platform_specific",
+    "plugin/*/*",
+    "wasi-js-bindings/*",
+    "wassh/js/*",
 )
 
 # List of files to be excluded from the zip as fnmatch globs.
 EXCLUDE_PATTERNS = (
-    '*_test.html',
-    '*_test.js',
-    '*_tests.js',
-    os.path.join('js', 'nassh_deps_rollup_shim.js'),
+    "*_test.html",
+    "*_test.js",
+    "*_tests.js",
+    "js/deps_*.shim.js",
 )
 
 # List of additionall files to be excluded when building crosh archive.
 EXCLUDE_PATTERNS_CROSH = (
-    'manifest.json',
-    os.path.join('css', 'nassh_box.css'),
-    os.path.join('css', 'nassh_connect_dialog.css'),
-    os.path.join('css', 'nassh_sftp_fsp_config_dialog.css'),
-    os.path.join('html', 'nassh.html'),
-    os.path.join('html', 'nassh_background.html'),
-    os.path.join('html', 'nassh_connect_dialog.html'),
-    os.path.join('html', 'nassh_google_relay.html'),
-    os.path.join('html', 'nassh_popup.html'),
-    os.path.join('html', 'nassh_sftp_fsp_config_dialog.html'),
-    os.path.join('js', 'nasftp*.js'),
-    os.path.join('js', 'nassh_agent*.js'),
-    os.path.join('js', 'nassh_app.js'),
-    os.path.join('js', 'nassh_background.js'),
-    os.path.join('js', 'nassh_column_list*.js'),
-    os.path.join('js', 'nassh_command_instance*.js'),
-    os.path.join('js', 'nassh_connect_dialog*.js'),
-    os.path.join('js', 'nassh_extension*.js'),
-    os.path.join('js', 'nassh_external_api.js'),
-    os.path.join('js', 'nassh_google_relay*.js'),
-    os.path.join('js', 'nassh_main.js'),
-    os.path.join('js', 'nassh_relay*.js'),
-    os.path.join('js', 'nassh_sftp*.js'),
-    os.path.join('js', 'nassh_stream*.js'),
-    'plugin',
-    os.path.join('third_party', 'google-smart-card', '*'),
-    os.path.join('images', '*', 'icon-fullsize.png'),
+    "manifest.json",
+    "html/nassh_background.html",
+    "js/nassh_background_main.js",
+    "plugin/mosh*",
+    "plugin/pnacl-*",
+    "plugin/wasm-*",
+    "plugin/wasm/scp*",
+    "plugin/wasm/sftp*",
+    "plugin/wasm/ssh-keygen*",
+    "images/*/icon-fullsize.png",
 )
 
 
-DIST_DIR = os.path.join(nassh.DIR, 'dist')
-TMP_DIR = os.path.join(DIST_DIR, 'tmp')
+DIST_DIR = nassh.DIR / "dist"
+TMP_DIR = DIST_DIR / "tmp"
+
+
+def iterdir(path: Path) -> Iterator[Path]:
+    """Yield all files found under |path|."""
+    for root, _, files in os.walk(path):
+        root = Path(root)
+        for name in files:
+            yield root / name
 
 
 def minify_css(path):
     """Minify CSS |path| in place."""
     ret = libdot.node.run(
-        ['csso', '-i', os.path.relpath(path, nassh.DIR), '--stat'],
-        capture_output=True, cwd=nassh.DIR)
-    logging.info(ret.stderr.strip().decode('utf-8'))
-    with open(path, 'wb') as fp:
-        fp.write(ret.stdout)
+        ["csso", "-i", os.path.relpath(path, nassh.DIR), "--stat"],
+        capture_output=True,
+        cwd=nassh.DIR,
+    )
+    logging.info(ret.stderr.strip().decode("utf-8"))
+    path.write_bytes(ret.stdout)
 
 
 def minify_js(path):
     """Minify JS |path| in place."""
     ret = libdot.node.run(
-        ['terser', os.path.relpath(path, nassh.DIR), '--compress', '--mangle'],
-        capture_output=True, cwd=nassh.DIR)
-    with open(path, 'wb') as fp:
-        fp.write(ret.stdout)
+        ["terser", os.path.relpath(path, nassh.DIR), "--compress", "--mangle"],
+        capture_output=True,
+        cwd=nassh.DIR,
+    )
+    path.write_bytes(ret.stdout)
 
 
 def minify_json_data(data, path):
     """Write JSON |data| as minified output to |path|."""
-    with open(path, 'w', encoding='utf-8') as fp:
-        json.dump(data, fp, separators=(',', ':'), sort_keys=True)
+    with path.open("w", encoding="utf-8") as fp:
+        json.dump(data, fp, separators=(",", ":"), sort_keys=True)
 
 
 def minify_json(path):
     """Minify JSON |path| in place."""
-    with open(path, encoding='utf-8') as fp:
+    with path.open(encoding="utf-8") as fp:
         data = json.load(fp)
     minify_json_data(data, path)
 
@@ -114,19 +110,19 @@ def minify_json(path):
 def minify_translations(tmpdir):
     """Minimize translation files."""
     libdot.minify_translations.minify_many(
-        glob.glob(os.path.join(tmpdir, '_locales', '*', 'messages.json')), True)
+        (tmpdir / "_locales").glob("*/messages.json"), True
+    )
 
 
 def minify(tmpdir):
     """Run various minification steps."""
-    for root, _, files in os.walk(tmpdir):
-        for name in [x for x in files if x != 'messages.json']:
-            path = os.path.join(root, name)
-            if name.endswith('.json'):
+    for path in iterdir(tmpdir):
+        if path.name != "messages.json":
+            if path.name.suffix == ".json":
                 minify_json(path)
-            elif name.endswith('.css'):
+            elif path.name.suffix == ".css":
                 minify_css(path)
-            elif name.endswith('.js'):
+            elif path.name.suffix == ".js":
                 minify_js(path)
 
     minify_translations(tmpdir)
@@ -134,19 +130,19 @@ def minify(tmpdir):
 
 def gzip_all(tmpdir):
     """Run gzip on all files."""
-    for root, _, files in os.walk(tmpdir):
-        for name in files:
-            path = os.path.join(root, name)
-            with open(path, 'rb') as infp:
-                with gzip.open(path + '.gz', 'wb') as outfp:
-                    shutil.copyfileobj(infp, outfp)
-            os.remove(path)
+    for path in iterdir(tmpdir):
+        with path.open("rb") as infp:
+            # Set the filetimes to the epoch for reproducibility.
+            outfp = gzip.GzipFile(filename=f"{path}.gz", mode="wb", mtime=0)
+            shutil.copyfileobj(infp, outfp)
+            outfp.close()
+        path.unlink()
 
 
 def copyfiles(tmpdir, extra_exclude=()):
     """Copy the files to |tmpdir| so we can minify/gzip them."""
     shutil.rmtree(tmpdir, ignore_errors=True)
-    os.makedirs(tmpdir, exist_ok=True)
+    tmpdir.mkdir(parents=True, exist_ok=True)
 
     def excluded(path):
         """See if |path| should be ignored."""
@@ -156,123 +152,162 @@ def copyfiles(tmpdir, extra_exclude=()):
         return False
 
     for inc in INCLUDE_PATTERNS:
-        for path in glob.glob(os.path.join(nassh.DIR, inc)):
-            subpath = os.path.relpath(path, nassh.DIR)
+        for path in nassh.DIR.glob(inc):
+            subpath = Path(os.path.relpath(path, nassh.DIR))
             if not excluded(subpath):
-                dst = os.path.join(tmpdir, subpath)
-                os.makedirs(os.path.dirname(dst), exist_ok=True)
-                if os.path.isdir(path):
+                dst = tmpdir / subpath
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                if path.is_dir():
                     shutil.copytree(path, dst)
                 else:
                     shutil.copy(path, dst)
 
+    dst = tmpdir / "libdot" / "index.js"
+    dst.parent.mkdir(exist_ok=True)
+    shutil.copy(DIST_DIR / "libdot.js", dst)
 
-def mkzip(manifest_name: str, stable: bool, archive_suffix: str,
-          version_mangle: Callable = lambda x: x):
+    dst = tmpdir / "hterm" / "index.js"
+    dst.parent.mkdir(exist_ok=True)
+    shutil.copy(DIST_DIR / "hterm.js", dst)
+
+
+def create_zip(
+    archive: Path,
+    tmpdir: Path,
+    enable_zip: bool = True,
+) -> None:
+    """Create |archive| zip of |tmpdir|."""
+    libdot.unlink(archive)
+    paths = []
+    for path in iterdir(tmpdir):
+        # Set the filetimes to the epoch for reproducibility.
+        os.utime(path, times=(0, 0))
+        paths.append(os.path.relpath(path, tmpdir))
+    # Sort the file list for reproducibility.
+    if enable_zip:
+        libdot.run(
+            ["zip", "-@q", os.path.relpath(archive, tmpdir)],
+            cwd=tmpdir,
+            encoding="utf-8",
+            input="\n".join(str(x) for x in sorted(paths)),
+        )
+
+
+def mkzip(
+    stable: bool,
+    archive_suffix: str,
+    version_mangle: Callable = lambda x: x,
+    version_name: str = "",
+    enable_zip: bool = True,
+):
     """Build the nassh extension archive.
 
     Args:
-      manifest_name: The input manifest file to process for this variant.
       stable: Whether to mark the manifest as stable or dev [channel].
       archive_suffix: String to append to the archive name.  Every build needs
           to have a unique name in order to be archived/signed correctly.
       version_mangle: Callback to mangle the manifest's version field.
     """
-    logging.info('Processing %s', manifest_name)
-    manifest = os.path.join(nassh.DIR, manifest_name)
+    logging.info("Processing ...")
+    manifest = nassh.DIR / "manifest.json"
 
-    with open(manifest, encoding='utf-8') as fp:
+    with manifest.open(encoding="utf-8") as fp:
         data = json.load(fp)
 
-    name = re.sub(r' \(tot\)', '', data['name'])
+    name = data["name"]
 
-    version = data['version']
+    version = data["version"]
     version = version_mangle(version)
-    data['version'] = version
+    data["version"] = version
+
+    # NB: The version_name must be cleared for the stable version as our
+    # CommandInstance.prototype.isDevVersion API relies on it.
+    if version_name:
+        data["version_name"] = version_name
+        assert not stable, "Non-stable versions must set version_name"
+    else:
+        data.pop("version_name", None)
+        assert stable, "Stable versions must not set version_name"
 
     # Hack up localized name for the filesystem.
     def _hack_localize(s: str) -> str:
         """Careful: not for use with user visible content."""
-        return s.replace('__MSG_nassh_product_name__', 'Secure Shell')
+        return s.replace("__MSG_nassh_product_name__", "Secure Shell")
 
-    basename = _hack_localize(name).replace(' ', '')
+    basename = _hack_localize(name).replace(" ", "")
 
-    if not stable:
-        name += ' (dev)'
-    else:
+    if stable:
         # Point the icons to the stable version.
         def _update_icons(icons):
             for size in icons.keys():
-                icons[size] = re.sub(r'/dev/', '/stable/', icons[size])
-        _update_icons(data['icons'])
-        if 'browser_action' in data:
-            _update_icons(data['browser_action']['default_icon'])
+                icons[size] = re.sub(r"/dev/", "/stable/", icons[size])
 
-    # Workaround a bug in CWS where it can't handle partial translations.
-    # b/153099839
-    if ('__MSG_nassh_product_name__' in name and
-            name != '__MSG_nassh_product_name__'):
-        name = _hack_localize(name)
-    data['name'] = name
+        _update_icons(data["icons"])
+        if "action" in data:
+            _update_icons(data["action"]["default_icon"])
 
-    basename += archive_suffix + '-' + version
-    zipfile = '%s.zip' % (basename,)
-    archive = os.path.join(DIST_DIR, zipfile)
+    basename += archive_suffix + "-" + version
+    zipfile = f"{basename}.zip"
+    archive = DIST_DIR / zipfile
 
-    logging.info('Name: %s', _hack_localize(name))
-    logging.info('Version: %s', version)
-    logging.info('Archive: %s', zipfile)
+    logging.info("Name: %s", _hack_localize(name))
+    logging.info("Version: %s", version)
+    logging.info("Archive: %s", zipfile)
 
-    tmpdir = os.path.join(TMP_DIR, basename)
+    tmpdir = TMP_DIR / basename
     copyfiles(tmpdir)
     minify_translations(tmpdir)
 
     if stable:
         # Point the icons to the stable version.
-        path = os.path.join(tmpdir, 'html', 'nassh.html')
-        if os.path.exists(path):
-            with open(path, 'r', encoding='utf-8') as fp:
-                html = re.sub(r'images/dev/', 'images/stable/', fp.read(),
-                              flags=re.M)
-            with open(path, 'w', encoding='utf-8') as fp:
-                fp.write(html)
+        for file in ("nassh.html", "nassh_connect_dialog.html"):
+            path = tmpdir / "html" / file
+            if path.exists():
+                html = re.sub(
+                    r"images/dev/",
+                    "images/stable/",
+                    path.read_text(encoding="utf-8"),
+                    flags=re.M,
+                )
+                path.write_text(html, encoding="utf-8")
 
-    del data['key']
-    del data['platforms']
-    minify_json_data(data, os.path.join(tmpdir, 'manifest.json'))
+    del data["key"]
+    del data["platforms"]
+    minify_json_data(data, tmpdir / "manifest.json")
 
-    libdot.unlink(archive)
-    libdot.run(['zip', '-rq', os.path.relpath(archive, tmpdir), '.'],
-               cwd=tmpdir)
+    create_zip(archive, tmpdir, enable_zip)
 
 
-def mkcrosh(enable_minify, enable_gzip):
+def mkcrosh(enable_minify, enable_gzip, enable_zip: bool = True) -> None:
     """Build the crosh archive."""
-    logging.info('Processing crosh/terminal')
+    logging.info("Processing crosh/terminal")
 
-    basename = 'crosh'
-    zipfile = '%s.zip' % (basename,)
-    archive = os.path.join(DIST_DIR, zipfile)
-    logging.info('Name: %s', basename)
-    logging.info('Archive: %s', zipfile)
+    basename = "crosh"
+    zipfile = f"{basename}.zip"
+    archive = DIST_DIR / zipfile
+    logging.info("Name: %s", basename)
+    logging.info("Archive: %s", zipfile)
 
-    tmpdir = os.path.join(TMP_DIR, basename)
+    tmpdir = TMP_DIR / basename
     copyfiles(tmpdir, extra_exclude=EXCLUDE_PATTERNS_CROSH)
 
     # Copy over the Terminal project.
-    terminal = os.path.join(libdot.LIBAPPS_DIR, 'terminal')
-    for subdir in ('css', 'html', 'js'):
-        for path in glob.glob(os.path.join(terminal, subdir, '*')):
-            if not fnmatch.fnmatch(path, '*_test*'):
-                shutil.copy(path, os.path.join(tmpdir, subdir))
+    terminal = libdot.LIBAPPS_DIR / "terminal"
+    for subdir in ("css", "html", "images", "js"):
+        for path in (terminal / subdir).glob("*"):
+            # terminal/js might have temporary symlink files from nassh for
+            # linting and testing.
+            if not path.is_symlink() and not path.match("*_test*"):
+                shutil.copy(path, tmpdir / subdir)
+    shutil.copy(
+        libdot.LIBAPPS_DIR / "node_modules/xterm/css/xterm.css", tmpdir / "css"
+    )
 
     if enable_minify:
         minify(tmpdir)
     if enable_gzip:
         gzip_all(tmpdir)
-    libdot.unlink(archive)
-    libdot.run(['zip', '-rq', os.path.relpath(archive, tmpdir), '.'],
-               cwd=tmpdir)
+    create_zip(archive, tmpdir, enable_zip)
 
 
 def get_stamp():
@@ -289,6 +324,9 @@ def get_stamp():
     """
     now = datetime.datetime.now()
     tm = now.timetuple()
+
+    # This will be shown to humans to read.
+    stamp_human = now.strftime("%e %b %Y %H:%M")
 
     # The first field is the date.
     # - last two digits of the year [0..99]
@@ -310,20 +348,38 @@ def get_stamp():
     # This is OK because (23 * 60 * 30) + (59 * 30) + 30 = 43200 < 65535.
     stamp_time = (tm.tm_hour * 60 * 30) + (tm.tm_min * 30) + tm.tm_sec // 2
 
-    return (str(stamp_date), str(stamp_time))
+    return (stamp_human, str(stamp_date), str(stamp_time))
 
 
 def get_parser():
     """Get a command line parser."""
     parser = libdot.ArgumentParser(description=__doc__)
-    parser.add_argument('--skip-mkdeps', dest='run_mkdeps',
-                        action='store_false', default=True,
-                        help='Skip (re)building of dependencies.')
-    parser.add_argument('--crosh-only', action='store_true',
-                        help='Only build crosh (and Terminal).')
-    parser.add_argument('--skip-minify', dest='minify',
-                        action='store_false', default=True,
-                        help='Skip minify/gzip steps on files.')
+    parser.add_argument(
+        "--skip-mkdeps",
+        dest="run_mkdeps",
+        action="store_false",
+        default=True,
+        help="Skip (re)building of dependencies.",
+    )
+    parser.add_argument(
+        "--crosh-only",
+        action="store_true",
+        help="Only build crosh (and Terminal).",
+    )
+    parser.add_argument(
+        "--skip-minify",
+        dest="minify",
+        action="store_false",
+        default=True,
+        help="Skip minify/gzip steps on files.",
+    )
+    parser.add_argument(
+        "--skip-zip",
+        dest="zip",
+        action="store_false",
+        default=True,
+        help="Skip creating final zip archive.",
+    )
     return parser
 
 
@@ -334,34 +390,25 @@ def main(argv):
     libdot.node_and_npm_setup()
 
     # Setup source & output paths.
-    os.makedirs(DIST_DIR, exist_ok=True)
-    os.makedirs(TMP_DIR, exist_ok=True)
+    DIST_DIR.mkdir(parents=True, exist_ok=True)
+    TMP_DIR.mkdir(parents=True, exist_ok=True)
 
     if opts.run_mkdeps:
-        libdot.run([os.path.join(nassh.BIN_DIR, 'mkdeps')])
+        libdot.run([str(nassh.BIN_DIR / "mkdeps")])
 
     stamps = get_stamp()
     if not opts.crosh_only:
         # Build the dev channel variants.
         def _stamp_dev(version):
-            return '.'.join([version] + list(stamps))
-        mkzip('manifest_ext.json', False, '-dev', _stamp_dev)
-        mkzip('manifest_v1.5.json', False, '-dev', _stamp_dev)
+            return ".".join([version] + list(stamps[1:]))
+
+        mkzip(False, "-dev", _stamp_dev, stamps[0], enable_zip=opts.zip)
         # Build the stable channel variants.
-        mkzip('manifest_ext.json', True, '')
-        mkzip('manifest_v1.5.json', True, '')
-        # Build the stable channel rollback variants.
-        def _rollback(version):
-            parts = list(int(x) for x in version.split('.'))
-            parts[-1] += 1
-            parts += [0, 1]
-            return '.'.join(str(x) for x in parts)
-        mkzip('manifest_ext.json', True, '-rollback', _rollback)
-        mkzip('manifest_v1.5.json', True, '-rollback', _rollback)
+        mkzip(True, "", enable_zip=opts.zip)
 
     # Never minify, maybe gzip.
-    mkcrosh(False, True)
+    mkcrosh(False, True, enable_zip=opts.zip)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

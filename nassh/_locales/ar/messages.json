@@ -35,6 +35,9 @@
 	"command_startup_failed": {
 		"message": "تعذّر تشغيل $1: $2"
 	},
+	"confirm_button_label": {
+		"message": "تأكيد"
+	},
 	"connect_button_label": {
 		"message": "اتصال"
 	},
@@ -47,12 +50,6 @@
 	"connection_dialog_name": {
 		"message": "مربع حوار الاتصال"
 	},
-	"console_crosh_options_notice": {
-		"message": "هل تعلم أن هناك صفحة مخصّصة للخيارات؟\nلا حاجة لتعديل \"term_\" مباشرةً بعد الآن.\nاضغط على اختصار $1 لفتحه، أو انقر على:\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "هل تعلم أن هناك صفحة مخصّصة للخيارات؟\nلا حاجة لتعديل 'term_' مباشرةً بعد الآن.\n$1"
-	},
 	"del_keycap": {
 		"message": "[DEL]"
 	},
@@ -60,7 +57,7 @@
 		"message": "حذف"
 	},
 	"disconnect_message": {
-		"message": "تم إنهاء المكوّن الإضافي NaCl برمز الحالة $1."
+		"message": "تم الخروج من البرنامج برمز الحالة $1."
 	},
 	"enter_keycap": {
 		"message": "[ENTER]"
@@ -107,6 +104,9 @@
 	"field_username_placeholder": {
 		"message": "اسم المستخدم"
 	},
+	"file_label": {
+		"message": "ملف"
+	},
 	"found_relay": {
 		"message": "خادم الإرسال الذي تم العثور عليه: $1"
 	},
@@ -125,11 +125,29 @@
 	"hterm_button_block": {
 		"message": "حظر"
 	},
+	"hterm_button_close": {
+		"message": "إغلاق"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "إغلاق شريط البحث"
+	},
+	"hterm_button_find": {
+		"message": "بحث"
+	},
+	"hterm_button_next": {
+		"message": "التالي"
+	},
 	"hterm_button_page_down": {
 		"message": "صفحة للأسفل"
 	},
 	"hterm_button_page_up": {
 		"message": "صفحة للأعلى"
+	},
+	"hterm_button_previous": {
+		"message": "السابق"
+	},
+	"hterm_find_result_count": {
+		"message": "عدد التطابقات: $1"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "تعذّر تحميل $1."
@@ -242,6 +260,12 @@
 	"hterm_name_pref_environment": {
 		"message": "المتغيرات البيئية"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "لون تمييز النتائج التي يتم العثور عليها"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "لون تمييز أي نتيجة يتم تحديدها من بين النتائج التي يتم العثور عليها"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "مجموعة خطوط النص"
 	},
@@ -266,6 +290,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "استخدام روابط/اختصارات لوحة مفاتيح نظام التشغيل"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "حجم المساحة المتروكة الخاصة بارتفاع الأسطر"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "مفاتيح الوسائط هي مفاتيح وظيفية (Fkeys)."
 	},
@@ -282,7 +309,7 @@
 		"message": "سلوك مفتاحيّ الاختصار Page Up/Down للتنقّل بمقدار صفحة"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "سلوك مفاتيح الاختصار Alt+1..9 لتبديل علامة التبويب"
+		"message": "سلوك مفاتيح الاختصار Alt+1..9 لتبديل علامة التبويب/التطبيق"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "سلوك الاختصار Ctrl+N لفتح نافذة جديدة"
@@ -308,8 +335,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "السماح بالسحب والإفلات للّصق"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "تلقّي التشفير"
+	"hterm_name_pref_screen_border_color": {
+		"message": "لون الحدود حول الشاشة"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "حجم الحدود حول الشاشة"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "حجم المساحة المتروكة من الشاشة"
@@ -353,8 +383,11 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "إيقاف الاختيار التلقائي (إلى اليسار)"
 	},
+	"hterm_notify_copy": {
+		"message": "تم النسخ."
+	},
 	"hterm_options_button_label": {
-		"message": "الخيارات"
+		"message": "خيارات"
 	},
 	"hterm_popup_inline_image": {
 		"message": "الصور المضمّنة"
@@ -363,10 +396,10 @@
 		"message": "تم إيقاف الصور المضمّنة."
 	},
 	"hterm_pref_allow_images_inline": {
-		"message": "يمكنك اختيار ما إذا كنت تريد السماح للمضيف البعيد بعرض الصور في الوحدة الطرفية.\n\nنعرض تلقائيًا رسالة مطالبة بذلك إلى أن يتم الاختيار."
+		"message": "يمكنك اختيار ما إذا كنت تريد السماح للمضيف البعيد بعرض الصور في الوحدة الطرفية.\n\nنعرض تلقائيًا طلبًا بذلك إلى أن يتم الاختيار."
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "في حال ضبط الإعداد، يتم التراجع عن عملية إعادة ربط \"Alt+Backspace->Delete\" في نظام التشغيل Chrome، وبذلك يصبح Alt+Backspace هو Alt+Backspace فعلاً."
+		"message": "في حال ضبط الإعداد، يتم التراجع عن عملية إعادة الضبط \"Alt+Backspace->Delete\" في نظام التشغيل ChromeOS، وبذلك يصبح Alt+Backspace هو Alt+Backspace فعلاً."
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "يمكنك اختيار موجِّه رصد AltGr.\n\n'null': الرصد التلقائي المستنِد إلى navigator.language:\n      'en-us' => 'none'، غير ذلك => 'right-alt'\n'none': إيقاف أي محاكاة مرتبطة بالزر AltGr.\n'ctrl-alt': افتراض أن Ctrl+Alt يعني AltGr.\n'left-alt': افتراض أن زر Alt الأيسر يعني AltGr.\n'right-alt': افتراض أن زر Alt الأيمن يعني AltGr."
@@ -384,7 +417,7 @@
 		"message": "لون الخلفية للنص بدون سمات لون أخرى"
 	},
 	"hterm_pref_background_image": {
-		"message": "قيمة CSS لصورة الخلفية: يمكنك ترك هذا الحقل فارغًا إذا كنت لا تريد صورة.\n\nعلى سبيل المثال:\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "قيمة CSS لصورة الخلفية: يمكنك ترك هذا الحقل فارغًا إذا كنت لا تريد صورة.\n\nعلى سبيل المثال:\n  url(https://hterm.org/x/example/bg-img)\n  linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "قيمة CSS لموضع صورة الخلفية.\n\nعلى سبيل المثال:\n  10% 10%\n  وسط"
@@ -453,7 +486,7 @@
 		"message": "يمكنك اختيار ما إذا كنت تريد إظهار رسالة في الوحدة الطرفية عندما يُجري المضيف عملية كتابة إلى الحافظة."
 	},
 	"hterm_pref_enable_clipboard_write": {
-		"message": "يمكنك السماح للمضيف البعيد بالكتابة مباشرةً إلى حافظة النظام المحلي.\nولا يسمح بإمكانية الوصول للقراءة مطلقًا بغض النظر عن هذا الإعداد.\n\nيتم استخدام ذلك للتحكم في إمكانية الوصول إلى ميزات، مثل \"OSC-52\"."
+		"message": "يمكنك السماح للمضيف البعيد بالكتابة مباشرةً إلى حافظة النظام المحلي.\nولا يتم منح الإذن بالقراءة مطلقًا بغض النظر عن هذا الإعداد.\n\nيتم استخدام ذلك للتحكم في إمكانية الوصول إلى ميزات، مثل \"OSC-52\"."
 	},
 	"hterm_pref_enable_csi_j_3": {
 		"message": "يمكنك اختيار ما إذا كان يمكن لوظيفة \"محو الأسطر المحفوظة\" (وضع 3) لأمر \"محو العرض\" (CSI-J) محو المخزن المؤقت للتمرير للخلف في الوحدة الطرفية.\n\nيُعدّ تفعيل هذا الوضع تلقائيًا إجراءً آمنًا."
@@ -466,6 +499,12 @@
 	},
 	"hterm_pref_environment": {
 		"message": "المجموعة الأولية من المتغيرات البيئية، بمثابة كائن"
+	},
+	"hterm_pref_find_result_color": {
+		"message": "لون الخلفية لتمييز النتائج التي يتم العثور عليها"
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "لون الخلفية لتمييز أي نتيجة يتم تحديدها من بين النتائج التي يتم العثور عليها"
 	},
 	"hterm_pref_font_family": {
 		"message": "مجموعة الخطوط التلقائية لنص الوحدة الطرفية"
@@ -486,10 +525,13 @@
 		"message": "في حال اختيار القيمة \"true\"، يتحكَّم المفتاحان \"Home/End\" في شريط التمرير الطرفي ويتم إرسال \"Shift+Home/Shift+End\" إلى المضيف البعيد. وفي حال اختيار القيمة \"false\"، سيتم حينئذٍ إرسال \"Home/End\" إلى المضيف البعيد وسيتم تمرير \"Shift+Home/Shift+End\"."
 	},
 	"hterm_pref_keybindings": {
-		"message": "ربط تسلسل المفاتيح بإجراءات المفاتيح. تتضمَّن تسلسلات المفاتيح قيمة صفرية أو المزيد من مفاتيح التعديل متبوعة برمز مفتاح. ويمكن أن تكون رموز المفاتيح أرقامًا عشرية أو سداسية عشرية أو مُعرِّف مفتاح. ويمكن تحديد إجراءات المفاتيح على أنها سلسلة لإرسالها إلى المضيف، أو إلى مُعرِّف الإجراء. وللحصول على توضيح كامل حول التنسيق، يُرجى الاطِّلاع على https://goo.gl/LWRndr.\n\nنموذج عمليات ربط المفاتيح:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\"\n  \"Ctrl+H\": \"'Hello World'\"\n}"
+		"message": "ربط تسلسلات المفاتيح بإجراءات المفاتيح: تتضمَّن التسلسلات مفاتيح تعديل بقيمة صفر أو أكثر متبوعة برمز مفتاح. ويمكن أن تكون رموز المفاتيح أرقامًا عشرية أو سداسية عشرية أو مُعرِّف مفتاح. ويمكن تحديد إجراءات المفاتيح على أنّها سلسلة لإرسالها إلى المضيف، أو إلى مُعرِّف إجراء. وللحصول على توضيح كامل عن التنسيق، يُرجى الاطِّلاع على الرابط https://hterm.org/x/docs/keyboard-bindings.\n\nنموذج عمليات ربط المفاتيح:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\"\n  \"Ctrl+H\": \"'Hello World'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "يمكنك اختيار ما إذا كان يُفترَض مراعاة روابط لوحة مفاتيح أنظمة التشغيل الشائعة بدلاً من قصر استخدامها على hterm دائمًا."
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "حجم المساحة المتروكة بوحدات البكسل بين صفوف الشاشة الطرفية"
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "في حال الضبط على \"true\"، يمكنك تحويل مفاتيح الوسائط إلى مكافئ \"Fkey\". وفي حال الضبط على \"false\"، يتم السماح للمتصفِّح بالتعامل مع المفاتيح."
@@ -498,16 +540,16 @@
 		"message": "يمكنك إرسال بادئة ESC عند الضغط على مفتاح أثناء الضغط مع الاستمرار على مفتاح Meta.\n\nعلى سبيل المثال، عند التفعيل، سيؤدي الضغط على Meta+K إلى إرسال ^[k كما لو كنت كتبت Escape ثم k. وعند الإيقاف، سيتم إرسال k فقط."
 	},
 	"hterm_pref_mouse_paste_button": {
-		"message": "‏زر اللصق بالماوس، أو مفتاح \"null\" للرصد التلقائي.\n\nبالنسبة إلى ميزة \"الرصد التلقائي\"، سنستخدم زر \"الماوس الأوسط\" من أجل الأنظمة الأساسية التي ليست على نظام النافذة \"X11\" (بما في ذلك نظام التشغيل Chrome). أما بالنسبة إلى نظام النافذة \"X11\"، سنستخدم زر الماوس الأيمن (حيث على مدير النوافذ الأصلي اللصق عبر زر \"الماوس الأوسط\").\n\n0 == الزر الأيسر (الأساسي).\n1 == الزر الأوسط (الإضافي).\n2 == الزر الأيمن (الثانوي).\n\nيتم تفعيل هذا الخيار بغض النظر عن إعداد اللصق بالنقر بالزر الأيمن.\n\nملاحظة: سيسهّل ذلك تعامل مستخدمي اليد اليمنى واليسرى مع الماوس بشكل صحيح."
+		"message": "يُستخدَم زر الماوس هذا للّصق.\n\nبالنسبة إلى ميزة \"الرصد التلقائي\"، سنستخدم زر الماوس الأوسط مع الأنظمة الأساسية التي لا تستخدم بروتوكول العرض عن بُعد X11 (بما في ذلك نظام التشغيل ChromeOS). وعلى الأنظمة الأساسية التي تستخدم بروتوكول العرض عن بُعد X11، سنستخدم زر الماوس الأيمن (لأنّه من المفترض أن يستخدم برنامج Window Manager (مدير النوافذ) زر الماوس الأوسط للّصق).\n\n0 == الزر الأيسر (الأساسي)\n1 == الزر الأوسط (الإضافي)\n2 == الزر الأيمن (الثانوي)\n\nهذا الخيار مستقِلّ عن الإعداد المخصَّص للّصق من خلال النقر بزر الماوس الأيمن.\n\nملاحظة: سيتم ضبط الزر الأساسي والثانوي حسب الماوس المُخصَّص لليد اليسرى أو اليمنى."
 	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "يمكنك اللصق من خلال النقر على زر الماوس الأيمن.\n\nهذا الخيار مستقِلّ عن إعداد \"mouse-paste-button\".\n\nملاحظة: سيسهّل ذلك تعامل مستخدمي اليد اليمنى واليسرى مع الماوس بشكل صحيح."
+		"message": "يمكنك اللصق من خلال النقر على زر الماوس الأيمن.\n\nهذا الخيار مستقِلّ عن إعداد \"mouse-paste-button\".\n\nملاحظة: يسهل تعامل مستخدمي اليد اليمنى واليسرى مع زر الماوس الأيسر والأيمن."
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "في حال اختيار القيمة \"true\"، يتحكَّم المفتاحان \"Page Up/Page Down\" في شريط التمرير الطرفي ويتم إرسال \"Shift-Page Up/Shift-Page Down\" إلى المضيف البعيد. وفي حال اختيار القيمة \"false\"، سيتم إرسال \"Page Up/Page Down\" إلى المضيف البعيد ويتم حينئذٍ تمرير \"Shift-Page Up/Shift-Page Down\"."
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "يمكنك اختيار ما إذا كنت تريد ضبط مفاتيح الاختصار Alt+1..9 على المتصفِّح.\n\nيفيد ذلك عند تشغيل \"hterm\" في علامة تبويب متصفِّح، وذلك حتى لا تفقد اختصارات لوحة المفاتيح \"التبديل إلى علامة تبويب أخرى\" في Chrome. ويُفضَّل إرسال هذه المفاتيح إلى المضيف عند عدم التشغيل في علامة تبويب، وذلك لاستخدامها في أدوات تحرير النصوص vim أو emacs.\n\nفي حال اختيار القيمة \"true\"، سيتم التعامل مع مفاتيح الاختصار Alt+1..9 من خلال المتصفِّح. أمّا في حال اختيار القيمة \"false\"، فسيتم إرسال مفاتيح الاختصار Alt+1..9 إلى المضيف. وفي حال اختيار القيمة \"null\"، سيعتمد الرصد التلقائي على النظام الأساسي للمتصفِّح ونوع النافذة."
+		"message": "يمكنك اختيار ما إذا كنت تريد ضبط مفاتيح الاختصار Alt+1..9 على المتصفِّح.\n\nويُعتبر ذلك إجراءً مفيدًا عند تشغيل hterm في علامة تبويب متصفِّح، حتى لا تفقد اختصارات لوحة المفاتيح \"التبديل إلى علامة تبويب/تطبيق\" في Chrome. ويُفضَّل إرسال هذه المفاتيح إلى المضيف عند عدم التشغيل في علامة تبويب، وذلك لاستخدامها في أدوات تحرير النصوص vim أو emacs.\n\nفي حال اختيار القيمة true، سيتم التعامل مع مفاتيح الاختصار Alt+1..9 من خلال المتصفِّح. أمّا في حال اختيار القيمة false، فسيتم إرسال مفاتيح الاختصار Alt+1..9 إلى المضيف. وفي حال اختيار القيمة null، سيعتمد الرصد التلقائي على النظام الأساسي للمتصفِّح ونوع النافذة."
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "يمكنك اختيار ما إذا كنت تريد ضبط الاختصار Ctrl+N على المتصفِّح.\n\nفي حال اختيار القيمة \"true\"، سيتعامل المتصفِّح مع Ctrl+N على أنه اختصار \"نافذة جديدة\" في لوحة المفاتيح. وفي حال اختيار القيمة \"false\"، سيتم إرسال Ctrl+N إلى المضيف."
@@ -533,8 +575,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "في حال اختيار القيمة \"true\"، سيؤدي سحب وإفلات النصوص إلى لصقها في الوحدة الطرفية.\nوفي حال اختيار القيمة \"false\"، سيتم تجاهل النصوص التي تم إفلاتها."
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "يمكنك تحديد التشفير المتوقع للبيانات المستلَمة من المضيف.\nإذا لم يتطابق التشفير، من المرجّح ملاحظة أخطاء مرئية.\n\nالقيم الصالحة هي \"utf-8\" و\"raw\"."
+	"hterm_pref_screen_border_color": {
+		"message": "لون الحدود حول الشاشة الطرفية\n\nيتحكَّم هذا الإعداد في لون الحدود حول الشاشة الطرفية لإنشاء خط مرئي عند حواف الشاشة."
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "حجم الحدود بوحدات البكسل حول الشاشة الطرفية.\n\nيتحكَّم هذا الإعداد في حجم الحدود حول الشاشة الطرفية لإنشاء خط مرئي عند حواف الشاشة."
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "حجم المساحة المتروكة بوحدات البكسل حول حدود الشاشة الطرفية.\n\nيتحكَّم هذا الإعداد في حجم الحدود حول الشاشة الطرفية حتى يتمكّن المستخدم من إضافة بعض المساحات المتروكة المرئية إلى حواف الشاشة."
@@ -641,11 +686,11 @@
 	"loading_label": {
 		"message": "جارٍ التحميل..."
 	},
-	"migrate_to_ext": {
-		"message": "ملاحظة: يُرجى نقل الإصدار إلى إضافة Secure Shell الجديدة ($1).\nبسبب توقّف تطبيقات Chrome، لن يتلقّى هذا الإصدار أي تحديثات.\nيُرجى الاطّلاع على دليل النقل ($2) لمزيد من التفاصيل."
-	},
 	"missing_param": {
 		"message": "معلَمة مفقودة: $1"
+	},
+	"mosh_name": {
+		"message": "برنامج Mosh"
 	},
 	"mount_button_label": {
 		"message": "تثبيت SFTP"
@@ -660,7 +705,7 @@
 		"message": "وضع ملف على الوحدة الطرفية"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "تغيير دليل العمل"
+		"message": "تغيير دليل العمل عن بُعد"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "تغيير مجموعة مسارات"
@@ -675,7 +720,7 @@
 		"message": "محو"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "محو شاشة الوحدة الطرفية الحالية"
+		"message": "محو محتوى الشاشة الطرفية الحالية"
 	},
 	"nasftp_cmd_clip_help": {
 		"message": "نسخ ملف إلى الحافظة (الإعداد التلقائي: 10 ميبابايت في البداية)"
@@ -690,7 +735,7 @@
 		"message": "نسخ"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "نسخ المصدر إلى الوجهة"
+		"message": "يمكنك نسخ أحد المسارات البعيدة إلى مسار بعيد مختلف."
 	},
 	"nasftp_cmd_del_help": {
 		"message": "حذف الملفات"
@@ -708,10 +753,13 @@
 		"message": "جارٍ تنزيل الملف $1 كملف $2"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "تنزيل الملفات"
+		"message": "تنزيل ملف واحد"
 	},
 	"nasftp_cmd_help_help": {
 		"message": "شاشة المساعدة هذه"
+	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "تغيير دليل العمل المحلي"
 	},
 	"nasftp_cmd_list": {
 		"message": "قائمة"
@@ -719,14 +767,38 @@
 	"nasftp_cmd_list_help": {
 		"message": "إدراج تفاصيل الدليل"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "عرض تفاصيل الدليل المحلي"
+	},
 	"nasftp_cmd_ln_help": {
 		"message": "إنشاء رابط في المسار الذي يشير إلى الهدف"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "عرض دليل العمل المحلي الحالي"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "دليل العمل المحلي: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "تنزيل ملفات متعددة"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "إنشاء أدلّة"
 	},
 	"nasftp_cmd_move_help": {
 		"message": "إعادة تسمية ملف"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "تحميل ملفات متعددة"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "استئناف تنزيل ملفات متعددة"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "استئناف تحميل ملفات متعددة"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "ضبط إعدادات مفضَّلة أو إلغاء ضبطها"
 	},
 	"nasftp_cmd_prompt_help": {
 		"message": "إعداد سلاسل المطالبة"
@@ -738,7 +810,7 @@
 		"message": "تحميل الملف: $1 كملف $2 بحجم ($3)"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "عرض دليل العمل الحالي"
+		"message": "عرض الدليل الحالي للعمل عن بُعد"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "دليل العمل عن بُعد: $1"
@@ -748,6 +820,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "مسارات تحديد عنوان URL الأساسي"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "استئناف تنزيل ملف واحد"
 	},
 	"nasftp_cmd_reput_help": {
 		"message": "استئناف تحميل الملفات"
@@ -776,6 +851,9 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "إنشاء رابط رمزي في المسار الذي يشير إلى الهدف"
 	},
+	"nasftp_cmd_touch_help": {
+		"message": "تغيير أوقات الوصول إلى الملفات وتعديلها"
+	},
 	"nasftp_cmd_truncate_help": {
 		"message": "اختصار المسارات إلى 0 بايت"
 	},
@@ -789,7 +867,7 @@
 		"message": "عرض الإصدار الحالي للبروتوكول"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "معلومات إصدار \"بروتوكول النقل الآمن للملفات (SFTP)\":\nالمحلي: $1\nالخادم: $1"
+		"message": "معلومات إصدار \"بروتوكول النقل الآمن للملفات (SFTP)\":\nالمحلي: $1\nالخادم: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: نهاية الملف"
@@ -810,7 +888,7 @@
 		"message": "خطأ: $1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: \"$2\" الإضافة غير متوفرة"
+		"message": "$1: الإضافة \"$2\" المطلوبة غير متاحة عند استخدام هذا الخادم."
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2 ليس ملفًا عاديًا."
@@ -824,6 +902,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: يوجد عدد كبير من الوسيطات."
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: وسيطة غير معروفة \"$2\""
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: طلب غير معروف"
 	},
@@ -835,6 +916,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "تم نقل $1 بايت في $2 ثانية (بمعدّل $3 في الثانية)."
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "إذا تعذَّر التنزيل، يُرجى محاولة تنفيذ الأمر التالي: $1"
 	},
 	"nassh_options_error": {
 		"message": "الخيار غير معروف: $1"
@@ -855,7 +939,7 @@
 		"message": "[نصيحة] يمكنك استخدام الإعداد \"فتح كنافذة\" أو \"ملء الشاشة\" لمنع الإجراء Ctrl+W من إغلاق الوحدة الطرفية.\n[نصيحة] يُرجى الانتقال إلى $1 لمزيد من المعلومات."
 	},
 	"plugin_loading": {
-		"message": "جارٍ تحميل المكوّن الإضافي NaCl..."
+		"message": "جارٍ تحميل برنامج $1..."
 	},
 	"plugin_loading_complete": {
 		"message": " اكتمل التحميل."
@@ -878,6 +962,12 @@
 	"preferences_header_uri": {
 		"message": "معالجات معرّف الموارد المنتظم (URI)"
 	},
+	"preferences_key_is_local": {
+		"message": "الإعداد المفضّل في النظام"
+	},
+	"preferences_key_is_synced": {
+		"message": "الإعداد المفضّل الذي تمت مزامنته"
+	},
 	"preferences_reset": {
 		"message": "تمت إعادة ضبط جميع الإعدادات المفضّلة!"
 	},
@@ -885,10 +975,10 @@
 		"message": "تسجيل معالِجات البروتوكول"
 	},
 	"protocol_register_explain": {
-		"message": "سيحاول الزر أدناه تسجيل المعالِجات لجميع البروتوكولات التي ندعمها. على سبيل المثال، هذا الإجراء يسمح لنا بمعالجة روابط ssh:// بشكل مباشر. وسيعرض المتصفِّح رسالة مطالبة لكل بروتوكول، لذا يُرجى التأكيد/الموافقة على كل بروتوكول كما هو موضَّح. وإذا لم يتم عرض أي رسائل مطالبة، يُرجى الاطّلاع على القسم التالي للحصول على نصائح حول تحديد المشاكل وحلّها."
+		"message": "سيحاول الزر أدناه تسجيل المعالِجات لجميع البروتوكولات التي ندعمها. على سبيل المثال، هذا الإجراء يسمح لنا بمعالجة روابط ssh:// بشكل مباشر. وسيعرض المتصفِّح طلبًا لكل بروتوكول، لذا يُرجى التأكيد/الموافقة على كل بروتوكول كما هو موضَّح. وإذا لم يتم عرض أي طلب، يُرجى الاطّلاع على القسم التالي للحصول على نصائح حول تحديد المشاكل وحلّها."
 	},
 	"protocol_register_explain_settings": {
-		"message": "إذا سبق تسجيل المعالِجات أو تمّ رفض محاولات التسجيل السابقة، لن يتم عرض أي رسائل مطالبة إضافية. يُرجى فتح مربع الحوار أدناه ثم التحقُّق من إعدادات المعالِج المسجّل ضمن الأقسام ssh/sftp أو غيرها من الأقسام. إذا كان هذا البرنامج محظورًا، يمكنك حذف تلك الإعدادات وسيتيح لك ذلك إعادة محاولة التسجيل. أمّا إذا سبق تسجيل هذا البرنامج ولكن لم يتم ضبطه كمعالِج تلقائي، فسيكون بإمكانك تغيير المعالِج التلقائي كذلك."
+		"message": "إذا سبق تسجيل المعالِجات أو تمّ رفض محاولات التسجيل السابقة، لن يتم عرض أي طلبات إضافية. يُرجى فتح مربع الحوار أدناه ثم التحقُّق من إعدادات المعالِج المسجّل ضمن الأقسام ssh/sftp أو غيرها من الأقسام. إذا كان هذا البرنامج محظورًا، يمكنك حذف تلك الإعدادات وسيتيح لك ذلك إعادة محاولة التسجيل. أمّا إذا سبق تسجيل هذا البرنامج ولكن لم يتم ضبطه كمعالِج تلقائي، فسيكون بإمكانك تغيير المعالِج التلقائي كذلك."
 	},
 	"protocol_register_options_link": {
 		"message": "تسجيل البروتوكول"
@@ -903,10 +993,16 @@
 		"message": "حجم القراءة (كيلوبايت)"
 	},
 	"reconnect_message": {
-		"message": "هل تريد إعادة الاتصال (R) أم اختيار اتصال آخر (C) أم الخروج (X)؟"
+		"message": "هل تريد إعادة الاتصال (R) (الإجراء التلقائي) أو اختيار (C) اتصال آخر أو الخروج (X)؟"
+	},
+	"relay_auth_error": {
+		"message": "حدث خطأ أثناء المصادقة باستخدام خادم الإرسال: $1"
 	},
 	"relay_retry": {
 		"message": "جارٍ إعادة المحاولة..."
+	},
+	"remove_label": {
+		"message": "إزالة"
 	},
 	"request_pin_prompt": {
 		"message": "يُرجى إدخال رقم التعريف الشخصي لاستخدام المفتاح $1 على \"$2 ($3)\" (عدد المحاولات المتبقية: $4):"
@@ -917,8 +1013,11 @@
 	"save_label": {
 		"message": "حفظ"
 	},
+	"select_label": {
+		"message": "اختيار"
+	},
 	"send_feedback_label": {
-		"message": "إرسال تعليقات"
+		"message": "إرسال ملاحظات"
 	},
 	"sftp_client_button_label": {
 		"message": "بروتوكول النقل الآمن للملفات (SFTP)"
@@ -932,14 +1031,95 @@
 	"ssh_argstr_label": {
 		"message": "وسيطات SSH"
 	},
+	"ssh_cert_check_error": {
+		"message": " تعذّرت عملية $1."
+	},
+	"ssh_cert_check_refresh": {
+		"message": "جارٍ إعادة تحميل شهادة SSH..."
+	},
+	"ssh_cert_check_result": {
+		"message": " تنتهي صلاحية الشهادة بعد حوالي $1 ساعة."
+	},
+	"ssh_cert_check_start": {
+		"message": "جارٍ التحقق من صلاحية شهادة SSH..."
+	},
 	"stream_open_error": {
 		"message": "تعذّر فتح البث $1: $2."
 	},
 	"terminal_clear_menu_label": {
 		"message": "محو الوحدة الطرفية"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "أوقف المشرف هذا الجهاز الافتراضي."
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "اضغط على مفتاح الحذف لحذف العنصر."
+	},
 	"terminal_font_unavailable": {
 		"message": "\"$1\" غير متاح"
+	},
+	"terminal_home_add_ssh": {
+		"message": "إضافة بروتوكول النقل الآمن (SSH)"
+	},
+	"terminal_home_default_identity": {
+		"message": "[الإعداد التلقائي]"
+	},
+	"terminal_home_developer_settings": {
+		"message": "إعدادات مطوّر البرامج"
+	},
+	"terminal_home_edit_linux": {
+		"message": "تعديل حاوية Linux"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "تعديل بروتوكول النقل الآمن (SSH)"
+	},
+	"terminal_home_import_identity": {
+		"message": "استيراد"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "يمكنك الانتقال إلى ميزة \"خيارات المطورين\" لإدارة نظام التشغيل Linux."
+	},
+	"terminal_home_manage": {
+		"message": "إدارة"
+	},
+	"terminal_home_mount": {
+		"message": "التثبيت في تطبيق \"الملفات\""
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "يُرجى ترك علامة التبويب هذه مفتوحة. سيؤدي إغلاق علامة التبويب هذه إلى إلغاء التثبيت في تطبيق \"الملفات\"."
+	},
+	"terminal_home_new_linux": {
+		"message": "حاوية Linux جديدة"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "اتصال جديد من خلال بروتوكول النقل الآمن (SSH)"
+	},
+	"terminal_home_set_up": {
+		"message": "بدء الإعداد"
+	},
+	"terminal_home_ssh": {
+		"message": "بروتوكول النقل الآمن (SSH)"
+	},
+	"terminal_home_ssh_command": {
+		"message": "الأمر"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "اسم الاتصال"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "أوقف المشرف \"بروتوكول النقل الآمن\" (SSH)."
+	},
+	"terminal_home_ssh_empty": {
+		"message": "ستظهر هنا عمليات الاتصال بالأجهزة البعيدة."
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "يُرجى تحديد الوجهة بالتنسيق \"username@hostname\"."
+	},
+	"terminal_home_terminal_settings": {
+		"message": "إعدادات الوحدة الطرفية"
+	},
+	"terminal_input_label": {
+		"message": "إدخال Terminal"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "ألوان \"المعهد الأمريكي للمعايير الوطنية (ANSI)\""
@@ -962,6 +1142,12 @@
 	"terminal_name_pref_image": {
 		"message": "صورة"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "ارتفاع السطر"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "الحد الأقصى لعدد الأسطر التي يتم عرضها عند الانتقال للخلف"
+	},
 	"terminal_name_pref_shape": {
 		"message": "شكل المؤشر"
 	},
@@ -977,11 +1163,17 @@
 	"terminal_pref_bell": {
 		"message": "جرس طرفي مسموع"
 	},
+	"terminal_pref_line_height": {
+		"message": "يشير هذا إلى ارتفاع السطر لكل صف من صفوف الشاشة الطرفية."
+	},
 	"terminal_preview_label": {
 		"message": "معاينة"
 	},
 	"terminal_profile_label": {
-		"message": "الملف الشخصي الحالي"
+		"message": "الملف الشخصي"
+	},
+	"terminal_profile_name_label": {
+		"message": "اسم الملف الشخصي"
 	},
 	"terminal_reset_menu_label": {
 		"message": "إعادة ضبط الوحدة الطرفية"
@@ -989,8 +1181,11 @@
 	"terminal_settings_about_label": {
 		"message": "لمحة"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "الصورة كبيرة جدًا"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "عنوان URL لصورة الخلفية: يجب أن يبدأ بـ \"http://‎\" أو \"https://‎\". ويمكنك ترك هذا الحقل فارغًا إذا كنت لا تريد صورة.\n\nعلى سبيل المثال:\n  https://goo.gl/anedTK"
+		"message": "اختَر ملفًا لصورة خلفية من جهاز الكمبيوتر."
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "تلقائي"
@@ -1006,6 +1201,15 @@
 	},
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "تسطير"
+	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "إنشاء ملف شخصي جديد"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "أي عملية ربط تتم باستخدام هذا الملف الشخصي سيتم نقلها إلى الملف الشخصي للإعدادات التلقائية (default)."
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "هل تريد إزالة \"$1\"؟"
 	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "هل تريد فعلاً إعادة ضبط المظهر على الإعدادات التلقائية؟"
@@ -1112,8 +1316,20 @@
 	"terminal_title_settings": {
 		"message": "الإعدادات"
 	},
+	"terminal_title_terminal": {
+		"message": "نافذة طرفية"
+	},
 	"terminal_title_theme": {
 		"message": "المظهر"
+	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "حدث خطأ في وحدة تحكُّم Tmux:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "تم تفعيل وضع دمج Tmux. اضغط على Ctrl-C لفصل أوامر Tmux أو إدخالها."
+	},
+	"terminal_too_much_output_message": {
+		"message": "عدد النتائج أكبر من أن تتم قراءتها. يُرجى الانتقال إلى الصفوف يدويًا لقراءة النتائج."
 	},
 	"terminal_try_again_with_internet": {
 		"message": "يُرجى الاتصال بالإنترنت ثم إعادة المحاولة."
@@ -1125,40 +1341,40 @@
 		"message": "عند التشغيل في نافذة، يمكن للمفاتيح Ctrl+Shift+N فتح جلسة أخرى."
 	},
 	"tip_11": {
-		"message": "يمكنك إعادة ربط المفاتيح/الاختصارات: https://goo.gl/LWRndr"
+		"message": "لإعادة ربط المفاتيح/الاختصارات، يُرجى الاطّلاع على الرابط https://hterm.org/x/docs/keyboard-bindings."
 	},
 	"tip_12": {
-		"message": "يمكنك استخدام \"Yubikeys\" وغيره من البطاقات الذكية من أجل مصادقة \"SSH\" عن طريق: https://goo.gl/Hu2o3v"
+		"message": "لاستخدام مفاتيح Yubikey وغيرها من البطاقات الذكية لمصادقة بروتوكول النقل الآمن (SSH)، يُرجى الاطّلاع على الرابط https://hterm.org/x/ssh/docs/hwkey."
 	},
 	"tip_13": {
-		"message": "عرض الصور المضمّنة من خلال: https://goo.gl/MnSysj"
+		"message": "لعرض الصور المضمَّنة، يُرجى الاطّلاع على الرابط https://hterm.org/x/faq/inline-images."
 	},
 	"tip_14": {
 		"message": "يمكنك الضغط مع الاستمرار على Ctrl (مفتاح Cmd على نظام التشغيل Mac) أثناء النقر بزر الماوس الأيمن لإظهار قائمة سياقات."
 	},
 	"tip_2": {
-		"message": "عرض الإشعارات في المتصفِّح باستخدام hterm-notify‏: https://goo.gl/ZNxGdF"
+		"message": "لعرض الإشعارات في المتصفّح باستخدام hterm-notify، يُرجى الاطّلاع على الرابط https://hterm.org/x/faq/notify-sh."
 	},
 	"tip_3": {
-		"message": "يمكنك الاتصال من خلال المربع المتعدّد الاستخدامات عن طريق كتابة 'ssh <اسم الملف الشخصي>': https://goo.gl/V7o8ki."
+		"message": "لإجراء الربط من خلال المربّع المتعدد الاستخدامات عن طريق كتابة 'ssh<Tab><profile name>‎'، يُرجى الاطّلاع على الرابط https://hterm.org/x/ssh/faq/omnibox."
 	},
 	"tip_4": {
-		"message": "يمكن لنظام التشغيل Chrome تثبيت أنظمة الملفات من خلال بروتوكول النقل الآمن للملفات (SFTP) والتصفُّح باستخدام تطبيق \"الملفات\". ويمكنك استخدام \"تثبيت SFTP\" بدلاً من \"اتصال\"."
+		"message": "يمكن لنظام التشغيل ChromeOS تثبيت أنظمة الملفات من خلال بروتوكول SFTP والتصفُّح باستخدام تطبيق \"الملفات\". يمكنك استخدام الزر \"تثبيت SFTP\" بدلاً من الزر \"اتصال\"."
 	},
 	"tip_5": {
-		"message": "الاتصال باستخدام روابط ssh:// في صفحات الويب أو حفظ إشارة مرجعية: https://goo.gl/zS8EZD"
+		"message": "لإجراء الربط باستخدام روابط ssh://‎ في صفحات الويب، أو حفظ إشارة مرجعية، يُرجى الاطّلاع على الرابط https://hterm.org/x/ssh/faq/bookmarks."
 	},
 	"tip_6": {
-		"message": "تغيير لون المخرجات أو رسائل المطالبة باستخدام 16 لونًا أساسيًا و256 لونًا وألوان 24 بت كاملة: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
+		"message": "تغيير لون المخرجات أو الطلبات باستخدام 16 لونًا أساسيًا و256 لونًا وألوان 24 بت كاملة: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "نسخ إلى الحافظة من emacs/vim/etc... باستخدام OSC-52‏: https://goo.gl/XSnyLo"
+		"message": "للنسخ إلى الحافظة من emacs/vim/etc...‎ باستخدام OSC-52، يُرجى الاطّلاع على الرابط https://hterm.org/x/faq/osc52."
 	},
 	"tip_8": {
-		"message": "الدردشة مع الزملاء من مستخدمي hterm/Secure Shell على chromium-hterm@chromium.org: https://goo.gl/RYHiK"
+		"message": "الدردشة مع الزملاء من مستخدمي hterm/Secure Shell على chromium-hterm@chromium.org: https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "هل وجدت خللاً؟  هل ترغب في طلب ميزة جديدة؟  يُرجى إخبارنا بذلك: https://goo.gl/vb94JY"
+		"message": "هل عثرت على خطأ؟  هل تريد طلب ميزة جديدة؟  يُرجى إعلامنا بذلك من خلال الرابط https://hterm.org/x/ssh/newbug."
 	},
 	"unexpected_error": {
 		"message": "حدث خطأ غير متوقع، يُرجى التحقق من وحدة تحكّم JavaScript للحصول على المزيد من التفاصيل."
@@ -1168,6 +1384,9 @@
 	},
 	"unmount_button_label": {
 		"message": "إلغاء تثبيت SFTP"
+	},
+	"url_label": {
+		"message": "عنوان URL"
 	},
 	"welcome_changelog": {
 		"message": "ملاحظات الإصدار/سجل التغييرات: $1"

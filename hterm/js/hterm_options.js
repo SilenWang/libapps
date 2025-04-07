@@ -1,8 +1,6 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
 
 /**
  * @fileoverview This file implements the hterm.Options class,
@@ -13,6 +11,8 @@
  *
  * Original code by Cory Maccarrone.
  */
+
+import {hterm} from '../index.js';
 
 /**
  * Constructor for the hterm.Options class, optionally acting as a copy

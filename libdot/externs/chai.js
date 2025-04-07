@@ -1,4 +1,4 @@
-// Copyright 2019 The Chromium OS Authors. All rights reserved.
+// Copyright 2019 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -11,10 +11,26 @@
 var chai = {};
 
 /**
+ * @type {{
+ *   includeStack: boolean,
+ *   showDiff: boolean,
+ *   truncateThreshold: number,
+ * }}
+ */
+chai.config;
+
+/**
  * @param {*} expression
  * @param {string=} message
  */
 chai.assert = function(expression, message) {};
+
+/**
+ * Shortcut that we always export in our test runner.
+ *
+ * @const
+ */
+var assert = chai.assert;
 
 /**
  * @param {*} actual
@@ -30,6 +46,7 @@ chai.assert.deepInclude =
 chai.assert.deepStrictEqual =
 chai.assert.equal =
 chai.assert.include =
+chai.assert.instanceOf =
 chai.assert.notInclude =
 chai.assert.isAbove =
 chai.assert.lengthOf =
@@ -56,6 +73,8 @@ chai.assert.fail = function(message) {};
  * @param {*} value
  * @param {string=} message
  */
+chai.assert.exists =
+chai.assert.isArray =
 chai.assert.isDefined =
 chai.assert.isEmpty =
 chai.assert.isFalse =
@@ -86,8 +105,9 @@ chai.assert.property = function(object, property, message) {};
 
 /**
  * @param {Function} fn
+ * @param {string|Error|RegExp=} errMsgMatcher
  */
-chai.assert.throws = function(fn) {};
+chai.assert.throws = function(fn, errMsgMatcher) {};
 
 /**
  * @param {number} actual

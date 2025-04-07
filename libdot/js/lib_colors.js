@@ -1,12 +1,14 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
- * Namespace for color utilities.
+ * @fileoverview Color utilities.
  */
+
+import {lib} from '../index.js';
+
+/** @const */
 lib.colors = {};
 
 /**
@@ -445,7 +447,7 @@ lib.colors.rgbxArrayToHslaArray = function(rgbx) {
   const max = Math.max(r, g, b);
   const spread = max - min;
 
-  /* eslint-disable id-blacklist */
+  /* eslint-disable id-denylist */
   const l = (max + min) / 2;
 
   if (spread == 0) {
@@ -467,7 +469,7 @@ lib.colors.rgbxArrayToHslaArray = function(rgbx) {
   const s = spread / (1 - Math.abs(2 * l - 1));
 
   return [h, 100 * s, 100 * l, rgbx[3] !== undefined ? +rgbx[3] : 1];
-  /* eslint-enable id-blacklist */
+  /* eslint-enable id-denylist */
 };
 
 /**
@@ -486,7 +488,7 @@ lib.colors.rgbToHsl = function(rgb) {
     return null;
   }
 
-  /* eslint-disable id-blacklist */
+  /* eslint-disable id-denylist */
   // eslint-disable-next-line prefer-const
   let [h, s, l, a] = lib.colors.rgbxArrayToHslaArray(ary);
   h = Math.round(h);
@@ -494,7 +496,7 @@ lib.colors.rgbToHsl = function(rgb) {
   l = Math.round(l);
 
   return a === 1 ? `hsl(${h}, ${s}%, ${l}%)` : `hsla(${h}, ${s}%, ${l}%, ${a})`;
-  /* eslint-enable id-blacklist */
+  /* eslint-enable id-denylist */
 };
 
 /**
@@ -566,12 +568,15 @@ lib.colors.arrayToHSLA = function(ary) {
  * Overwrite the alpha channel of an rgb/rgba color.
  *
  * @param {string} rgb The normalized CSS color spec.
- * @param {number} alpha The alpha channel.
+ * @param {string|number} alpha The alpha channel.
  * @return {string} The normalized CSS color spec with updated alpha channel.
  */
 lib.colors.setAlpha = function(rgb, alpha) {
-  const ary = lib.colors.crackRGB(rgb);
-  ary[3] = alpha.toString();
+  const ary = lib.colors.crackRGB(rgb).slice(0, 3);
+  alpha = alpha.toString();
+  if (alpha !== '1') {
+    ary[3] = alpha;
+  }
   return lib.colors.arrayToRGBA(ary);
 };
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-# Copyright 2019 The Chromium OS Authors. All rights reserved.
+# Copyright 2019 The ChromiumOS Authors
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
 """Simpler helper to download files."""
 
-import os
+from pathlib import Path
 import sys
 
 import libdot
@@ -14,12 +14,13 @@ import libdot
 def get_parser():
     """Get a command line parser."""
     parser = libdot.ArgumentParser(description=__doc__)
-    parser.add_argument('--base64', action='store_true',
-                        help='Decode file using base64.')
-    parser.add_argument('-o', '--output', type=str,
-                        help='Alternative path to save to.')
-    parser.add_argument('args', nargs='+',
-                        help='URIs or files to download.')
+    parser.add_argument(
+        "--base64", action="store_true", help="Decode file using base64."
+    )
+    parser.add_argument(
+        "-o", "--output", type=Path, help="Alternative path to save to."
+    )
+    parser.add_argument("args", nargs="+", help="URIs or files to download.")
     return parser
 
 
@@ -31,9 +32,9 @@ def main(argv):
     for uri in opts.args:
         output = opts.output
         if not output:
-            output = os.path.basename(uri)
+            output = uri.rsplit("/", 1)[-1]
         libdot.fetch(uri, output, b64=opts.base64)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

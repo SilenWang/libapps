@@ -24,13 +24,16 @@
 		"message": "Futa"
 	},
 	"command_complete": {
-		"message": "Amri ya $1 imekamilishwa kwa nambari ya kuonyesha hali $2."
+		"message": "Amri ya $1 imekamilishwa kwa namba ya kuonyesha hali $2."
 	},
 	"command_not_supported": {
 		"message": "$1 haitumiki kwenye toleo hili la Chrome"
 	},
 	"command_startup_failed": {
 		"message": "Imeshindwa kuanzisha $1: $2"
+	},
+	"confirm_button_label": {
+		"message": "Thibitisha"
 	},
 	"connect_button_label": {
 		"message": "Unganisha"
@@ -44,12 +47,6 @@
 	"connection_dialog_name": {
 		"message": "Kidirisha cha Kuunganisha"
 	},
-	"console_crosh_options_notice": {
-		"message": "Je, unajua kwamba kuna ukurasa mahususi wa chaguo?\nHakuna tena haja ya kubadilisha 'term_' moja kwa moja!\nBonyeza $1 ili uufungue au ubofye:\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "Je, unajua kwamba kuna ukurasa mahususi wa chaguo?\nHakuna tena haja ya kubadilisha 'term_' moja kwa moja!\n$1"
-	},
 	"del_keycap": {
 		"message": "[DEL]"
 	},
@@ -57,7 +54,7 @@
 		"message": "Futa"
 	},
 	"disconnect_message": {
-		"message": "Programu jalizi ya NaCl imekamilishwa kwa nambari ya kuonyesha hali $1."
+		"message": "Programu imejifunga ikiwa na namba ya kuonyesha hali $1."
 	},
 	"enter_keycap": {
 		"message": "[ENTER]"
@@ -104,6 +101,9 @@
 	"field_username_placeholder": {
 		"message": "jina la mtumiaji"
 	},
+	"file_label": {
+		"message": "Faili"
+	},
 	"found_relay": {
 		"message": "Umepata seva ya kutuma: $1"
 	},
@@ -122,11 +122,32 @@
 	"hterm_button_block": {
 		"message": "Zuia"
 	},
+	"hterm_button_close": {
+		"message": "Funga"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "Funga upau wa kutafutia"
+	},
+	"hterm_button_find": {
+		"message": "Tafuta"
+	},
+	"hterm_button_next": {
+		"message": "Yanayofuata"
+	},
 	"hterm_button_page_down": {
 		"message": "Page down"
 	},
 	"hterm_button_page_up": {
 		"message": "Page up"
+	},
+	"hterm_button_previous": {
+		"message": "Yaliyotangulia"
+	},
+	"hterm_find_counter_label": {
+		"message": "$1 kati ya $2"
+	},
+	"hterm_find_result_count": {
+		"message": "$1 yanayolingana"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "Imeshindwa kupakia $1"
@@ -239,6 +260,12 @@
 	"hterm_name_pref_environment": {
 		"message": "Vigezo vya mazingira"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "Rangi ya kuangazia matokeo ya utafutaji"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "Rangi uliyoichagua ya kuangazia matokeo ya utafutaji"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "Jamii ya fonti ya maandishi"
 	},
@@ -263,6 +290,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "Tumia shurutisho au njia za mikato za Mfumo chaguomsingi wa Uendeshaji wa Kibodi"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "Ukubwa wa nafasi kati ya mistari"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "Vitufe vya maudhui ni Fkeys"
 	},
@@ -279,7 +309,7 @@
 		"message": "Kitendo cha kusogeza ukitumia kitufe cha Page Up au Page Down"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Kitendo cha kubadilisha kichupo ukitumia Alt+1..9"
+		"message": "Kitendo cha kubadilisha kichupo/programu ukitumia Alt+1..9"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Kitendo cha dirisha jipya ukitumia Ctrl+N"
@@ -305,8 +335,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "Ruhusu hatua ya kuburuta na kudondosha ili ubandike"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "Pokea usimbaji"
+	"hterm_name_pref_screen_border_color": {
+		"message": "Rangi ya mpaka wa skrini"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "Ukubwa wa mpaka wa skrini"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "Ukubwa wa eneo linalozunguka maudhui kwenye skrini"
@@ -350,6 +383,9 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "Kusitisha uteuzi wa kiotomatiki (kuelekea kulia)"
 	},
+	"hterm_notify_copy": {
+		"message": "Yamenakiliwa"
+	},
 	"hterm_options_button_label": {
 		"message": "Chaguo"
 	},
@@ -363,7 +399,7 @@
 		"message": "Ikiwa itaruhusu seva pangishi ya mbali ionyeshe picha katika sehemu ya mwisho.\n\nKwa chaguomsingi, tutakudokezea hadi utakapochagua."
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "Kama sera hii imewekwa, huondoa Mfumo wa Uendeshaji wa Chrome kupitia mabadiliko ya Alt+Backspace->Delete, ili Alt+Backspace iwe Alt+Backspace katika hali halisi."
+		"message": "Ikiwa kimewekwa, huondoa utendaji wa kufuta kwa kubonyeza Alt+Backspace->Delete, ili utendaji wa asili wa Alt+Backspace ubaki kama ulivyo."
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "Chagua mazingira ya utambuzi wa AltGr.\n\n'null': Utambuzi wa kiotomatiki unalingana na navigator.language:\n      'en-us' => 'none', else => 'right-alt'\n'none': Zima uigaji wowote wa AltGr.\n'ctrl-alt': Chukulia kuwa Ctrl+Alt inamaanisha AltGr.\n'left-alt': Chukulia kuwa Alt ya kushoto inamaanisha AltGr.\n'right-alt': Chukulia kuwa Alt ya kulia inamaanisha AltGr."
@@ -381,7 +417,7 @@
 		"message": "Rangi ya mandhari nyuma ya maandishi yasiyo na aina zingine za rangi."
 	},
 	"hterm_pref_background_image": {
-		"message": "Thamani ya CSS ya picha ya mandharinyuma. Iache wazi iwapo hamna picha.\n\nKwa mfano:\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "Thamani ya CSS ya picha ya mandharinyuma. Iache wazi iwapo hamna picha.\n\nKwa mfano:\n  url(https://hterm.org/x/example/bg-img)\n  linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "Thamani ya CSS ya nafasi ya picha ya mandharinyuma\n\nKwa mfano:\n  10% 10%\n  katikati"
@@ -402,7 +438,7 @@
 		"message": "Ikiwa itafunga dirisha wakati amri inakamilisha kutekeleza."
 	},
 	"hterm_pref_color_palette_overrides": {
-		"message": "Futa rangi kwenye safu ya rangi chaguomsingi.\n\nHii inaweza kubainishwa kuwa mfuatano au kipengee. Kama imebanishwa kuwa kipengee, huchukuliwa kuwa mfuatano uliotengana, ambapo kila kipengele ni nambari kwenye safu ya rangi. \n\nThamani zinaweza kubainishwa kuwa zinazokaribia thamani yoyote ya rangi ya CSS. Hii inajumuisha #RGB, #RRGGBB, rgb(...), rgba(...) na majina yoyote ya rangi ambayo ni sehemu ya faili ya kawaida ya X11 rgb.txt.\n\nUnaweza kutumia 'null' kubainisha kwamba thamani chaguomsingi haipaswi kubadilishwa. Hii ni muhimu wakati wa kuruka idadi ndogo ya herufi ambapo thamani imebainishwa kuwa mfuatano.\n\nMifano hii miwili inaweka thamani ya rangi ya 1 kuwa samawati:\n  {1: \"#0000ff\"}\n  [null, \"#0000ff\"]"
+		"message": "Futa rangi kwenye safu ya rangi chaguomsingi.\n\nHii inaweza kubainishwa kuwa mfuatano au kipengee. Kama imebanishwa kuwa kipengee, huchukuliwa kuwa mfuatano uliotengana, ambapo kila kipengele ni namba kwenye safu ya rangi. \n\nThamani zinaweza kubainishwa kuwa zinazokaribia thamani yoyote ya rangi ya CSS. Hii inajumuisha #RGB, #RRGGBB, rgb(...), rgba(...) na majina yoyote ya rangi ambayo ni sehemu ya faili ya kawaida ya X11 rgb.txt.\n\nUnaweza kutumia 'null' kubainisha kwamba thamani chaguomsingi haipaswi kubadilishwa. Hii ni muhimu wakati wa kuruka idadi ndogo ya herufi ambapo thamani imebainishwa kuwa mfuatano.\n\nMifano hii miwili inaweka thamani ya rangi ya 1 kuwa samawati:\n  {1: \"#0000ff\"}\n  [null, \"#0000ff\"]"
 	},
 	"hterm_pref_copy_on_select": {
 		"message": "Nakili kiotomatiki sehemu uliyochagua kwa kutumia kipanya kwenye ubao wa kunakili."
@@ -464,6 +500,12 @@
 	"hterm_pref_environment": {
 		"message": "Vigezo vya kwanza vya mazingira, kama kipengee."
 	},
+	"hterm_pref_find_result_color": {
+		"message": "Rangi ya mandharinyuma ya kuangazia matokeo ya utafutaji."
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "Rangi ya mandharinyuma ya kuangazia tokeo la utafutaji ulilolichagua."
+	},
 	"hterm_pref_font_family": {
 		"message": "Kundi chaguomsingi la sehemu ya maandishi."
 	},
@@ -483,10 +525,13 @@
 		"message": "Ikiwa ndivyo, kitufe cha Home au End kitadhibiti upau wa kusogeza pembeni na vitufe vya Shift+Home au Shift+End vitatumwa kwenye seva pangishi ya mbali. Ikiwa sivyo, basi vitufe vya Home au End vitatumwa kwenye seva pangishi ya mbali na Shift+Home au Shift+End vitatumika kusogeza."
 	},
 	"hterm_pref_keybindings": {
-		"message": "Ramani ya mifuatano ya vitufe vya kutekeleza hatua muhimu. Mifuatano ya vitufe hujumuisha vitufe vya sufuri au vitufe zaidi vya urekebishaji vikifuatwa na msimbo wa vitufe. Misimbo ya vitufe inaweza kuwa nambari ya desimali au heksadesimali au kitambulishi cha kitufe. Hatua za vitufe zinaweza kubainisha mfuatano ili kutuma maelezo kwenye seva pangishi au kitambulishi cha hatua. Kwa ufafanuzi kamili wa muundo, angalia https://goo.gl/LWRndr.\n\nMifano ya mifuatano ya vitufe:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hamjambo Nyote'\"\n}"
+		"message": "Ramani ya mifuatano ya vitufe vya kutekeleza hatua muhimu. Mifuatano ya vitufe hujumuisha vitufe vya sufuri au vitufe zaidi vya kurekebisha vikifuatwa na msimbo wa vitufe. Misimbo ya vitufe inaweza kuwa namba ya desimali au heksadesimali au kitambulishi cha kitufe. Hatua za vitufe zinaweza kubainisha mfuatano ili kutuma maelezo kwenye seva pangishi au kitambulishi cha hatua. Kwa ufafanuzi kamili wa muundo, angalia https://hterm.org/x/docs/keyboard-bindings.\n\nMifano ya mifuatano ya vitufe:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hamjambo Nyote'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "Ikiwa shurutisho za kawaida za Mfumo wa Uendeshaji wa kibodi ni sharti zizingatiwe badala ya kunasa kila wakati kwa matumizi ya hterm."
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "Ukubwa katika pikseli wa nafasi iliyo katikati ya kila safu mlalo kwenye skrini ya sehemu ya mwisho."
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "Ikiwa ndivyo, badilisha funguo za maudhui zilingane na Fkey husika. Ikiwa sivyo, ruhusu kivinjari kishughulikie funguo."
@@ -495,16 +540,16 @@
 		"message": "Tuma kiambishi cha ESC unapobonyeza kitufe huku ukishikilia kitufe cha Meta.\n\nKwa mfano, ikiwashwa, hatua ya kubonyeza Meta+K itatuma ^[k kama kwamba umeandika Escape kisha k. Inapozimwa, itatuma k pekee."
 	},
 	"hterm_pref_mouse_paste_button": {
-		"message": "Kitufe cha kubandika kupitia kipanya au kutobandika ili kutambua kiotomatiki.\n\nKwa utambuzi wa kiotomatiki, tutatumia kitufe cha katikati cha kipanya katika mifumo isiyo ya X11 (ikiwemo mfumo wa uendeshaji wa Chrome). Kwenye X11, tutatumia kitufe cha kulia cha kipanya (kwa kuwa ni sharti kidhibiti cha dirisha la mfumo kinapaswa kibandikwe kupitia kitufe cha katikati cha kipanya).\n\n0 == kitufe cha kushoto (cha msingi)\n1 == kitufe cha katikati (kisaidizi).\n2 == kitufe cha kulia (cha upili).\n\nChaguo hili huwashwa bila kuzingatia mipangilio ya kubandika kwa kubofya kipanya kulia.\n\nKumbuka: Hali hii itashughulikia vipanya vya kushoto na kulia kwa njia sahihi."
+		"message": "Kitufe cha kipanya cha kutumia kubandika.\n\nKwa utambuzi wa kiotomatiki, tutatumia kitufe cha katikati cha kipanya katika mifumo isiyo ya X11 (ikiwa ni pamoja na mfumo wa uendeshaji wa Chrome). Kwenye X11, tutatumia kitufe cha kulia cha kipanya (kwa kuwa kidhibiti cha dirisha kinapaswa kubandika kupitia kitufe cha katikati cha kipanya).\n\n0 == kitufe cha kushoto (cha msingi).\n1 == kitufe cha katikati (kisaidizi).\n2 == kitufe cha kulia (tegemezi).\n\nChaguo hili huwashwa bila kuzingatia mipangilio ya kubandika kwa kubofya kipanya kulia.\n\nKumbuka: Vitufe vya msingi na tegemezi hushughulikiwa unapotumia vipanya vya kushoto na kulia."
 	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "Bandika kupitia mibofyo ya kitufe cha kulia cha kipanya.\n\nChaguo hili hutumika bila kuzingatia mipangilio ya \"mouse-paste-button\".\n\nKumbuka: Hali hii itashughulikia vipanya vya kushoto na kulia kwa njia sahihi."
+		"message": "Kubandika kupitia mibofyo ya kitufe cha kulia cha kipanya.\n\nChaguo hili hutumika bila kuzingatia mipangilio ya \"mouse-paste-button\".\n\nKumbuka: Vitufe vya msingi na tegemezi hushughulikiwa unapotumia vipanya vya kushoto na kulia."
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "Ikiwa ndivyo, vitufe vya Page Up au Page Down vitadhibiti sehemu ya mwisho ya upau wa kusogeza na vitufe vya Shift+Page Up au Shift+Page Down vitatumwa kwenye seva pangishi ya mbali. Ikiwa sivyo basi vitufe vya Page Up au Page Down vitatumwa kwenye seva pangishi ya mbali na vitufe vya Shift+Page Up au Shift+Page Down vitatumika kusogeza."
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "Ikiwa kitendo cha Alt+1..9 kinatekelezwa kwenye kivinjari.\n\nHii ni muhimu inapotumia hterm katika kichupo cha kivinjari, ili usipoteze mikato ya kibodi ya \"tumia kichupo\" kwenye Chrome. Wakati hutumii vitufe katika kichupo ni vyema utume vitufe hivi kwenye seva pangishi ili vitumiwe katika vim au emacs.\n\nIkiwa ndivyo, kitendo cha Alt+1..9 kitashughulikiwa kwenye kivinjari. Ikiwa sivyo, kitendo cha Alt+1..9 kitatumwa kwenye seva pangishi. Kama hujaweka sera hii, itatumia mbinu ya kutambua kiotomatiki kulingana na mfumo wa kivinjari na aina ya dirisha."
+		"message": "Ikiwa kitendo cha Alt+1..9 kinaelekezwa kwenye kivinjari.\n\nHii ni muhimu inapotumia hterm katika kichupo cha kivinjari, ili usipoteze mikato ya kibodi ya \"tumia kichupo/programu\" kwenye Chrome. Wakati hutumii vitufe katika kichupo ni vyema utume vitufe hivi kwenye seva pangishi ili vitumiwe katika vim au emacs.\n\nIkiwa ndivyo, kitendo cha Alt+1..9 kitashughulikiwa kwenye kivinjari. Ikiwa sivyo, kitendo cha Alt+1..9 kitatumwa kwenye seva pangishi. Kama hujaweka sera hii, itatumia mbinu ya kutambua kiotomatiki kulingana na mfumo wa kivinjari na aina ya dirisha."
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "Ikiwa Ctrl+N inatekelezwa kwenye kivinjari.\n\nIkiwa ndivyo, Ctrl+N itashughulikiwa na kivinjari kama mikato ya kibodi ya \"kichupo kipya\". Ikiwa sivyo, Ctrl+N itatumwa kwenye seva pangishi."
@@ -530,8 +575,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "Ikiwa ndivyo, Maandishi uliyoburuta na kudondosha yatabandikwa kwenye sehemu ya mwisho.\nIkiwa sivyo, maandishi uliyodondosha hayatabandikwa."
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "Weka usimbaji unaotarajiwa wa data iliyopokelewa kutoka seva pangishi.\nIkiwa usimbaji haulingani, huenda ukapata hitilafu ya kuonekana.\n\nThamani sahihi ni 'utf-8' na 'raw'."
+	"hterm_pref_screen_border_color": {
+		"message": "Rangi ya mpaka unaozunguka skrini ya sehemu ya mwisho.\n\nKipengele hiki hudhibiti rangi ya mpaka unaozunguka skrini ya sehemu ya mwisho ili kuunda mstari unaoonekana kwenye kingo za skrini."
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "Ukubwa katika pikseli wa mpaka unaozunguka skrini ya sehemu ya mwisho.\n\nKipengele hiki hudhibiti ukubwa wa mpaka unaozunguka skrini ya sehemu ya mwisho ili kuunda mstari unaoonekana kwenye kingo za skrini."
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "Ukubwa katika pikseli wa eneo linalozunguka mpaka wa skrini ya sehemu ya mwisho.\n\nHii hudhibiti ukubwa wa mpaka unaozunguka skrini ya sehemu ya mwisho ili mtumiaji aweze kuongeza eneo linaloonekana, ambalo linazunguka kingo za skrini."
@@ -638,9 +686,6 @@
 	"loading_label": {
 		"message": "Inapakia..."
 	},
-	"migrate_to_ext": {
-		"message": "Arifa: Tafadhali hamia kwenye kiendelezi kipya cha Secure Shell ($1).\nProgramu za Chrome zimeacha kutumika, kwa hivyo toleo hili litaacha kupokea masasisho.\nTafadhali angalia mwongozo wa uhamaji ($2) ili upate maelezo zaidi."
-	},
 	"missing_param": {
 		"message": "Kigezo kinakosekana: $1"
 	},
@@ -660,7 +705,7 @@
 		"message": "Weka faili kwenye sehemu ya mwisho"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "Badilisha saraka inayofanya kazi"
+		"message": "Badilisha saraka ya mbali inayotumika"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "Badilisha kikundi cha njia"
@@ -678,7 +723,7 @@
 		"message": "futa"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "Futa skrini ya sasa ya sehemu ya mwisho."
+		"message": "Futa maudhui kwenye skrini ya sasa ya sehemu ya mwisho"
 	},
 	"nasftp_cmd_clip": {
 		"message": "nakili"
@@ -699,7 +744,7 @@
 		"message": "nakili"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "Nakili chanzo kwenye sehemu lengwa"
+		"message": "Nakili njia ya ufikiaji wa seva kutoka mbali uweke kwenye njia tofauti ya ufikiaji wa seva kutoka mbali"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "Futa faili"
@@ -723,7 +768,7 @@
 		"message": "Kupakua faili: $1 kama $2"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "Pakua faili"
+		"message": "Pakua faili moja"
 	},
 	"nasftp_cmd_help": {
 		"message": "usaidizi"
@@ -731,17 +776,32 @@
 	"nasftp_cmd_help_help": {
 		"message": "Skrini hii ya usaidizi"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "Badilisha saraka iliyopo kwenye kifaa inayotumika"
+	},
 	"nasftp_cmd_list": {
 		"message": "orodha"
 	},
 	"nasftp_cmd_list_help": {
 		"message": "Maelezo ya orodha ya saraka"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "Orodhesha maelezo ya saraka iliyopo kwenye kifaa"
+	},
 	"nasftp_cmd_ln": {
 		"message": "In"
 	},
 	"nasftp_cmd_ln_help": {
 		"message": "Buni kiungo kwenye njia ukielekeza kwenye lengo"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "Onyesha saraka iliyopo kwenye kifaa inayotumika"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "Saraka iliyopo kwenye kifaa inayotumika: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "Pakua faili nyingi"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "Unda saraka"
@@ -751,6 +811,21 @@
 	},
 	"nasftp_cmd_move_help": {
 		"message": "Badilisha jina la faili"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "Pakia faili nyingi"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "Endelea kupakua faili nyingi"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "Endelea kupakia faili nyingi"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "mapendeleo"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "Weka au uondoe mapendeleo"
 	},
 	"nasftp_cmd_prompt": {
 		"message": "dokeza"
@@ -768,7 +843,7 @@
 		"message": "Kupakia faili: $1 kama $2 ($3)"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "Onyesho saraka ya sasa inayofanya kazi"
+		"message": "Onyesha saraka ya sasa ya mbali inayotumika"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "Saraka ya kufanya kazi kwa mbali: $1"
@@ -787,6 +862,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "Njia za kuweka viwango vya kawaida"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "Endelea kupakua faili moja"
 	},
 	"nasftp_cmd_rename": {
 		"message": "badilisha jina"
@@ -827,6 +905,12 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "Buni kiungo kinachoelekeza kwingine kwenye njia inayoelekeza katika lengo"
 	},
+	"nasftp_cmd_touch": {
+		"message": "gusa"
+	},
+	"nasftp_cmd_touch_help": {
+		"message": "Sasisha muda wa urekebishaji na ufikiaji wa faili"
+	},
 	"nasftp_cmd_truncate": {
 		"message": "fupisha"
 	},
@@ -843,7 +927,7 @@
 		"message": "Onyesha toleo la sasa la itifaki"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "Maelezo ya toleo la itifaki ya SFTP:\n  kifaa: $1\n  seva: $1"
+		"message": "Maelezo ya toleo la itifaki ya SFTP:\n  kifaa: $1\n  seva: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: mwisho wa faili"
@@ -858,13 +942,13 @@
 		"message": "Hitilafu ya ndani ambayo haijashughulikiwa; tafadhali tuma ripoti ya hitilafu: $1"
 	},
 	"nasftp_error_invalid_number": {
-		"message": "$1: $2: nambari isiyo sahihi: $3"
+		"message": "$1: $2: namba isiyo sahihi: $3"
 	},
 	"nasftp_error_message": {
 		"message": "HITILAFU: $1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: Kiendelezi cha '$2' hakipatikani"
+		"message": "$1: kiendelezi '$2' kinachohitajika hakipatikani kwa seva hii"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2: si faili ya kawaida"
@@ -878,6 +962,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: vipengele vingi mno"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: kipengele kisichojulikana '$2'"
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: amri isiyojulikana"
 	},
@@ -889,6 +976,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "Baiti $1 zinahamishwa kwa sekunde $2 ($3 kwa sekunde)"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "Ikiwa kipengele cha kupakua hakifanyi kazi, jaribu kutumia: $1"
 	},
 	"nassh_options_error": {
 		"message": "Chaguo lisilojulikana: $1"
@@ -909,7 +999,7 @@
 		"message": "[Kidokezo] Tumia 'Fungua kama Dirisha' au 'Skrini nzima' kuzuia Ctrl+W isifunge sehemu yako ya mwisho!\n[Kidokezo] Angalia $1 ili upate maelezo zaidi."
 	},
 	"plugin_loading": {
-		"message": "Inapakia programu jalizi ya NaCI..."
+		"message": "Inapakia programu ya $1..."
 	},
 	"plugin_loading_complete": {
 		"message": " imekamilika."
@@ -931,6 +1021,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "Vidhibiti vya URI"
+	},
+	"preferences_key_is_local": {
+		"message": "Mapendeleo ya kuhifadhi kwenye mfumo huu pekee"
+	},
+	"preferences_key_is_synced": {
+		"message": "Mapendeleo ya kusawazisha kwenye mifumo yote"
 	},
 	"preferences_reset": {
 		"message": "Mapendeleo yote yamewekwa upya!"
@@ -957,10 +1053,16 @@
 		"message": "Ukubwa wa Faili ya Kusomwa (KiB)"
 	},
 	"reconnect_message": {
-		"message": "Ungependa kuunganisha tena (R), Kuchagua muunganisho mwingine (C) au Kufunga (X)?"
+		"message": "Ungependa kuunganisha tena (R - chaguomsingi), kuchagua muunganisho mwingine (C) au kufunga (X)?"
+	},
+	"relay_auth_error": {
+		"message": "Hitilafu imetokea wakati wa kuthibitisha kwa kutumia seva ya kutuma: $1"
 	},
 	"relay_retry": {
 		"message": "Inajaribu tena..."
+	},
+	"remove_label": {
+		"message": "Ondoa"
 	},
 	"request_pin_prompt": {
 		"message": "Weka PIN ili upate ufunguo wa $1 kwenye '$2 ($3)' (zimesalia mara $4 za kujaribu):"
@@ -970,6 +1072,9 @@
 	},
 	"save_label": {
 		"message": "Hifadhi"
+	},
+	"select_label": {
+		"message": "Chagua"
 	},
 	"send_feedback_label": {
 		"message": "Tuma Maoni"
@@ -983,14 +1088,92 @@
 	"ssh_argstr_label": {
 		"message": "Hoja za SSH"
 	},
+	"ssh_cert_check_error": {
+		"message": " haijafaulu: $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "Inaonyesha upya cheti cha SSH..."
+	},
+	"ssh_cert_check_result": {
+		"message": " Muda wa matumizi utaisha baada ya takriban saa $1"
+	},
+	"ssh_cert_check_start": {
+		"message": "Inakagua muda wa mwisho wa matumizi ya cheti cha SSH..."
+	},
 	"stream_open_error": {
 		"message": "Imeshindwa kufungua mtiririko wa $1: $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "Kuondoa Kituo"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "VM hii imezimwa na msimamizi wako"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "Bonyeza kitufe cha kufuta ili ufute kipengee."
+	},
 	"terminal_font_unavailable": {
 		"message": "\"$1\" haipatikani"
+	},
+	"terminal_home_add_ssh": {
+		"message": "Weka muunganisho wa SSH"
+	},
+	"terminal_home_default_identity": {
+		"message": "[Chaguomsingi]"
+	},
+	"terminal_home_developer_settings": {
+		"message": "Mipangilio ya msanidi programu"
+	},
+	"terminal_home_edit_linux": {
+		"message": "Badilisha Linux"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "Badilisha muunganisho wa SSH"
+	},
+	"terminal_home_import_identity": {
+		"message": "Ingiza"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "Tembelea Chaguo za wasanidi programu ili udhibiti Linux"
+	},
+	"terminal_home_manage": {
+		"message": "Dhibiti"
+	},
+	"terminal_home_mount": {
+		"message": "Pachika kwenye programu ya Faili"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "Usifunge kichupo hiki. Kufunga kichupo hiki kutaondoa muunganisho wa kupachika kwenye programu ya Faili."
+	},
+	"terminal_home_new_linux": {
+		"message": "Linux Mpya"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "Muunganisho mpya wa SSH"
+	},
+	"terminal_home_set_up": {
+		"message": "Weka mipangilio"
+	},
+	"terminal_home_ssh_command": {
+		"message": "Amri"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "Jina la muunganisho"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "Seva ya SSH imezimwa na msimamizi wako"
+	},
+	"terminal_home_ssh_empty": {
+		"message": "Miunganisho kwenye vifaa vilivyo mbali itaonekana hapa"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "Bainisha kituo kwa kutumia \"username@hostname\""
+	},
+	"terminal_home_terminal_settings": {
+		"message": "Mipangilio ya Terminal"
+	},
+	"terminal_input_label": {
+		"message": "Vifaa vya kuingiza sauti kwenye kituo"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "Rangi za ANSI"
@@ -1013,6 +1196,12 @@
 	"terminal_name_pref_image": {
 		"message": "Picha"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "Urefu wa mstari"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "Kikomo cha kusogeza nyuma"
+	},
 	"terminal_name_pref_shape": {
 		"message": "Umbo"
 	},
@@ -1028,11 +1217,17 @@
 	"terminal_pref_bell": {
 		"message": "Kengele inayosikika ya sehemu ya mwisho."
 	},
+	"terminal_pref_line_height": {
+		"message": "Urefu wa mstari kwa kila safu mlalo ya skrini ya sehemu ya mwisho"
+	},
 	"terminal_preview_label": {
 		"message": "Onyesho la kuchungulia"
 	},
 	"terminal_profile_label": {
-		"message": "Wasifu wa sasa"
+		"message": "Wasifu"
+	},
+	"terminal_profile_name_label": {
+		"message": "Jina la wasifu"
 	},
 	"terminal_reset_menu_label": {
 		"message": "Kubadilisha Mipangilio ya Kituo"
@@ -1040,8 +1235,11 @@
 	"terminal_settings_about_label": {
 		"message": "Kuhusu"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "Picha ni kubwa mno"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "URL ya picha ya mandharinyuma. Lazima ianze kwa 'http://' au 'https://'. Iache wazi iwapo hamna picha.\n\nKwa mfano:\n  https://goo.gl/anedTK"
+		"message": "Chagua faili ya picha ya mandharinyuma kutoka kwenye kompyuta yako."
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "Otomatiki"
@@ -1058,6 +1256,15 @@
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "Piga mstari chini"
 	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "Unda wasifu mpya"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "Muunganisho wowote unaotumia wasifu huu utabadilishwa kuwa wasifu chaguomsingi"
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "Ungependa kuondoa $1?"
+	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "Je, una uhakika ungependa kurudisha mandhari katika hali chaguomsingi?"
 	},
@@ -1072,6 +1279,12 @@
 	},
 	"terminal_theme_dark_label": {
 		"message": "Meusi"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "Machweo"
+	},
+	"terminal_theme_forest_label": {
+		"message": "Msitu"
 	},
 	"terminal_theme_light_label": {
 		"message": "Meupe"
@@ -1160,8 +1373,20 @@
 	"terminal_title_settings": {
 		"message": "Mipangilio"
 	},
+	"terminal_title_terminal": {
+		"message": "Kiolesura cha amri"
+	},
 	"terminal_title_theme": {
 		"message": "Mandhari"
+	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "Kidhibiti cha tmux kimepata hitilafu:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "Hali ya kujumuisha tmux imewashwa. Bonyeza Ctrl-C ili uondoe tmux au uweke amri za tmux"
+	},
+	"terminal_too_much_output_message": {
+		"message": "Kuna data nyingi ya kutangaza, sogeza kwenye safu mlalo wewe mwenyewe ili usome."
 	},
 	"terminal_try_again_with_internet": {
 		"message": "Unganisha kwenye Intaneti kisha ujaribu tena."
@@ -1173,40 +1398,40 @@
 		"message": "Wakati inatumika kwenye dirisha, Ctrl+Shift+N inaweza kufungua kipindi kingine."
 	},
 	"tip_11": {
-		"message": "Unaweza kuunganisha tena funguo au njia za mkato: https://goo.gl/LWRndr"
+		"message": "Unaweza kuunganisha tena vitufe/njia za mkato: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "Tumia Yubikeys na kadi zingine mahiri kwa uthibitishaji wa ssh: https://goo.gl/Hu2o3v"
+		"message": "Tumia Yubikeys na kadi zingine mahiri kwa uthibitishaji wa ssh: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "Onyesha picha kulingana na maandishi: https://goo.gl/MnSysj"
+		"message": "Onyesha picha kulingana na maandishi: https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "Hatua ya Kushikilia Ctrl (Amri kwenye macOS) huku ukibofya kulia italeta menyu."
 	},
 	"tip_2": {
-		"message": "Onyesha arifa katika kivinjari ukitumia hterm-notify: https://goo.gl/ZNxGdF"
+		"message": "Onyesha arifa katika kivinjari ukitumia hterm-notify: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "Unganisha kutoka sanduku kuu kwa kuandika 'ssh <profile name>': https://goo.gl/V7o8ki"
+		"message": "Unganisha kutoka sanduku kuu kwa kuandika 'ssh<Tab><profile name>': https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
-		"message": "Mfumo wa uendeshaji wa Chrome unaweza kupachika mifumo ya faili kupitia SFTP na kuvinjari kupitia programu ya Faili. Tumia 'Upachikaji wa SFTP ' badala ya 'Kuunganisha'."
+		"message": "Mfumo wa uendeshaji wa Chrome unaweza kupachika mifumo ya faili kupitia SFTP na kuvinjari kupitia programu ya Faili. Tumia 'Sehemu ya Kupachika ya SFTP' badala ya 'Kuunganisha'."
 	},
 	"tip_5": {
-		"message": "Unganisha ukitumia viungo vya ssh:// katika kurasa za wavuti au uhifadhi alamisho: https://goo.gl/zS8EZD"
+		"message": "Unganisha ukitumia viungo vya ssh:// katika kurasa za wavuti au uhifadhi alamisho: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "Tia rangi kwenye data au vidokezo ukitumia kipengele cha msingi cha rangi 16, rangi 256 na rangi kamili za biti 24: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "Nakili kwenye ubao wa kunakili kutoka emacs/vim/etc... ukitumia OSC-52: https://goo.gl/XSnyLo"
+		"message": "Nakili kwenye ubao wa kunakili kutoka emacs/vim/etc... ukitumia OSC-52: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "Piga gumzo na watumiaji wa hterm/Secure Shell kupitia chromium-hterm@chromium.org: https://goo.gl/RYHiK"
+		"message": "Piga gumzo na watumiaji wa hterm/Secure Shell kupitia chromium-hterm@chromium.org: https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "Umepata hitilafu? Unaomba kipengele kipya? Tufahamishe: https://goo.gl/vb94JY"
+		"message": "Je, umepata hitilafu?  Ungependa kuomba kipengele kipya?  Tufahamishe: https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "Hitilafu isiyotarajiwa imetokea, tafadhali angalia kidhibiti JavaScript kwa maelezo zaidi."

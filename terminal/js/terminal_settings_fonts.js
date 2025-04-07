@@ -1,4 +1,4 @@
-// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Copyright 2020 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -7,16 +7,23 @@
  *
  * @suppress {moduleLoad}
  */
-import {html, LitElement} from './lit_element.js';
-import {SUPPORTED_FONT_FAMILIES, fontFamilyToCSS} from './terminal_common.js';
-import './terminal_settings_dropdown.js';
+
+import {hterm} from '../../hterm/index.js';
+
+import {LitElement, html, ifDefined} from './lit.js';
+import {SUPPORTED_FONT_FAMILIES, fontFamilyToCSS, fontManager}
+    from './terminal_common.js';
+import './terminal_dropdown.js';
 
 export class TerminalSettingsFonts extends LitElement {
   /** @override */
   static get properties() {
     return {
-      loadedWebFonts_: {
-        type: Array,
+      loadedFonts_: {
+        state: true,
+      },
+      ariaLabel: {
+        type: String,
       },
     };
   }
@@ -24,30 +31,41 @@ export class TerminalSettingsFonts extends LitElement {
   constructor() {
     super();
 
-    this.loadedWebFonts_ = [];
-    window.webFontPromises.forEach(async (promise, font) => {
-      try {
-        await promise;  // Ignore return value. It must be true.
-        this.loadedWebFonts_.push(font);
-        this.requestUpdate();
-      } catch (error) {
-        // Do nothing.
+    this.loadedFonts_ = [];
+    this.ariaLabel = undefined;
+    // Tests might overwrite this.
+    this.fontManager_ = fontManager;
+  }
+
+  /** @override */
+  connectedCallback() {
+    super.connectedCallback();
+
+    if (this.loadedFonts_.length === 0) {
+      for (const font of SUPPORTED_FONT_FAMILIES) {
+        this.fontManager_.loadFont(font).then(() => {
+          this.loadedFonts_.push(font);
+          this.requestUpdate();
+        });
       }
-    });
+    }
   }
 
   /** @override */
   render() {
-    const options = Array.from(SUPPORTED_FONT_FAMILIES).map(
-        ([font, isWebFont]) => ({
+    const options = SUPPORTED_FONT_FAMILIES.map(
+        (font) => ({
           value: fontFamilyToCSS(font),
           label: font,
           style: `font-family: ${font}`,
-          disabled: isWebFont && !this.loadedWebFonts_.includes(font),
+          disabled: !this.loadedFonts_.includes(font),
         }),
     );
     return html`
-        <terminal-settings-dropdown preference="font-family"
+        <terminal-settings-dropdown
+            ariaLabel="${ifDefined(this.ariaLabel)}"
+            preference="font-family"
+            title="${hterm.messageManager.get('HTERM_PREF_FONT_FAMILY')}"
             .options="${options}">
         </terminal-settings-dropdown>
     `;

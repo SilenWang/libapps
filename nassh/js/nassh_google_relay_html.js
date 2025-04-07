@@ -1,12 +1,14 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+/**
+ * @fileoverview Handles the onload event for google_relay.html.
+ */
 
-// This file handles the onload event for google_relay.html.  It would have
-// been included inline in the html file if Content Security Policy (CSP) didn't
-// forbid it.
+import {lib} from '../../libdot/index.js';
+
+import {base64UrlToBase64} from './nassh.js';
 
 /**
  * Show an error message.
@@ -39,23 +41,23 @@ const showRelayError = function(msg) {
 };
 
 /** On load. */
-window.addEventListener('DOMContentLoaded', (event) => {
-  const hash = document.location.hash.substr(1);
+globalThis.addEventListener('DOMContentLoaded', (event) => {
+  const hash = globalThis.location.hash.substr(1);
 
   if (hash.indexOf('@') != -1) {
     // URLs containing '@' are legacy v1 redirects.
     const ary = hash.match(/@([^:]+)(?::(\d+))?/);
-    window.sessionStorage.setItem('googleRelay.relayHost', ary[1]);
-    window.sessionStorage.setItem('googleRelay.relayPort', ary[2] || '');
+    globalThis.sessionStorage.setItem('googleRelay.relayHost', ary[1]);
+    globalThis.sessionStorage.setItem('googleRelay.relayPort', ary[2] || '');
   } else {
     // URLs not containing '@' are assumed to be v2 URL safe Base64 JSON blobs.
-    const blob = atob(nassh.base64UrlToBase64(hash));
+    const blob = atob(base64UrlToBase64(hash));
     const params = JSON.parse(blob);
 
     if (params['endpoint']) {
       const [host, port] = params['endpoint'].split(':');
-      window.sessionStorage.setItem('googleRelay.relayHost', host);
-      window.sessionStorage.setItem('googleRelay.relayPort', port || '');
+      globalThis.sessionStorage.setItem('googleRelay.relayHost', host);
+      globalThis.sessionStorage.setItem('googleRelay.relayPort', port || '');
     }
 
     if (params['error']) {
@@ -63,28 +65,29 @@ window.addEventListener('DOMContentLoaded', (event) => {
     }
   }
 
-  const path = window.sessionStorage.getItem('googleRelay.resumePath');
+  const path = globalThis.sessionStorage.getItem('googleRelay.resumePath');
   if (!path) {
     showNasshError('Nowhere to resume to!');
     return;
   }
 
-  const url = chrome.extension.getURL(path);
+  const url = lib.f.getURL(path);
   console.log(url);
 
   // Avoid infinite loops when the relay server rejects us and we redirect
   // back and forth.
-  let count =
-      parseInt(window.sessionStorage.getItem('googleRelay.redirectCount'), 10);
+  let count = parseInt(
+      globalThis.sessionStorage.getItem('googleRelay.redirectCount'), 10);
   if (isNaN(count)) {
     count = 0;
   }
   if (++count > 3) {
     showNasshError('Redirected by relay too many times, so giving up.  Sorry.');
-    window.sessionStorage.removeItem('googleRelay.redirectCount');
+    globalThis.sessionStorage.removeItem('googleRelay.redirectCount');
     return;
   }
-  window.sessionStorage.setItem('googleRelay.redirectCount', count.toString());
+  globalThis.sessionStorage.setItem(
+      'googleRelay.redirectCount', count.toString());
 
-  document.location = url;
+  globalThis.location.replace(url);
 });

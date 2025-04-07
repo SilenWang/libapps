@@ -1,12 +1,13 @@
-// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Copyright 2020 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
 
 /**
  * @fileoverview Test suite for local storage.
  */
+
+import {lib} from '../index.js';
+import {storageApiTest} from './lib_storage_tests.js';
 
 describe('lib_storage_local_tests.js', () => {
 
@@ -15,11 +16,11 @@ describe('lib_storage_local_tests.js', () => {
  */
 beforeEach(function() {
   // Make sure other/previous tests don't leak.
-  window.sessionStorage.clear();
+  globalThis.sessionStorage.clear();
 
-  this.storage = new lib.Storage.Local(window.sessionStorage);
+  this.storage = new lib.Storage.Local(globalThis.sessionStorage);
 });
 
-lib.Storage.ApiTest();
+storageApiTest();
 
 });

@@ -1,31 +1,37 @@
-// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Copyright 2020 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
 /**
  * @fileoverview
+ * @suppress {moduleLoad}
+ * @suppress {checkTypes} module$__$wasi_js_bindings$js naming confusion.
  */
 
-import * as BackgroundWorker from '../../wasi-js-bindings/js/worker.js';
-import * as Process from '../../wasi-js-bindings/js/process.js';
-import * as SyscallEntry from '../../wasi-js-bindings/js/syscall_entry.js';
-import * as SyscallHandler from '../../wasi-js-bindings/js/syscall_handler.js';
+import {
+  BackgroundWorker, SyscallEntry, SyscallHandler,
+} from '../../wasi-js-bindings/index.js';
+import * as WasshProcess from './process.js';
 import * as WasshSyscallEntry from './syscall_entry.js';
-import * as WasshSyscallHandler from './syscall_handler.js';
 
 class WasshWorker extends BackgroundWorker.Base {
   newProcess(executable, argv, environ, sab, handler_ids) {
+    const trace = (params.get('trace') ?? 'false') === 'true';
+    const debug = trace;
+
     const sys_handlers = [
-      new SyscallHandler.ProxyWasiUnstable(this, sab, handler_ids),
-      new WasshSyscallHandler.DirectWasiUnstable(),
+      new SyscallHandler.ProxyWasiPreview1(this, sab, handler_ids),
+      new SyscallHandler.DirectWasiPreview1(),
     ];
     const sys_entries = [
-      new SyscallEntry.WasiUnstable({sys_handlers, trace: true}),
-      new WasshSyscallEntry.WasshExperimental({}),
+      new SyscallEntry.WasiPreview1({sys_handlers, debug, trace}),
+      new WasshSyscallEntry.WasshExperimental({sys_handlers, debug, trace}),
     ];
-    return new Process.Foreground({executable, argv, environ, sys_handlers, sys_entries});
+    return new WasshProcess.Foreground(
+        {executable, argv, environ, sys_handlers, sys_entries, debug});
   }
 }
 
+const params = new URLSearchParams(location.search);
 const wassh_worker = new WasshWorker(globalThis);
 wassh_worker.bind();

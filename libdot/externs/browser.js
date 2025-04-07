@@ -1,4 +1,4 @@
-// Copyright 2019 The Chromium OS Authors. All rights reserved.
+// Copyright 2019 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -48,8 +48,10 @@ var Intl = Intl || {};
 
 /**
  * @param {string=} locales
- * @param {!{localeMatcher:(string|undefined), granularity:(string|undefined)}=}
- *     options
+ * @param {!{
+ *     localeMatcher:(string|undefined),
+ *     granularity:(string|undefined),
+ * }=} options
  * @constructor
  */
 Intl.Segmenter = function(locales, options) {};
@@ -76,3 +78,6 @@ function SVGSVGElement() {}
 
 /** @type {number} */
 SVGSVGElement.prototype.currentScale;
+
+/** @param {function()} task */
+window.queueMicrotask = function(task) {};

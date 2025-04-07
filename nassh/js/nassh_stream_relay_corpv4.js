@@ -1,14 +1,17 @@
-// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Copyright 2020 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
 
 /**
  * @fileoverview Stream for connecting to a ssh server via a Corp v4 relay.
  */
 
-nassh.Stream.RelayCorpv4 = {};
+import {lib} from '../../libdot/index.js';
+
+import {localize} from './nassh.js';
+import {newBuffer} from './nassh_buffer.js';
+import {GoogMetricsReporter} from './nassh_goog_metrics_reporter.js';
+import {Stream} from './nassh_stream.js';
 
 /**
  * Some constants for packets.
@@ -16,7 +19,7 @@ nassh.Stream.RelayCorpv4 = {};
  * TODO(vapier): Switch to classes once this hits stage4:
  * https://github.com/tc39/proposal-class-fields
  */
-nassh.Stream.RelayCorpv4.PacketTag = {
+const PacketTag = {
   // Unused tag: should never show up.
   UNUSED: 0,
   // Session ID sent when connect works.
@@ -30,9 +33,23 @@ nassh.Stream.RelayCorpv4.PacketTag = {
 };
 
 /**
+ * Maximum number of failed reconnect attempts until we give up.
+ */
+const RECONNECT_LIMIT = 3;
+
+/**
+ * Delay in ms for creating a new WebSocket when reconnecting. When a connection
+ * is closed due to close-lid-suspend, it is best to not reconnect immmediately,
+ * but delay enough time for system to fully suspend, and then reconnect after
+ * open-lid-resume.  2s seems to be enough time for suspend to stop network,
+ * then also stop JS execution.
+ */
+const RECONNECT_DELAY = 2000;
+
+/**
  * Parse a packet from the server.
  */
-nassh.Stream.RelayCorpv4.ServerPacket = class {
+export class ServerPacket {
   /**
    * @param {!ArrayBuffer} data The array buffer to parse.
    */
@@ -43,7 +60,7 @@ nassh.Stream.RelayCorpv4.ServerPacket = class {
     // Handle normal frames.
     this.tag = dv.getUint16(0);
     switch (this.tag) {
-      case nassh.Stream.RelayCorpv4.PacketTag.CONNECT_SUCCESS: {
+      case PacketTag.CONNECT_SUCCESS: {
         this.length = dv.getUint32(2);
         const td = new TextDecoder();
         // The sid array is after the tag (2 bytes) & length (4 bytes).
@@ -53,27 +70,27 @@ nassh.Stream.RelayCorpv4.ServerPacket = class {
         break;
       }
 
-      case nassh.Stream.RelayCorpv4.PacketTag.RECONNECT_SUCCESS:
+      case PacketTag.RECONNECT_SUCCESS:
         this.ack = dv.getBigUint64(2);
         break;
 
-      case nassh.Stream.RelayCorpv4.PacketTag.DATA:
+      case PacketTag.DATA:
         this.length = dv.getUint32(2);
         // The data array is after the tag (2 bytes) & length (4 bytes).
         this.data = new Uint8Array(this.frame, 6, this.length);
         break;
 
-      case nassh.Stream.RelayCorpv4.PacketTag.ACK:
+      case PacketTag.ACK:
         this.ack = dv.getBigUint64(2);
         break;
     }
   }
-};
+}
 
 /**
  * A DATA packet to send to the server.
  */
-nassh.Stream.RelayCorpv4.ClientDataPacket = class {
+export class ClientDataPacket {
   /**
    * @param {!Uint8Array} data The data buffer to packetize.
    */
@@ -81,7 +98,7 @@ nassh.Stream.RelayCorpv4.ClientDataPacket = class {
     // Space for the tag (2 bytes) & length (4 bytes) & array.
     this.frame = new ArrayBuffer(6 + data.length);
     const dv = new DataView(this.frame);
-    this.tag = nassh.Stream.RelayCorpv4.PacketTag.DATA;
+    this.tag = PacketTag.DATA;
     this.length = data.length;
     // The data array is after the tag (2 bytes) & length (4 bytes).
     this.data = new Uint8Array(this.frame, 6);
@@ -90,28 +107,27 @@ nassh.Stream.RelayCorpv4.ClientDataPacket = class {
     dv.setUint32(2, this.length);
     this.data.set(data);
   }
-};
+}
 
 /**
  * An ACK packet to send to the server.
  */
-nassh.Stream.RelayCorpv4.ClientAckPacket = class {
+export class ClientAckPacket {
   /**
    * @param {bigint} ack The ack to packetize.
-   * @suppress {checkTypes} Closure setBigUint64 is buggy.
    */
   constructor(ack) {
     // Space for the tag (2 bytes) & ack (8 bytes).
     this.frame = new ArrayBuffer(10);
     const dv = new DataView(this.frame);
-    this.tag = nassh.Stream.RelayCorpv4.PacketTag.ACK;
+    this.tag = PacketTag.ACK;
     /** @const {bigint} */
     this.ack = ack;
 
     dv.setUint16(0, this.tag);
     dv.setBigUint64(2, this.ack);
   }
-};
+}
 
 /**
  * WebSocket backed stream.
@@ -121,14 +137,15 @@ nassh.Stream.RelayCorpv4.ClientAckPacket = class {
  *
  * @param {number} fd
  * @constructor
- * @extends {nassh.Stream}
+ * @extends {Stream}
  */
-nassh.Stream.RelayCorpv4WS = function(fd) {
-  nassh.Stream.call(this, fd);
+export function RelayCorpv4WsStream(fd) {
+  Stream.call(this, fd);
 
   // The relay connection settings.
   this.io_ = null;
-  this.relay_ = null;
+  this.relayServerSocket_ = null;
+  this.relayUser_ = null;
 
   // The remote ssh server settings.
   this.host_ = null;
@@ -138,7 +155,7 @@ nassh.Stream.RelayCorpv4WS = function(fd) {
   this.openCallback_ = null;
 
   // All the data we've queued but not yet sent out.
-  this.writeBuffer_ = nassh.buffer.new();
+  this.writeBuffer_ = newBuffer();
   // Callback function when asyncWrite is used.
   this.onWriteSuccess_ = null;
 
@@ -148,6 +165,13 @@ nassh.Stream.RelayCorpv4WS = function(fd) {
    * @type {number}
    */
   this.writeCount_ = 0;
+
+  /**
+   * this.writeCount_'s previous value.
+   *
+   * @type {number}
+   */
+   this.previousWriteCount_ = 0;
 
   /**
    * Data we've read so we can ack it to the server.
@@ -170,34 +194,66 @@ nassh.Stream.RelayCorpv4WS = function(fd) {
    */
   this.sid_ = null;
 
-  // Keep track of overall connection to avoid infinite recursion.
-  this.connecting_ = false;
+  // Current count of failed reconnect attempts.
+  this.reconnectCount_ = 0;
 
   // The actual WebSocket connected to the ssh server.
   this.socket_ = null;
-};
+
+  // Time data was most recently sent.
+  this.timeSent_ = 0;
+
+  // Circular list of recently observed ack times.
+  this.ackTimes_ = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+  // Slot to record next ack time in.
+  this.ackTimesIndex_ = 0;
+
+  /**
+   * Sends metrics to designated storage.
+   *
+   * @type {?GoogMetricsReporter}
+   */
+   this.googMetricsReporter_ = null;
+}
 
 /**
- * We are a subclass of nassh.Stream.
+ * We are a subclass of Stream.
  */
-nassh.Stream.RelayCorpv4WS.prototype = Object.create(nassh.Stream.prototype);
+RelayCorpv4WsStream.prototype = Object.create(Stream.prototype);
 /** @override */
-nassh.Stream.RelayCorpv4WS.constructor = nassh.Stream.RelayCorpv4WS;
+RelayCorpv4WsStream.constructor = RelayCorpv4WsStream;
 
 /**
- * Open a relay socket.
+ * Open a relay socket. Setup metrics reporter.
  *
  * @param {!Object} settings
  * @param {function(boolean, ?string=)} onComplete
  * @override
  */
-nassh.Stream.RelayCorpv4WS.prototype.asyncOpen =
-    function(settings, onComplete) {
+RelayCorpv4WsStream.prototype.asyncOpen = async function(settings, onComplete) {
   this.io_ = settings.io;
-  this.relay_ = settings.relay;
+  this.relayServerSocket_ = settings.relayServerSocket;
+  this.relayUser_ = settings.relayUser;
   this.resume_ = settings.resume;
+  this.egressDomain_ = settings.egressDomain;
   this.host_ = settings.host;
   this.port_ = settings.port;
+
+  if (settings.reportAckLatency) {
+    try {
+      this.googMetricsReporter_ =
+          new GoogMetricsReporter(this.io_, this.host_, settings.localPrefs);
+      const hasChromePermissions =
+          await this.googMetricsReporter_.checkChromePermissions();
+      if (!hasChromePermissions) {
+        await this.googMetricsReporter_.requestChromePermissions();
+      }
+      await this.googMetricsReporter_.initClientMetadata();
+    } catch (e) {
+      console.error('Error configuring GoogMetricsReporter', e);
+    }
+  }
 
   this.openCallback_ = onComplete;
   this.connect_();
@@ -210,30 +266,35 @@ nassh.Stream.RelayCorpv4WS.prototype.asyncOpen =
  * packet itself.  The only time this limit really comes up is when we're
  * creating DATA packets ourselves.
  */
-nassh.Stream.RelayCorpv4WS.prototype.maxDataWriteLength = 16 * 1024;
+RelayCorpv4WsStream.prototype.maxDataWriteLength = 16 * 1024;
 
 /**
  * URI to establish a new connection to the ssh server via the relay.
  */
-nassh.Stream.RelayCorpv4WS.prototype.connectTemplate_ =
-    `%(relay)/v4/connect` +
+RelayCorpv4WsStream.prototype.connectTemplate_ =
+    `%(relay)v4/connect` +
     `?host=%encodeURIComponent(host)` +
-    `&port=%encodeURIComponent(port)`;
+    `&port=%encodeURIComponent(port)` +
+    `&dstUsername=%encodeURIComponent(user)`;
 
 /**
  * Start a new connection to the proxy server.
  */
-nassh.Stream.RelayCorpv4WS.prototype.connect_ = function() {
+RelayCorpv4WsStream.prototype.connect_ = function() {
   if (this.socket_) {
     throw new Error('stream already connected');
   }
-  this.connecting_ = true;
 
-  const uri = lib.f.replaceVars(this.connectTemplate_, {
+  let uri = lib.f.replaceVars(this.connectTemplate_, {
     host: this.host_,
     port: this.port_,
-    relay: this.relay_,
+    relay: this.relayServerSocket_,
+    user: this.relayUser_,
   });
+
+  if (this.egressDomain_) {
+    uri = uri.concat(`&egressDomain=${encodeURIComponent(this.egressDomain_)}`);
+  }
 
   this.socket_ = new WebSocket(uri, ['ssh']);
   this.socket_.binaryType = 'arraybuffer';
@@ -246,37 +307,53 @@ nassh.Stream.RelayCorpv4WS.prototype.connect_ = function() {
 /**
  * URI to reconnect to an existing session.
  */
-nassh.Stream.RelayCorpv4WS.prototype.reconnectTemplate_ =
-    `%(relay)/v4/reconnect` +
+RelayCorpv4WsStream.prototype.reconnectTemplate_ =
+    `%(relay)v4/reconnect` +
     `?sid=%encodeURIComponent(sid)` +
     `&ack=%(ack)`;
 
 /**
  * Try to resume the session.
+ *
+ * @return {boolean} returns false if resume is not set for this connection,
+ *     or reconnect already in progress.
  */
-nassh.Stream.RelayCorpv4WS.prototype.reconnect_ = function() {
-  if (!this.sid_) {
-    throw new Error('stream not yet connected');
+RelayCorpv4WsStream.prototype.reconnect_ = function() {
+  if (!this.resume_ || ++this.reconnectCount_ > RECONNECT_LIMIT || !this.sid_) {
+    console.warn(`Not reconnecting, resume=${this.resume_}, sid=${
+      !!this.sid_} count=${this.reconnectCount_}`);
+    return false;
   }
-  this.connecting_ = true;
 
   if (this.io_) {
-    this.io_.showOverlay(nassh.msg('RELAY_RETRY'), 500);
+    this.io_.showOverlay(localize('RELAY_RETRY'), null);
   }
 
   const uri = lib.f.replaceVars(this.reconnectTemplate_, {
     ack: this.readCount_,
-    relay: this.relay_,
+    relay: this.relayServerSocket_,
     sid: this.sid_,
   });
 
+  // Remove old callbacks to stop any potential late onclose/onerror calls to
+  // the old socket.
+  this.socket_.onopen = null;
+  this.socket_.onmessage = null;
+  this.socket_.onclose = null;
+  this.socket_.onerror = null;
   this.socket_.close();
-  this.socket_ = new WebSocket(uri, ['ssh']);
-  this.socket_.binaryType = 'arraybuffer';
-  this.socket_.onopen = this.onSocketOpen_.bind(this);
-  this.socket_.onmessage = this.onSocketData_.bind(this);
-  this.socket_.onclose = this.onSocketClose_.bind(this);
-  this.socket_.onerror = this.onSocketError_.bind(this);
+
+  // Delay creating new socket to ensure it only happens after any suspend is
+  // resumed (lid close/open).
+  setTimeout(() => {
+    this.socket_ = new WebSocket(uri, ['ssh']);
+    this.socket_.binaryType = 'arraybuffer';
+    this.socket_.onopen = this.onSocketOpen_.bind(this);
+    this.socket_.onmessage = this.onSocketData_.bind(this);
+    this.socket_.onclose = this.onSocketClose_.bind(this);
+    this.socket_.onerror = this.onSocketError_.bind(this);
+  }, RECONNECT_DELAY);
+  return true;
 };
 
 /**
@@ -284,7 +361,7 @@ nassh.Stream.RelayCorpv4WS.prototype.reconnect_ = function() {
  *
  * @param {string} reason A short message explaining the reason for closing.
  */
-nassh.Stream.RelayCorpv4WS.prototype.close_ = function(reason) {
+RelayCorpv4WsStream.prototype.close_ = function(reason) {
   // If we aren't open, there's nothing to do.  This allows us to call it
   // multiple times, perhaps from cascading events (write error/close/etc...).
   if (!this.socket_) {
@@ -297,6 +374,7 @@ nassh.Stream.RelayCorpv4WS.prototype.close_ = function(reason) {
   }
 
   if (this.io_) {
+    this.io_.hideOverlay();
     this.io_.println(`Closing socket due to ${reason}`);
   }
   this.socket_.close();
@@ -309,14 +387,11 @@ nassh.Stream.RelayCorpv4WS.prototype.close_ = function(reason) {
  *
  * @param {!Event} e The event details.
  */
-nassh.Stream.RelayCorpv4WS.prototype.onSocketOpen_ = function(e) {
+RelayCorpv4WsStream.prototype.onSocketOpen_ = function(e) {
   if (this.openCallback_) {
     this.openCallback_(true);
     this.openCallback_ = null;
   }
-
-  // We've finished the connection, so we can retry if needed.
-  this.connecting_ = false;
 
   // If we had any pending writes, kick them off.  We can't call sendWrite
   // directly as the socket isn't in the correct state until after this handler
@@ -334,8 +409,12 @@ nassh.Stream.RelayCorpv4WS.prototype.onSocketOpen_ = function(e) {
  *
  * @param {!CloseEvent} e The event details.
  */
-nassh.Stream.RelayCorpv4WS.prototype.onSocketClose_ = function(e) {
-  this.close_(`server closed socket: [${e.code}] ${e.reason}`);
+RelayCorpv4WsStream.prototype.onSocketClose_ = function(e) {
+  // When a socket closes uncleanly, CloseEvent.wasClean is false.
+  // Treat this like an error and possibly reconnect.
+  if (e.wasClean || !this.reconnect_()) {
+    this.close_(`server closed socket: [${e.code}] ${e.reason}`);
+  }
 };
 
 /**
@@ -343,11 +422,8 @@ nassh.Stream.RelayCorpv4WS.prototype.onSocketClose_ = function(e) {
  *
  * @param {!Event} e The event details.
  */
-nassh.Stream.RelayCorpv4WS.prototype.onSocketError_ = function(e) {
-  // If (re)connection is in progress, don't attempt it again.
-  if (!this.connecting_ && this.resume_) {
-    this.reconnect_();
-  } else {
+RelayCorpv4WsStream.prototype.onSocketError_ = function(e) {
+  if (!this.reconnect_()) {
     this.close_('server sent an error');
   }
 };
@@ -357,40 +433,40 @@ nassh.Stream.RelayCorpv4WS.prototype.onSocketError_ = function(e) {
  *
  * @param {!MessageEvent} e The message with data to read.
  */
-nassh.Stream.RelayCorpv4WS.prototype.onSocketData_ = function(e) {
-  const packet = new nassh.Stream.RelayCorpv4.ServerPacket(e.data);
+RelayCorpv4WsStream.prototype.onSocketData_ = function(e) {
+  const packet = new ServerPacket(e.data);
 
   switch (packet.tag) {
-    case nassh.Stream.RelayCorpv4.PacketTag.CONNECT_SUCCESS:
+    case PacketTag.CONNECT_SUCCESS:
       this.sid_ = packet.sid;
       break;
 
-    case nassh.Stream.RelayCorpv4.PacketTag.DATA: {
+    case PacketTag.DATA: {
       // This creates a copy of the ArrayBuffer, but there doesn't seem to be an
       // alternative -- PPAPI doesn't accept views like Uint8Array.  If it did,
       // it would probably still serialize the entire underlying ArrayBuffer
       // (which in this case wouldn't be a big deal as it's only 4 extra bytes).
-      this.onDataAvailable(Array.from(packet.data));
+      const data = packet.data;
+      this.onDataAvailable(data.buffer.slice(
+          data.byteOffset, data.byteOffset + data.byteLength));
 
       this.readCount_ += BigInt(packet.length);
-      const ackPacket = new nassh.Stream.RelayCorpv4.ClientAckPacket(
-          this.readCount_);
+      const ackPacket = new ClientAckPacket(this.readCount_);
       this.socket_.send(ackPacket.frame);
       break;
     }
 
-    case nassh.Stream.RelayCorpv4.PacketTag.RECONNECT_SUCCESS:
+    case PacketTag.RECONNECT_SUCCESS:
+      // Reset reconnect counter and hide retry overlay.
+      this.reconnectCount_ = 0;
+      if (this.io_) {
+        this.io_.hideOverlay();
+      }
       // Queue the output after we resync our ack state below.
       setTimeout(this.sendWrite_.bind(this), 0);
       // Fallthrough.
 
-    case nassh.Stream.RelayCorpv4.PacketTag.ACK: {
-      /**
-       * Closure compiler hasn't finished bigint support yet, so this expression
-       * between 2 bigints is unknown.  Disable for now.
-       *
-       * @suppress {strictPrimitiveOperators}
-       */
+    case PacketTag.ACK: {
       const acked = Number(packet.ack - this.writeAckCount_);
       if (acked == 0) {
         // This can come up with reconnects, but should handle it either way.
@@ -403,6 +479,14 @@ nassh.Stream.RelayCorpv4WS.prototype.onSocketData_ = function(e) {
       // Adjust our write buffer.
       this.writeBuffer_.ack(acked);
       this.writeAckCount_ = packet.ack;
+
+      // Track ACK latency.
+      if (this.timeSent_ !== 0 &&
+          this.writeAckCount_ > BigInt(this.previousWriteCount_)) {
+        this.recordAckTime_(Date.now() - this.timeSent_);
+        this.timeSent_ = 0;
+      }
+
       break;
     }
 
@@ -419,7 +503,7 @@ nassh.Stream.RelayCorpv4WS.prototype.onSocketData_ = function(e) {
  * @param {function(number)=} onSuccess Optional callback.
  * @override
  */
-nassh.Stream.RelayCorpv4WS.prototype.asyncWrite = function(data, onSuccess) {
+RelayCorpv4WsStream.prototype.asyncWrite = function(data, onSuccess) {
   if (!data.byteLength) {
     return;
   }
@@ -432,7 +516,7 @@ nassh.Stream.RelayCorpv4WS.prototype.asyncWrite = function(data, onSuccess) {
 /**
  * Send out any queued data.
  */
-nassh.Stream.RelayCorpv4WS.prototype.sendWrite_ = function() {
+RelayCorpv4WsStream.prototype.sendWrite_ = function() {
   if (!this.socket_ || this.socket_.readyState != WebSocket.OPEN ||
       this.writeBuffer_.isEmpty()) {
     // Nothing to write or socket is not ready.
@@ -449,9 +533,15 @@ nassh.Stream.RelayCorpv4WS.prototype.sendWrite_ = function() {
 
   // Send the data packet.
   const readBuffer = this.writeBuffer_.read(this.maxDataWriteLength);
-  const dataPacket = new nassh.Stream.RelayCorpv4.ClientDataPacket(readBuffer);
+  const dataPacket = new ClientDataPacket(readBuffer);
   this.socket_.send(dataPacket.frame);
+  this.previousWriteCount_ = this.writeCount_;
   this.writeCount_ += dataPacket.length;
+
+  // Start ack latency measurement.
+  if (this.googMetricsReporter_) {
+    this.timeSent_ = Date.now();
+  }
 
   if (this.onWriteSuccess_) {
     // Notify nassh that we are ready to consume more data.
@@ -461,5 +551,26 @@ nassh.Stream.RelayCorpv4WS.prototype.sendWrite_ = function() {
   if (!this.writeBuffer_.isEmpty()) {
     // We have more data to send but due to message limit we didn't send it.
     setTimeout(this.sendWrite_.bind(this), 0);
+  }
+};
+
+/**
+ * Append ack time to ack times circular array. If array is full, find and send
+ * average.
+ *
+ * @param {number} deltaTime Time elapsed before ack is received.
+ */
+RelayCorpv4WsStream.prototype.recordAckTime_ = function(deltaTime) {
+  this.ackTimes_[this.ackTimesIndex_] = deltaTime;
+  this.ackTimesIndex_ = (this.ackTimesIndex_ + 1) % this.ackTimes_.length;
+
+  if (this.ackTimesIndex_ === 0) {
+    // Filled the circular buffer, compute average.
+    const ackTimeSum = this.ackTimes_.reduce(
+        (sum, ackTime) => sum + ackTime, 0);
+    const average = ackTimeSum / this.ackTimes_.length;
+
+    // TODO: Report observed average to relay.
+    this.googMetricsReporter_.reportLatency(average);
   }
 };

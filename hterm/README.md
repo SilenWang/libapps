@@ -1,5 +1,10 @@
 # hterm
 
+*** note
+**Warning: This document is old & has moved.  Please update any links:**<br>
+https://chromium.googlesource.com/apps/libapps/+/HEAD/hterm/
+***
+
 hterm is a JS library that provides a terminal emulator.  It is reasonably fast,
 reasonably correct, and reasonably portable across browsers.
 
@@ -13,14 +18,14 @@ The [chromium-hterm mailing list] can be used to contact other users and
 developers for questions.
 
 Our existing set of bugs/feature requests can be found at
-<https://goo.gl/VkasRC>.
+<https://hterm.org/x/bugs>.
 
-To file an actual report, you can use <https://goo.gl/vb94JY>.  This will route
-to the right people.
+To file an actual report, you can use <https://hterm.org/x/newbug>.
+This will route to the right people.
 
 # Requirements
 
-We require ECMAScript 2018.  If you're using an older runtime, then sorry,
+We require ECMAScript 2020.  If you're using an older runtime, then sorry,
 you're not supported.  Fortunately, all modern browsers today should support it.
 
 We might use some newer features as we deem useful, but only ones that can be
@@ -41,14 +46,14 @@ Feel free to let us know via the Contact section above! :)
 
 # Documentation
 
-* [Authors](./doc/AUTHORS.md) -- List of people who have contributed
-* [ChangeLog](./doc/ChangeLog.md) -- List of interesting changes in each release
-* [FAQ](../nassh/doc/FAQ.md) -- Frequently Asked Questions
-* [Keyboard Bindings](./doc/KeyboardBindings.md) -- All keyboard related details
-* [Control Sequences](./doc/ControlSequences.md) -- Supported control sequences
-* [Embedding](./doc/embed.md) -- Using hterm in your project
-* [Hacking](./doc/hack.md) -- Using the hterm source
-* [Internals](./doc/internals/) -- Developing the hterm project
+* [Authors](./docs/AUTHORS.md) -- List of people who have contributed
+* [ChangeLog](./docs/ChangeLog.md) -- List of interesting changes in each release
+* [FAQ](../nassh/docs/FAQ.md) -- Frequently Asked Questions
+* [Keyboard Bindings](./docs/KeyboardBindings.md) -- All keyboard related details
+* [Control Sequences](./docs/ControlSequences.md) -- Supported control sequences
+* [Embedding](./docs/embed.md) -- Using hterm in your project
+* [Hacking](./docs/hack.md) -- Using the hterm source
+* [Internals](./docs/internals/) -- Developing the hterm project
 
 [chromium-hterm mailing list]: https://groups.google.com/a/chromium.org/forum/?fromgroups#!forum/chromium-hterm
 [libdot]: ../libdot

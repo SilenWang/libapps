@@ -1,22 +1,24 @@
-// Copyright 2018 The Chromium OS Authors. All rights reserved.
+// Copyright 2018 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
- * Wrappers over the browser i18n helpers.
+ * @fileoverview Wrappers over the browser i18n helpers.
  *
  * Arguably some of these functions should be l10n, but oh well.
  */
+
+import {lib} from '../index.js';
+
+/** @const */
 lib.i18n = {};
 
 /**
  * Convenience shortcut to the browser i18n object.
  */
 lib.i18n.browser_ =
-    window.browser && browser.i18n ? browser.i18n :
-    window.chrome && chrome.i18n ? chrome.i18n :
+    globalThis.browser?.i18n ? browser.i18n :
+    globalThis.chrome?.i18n ? chrome.i18n :
     null;
 
 /**
@@ -31,20 +33,13 @@ lib.i18n.browserSupported = function() {
 /**
  * Get the list of accepted UI languages.
  *
- * https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/i18n/getAcceptLanguages
- *
+ * @see https://developer.mozilla.org/en-US/docs/Web/API/Navigator/languages
  * @return {!Promise<!Array<string>>} Promise resolving to the list of locale
  *     names.
  */
 lib.i18n.getAcceptLanguages = function() {
-  if (lib.i18n.browser_) {
-    return new Promise((resolve) => {
-      lib.i18n.browser_.getAcceptLanguages(resolve);
-    });
-  } else {
-    const languages = navigator.languages || [navigator.language];
-    return Promise.resolve(languages);
-  }
+  const languages = navigator.languages || [navigator.language];
+  return Promise.resolve(languages);
 };
 
 /**
@@ -110,16 +105,16 @@ lib.i18n.resolveLanguage = function(language) {
   // Map es-RR other than es-ES to es-419 (Chrome's Latin American
   // Spanish locale).
   if (lang == 'es') {
-    if (region != undefined && region != 'es') {
-      return ['es_419'];
+    if ([undefined, 'es'].includes(region)) {
+      return ['es'];
     }
-    return ['es'];
+    return ['es_419'];
   }
 
   // Map pt-RR other than pt-BR to pt-PT. Note that "pt" by itself maps to
   // pt-BR (logic below).
   if (lang == 'pt') {
-    if (region == 'br' || region == undefined) {
+    if ([undefined, 'br'].includes(region)) {
       return ['pt_BR'];
     }
     return ['pt_PT'];
@@ -127,20 +122,21 @@ lib.i18n.resolveLanguage = function(language) {
 
   // Map zh-HK and zh-MO to zh-TW. Otherwise, zh-FOO is mapped to zh-CN.
   if (lang == 'zh') {
-    if (region == 'tw' || region == 'hk' || region == 'mo') {
+    if (['tw', 'hk', 'mo'].includes(region)) {
       return ['zh_TW'];
     }
     return ['zh_CN'];
   }
 
-  // Map Australian, Canadian, Indian, New Zealand and South African
-  // English to British English for now.
+  // Map Liberian and Filipino English to US English, and everything else to
+  // British English.
   if (lang == 'en') {
-    if (region == 'au' || region == 'ca' || region == 'in' || region == 'nz' ||
-        region == 'za') {
-      return ['en_GB'];
+    if ([undefined, 'us', 'lr', 'ph'].includes(region)) {
+      return ['en'];
     }
-    return ['en'];
+
+    // Our GB translation is not complete, so need to add 'en' as a fallback.
+    return ['en_GB', 'en'];
   }
 
   if (region) {

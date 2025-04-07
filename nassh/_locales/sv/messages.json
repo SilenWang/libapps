@@ -35,6 +35,9 @@
 	"command_startup_failed": {
 		"message": "Det gick inte att starta $1: $2"
 	},
+	"confirm_button_label": {
+		"message": "Bekräfta"
+	},
 	"connect_button_label": {
 		"message": "Anslut"
 	},
@@ -47,12 +50,6 @@
 	"connection_dialog_name": {
 		"message": "Anslutningsdialogruta"
 	},
-	"console_crosh_options_notice": {
-		"message": "Visste du att det finns en särskild alternativsida?\nNu behöver du inte ändra term_ direkt längre.\nÖppna sidan med $1 eller klicka på:\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "Visste du att det finns en särskild alternativsida?\nNu behöver du inte ändra term_ direkt längre.\n$1"
-	},
 	"del_keycap": {
 		"message": "[DEL]"
 	},
@@ -60,7 +57,7 @@
 		"message": "Radera"
 	},
 	"disconnect_message": {
-		"message": "NaCl-plugin avslutades med statuskoden $1."
+		"message": "Programmet avslutades med statuskoden $1."
 	},
 	"enter_keycap": {
 		"message": "[RETUR]"
@@ -107,6 +104,9 @@
 	"field_username_placeholder": {
 		"message": "användarnamn"
 	},
+	"file_label": {
+		"message": "Fil"
+	},
 	"found_relay": {
 		"message": "Hittad reläserver: $1"
 	},
@@ -125,11 +125,29 @@
 	"hterm_button_block": {
 		"message": "Blockera"
 	},
+	"hterm_button_close": {
+		"message": "Stäng"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "Stäng sökfältet"
+	},
+	"hterm_button_find": {
+		"message": "Sök"
+	},
+	"hterm_button_next": {
+		"message": "Nästa"
+	},
 	"hterm_button_page_down": {
 		"message": "Nedåt en sida"
 	},
 	"hterm_button_page_up": {
 		"message": "En sida upp"
+	},
+	"hterm_button_previous": {
+		"message": "Föregående"
+	},
+	"hterm_find_result_count": {
+		"message": "$1 träffar"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "Det gick inte att läsa in $1"
@@ -242,6 +260,12 @@
 	"hterm_name_pref_environment": {
 		"message": "Miljövariabler"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "Markeringsfärg för sökresultat"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "Markeringsfärg för valt sökresultat"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "Textens teckensnittsfamilj"
 	},
@@ -266,6 +290,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "Använd tangentbindningar/kortkommandon som är standard i operativsystemet"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "Utfyllnadsstorlek för radhöjd"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "Uppspelningstangenterna används som funktionstangenter"
 	},
@@ -282,7 +309,7 @@
 		"message": "Inställning för scrollning med Page Up/Page Down"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Inställning för Alt+1–9 (byta flik)"
+		"message": "Inställning för Alt+1–9 (byta flik/tabb)"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Inställning för Ctrl+N (nytt fönster)"
@@ -308,8 +335,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "Tillåt klistra in genom att dra och släppa"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "Ta emot kodning"
+	"hterm_name_pref_screen_border_color": {
+		"message": "Färg på skärmens kantlinje"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "Storlek på skärmens kantlinje"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "Skärmens utfyllnadsstorlek"
@@ -321,10 +351,10 @@
 		"message": "Scrolla längst ned efter ny utmatning"
 	},
 	"hterm_name_pref_scroll_wheel_may_send_arrow_keys": {
-		"message": "Emulera piltangenter med rullningshjulet"
+		"message": "Emulera piltangenter med scrollningshjulet"
 	},
 	"hterm_name_pref_scroll_wheel_move_multiplier": {
-		"message": "Multiplikator för musens rullningshjul"
+		"message": "Multiplikator för musens scrollningshjul"
 	},
 	"hterm_name_pref_scrollbar_visible": {
 		"message": "Rullningslistens synlighet"
@@ -353,6 +383,9 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "Automatiskt markeringsstopp (till höger)"
 	},
+	"hterm_notify_copy": {
+		"message": "Kopierat"
+	},
 	"hterm_options_button_label": {
 		"message": "Alternativ"
 	},
@@ -366,7 +399,7 @@
 		"message": "Om fjärrvärden ska få visa bilder i terminalen.\n\nSom standard visas en fråga tills någonting väljs."
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "När detta alternativ har ställts in åsidosätts ommappningen av Alt+Backsteg till Delete i Chrome OS så att kombinationen Alt+Backsteg verkligen ger Alt+Backsteg."
+		"message": "När detta alternativ har ställts in åsidosätts ommappningen av Alt+Backsteg till Delete i ChromeOS så att kombinationen Alt+Backsteg verkligen ger Alt+Backsteg."
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "Välj heuristisk metod för identifiering av AltGr-tangent.\n\n'null': Automatisk identifiering utifrån navigator.language:\n      'en-us' => 'none', övriga => 'right-alt'\n'none': Inaktivera all AltGr-emulering.\n'ctrl-alt': Anta att Ctrl+Alt används som AltGr.\n'left-alt': Anta att vänster Alt-tangent används som AltGr.\n'right-alt': Anta att höger Alt-tangent används som AltGr."
@@ -384,7 +417,7 @@
 		"message": "Bakgrundsfärg för text utan andra färgattribut."
 	},
 	"hterm_pref_background_image": {
-		"message": "CSS-värde för bakgrundsbilden. En tom sträng ger ingen bild.\n\nExempel:\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "CSS-värde för bakgrundsbilden. En tom sträng ger ingen bild.\n\nExempel:\n  url(https://hterm.org/x/example/bg-img)\n  linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "CSS-värde för bakgrundsbildens position.\n\nExempel:\n  10% 10%\n  center"
@@ -432,7 +465,7 @@
 		"message": "Textmarkörens form när den är synlig. Detta kan ändras under körning med escape-sekvenser i terminalen."
 	},
 	"hterm_pref_desktop_notification_bell": {
-		"message": "När detta är sant skapas en webbavisering vid klockljud i bakgrunden i en terminal. https://www.w3.org/TR/notifications/\n\nAnvändaren måste ha tillåtit aviseringar. När alternativet är inställt på sant frågar hterm efter behörighet om det behövs. Frågan om behörighet kanske inte visas i webbläsaren om den inte utlöstes av något som användaren gjort.\n\nChrome-tillägg med aviseringsbehörighet kan visa aviseringar."
+		"message": "När detta är sant skapas en webbavisering vid klockljud i bakgrunden i en terminal. https://www.w3.org/TR/notifications/\n\nAnvändaren måste ha tillåtit aviseringar. När alternativet är inställt på sant frågar hterm efter behörighet om det behövs. Begäran om behörighet kanske inte visas i webbläsaren om den inte utlöstes av något som användaren gjort.\n\nChrome-tillägg med aviseringsbehörighet kan visa aviseringar."
 	},
 	"hterm_pref_east_asian_ambiguous_as_two_column": {
 		"message": "Om tvetydiga östasiatiska tecken har tvåkolumnsbredd eller inte."
@@ -467,6 +500,12 @@
 	"hterm_pref_environment": {
 		"message": "Den ursprungliga uppsättningen miljövariabler som ett objekt."
 	},
+	"hterm_pref_find_result_color": {
+		"message": "Bakgrundsfärg som markerar var sökresultaten är."
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "Bakgrundsfärg som markerar det sökresultat som just nu är valt."
+	},
 	"hterm_pref_font_family": {
 		"message": "Teckensnittsfamilj som ska användas som standard för text i terminalfönstret."
 	},
@@ -486,10 +525,13 @@
 		"message": "När detta är inställt på sant styr tangenterna Home/End terminalens rullningslist och teckensekvenserna Skift + Home/End skickas till den virtuella terminalen. Med inställningen falskt skickas Home/End till fjärrvärden och Skift + Home/End används för att scrolla."
 	},
 	"hterm_pref_keybindings": {
-		"message": "En koppling mellan tangentsekvenser och motsvarande åtgärder. Tangentsekvenserna består av noll eller flera specialtangenter åtföljda av en tangentkod. Tangentkoden kan bestå av decimala eller hexadecimala siffror eller en tangentidentifierare. Tangentåtgärderna kan vara en sträng som skickas till värden eller en åtgärdsidentifierare. En fullständig förklaring av formatet finns på https://goo.gl/LWRndr.\n\nExempel på tangentbindningar:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Skift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
+		"message": "En koppling mellan tangentsekvenser och motsvarande åtgärder. Tangentsekvenserna består av noll eller flera specialtangenter åtföljda av en tangentkod. Tangentkoden kan bestå av decimala eller hexadecimala siffror eller en tangentidentifierare. Tangentåtgärderna kan vara en sträng som skickas till värden eller en åtgärdsidentifierare. En fullständig förklaring av formatet finns på https://hterm.org/x/docs/keyboard-bindings.\n\nExempel på tangentbindningar:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Skift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "Om vanliga tangentbindningar i operativsystemet ska användas i stället för hterms egna tilldelningar."
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "Storlek i pixlar på utfyllnad mellan varje rad på terminalskärmen"
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "När detta är inställt på sant konverteras medietangenter till motsvarande funktionstangent. Med inställningen falskt hanterar webbläsaren tangenterna."
@@ -498,16 +540,16 @@
 		"message": "Skicka ett ESC-prefix när en tangent trycks ned medan Meta-tangenten är nedtryckt.\n\nNär detta är aktiverat skickas till exempel ^[k när du trycker på Meta+K, som om du hade tryckt på Esc följt av k. När detta är inaktiverat skickas bara k."
 	},
 	"hterm_pref_mouse_paste_button": {
-		"message": "Klistra in med musknappen eller lämna tomt om automatisk identifiering ska användas.\n\nMed automatisk identifiering används musens mittknapp på plattformar som inte har X11 som fönsterhanterare (inklusive Chrome OS). Med X11 används höger musknapp (eftersom musens mittknapp normalt används av systemets fönsterhanterare för att klistra in).\n\n0 == vänster musknapp (primär).\n1 == mittknappen (reserv).\n2 == höger musknapp (sekundär).\n\nAlternativet är oberoende av inställningen för att klistra in med höger musknapp.\n\nObs! Inställningen hanterar vänster- och högerhänta datormöss korrekt."
+		"message": "Den musknapp som ska användas för att klistra in.\n\nMed automatisk identifiering används musens mittknapp på plattformar som inte har X11 som fönsterhanterare (inklusive ChromeOS). Med X11 används höger musknapp (eftersom inklistring med musens mittknapp normalt sköts av fönsterhanteraren).\n\n0 == vänster musknapp (primär).\n1 == mittknappen (reserv).\n2 == höger musknapp (sekundär).\n\nAlternativet är oberoende av inställningen för att klistra in med höger musknapp.\n\nObs! De primära och sekundära knapparna anpassar sig automatiskt efter om du har en vänster- eller högerhänt mus."
 	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "Klistra in genom att klicka på höger musknapp.\n\nAlternativet är oberoende av inställningen mouse-paste-button.\n\nObs! Inställningen hanterar vänster- och högerhänta datormöss korrekt."
+		"message": "Klistra in genom att klicka på höger musknapp.\n\nAlternativet är oberoende av inställningen mouse-paste-button.\n\nObs! De primära och sekundära knapparna anpassar sig automatiskt efter om du har en vänster- eller högerhänt mus."
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "När detta är inställt på sant styr tangenterna Pgup/Pgdn (Page up/Page down) terminalens rullningslist och tangentsekvenserna Skift + Pgup/Pgdn skickas till den virtuella terminalen. Med inställningen falskt skickas Pgup/Pgdn till fjärrvärden och Skift + Pgup/Pgdn används för att scrolla."
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "Om Alt+1–9 ska skickas till webbläsaren eller inte.\n\nDetta är praktiskt om du kör hterm på en webbläsarflik så att du kan fortsätta att använda Chromes kortkommandon för att byta flik. Om hterm inte körs på en flik är det bättre att skicka tangenttryckningarna till värden, så de kan användas i vim eller emacs.\n\nNär detta är inställt på sant hanteras Alt+1–9 av webbläsaren. Med inställningen falskt skickas Alt+1–9 till värden. Om inställningen lämnas utan värde används automatisk identifiering utifrån webbläsarplattform och fönstertyp."
+		"message": "Om Alt+1–9 ska skickas till webbläsaren eller inte.\n\nDetta är praktiskt om du kör hterm på en webbläsarflik så att du kan fortsätta att använda Chromes kortkommandon för att byta flik/app. Om hterm inte körs på en flik är det bättre att skicka tangenttryckningarna till värden, så de kan användas i vim eller emacs.\n\nNär detta är inställt på sant hanteras Alt+1–9 av webbläsaren. Med inställningen falskt skickas Alt+1–9 till värden. Om inställningen lämnas utan värde används automatisk identifiering utifrån webbläsarplattform och fönstertyp."
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "Om Ctrl+N ska skickas till webbläsaren eller inte.\n\nNär detta är inställt på sant hanteras Ctrl+N av webbläsaren som kortkommandot för nytt fönster. När det är inställt på falskt skickas Ctrl+N till värden."
@@ -533,8 +575,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "När detta är inställt på sant klistras text in i terminalen när du drar och släpper.\nMed inställningen falskt ignoreras texten som släpps."
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "Ange den förväntade teckenkodningen för data från värden.Om teckenkodningarna inte stämmer överens blir det sannolikt problem med visningen av vissa tecken.\n\nDe giltiga värdena är utf-8 och raw."
+	"hterm_pref_screen_border_color": {
+		"message": "Färgen på terminalskärmens kantlinje.\n\nDetta styr färgen på kanten runt terminalens skärm så att en ram syns runt den."
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "Storlek i pixlar på terminalskärmens kantlinje.\n\nDetta styr storleken på kanten runt terminalens skärm så att en ram syns runt den."
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "Utfyllnadsstorlek i pixlar för terminalskärmens kant.\n\nDetta styr kantstorleken för terminalskärmen så att användare kan lägga till synlig utfyllnad i skärmens kanter."
@@ -641,9 +686,6 @@
 	"loading_label": {
 		"message": "Läser in …"
 	},
-	"migrate_to_ext": {
-		"message": "Obs! Migrera till det nya tillägget för Secure Shell ($1).\nChrome-appar har fasats ut, så den här versionen får inga fler uppdateringar.\nI migreringsguiden ($2) finns mer information."
-	},
 	"missing_param": {
 		"message": "Parametern $1 saknas"
 	},
@@ -660,7 +702,7 @@
 		"message": "Skriv ut en fil i terminalfönstret"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "Ändra arbetskatalog"
+		"message": "Ändra distansarbetskatalog"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "Ändra vilken grupp som en sökväg tillhör"
@@ -672,7 +714,7 @@
 		"message": "Ändra ägare till sökvägar"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "Rensa den aktuella terminalskärmen."
+		"message": "Rensa den aktuella terminalskärmen"
 	},
 	"nasftp_cmd_clip_help": {
 		"message": "Kopiera en fil till urklipp (standard: 10 MiB från början)"
@@ -684,7 +726,7 @@
 		"message": "Aktivera och inaktivera färganvändning"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "Kopiera källa till mål"
+		"message": "Kopiera en extern sökväg till en annan extern sökväg"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "Radera filer"
@@ -702,22 +744,52 @@
 		"message": "Laddar ned filen: $1 som $2"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "Ladda ned filer"
+		"message": "Ladda ned en fil"
 	},
 	"nasftp_cmd_help_help": {
 		"message": "Den här hjälpskärmen"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "Ändra lokal arbetskatalog"
+	},
 	"nasftp_cmd_list_help": {
 		"message": "Visa kataloginformation som lista"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "Visa uppgifter om lokal katalog"
+	},
 	"nasftp_cmd_ln_help": {
 		"message": "Skapa en länk på den angivna sökvägen som pekar på målet"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "Visa aktuell lokal arbetskatalog"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "Lokal arbetskatalog: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "Ladda ned flera filer"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "Skapa kataloger"
 	},
 	"nasftp_cmd_move_help": {
 		"message": "Byta namn på en fil"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "Ladda upp flera filer"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "Fortsätt ladda ned flera filer"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "Fortsätt ladda upp flera filer"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "inställningar"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "Ange eller ta bort en inställning"
 	},
 	"nasftp_cmd_prompt_help": {
 		"message": "Ange prompt-sträng"
@@ -729,7 +801,7 @@
 		"message": "Laddar upp filen: $1 som $2 ($3)"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "Visa aktuell arbetskatalog"
+		"message": "Visa aktuell distansarbetskatalog"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "Fjärrarbetskatalog: $1"
@@ -739,6 +811,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "Kanonisera sökvägar"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "Fortsätt ladda ned en fil"
 	},
 	"nasftp_cmd_reput_help": {
 		"message": "Återuppta filuppladdning"
@@ -764,6 +839,9 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "Skapa en symbolisk länk på den angivna sökvägen som pekar på målet"
 	},
+	"nasftp_cmd_touch_help": {
+		"message": "Uppdatera åtkomst- och ändringstider för filer"
+	},
 	"nasftp_cmd_truncate_help": {
 		"message": "Trunkera sökvägar till 0 byte"
 	},
@@ -774,7 +852,7 @@
 		"message": "Visa aktuell protokollversion"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "Information om version av SFTP-protokoll:\n  lokalt: $1\n  server: $1"
+		"message": "Information om version av SFTP-protokoll:\n  lokalt: $1\n  server: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: filen tog slut"
@@ -795,7 +873,7 @@
 		"message": "FEL: $1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: tillägget $2 är inte tillgängligt"
+		"message": "$1: det obligatoriska tillägget $2 är inte tillgängligt med den här servern"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2: inte en normal fil"
@@ -809,6 +887,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: för många argument"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: okänt argument $2"
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: okänt kommando"
 	},
@@ -820,6 +901,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "$1 byte överfördes på $2 sekunder ($3/s)"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "Om nedladdningen inte fungerar testar du att köra $1"
 	},
 	"nassh_options_error": {
 		"message": "Okänt alternativ: $1"
@@ -840,7 +924,7 @@
 		"message": "[Tips] Du kan förhindra att Ctrl+W stänger terminalen genom att använda Öppna som fönster eller Helskärm.\n[Tips] Mer information finns på $1."
 	},
 	"plugin_loading": {
-		"message": "Läser in plugin-programmet NaCl ..."
+		"message": "Läser in programmet $1 …"
 	},
 	"plugin_loading_complete": {
 		"message": " klart."
@@ -862,6 +946,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "URI-hanterare"
+	},
+	"preferences_key_is_local": {
+		"message": "Lokal inställning"
+	},
+	"preferences_key_is_synced": {
+		"message": "Synkroniserad inställning"
 	},
 	"preferences_reset": {
 		"message": "Alla inställningar har återställts."
@@ -888,10 +978,16 @@
 		"message": "Lässtorlek (kB)"
 	},
 	"reconnect_message": {
-		"message": "Vill du återansluta (R), välja en annan anslutning (C) eller avsluta (X)?"
+		"message": "Vill du återansluta [R] (standard), välja en annan anslutning [C] eller avsluta [X]?"
+	},
+	"relay_auth_error": {
+		"message": "Det gick inte att autentisera via reläservern: $1"
 	},
 	"relay_retry": {
 		"message": "Försöker igen …"
+	},
+	"remove_label": {
+		"message": "Ta bort"
 	},
 	"request_pin_prompt": {
 		"message": "Ange pinkoden för att få åtkomst till $1 i $2 ($3) ($4 försök återstår):"
@@ -901,6 +997,9 @@
 	},
 	"save_label": {
 		"message": "Spara"
+	},
+	"select_label": {
+		"message": "Välj"
 	},
 	"send_feedback_label": {
 		"message": "Skicka feedback"
@@ -914,14 +1013,92 @@
 	"ssh_argstr_label": {
 		"message": "SSH-argument"
 	},
+	"ssh_cert_check_error": {
+		"message": " misslyckades: $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "Läser in SSH-certifikat på nytt …"
+	},
+	"ssh_cert_check_result": {
+		"message": " ~$1 timmar till giltigheten löper ut"
+	},
+	"ssh_cert_check_start": {
+		"message": "Kontrollerar giltighet för SSH-certifikat …"
+	},
 	"stream_open_error": {
 		"message": "Det gick inte att öppna strömmen $1: $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "Rensa terminal"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "Denna VM har inaktiverats av administratören"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "Du kan radera objektet genom att trycka på tangenten Radera."
+	},
 	"terminal_font_unavailable": {
 		"message": "$1 är inte tillgängligt"
+	},
+	"terminal_home_add_ssh": {
+		"message": "Lägg till SSH"
+	},
+	"terminal_home_default_identity": {
+		"message": "[Standard]"
+	},
+	"terminal_home_developer_settings": {
+		"message": "Inställningar för utvecklare"
+	},
+	"terminal_home_edit_linux": {
+		"message": "Redigera Linux"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "Redigera SSH"
+	},
+	"terminal_home_import_identity": {
+		"message": "Importera"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "Öppna Utvecklaralternativ för att hantera Linux"
+	},
+	"terminal_home_manage": {
+		"message": "Hantera"
+	},
+	"terminal_home_mount": {
+		"message": "Montera i Filer"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "Håll den här fliken öppen. Om du stänger den här fliken tas kopplingen till monteringen bort från Filer."
+	},
+	"terminal_home_new_linux": {
+		"message": "Ny Linux"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "Ny SSH-anslutning"
+	},
+	"terminal_home_set_up": {
+		"message": "Konfigurera"
+	},
+	"terminal_home_ssh_command": {
+		"message": "Kommando"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "Anslutningsnamn"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "SSH har inaktiverats av administratören"
+	},
+	"terminal_home_ssh_empty": {
+		"message": "Anslutningar till fjärrenheter visas här"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "Ange destination i formatet användarnamn@värdnamn"
+	},
+	"terminal_home_terminal_settings": {
+		"message": "Terminalinställningar"
+	},
+	"terminal_input_label": {
+		"message": "Terminalindata"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "ANSI-färger"
@@ -944,6 +1121,12 @@
 	"terminal_name_pref_image": {
 		"message": "Bild"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "Radhöjd"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "Gräns för bakåtscrollning"
+	},
 	"terminal_name_pref_shape": {
 		"message": "Form"
 	},
@@ -959,11 +1142,17 @@
 	"terminal_pref_bell": {
 		"message": "Ljudsignal."
 	},
+	"terminal_pref_line_height": {
+		"message": "Höjden för varje rad på terminalskärmen."
+	},
 	"terminal_preview_label": {
 		"message": "Förhandsvisa"
 	},
 	"terminal_profile_label": {
-		"message": "Aktuell profil"
+		"message": "Profil"
+	},
+	"terminal_profile_name_label": {
+		"message": "Profilnamn"
 	},
 	"terminal_reset_menu_label": {
 		"message": "Återställ terminal"
@@ -971,8 +1160,11 @@
 	"terminal_settings_about_label": {
 		"message": "Om"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "Bilden är för stor"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "Webbadress för bakgrundsbild. Måste börja med http:// eller https://. En tom sträng ger ingen bild.\n\nExempel:\n  https://goo.gl/anedTK"
+		"message": "Välj en fil på datorn som bakgrundsbild."
 	},
 	"terminal_settings_dropdown_alt_gr_mode_disable": {
 		"message": "Inaktivera"
@@ -985,6 +1177,15 @@
 	},
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "Understruket"
+	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "Skapa en ny profil"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "Alla anslutningar som använder profilen ändras till defaultprofilen"
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "Vill du ta bort $1?"
 	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "Vill du återställa temat till standardinställningarna?"
@@ -1000,6 +1201,12 @@
 	},
 	"terminal_theme_dark_label": {
 		"message": "Mörkt"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "Skymning"
+	},
+	"terminal_theme_forest_label": {
+		"message": "Skog"
 	},
 	"terminal_theme_haze_label": {
 		"message": "Purpurdimma"
@@ -1091,6 +1298,15 @@
 	"terminal_title_theme": {
 		"message": "Tema"
 	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "Tmux-kontrollen upptäckte ett fel:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "Läget för tmux-integrering har aktiverats. Tryck på Ctrl + C för att koppla från tmux eller mata in tmux-kommandon"
+	},
+	"terminal_too_much_output_message": {
+		"message": "För mycket utdata för att läsa upp. Navigera manuellt till rader för att läsa dem."
+	},
 	"terminal_try_again_with_internet": {
 		"message": "Anslut till internet och försök igen."
 	},
@@ -1101,40 +1317,40 @@
 		"message": "När du kör i ett fönster kan du öppna en ny session med Ctrl+Skift+N."
 	},
 	"tip_11": {
-		"message": "Du kan ändra funktionen för tangenter/kortkommandon: https://goo.gl/LWRndr"
+		"message": "Du kan ändra funktionen för tangenter/kortkommandon: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "Använd smartkort från till exempel Yubikey för autentisering med ssh: https://goo.gl/Hu2o3v"
+		"message": "Använd smartkort från till exempel Yubikey för autentisering med SSH: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "Visa infogade bilder: https://goo.gl/MnSysj"
+		"message": "Visa infogade bilder: https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "Om du håller ned Ctrl (Cmd på macOS) när du högerklickar öppnas en snabbmeny,"
 	},
 	"tip_2": {
-		"message": "Du kan visa aviseringar i webbläsaen med hterm-notify: https://goo.gl/ZNxGdF"
+		"message": "Du kan visa aviseringar i webbläsaren med hterm-notify: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "Du kan ansluta från adressfältet genom att skriva ssh <profile name>: https://goo.gl/V7o8ki"
+		"message": "Du kan ansluta från adressfältet genom att skriva ssh<Tab><profile name>: https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
-		"message": "I Chrome OS kan du montera filsystem via SFTP och bläddra via appen Filer. Använd SFTP-montering i stället för Anslut."
+		"message": "I ChromeOS kan du montera filsystem via SFTP och bläddra via appen Filer. Använd SFTP-montering i stället för Anslut."
 	},
 	"tip_5": {
-		"message": "Anslut med ssh://-länkar på webbsidor eller spara ett bokmärke: https://goo.gl/zS8EZD"
+		"message": "Anslut med ssh://-länkar på webbsidor eller spara ett bokmärke: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "Färglägg utdata/meddelanden med 16 grundläggande färger, 256 färger och fullständiga 24-bitarsfärger: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "Kopiera till urklipp från emacs/vim/osv … med hjälp av OSC-52: https://goo.gl/XSnyLo"
+		"message": "Kopiera till urklipp från emacs/vim/osv … med hjälp av OSC-52: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "Chatta med andra som använder hterm/Secure Shell via chromium-hterm@chromium.org: https://goo.gl/RYHiK"
+		"message": "Chatta med andra som använder hterm/Secure Shell via chromium-hterm@chromium.org: https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "Har du hittat ett fel? Har du förslag på nya funktioner? Hör av dig: https://goo.gl/vb94JY"
+		"message": "Har du hittat ett fel?  Vill du begära en ny funktion?  Berätta för oss om det: https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "Ett oväntat fel uppstod. Du hittar mer information i JavaScript-konsolen."
@@ -1144,6 +1360,9 @@
 	},
 	"unmount_button_label": {
 		"message": "Avmontera SFTP"
+	},
+	"url_label": {
+		"message": "Webbadress"
 	},
 	"welcome_changelog": {
 		"message": "ChangeLog/viktig information: $1"

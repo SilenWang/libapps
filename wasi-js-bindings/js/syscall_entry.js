@@ -1,4 +1,4 @@
-// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Copyright 2020 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -7,70 +7,125 @@
  * rely on syscall handlers to implement the actual syscall.
  */
 
+import {WasiView} from './dataview.js';
 import * as util from './util.js';
 import * as WASI from './wasi.js';
 
 /**
- * Shim for combining two 32-bit ints into a BigInt.
- *
- * This works around limitations in WASM<->JS; hopefully this will be fixed:
- * https://github.com/WebAssembly/JS-BigInt-integration
- *
- * @param {number} lo The lower 32-bit half.
- * @param {number} hi The higher 32-bit half.
- * @return {BigInt} The combined 64-bit number.
- */
-function makeBigInt(lo, hi) {
-  return BigInt(lo) | (BigInt(hi) << BigInt(32));
-}
-
-/**
  * Base class for creating syscall entries.
+ *
+ * @unrestricted https://github.com/google/closure-compiler/issues/1737
+ * @extends {SyscallEntry}
+ * @abstract
  */
 export class Base {
-  constructor({sys_handlers, process, trace}) {
+  /**
+   * @param {{
+   *   sys_handlers: (!Array<!Object>|undefined),
+   *   process: !Process,
+   *   trace: (boolean|undefined),
+   *   debug: (boolean|undefined),
+   * }} options
+   */
+  constructor({sys_handlers, process, trace, debug}) {
     this.enableTrace_ = trace;
-    this.process_ = null;
+    this.enableDebug_ = debug;
+    this.process_ = process;
     this.bindHandlers_(sys_handlers);
+    /** @type {string} */
+    this.namespace = '';
   }
 
+  /** @override */
   setProcess(process) {
     this.process_ = process;
   }
 
-  getMem_(...args) {
-    return this.process_.getMem(...args);
+  /**
+   * @param {!WASI_t.pointer} base
+   * @param {!WASI_t.pointer=} end
+   * @return {!Uint8Array}
+   */
+  getMem_(base, end = undefined) {
+    return this.process_.getMem(base, end);
   }
 
-  getView_(...args) {
-    return this.process_.getView(...args);
+  /**
+   * @param {!WASI_t.pointer} base
+   * @param {!WASI_t.u32=} offset
+   * @return {!WasiView}
+   * @suppress {checkTypes} WasiView$$module$js$dataview naming confusion.
+   */
+  getView_(base, offset = undefined) {
+    return this.process_.getView(base, offset);
   }
 
   /**
    * Log a debug message.
+   *
+   * @param {...*} args The message to log.
    */
   debug(...args) {
+    if (!this.enableDebug_) {
+      return;
+    }
+
     this.process_.debug(...args);
   }
 
   /**
+   * Start a group of log messages.
+   *
+   * @param {...*} args The header message to log.
+   */
+  logGroup(...args) {
+    this.process_.logGroup(...args);
+  }
+
+  /**
    * Log an error message.
+   *
+   * @param {...*} args The message to log.
    */
   logError(...args) {
     this.process_.logError(...args);
   }
 
+  /**
+   * @param {function(*): !WASI_t.errno} func
+   * @param {string} prefix
+   * @param {...} args
+   * @return {!WASI_t.errno}
+   */
   traceCall(func, prefix, ...args) {
-    this.debug(`${prefix}(${args.join(', ')})`);
+    this.logGroup(`${prefix}(${args.join(', ')})`);
     const ret = func(...args);
-    if (Number.isInteger(ret)) {
-      this.debug(`  ${prefix} -> ${util.strerror(ret)}`);
+    if (typeof ret === 'number') {
+      let style;
+      switch (ret) {
+        case WASI.errno.ESUCCESS:
+          style = '';
+          break;
+        case WASI.errno.ENOSYS:
+          style = 'font-weight: bold; color: #fc036f';
+          break;
+        default:
+          style = 'color: #d44';
+          break;
+      }
+      this.debug(`${prefix} -> %c${util.strerror(ret)}`, style);
     } else {
-      this.debug(`  ${prefix} ->`, ret);
+      this.debug(`${prefix} ->`, ret);
     }
+    console.groupEnd();
     return ret;
   }
 
+  /**
+   * @param {function(*)} func
+   * @param {string} prefix
+   * @return {function(*)}
+   */
   createTracer_(func, prefix) {
     if (this.enableTrace_) {
       return this.traceCall.bind(this, func, prefix);
@@ -88,6 +143,11 @@ export class Base {
     return WASI.errno.ENOSYS;
   }
 
+  /**
+   * @param {!Function} func
+   * @param {...*} args
+   * @return {*}
+   */
   unhandledExceptionWrapper_(func, ...args) {
     try {
       return func(...args);
@@ -95,7 +155,7 @@ export class Base {
       if (e instanceof util.CompletedProcessError) {
         return e;
       }
-      this.logError(e);
+      this.logError(`Error: ${func?.name}(${args}): ${e}\n${e.stack}`);
       return WASI.errno.ENOTRECOVERABLE;
     }
   }
@@ -107,7 +167,7 @@ export class Base {
    * syscall.  If the |handlers| provide a relevant implementation, we'll use
    * it, otherwise we'll fallback to a stub that returns ENOSYS.
    *
-   * @param handlers {Array<!Object>} Array of SyscallHandler objects.
+   * @param {!Array<!Object>=} handlers Array of SyscallHandler objects.
    */
   bindHandlers_(handlers = []) {
     if (!Array.isArray(handlers)) {
@@ -134,12 +194,15 @@ export class Base {
 
   /**
    * Get list of all registered syscall entries.
+   *
+   * @return {!Array<string>}
    */
   getSyscalls_() {
     return Array.from(util.getAllPropertyNames(this))
-      .filter((key) => key.startsWith('sys_'));
+      .filter((/** @type {string} */ key) => key.startsWith('sys_'));
   }
 
+  /** @override */
   getImports() {
     const entries = {};
     this.getSyscalls_().forEach((key) => {
@@ -154,12 +217,17 @@ export class Base {
 /**
  * WASI syscall entries.
  */
-export class WasiUnstable extends Base {
+export class WasiPreview1 extends Base {
   constructor(...args) {
     super(...args);
-    this.namespace = 'wasi_unstable';
+    this.namespace = 'wasi_snapshot_preview1';
   }
 
+  /**
+   * @param {!WASI_t.pointer} ptr
+   * @param {!WASI_t.u32} len
+   * @return {?string|number}
+   */
   get_nullable_path_(ptr, len) {
     let ret = null;
     if (ptr) {
@@ -167,16 +235,17 @@ export class WasiUnstable extends Base {
       const buf = this.getMem_(ptr, ptr + len);
       try {
         ret = td.decode(buf);
-      } catch {
+      } catch (e) {
         return WASI.errno.EFAULT;
       }
     }
     return ret;
   }
 
+  /** @override */
   sys_args_get(argv, argv_buf) {
     const ret = this.handle_args_get();
-    if (Number.isInteger(ret)) {
+    if (typeof ret === 'number') {
       return ret;
     }
 
@@ -200,9 +269,10 @@ export class WasiUnstable extends Base {
     return WASI.errno.ESUCCESS;
   }
 
+  /** @override */
   sys_args_sizes_get(argc, argv_size) {
     const ret = this.handle_args_sizes_get();
-    if (Number.isInteger(ret)) {
+    if (typeof ret === 'number') {
       return ret;
     }
 
@@ -213,9 +283,13 @@ export class WasiUnstable extends Base {
     return WASI.errno.ESUCCESS;
   }
 
+  /**
+   * @override
+   * @suppress {checkTypes} https://github.com/google/closure-compiler/commit/ee80bed57fe1ee93876fee66ad77e025a345c7a7
+   */
   sys_clock_res_get(clockid, resolution_ptr) {
     const ret = this.handle_clock_res_get(clockid);
-    if (Number.isInteger(ret)) {
+    if (typeof ret === 'number') {
       return ret;
     }
 
@@ -224,11 +298,14 @@ export class WasiUnstable extends Base {
     return WASI.errno.ESUCCESS;
   }
 
-  sys_clock_time_get(clockid, precisionLo, precisionHi, time_ptr) {
+  /**
+   * @override
+   * @suppress {checkTypes} https://github.com/google/closure-compiler/commit/ee80bed57fe1ee93876fee66ad77e025a345c7a7
+   */
+  sys_clock_time_get(clockid, precision, time_ptr) {
     // TODO: Figure out what to do with precision.
-    const precision = makeBigInt(precisionLo, precisionHi);
     const ret = this.handle_clock_time_get(clockid);
-    if (Number.isInteger(ret)) {
+    if (typeof ret === 'number') {
       return ret;
     }
 
@@ -237,9 +314,10 @@ export class WasiUnstable extends Base {
     return WASI.errno.ESUCCESS;
   }
 
+  /** @override */
   sys_environ_get(envp, env_buf) {
     const ret = this.handle_environ_get();
-    if (Number.isInteger(ret)) {
+    if (typeof ret === 'number') {
       return ret;
     }
 
@@ -266,44 +344,46 @@ export class WasiUnstable extends Base {
     return WASI.errno.ESUCCESS;
   }
 
+  /** @override */
   sys_environ_sizes_get(env_size, env_buf) {
     const ret = this.handle_environ_sizes_get();
-    if (Number.isInteger(ret)) {
+    if (typeof ret === 'number') {
       return ret;
     }
 
     const dvSize = this.getView_(env_size, 4);
     const dvBuf = this.getView_(env_buf, 4);
     // Include one extra for NULL terminator.
-    // XXX: Is this necessary ?
+    // TODO(vapier): Is this necessary ?
     dvSize.setUint32(0, ret.length + 1, true);
     dvBuf.setUint32(0, ret.size, true);
     return WASI.errno.ESUCCESS;
   }
 
-  sys_fd_advise(fd, offsetLo, offsetHi, lenLo, lenHi, advice) {
-    const offset = makeBigInt(offsetLo, offsetHi);
-    const len = makeBigInt(lenLo, lenHi);
+  /** @override */
+  sys_fd_advise(fd, offset, len, advice) {
     return this.handle_fd_advise(fd, offset, len, advice);
   }
 
-  sys_fd_allocate(fd, offsetLo, offsetHi, lenLo, lenHi) {
-    const offset = makeBigInt(offsetLo, offsetHi);
-    const len = makeBigInt(lenLo, lenHi);
+  /** @override */
+  sys_fd_allocate(fd, offset, len) {
     return this.handle_fd_allocate(fd, offset, len);
   }
 
+  /** @override */
   sys_fd_close(fd) {
     return this.handle_fd_close(fd);
   }
 
+  /** @override */
   sys_fd_datasync(fd) {
     return this.handle_fd_datasync(fd);
   }
 
+  /** @override */
   sys_fd_fdstat_get(fd, buf) {
     const ret = this.handle_fd_fdstat_get(fd);
-    if (Number.isInteger(ret)) {
+    if (typeof ret === 'number') {
       return ret;
     }
 
@@ -312,22 +392,21 @@ export class WasiUnstable extends Base {
     return WASI.errno.ESUCCESS;
   }
 
+  /** @override */
   sys_fd_fdstat_set_flags(fd, fdflags) {
     return this.handle_fd_fdstat_set_flags(fd, fdflags);
   }
 
-  sys_fd_fdstat_set_rights(fd, fs_rights_baseLo, fs_rights_baseHi,
-                           fs_rights_inheritingLo, fs_rights_inheritingHi) {
-    const fs_rights_base = makeBigInt(fs_rights_baseLo, fs_rights_baseHi);
-    const fs_rights_inheriting = makeBigInt(fs_rights_inheritingLo,
-                                          fs_rights_inheritingHi);
+  /** @override */
+  sys_fd_fdstat_set_rights(fd, fs_rights_base, fs_rights_inheriting) {
     return this.handle_fd_fdstat_set_rights(
         fd, fs_rights_base, fs_rights_inheriting);
   }
 
+  /** @override */
   sys_fd_filestat_get(fd, filestat_ptr) {
     const ret = this.handle_fd_filestat_get(fd);
-    if (Number.isInteger(ret)) {
+    if (typeof ret === 'number') {
       return ret;
     }
 
@@ -336,25 +415,54 @@ export class WasiUnstable extends Base {
     return WASI.errno.ESUCCESS;
   }
 
-  sys_fd_filestat_set_size(fd, sizeLo, sizeHi) {
-    const size = makeBigInt(sizeLo, sizeHi);
+  /** @override */
+  sys_fd_filestat_set_size(fd, size) {
     return this.handle_fd_filestat_set_size(fd, size);
   }
 
-  sys_fd_filestat_set_times(fd, atimLo, atimHi, mtimLo, mtimHi, fst_flags) {
-    const atim = makeBigInt(atimLo, atimHi);
-    const mtim = makeBigInt(mtimLo, mtimHi);
+  /** @override */
+  sys_fd_filestat_set_times(fd, atim, mtim, fst_flags) {
     return this.handle_fd_filestat_set_times(fd, atim, mtim, fst_flags);
   }
 
-  sys_fd_pread(fd, iovs_ptr, iovs_len, offsetLo, offsetHi, nread_ptr) {
-    const offset = makeBigInt(offsetLo, offsetHi);
-    return WASI.errno.ENOSYS;
+  /** @override */
+  sys_fd_pread(fd, iovs_ptr, iovs_len, offset, nread_ptr) {
+    const dvIovs = this.getView_(iovs_ptr);
+    let nread = 0;
+    let iovs_off = 0;
+    for (let i = 0; i < iovs_len; ++i) {
+      const iovec = dvIovs.getIovec(iovs_off, true);
+      const buf = this.getMem_(iovec.buf, iovec.buf + iovec.buf_len);
+      const ret = this.handle_fd_pread(fd, iovec.buf_len, offset);
+      if (typeof ret === 'number') {
+        if (ret === WASI.errno.ESUCCESS) {
+          nread += iovec.buf_len;
+        } else {
+          return ret;
+        }
+      } else {
+        if (ret.buf !== undefined) {
+          const u8 = new Uint8Array(ret.buf);
+          buf.set(u8);
+          if (ret.nread === undefined) {
+            ret.nread = u8.length;
+          }
+        }
+        nread += ret.nread;
+      }
+      offset += BigInt(nread);
+      iovs_off += iovec.struct_size;
+    }
+
+    const dvNread = this.getView_(nread_ptr, 4);
+    dvNread.setUint32(0, nread, true);
+    return WASI.errno.ESUCCESS;
   }
 
+  /** @override */
   sys_fd_prestat_dir_name(fd, path_ptr, path_len) {
-    const ret = this.handle_fd_prestat_get(fd);
-    if (Number.isInteger(ret)) {
+    const ret = this.handle_fd_prestat_dir_name(fd);
+    if (typeof ret === 'number') {
       return ret;
     }
 
@@ -364,67 +472,90 @@ export class WasiUnstable extends Base {
     return WASI.errno.ESUCCESS;
   }
 
+  /** @override */
   sys_fd_prestat_get(fd, buf) {
     const ret = this.handle_fd_prestat_get(fd);
-    if (Number.isInteger(ret)) {
+    if (typeof ret === 'number') {
       return ret;
     }
 
     const dv = this.getView_(buf, 8);
-    dv.setUint8(0, 0 /*__WASI_PREOPENTYPE_DIR*/, true);
+    dv.setUint8(0, 0 /* __WASI_PREOPENTYPE_DIR */);
 
     const te = new TextEncoder();
     dv.setUint32(4, te.encode(ret.path).length, true);
     return WASI.errno.ESUCCESS;
   }
 
-  sys_fd_pwrite(fd, iovs_ptr, iovs_len, offsetLo, offsetHi, nwritten_ptr) {
-    const offset = makeBigInt(offsetLo, offsetHi);
+  /** @override */
+  sys_fd_pwrite(fd, iovs_ptr, iovs_len, offset, nwritten_ptr) {
+    const dvIovs = this.getView_(iovs_ptr);
     let nwritten = 0;
+    let iovs_off = 0;
     for (let i = 0; i < iovs_len; ++i) {
-      const dv = this.getView_(iovs + (8 * i), 8);
-      const bufptr = dv.getUint32(0, true);
-      const buflen = dv.getUint32(4, true);
-      if (buflen == 0) {
-        continue;
+      const iovec = dvIovs.getIovec(iovs_off, true);
+      const buf = this.getMem_(iovec.buf, iovec.buf + iovec.buf_len);
+      const ret = this.handle_fd_pwrite(fd, Uint8Array.from(buf), offset);
+      if (typeof ret === 'number') {
+        if (ret === WASI.errno.ESUCCESS) {
+          nwritten += iovec.buf_len;
+        } else {
+          return ret;
+        }
+      } else {
+        nwritten += ret.nwritten;
       }
-      const buf = this.getMem_(bufptr, bufptr + buflen);
-      const ret = this.handle_fd_pwrite(fd, offset, buf);
-      if (ret != WASI.errno.ESUCCESS) {
-        return ret;
-      }
-      nwritten += buflen;
+      offset += BigInt(nwritten);
+      iovs_off += iovec.struct_size;
     }
+
     const dvWritten = this.getView_(nwritten_ptr, 4);
     dvWritten.setUint32(0, nwritten, true);
     return WASI.errno.ESUCCESS;
   }
 
+  /** @override */
   sys_fd_read(fd, iovs_ptr, iovs_len, nread_ptr) {
     const dvIovs = this.getView_(iovs_ptr);
-    const dvNread = this.getView_(nread_ptr, 4);
     let nread = 0;
-    dvNread.setUint32(0, nread, true);
-    let offset = 0;
+    let iovs_off = 0;
     for (let i = 0; i < iovs_len; ++i) {
-      const iovec = dvIovs.getIovec(offset);
-      const ret = this.handle_fd_read(fd, iovec);
-      if (Number.isInteger(ret) && ret != WASI.errno.ESUCCESS) {
-        return ret;
+      const iovec = dvIovs.getIovec(iovs_off, true);
+      const buf = this.getMem_(iovec.buf, iovec.buf + iovec.buf_len);
+      const ret = this.handle_fd_read(fd, iovec.buf_len);
+      if (typeof ret === 'number') {
+        if (ret === WASI.errno.ESUCCESS) {
+          nread += iovec.buf_len;
+        } else {
+          return ret;
+        }
+      } else {
+        if (ret.buf !== undefined) {
+          const u8 = new Uint8Array(ret.buf);
+          if (u8.length > iovec.buf_len) {
+            this.logError('handle_fd_read returned too many bytes: ' +
+                          `${u8.length} > ${iovec.buf_len}`);
+          }
+          buf.set(u8);
+          if (ret.nread === undefined) {
+            ret.nread = u8.length;
+          }
+        }
+        nread += ret.nread;
       }
-
-      nread += ret.nread;
-      dvNread.setUint32(0, nread, true);
-      offset += iovec.length;
+      iovs_off += iovec.struct_size;
     }
+
+    const dvNread = this.getView_(nread_ptr, 4);
+    dvNread.setUint32(0, nread, true);
     return WASI.errno.ESUCCESS;
   }
 
-  sys_fd_readdir(fd, buf_ptr, buf_len, cookieLo, cookieHi, size_ptr) {
-    const cookie = makeBigInt(cookieLo, cookieHi);
+  /** @override */
+  sys_fd_readdir(fd, buf_ptr, buf_len, cookie, size_ptr) {
     const buf = this.getMem_(buf_ptr, buf_ptr + buf_len);
     const ret = this.handle_fd_readdir(fd, buf, cookie);
-    if (Number.isInteger(ret)) {
+    if (typeof ret === 'number') {
       return ret;
     }
 
@@ -433,13 +564,22 @@ export class WasiUnstable extends Base {
     return WASI.errno.ESUCCESS;
   }
 
+  /** @override */
   sys_fd_renumber(fd, to) {
     return this.handle_fd_renumber(fd, to);
   }
 
+  /**
+   * @override
+   * @suppress {checkTypes} https://github.com/google/closure-compiler/commit/ee80bed57fe1ee93876fee66ad77e025a345c7a7
+   */
   sys_fd_seek(fd, offset, whence, newoffset_ptr) {
+    if (whence < 0 || whence > 2) {
+      return WASI.errno.EINVAL;
+    }
+
     const ret = this.handle_fd_seek(fd, offset, whence);
-    if (Number.isInteger(ret)) {
+    if (typeof ret === 'number') {
       return ret;
     }
 
@@ -448,60 +588,71 @@ export class WasiUnstable extends Base {
     return WASI.errno.ESUCCESS;
   }
 
+  /** @override */
   sys_fd_sync(fd) {
     return this.handle_fd_sync(fd);
   }
 
-  sys_fd_tell(fd, filesize_ptr) {
-    const ret = this.handle_fd_sync(fd);
-    if (Number.isInteger(ret)) {
+  /**
+   * @override
+   * @suppress {checkTypes} https://github.com/google/closure-compiler/commit/ee80bed57fe1ee93876fee66ad77e025a345c7a7
+   */
+  sys_fd_tell(fd, offset_ptr) {
+    const ret = this.handle_fd_tell(fd);
+    if (typeof ret === 'number') {
       return ret;
     }
 
-    const dv = this.getView_(filesize_ptr, 8);
-    dv.setBigUint64(0, ret.filesize, true);
+    const dv = this.getView_(offset_ptr, 8);
+    dv.setBigUint64(0, ret.offset, true);
     return WASI.errno.ESUCCESS;
   }
 
-  sys_fd_write(fd, iovs, iovs_len, nwritten_ptr) {
-    // const fn = fd == 1 ? console.error : console.info;
+  /** @override */
+  sys_fd_write(fd, iovs_ptr, iovs_len, nwritten_ptr) {
+    const dvIovs = this.getView_(iovs_ptr);
     let nwritten = 0;
+    let iovs_off = 0;
     for (let i = 0; i < iovs_len; ++i) {
-      const dv = this.getView_(iovs + (8 * i), 8);
-      const bufptr = dv.getUint32(0, true);
-      const buflen = dv.getUint32(4, true);
-      if (buflen == 0) {
-        continue;
+      const iovec = dvIovs.getIovec(iovs_off, true);
+      const buf = this.getMem_(iovec.buf, iovec.buf + iovec.buf_len);
+      const ret = this.handle_fd_write(fd, Uint8Array.from(buf));
+      if (typeof ret === 'number') {
+        if (ret === WASI.errno.ESUCCESS) {
+          nwritten += iovec.buf_len;
+        } else {
+          return ret;
+        }
+      } else {
+        nwritten += ret.nwritten;
       }
-      const buf = this.getMem_(bufptr, bufptr + buflen);
-      const ret = this.handle_fd_write(fd, buf);
-      if (ret != WASI.errno.ESUCCESS) {
-        return ret;
-      }
-      nwritten += buflen;
+      iovs_off += iovec.struct_size;
     }
+
     const dvWritten = this.getView_(nwritten_ptr, 4);
     dvWritten.setUint32(0, nwritten, true);
     return WASI.errno.ESUCCESS;
   }
 
+  /** @override */
   sys_path_create_directory(fd, path_ptr, path_len) {
     const path = this.get_nullable_path_(path_ptr, path_len);
-    if (Number.isInteger(path)) {
+    if (typeof path === 'number') {
       return path;
     }
 
     return this.handle_path_create_directory(fd, path);
   }
 
+  /** @override */
   sys_path_filestat_get(fd, lookupflags, path_ptr, path_len, filestat_ptr) {
     const path = this.get_nullable_path_(path_ptr, path_len);
-    if (Number.isInteger(path)) {
+    if (typeof path === 'number') {
       return path;
     }
 
     const ret = this.handle_path_filestat_get(fd, lookupflags, path);
-    if (Number.isInteger(ret)) {
+    if (typeof ret === 'number') {
       return ret;
     }
 
@@ -510,66 +661,65 @@ export class WasiUnstable extends Base {
     return WASI.errno.ESUCCESS;
   }
 
-  sys_path_filestat_set_times(fd, flags, path_ptr, path_len, atimLo, atimHi,
-                              mtimLo, mtimHi, fst_flags) {
+  /** @override */
+  sys_path_filestat_set_times(fd, flags, path_ptr, path_len, atim, mtim,
+                              fst_flags) {
     const path = this.get_nullable_path_(path_ptr, path_len);
-    if (Number.isInteger(path)) {
+    if (typeof path === 'number') {
       return path;
     }
 
-    const atim = makeBigInt(atimLo, atimHi);
-    const mtim = makeBigInt(mtimLo, mtimHi);
-    return this.handle_path_filestat_set_times(fd, flags, path, atim, mtim, fst_flags);
+    return this.handle_path_filestat_set_times(
+        fd, flags, path, atim, mtim, fst_flags);
   }
 
+  /** @override */
   sys_path_link(old_fd, old_flags, old_path_ptr, old_path_len, new_fd,
                 new_path_ptr, new_path_len) {
     const old_path = this.get_nullable_path_(old_path_ptr, old_path_len);
-    if (Number.isInteger(old_path)) {
+    if (typeof old_path === 'number') {
       return old_path;
     }
 
     const new_path = this.get_nullable_path_(new_path_ptr, new_path_len);
-    if (Number.isInteger(new_path)) {
+    if (typeof new_path === 'number') {
       return new_path;
     }
 
     return this.handle_path_link(old_fd, old_flags, old_path, new_fd, new_path);
   }
 
-  sys_path_open(dirfd, dirflags, path_ptr, path_len, o_flags,
-                fs_rights_baseLo, fs_rights_baseHi,
-                fs_rights_inheritingLo, fs_rights_inheritingHi,
-                fs_flags, fdptr) {
+  /** @override */
+  sys_path_open(dirfd, dirflags, path_ptr, path_len, o_flags, fs_rights_base,
+                fs_rights_inheriting, fdflags, fd_ptr) {
     const path = this.get_nullable_path_(path_ptr, path_len);
-    if (Number.isInteger(path)) {
+    if (typeof path === 'number') {
       return path;
     }
     this.debug(`  path = "${path}"`);
 
     const ret = this.handle_path_open(
-        dirfd, dirflags, path, o_flags,
-        makeBigInt(fs_rights_baseLo, fs_rights_baseHi),
-        makeBigInt(fs_rights_inheritingLo, fs_rights_inheritingHi),
-        fs_flags);
-    if (Number.isInteger(ret)) {
+        dirfd, dirflags, path, o_flags, fs_rights_base, fs_rights_inheriting,
+        fdflags);
+    if (typeof ret === 'number') {
       return ret;
     }
 
-    const dv = this.getView_(fdptr, 4);
+    const dv = this.getView_(fd_ptr, 4);
     dv.setUint32(0, ret.fd, true);
     return WASI.errno.ESUCCESS;
   }
 
+  /** @override */
   sys_path_readlink(fd, path_ptr, path_len, buf_ptr, buf_len, bufused_ptr) {
     const path = this.get_nullable_path_(path_ptr, path_len);
-    if (Number.isInteger(path)) {
+    if (typeof path === 'number') {
       return path;
     }
 
     const buf = this.getMem_(buf_ptr, buf_ptr + buf_len);
     const ret = this.handle_path_readlink(fd, path, buf);
-    if (Number.isInteger(ret)) {
+    if (typeof ret === 'number') {
       return ret;
     }
 
@@ -578,58 +728,107 @@ export class WasiUnstable extends Base {
     return WASI.errno.ESUCCESS;
   }
 
+  /** @override */
   sys_path_remove_directory(fd, path_ptr, path_len) {
     const path = this.get_nullable_path_(path_ptr, path_len);
-    if (Number.isInteger(path)) {
+    if (typeof path === 'number') {
       return path;
     }
 
     return this.handle_path_remove_directory(fd, path);
   }
 
+  /** @override */
   sys_path_rename(fd, old_path_ptr, old_path_len, new_fd, new_path_ptr,
                   new_path_len) {
     const old_path = this.get_nullable_path_(old_path_ptr, old_path_len);
-    if (Number.isInteger(old_path)) {
+    if (typeof old_path === 'number') {
       return old_path;
     }
 
     const new_path = this.get_nullable_path_(new_path_ptr, new_path_len);
-    if (Number.isInteger(new_path)) {
+    if (typeof new_path === 'number') {
       return new_path;
     }
 
     return this.handle_path_rename(fd, old_path, new_fd, new_path);
   }
 
+  /** @override */
   sys_path_symlink(old_path_ptr, old_path_len, fd, new_path_ptr, new_path_len) {
     const old_path = this.get_nullable_path_(old_path_ptr, old_path_len);
-    if (Number.isInteger(old_path)) {
+    if (typeof old_path === 'number') {
       return old_path;
     }
 
     const new_path = this.get_nullable_path_(new_path_ptr, new_path_len);
-    if (Number.isInteger(new_path)) {
+    if (typeof new_path === 'number') {
       return new_path;
     }
 
     return this.handle_path_symlink(old_path, fd, new_path);
   }
 
+  /** @override */
   sys_path_unlink_file(fd, path_ptr, path_len) {
     const path = this.get_nullable_path_(path_ptr, path_len);
-    if (Number.isInteger(path)) {
+    if (typeof path === 'number') {
       return path;
     }
 
     return this.handle_path_unlink_file(fd, path);
   }
 
-  sys_poll_oneoff(...args) {
-    //poll_oneoff(in: ConstPointer<subscription>, out: Pointer<event>, nsubscriptions: size) -> (errno, size)
-    return WASI.errno.ENOSYS;
+  /** @override */
+  sys_poll_oneoff(subscriptions_ptr, events_ptr, nsubscriptions, nevents_ptr) {
+    const dvNevents = this.getView_(nevents_ptr);
+    if (nsubscriptions <= 0) {
+      dvNevents.setUint32(0, 0, true);
+      return WASI.errno.ESUCCESS;
+    }
+
+    const subscriptions = Array(nsubscriptions);
+    const dvSubscriptions = this.getView_(subscriptions_ptr);
+    let offset = 0;
+    for (let i = 0; i < nsubscriptions; ++i) {
+      const subscription = dvSubscriptions.getSubscription(offset, true);
+      if (subscription.tag > WASI.eventtype.ENUM_END) {
+        return WASI.errno.EINVAL;
+      }
+      subscriptions[i] = subscription;
+      offset += subscription.struct_size;
+    }
+
+    const ret = this.handle_poll_oneoff(subscriptions);
+    if (typeof ret === 'number') {
+      return ret;
+    }
+
+    // TODO(vapier): This call does not belong here.  This should be in wassh.
+    // But the current sys_poll_oneoff logic is not factored well for hooking.
+    if (ret.signals !== undefined &&
+        this.process_.instance_.exports.__wassh_signal_deliver !== undefined) {
+      ret.signals.forEach(
+          /** @type {{__wassh_signal_deliver: function(number)}} */ (
+              this.process_.instance_.exports).__wassh_signal_deliver);
+      if (ret.events.length === 0) {
+        // If there are no other events, return EINTR so the caller knows that a
+        // signal came in.  It should retry the call automatically.
+        return WASI.errno.EINTR;
+      }
+    }
+
+    const dvEvents = this.getView_(events_ptr);
+    offset = 0;
+    ret.events.forEach((event) => {
+      dvEvents.setEvent(offset, event, true);
+      offset += WasiView.event_t.struct_size;
+    });
+    dvNevents.setUint32(0, ret.events.length, true);
+    return WASI.errno.ESUCCESS;
   }
 
+  /** @override */
   sys_proc_exit(status) {
     this.handle_proc_exit(status);
 
@@ -637,6 +836,7 @@ export class WasiUnstable extends Base {
     throw new util.CompletedProcessError({status});
   }
 
+  /** @override */
   sys_proc_raise(signal) {
     this.handle_proc_raise(signal);
 
@@ -644,30 +844,35 @@ export class WasiUnstable extends Base {
     throw new util.CompletedProcessError({signal});
   }
 
-  /**
-   * Fill the supplied buffer with random bytes.
-   *
-   * @param {number} buf Offset of the buffer to fill in WASM memory.
-   * @param {number} buf_len Length of buf in bytes.
-   * @return {WASI.errno} The result from the syscall handler.
-   */
+  /** @override */
   sys_random_get(buf, buf_len) {
     const bytes = this.getMem_(buf, buf + buf_len);
     return this.handle_random_get(bytes);
   }
 
+  /** @override */
   sys_sched_yield() {
     return this.handle_sched_yield();
   }
 
-  sys_sock_recv(fd, ri_data, ri_flags, ro_datalen_ptr, ro_flags_ptr) {
-    return WASI.errno.ENOSYS;
+  /** @override */
+  sys_sock_recv(fd, ri_data_ptr, ri_data_len, ri_flags, ro_datalen_ptr,
+                ro_flags_ptr) {
+    if (ri_flags !== 0) {
+      return WASI.errno.ENOTSUP;
+    }
+    return this.sys_fd_read(fd, ri_data_ptr, ri_data_len, ro_datalen_ptr);
   }
 
-  sys_sock_send(fd, si_data, si_flags, so_datalen_ptr) {
-    return WASI.errno.ENOSYS;
+  /** @override */
+  sys_sock_send(fd, si_data_ptr, si_data_len, si_flags, so_datalen_ptr) {
+    if (si_flags !== 0) {
+      return WASI.errno.ENOTSUP;
+    }
+    return this.sys_fd_write(fd, si_data_ptr, si_data_len, so_datalen_ptr);
   }
 
+  /** @override */
   sys_sock_shutdown(fd, how) {
     return this.handle_sock_shutdown(fd, how);
   }

@@ -35,6 +35,9 @@
 	"command_startup_failed": {
 		"message": "Покретање команде $1 није успело: $2"
 	},
+	"confirm_button_label": {
+		"message": "Потврди"
+	},
 	"connect_button_label": {
 		"message": "Повежи"
 	},
@@ -47,12 +50,6 @@
 	"connection_dialog_name": {
 		"message": "Дијалог за повезивање"
 	},
-	"console_crosh_options_notice": {
-		"message": "Да ли знате да постоји посебна страница са опцијама?\nВише не морате да модификујете „term_“ директно!\nПритисните $1 да бисте је отворили или кликните на:\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "Знате ли да постоји наменска страница са опцијама?\nВише не морате директно да мењате „term_“!\n$1"
-	},
 	"del_keycap": {
 		"message": "[DEL]"
 	},
@@ -60,7 +57,7 @@
 		"message": "Избриши"
 	},
 	"disconnect_message": {
-		"message": "Рад додатне компоненте NaCl је прекинут уз кôд статуса $1."
+		"message": "Програм је затворен уз кôд статуса $1."
 	},
 	"enter_keycap": {
 		"message": "[ENTER]"
@@ -107,6 +104,9 @@
 	"field_username_placeholder": {
 		"message": "корисничко име"
 	},
+	"file_label": {
+		"message": "Датотека"
+	},
 	"found_relay": {
 		"message": "Пронађени сервер за прослеђивање: $1"
 	},
@@ -125,11 +125,29 @@
 	"hterm_button_block": {
 		"message": "Блокирај"
 	},
+	"hterm_button_close": {
+		"message": "Затвори"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "Затвори траку за тражење"
+	},
+	"hterm_button_find": {
+		"message": "Пронађи"
+	},
+	"hterm_button_next": {
+		"message": "Следеће"
+	},
 	"hterm_button_page_down": {
 		"message": "Страница надоле"
 	},
 	"hterm_button_page_up": {
 		"message": "Страница нагоре"
+	},
+	"hterm_button_previous": {
+		"message": "Претходно"
+	},
+	"hterm_find_result_count": {
+		"message": "Подударања: $1"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "Учитавање није успело: $1"
@@ -242,6 +260,12 @@
 	"hterm_name_pref_environment": {
 		"message": "Променљиве окружења"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "Боја истицања за резултате тражења"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "Боја истицања изабраног резултата тражења."
+	},
 	"hterm_name_pref_font_family": {
 		"message": "Породица фонтова текста"
 	},
@@ -266,6 +290,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "Користи подразумеване тастерске комбинације/пречице за ОС"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "Величина размака за висину линије"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "Тастери за медије су функцијски тастери"
 	},
@@ -282,7 +309,7 @@
 		"message": "Померање помоћу тастера Page Up/Down"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Промена картице помоћу Alt+1..9"
+		"message": "Промена картице/апликације помоћу Alt+1..9"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Нов прозор помоћу Ctrl+N"
@@ -308,8 +335,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "Дозволите лепљење превлачењем и отпуштањем"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "Прими кодирање"
+	"hterm_name_pref_screen_border_color": {
+		"message": "Боја ивице екрана"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "Величина ивице екрана"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "Величина размака на екрану"
@@ -353,6 +383,9 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "Аутоматско заустављање избора (надесно)"
 	},
+	"hterm_notify_copy": {
+		"message": "Копирано"
+	},
 	"hterm_options_button_label": {
 		"message": "Опције"
 	},
@@ -384,7 +417,7 @@
 		"message": "Боја позадине за текст без других атрибута боје."
 	},
 	"hterm_pref_background_image": {
-		"message": "CSS вредност за слику у позадини. Оставите празно поље ако нема слике.\n\nНа пример:\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "CSS вредност за слику у позадини. Оставите празно поље ако нема слике.\n\nНа пример:\n  url(https://hterm.org/x/example/bg-img)\n linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "CSS вредност за положај слике у позадини.\n\nНа пример:\n  10% 10%\n  center"
@@ -467,6 +500,12 @@
 	"hterm_pref_environment": {
 		"message": "Почетни скуп променљивих окружења, на пример, објекат."
 	},
+	"hterm_pref_find_result_color": {
+		"message": "Боја позадине за истицање резултата тражења."
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "Боја позадине за истицање изабраног резултата тражења."
+	},
 	"hterm_pref_font_family": {
 		"message": "Подразумевана породица фонтова за текст терминала."
 	},
@@ -486,10 +525,13 @@
 		"message": "Ако је вредност Тачно, Home или End контролише траку за померање терминала, а Shift+Home или Shift+End се шаље удаљеном хосту. Ако је вредност Нетачно, Home или End се шаље удаљеном хосту, а Shift+Home или Shift+End се помера."
 	},
 	"hterm_pref_keybindings": {
-		"message": "Мапирање секвенци тастера за тастерске радње. Секвенце тастера садрже нула или више модификујућих тастера за којима иде кôд тастера. Кодови тастера могу да буду децимални или хексадецимални бројеви или тастерски идентификатори. За радње тастера може да буде наведен стринг који се шаље хосту или идентификатор радње. Комплетно објашњење формата потражите на https://goo.gl/LWRndr.\n\nПримери тастерских комбинација:\n{\n  „Ctrl+Alt+K“: „clearTerminal“,\n  „Ctrl+Shift+L“: „PASS“,\n  „Ctrl+H“: „'Hello World'“\n}"
+		"message": "Мапирање секвенци тастера за тастерске радње. Секвенце тастера садрже нула или више модификујућих тастера за којима иде кôд тастера. Кодови тастера могу да буду децимални или хексадецимални бројеви или тастерски идентификатори. За радње тастера може да буде наведен стринг који се шаље хосту или идентификатор радње. Комплетно објашњење формата потражите на https://hterm.org/x/docs/keyboard-bindings.\n\nПримери тастерских комбинација:\n{\n  „Ctrl+Alt+K“: „clearTerminal“,\n  „Ctrl+Shift+L“: „PASS“,\n  „Ctrl+H“: „'Hello World'“\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "Да ли најчешће тастерске пречице у ОС-у треба да се поштују уместо да се увек снимају ради употребе само за hterm."
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "Величина размака у пикселима између сваког реда екрана терминала."
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "Ако је вредност Тачно, конвертује медијске тастере у еквиваленте њихових комбинација са функцијским тастерима. Ако је вредност Нетачно, допушта да прегледач управља тастерима."
@@ -498,16 +540,16 @@
 		"message": "Шаље префикс ESC када притиснете тастер док држите тастер Meta.\n\nНа пример, када је омогућено, притиском на Meta+K шаље се ^[k као да сте унели Escape, па k. Када је онемогућено, шаље се само k."
 	},
 	"hterm_pref_mouse_paste_button": {
-		"message": "Тастер миша за налепљивање или без вредности за аутоматско откривање.\n\nЗа аутоматско откривање ћемо користити средњи тастер миша за платформе које нису X11 (укључујући и Chrome ОС). На X11 платформама ћемо користити десни тастер миша (пошто менаџер основног прозора треба да налепљује средњим тастером миша).\n\n0 == леви (примарни) тастер.\n1 == средњи (помоћни) тастер.\n2 == десни (секундарни) тастер.\n\nОва опција је независна од подешавања „mouse-right-click-paste“.\n\nНапомена: Овим се исправно подешавају мишеви за леворуке и десноруке кориснике."
+		"message": "Тастер миша који се користи за налепљивање.\n\nЗа аутоматско откривање ћемо користити средњи тастер миша за платформе које нису X11 (укључујући и Chrome ОС). На X11 платформама ћемо користити десни тастер миша (пошто менаџер прозора треба да управља налепљивањем помоћу средњег тастера миша).\n\n0 == леви (примарни) тастер.\n1 == средњи (помоћни) тастер.\n2 == десни (секундарни) тастер.\n\nОва опција је независна од подешавања „лепљење помоћу клика десним тастером“.\n\nНапомена: Овим се подешавају примарни и секундарни тастер за леворуке и десноруке кориснике."
 	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "Налепљивање кликом на десни тастер миша.\n\nОва опција је независна од подешавања „mouse-paste-button“.\n\nНапомена: Овим се исправно подешавају мишеви за леворуке и десноруке кориснике."
+		"message": "Налепљивање кликом на десни тастер миша.\n\nОва опција је независна од подешавања „mouse-paste-button“.\n\nНапомена: Овим се подешавају примарни и секундарни тастер за леворуке и десноруке кориснике."
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "Ако је вредност Тачно, Page Up или Page Down контролише траку за померање терминала, а Shift+Page Up или Shift+Page Down се шаље удаљеном хосту. Ако је вредност Нетачно, Page Up или Page Down се шаље удаљеном хосту, а Shift+Page Up или Shift+Page Down се помера."
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "Да ли се Alt+1..9 шаље прегледачу.\n\nОво је корисно када покрећете hterm на картици прегледача јер тако не губите тастерске пречице „пређи на картицу“ у Chrome-у. Када га не покрећете на картици, боље је да шаљете ове тастере хосту да би могли да се користе у уређивачима vim или emacs.\n\nАко је вредност Тачно, прегледач управља комбинацијама Alt+1..9. Ако је вредност Нетачно, Alt+1..9 се шаље хосту. Ако је вредност Ништа, открива се аутоматски на основу платформе прегледача и типа прозора."
+		"message": "Да ли се Alt+1..9 шаље прегледачу.\n\nОво је корисно када покрећете hterm на картици прегледача јер тако не губите тастерске пречице „пређи на картицу/апликацију“ у Chrome-у. Када га не покрећете на картици, боље је да шаљете ове тастере хосту да би могли да се користе у уређивачима vim или emacs.\n\nАко је вредност Тачно, прегледач управља комбинацијама Alt+1..9. Ако је вредност Нетачно, Alt+1..9 се шаље хосту. Ако је вредност Ништа, открива се аутоматски на основу платформе прегледача и типа прозора."
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "Да ли се Ctrl+N шаље прегледачу.\n\nАко је вредност Тачно, прегледач обрађује Ctrl+N као тастерску пречицу за „нов прозор“. Ако је вредност Нетачно, Ctrl+N се шаље хосту."
@@ -533,8 +575,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "Ако је вредност Тачно, текст који се превуче и отпусти се лепи у терминал.\nАко је вредност Нетачно, отпуштени текст се занемарује."
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "Подесите очекивано кодирање за податке које добијате од хоста.\nАко се кодирања не подударају, вероватно ће се видети визуелне грешке.\n\nВажеће вредности су „utf-8“ и „raw“."
+	"hterm_pref_screen_border_color": {
+		"message": "Боја ивице око екрана монитора.\n\nОвим контролишете боју оквира око екрана монитора да бисте направили видљиву линију око ивица екрана."
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "Величина ивице око екрана монитора у пикселима.\n\nОвим контролишете величину оквира око екрана монитора да бисте направили видљиву линију око ивица екрана."
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "Величина размака око оквира екрана терминала у пикселима.\n\nОвим контролишете величину оквира око екрана терминала како би корисник могао да дода видљив размак око ивица екрана."
@@ -641,9 +686,6 @@
 	"loading_label": {
 		"message": "Учитава се…"
 	},
-	"migrate_to_ext": {
-		"message": "Напомена: Пређите на нови Secure Shell додатак ($1).\nChrome апликације су застареле, па ће ова верзија престати да прима ажурирања.\nВише детаља потражите у водичу за пренос ($2)."
-	},
 	"missing_param": {
 		"message": "Недостаје параметар: $1"
 	},
@@ -660,7 +702,7 @@
 		"message": "Направите сирову копију датотеке на терминалу"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "Промените радни директоријум"
+		"message": "Промените даљински радни директоријум"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "Промените групу путања"
@@ -672,7 +714,7 @@
 		"message": "Промените власника путања"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "Обришите актуелни екран терминала."
+		"message": "Обришите актуелни екран терминала"
 	},
 	"nasftp_cmd_clip_help": {
 		"message": "Копирајте датотеку у привремену меморију (подразумевано: 10 MiB од почетка)"
@@ -684,7 +726,7 @@
 		"message": "Укључите/искључите употребу боја"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "Копирајте извор у одредиште"
+		"message": "Копирајте даљинску путању у другу даљинску путању"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "Избришите датотеке"
@@ -702,22 +744,52 @@
 		"message": "Преузимање датотеке: $1 као $2"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "Преузимајте датотеке"
+		"message": "Преузмите један фајл"
 	},
 	"nasftp_cmd_help_help": {
 		"message": "Овај екран помоћи"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "Промените локални радни директоријум"
+	},
 	"nasftp_cmd_list_help": {
 		"message": "Наведите детаље о директоријумима"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "Наведите детаље о локалном директоријуму"
+	},
 	"nasftp_cmd_ln_help": {
 		"message": "Направите линк на путањи која указује на циљ"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "Прикажите актуелни локални радни директоријум"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "Локални радни директоријум: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "Преузмите више фајлова"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "Правите директоријуме"
 	},
 	"nasftp_cmd_move_help": {
 		"message": "Преименујте датотеку"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "Отпремите више фајлова"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "Наставите преузимање више фајлова"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "Наставите отпремање више фајлова"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "подешавања"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "Подесите или опозовите подешавање"
 	},
 	"nasftp_cmd_prompt_help": {
 		"message": "Подесите стринг упита"
@@ -729,7 +801,7 @@
 		"message": "Отпремање датотеке: $1 као $2 ($3)"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "Приказује се актуелни радни директоријум"
+		"message": "Прикажи актуелни даљински радни директоријум"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "Удаљени радни директоријум: $1"
@@ -739,6 +811,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "Каноникализујте путање"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "Наставите преузимање једног фајла"
 	},
 	"nasftp_cmd_reput_help": {
 		"message": "Наставите отпремање датотека"
@@ -764,6 +839,12 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "Направите симболичку везу на путањи која указује на циљ"
 	},
+	"nasftp_cmd_touch": {
+		"message": "додирни"
+	},
+	"nasftp_cmd_touch_help": {
+		"message": "Ажурирајте време приступа и измене фајлова"
+	},
 	"nasftp_cmd_truncate_help": {
 		"message": "Скратите путање на 0 бајтова"
 	},
@@ -774,7 +855,7 @@
 		"message": "Погледајте актуелну верзију протокола"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "Информације о верзији SFTP протокола:\n  локално: $1\n  сервер: $1"
+		"message": "Информације о верзији SFTP протокола:\n  локално: $1\n  сервер: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: крај датотеке"
@@ -795,7 +876,7 @@
 		"message": "ГРЕШКА: $1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: додатак „$2“ није доступан"
+		"message": "$1: обавезан додатак $2 није доступан уз овај сервер"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2: није стандардна датотека"
@@ -809,6 +890,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: превише аргумената"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: непознат аргумент „$2“"
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: непозната команда"
 	},
@@ -820,6 +904,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "$1 бајт(ов)а је пренето за $2 сек ($3/с)"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "Ако преузимање не ради, пробајте да покренете: $1"
 	},
 	"nassh_options_error": {
 		"message": "Непозната опција: $1"
@@ -840,7 +927,7 @@
 		"message": "[Савет] Користите опцију „Отвори као прозор“ или „Преко целог екрана“ да бисте спречили затварање терминала помоћу Ctrl+W!\n[Савет] Више информација потражите на $1."
 	},
 	"plugin_loading": {
-		"message": "Учитавање додатне компоненте NaCl..."
+		"message": "Учитава се програм $1…"
 	},
 	"plugin_loading_complete": {
 		"message": " готово."
@@ -862,6 +949,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "URI обрађивачи"
+	},
+	"preferences_key_is_local": {
+		"message": "Локално подешавање"
+	},
+	"preferences_key_is_synced": {
+		"message": "Синхронизовано подешавање"
 	},
 	"preferences_reset": {
 		"message": "Сва подешавања су ресетована!"
@@ -888,10 +981,16 @@
 		"message": "Величина читања (KiB)"
 	},
 	"reconnect_message": {
-		"message": "Желите ли поново да се повежете (R), да одаберете неку другу везу (C) или да изађете из процеса (x)?"
+		"message": "Желите поново да се повежете (подразумевано) (R), да одаберете неку другу везу (C) или да изађете из процеса (x)?"
+	},
+	"relay_auth_error": {
+		"message": "Грешка при потврди идентитета сервера за прослеђивање: $1"
 	},
 	"relay_retry": {
 		"message": "Покушава се поново..."
+	},
+	"remove_label": {
+		"message": "Уклони"
 	},
 	"request_pin_prompt": {
 		"message": "Унесите PIN да бисте откључали тастер $1 на читачу „$2“ ($3) (преостало покушаја: $4):"
@@ -901,6 +1000,9 @@
 	},
 	"save_label": {
 		"message": "Сачувај"
+	},
+	"select_label": {
+		"message": "Изаберите"
 	},
 	"send_feedback_label": {
 		"message": "Пошаљите повратне информације"
@@ -914,14 +1016,92 @@
 	"ssh_argstr_label": {
 		"message": "SSH аргументи"
 	},
+	"ssh_cert_check_error": {
+		"message": " није успело: $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "Освежава се SSH сертификат..."
+	},
+	"ssh_cert_check_result": {
+		"message": " ~$1 с до истека"
+	},
+	"ssh_cert_check_start": {
+		"message": "Проверава се старост SSH сертификата..."
+	},
 	"stream_open_error": {
 		"message": "Отварање стрима $1 није успело: $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "Брисање терминала"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "Администратор је онемогућио ову виртуелну машину"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "Притисните тастер Избриши да бисте избрисали ставку."
+	},
 	"terminal_font_unavailable": {
 		"message": "Фонт $1 није доступан"
+	},
+	"terminal_home_add_ssh": {
+		"message": "Додај SSH"
+	},
+	"terminal_home_default_identity": {
+		"message": "[Подразумевано]"
+	},
+	"terminal_home_developer_settings": {
+		"message": "Подешавања програмера"
+	},
+	"terminal_home_edit_linux": {
+		"message": "Измените Linux"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "Измени SSH"
+	},
+	"terminal_home_import_identity": {
+		"message": "Увези"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "Посетите Опције за програмера да бисте управљали Linux-ом"
+	},
+	"terminal_home_manage": {
+		"message": "Управљај"
+	},
+	"terminal_home_mount": {
+		"message": "Приступи у Фајловима"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "Не затварајте ову картицу. Ако затворите ову картицу, уклонићете везу прикључивања из Фајлова."
+	},
+	"terminal_home_new_linux": {
+		"message": "Нови Linux"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "Нова SSH веза"
+	},
+	"terminal_home_set_up": {
+		"message": "Подеси"
+	},
+	"terminal_home_ssh_command": {
+		"message": "Команда"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "Назив везе"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "Администратор је онемогућио SSH"
+	},
+	"terminal_home_ssh_empty": {
+		"message": "Везе са удаљеним уређајима ће се приказати овде"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "Наведите одредиште користећи korisnickoime@imehosta"
+	},
+	"terminal_home_terminal_settings": {
+		"message": "Подешавања терминала"
+	},
+	"terminal_input_label": {
+		"message": "Унос на терминалу"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "ANSI боје"
@@ -944,6 +1124,12 @@
 	"terminal_name_pref_image": {
 		"message": "Слика"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "Висина линије"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "Ограничење враћања"
+	},
 	"terminal_name_pref_shape": {
 		"message": "Облик"
 	},
@@ -959,11 +1145,17 @@
 	"terminal_pref_bell": {
 		"message": "Звоно терминала се оглашава."
 	},
+	"terminal_pref_line_height": {
+		"message": "Висина линије за сваки ред екрана терминала."
+	},
 	"terminal_preview_label": {
 		"message": "Преглед"
 	},
 	"terminal_profile_label": {
-		"message": "Актуелни профил"
+		"message": "Профил"
+	},
+	"terminal_profile_name_label": {
+		"message": "Назив профила"
 	},
 	"terminal_reset_menu_label": {
 		"message": "Ресетовање терминала"
@@ -971,8 +1163,11 @@
 	"terminal_settings_about_label": {
 		"message": "Основни подаци"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "Слика је превелика"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "URL слике у позадини. Мора да почиње са http:// или https://. Оставите празно поље ако нема слике.\n\nНа пример:\n  https://goo.gl/anedTK"
+		"message": "Изаберите фајл слике у позадини са рачунара."
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "Аутоматски"
@@ -989,6 +1184,15 @@
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "Подвуци"
 	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "Направите нови профил"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "Свака веза која користи овај профил ће бити промењена у подразумевани профил"
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "Желите да уклоните $1?"
+	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "Желите ли стварно да ресетујете тему на подразумеване вредности?"
 	},
@@ -1003,6 +1207,12 @@
 	},
 	"terminal_theme_dark_label": {
 		"message": "Тамна"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "Сумрак"
+	},
+	"terminal_theme_forest_label": {
+		"message": "Шума"
 	},
 	"terminal_theme_haze_label": {
 		"message": "Измаглица"
@@ -1094,8 +1304,20 @@
 	"terminal_title_settings": {
 		"message": "Подешавања"
 	},
+	"terminal_title_terminal": {
+		"message": "Терминал"
+	},
 	"terminal_title_theme": {
 		"message": "Тема"
+	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "Дошло је до грешке на tmux контролеру:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "Tmux режим интеграције је активиран. Притисните Ctrl-C да бисте одвојили tmux или унели tmux команде"
+	},
+	"terminal_too_much_output_message": {
+		"message": "Превише излаза за најављивање. Прелазите ручно у редове за читање."
 	},
 	"terminal_try_again_with_internet": {
 		"message": "Повежите се на интернет и пробајте поново."
@@ -1107,40 +1329,40 @@
 		"message": "Ако притиснете Ctrl+Shift+N током рада у прозору, можете да отворите још једну сесију."
 	},
 	"tip_11": {
-		"message": "Можете поново да повежете тастере/пречице: https://goo.gl/LWRndr"
+		"message": "Можете поново да повежете тастере/пречице: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "Користите Yubikeys и друге паметне картице за ssh потврду идентитета: https://goo.gl/Hu2o3v"
+		"message": "Користите Yubikeys и друге паметне картице за ssh потврду идентитета: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "Прикажите слике у тексту: https://goo.gl/MnSysj"
+		"message": "Омогућите приказ слика у тексту: https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "Држањем Ctrl (Cmd на macOS-у) уз десни клик отвара се контекстуални мени."
 	},
 	"tip_2": {
-		"message": "Прикажите обавештења у прегледачу помоћу hterm-notify: https://goo.gl/ZNxGdF"
+		"message": "Омогућите приказ обавештења у прегледачу помоћу hterm-notify: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "Повежите из омнибокса тако што ћете унети „ssh <profile name>“: https://goo.gl/V7o8ki"
+		"message": "Повежите из омнибокса тако што ћете унети „ssh<Tab><profile name>“: https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
-		"message": "Chrome ОС може да прикључи системе датотека путем SFTP-а и да прегледа помоћу апликације Датотеке. Користите „Прикључивање протокола SFTP“ уместо „Повежи“."
+		"message": "Chrome ОС може да прикључи системе датотека путем SFTP-а и да прегледа помоћу апликације Датотеке. Користите Прикључивање протокола SFTP уместо Повежи."
 	},
 	"tip_5": {
-		"message": "Повежите помоћу ssh:// линкова на веб-страницама или сачувајте обележивач: https://goo.gl/zS8EZD"
+		"message": "Повежите помоћу ssh:// линкова на веб-страницама или сачувајте обележивач: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "Обојте садржај/упит помоћу 16 основних боја и 256 боја и комплетних 24-битних боја: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "Копирајте у привремену меморију из уређивача текста Emacs/Vim/итд. помоћу OSC-52: https://goo.gl/XSnyLo"
+		"message": "Копирајте у привремену меморију из уређивача текста emacs/vim/итд. помоћу OSC-52: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "Ћаскајте са другим корисницима hterm-а/Secure Shell-а путем chromium-hterm@chromium.org: https://goo.gl/RYHiK"
+		"message": "Ћаскајте са другим корисницима hterm-а/Secure Shell-а путем chromium-hterm@chromium.org: https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "Пронашли сте грешку?  Желите да затражите нову функцију?  Јавите нам: https://goo.gl/vb94JY"
+		"message": "Пронашли сте грешку?  Желите да затражите нову функцију?  Обавестите нас: https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "Дошло је до неочекиване грешке. Више детаља потражите на JavaScript конзоли."

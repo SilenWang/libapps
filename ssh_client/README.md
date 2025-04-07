@@ -2,6 +2,11 @@
 
 # OpenSSH NaCl port
 
+*** note
+**Warning: This document is old & has moved.  Please update any links:**<br>
+https://chromium.googlesource.com/apps/libapps/+/HEAD/ssh_client/
+***
+
 This is the port of [OpenSSH] to [NaCl] (which is then integrated into [nassh]).
 
 Most people who want to hack on the Secure Shell app do not need to make changes
@@ -46,7 +51,7 @@ You'll need some extra packages to compile.  Adjust these for your distro.
 $ sudo apt-get install \
     gcc g++ libstdc++6:i386 libglib2.0-0:i386 git make cmake lbzip2 \
     python python2.7 python3 pylint3 python3-requests python3-wcwidth \
-    wget curl zlib1g-dev zip unzip rsync pkg-config xz-utils patch
+    curl zlib1g-dev zip unzip rsync pkg-config xz-utils patch
 ```
 
 ## Build Script

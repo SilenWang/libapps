@@ -32,6 +32,9 @@
 	"command_startup_failed": {
 		"message": "$1 ਨੂੰ ਲਾਂਚ ਕਰਨਾ ਅਸਫਲ ਰਿਹਾ: $2"
 	},
+	"confirm_button_label": {
+		"message": "ਪੁਸ਼ਟੀ ਕਰੋ"
+	},
 	"connect_button_label": {
 		"message": "ਕਨੈਕਟ ਕਰੋ"
 	},
@@ -44,17 +47,11 @@
 	"connection_dialog_name": {
 		"message": "ਕਨੈਕਸ਼ਨ ਵਿੰਡੋ"
 	},
-	"console_crosh_options_notice": {
-		"message": "ਕੀ ਤੁਹਾਨੂੰ ਪਤਾ ਹੈ ਕਿ ਵਿਕਲਪਾਂ ਲਈ ਖਾਸ ਤੌਰ 'ਤੇ ਪੰਨਾ ਮੌਜੂਦ ਹੈ?\nਹੁਣ 'term_' ਨੂੰ ਸਿੱਧਾ ਸੋਧਣ ਦੀ ਕੋਈ ਲੋੜ ਨਹੀਂ!\nਇਸਨੂੰ ਖੋਲ੍ਹਣ ਲਈ $1 ਦਬਾਓ, ਜਾਂ ਇੱਥੇ ਕਲਿੱਕ ਕਰੋ:\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "ਕੀ ਤੁਹਾਨੂੰ ਪਤਾ ਹੈ ਕਿ ਵਿਕਲਪਾਂ ਲਈ ਖਾਸ ਤੌਰ 'ਤੇ ਪੰਨਾ ਮੌਜੂਦ ਹੈ?\nਹੁਣ 'term_' ਨੂੰ ਸਿੱਧਾ ਸੋਧਣ ਦੀ ਕੋਈ ਲੋੜ ਨਹੀਂ!\n$1"
-	},
 	"delete_button_label": {
 		"message": "ਮਿਟਾਓ"
 	},
 	"disconnect_message": {
-		"message": "NaCl ਪਲੱਗਇਨ ਸਥਿਤੀ ਕੋਡ $1 ਨਾਲ ਬਾਹਰ ਨਿਕਲਿਆ।"
+		"message": "ਸਥਿਤੀ ਕੋਡ $1 ਨਾਲ ਪ੍ਰੋਗਰਾਮ ਬੰਦ ਹੋ ਗਿਆ।"
 	},
 	"faq_menu_label": {
 		"message": "ਅਕਸਰ ਪੁੱਛੇ ਜਾਣ ਵਾਲੇ ਸਵਾਲ"
@@ -98,6 +95,9 @@
 	"field_username_placeholder": {
 		"message": "ਵਰਤੋਂਕਾਰ ਨਾਮ"
 	},
+	"file_label": {
+		"message": "ਫ਼ਾਈਲ"
+	},
 	"found_relay": {
 		"message": "ਰੀਲੇਅ ਸਰਵਰ ਮਿਲਿਆ: $1"
 	},
@@ -116,11 +116,29 @@
 	"hterm_button_block": {
 		"message": "ਬਲਾਕ ਕਰੋ"
 	},
+	"hterm_button_close": {
+		"message": "ਬੰਦ ਕਰੋ"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "ਖੋਜ ਪੱਟੀ ਬੰਦ ਕਰੋ"
+	},
+	"hterm_button_find": {
+		"message": "ਲੱਭੋ"
+	},
+	"hterm_button_next": {
+		"message": "ਅਗਲਾ"
+	},
 	"hterm_button_page_down": {
 		"message": "ਪੰਨਾ ਹੇਠਾਂ"
 	},
 	"hterm_button_page_up": {
 		"message": "ਪੰਨਾ ਉੱਪਰ"
+	},
+	"hterm_button_previous": {
+		"message": "ਪਿਛਲਾ"
+	},
+	"hterm_find_result_count": {
+		"message": "$1 ਮਿਲਾਨ"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "$1 ਨੂੰ ਲੋਡ ਕਰਨਾ ਅਸਫਲ ਰਿਹਾ"
@@ -144,7 +162,7 @@
 		"message": "Alt ਕੁੰਜੀ ਸੋਧਕ ਵਰਤੋ"
 	},
 	"hterm_name_pref_audible_bell_sound": {
-		"message": "ਸੁਚੇਤਨਾ ਘੰਟੀ ਦੀ ਅਵਾਜ਼ (URI)"
+		"message": "ਅਲਰਟ ਘੰਟੀ ਦੀ ਅਵਾਜ਼ (URI)"
 	},
 	"hterm_name_pref_background_color": {
 		"message": "ਬੈਕਗ੍ਰਾਊਂਡ ਦਾ ਰੰਗ"
@@ -198,7 +216,7 @@
 		"message": "ਲਿਖਤ ਕਰਸਰ ਦੀ ਆਕ੍ਰਿਤੀ"
 	},
 	"hterm_name_pref_desktop_notification_bell": {
-		"message": "ਸੁਚੇਤਨਾ ਘੰਟੀਆਂ ਲਈ ਡੈਸਕਟਾਪ ਸੂਚਨਾਵਾਂ ਦੀ ਰਚਨਾ ਕਰੋ"
+		"message": "ਅਲਰਟ ਘੰਟੀਆਂ ਲਈ ਡੈਸਕਟਾਪ ਸੂਚਨਾਵਾਂ ਦੀ ਰਚਨਾ ਕਰੋ"
 	},
 	"hterm_name_pref_east_asian_ambiguous_as_two_column": {
 		"message": "East Asian Ambiguous ਦੋ ਕਾਲਮ ਵਰਤਦੇ ਹਨ"
@@ -233,6 +251,12 @@
 	"hterm_name_pref_environment": {
 		"message": "ਐਨਵਾਇਰਨਮੈਂਟ ਵੈਰੀਏਬਲ"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "'ਨਤੀਜੇ ਲੱਭੋ' ਨੂੰ ਉਜਾਗਰ ਕਰਨ ਦਾ ਰੰਗ"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "'ਨਤੀਜੇ ਲੱਭੋ' ਲਈ ਚੁਣਿਆ ਉਜਾਗਰ ਕਰਨ ਦਾ ਰੰਗ"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "ਲਿਖਤ ਫੌਂਟ ਪਰਿਵਾਰ"
 	},
@@ -257,6 +281,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "ਪੂਰਵ-ਨਿਰਧਾਰਤ OS ਕੀ-ਬੋਰਡ ਬਾਇੰਡਿੰਗ/ਸ਼ਾਰਟਕੱਟ ਵਰਤੋ"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "ਕਤਾਰ ਦੀ ਉਚਾਈ ਦਾ ਪੈਡਿੰਗ ਆਕਾਰ"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "ਮੀਡੀਆ ਕੁੰਜੀਆਂ Fkeys ਹੁੰਦੀਆਂ ਹਨ"
 	},
@@ -273,7 +300,7 @@
 		"message": "Page Up/Down ਕੁੰਜੀ ਨਾਲ ਸਕ੍ਰੋਲ ਕਰਨ ਦੀ ਕਾਰਵਾਈ"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Alt+1..9 ਟੈਬ ਬਦਲਣ ਦੀ ਕਾਰਵਾਈ"
+		"message": "Alt+1..9 ਟੈਬ/ਐਪ ਬਦਲਣ ਦੀ ਕਾਰਵਾਈ"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Ctrl+N ਨਵੀਂ ਵਿੰਡੋ ਖੋਲ੍ਹਣ ਦੀ ਕਾਰਵਾਈ"
@@ -299,8 +326,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "ਪੇਸਟ ਕਰਨ ਲਈ ਘਸੀਟੋ ਅਤੇ ਛੱਡੋ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "ਇਨਕੋਡਿੰਗ ਪ੍ਰਾਪਤ ਕਰੋ"
+	"hterm_name_pref_screen_border_color": {
+		"message": "ਸਕ੍ਰੀਨ ਦੇ ਬਾਰਡਰ ਦਾ ਰੰਗ"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "ਸਕ੍ਰੀਨ ਦੇ ਬਾਰਡਰ ਦਾ ਆਕਾਰ"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "ਸਕ੍ਰੀਨ ਪੈਡਿੰਗ ਆਕਾਰ"
@@ -344,6 +374,9 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "ਸਵੈਚਲਿਤ ਚੋਣ ਠਹਿਰਾਅ (ਸੱਜੇ ਪਾਸੇ ਵੱਲ)"
 	},
+	"hterm_notify_copy": {
+		"message": "ਕਾਪੀ ਕੀਤਾ ਗਿਆ"
+	},
 	"hterm_options_button_label": {
 		"message": "ਵਿਕਲਪ"
 	},
@@ -357,7 +390,7 @@
 		"message": "ਟਰਮੀਨਲ ਵਿੱਚ ਚਿੱਤਰ ਦਿਖਾਉਣ ਲਈ ਰਿਮੋਟ ਹੋਸਟ ਨੂੰ ਇਜਾਜ਼ਤ ਦੇਣੀ ਹੈ ਜਾਂ ਨਹੀਂ।\n\nਪੂਰਵ-ਨਿਰਧਾਰਤ ਤੌਰ 'ਤੇ, ਅਸੀਂ ਉਦੋਂ ਤੱਕ ਕੋਸ਼ਿਸ਼ ਕਰਦੇ ਹਾਂ ਜਦੋਂ ਤੱਕ ਕੋਈ ਪਸੰਦ ਨਹੀਂ ਚੁਣੀ ਜਾਂਦੀ ਹੈ।"
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "ਜੇ ਸੈੱਟ ਹੈ, Chrome OS ਵਿੱਚ Alt+Backspace->Delete ਦੀ ਮੁੜ-ਮੈਪਿੰਗ ਨੂੰ ਅਣਕੀਤਾ ਕਰਦਾ ਹੈ, ਇਸ ਲਈ Alt+Backspace ਅਸਲ ਵਿੱਚ Alt+Backspace ਵਾਂਗ ਕੰਮ ਕਰਨ ਲੱਗਦਾ ਹੈ।"
+		"message": "ਜੇ ਸੈੱਟ ਹੈ, ਤਾਂ Chrome OS ਵਿੱਚ Alt+Backspace->Delete ਦੀ ਮੁੜ-ਮੈਪਿੰਗ ਨੂੰ ਅਣਕੀਤਾ ਕਰਦਾ ਹੈ, ਇਸ ਲਈ Alt+Backspace ਅਸਲ ਵਿੱਚ Alt+Backspace ਵਾਂਗ ਕੰਮ ਕਰਨ ਲੱਗਦਾ ਹੈ।"
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "AltGr ਪਤਾ ਲਗਾਉਣ ਵਾਲੇ ਅੰਦਾਜ਼ੇ ਨੂੰ ਚੁਣੋ।\n\n'null': navigator.language ਦੇ ਆਧਾਰ 'ਤੇ ਸਵੈ ਪਤਾ ਲਗਾਓ:\n      'en-us' => 'none', else => 'right-alt'\n'none': ਕਿਸੇ ਵੀ ਤਰ੍ਹਾਂ ਦੀ AltGr ਬਰਾਬਰੀ ਨੂੰ ਬੰਦ ਕਰੋ।\n'ctrl-alt': Ctrl+Alt ਦਾ ਮਤਲਬ AltGr ਮੰਨੋ।\n'left-alt': ਖੱਬੇ Alt ਦਾ ਮਤਲਬ AltGr ਮੰਨੋ।\n'right-alt': ਸੱਜੇ Alt ਦਾ ਮਤਲਬ AltGr ਮੰਨੋ।"
@@ -375,7 +408,7 @@
 		"message": "ਉਸ ਲਿਖਤ ਦਾ ਬੈਕਗ੍ਰਾਊਂਡ ਰੰਗ ਜਿਸਦੀ ਕੋਈ ਹੋਰ ਰੰਗ ਵਿਸ਼ੇਸ਼ਤਾ ਨਹੀਂ ਹੈ।"
 	},
 	"hterm_pref_background_image": {
-		"message": "ਬੈਕਗ੍ਰਾਊਂਡ ਚਿੱਤਰ ਦਾ CSS ਮੁੱਲ। ਕੋਈ ਚਿੱਤਰ ਨਾ ਹੋਣ 'ਤੇ ਇਸਨੂੰ ਖਾਲੀ ਛੱਡੋ।\n\nਉਦਾਹਰਨ ਦੇ ਤੌਰ 'ਤੇ:\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "ਬੈਕਗ੍ਰਾਊਂਡ ਚਿੱਤਰ ਦਾ CSS ਮੁੱਲ। ਕੋਈ ਚਿੱਤਰ ਨਾ ਹੋਣ 'ਤੇ ਇਸਨੂੰ ਖਾਲੀ ਛੱਡੋ।\n\nਉਦਾਹਰਨ ਦੇ ਤੌਰ 'ਤੇ:\n  url(https://hterm.org/x/example/bg-img)\n  linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "ਬੈਕਗ੍ਰਾਊਂਡ ਚਿੱਤਰ ਸਥਿਤੀ ਦਾ CSS ਮੁੱਲ।\n\nਉਦਾਹਰਨ ਦੇ ਤੌਰ 'ਤੇ:\n  10% 10%\n  ਕੇਂਦਰ"
@@ -458,6 +491,12 @@
 	"hterm_pref_environment": {
 		"message": "ਇੱਕ ਔਬਜੈਕਟ ਵਜੋਂ, ਐਨਵਾਇਰਨਮੈਂਟ ਵੈਰੀਏਬਲਾਂ ਦਾ ਸ਼ੁਰੂਆਤੀ ਸੈੱਟ।"
 	},
+	"hterm_pref_find_result_color": {
+		"message": "'ਨਤੀਜੇ ਲੱਭੋ' ਨੂੰ ਉਜਾਗਰ ਕਰਨ ਲਈ ਬੈਕਗ੍ਰਾਊਂਡ ਰੰਗ।"
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "ਚੁਣੇ ਹੋਏ 'ਨਤੀਜੇ ਲੱਭੋ' ਨੂੰ ਉਜਾਗਰ ਕਰਨ ਲਈ ਬੈਕਗ੍ਰਾਊਂਡ ਰੰਗ।"
+	},
 	"hterm_pref_font_family": {
 		"message": "ਟਰਮੀਨਲ ਲਿਖਤ ਲਈ ਪੂਰਵ-ਨਿਰਧਾਰਤ ਫ਼ੌਂਟ ਪਰਿਵਾਰ।"
 	},
@@ -477,10 +516,13 @@
 		"message": "ਜੇ ਸਹੀ ਹੈ, ਤਾਂ Home/End ਟਰਮੀਨਲ ਸਕ੍ਰੋਲਬਾਰ ਨੂੰ ਕੰਟਰੋਲ ਕਰਦਾ ਹੈ ਅਤੇ Shift+Home/Shift+End ਨੂੰ ਰਿਮੋਟ ਹੋਸਟ ਨੂੰ ਭੇਜ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ। ਜੇ ਗਲਤ ਹੈ, ਫਿਰ Home/End ਰਿਮੋਟ ਹੋਸਟ ਨੂੰ ਭੇਜ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ ਅਤੇ Shift+Home/Shift+End ਨਾਲ ਸਕ੍ਰੋਲ ਹੁੰਦਾ ਹੈ।"
 	},
 	"hterm_pref_keybindings": {
-		"message": "ਕੁੰਜੀ ਕਾਰਵਾਈਆਂ ਲਈ ਕੁੰਜੀ ਤਰਤੀਬ ਦੀ ਮੈਪਿੰਗ। ਕੁੰਜੀ ਤਰਤੀਬ ਵਿੱਚ ਸਿਫ਼ਰ ਜਾਂ ਹੋਰ ਸੋਧਕ ਕੁੰਜੀਆਂ ਸ਼ਾਮਲ ਹੁੰਦੀਆਂ ਹਨ ਜਿਨ੍ਹਾਂ ਤੋਂ ਬਾਅਦ ਇੱਕ ਕੁੰਜੀ ਕੋਡ ਆਉਂਦਾ ਹੈ। ਕੁੰਜੀ ਕੋਡ ਦਸ਼ਮਕ ਜਾਂ ਛੇ-ਦਸ਼ਮਲਵ ਨੰਬਰ ਜਾਂ ਕੋਈ ਕੁੰਜੀ ਪਛਾਣਕਰਤਾ ਹੋ ਸਕਦਾ ਹੈ। ਕੁੰਜੀ ਕਾਰਵਾਈਆਂ ਹੋਸਟ ਜਾਂ ਕਿਸੇ ਕਾਰਵਾਈ ਪਛਾਣਕਰਤਾ ਨੂੰ ਭੇਜਣ ਲਈ ਕਿਸੇ ਸਤਰ ਵਜੋਂ ਨਿਰਧਾਰਤ ਕੀਤੀਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ। ਫਾਰਮੈਟ ਦੀ ਪੂਰੀ ਵਿਆਖਿਆ ਲਈ, https://goo.gl/LWRndr ਦੇਖੋ।\n\nਕੁੰਜੀਆਂ ਦੇ ਕੰਮ ਕਰਨ ਦਾ ਨਮੂਨਾ:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
+		"message": "ਕੁੰਜੀ ਕਾਰਵਾਈਆਂ ਲਈ ਕੁੰਜੀ ਤਰਤੀਬ ਦੀ ਮੈਪਿੰਗ। ਕੁੰਜੀ ਤਰਤੀਬ ਵਿੱਚ ਸਿਫ਼ਰ ਜਾਂ ਹੋਰ ਸੋਧਕ ਕੁੰਜੀਆਂ ਸ਼ਾਮਲ ਹੁੰਦੀਆਂ ਹਨ ਜਿਨ੍ਹਾਂ ਤੋਂ ਬਾਅਦ ਇੱਕ ਕੁੰਜੀ ਕੋਡ ਆਉਂਦਾ ਹੈ। ਕੁੰਜੀ ਕੋਡ ਦਸ਼ਮਲਵ ਜਾਂ ਛੇ-ਦਸ਼ਮਲਵ ਪ੍ਰਨਾਲੀ ਨੰਬਰ ਜਾਂ ਕੋਈ ਕੁੰਜੀ ਪਛਾਣਕਰਤਾ ਹੋ ਸਕਦੇ ਹਨ। ਕੁੰਜੀ ਕਾਰਵਾਈਆਂ ਹੋਸਟ ਜਾਂ ਕਿਸੇ ਕਾਰਵਾਈ ਪਛਾਣਕਰਤਾ ਨੂੰ ਭੇਜਣ ਲਈ ਕਿਸੇ ਸਤਰ ਵਜੋਂ ਨਿਰਧਾਰਿਤ ਕੀਤੀਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ। ਫਾਰਮੈਟ ਦੀ ਪੂਰੀ ਵਿਆਖਿਆ ਲਈ, https://hterm.org/x/docs/keyboard-bindings ਦੇਖੋ।\n\nਕੁੰਜੀਆਂ ਦੇ ਕੰਮ ਕਰਨ ਦਾ ਨਮੂਨਾ:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "hterm ਦੀ ਆਪਣੀ ਵਰਤੋਂ ਲਈ ਹਮੇਸ਼ਾਂ ਕੈਪਚਰ ਕਰਨ ਦੀ ਬਜਾਏ ਆਮ OS ਕੀ-ਬੋਰਡ ਬਾਇੰਡਿੰਗਾਂ ਨੂੰ ਸਵੀਕਾਰ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ ਜਾਂ ਨਹੀਂ।"
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "ਟਰਮੀਨਲ ਸਕ੍ਰੀਨ ਦੀ ਹਰੇਕ ਕਤਾਰ ਦੇ ਵਿਚਕਾਰ ਪਿਕਸਲਾਂ ਵਿੱਚ ਪੈਡਿੰਗ ਆਕਾਰ।"
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "ਜੇ ਸਹੀ ਹੈ, ਤਾਂ ਮੀਡੀਆ ਕੁੰਜੀਆਂ ਨੂੰ ਉਹਨਾਂ ਦੇ ਬਰਾਬਰ ਵਾਲੀਆਂ Fkey ਵਿੱਚ ਬਦਲੋ। ਜੇ ਗਲਤ ਹੈ, ਤਾਂ ਬ੍ਰਾਊਜ਼ਰ ਨੂੰ ਕੁੰਜੀਆਂ ਵਰਤਣ ਦਿਓ।"
@@ -488,14 +530,17 @@
 	"hterm_pref_meta_sends_escape": {
 		"message": "Meta ਕੁੰਜੀ ਨੂੰ ਦਬਾ ਕੇ ਰੱਖਦੇ ਹੋਏ ਕਿਸੇ ਕੁੰਜੀ ਨੂੰ ਦੱਬਣ ਦੌਰਾਨ ESC ਅਗੇਤਰ ਭੇਜੋ।\n\nਉਦਾਹਰਨ ਦੇ ਤੌਰ 'ਤੇ, ਚਾਲੂ ਹੋਣ 'ਤੇ, Meta+K ਦੱਬਣ 'ਤੇ ^[k ਭੇਜਿਆ ਜਾਵੇਗਾ ਜਿਵੇਂ ਕਿ ਤੁਹਾਡੇ ਵੱਲੋਂ Escape ਟਾਈਪ ਕਰਨ ਤੋਂ ਬਾਅਦ k ਟਾਈਪ ਕਰਨ ਨਾਲ ਹੁੰਦਾ ਹੈ। ਬੰਦ ਹੋਣ 'ਤੇ, ਸਿਰਫ਼ k ਭੇਜਿਆ ਜਾਵੇਗਾ।"
 	},
+	"hterm_pref_mouse_paste_button": {
+		"message": "ਪੇਸਟ ਕਰਨ ਲਈ ਵਰਤਿਆ ਜਾਣ ਵਾਲਾ ਮਾਊਸ ਬਟਨ।\n\nਸਵੈ ਪਤਾ ਲਗਾਉਣ ਲਈ, ਅਸੀਂ ਗੈਰ-X11 ਪਲੇਟਫਾਰਮਾਂ ਵਾਸਤੇ ਵਿਚਕਾਰਲੇ ਮਾਊਸ ਬਟਨ ਦੀ ਵਰਤੋਂ ਕਰਾਂਗੇ (Chrome OS ਸਮੇਤ)। X11 'ਤੇ, ਅਸੀਂ ਮਾਊਸ ਦੇ ਸੱਜੇ ਬਟਨ ਦੀ ਵਰਤੋਂ ਕਰਾਂਗੇ (ਕਿਉਂਕਿ ਵਿੰਡੋ ਪ੍ਰਬੰਧਕ ਨੂੰ ਪੇਸਟ ਕਰਨ ਦਾ ਕੰਮ ਵਿਚਕਾਰਲੇ ਮਾਊਸ ਬਟਨ ਰਾਹੀਂ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ)।\n\n0 == ਖੱਬਾ (ਪ੍ਰਾਇਮਰੀ) ਬਟਨ।\n1 == ਵਿਚਕਾਰਲਾ (ਸਹਾਇਕ) ਬਟਨ।\n2 == ਸੱਜਾ (ਸੈਕੰਡਰੀ) ਬਟਨ।\n\nਇਹ ਵਿਕਲਪ ਸੱਜੇ-ਕਲਿੱਕ ਨਾਲ ਪੇਸਟ ਕਰਨ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਤੋਂ ਅਲੱਗ ਹੈ।\n\nਨੋਟ ਕਰੋ: ਤੁਹਾਡੇ ਲਈ ਪ੍ਰਾਇਮਰੀ ਅਤੇ ਸੈਕੰਡਰੀ ਬਟਨਾਂ ਨੂੰ ਖੱਬੇ ਅਤੇ ਸੱਜੇ ਹੱਥਾਂ ਵਾਲੇ ਮਾਊਸਾਂ ਨਾਲ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।"
+	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "ਮਾਊਸ ਦੇ ਸੱਜੇ ਕਲਿੱਕਾਂ ਨਾਲ ਪੇਸਟ ਹੁੰਦਾ ਹੈ।\n\nਇਹ ਵਿਕਲਪ \"mouse-paste-button\" ਸੈਟਿੰਗਾਂ ਤੋਂ ਅਲੱਗ ਹੈ।\n\nਨੋਟ ਕਰੋ: ਇਹ ਖੱਬੇ ਅਤੇ ਸੱਜੇ ਹੱਥਾਂ ਵਾਲੇ ਮਾਊਸਾਂ 'ਤੇ ਸਹੀ ਤਰ੍ਹਾਂ ਕੰਮ ਕਰੇਗਾ।"
+		"message": "ਮਾਊਸ ਦੇ ਸੱਜੇ ਕਲਿੱਕਾਂ ਨਾਲ ਪੇਸਟ ਹੁੰਦਾ ਹੈ।\n\nਇਹ ਵਿਕਲਪ \"mouse-paste-button\" ਸੈਟਿੰਗਾਂ ਤੋਂ ਅਲੱਗ ਹੈ।\n\nਨੋਟ ਕਰੋ: ਤੁਹਾਡੇ ਲਈ ਪ੍ਰਾਇਮਰੀ ਅਤੇ ਸੈਕੰਡਰੀ ਬਟਨਾਂ ਨੂੰ ਖੱਬੇ ਅਤੇ ਸੱਜੇ ਹੱਥਾਂ ਵਾਲੇ ਮਾਊਸਾਂ ਨਾਲ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।"
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "ਜੇ ਸਹੀ ਹੈ, ਤਾਂ Page Up/Page Down ਟਰਮੀਨਲ ਸਕ੍ਰੋਲਬਾਰ ਨੂੰ ਕੰਟਰੋਲ ਕਰਦਾ ਹੈ ਅਤੇ Shift+Page Up/Shift+Page Down ਨੂੰ ਰਿਮੋਟ ਹੋਸਟ ਨੂੰ ਭੇਜ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ। ਜੇ ਗਲਤ ਹੈ, ਫਿਰ Page Up/Page Down ਰਿਮੋਟ ਹੋਸਟ ਨੂੰ ਭੇਜ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ ਅਤੇ Shift+Page Up/Shift+Page Down ਨਾਲ ਸਕ੍ਰੋਲ ਹੁੰਦਾ ਹੈ।"
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "Alt+1..9 ਨੂੰ ਬ੍ਰਾਊਜ਼ਰ ਵੱਲ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ ਜਾਂ ਨਹੀਂ।\n\nhterm ਨੂੰ ਬ੍ਰਾਊਜ਼ਰ ਟੈਬ ਵਿੱਚ ਚਲਾਉਣ 'ਤੇ ਇਹ ਕੰਮ ਆਉਂਦਾ ਹੈ, ਤਾਂ ਕਿ ਤੁਸੀਂ Chrome ਦੇ \"ਟੈਬ 'ਤੇ ਬਦਲੋ\" ਕੀ-ਬੋਰਡ ਸ਼ਾਰਟਕੱਟਾਂ ਨੂੰ ਨਾ ਗਵਾਓ। ਟੈਬ ਵਿੱਚ ਨਾ ਚੱਲਣ 'ਤੇ, ਬਿਹਤਰ ਹੈ ਕਿ ਇਹ ਕੁੰਜੀਆਂ ਹੋਸਟ ਨੂੰ ਭੇਜ ਦਿੱਤੀਆਂ ਜਾਣ ਤਾਂ ਕਿ ਉਹਨਾਂ ਨੂੰ vim ਜਾਂ emacs ਵਿੱਚ ਵਰਤਿਆ ਜਾ ਸਕੇ।\n\nਜੇ ਸਹੀ ਹੈ, ਤਾਂ Alt+1..9 ਨੂੰ ਬ੍ਰਾਊਜ਼ਰ ਰਾਹੀਂ ਵਰਤਿਆ ਜਾਵੇਗਾ। ਜੇ ਗਲਤ ਹੈ, ਤਾਂ Alt+1..9 ਨੂੰ ਹੋਸਟ ਨੂੰ ਭੇਜ ਦਿੱਤਾ ਜਾਵੇਗਾ। ਖਾਲੀ ਹੋਣ 'ਤੇ, ਬ੍ਰਾਊਜ਼ਰ ਪਲੇਟਫਾਰਮ ਅਤੇ ਵਿੰਡੋ ਕਿਸਮ ਦੇ ਆਧਾਰ 'ਤੇ ਸਵੈ ਪਤਾ ਲਗਾਇਆ ਜਾਂਦਾ ਹੈ।"
+		"message": "Alt+1..9 ਨੂੰ ਬ੍ਰਾਊਜ਼ਰ ਵੱਲ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ ਜਾਂ ਨਹੀਂ।\n\nhterm ਨੂੰ ਬ੍ਰਾਊਜ਼ਰ ਟੈਬ ਵਿੱਚ ਚਲਾਉਣ 'ਤੇ ਇਹ ਕੰਮ ਆਉਂਦਾ ਹੈ, ਤਾਂ ਕਿ ਤੁਸੀਂ Chrome ਦੇ \"ਟੈਬ/ਐਪ 'ਤੇ ਬਦਲੋ\" ਕੀ-ਬੋਰਡ ਸ਼ਾਰਟਕੱਟਾਂ ਨੂੰ ਨਾ ਗਵਾਓ। ਟੈਬ ਵਿੱਚ ਨਾ ਚੱਲਣ 'ਤੇ, ਬਿਹਤਰ ਹੈ ਕਿ ਇਹ ਕੁੰਜੀਆਂ ਹੋਸਟ ਨੂੰ ਭੇਜ ਦਿੱਤੀਆਂ ਜਾਣ ਤਾਂ ਕਿ ਉਹਨਾਂ ਨੂੰ vim ਜਾਂ emacs ਵਿੱਚ ਵਰਤਿਆ ਜਾ ਸਕੇ।\n\nਜੇ ਸਹੀ ਹੈ, ਤਾਂ Alt+1..9 ਨੂੰ ਬ੍ਰਾਊਜ਼ਰ ਰਾਹੀਂ ਵਰਤਿਆ ਜਾਵੇਗਾ। ਜੇ ਗਲਤ ਹੈ, ਤਾਂ Alt+1..9 ਨੂੰ ਹੋਸਟ ਨੂੰ ਭੇਜ ਦਿੱਤਾ ਜਾਵੇਗਾ। ਖਾਲੀ ਹੋਣ 'ਤੇ, ਬ੍ਰਾਊਜ਼ਰ ਪਲੇਟਫਾਰਮ ਅਤੇ ਵਿੰਡੋ ਕਿਸਮ ਦੇ ਆਧਾਰ 'ਤੇ ਸਵੈ ਪਤਾ ਲਗਾਇਆ ਜਾਂਦਾ ਹੈ।"
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "Ctrl+N ਨੂੰ ਬ੍ਰਾਊਜ਼ਰ ਵੱਲ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ ਜਾਂ ਨਹੀਂ।\n\nਜੇ ਸਹੀ ਹੈ, ਤਾਂ ਬ੍ਰਾਊਜ਼ਰ ਵੱਲੋਂ Ctrl+N ਨੂੰ \"ਨਵੀਂ ਵਿੰਡੋ\" ਕੀ-ਬੋਰਡ ਸ਼ਾਰਟਕੱਟ ਵਜੋਂ ਵਰਤਿਆ ਜਾਵੇਗਾ। ਜੇ ਗਲਤ ਹੈ, ਤਾਂ Ctrl+N ਹੋਸਟ ਨੂੰ ਭੇਜ ਦਿੱਤਾ ਜਾਵੇਗਾ।"
@@ -521,8 +566,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "ਜੇ ਸਹੀ ਹੈ, ਤਾਂ ਘਸੀਟ ਕੇ ਛੱਡੀ ਗਈ ਲਿਖਤ ਨੂੰ ਟਰਮੀਨਲ ਵਿੱਚ ਪੇਸਟ ਕਰ ਦਿੱਤਾ ਜਾਵੇਗਾ।\nਜੇ ਗਲਤ ਹੈ, ਤਾਂ ਛੱਡੀ ਗਈ ਲਿਖਤ ਨੂੰ ਅਣਡਿੱਠ ਕੀਤਾ ਜਾਵੇਗਾ।"
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "ਹੋਸਟ ਵੱਲੋਂ ਪ੍ਰਾਪਤ ਕੀਤੇ ਡਾਟੇ ਲਈ ਸੰਭਾਵਿਤ ਇਨਕੋਡਿੰਗ ਸੈੱਟ ਕਰੋ।\nਜੇ ਇਨਕੋਡਿੰਗਾਂ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀਆਂ, ਤਾਂ ਦਿਖਣ ਵਾਲੇ ਬੱਗਾਂ ਦਾ ਨਿਰੀਖਣ ਕੀਤੇ ਜਾਣ ਦੀ ਸੰਭਾਵਨਾ ਹੁੰਦੀ ਹੈ।\n\nਵੈਧ ਮੁੱਲ 'utf-8' ਅਤੇ 'raw' ਹੁੰਦੇ ਹਨ।"
+	"hterm_pref_screen_border_color": {
+		"message": "ਟਰਮੀਨਲ ਸਕ੍ਰੀਨ ਦੇ ਚਾਰੇ ਪਾਸੇ ਬਾਰਡਰ ਦਾ ਰੰਗ।\n\nਇਹ ਸਕ੍ਰੀਨ ਦੇ ਕਿਨਾਰਿਆਂ 'ਤੇ ਦਿਖਣਯੋਗ ਲਾਈਨ ਬਣਾਉਣ ਲਈ ਟਰਮੀਨਲ ਸਕ੍ਰੀਨ ਦੇ ਚਾਰੇ ਪਾਸੇ ਬਾਰਡਰ ਦੇ ਰੰਗ ਨੂੰ ਕੰਟਰੋਲ ਕਰਦਾ ਹੈ।"
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "ਟਰਮੀਨਲ ਸਕ੍ਰੀਨ ਦੇ ਚਾਰੇ ਪਾਸੇ ਪਿਕਸਲਾਂ ਵਿੱਚ ਬਾਰਡਰ ਦਾ ਆਕਾਰ।\n\nਇਹ ਸਕ੍ਰੀਨ ਦੇ ਕਿਨਾਰਿਆਂ 'ਤੇ ਇੱਕ ਦਿਖਣਯੋਗ ਲਾਈਨ ਬਣਾਉਣ ਲਈ ਟਰਮੀਨਲ ਸਕ੍ਰੀਨ ਦੇ ਚਾਰੇ ਪਾਸੇ ਬਾਰਡਰ ਦੇ ਆਕਾਰ ਨੂੰ ਕੰਟਰੋਲ ਕਰਦਾ ਹੈ।"
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "ਟਰਮੀਨਲ ਸਕ੍ਰੀਨ ਦੇ ਚਾਰੇ ਪਾਸੇ ਬਾਰਡਰ 'ਤੇ ਪਿਕਸਲਾਂ ਵਿੱਚ ਪੈਡਿੰਗ ਆਕਾਰ।\n\nਇਹ ਟਰਮੀਨਲ ਸਕ੍ਰੀਨ ਦੇ ਚਾਰੇ ਪਾਸੇ ਬਾਰਡਰ ਦੇ ਆਕਾਰ ਨੂੰ ਕੰਟਰੋਲ ਕਰਦਾ ਹੈ ਤਾਂ ਕਿ ਵਰਤੋਂਕਾਰ ਸਕ੍ਰੀਨ ਦੇ ਕਿਨਾਰਿਆਂ 'ਤੇ ਦਿਖਣਯੋਗ ਪੈਡਿੰਗ ਸ਼ਾਮਲ ਕਰ ਸਕੇ।"
@@ -629,9 +677,6 @@
 	"loading_label": {
 		"message": "ਲੋਡ ਕੀਤੀਆਂ ਜਾ ਰਹੀਆਂ ਹਨ…"
 	},
-	"migrate_to_ext": {
-		"message": "ਨੋਟਿਸ: ਕਿਰਪਾ ਕਰਕੇ ਨਵੇਂ Secure Shell ਐਕਸਟੈਂਸ਼ਨ ਵਿੱਚ ਮਾਈਗ੍ਰੇਟ ਕਰੋ ($1)।\nChrome ਐਪਾਂ ਨੂੰ ਨਾਪਸੰਦ ਕੀਤਾ ਜਾਂਦਾ ਹੈ, ਇਸ ਲਈ ਇਹ ਵਰਜਨ ਅੱਪਡੇਟ ਪ੍ਰਾਪਤ ਕਰਨੇ ਬੰਦ ਕਰ ਦੇਵੇਗਾ।\nਕਿਰਪਾ ਕਰਕੇ ਹੋਰ ਵੇਰਵਿਆਂ ਲਈ ($2) ਮਾਈਗ੍ਰੇਸ਼ਨ ਗਾਈਡ ਦੇਖੋ।"
-	},
 	"missing_param": {
 		"message": "ਪੈਰਾਮੀਟਰ ਗੁੰਮ ਹੈ: $1"
 	},
@@ -648,7 +693,7 @@
 		"message": "ਟਰਮੀਨਲ ਵਿੱਚ ਕੋਈ ਫ਼ਾਈਲ ਲਿਜਾਓ"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "ਕਾਰਜੀ ਡਾਇਰੈਕਟਰੀ ਨੂੰ ਬਦਲੋ"
+		"message": "ਰਿਮੋਟ ਕਾਰਜ ਡਾਇਰੈਕਟਰੀ ਨੂੰ ਬਦਲੋ"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "ਪਾਥਾਂ ਦੇ ਗਰੁੱਪ ਬਦਲੋ"
@@ -660,7 +705,7 @@
 		"message": "ਪਾਥਾਂ ਦਾ ਮਾਲਕ ਬਦਲੋ"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "ਮੌਜੂਦਾ ਟਰਮੀਨਲ ਸਕ੍ਰੀਨ ਕਲੀਅਰ ਕਰੋ।"
+		"message": "ਮੌਜੂਦਾ ਟਰਮੀਨਲ ਸਕ੍ਰੀਨ ਕਲੀਅਰ ਕਰੋ"
 	},
 	"nasftp_cmd_clip_help": {
 		"message": "ਕਲਿੱਪਬੋਰਡ 'ਤੇ ਕੋਈ ਫ਼ਾਈਲ ਕਾਪੀ ਕਰੋ (ਪੂਰਵ-ਨਿਰਧਾਰਤ: ਸ਼ੁਰੂਆਤ ਵਿੱਚ 10MiB)"
@@ -675,7 +720,7 @@
 		"message": "ਕਾਪੀ ਕਰੋ"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "ਸਰੋਤ ਨੂੰ ਮੰਜ਼ਿਲ 'ਤੇ ਕਾਪੀ ਕਰੋ"
+		"message": "ਰਿਮੋਟ ਪਾਥ ਨੂੰ ਕਿਸੇ ਵੱਖਰੇ ਰਿਮੋਟ ਪਾਥ 'ਤੇ ਕਾਪੀ ਕਰੋ"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "ਫ਼ਾਈਲਾਂ ਮਿਟਾਓ"
@@ -696,22 +741,52 @@
 		"message": "ਫ਼ਾਈਲ ਡਾਊਨਲੋਡ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ: $1 $2 ਵਜੋਂ"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "ਫ਼ਾਈਲਾਂ ਡਾਊਨਲੋਡ ਕਰੋ"
+		"message": "ਇੱਕ ਫ਼ਾਈਲ ਡਾਊਨਲੋਡ ਕਰੋ"
 	},
 	"nasftp_cmd_help_help": {
 		"message": "ਇਹ ਮਦਦ ਸਕ੍ਰੀਨ"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "ਸਥਾਨਕ ਕਾਰਜ ਡਾਇਰੈਕਟਰੀ ਨੂੰ ਬਦਲੋ"
+	},
 	"nasftp_cmd_list_help": {
 		"message": "ਡਾਇਰੈਕਟਰੀ ਵੇਰਵਿਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "ਸਥਾਨਕ ਡਾਇਰੈਕਟਰੀ ਦੇ ਵੇਰਵਿਆਂ ਨੂੰ ਸੂਚੀਬੱਧ ਕਰੋ"
+	},
 	"nasftp_cmd_ln_help": {
 		"message": "ਪਾਥ 'ਤੇ ਟੀਚੇ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰਨ ਵਾਲਾ ਲਿੰਕ ਬਣਾਓ"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "ਮੌਜੂਦਾ ਸਥਾਨਕ ਕਾਰਜ ਡਾਇਰੈਕਟਰੀ ਦਿਖਾਓ"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "ਸਥਾਨਕ ਕਾਰਜ ਡਾਇਰੈਕਟਰੀ: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "ਇੱਕ ਤੋਂ ਵੱਧ ਫ਼ਾਈਲਾਂ ਨੂੰ ਡਾਊਨਲੋਡ ਕਰੋ"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "ਡਾਇਰੈਕਟਰੀਆਂ ਬਣਾਓ"
 	},
 	"nasftp_cmd_move_help": {
 		"message": "ਕਿਸੇ ਫ਼ਾਈਲ ਦਾ ਨਾਮ ਬਦਲੋ"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "ਇੱਕ ਤੋਂ ਵੱਧ ਫ਼ਾਈਲਾਂ ਨੂੰ ਅੱਪਲੋਡ ਕਰੋ"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "ਇੱਕ ਤੋਂ ਵੱਧ ਫ਼ਾਈਲਾਂ ਨੂੰ ਡਾਊਨਲੋਡ ਕਰਨਾ ਮੁੜ-ਚਾਲੂ ਕਰੋ"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "ਇੱਕ ਤੋਂ ਵੱਧ ਫ਼ਾਈਲਾਂ ਨੂੰ ਅੱਪਲੋਡ ਕਰਨਾ ਮੁੜ-ਚਾਲੂ ਕਰੋ"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "ਤਰਜੀਹਾਂ"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "ਤਰਜੀਹ ਨੂੰ ਸੈੱਟ ਜਾਂ ਅਣਸੈੱਟ ਕਰੋ"
 	},
 	"nasftp_cmd_prompt": {
 		"message": "ਉਤਪ੍ਰੇਰਕ"
@@ -726,7 +801,7 @@
 		"message": "ਫ਼ਾਈਲ ਅੱਪਲੋਡ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ: $1 $2 ਵਜੋਂ ($3)"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "ਮੌਜੂਦਾ ਕਾਰਜ ਡਾਇਰੈਕਟਰੀ ਦਿਖਾਓ"
+		"message": "ਮੌਜੂਦਾ ਰਿਮੋਟ ਕਾਰਜ ਡਾਇਰੈਕਟਰੀ ਦਿਖਾਓ"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "ਰਿਮੋਟ ਕਾਰਜਕਾਰੀ ਡਾਇਰੈਕਟਰੀ: $1"
@@ -736,6 +811,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "ਪਾਥਾਂ ਨੂੰ ਕੈਨੋਨੀਕਲ ਕਰੋ"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "ਇੱਕ ਫ਼ਾਈਲ ਨੂੰ ਡਾਊਨਲੋਡ ਕਰਨਾ ਮੁੜ-ਚਾਲੂ ਕਰੋ"
 	},
 	"nasftp_cmd_reput_help": {
 		"message": "ਫ਼ਾਈਲਾਂ ਅੱਪਲੋਡ ਕਰਨਾ ਮੁੜ-ਚਾਲੂ ਕਰੋ"
@@ -761,6 +839,12 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "ਪਾਥ 'ਤੇ ਟੀਚੇ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰਨ ਵਾਲਾ ਚਿੰਨ੍ਹ ਲਿੰਕ ਬਣਾਓ"
 	},
+	"nasftp_cmd_touch": {
+		"message": "ਸਪਰਸ਼ ਕਰੋ"
+	},
+	"nasftp_cmd_touch_help": {
+		"message": "ਫ਼ਾਈਲਾਂ ਤੱਕ ਪਹੁੰਚ ਅਤੇ ਇਨ੍ਹਾਂ ਨੂੰ ਸੋਧਣ ਦੇ ਸਮਿਆਂ ਨੂੰ ਅੱਪਡੇਟ ਕਰੋ"
+	},
 	"nasftp_cmd_truncate_help": {
 		"message": "ਪਾਥਾਂ ਨੂੰ 0 ਬਾਈਟਾਂ 'ਤੇ ਕੱਟੋ"
 	},
@@ -771,7 +855,7 @@
 		"message": "ਮੌਜੂਦਾ ਪ੍ਰੋਟੋਕੋਲ ਵਰਜਨ ਦਿਖਾਓ"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "SFTP ਪ੍ਰੋਟੋਕੋਲ ਵਰਜਨ ਜਾਣਕਾਰੀ:\n  ਸਥਾਨਕ: $1\n  ਸਰਵਰ: $1"
+		"message": "SFTP ਪ੍ਰੋਟੋਕੋਲ ਵਰਜਨ ਜਾਣਕਾਰੀ:\n  ਸਥਾਨਕ: $1\n  ਸਰਵਰ: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: ਫ਼ਾਈਲ ਦਾ ਅੰਤ"
@@ -792,7 +876,7 @@
 		"message": "ਗੜਬੜ: $1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: '$2' ਐਕਸਟੈਂਸ਼ਨ ਉਪਲਬਧ ਨਹੀਂ ਹੈ"
+		"message": "$1: ਇਸ ਸਰਵਰ ਨਾਲ ਲੋੜੀਂਦੀ '$2' ਐਕਸਟੈਂਸ਼ਨ ਉਪਲਬਧ ਨਹੀਂ ਹੈ"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2: ਨਿਯਮਿਤ ਫ਼ਾਈਲ ਨਹੀਂ ਹੈ"
@@ -806,6 +890,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: ਬਹੁਤ ਜ਼ਿਆਦਾ ਆਰਗੂਮੈਂਟ"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: ਅਗਿਆਤ ਆਰਗੂਮੈਂਟ '$2'"
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: ਅਗਿਆਤ ਆਦੇਸ਼"
 	},
@@ -817,6 +904,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "$1 ਬਾਈਟਾਂ $2 ਸਕਿੰਟਾਂ ਵਿੱਚ ਟ੍ਰਾਂਸਫ਼ਰ ਕੀਤੀਆਂ ਗਈਆਂ ($3/ਸਕਿੰਟ)"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "ਜੇ ਡਾਊਨਲੋਡ ਪ੍ਰਕਿਰਿਆ ਕੰਮ ਨਹੀਂ ਕਰ ਰਹੀ ਹੈ, ਤਾਂ ਇਸਨੂੰ ਚਲਾ ਕੇ ਦੇਖੋ: $1"
 	},
 	"nassh_options_error": {
 		"message": "ਅਗਿਆਤ ਵਿਕਲਪ: $1"
@@ -837,7 +927,7 @@
 		"message": "[ਪੇਸ਼ਾਵਰ ਨੁਕਤਾ] Ctrl-W ਨੂੰ ਤੁਹਾਡਾ ਟਰਮੀਨਲ ਬੰਦ ਕਰਨ ਤੋਂ ਰੋਕਣ ਲਈ 'ਵਿੰਡੋ ਵਜੋਂ ਖੋਲ੍ਹੋ' ਜਾਂ 'ਪੂਰੀ-ਸਕ੍ਰੀਨ' ਵਰਤੋ!\n[ਪੇਸ਼ਾਵਰ ਨੁਕਤਾ] ਵਧੇਰੇ ਜਾਣਕਾਰੀ ਲਈ $1 ਦੇਖੋ।"
 	},
 	"plugin_loading": {
-		"message": "NaCl ਪਲੱਗਇਨ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ..."
+		"message": "$1 ਪ੍ਰੋਗਰਾਮ ਲੋਡ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ..."
 	},
 	"plugin_loading_complete": {
 		"message": " ਹੋ ਗਿਆ।"
@@ -856,6 +946,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "URI ਹੈਂਡਲਰ"
+	},
+	"preferences_key_is_local": {
+		"message": "ਸਥਾਨਕ ਤਰਜੀਹਾਂ"
+	},
+	"preferences_key_is_synced": {
+		"message": "ਸਿੰਕ ਕੀਤੀਆਂ ਤਰਜੀਹਾਂ"
 	},
 	"preferences_reset": {
 		"message": "ਸਾਰੀਆਂ ਤਰਜੀਹਾਂ ਨੂੰ ਰੀਸੈੱਟ ਕੀਤਾ ਗਿਆ!"
@@ -882,10 +978,16 @@
 		"message": "ਪੜ੍ਹਨ ਲਈ ਆਕਾਰ (KiB)"
 	},
 	"reconnect_message": {
-		"message": "ਕੀ ਮੁੜ-ਕਨੈਕਟ (R) ਕਰਨਾ ਹੈ, ਹੋਰ ਕਨੈਕਸ਼ਨ ਚੁਣਨਾ (C) ਹੈ ਜਾਂ ਬਾਹਰ ਨਿਕਲਨਾ (X) ਹੈ?"
+		"message": "ਕੀ ਮੁੜ-ਕਨੈਕਟ ਕਰਨਾ ਹੈ (ਪੂਰਵ-ਨਿਰਧਾਰਿਤ) (R), ਹੋਰ ਕਨੈਕਸ਼ਨ ਚੁਣਨਾ ਹੈ (C) ਜਾਂ ਬਾਹਰ ਨਿਕਲਨਾ ਹੈ (X)?"
+	},
+	"relay_auth_error": {
+		"message": "ਰੀਲੇਅ ਸਰਵਰ ਨਾਲ ਪ੍ਰਮਾਣਿਤ ਕਰਨ ਵੇਲੇ ਗੜਬੜ ਹੋਈ : $1"
 	},
 	"relay_retry": {
 		"message": "ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ..."
+	},
+	"remove_label": {
+		"message": "ਹਟਾਓ"
 	},
 	"request_pin_prompt": {
 		"message": "'$2 ($3)' 'ਤੇ ਕੁੰਜੀ $1 ਅਣਲਾਕ ਕਰਨ ਲਈ ਪਿੰਨ ਦਾਖਲ ਕਰੋ ($4 ਕੋਸ਼ਿਸ਼ਾਂ ਬਾਕੀ):"
@@ -895,6 +997,9 @@
 	},
 	"save_label": {
 		"message": "ਰੱਖਿਅਤ ਕਰੋ"
+	},
+	"select_label": {
+		"message": "ਚੁਣੋ"
 	},
 	"send_feedback_label": {
 		"message": "ਵਿਚਾਰ ਭੇਜੋ"
@@ -908,14 +1013,89 @@
 	"ssh_argstr_label": {
 		"message": "SSH ਆਰਗੂਮੈਂਟ"
 	},
+	"ssh_cert_check_error": {
+		"message": " ਅਸਫਲ ਰਿਹਾ: $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "SSH ਪ੍ਰਮਾਣ-ਪੱਤਰ ਰਿਫ੍ਰੈਸ਼ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ..."
+	},
+	"ssh_cert_check_result": {
+		"message": " ਮਿਆਦ ਸਮਾਪਤੀ ਵਿੱਚ ~$1 ਘੰਟੇ ਬਾਕੀ ਹਨ"
+	},
+	"ssh_cert_check_start": {
+		"message": "SSH ਪ੍ਰਮਾਣ-ਪੱਤਰ ਦੀ ਮਿਆਦ ਸਮਾਪਤੀ ਦੀ ਜਾਂਚ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ..."
+	},
 	"stream_open_error": {
 		"message": "ਸਟ੍ਰੀਮ $1 ਨੂੰ ਖੋਲ੍ਹਣਾ ਅਸਫਲ ਰਿਹਾ: $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "ਟਰਮੀਨਲ ਕਲੀਅਰ"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "ਇਸ VM ਨੂੰ ਤੁਹਾਡੇ ਪ੍ਰਸ਼ਾਸਕ ਵੱਲੋਂ ਬੰਦ ਕੀਤਾ ਗਿਆ ਹੈ"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "ਆਈਟਮ ਨੂੰ ਮਿਟਾਉਣ ਲਈ delete ਕੁੰਜੀ ਦਬਾਓ।"
+	},
 	"terminal_font_unavailable": {
 		"message": "\"$1\" ਉਪਲਬਧ ਨਹੀਂ ਹੈ"
+	},
+	"terminal_home_add_ssh": {
+		"message": "SSH ਸ਼ਾਮਲ ਕਰੋ"
+	},
+	"terminal_home_developer_settings": {
+		"message": "ਵਿਕਾਸਕਾਰ ਸੈਟਿੰਗਾਂ"
+	},
+	"terminal_home_edit_linux": {
+		"message": "Linux ਦਾ ਸੰਪਾਦਨ ਕਰੋ"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "SSH ਦਾ ਸੰਪਾਦਨ ਕਰੋ"
+	},
+	"terminal_home_import_identity": {
+		"message": "ਆਯਾਤ ਕਰੋ"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "Linux ਦਾ ਪ੍ਰਬੰਧਨ ਕਰਨ ਲਈ ਵਿਕਾਸਕਾਰ ਵਿਕਲਪਾਂ 'ਤੇ ਜਾਓ"
+	},
+	"terminal_home_manage": {
+		"message": "ਪ੍ਰਬੰਧਨ ਕਰੋ"
+	},
+	"terminal_home_mount": {
+		"message": "Files ਵਿੱਚ ਲਿਜਾਓ"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "ਇਸ ਟੈਬ ਨੂੰ ਖੋਲ੍ਹ ਕੇ ਰੱਖੋ। ਇਸ ਟੈਬ ਨੂੰ ਬੰਦ ਕਰਨ ਨਾਲ Files ਤੋਂ ਮਾਊਂਟ ਕਨੈਕਸ਼ਨ ਹਟ ਜਾਵੇਗਾ।"
+	},
+	"terminal_home_new_linux": {
+		"message": "ਨਵਾਂ Linux ਕੰਟੇਨਰ"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "ਨਵਾਂ SSH ਕਨੈਕਸ਼ਨ"
+	},
+	"terminal_home_set_up": {
+		"message": "ਸੈੱਟਅੱਪ ਕਰੋ"
+	},
+	"terminal_home_ssh_command": {
+		"message": "ਆਦੇਸ਼"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "ਕਨੈਕਸ਼ਨ ਦਾ ਨਾਮ"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "ਤੁਹਾਡੇ ਪ੍ਰਸ਼ਾਸਕ ਵੱਲੋਂ SSH ਨੂੰ ਬੰਦ ਕੀਤਾ ਗਿਆ ਹੈ"
+	},
+	"terminal_home_ssh_empty": {
+		"message": "ਰਿਮੋਟ ਡੀਵਾਈਸਾਂ ਦੇ ਕਨੈਕਸ਼ਨ ਇੱਥੇ ਦਿਖਾਈ ਦੇਣਗੇ"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "\"username@hostname\" ਨਾਲ ਮੰਜ਼ਿਲ ਨੂੰ ਨਿਰਧਾਰਿਤ ਕਰੋ"
+	},
+	"terminal_home_terminal_settings": {
+		"message": "ਟਰਮੀਨਲ ਸੈਟਿੰਗਾਂ"
+	},
+	"terminal_input_label": {
+		"message": "ਟਰਮੀਨਲ ਇਨਪੁੱਟ"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "ANSI ਰੰਗ"
@@ -938,6 +1118,12 @@
 	"terminal_name_pref_image": {
 		"message": "ਚਿੱਤਰ"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "ਲਾਈਨ ਦੀ ਉਚਾਈ"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "ਸਕ੍ਰੋਲਬੈਕ ਸੀਮਾ"
+	},
 	"terminal_name_pref_shape": {
 		"message": "ਆਕ੍ਰਿਤੀ"
 	},
@@ -953,11 +1139,17 @@
 	"terminal_pref_bell": {
 		"message": "ਸੁਣਨਯੋਗ ਟਰਮੀਨਲ ਘੰਟੀ।"
 	},
+	"terminal_pref_line_height": {
+		"message": "ਟਰਮੀਨਲ ਸਕ੍ਰੀਨ ਦੀ ਹਰੇਕ ਕਤਾਰ ਲਈ ਲਾਈਨ ਦੀ ਉਚਾਈ।"
+	},
 	"terminal_preview_label": {
 		"message": "ਪੂਰਵ-ਝਲਕ"
 	},
 	"terminal_profile_label": {
-		"message": "ਮੌਜੂਦਾ ਪ੍ਰੋਫਾਈਲ"
+		"message": "ਪ੍ਰੋਫਾਈਲ"
+	},
+	"terminal_profile_name_label": {
+		"message": "ਪ੍ਰੋਫਾਈਲ ਨਾਮ"
 	},
 	"terminal_reset_menu_label": {
 		"message": "ਟਰਮੀਨਲ ਰੀਸੈੱਟ"
@@ -965,8 +1157,11 @@
 	"terminal_settings_about_label": {
 		"message": "ਇਸ ਬਾਰੇ"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "ਚਿੱਤਰ ਬਹੁਤ ਵੱਡਾ ਹੈ"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "ਬੈਕਗ੍ਰਾਊਂਡ ਚਿੱਤਰ URL. 'http://' or 'https://' ਨਾਲ ਸ਼ੁਰੂ ਹੋਣ ਲਾਜ਼ਮੀ ਹੈ। ਕੋਈ ਚਿੱਤਰ ਨਾ ਹੋਣ 'ਤੇ ਇਸਨੂੰ ਖਾਲੀ ਛੱਡੋ।\n\nਉਦਾਹਰਨ ਦੇ ਤੌਰ 'ਤੇ:\n  https://goo.gl/anedTK"
+		"message": "ਆਪਣੇ ਕੰਪਿਊਟਰ ਤੋਂ ਕੋਈ ਬੈਕਗ੍ਰਾਊਂਡ ਚਿੱਤਰ ਫ਼ਾਈਲ ਚੁਣੋ।"
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "ਸਵੈਚਲਿਤ"
@@ -982,6 +1177,15 @@
 	},
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "ਅੰਡਰਲਾਈਨ"
+	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "ਨਵਾਂ ਪ੍ਰੋਫਾਈਲ ਬਣਾਓ"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "ਇਸ ਪ੍ਰੋਫਾਈਲ ਨੂੰ ਵਰਤ ਰਹੇ ਕਿਸੇ ਵੀ ਕਨੈਕਸ਼ਨ ਨੂੰ default ਪ੍ਰੋਫਾਈਲ ਵਿੱਚ ਬਦਲਿਆ ਜਾਵੇਗਾ"
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "ਕੀ $1 ਨੂੰ ਹਟਾਉਣਾ ਹੈ?"
 	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "ਕੀ ਤੁਸੀਂ ਪੱਕਾ ਥੀਮ ਨੂੰ ਇਸ ਦੇ ਪੂਰਵ-ਨਿਰਧਾਰਤਾਂ 'ਤੇ ਸੈੱਟ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?"
@@ -1088,8 +1292,20 @@
 	"terminal_title_settings": {
 		"message": "ਸੈਟਿੰਗਾਂ"
 	},
+	"terminal_title_terminal": {
+		"message": "ਟਰਮੀਨਲ"
+	},
 	"terminal_title_theme": {
 		"message": "ਥੀਮ"
+	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "Tmux ਕੰਟਰੋਲਰ ਵਿੱਚ ਕੋਈ ਗੜਬੜ ਆਈ:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "Tmux ਏਕੀਕਰਨ ਮੋਡ ਕਿਰਿਆਸ਼ੀਲ ਕੀਤਾ ਗਿਆ। tmux ਨੂੰ ਵੱਖ ਕਰਨ ਲਈ Ctrl-C ਦਬਾਓ, ਜਾਂ tmux ਆਦੇਸ਼ਾਂ ਨੂੰ ਇਨਪੁੱਟ ਕਰੋ"
+	},
+	"terminal_too_much_output_message": {
+		"message": "ਘੋਸ਼ਣਾ ਕਰਨ ਲਈ ਬਹੁਤ ਜ਼ਿਆਦਾ ਆਊਟਪੁੱਟ ਹਨ, ਇਸ ਲਈ ਪੜ੍ਹਨ ਲਈ ਕਤਾਰਾਂ 'ਤੇ ਹੱਥੀਂ ਨੈਵੀਗੇਟ ਕਰੋ।"
 	},
 	"terminal_try_again_with_internet": {
 		"message": "ਇੰਟਰਨੈੱਟ ਨਾਲ ਕਨੈਕਟ ਕਰ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
@@ -1101,40 +1317,40 @@
 		"message": "ਕਿਸੇ ਵਿੰਡੋ ਵਿੱਚ ਚਲਾਉਣ ਵੇਲੇ Ctrl-Shift-N ਹੋਰ ਸੈਸ਼ਨ ਖੋਲ੍ਹ ਸਕਦਾ ਹੈ।"
 	},
 	"tip_11": {
-		"message": "ਇੱਥੇ ਤੁਸੀਂ ਕੁੰਜੀਆਂ ਨੂੰ ਮੁੜ-ਨਿਰਧਾਰਤ/ਸ਼ਾਰਟਕੱਟ ਬਣਾ ਸਕਦੇ ਹੋ: https://goo.gl/LWRndr"
+		"message": "ਤੁਸੀਂ ਕੁੰਜੀਆਂ/ਸ਼ਾਰਟਕੱਟਾਂ ਨੂੰ ਮੁੜ-ਨਿਰਧਾਰਿਤ ਕਰ ਸਕਦੇ ਹੋ: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "ssh ਪ੍ਰਮਾਣੀਕਰਨ ਲਈ Yubikeys ਅਤੇ ਹੋਰ ਸਮਾਰਟ ਕਾਰਡ ਵਰਤੋ: https://goo.gl/Hu2o3v"
+		"message": "ssh ਪ੍ਰਮਾਣੀਕਰਨ ਲਈ Yubikeys ਅਤੇ ਹੋਰ ਸਮਾਰਟ ਕਾਰਡਾਂ ਦੀ ਵਰਤੋਂ ਕਰੋ: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "ਚਿੱਤਰ ਇਨਲਾਈਨ ਦਿਖਾਓ: https://goo.gl/MnSysj"
+		"message": "ਚਿੱਤਰਾਂ ਨੂੰ ਇਨਲਾਈਨ ਦਿਖਾਓ: https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "ਸੱਜਾ-ਕਲਿੱਕ ਕਰਨ ਦੌਰਾਨ Ctrl (macOS 'ਤੇ Cmd) ਨੂੰ ਦਬਾ ਕੇ ਰੱਖਣ ਨਾਲ ਸੰਦਰਭੀ ਮੀਨੂ ਸਾਹਮਣੇ ਆਉਂਦਾ ਹੈ।"
 	},
 	"tip_2": {
-		"message": "hterm-notify ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਹੋਏ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੂਚਨਾਵਾਂ ਦਿਖਾਓ: https://goo.gl/ZNxGdF"
+		"message": "hterm-notify ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਹੋਏ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੂਚਨਾਵਾਂ ਦਿਖਾਓ: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "'ssh <profile name>' ਟਾਈਪ ਕਰਕੇ ਓਮਨੀਬਾਕਸ ਤੋਂ ਕਨੈਕਟ ਕਰੋ: https://goo.gl/V7o8ki"
+		"message": "'ssh<Tab><profile name>' ਟਾਈਪ ਕਰ ਕੇ ਓਮਨੀਬਾਕਸ ਤੋਂ ਕਨੈਕਟ ਕਰੋ: https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
-		"message": "Chrome OS SFTP ਰਾਹੀਂ ਫ਼ਾਈਲ ਸਿਸਟਮਾਂ ਨੂੰ ਮਾਊਂਟ ਕਰ ਸਕਦਾ ਹੈ ਅਤੇ 'ਫ਼ਾਈਲਾਂ' ਐਪ ਰਾਹੀਂ ਬ੍ਰਾਊਜ਼ ਕਰ ਸਕਦਾ ਹੈ। 'ਕਨੈਕਟ ਕਰੋ' ਦੀ ਬਜਾਏ 'SFTP ਮਾਊਂਟ ਕਰੋ' ਵਰਤੋ।"
+		"message": "Chrome OS SFTP ਰਾਹੀਂ ਫ਼ਾਈਲ ਸਿਸਟਮਾਂ ਨੂੰ ਮਾਊਂਟ ਕਰ ਸਕਦਾ ਹੈ ਅਤੇ Files ਐਪ ਰਾਹੀਂ ਬ੍ਰਾਊਜ਼ ਕਰ ਸਕਦਾ ਹੈ। 'ਕਨੈਕਟ ਕਰੋ' ਦੀ ਬਜਾਏ 'SFTP ਮਾਊਂਟ ਕਰੋ' ਵਰਤੋ।"
 	},
 	"tip_5": {
-		"message": "ਵੈੱਬ ਪੰਨਿਆਂ ਵਿੱਚ ssh:// ਲਿੰਕ ਵਰਤ ਕੇ ਕਨੈਕਟ ਕਰੋ, ਜਾਂ ਕੋਈ ਬੁੱਕਮਾਰਕ ਰੱਖਿਅਤ ਕਰੋ: https://goo.gl/zS8EZD"
+		"message": "ਵੈੱਬ ਪੰਨਿਆਂ ਵਿੱਚ ssh:// ਲਿੰਕਾਂ ਦੀ ਵਰਤੋਂ ਕਰ ਕੇ ਕਨੈਕਟ ਕਰੋ, ਜਾਂ ਕੋਈ ਬੁੱਕਮਾਰਕ ਰੱਖਿਅਤ ਕਰੋ: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "ਮੂਲ 16 ਰੰਗਾਂ ਅਤੇ 256 ਰੰਗਾਂ ਅਤੇ ਪੂਰੇ 24-ਬਿਟ ਰੰਗਾਂ ਨੂੰ ਵਰਤ ਕੇ ਆਪਣੇ ਆਊਟਪੁੱਟ/ਉਤਪ੍ਰੇਰਕਾਂ ਨੂੰ ਰੰਗੋ: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "OSC-52: https://goo.gl/XSnyLo ਨੂੰ ਵਰਤਦੇ ਹੋਏ emacs/vim/etc... ਤੋਂ ਆਪਣੇ ਕਲਿੱਪਬੋਰਡ 'ਤੇ ਕਾਪੀ ਕਰੋ"
+		"message": "OSC-52 ਦੀ ਵਰਤੋਂ ਕਰ ਕੇ emacs/vim/etc... ਤੋਂ ਆਪਣੇ ਕਲਿੱਪਬੋਰਡ ਵਿੱਚ ਕਾਪੀ ਕਰੋ: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "chromium-hterm@chromium.org ਰਾਹੀਂ ਸਾਥੀ hterm/Secure Shell ਵਰਤੋਕਾਰਾਂ ਨਾਲ ਚੈਟ ਕਰੋ: https://goo.gl/RYHiK"
+		"message": "chromium-hterm@chromium.org ਰਾਹੀਂ ਸਾਥੀ hterm/Secure Shell ਵਰਤੋਕਾਰਾਂ ਨਾਲ ਚੈਟ ਕਰੋ: https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "ਕੋਈ ਬੱਗ ਮਿਲਿਆ? ਕਿਸੇ ਨਵੀਂ ਵਿਸ਼ੇਸ਼ਤਾ ਲਈ ਬੇਨਤੀ ਕਰਨੀ ਹੈ? ਸਾਨੂੰ ਇੱਥੇ ਦੱਸੋ: https://goo.gl/vb94JY"
+		"message": "ਕੀ ਕੋਈ ਬੱਗ ਮਿਲਿਆ?  ਕੀ ਨਵੀਂ ਵਿਸ਼ੇਸ਼ਤਾ ਦੀ ਬੇਨਤੀ ਕਰਨੀ ਹੈ?  ਸਾਨੂੰ ਇੱਥੇ ਦੱਸੋ: https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "ਕੋਈ ਅਣਕਿਆਸੀ ਗੜਬੜ ਹੋਈ, ਕਿਰਪਾ ਕਰਕੇ ਹੋਰ ਵੇਰਵਿਆਂ ਲਈ JavaScript ਕੰਸੋਲ ਵੇਖੋ।"

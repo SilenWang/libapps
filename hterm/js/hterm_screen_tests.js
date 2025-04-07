@@ -1,12 +1,12 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
 
 /**
  * @fileoverview Unit tests for the hterm.Screen class.
  */
+
+import {hterm} from '../index.js';
 
 describe('hterm_screen_tests.js', () => {
 
@@ -587,7 +587,7 @@ it('whitespace-fill', function() {
  * Test expanding strings when selecting.
  */
 it('expand-selection', function() {
-  const document = window.document;
+  const document = globalThis.document;
   const row = document.createElement('x-row');
   document.body.appendChild(row);
 

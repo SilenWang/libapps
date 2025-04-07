@@ -35,6 +35,9 @@
 	"command_startup_failed": {
 		"message": "$1 දියත් කිරීම අසාර්ථක විය: $2"
 	},
+	"confirm_button_label": {
+		"message": "තහවුරු කරන්න"
+	},
 	"connect_button_label": {
 		"message": "සම්බන්ධ කරන්න"
 	},
@@ -47,17 +50,11 @@
 	"connection_dialog_name": {
 		"message": "සබැඳුම් සංවාදය"
 	},
-	"console_crosh_options_notice": {
-		"message": "කැප වූ විකල්ප පිටුවත් ඇති බව ඔබ දන්නේද?\nතවදුරටත් 'term_' ඍජුව වෙනස් කිරීමට අවශ්‍ය නැත!\nඑය විවෘත කිරීමට $1 ඔබන්න, නැති නම් ක්ලික් කරන්න:\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "කැප වූ විකල්ප පිටුවත් ඇති බව ඔබ දන්නේද?\nතවදුරටත් 'term_' ඍජුව වෙනස් කිරීමට අවශ්‍ය නැත!\n$1"
-	},
 	"delete_button_label": {
 		"message": "මකන්න"
 	},
 	"disconnect_message": {
-		"message": "NaCl පේනු මෘදුකාංගය $1 තත්ත්ව කේතය සමඟ පිටත් විය."
+		"message": "වැඩසටහන $1 තත්ත්ව කේතය සමග පිටවිය."
 	},
 	"faq_menu_label": {
 		"message": "නි.අ.ප්‍ර."
@@ -101,6 +98,9 @@
 	"field_username_placeholder": {
 		"message": "පරිශීලක නම"
 	},
+	"file_label": {
+		"message": "ගොනුව"
+	},
 	"found_relay": {
 		"message": "පහත රිලේ සේවාදායකය හමු විය: $1"
 	},
@@ -119,11 +119,29 @@
 	"hterm_button_block": {
 		"message": "අවහිර කරන්න"
 	},
+	"hterm_button_close": {
+		"message": "වසන්න"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "සොයා ගැනීමේ තීරුව වසන්න"
+	},
+	"hterm_button_find": {
+		"message": "සොයන්න"
+	},
+	"hterm_button_next": {
+		"message": "ඊළඟ"
+	},
 	"hterm_button_page_down": {
 		"message": "පිටුව පහළට"
 	},
 	"hterm_button_page_up": {
 		"message": "පිටුව ඉහළට"
+	},
+	"hterm_button_previous": {
+		"message": "පෙර"
+	},
+	"hterm_find_result_count": {
+		"message": "ගැළපීම් $1"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "$1 මැකීම අසාර්ථකයි"
@@ -236,6 +254,12 @@
 	"hterm_name_pref_environment": {
 		"message": "පාරිසරික විචල්‍ය"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "ප්‍රතිඵල උද්දීපන වර්ණය සොයන්න"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "ප්‍රතිඵල සොයන්න තෝරා ගත් උද්දීපන වර්ණය"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "පාඨ අකුරු වර්ග පවුල"
 	},
@@ -260,6 +284,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "පෙරනිමි OS යතුරු පුවරු බැඳීම්/කෙටිමං භාවිත කරන්න"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "පේළි උස පිරවුම් තරම"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "මාධ්‍ය යතුරු Fයතුරු වේ"
 	},
@@ -276,7 +303,7 @@
 		"message": "පිටුව ඉහළට/පහළට යතුර අනුචලන හැසිරීම"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Alt+1..9 පටිති හැසිරීම මාරු කරන්න"
+		"message": "Alt+1..9 ටැබ/යෙදුම් හැසිරීම මාරු කරන්න"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Ctrl+N නව කවුළු හැසිරීම"
@@ -302,8 +329,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "ඇද දැමීමට ඇලවීමට ඉඩ දෙන්න"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "කේතනය ලබා ගන්න"
+	"hterm_name_pref_screen_border_color": {
+		"message": "තිර මායිම් වර්ණය"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "තිර මායිම් තරම"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "පිරවුමේ තරම"
@@ -347,6 +377,9 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "ස්වයංක්‍රීය තේරීම නැවැත්වීම (දකුණට)"
 	},
+	"hterm_notify_copy": {
+		"message": "පිටපත් කළා"
+	},
 	"hterm_options_button_label": {
 		"message": "විකල්ප"
 	},
@@ -360,7 +393,7 @@
 		"message": "දුරස්ථ ධාරකයට පර්යන්තය තුළ රූප සංදර්ශන කිරීමට ඉඩ දෙන්නේද යන්න.\n\nපෙරනිමියෙන්, තේරීමක් කරන තෙක් අපි ප්‍රේරණ යවමු."
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "සැකසුවේ නම්, Chrome OS Alt+Backspace->Delete ප්‍රතිසිතියම අස් කරයි, එවිට Alt+Backspace නිශ්චිතව Alt+Backspace වෙයි."
+		"message": "සැකසුවේ නම්, ChromeOS Alt+Backspace->Delete යළිඅනුරූපණය අස් කරයි, එවිට Alt+Backspace නිශ්චිතව Alt+Backspace වෙයි."
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "AltGr අනාවරණ ස්වයංගවේෂණයක් තෝරන්න.\n\n'නිෂ්ඵල': navigator.language ට අනුව ස්වයං-අනාවරණ කරන්න:\n      'en-us' => 'කිසික් නැත', else => 'right-alt'\n'කිසිවක් නැත': කිසියම් AltGr අනුකරණය අබල කරන්න.\n'ctrl-alt': Ctrl+Alt යනු AltGr බවට අනුමාන කරයි.\n'left-alt': වම් Alt යනු AltGr බවට අනුමාන කරයි.\n'right-alt': දකුණු Alt යනු AltGr බවට අනුමාන කරයි."
@@ -378,7 +411,7 @@
 		"message": "වෙනත් වර්ණ ලක්ෂණ නොමැති පාඨය සඳහා පසුබිම් වර්ණය."
 	},
 	"hterm_pref_background_image": {
-		"message": "පසුබිම් රූපයේ CSS අගය. රූපයක් නැති නම් එය හිස්ව තබන්න.\n\nඋදාහරණයක් වශයෙන්:\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "පසුබිම් රූපයේ CSS අගය. රූපයක් නැති නම් එය හිස්ව තබන්න.\n\nඋදාහරණයක් වශයෙන්:\n  url(https://hterm.org/x/example/bg-img)\n  linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "පසුබිම් රූප ස්ථානයේ CSS අගය.\n\nඋදාහරණයක් වශයෙන්:\n  10% 10%\n  මැද"
@@ -461,6 +494,12 @@
 	"hterm_pref_environment": {
 		"message": "වස්තුවක් ලෙස පරිසර විචල්‍යවල මුල් කට්ටලය."
 	},
+	"hterm_pref_find_result_color": {
+		"message": "ප්‍රතිඵල සොයන්න උද්දීපනය කිරීමට පසුබිම් වර්ණය."
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "තෝරා ගත් ප්‍රතිඵල සොයන්න උද්දීපනය කිරීමට පසුබිම් වර්ණය."
+	},
 	"hterm_pref_font_family": {
 		"message": "පර්යන්ත පාඨය සඳහා පෙරනිමි අකුරු වර්ග පවුල"
 	},
@@ -480,10 +519,13 @@
 		"message": "සත්‍ය නම්, Home/End යතුර පර්යන්ත අනුචලන තීරුව පාලන කරන අතර Shift+Home/Shift+End දුරස්ථ ධාරකයට යැවේ. අසත්‍ය නම්, එවිට Home/End දුරස්ථ ධාරකයට යැවෙන අතර Shift+Home/Shift+End අනුචලන කරයි."
 	},
 	"hterm_pref_keybindings": {
-		"message": "යතුරු ක්‍රියා වෙත යතුරු අනුක්‍රමයේ සිතියමක්. යතුරු අනුක්‍රමවලට යතුරු කේතයකට පසුව සංස්කාරක යතුරු බින්දුවක් හෝ වැඩි ගණනක් ඇතුළු වෙයි. යතුරු කේත දශාංශ හෝ ෂෂ්ඨ දශාංශ අංක, හෝ යතුරු හැඳුනුම්කාරයක් විය හැක. යතුරු ක්‍රියා ධාරකය වෙත යැවෙන තන්තුවක් හෝ ක්‍රියා හැඳුනුම්කාරකයක් ලෙස සඳහන් කළ හැක. ආකෘතියේ පූර්ණ විදහා දැක්වීමකට, https://goo.gl/LWRndr බලන්න.\n\nනියැදි යතුරු බැඳීම්:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'ආයුබෝවන් ලෝක වැසියනි'\"\n}"
+		"message": "යතුරු ක්‍රියා වෙත යතුරු අනුක්‍රමයේ සිතියමක්. යතුරු අනුක්‍රමවලට යතුරු කේතයකට පසුව විකරණකාරක යතුරු බින්දුවක් හෝ වැඩි ගණනක් ඇතුළු වෙයි. යතුරු කේත දශාංශ හෝ හෙක්සාඩෙසිමල් අංක, හෝ යතුරු හැඳුනුම්කාරයක් විය හැක. යතුරු ක්‍රියා ධාරකය වෙත යැවෙන තන්තුවක් හෝ ක්‍රියා හැඳුනුම්කාරකයක් ලෙස සඳහන් කළ හැක. ආකෘතිය පිළිබඳ සම්පූර්ණ පැහැදිලි කිරීමක් සඳහා, https://hterm.org/x/docs/keyboard-bindings බලන්න.\n\nනියැදි යතුරු බැඳීම්:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'ආයුබෝවන් ලෝක වැසියනි'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "hterm හි භාවිතය සැම විටම ග්‍රහණ කිරීම වෙනුවට පොදු OS යතුරු පුවරු බැඳීම්වලට ගරු කළ යුතුද යන්න."
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "පෙළ අතුරුමුහුණත් තිරයේ එක් එක් පේළිය අතර පිරවුම් තරම පික්සලවලින්."
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "සත්‍ය නම්, මාධ්‍ය යතුරු ඒවායේ Fයතුරු සමකවලට පරිවර්තන කරන්න. අසත්‍ය නම්, බ්‍රවුසරයට යතුරු පරිහරණ කිරීමට ඉඩ දෙන්න."
@@ -491,14 +533,17 @@
 	"hterm_pref_meta_sends_escape": {
 		"message": "Meta යතුර ඔබා ගෙන සිටින අතරතුර යතුරක් ඔබන විට ESC උපසර්ගයක් යවන්න.\n\nඋදාහරණයක් වශයෙන්, සබල කළ විට, Meta+K එබීම ^[k ඔබ Escape සහ පසුව k එබූ ලෙස යවයි. අබල කළ විට, k පවණක් යැවේ."
 	},
+	"hterm_pref_mouse_paste_button": {
+		"message": "ඇලවීම සඳහා භාවිතා කරන මූසික බොත්තම.\n\nස්වයං-අනාවරණය සඳහා, අපි X11 නොවන වේදිකා (ChromeOS ඇතුළුව) සඳහා මැද මූසික බොත්තම භාවිතා කරමු. X11 මත, අපි දකුණු මූසික බොත්තම භාවිතා කරමු (කවුළු කළමනාකරු මැද මූසික බොත්තම හරහා ඇලවීම හසුරුවීම සිදු කළ යුතු බැවින්).\n\n0 == වම් (ප්‍රාථමික) බොත්තම.\n1 == මැද (අතිරේක) බොත්තම.\n2 == දකුණු (ද්විතීයික) බොත්තම.\n\nමෙම විකල්පය දකුණු ක්ලික් කිරීමෙන් ඇලවීම සඳහා වන සැකසීමෙන් ස්වාධීන වෙයි.\n\nසටහන: වමත් සහ දකුණත් මූසික මගින් ඔබට ප්‍රාථමික සහ ද්විතියික බොත්තම් හසුරුවනු ලැබේ."
+	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "දකුණු මූසික බොත්තම් ක්ලික් කිරීම්වලදී අලවන්න.\n\nමෙම විකල්පය \"mouse-paste-button\" සැකසීමෙන් ස්වාධීන වෙයි.\n\nසටහන: මෙය වම් සහ දකුණු අත් මූසික නිවැරදිව පරිහරණ කරයි."
+		"message": "දකුණු මූසික බොත්තම් ක්ලික් කිරීම්වලදී අලවන්න.\n\nමෙම විකල්පය \"mouse-paste-button\" සැකසීමෙන් ස්වාධීන වෙයි.\n\nසටහන: වමත් සහ දකුණත් මූසික මගින් ඔබට ප්‍රාථමික සහ ද්විතියික බොත්තම් හසුරුවනු ලැබේ."
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "සත්‍ය නම්, පිටුව ඉහළට/පිටුව පහළට යතුර පර්යන්ත අනුචලන තීරුව පාලන කරන අතර Shift+පිටුව ඉහළට/Shift+පිටුව පහළට දුරස්ථ ධාරකයට යැවේ. අසත්‍ය නම්, එවිට පිටුව ඉහළට/පිටුව පහළට දුරස්ථ ධාරකයට යැවෙන අතර Shift+පිටුව ඉහළට/Shift+පිටුව පහළට අනුචලන කරයි."
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "Alt+1..9 බ්‍රවුසරයට යොමු කෙරෙන්නේද යනු.\n\nඔබට Chrome හි \"පටිත්තට මාරු කරන්න\" යතුරු පුවරු කෙටිමං අහිමි නොවීමට, hterm එක බ්‍රවුසර පටිත්තක් තුළ ධාවන කරන විට මෙය හස්ත වෙයි. පටිත්තක් තුළ ධාවන නොවන විට, මේවා vim හෝ emacs තුළ භාවිත කළ හැකි වීමට, මෙම යතුරු ධාරකය වෙත යැවීම වඩා හොඳ වෙයි.\n\nසත්‍ය නම්, Alt+1..9 බ්‍රවුසරයෙන් පරිහරණ කෙරේ. අසත්‍ය නම්, Alt+1..9 ධාරකයට යැවේ. නිෂ්ඵල නම්, බ්‍රවුසර වේදිකාවට සහ කවුළු වර්ගයට අනුව ස්වයං-අනාවරණ කරන්න."
+		"message": "Alt+1..9 බ්‍රවුසරයට යොමු කෙරෙන්නේද යනු.\n\nඔබට Chrome හි \"ටැබයට/යෙදුමට මාරු කරන්න\" යතුරු පුවරු කෙටි මං අහිමි නොවීමට, hterm එක බ්‍රවුසර ටැබයක් තුළ ධාවන කරන විට මෙය සුදුසු වෙයි. ටැබයක් තුළ ධාවන නොවන විට, මේවා vim හෝ emacs තුළ භාවිත කළ හැකි වීමට, මෙම යතුරු සංග්‍රාහකය වෙත යැවීම වඩා හොඳ වෙයි.\n\nසත්‍ය නම්, Alt+1..9 බ්‍රවුසරයෙන් හසුරුවනු ලැබේ. අසත්‍ය නම්, Alt+1..9 සංග්‍රාහකයට යවනු ඇත. ශුන්‍ය නම්, බ්‍රවුසර වේදිකාවට සහ කවුළු වර්ගයට අනුව ස්වයං-අනාවරණ කරන්න."
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "Ctrl+N බ්‍රවුසරයට යොමු කෙරෙන්නේද යනු.\n\nසත්‍ය නම්, Ctrl+N බ්‍රවුසරයෙන් \"නව කවුළු\" යතුරු පුවරු කෙටි මඟ ලෙස පරිහරණ කෙරේ. අසත්‍ය නම්, Ctrl+N ධාරකය වෙත යවනු ලැබේ."
@@ -524,8 +569,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "සත්‍ය නම්, ඇද දැමූ පාඨය පර්යන්තය තුළ ඇලවෙයි.\nඅසත්‍ය නම්, දැමූ පාඨය නොසලකා හරිනු ලැබේ."
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "ධාරකයෙන් ලැබෙන දත්ත සඳහා අපේක්ෂිත කේතනය සකසන්න.\nකේතනය නොගැළපෙන්නේ නම්, දෘශ්‍ය දෝෂ නිරීක්ෂණ වීමට ඉඩ ඇත.\n\nවලංගු අගයවල් 'utf-8' සහ 'raw' වේ."
+	"hterm_pref_screen_border_color": {
+		"message": "පර්යන්ත තිරය වටා ඇති මායිම සඳහා වන වර්ණය\n\nතිරයේ දාරවල දෘශ්‍යමාන රේඛාවක් සෑදීමට මෙය පර්යන්ත තිරය වටා ඇති මායිමයේ වර්ණය පාලන කරයි."
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "පර්යන්ත තිරය වටා මායිමයේ තරම පික්සල්වලින්.\n\nතිරයේ දාරවල දෘශ්‍යමාන රේඛාවක් සෑදීමට මෙය පර්යන්ත තිරය වටා ඇති මායිමයේ තරම පාලන කරයි."
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "පර්යන්ත තිරයේ මායිම වටා පිරවුමේ තරම පික්සල්වලින්.\n\nමෙය පර්යන්ත තිරය වටා ඇති මායිමයේ තරම පාලන කරයි, එබැවින් පරිශීලකයාට තිරයේ දාරවලට යම් දෘශ්‍යමාන පිරවුම් එක් කළ හැක."
@@ -632,9 +680,6 @@
 	"loading_label": {
 		"message": "පූරණ වේ..."
 	},
-	"migrate_to_ext": {
-		"message": "සටහන: නව සුරක්ෂිත ෂෙල් දිගුවට සංක්‍රමණ වන්න ($1).\nChrome යෙදුම් අත්හරින ලදි, එබැවින් මෙම අනුවාදයට යාවත්කාලීන ලැබීම නවතියි.\nවැඩි විස්තර සඳහා සංක්‍රමණ මාර්ගෝපදේශය ($2) බලන්න."
-	},
 	"missing_param": {
 		"message": "මඟ හැරුණු පරාමිතිය: $1"
 	},
@@ -654,7 +699,7 @@
 		"message": "ගොනුවක් පර්යන්තයට නික්ෂේප කරන්න"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "ක්‍රියාකාරී නාමාවලිය වෙනස් කරන්න"
+		"message": "දුරස්ථ වැඩ කිරීමේ නාමාවලිය වෙනස් කරන්න"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "මාර්ගවල කණ්ඩායම මාරු කරන්න"
@@ -672,7 +717,7 @@
 		"message": "හිස්"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "වත්මන් පර්යන්ත තිරය හිස් කරන්න."
+		"message": "වත්මන් පර්යන්ත තිරය හිස් කරන්න"
 	},
 	"nasftp_cmd_clip": {
 		"message": "පසුර"
@@ -693,7 +738,7 @@
 		"message": "පිටපත් කරන්න"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "මූලාශ්‍රය ගමනාන්තයට පිටපත් කරන්න"
+		"message": "දුරස්ථ පෙතක් වෙනත් දුරස්ථ පෙතකට පිටපත් කරන්න"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "ගොනු මකන්න"
@@ -717,7 +762,7 @@
 		"message": "ගොනුව බාගැනීම: $2 ලෙස $1"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "ගොනු බාගන්න"
+		"message": "එක් ගොනුවක් බාගන්න"
 	},
 	"nasftp_cmd_help": {
 		"message": "උදවු"
@@ -725,17 +770,32 @@
 	"nasftp_cmd_help_help": {
 		"message": "මෙම උදවු තිරය"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "ස්ථානික වැඩ කිරීමේ නාමාවලිය වෙනස් කරන්න"
+	},
 	"nasftp_cmd_list": {
 		"message": "ලැයිස්තුව"
 	},
 	"nasftp_cmd_list_help": {
 		"message": "නාමාවලි විස්තර ලැයිස්තුගත කරන්න"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "ස්ථානික නාමාවලි විස්තර ලැයිස්තුගත කරන්න"
+	},
 	"nasftp_cmd_ln": {
 		"message": "තුළ"
 	},
 	"nasftp_cmd_ln_help": {
 		"message": "ඉලක්කයට යොමු කරන මාර්ගයට සබැඳියක් සාදන්න"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "වත්මන් ස්ථානික වැඩ කිරීමේ නාමාවලිය පෙන්වන්න"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "ස්ථානික වැඩ කිරීමේ නාමාවලිය: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "ගොනු කිහිපයක් බාගන්න"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "නාමාවලි සාදන්න"
@@ -745,6 +805,21 @@
 	},
 	"nasftp_cmd_move_help": {
 		"message": "ගොනුවක් යළි නම් කරන්න"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "ගොනු කිහිපයක් උඩුගත කරන්න"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "ගොනු කිහිපයක් බාගැනීම නැවත පටන් ගන්න"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "ගොනු කිහිපයක් උඩුගත කිරීම නැවත පටන් ගන්න"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "මනාප"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "මනාපයක් සකසන්න හෝ නොසකසන්න"
 	},
 	"nasftp_cmd_prompt": {
 		"message": "ප්‍රේරකය"
@@ -762,7 +837,7 @@
 		"message": "ගොනුව උඩුගත කිරීම: $2 ලෙස $1 ($3)"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "වත්මන් වැඩ කිරීමේ නාමාවලිය පෙන්වන්න"
+		"message": "වත්මන් දුරස්ථ වැඩ කිරීමේ නාමාවලිය පෙන්වන්න"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "දුරස්ථ ක්‍රියා කිරීමේ නාමාවලිය: $1"
@@ -781,6 +856,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "සෞත්‍රික මාර්ග"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "එක් ගොනුවක් බාගැනීම නැවත පටන් ගන්න"
 	},
 	"nasftp_cmd_rename": {
 		"message": "ප්‍රතිනම"
@@ -824,6 +902,12 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "ඉලක්කයට යොමු කරන මාර්ගයට සංකේතාත්මක සබැඳියක් සාදන්න"
 	},
+	"nasftp_cmd_touch": {
+		"message": "ස්පර්ශය"
+	},
+	"nasftp_cmd_touch_help": {
+		"message": "ගොනුවල ප්‍රවේශ සහ වෙනස් කිරීමේ වේලාවන් යාවත්කාලීන කරන්න"
+	},
 	"nasftp_cmd_truncate": {
 		"message": "ලෝපනය"
 	},
@@ -840,7 +924,7 @@
 		"message": "වත්මන් ප්‍රොටොකෝල අනුවාදය පෙන්වන්න"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "SFTP ප්‍රොටොකෝල අනුවාද තොරතුරු:\n  ස්ථානික: $1\n  සේවාදායක: $1"
+		"message": "SFTP ප්‍රොටොකෝල අනුවාද තොරතුරු:\n  ස්ථානික: $1\n  සේවාදායක: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: ගොනුවේ අවසානය"
@@ -861,7 +945,7 @@
 		"message": "දෝෂය: $1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: '$2' දිගුව නොලැබේ"
+		"message": "$1: අවශ්‍ය '$2' දිගුව මෙම සේවාදායකය සමගින් ලබා ගත නොහැකිය"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2: ක්‍රමවත් ගොනුවක් නොවේ"
@@ -875,6 +959,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: විස්තාරක සංඛ්‍යාව ඉතා වැඩියි"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: නොදන්නා තර්කය '$2'"
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: නොදන්නා විධානය"
 	},
@@ -886,6 +973,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "තත්පර $2 ක් ($3/s) තුළ බයිට් $1 ක් මාරු කළා"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "බාගැනීම ක්‍රියා නොකරන්නේ නම්, ධාවනය කිරීමට උත්සාහ කරන්න: $1"
 	},
 	"nassh_options_error": {
 		"message": "නොදන්නා විකල්පය: $1"
@@ -906,7 +996,7 @@
 		"message": "[Pro Tip] Ctrl+W ඔබේ පර්යන්තය වැසීම වැළැක්වීමට 'කවුළුව ලෙස විවෘත කරන්න' හෝ 'පූර්ණ තිරය' භාවිත කරන්න!\n[Pro Tip] වැඩිදුර තොරතුරු සඳහා $1 බලන්න."
 	},
 	"plugin_loading": {
-		"message": "NaCl පේනු මෘදුකාංගය පූරණ කෙරේ..."
+		"message": "$1 වැඩසටහන පූරණය කරමින්..."
 	},
 	"plugin_loading_complete": {
 		"message": " කළා."
@@ -928,6 +1018,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "URI හසුරුවන්නන්"
+	},
+	"preferences_key_is_local": {
+		"message": "දේශීය මනාපය"
+	},
+	"preferences_key_is_synced": {
+		"message": "සමමුහුර්ත මනාපය"
 	},
 	"preferences_reset": {
 		"message": "සියලු මනාප නැවත සකසා ඇත!"
@@ -954,10 +1050,16 @@
 		"message": "කියවීම් තරම (KiB)"
 	},
 	"reconnect_message": {
-		"message": "නැවත සබඳින්නද(R), වෙනත් සබැඳුමක් තෝරන්නද(C), නැතහොත් ඉවත් වන්නද(x)?"
+		"message": "(R)යළි සබඳින්නද (පෙරනිමි), (C)වෙනත් සබැඳුමක් තෝරන්නද හෝ ඉ(x)වත් වන්නද?"
+	},
+	"relay_auth_error": {
+		"message": "රිලේ සේවාදායකය සමඟ සත්‍යාපනය කිරීමේ දෝෂයකි: $1"
 	},
 	"relay_retry": {
 		"message": "යළි උත්සාහ කෙරේ..."
+	},
+	"remove_label": {
+		"message": "ඉවත් කරන්න"
 	},
 	"request_pin_prompt": {
 		"message": "'$2 ($3)' මත $1 යතු අගුලු හැරීමට රහස් අංකය ඇතුළත් කරන්න (ප්‍රයත්න $4 ක් ඉතුරුයි):"
@@ -967,6 +1069,9 @@
 	},
 	"save_label": {
 		"message": "සුරකින්න"
+	},
+	"select_label": {
+		"message": "තෝරන්න"
 	},
 	"send_feedback_label": {
 		"message": "ප්‍රතිපෝෂණ යවන්න"
@@ -980,14 +1085,92 @@
 	"ssh_argstr_label": {
 		"message": "SSH විස්තාරක"
 	},
+	"ssh_cert_check_error": {
+		"message": " අසාර්ථකයි: $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "SSH සහතිකය නැවුම් කරමින්..."
+	},
+	"ssh_cert_check_result": {
+		"message": " කල් ඉකුත් වීම තෙක් පැය ~$1"
+	},
+	"ssh_cert_check_start": {
+		"message": "SSH සහතිකයෙහි නැවුම් බව පරීක්ෂා කරමින්..."
+	},
 	"stream_open_error": {
 		"message": "$1 ප්‍රවාහය විවෘත කිරීම අසාර්ථකයි: $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "පර්යන්ත හිස් කිරීම"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "මෙම VM ඔබේ පරිපාලක විසින් අබල කර ඇත"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "අයිතමය මැකීමට මකන්න යතුර ඔබන්න."
+	},
 	"terminal_font_unavailable": {
 		"message": "\"$1\" නොලැබේ"
+	},
+	"terminal_home_add_ssh": {
+		"message": "SSH එක් කරන්න"
+	},
+	"terminal_home_default_identity": {
+		"message": "[පෙරනිමි]"
+	},
+	"terminal_home_developer_settings": {
+		"message": "සංවර්ධක සැකසීම්"
+	},
+	"terminal_home_edit_linux": {
+		"message": "Linux සංස්කරණය කරන්න"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "SSH සංස්කරණය කරන්න"
+	},
+	"terminal_home_import_identity": {
+		"message": "ආයාත කරන්න"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "Linux කළමනාකරණය කිරීමට සංවර්ධක විකල්ප වෙත පිවිසෙන්න"
+	},
+	"terminal_home_manage": {
+		"message": "කළමනාකරණය කරන්න"
+	},
+	"terminal_home_mount": {
+		"message": "Files වෙත නංවන්න"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "මෙම පටිත්ත විවෘතව තබන්න. මෙම පටිත්ත වැසීමෙන් Files වෙතින් නැංවීමේ සම්බන්ධතාවය ඉවත් කරනු ඇත."
+	},
+	"terminal_home_new_linux": {
+		"message": "නව Linux"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "නව SSH සම්බන්ධතාව"
+	},
+	"terminal_home_set_up": {
+		"message": "පිහිටුවන්න"
+	},
+	"terminal_home_ssh_command": {
+		"message": "විධානය"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "සම්බන්ධතා නම"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "SSH ඔබගේ පරිපාලක විසින් අබල කර ඇත"
+	},
+	"terminal_home_ssh_empty": {
+		"message": "දුරස්ථ උපාංග වෙත සම්බන්ධතා මෙහි දිස් වනු ඇත"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "\"username@hostname\" සමගින් ගමනාන්තය සඳහන් කරන්න"
+	},
+	"terminal_home_terminal_settings": {
+		"message": "පර්යන්ත සැකසීම්"
+	},
+	"terminal_input_label": {
+		"message": "ටර්මිනල් ආදානය"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "ANSI වර්ණ"
@@ -1010,6 +1193,12 @@
 	"terminal_name_pref_image": {
 		"message": "රූපය"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "රේඛාවේ උස"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "ආපසු අනුචලන සීමාව"
+	},
 	"terminal_name_pref_shape": {
 		"message": "හැඩය"
 	},
@@ -1025,11 +1214,17 @@
 	"terminal_pref_bell": {
 		"message": "ශ්‍රව්‍ය පර්යන්ත සීනුව."
 	},
+	"terminal_pref_line_height": {
+		"message": "පර්යන්ත තිරයේ එක් එක් පේළිය සඳහා රේඛා උස."
+	},
 	"terminal_preview_label": {
 		"message": "පෙරදසුන"
 	},
 	"terminal_profile_label": {
-		"message": "වත්මන් පැතිකඩ"
+		"message": "පැතිකඩ"
+	},
+	"terminal_profile_name_label": {
+		"message": "පැතිකඩ නම"
 	},
 	"terminal_reset_menu_label": {
 		"message": "පර්යන්ත යළි සැකසීම"
@@ -1037,8 +1232,11 @@
 	"terminal_settings_about_label": {
 		"message": "පිළිබඳ"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "රූපය විශාල වැඩිය"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "පසුබිම් රූප URL. 'http://' හෝ 'https://' සමඟ ආරම්භ විය යුතුම ය. රූපයක් නැති නම් එය හිස්ව තබන්න.\n\nඋදාහරණයක් වශයෙන්:\n  https://goo.gl/anedTK"
+		"message": "ඔබේ පරිගණකයෙන් පසුබිම් රූප ගොනුවක් තෝරන්න."
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "ස්වයං"
@@ -1055,6 +1253,15 @@
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "යට ඉර"
 	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "නව පැතිකඩ තනන්න"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "මෙම පැතිකඩ භාවිතා කරන ඕනෑම සම්බන්ධතාවයක් පෙරනිමි පැතිකඩ වෙත වෙනස් කරනු ඇත"
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "$1 ඉවත් කරන්න ද?"
+	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "ඔබට තේමාව එහි පෙරනිමිවලට යළි සැකසීමට අවශ්‍ය බව ඔබට තහවුරුද?"
 	},
@@ -1069,6 +1276,12 @@
 	},
 	"terminal_theme_dark_label": {
 		"message": "අඳුරු"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "සන්ධ්‍යාව"
+	},
+	"terminal_theme_forest_label": {
+		"message": "වනාන්තරය"
 	},
 	"terminal_theme_haze_label": {
 		"message": "හීන් මීදුම"
@@ -1160,8 +1373,20 @@
 	"terminal_title_settings": {
 		"message": "සැකසීම්"
 	},
+	"terminal_title_terminal": {
+		"message": "පර්යන්තය"
+	},
 	"terminal_title_theme": {
 		"message": "තේමාව"
+	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "Tmux පාලකයට දෝෂයක් ඇති විය:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "Tmux ඒකාබද්ධ කිරීමේ ප්‍රකාරය සක්‍රිය කර ඇත. tmux විසන්ධි කිරීමට Ctrl-C ඔබන්න, නැතහොත් tmux විධාන ආදානය කරන්න"
+	},
+	"terminal_too_much_output_message": {
+		"message": "නිවේදනය කිරීමට ප්‍රතිදානය වැඩියි, කියවීමට පේළි හස්තීයව සංචාලනය කරන්න."
 	},
 	"terminal_try_again_with_internet": {
 		"message": "අන්තර්ජාලයට සබැඳි කර නැවත උත්සාහ කරන්න."
@@ -1173,40 +1398,40 @@
 		"message": "කවුළුවක් තුළ ධාවන වන විට, Ctrl+Shift+N හට තවත් සැසියක් විවෘත කළ හැක."
 	},
 	"tip_11": {
-		"message": "ඔබට යතුරු/කෙටිමං යළි බැඳිය හැක: https://goo.gl/LWRndr"
+		"message": "ඔබට යතුරු/කෙටිමං නැවත බැඳිය හැක: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "ssh සත්‍යාපනය සඳහා Yubikeys සහ අනෙකුත් ස්මාර්ට් කාඩ්පත් භාවිත කරන්න: https://goo.gl/Hu2o3v"
+		"message": "ssh සත්‍යාපනය සඳහා Yubikeys සහ වෙනත් ස්මාර්ට් කාඩ්පත් භාවිතා කරන්න: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "රූප පේළිගතව සංදර්ශන කරන්න: https://goo.gl/MnSysj"
+		"message": "පේළිගත රූප සංදර්ශනය කරන්න: https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "දකුණට ක්ලික් කරන අතරතුර Ctrl (macOS මත Cmd) ඔබා ගෙන සිටීම ප්‍රකරණ මෙනුව උඩට ගෙන එයි."
 	},
 	"tip_2": {
-		"message": "hterm-notify භාවිත කර බ්‍රවුසරය තුළ දැනුම්දීම් සංදර්ශන කරන්න: https://goo.gl/ZNxGdF"
+		"message": "hterm-දැනුම්දීම භාවිතා කරමින් බ්‍රව්සරය තුළ දැනුම්දීම් සංදර්ශනය කරන්න: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "'ssh <profile name>': https://goo.gl/V7o8ki ටයිප් කිරීමෙන් omnibox වෙතින් සම්බන්ධ කරන්න"
+		"message": "'ssh<Tab><profile name>': https://hterm.org/x/ssh/faq/omnibox ටයිප් කර omnibox වෙතින් සම්බන්ධ කරන්න"
 	},
 	"tip_4": {
-		"message": "Chrome OS හට SFTP හරහා ගොනු පද්ධති නැංවිමටත් Files යෙදුම හරහා බ්‍රවුස් කිරීමටත් හැකිය. 'සම්බන්ධ කරන්න' වෙනුවට 'SFTP නැංවුම' භාවිත කරන්න."
+		"message": "ChromeOS හට SFTP හරහා ගොනු පද්ධති නැංවිමටත් Files යෙදුම හරහා බ්‍රවුස් කිරීමටත් හැක. 'සම්බන්ධ කරන්න' වෙනුවට 'SFTP නැංවුම' භාවිතා කරන්න."
 	},
 	"tip_5": {
-		"message": "වෙබ් පිටු තුළ ssh:// සබැඳි භාවිත කර සම්බන්ධ කරන්න, නැති නම් පිටුසනක් සුරකින්න: https://goo.gl/zS8EZD"
+		"message": "වෙබ් පිටුවල ssh:// සබැඳි භාවිතා කරමින් සම්බන්ධ වන්න, නැතහොත් පිටු සලකුණක් සුරකින්න: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "මූලික වර්ණ 16 සහ වර්ණ 256 සහ පූර්ණ බිටු 24 ක වර්ණ භාවිත කර ඔබේ ප්‍රතිදානය/ප්‍රේරකය වර්ණ ගන්වන්න: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "OSC-52: https://goo.gl/XSnyLo භාවිත කර emacs/vim/etc... වෙතින් ඔබේ පසුරු පුවරුව පිටපත් කරන්න"
+		"message": "emacs/vim/etc... using OSC-52: https://hterm.org/x/faq/osc52 වෙතින් ඔබේ පසුරු පුවරුව වෙත පිටපත් කරන්න"
 	},
 	"tip_8": {
-		"message": "අනෙකුත් hterm/සුරක්ෂිත ෂෙල් පරිශීලකයින් සමඟ chromium-hterm@chromium.org හරහා පරීක්ෂා කර ගන්න: https://goo.gl/RYHiK"
+		"message": "අනෙකුත් hterm/සුරක්ෂිත ෂෙල් පරිශීලකයින් සමඟ chromium-hterm@chromium.org හරහා පරීක්ෂා කර ගන්න: https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "දෝෂයක් සොයා ගත්තේද?  නව විශේෂාංගයක් ඉල්ලන්නේද?  අපට දන්වන්න: https://goo.gl/vb94JY"
+		"message": "දෝෂයක් සොයා ගත්තේ ද?  නව විශේෂාංගයක් ඉල්ලන්නේ ද?  අපට දන්වන්න: https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "අනපේක්ෂිත දෝෂයක් සිදු විය, වැඩි විස්තර සඳහා ජාවාස්ක්‍රිප්ට් කොන්සෝලය පරීක්ෂා කරන්න."

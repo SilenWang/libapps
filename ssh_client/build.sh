@@ -1,23 +1,30 @@
 #!/bin/bash
-# Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+# Copyright 2012 The ChromiumOS Authors
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
 set -xe
 
 # Default version must come first.
-SSH_VERSIONS=( 8.4 8.3 )
+SSH_VERSIONS=( 8.8 8.6 )
 
 ncpus=$(getconf _NPROCESSORS_ONLN || echo 2)
 
 DEBUG=0
+OFFICIAL_RELEASE=0
+BUILD_NACL=1
 
 for i in $@; do
   case $i in
     "--debug")
       DEBUG=1
       ;;
-
+    "--official-release")
+      OFFICIAL_RELEASE=1
+      ;;
+    "--wasm-only")
+      BUILD_NACL=0
+      ;;
     *)
       echo "usage: $0 [--debug]"
       exit 1
@@ -29,14 +36,11 @@ cd "$(dirname "$0")"
 mkdir -p output
 
 # Build the toolchain packages.
-pkgs=(
+tc_pkgs=(
   # Build tools.
   gnuconfig
   mandoc
-
-  # NaCl toolchain.
-  naclsdk
-  glibc-compat
+  bazel-5
 
   # WASM toolchain.
   binaryen
@@ -44,8 +48,8 @@ pkgs=(
   wasi-sdk
   wasmtime
 )
-for pkg in "${pkgs[@]}"; do
-  ./third_party/${pkg}/build
+for tc_pkg in "${tc_pkgs[@]}"; do
+  ./third_party/${tc_pkg}/build
 done
 
 # The plugin packages.
@@ -55,34 +59,22 @@ pkgs=(
   ldns
   $(printf 'openssh-%s ' "${SSH_VERSIONS[@]}")
 )
-
-# Build the NaCl packages.
-for pkg in "${pkgs[@]}"; do
-  ./third_party/${pkg}/build --toolchain pnacl
-done
+wasm_pkgs=(
+  "${pkgs[@]}"
+  ncurses
+)
 
 ./wassh-libc-sup/build
 # Build the WASM packages.
-for pkg in "${pkgs[@]}"; do
+for pkg in "${wasm_pkgs[@]}"; do
   ./third_party/${pkg}/build --toolchain wasm
 done
 
-# Install the WASM programs.  We run them through the legalize process so we
-# split the i64 in the WASI syscall layers to two i32's.  This is a bit of a
-# hack, but it should be good enough for now.  We won't be able to run the
-# resulting files through wasmtime, but we still have the sources.
-# https://github.com/WebAssembly/proposals/issues/7
-# https://github.com/WebAssembly/WASI/issues/54
+# Install the WASM programs.
 #
 # We use -O2 as that seems to provide good enough shrinkage.  -O3/-O4 take
 # much longer but don't produce singificnatly larger/smaller files.  -Os/-Oz
 # also aren't that much smaller than -O2.  So use this pending more testing.
-#
-# Only use single core here due to known bug in 89 release:
-# https://github.com/WebAssembly/binaryen/issues/2273
-export BINARYEN_CORES=1
-PATH+=":${PWD}/output/bin"
-
 WASM_OPTS=()
 if [[ ${DEBUG} == 1 ]]; then
   WASM_OPTS+=( -O0 )
@@ -91,24 +83,72 @@ else
 fi
 
 pushd output >/dev/null
+cat <<EOF >Makefile.wasm-opt
+# Only use single core because versions <102 are known to segfault, and upstream
+# doesn't seem to have any idea if they actually fixed it, or if it just happens
+# to mostly work now.
+# https://github.com/WebAssembly/binaryen/issues/2273
+#
+# Also force single core because it significantly outperforms multicore runs due
+# to some extreme internal threading overhead.
+# https://github.com/WebAssembly/binaryen/issues/2740
+export BINARYEN_CORES = 1
+
+# Disable implicit rules we don't need.
+MAKEFLAGS += --no-builtin-rules
+.SUFFIXES:
+
+WASM_OPTS = ${WASM_OPTS[*]}
+
+WASM_OPT = ${PWD}/bin/wasm-opt
+
+all:
+EOF
 first="true"
 for version in "${SSH_VERSIONS[@]}"; do
-  dir="plugin/wasm"
   if [[ "${first}" == "true" ]]; then
     first=
+    dir="plugin/wasm"
   else
     dir+="-openssh-${version}"
   fi
   mkdir -p "${dir}"
 
   for prog in scp sftp ssh ssh-keygen; do
-    wasm-opt \
-      "${WASM_OPTS[@]}" --legalize-js-interface \
-      build/wasm/openssh-${version}*/work/openssh-*/${prog} \
-      -o "${dir}/${prog}.wasm"
+    (
+      echo "all: ${dir}/${prog}.wasm"
+      echo "${dir}/${prog}.wasm:" \
+        build/wasm/openssh-${version}*/work/openssh-*/${prog}
+      printf '\t$(WASM_OPT) ${WASM_OPTS} $< -o $@\n'
+    ) >>Makefile.wasm-opt
   done
 done
+make -f Makefile.wasm-opt -j${ncpus} -O
 popd >/dev/null
+
+if [[ ${BUILD_NACL} == 0 ]]; then
+  exit
+fi
+
+# pnacl tries to use "python" instead of "python2".
+export PNACLPYTHON=python2
+python2 --version >/dev/null
+
+# Build the NaCl toolchain packages.
+tc_pkgs=(
+  # NaCl toolchain.
+  naclsdk
+  glibc-compat
+)
+for tc_pkg in "${tc_pkgs[@]}"; do
+  ./third_party/${tc_pkg}/build
+done
+
+# Build the NaCl packages.
+for pkg in "${pkgs[@]}"; do
+  ./third_party/${pkg}/build --toolchain pnacl
+done
+./third_party/mosh-chrome/build
 
 # Build the PNaCl programs.
 BUILD_ARGS=()
@@ -127,7 +167,23 @@ for version in "${SSH_VERSIONS[@]}"; do
 done
 
 cd output
-tar cf - \
-  `find plugin/ -type f | LC_ALL=C sort` \
-  `find build/pnacl* -name '*.pexe' -o -name '*.dbg.nexe' | LC_ALL=C sort` \
-  | xz -T0 -9 >"${tarname}.xz"
+# Only spend extra time on this on official release builders.  All other modes
+# can get by with slightly larger file.
+if [[ "${OFFICIAL_RELEASE}" == 1 ]]; then
+  comp_level="-9"
+else
+  comp_level="-0"
+fi
+# Use reproducible options since the inputs should be reproducible too.
+(
+find plugin/ -type f -print0
+find build/pnacl* -name '*.pexe' -o -name '*.dbg.nexe' -print0
+) | \
+LC_ALL=C tar \
+  --numeric-owner \
+  --owner=0 --group=0 \
+  --mtime="1970-01-01" \
+  --sort=name \
+  --null --files-from - \
+  -cf - \
+  | xz -T0 ${comp_level} >"${tarname}.xz"

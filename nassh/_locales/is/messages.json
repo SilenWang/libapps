@@ -35,6 +35,9 @@
 	"command_startup_failed": {
 		"message": "Mistókst að ræsa $1: $2"
 	},
+	"confirm_button_label": {
+		"message": "Staðfesta"
+	},
 	"connect_button_label": {
 		"message": "Tengja"
 	},
@@ -47,17 +50,11 @@
 	"connection_dialog_name": {
 		"message": "Tengingargluggi"
 	},
-	"console_crosh_options_notice": {
-		"message": "Vissirðu að það er til sérstök valkostasíða?\nNú þarftu ekki lengur að breyta „term_“ beint!\nÝttu á $1 til að opna hana eða smelltu á:\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "Vissirðu að það er til sérstök valkostasíða?\nEkki þarf lengur að breyta „term_“ beint!\n$1"
-	},
 	"delete_button_label": {
 		"message": "Eyða"
 	},
 	"disconnect_message": {
-		"message": "NaCl-viðbót hætti með stöðukóðann $1."
+		"message": "Forriti lokað með stöðukóðann $1."
 	},
 	"enter_keycap": {
 		"message": "[FÆRSLULYKILL]"
@@ -104,6 +101,9 @@
 	"field_username_placeholder": {
 		"message": "notandanafn"
 	},
+	"file_label": {
+		"message": "Skrá"
+	},
 	"found_relay": {
 		"message": "Miðlunarþjónn fannst: $1"
 	},
@@ -122,11 +122,29 @@
 	"hterm_button_block": {
 		"message": "Loka fyrir"
 	},
+	"hterm_button_close": {
+		"message": "Loka"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "Loka leitarstiku"
+	},
+	"hterm_button_find": {
+		"message": "Finna"
+	},
+	"hterm_button_next": {
+		"message": "Áfram"
+	},
 	"hterm_button_page_down": {
 		"message": "Niður um síðu"
 	},
 	"hterm_button_page_up": {
 		"message": "Upp um eina síðu"
+	},
+	"hterm_button_previous": {
+		"message": "Fyrri"
+	},
+	"hterm_find_result_count": {
+		"message": "$1 niðurstöður"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "Ekki tókst að hlaða $1"
@@ -239,6 +257,12 @@
 	"hterm_name_pref_environment": {
 		"message": "Færibreytur umhverfis"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "Auðkennislitur leitarniðurstaðna"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "Auðkennislitur valinna leitarniðurstaðna"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "Leturhópur texta"
 	},
@@ -263,6 +287,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "Nota sjálfgefnar lyklaborðsflýtiskipanir/flýtilykla stýrikerfa"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "Fyllingarstærð línuhæðar"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "Efnislyklar eru aðgerðalyklar"
 	},
@@ -279,7 +306,7 @@
 		"message": "Hegðun flettingar með Page Up/Down-lyklum"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Hegðun skiptingar á milli flipa með Alt+1..9"
+		"message": "Skipting á milli flipa/forrits með Alt+1..9"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Hegðun opnunar nýs glugga með Ctrl+N"
@@ -305,8 +332,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "Leyfa límingu með því að draga og sleppa"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "Taka við kóðun"
+	"hterm_name_pref_screen_border_color": {
+		"message": "Litur gluggaramma"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "Stærð gluggaramma"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "Spássíustærð á skjá"
@@ -350,6 +380,9 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "Stöðvun sjálfvirks vals (til hægri)"
 	},
+	"hterm_notify_copy": {
+		"message": "Afritað"
+	},
 	"hterm_options_button_label": {
 		"message": "Valkostir"
 	},
@@ -363,7 +396,7 @@
 		"message": "Ákvarða hvort leyfa eigi fjartengdum hýsli að birta myndir í skipanaglugga.\n\nSjálfgefið er kvaðning birt þar til eitthvað er valið."
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "Ef þetta er stillt afturkallar það endurtengingu Chrome OS Alt+Backspace->Delete þannig að Alt+Backspace sé í raun Alt+Backspace."
+		"message": "Ef þetta er stillt breytir það Alt+bakklykill->Delete í ChromeOS þannig að Alt+bakklykill verður í raun Alt+bakklykill."
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "Velja AltGr-greiningarleiðbeiningar.\n\n„null“: Greina sjálfkrafa samkvæmt „navigator.language“:\n      „en-us“ => „one“, annars => „right-alt“\n„none“: Slökkva á allri AltGr-hermingu.\n„ctrl-alt“: Gera ráð fyrir að Ctrl+Alt merki AltGr.\n„left-alt“: Gera ráð fyrir að vinstra Alt merki AltGr.\n„right-alt“: Gera ráð fyrir að hægra Alt merki AltGr."
@@ -381,7 +414,7 @@
 		"message": "Bakgrunnslitur texta án annarra litaeininga."
 	},
 	"hterm_pref_background_image": {
-		"message": "CSS-gildi bakgrunnsmyndar. Skilið eftir autt til að hafa enga mynd.\n\nDæmi:\nurl(https://goo.gl/anedTK)\nlinear-gradient(top bottom, blue, red)"
+		"message": "CSS-gildi bakgrunnsmyndar. Skilið eftir autt til að hafa enga mynd.\n\nDæmi:\nurl(https://hterm.org/x/example/bg-img)\nlinear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "CSS-gildi staðsetningar bakgrunnsmyndar.\n\nDæmi:\n  10% 10%\n  miðja"
@@ -464,6 +497,12 @@
 	"hterm_pref_environment": {
 		"message": "Upphaflegt sett af færibreytum umhverfis, sem hlutur."
 	},
+	"hterm_pref_find_result_color": {
+		"message": "Bakgrunnslitur til að auðkenna leitarniðurstöður."
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "Bakgrunnslitur til að auðkenna valdar leitarniðurstöður."
+	},
 	"hterm_pref_font_family": {
 		"message": "Sjálfgefinn leturhópur fyrir texta í skipanaglugga."
 	},
@@ -483,10 +522,13 @@
 		"message": "Ef rétt þá stjórnar Home/End flettistiku skipanalínu og Shift+Home/Shift+End eru send til fjartengds hýsils. Ef rangt eru Home/End send til fjartengds hýsils og Shift+Home/Shift+End flettir."
 	},
 	"hterm_pref_keybindings": {
-		"message": "Tenging lyklarunu við lyklaaðgerðir. Lyklarunur geta falið í sér núll eða fleiri breytilykla og þar á eftir lykilkóða. Lyklakóðar geta verið í tugakerfi eða sextándakerfi, eða lykilauðkenni. Hægt er að tilgreina lyklaaðgerðir sem streng sem sendur er til hýsils eða sem aðgerðarauðkenni. Ítarleg útskýring á sniðinu er á https://goo.gl/LWRndr.\n\nDæmi um lyklatengingar:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Halló, heimur'\"\n}"
+		"message": "Tenging lyklarunu við lyklaaðgerðir. Lyklarunur geta falið í sér engan eða fleiri breytilykla og þar á eftir lykilkóða. Lykilkóðar geta verið í tugakerfi eða sextándakerfi, eða lykilauðkenni. Hægt er að tilgreina lyklaaðgerðir sem streng sem sendur er til hýsils eða sem aðgerðarauðkenni. Ítarleg útskýring á sniðinu er á https://hterm.org/x/docs/keyboard-bindings.\n\nDæmi um lyklatengingar:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Halló, heimur'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "Ákvarða hvort virða eigi algengar lyklaborðsflýtiskipanir stýrikerfis í stað þess að hterm vinni þær sjálft í hvert skipti."
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "Fyllingarstærðin í pixlum á milli hverrar raðar í skipanalínu."
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "Ef rétt þá er efnislyklum breytt í samsvarandi aðgerðalykla. Ef rangt er vafrinn látinn meðhöndla lykla."
@@ -494,14 +536,17 @@
 	"hterm_pref_meta_sends_escape": {
 		"message": "Senda ESC-forskeyti þegar ýtt er á lykil á meðan ýtt er á Meta-lykilinn.\n\nÞegar kveikt er á þessu og ýtt er á Meta+K er ^[k sent eins og ef ýtt hefði verið á Escape og svo k, svo dæmi sé tekið. Ef slökkt er á þessu verður aðeins k sent."
 	},
+	"hterm_pref_mouse_paste_button": {
+		"message": "Músarhnappur sem á að nota til að líma.\n\nÍ sjálfvirkri greiningu er miðhnappur músarinnar notaður fyrir önnur kerfi en X11 (þar á meðal ChromeOS). Í X11 er hægri músarhnappurinn notaður (þar sem það ætti að vera hægt að líma með miðhnappi músarinnar í gluggastjórnun).\n\n0 == vinstri hnappur (aðalhnappur).\n1 == miðhnappur (aukahnappur).\n2 == hægri hnappur (annar hnappur).\n\nÞessi valkostur er óháður stillingu fyrir límingu með því að hægrismella.\n\nAthugaðu að aðal- og aukahnapparnir eru stilltir eftir því hvort þú notar vinstri- eða hægrihandarmús."
+	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "Líma við hægri músarsmell.\n\nÞessi valkostur er óháður stillingunni „mouse-paste-button“\n\nAthugaðu: Þetta meðhöndlar bæði vinstri- og hægrihandarmús rétt."
+		"message": "Líma við hægri músarsmell.\n\nÞessi valkostur er óháður stillingunni „mouse-paste-button“.\n\nAthugaðu að aðal- og aukahnapparnir eru stilltir eftir því hvort þú notar vinstri- eða hægrihandarmús."
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "Ef rétt þá stjórnar Page Up/Page Down flettistiku skipanaglugga og Shift+Page Up/Shift+Page Down eru send til fjartengds hýsils. Ef rangt eru Page Up/Page Down send til fjartengds hýsils og Shift+Page Up/Shift+Page Down flettir."
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "Ákvarða hvort Alt+1..9 er sent í vafrann.\n\nÞetta kemur að gagni þegar hterm er keyrt á vafraflipa til að lyklaborðsflýtiskipanir Chrome fyrir „skipta á flipa“ glatist ekki. Þegar ekki er keyrt á flipa er betra að senda þessa lykla beint til hýsils til að hægt sé að nota þá í vim eða emacs.\n\nEf rétt sér vafrinn um Alt+1..9. Ef rangt er Alt+1..9 sent til hýsils. Ef núll er sjálfvirk greining samkvæmt kerfi vafra og gerð glugga."
+		"message": "Ákvarða hvort Alt+1..9 er sent í vafrann.\n\nÞetta kemur að gagni þegar hterm er keyrt á vafraflipa til að lyklaborðsflýtiskipanir Chrome fyrir „skipta á flipa/forrit“ glatist ekki. Þegar ekki er keyrt á flipa er betra að senda þessa lykla beint til hýsils til að hægt sé að nota þá í vim eða emacs.\n\nEf rétt sér vafrinn um Alt+1..9. Ef rangt er Alt+1..9 sent til hýsils. Ef núll er sjálfvirk greining samkvæmt kerfi vafra og gerð glugga."
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "Ákvarða hvort Ctrl+N er sent í vafrann.\n\nEf rétt þá túlkar vafrinn Ctrl+N sem lyklaborðsflýtiskipun fyrir „nýjan glugga“. Ef rangt þá er Ctrl+N sent til hýsilsins."
@@ -527,8 +572,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "Ef rétt þá verður texti sem er dreginn og sleppt límdur inn í skipanaglugga.\nEf rangt þá er slepptur texti hunsaður."
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "Stilla þá kóðun sem gert er ráð fyrir fyrir gögn sem eru móttekin frá hýsli.\nEf kóðanir passa ekki er líklegt að myndrænar villur komi fram.\n\nTæk gildi eru „utf-8“ og „raw“."
+	"hterm_pref_screen_border_color": {
+		"message": "Litur rammans utan um skipanagluggann.\n\nStjórnar litnum á rammanum utan um skipanagluggann til að búa til sýnilega línu á jaðri gluggans."
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "Stærð rammans í pixlum utan um skipanagluggann.\n\nStjórnar stærðinni á rammanum utan um skipanagluggann til að búa til sýnilega línu á jaðri gluggans."
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "Spássíustærðin í pixlum á skjáramma skipanalínu.\n\nÞetta stjórnar stærð rammans utan um skjá skipanagluggans til að notandinn geti sett inn spássíur yst á skjánum."
@@ -635,9 +683,6 @@
 	"loading_label": {
 		"message": "Hleður…"
 	},
-	"migrate_to_ext": {
-		"message": "Tilkynning: Skiptu yfir í nýju Secure Shell viðbótina ($1).\nChrome forrit hafa verið tekin úr notkun og því mun þessi útgáfa hætta að fá uppfærslur.\nFrekari upplýsingar fást í leiðbeiningum um flutning ($2)."
-	},
 	"missing_param": {
 		"message": "Breytu vantar: $1"
 	},
@@ -654,7 +699,7 @@
 		"message": "Demba skrá í skipanaglugga"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "Breyta vinnuskráasafni"
+		"message": "Breyta skráasafni fjarvinnu"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "Breyta hópi slóða"
@@ -672,7 +717,7 @@
 		"message": "hreinsa"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "Hreinsa skjá núverandi skipanaglugga."
+		"message": "Hreinsa skjá núverandi skipanaglugga"
 	},
 	"nasftp_cmd_clip": {
 		"message": "bútur"
@@ -693,7 +738,7 @@
 		"message": "afrit"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "Afrita uppruna á áfangastað"
+		"message": "Afritaðu ytri slóð á aðra ytri slóð"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "Eyða skrám"
@@ -717,7 +762,7 @@
 		"message": "Sækir skrá: $1 sem $2"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "Sækja skrár"
+		"message": "Sækja eina skrá"
 	},
 	"nasftp_cmd_help": {
 		"message": "hjálp"
@@ -725,14 +770,29 @@
 	"nasftp_cmd_help_help": {
 		"message": "Þessi hjálparskjár"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "Breyta skráasafni staðvinnu"
+	},
 	"nasftp_cmd_list": {
 		"message": "listi"
 	},
 	"nasftp_cmd_list_help": {
 		"message": "Birta upplýsingar um skráasafn"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "Birta lista með upplýsingum um staðbundið skráasafn"
+	},
 	"nasftp_cmd_ln_help": {
 		"message": "Búa til tengil á slóð sem vísar á áfangastaðinn"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "Sýna núverandi skráasafn staðvinnu"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "Skráasafn staðvinnu: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "Sækja margar skrár"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "Búa til skráasöfn"
@@ -742,6 +802,21 @@
 	},
 	"nasftp_cmd_move_help": {
 		"message": "Endurnefna skrá"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "Hlaða upp mörgum skrám"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "Halda áfram að sækja margar skrár"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "Halda áfram að hlaða upp mörgum skrám"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "kjörstillingar"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "Stilla eða afstilla kjörstillingu"
 	},
 	"nasftp_cmd_prompt": {
 		"message": "kvaðning"
@@ -759,7 +834,7 @@
 		"message": "Hleður upp skrá: $1 sem $2 ($3)"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "Sýna núverandi vinnuskráasafn"
+		"message": "Sýna núverandi skráasafn fjarvinnu"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "Fjartengt vinnuskráasafn: $1"
@@ -778,6 +853,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "Flokka slóðir"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "Halda áfram að sækja eina skrá"
 	},
 	"nasftp_cmd_rename": {
 		"message": "endurnefna"
@@ -812,6 +890,12 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "Búa til tákntengingu á slóð sem vísar á áfangastaðinn"
 	},
+	"nasftp_cmd_touch": {
+		"message": "snerta"
+	},
+	"nasftp_cmd_touch_help": {
+		"message": "Uppfærðu tímasetningu aðgangs og breytinga fyrir skrár"
+	},
 	"nasftp_cmd_truncate": {
 		"message": "stytta"
 	},
@@ -828,7 +912,7 @@
 		"message": "Sýna núverandi útgáfu samskiptareglu"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "Upplýsingar um SFTP-samskiptareglu:\nstaðbundið: $1\nþjónn: $1"
+		"message": "Upplýsingar um SFTP-samskiptareglu:\nstaðbundið: $1\nþjónn: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: lok skráar"
@@ -849,7 +933,7 @@
 		"message": "VILLA: $1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: Viðbótin „$2“ er ekki tiltæk"
+		"message": "$1: áskilin „$2“ viðbót ótiltæk með þessum þjóni"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2: ekki venjuleg skrá"
@@ -863,6 +947,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: Of margar breytur"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: óþekkt breyta „$2“"
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: óþekkt skipun"
 	},
@@ -874,6 +961,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "$1 bæti flutt á $2 sekúndum ($3/sek.)"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "Ef niðurhal virkar ekki skaltu prófa að keyra: $1"
 	},
 	"nassh_options_error": {
 		"message": "Óþekktur valkostur: $1"
@@ -894,7 +984,7 @@
 		"message": "[Gott ráð] Notaðu „Opna sem glugga“ eða „Allur skjárinn“ til að koma í veg fyrir að skipanaglugganum sé lokað með Ctrl+W.\n[Gott ráð] Frekari upplýsingar er að finna á $1."
 	},
 	"plugin_loading": {
-		"message": "Hleður NaCl-viðbót..."
+		"message": "Hleður $1 forritinu…"
 	},
 	"plugin_loading_complete": {
 		"message": " lokið."
@@ -916,6 +1006,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "URI-hjálparforrit"
+	},
+	"preferences_key_is_local": {
+		"message": "Staðarval"
+	},
+	"preferences_key_is_synced": {
+		"message": "Samstillt val"
 	},
 	"preferences_reset": {
 		"message": "Allar kjörstillingar endurstilltar!"
@@ -942,10 +1038,16 @@
 		"message": "Lestrarstærð (KiB)"
 	},
 	"reconnect_message": {
-		"message": "Endurtengjast (R), velja aðra tengingu (C) eða hætta (X)?"
+		"message": "Endurtengjast (R) (sjálfgefið), velja aðra tengingu (C) eða hætta (X)?"
+	},
+	"relay_auth_error": {
+		"message": "Villa kom upp við auðkenningu hjá miðlunarþjóni: $1"
 	},
 	"relay_retry": {
 		"message": "Reynir aftur..."
+	},
+	"remove_label": {
+		"message": "Fjarlægja"
 	},
 	"request_pin_prompt": {
 		"message": "Sláðu inn PIN-númer til að opna lykilinn $1 í „$2 ($3)“ ($4 tilraunir eftir):"
@@ -955,6 +1057,9 @@
 	},
 	"save_label": {
 		"message": "Vista"
+	},
+	"select_label": {
+		"message": "Velja"
 	},
 	"send_feedback_label": {
 		"message": "Senda ábendingu"
@@ -968,14 +1073,92 @@
 	"ssh_argstr_label": {
 		"message": "SSH-frumbreytur"
 	},
+	"ssh_cert_check_error": {
+		"message": " mistókst: $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "Endurnýjar SSH-vottorð..."
+	},
+	"ssh_cert_check_result": {
+		"message": " ~$1 klst. þar til gildistími rennur út"
+	},
+	"ssh_cert_check_start": {
+		"message": "Athugar gildistíma SSH-vottorðs..."
+	},
 	"stream_open_error": {
 		"message": "Mistókst að opna straum $1: $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "Hreinsa skipanaglugga"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "Kerfisstjórinn hefur gert þessa VM óvirka"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "Ýttu á Delete-takkann til að eyða atriðinu."
+	},
 	"terminal_font_unavailable": {
 		"message": "„$1“ er ekki tiltækt"
+	},
+	"terminal_home_add_ssh": {
+		"message": "Bæta SSH við"
+	},
+	"terminal_home_default_identity": {
+		"message": "[Sjálfgefið]"
+	},
+	"terminal_home_developer_settings": {
+		"message": "Forritarastillingar"
+	},
+	"terminal_home_edit_linux": {
+		"message": "Breyta Linux."
+	},
+	"terminal_home_edit_ssh": {
+		"message": "Breyta SSH"
+	},
+	"terminal_home_import_identity": {
+		"message": "Flytja inn"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "Opnaðu forritunarkosti til að stjórna Linux"
+	},
+	"terminal_home_manage": {
+		"message": "Stjórna"
+	},
+	"terminal_home_mount": {
+		"message": "Tengja í Skrám"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "Halda þessum flipa opnum. Ef þessum flipa er lokað verður tenging Skráa fjarlægð."
+	},
+	"terminal_home_new_linux": {
+		"message": "Nýtt Linux."
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "Ný SSH-tenging"
+	},
+	"terminal_home_set_up": {
+		"message": "Setja upp"
+	},
+	"terminal_home_ssh_command": {
+		"message": "Skipun"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "Heiti tengingar"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "Kerfisstjóri hefur slökkt á SSH"
+	},
+	"terminal_home_ssh_empty": {
+		"message": "Tengingar við fjartengd tæki munu birtist hér"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "Tilgreina áfangastað með „username@hostname“"
+	},
+	"terminal_home_terminal_settings": {
+		"message": "Útstöðvarstillingar"
+	},
+	"terminal_input_label": {
+		"message": "Útstöðvarinntak"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "ANSI-litir"
@@ -998,6 +1181,12 @@
 	"terminal_name_pref_image": {
 		"message": "Mynd"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "Línuhæð"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "Hámarksfjöldi bakflettinga"
+	},
 	"terminal_name_pref_shape": {
 		"message": "Lögun"
 	},
@@ -1013,11 +1202,17 @@
 	"terminal_pref_bell": {
 		"message": "Bjölluhljóð skipanaglugga."
 	},
+	"terminal_pref_line_height": {
+		"message": "Línuhæð hverrar línu í skipanaglugganum."
+	},
 	"terminal_preview_label": {
 		"message": "Forskoða"
 	},
 	"terminal_profile_label": {
-		"message": "Núverandi snið"
+		"message": "Prófíll"
+	},
+	"terminal_profile_name_label": {
+		"message": "Heiti prófíls"
 	},
 	"terminal_reset_menu_label": {
 		"message": "Endurstilla skipanaglugga"
@@ -1025,8 +1220,11 @@
 	"terminal_settings_about_label": {
 		"message": "Um"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "Myndin er of stór"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "Vefslóð bakgrunnsmyndar. Verður að hefjast á „http://“ eða „https://“. Skilið eftir autt til að hafa enga mynd.\n\nDæmi:\nhttps://goo.gl/anedTK"
+		"message": "Veldu skrá með bakgrunnsmynd úr tölvunni þinni."
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "Sjálfvirkt"
@@ -1043,6 +1241,15 @@
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "Undirstrikun"
 	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "Búa til nýjan prófíl"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "Allar tengingar sem nota þennan prófíl verða fluttar yfir á sjálfgefinn prófíl"
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "Viltu fjarlægja $1?"
+	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "Viltu örugglega endurstilla þemað á sjálfgildi?"
 	},
@@ -1057,6 +1264,12 @@
 	},
 	"terminal_theme_dark_label": {
 		"message": "Dökkt"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "Rökkur"
+	},
+	"terminal_theme_forest_label": {
+		"message": "Skógur"
 	},
 	"terminal_theme_haze_label": {
 		"message": "Mistur"
@@ -1148,8 +1361,20 @@
 	"terminal_title_settings": {
 		"message": "Stillingar"
 	},
+	"terminal_title_terminal": {
+		"message": "Útstöð"
+	},
 	"terminal_title_theme": {
 		"message": "Þema"
+	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "Villa kom upp í tmux-stýringu:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "Samþættingarstilling tmux virkjuð. Ýttu á Ctrl+C til að aftengja tmux eða setja inn tmux-skipanir"
+	},
+	"terminal_too_much_output_message": {
+		"message": "Of mikið úttak til að tilkynna, flettu handvirkt í línur til að lesa."
 	},
 	"terminal_try_again_with_internet": {
 		"message": "Tengstu internetinu og reyndu aftur."
@@ -1161,40 +1386,40 @@
 		"message": "Þegar keyrt er í glugga getur Ctrl+Shift+N opnað aðra lotu."
 	},
 	"tip_11": {
-		"message": "Hægt er að endurtengja lykla/flýtileiðir: https://goo.gl/LWRndr"
+		"message": "Hægt er að endurtengja lykla/flýtileiðir: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "Nota YubiKey-lykla og aðra snjallkortalesara fyrir SSH-sannvottun: https://goo.gl/Hu2o3v"
+		"message": "Notaðu YubiKey-lykla og aðra snjallkortalesara fyrir SSH-sannvottun: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "Birta innfelldar myndir: https://goo.gl/MnSysj"
+		"message": "Birtu innfelldar myndir: https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "Ef þú heldur inni Ctrl (Cmd í macOS) á meðan þú hægrismellir birtist efnisvalmynd."
 	},
 	"tip_2": {
-		"message": "Birta tilkynningar í vafranum með hterm-notify: https://goo.gl/ZNxGdF"
+		"message": "Birtu tilkynningar í vafranum með hterm-notify: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "Þú getur tengt úr veffangastiku með því að slá inn „ssh <heiti prófíls>“: https://goo.gl/V7o8ki"
+		"message": "Tengstu af veffangastikunni með því að slá inn 'ssh<Tab><profile name>': https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
-		"message": "Stýrikerfi Chrome getur tengt skráakerfi í gegnum SFTP og flett í þeim með forritinu „Skrár“. Notaðu „SFTP-tenging“ í stað „Tengja“."
+		"message": "ChromeOS getur tengt skráakerfi í gegnum SFTP og flett í þeim með forritinu „Skrár“. Notaðu „SFTP-tenging“ í stað „Tengja“."
 	},
 	"tip_5": {
-		"message": "Þú getur tengt með því að nota ssh:// tengla á vefsvæðum eða vista bókamerki: https://goo.gl/zS8EZD"
+		"message": "Tengstu með því að nota ssh:// tengla á vefsvæðum eða vista bókamerki: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "Lita úttak/kvaðningu með 16 grunnlitum og 256 litum og fullum 24 bita litum: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "Afritaðu klippiborðið úr emacs/vim/etc... með OSC-52: https://goo.gl/XSnyLo"
+		"message": "Afritaðu á klippiborðið úr emacs/vim/etc... með OSC-52: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "Spjallaðu við aðra notendur hterm/Secure Shell með chromium-hterm@chromium.org: https://goo.gl/RYHiK"
+		"message": "Spjallaðu við aðra notendur hterm/Secure Shell með chromium-hterm@chromium.org: https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "Rakstu á villu?  Viltu biðja um nýja eiginleika?  Láttu okkur vita: https://goo.gl/vb94JY"
+		"message": "Fannstu villu?  Viltu biðja um nýjan eiginleika?  Láttu okkur vita: https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "Óvænt villa kom upp. Frekari upplýsingar er að finna á JavaScript-stjórnborðinu."
@@ -1204,6 +1429,9 @@
 	},
 	"unmount_button_label": {
 		"message": "Aftengja SFTP"
+	},
+	"url_label": {
+		"message": "Vefslóð"
 	},
 	"welcome_changelog": {
 		"message": "Breytingaskrá/um útgáfuna: $1"

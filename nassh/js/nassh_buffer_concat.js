@@ -1,17 +1,18 @@
-// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Copyright 2020 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
 
 /**
  * @fileoverview Basic buffer that concats inputs together.
  */
 
+import {concatTyped} from './lib_array.js';
+import {BufferInterface} from './nassh_buffer_interface.js';
+
 /**
  * A very simple buffer that concats inputs together.
  */
-nassh.buffer.Concat = class extends nassh.buffer.Interface {
+export class ConcatBuffer extends BufferInterface {
   /** @inheritDoc */
   constructor(autoack = false) {
     super(autoack);
@@ -22,7 +23,7 @@ nassh.buffer.Concat = class extends nassh.buffer.Interface {
   /** @inheritDoc */
   write(buffer) {
     const u8 = new Uint8Array(buffer);
-    this.buffer_ = lib.array.concatTyped(this.buffer_, u8);
+    this.buffer_ = concatTyped(this.buffer_, u8);
     this.unreadCount_ += u8.length;
   }
 
@@ -42,4 +43,4 @@ nassh.buffer.Concat = class extends nassh.buffer.Interface {
     this.buffer_ = this.buffer_.subarray(length);
     this.readPos_ -= length;
   }
-};
+}

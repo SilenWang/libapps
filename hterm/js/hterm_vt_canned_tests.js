@@ -1,8 +1,6 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
 
 /**
  * @fileoverview VT canned data test suite.
@@ -18,6 +16,10 @@
  * or more terminals at the same time.  It understands how to ignore the header
  * information contained in the pre-recorded sessions.
  */
+
+import {lib} from '../../libdot/index.js';
+
+import {hterm} from '../index.js';
 
 /*
  * (This documentation moved out of JSDoc block due to use of '@@')
@@ -77,7 +79,7 @@ before(function() {
  * Called before each test case in this suite.
  */
 beforeEach(function(done) {
-  const document = window.document;
+  const document = globalThis.document;
 
   const div = document.createElement('div');
   div.style.position = 'absolute';
@@ -85,7 +87,7 @@ beforeEach(function(done) {
 
   this.div = div;
 
-  this.terminal = new hterm.Terminal();
+  this.terminal = new hterm.Terminal({storage: new lib.Storage.Memory()});
 
   // Allow column width changes by default so the canned data can request a
   // known terminal width.
@@ -122,8 +124,10 @@ afterEach(function() {
  * @param {!hterm.Terminal} terminal The terminal to run canned tests against.
  * @param {string} name The name of canned test.
  */
-const testData = function(terminal, name) {
-  let data = lib.resource.getData(`hterm/test/canned/${name}`);
+const testData = async function(terminal, name) {
+  const td = new TextDecoder();
+  const response = await fetch(`../test_data/${name}.log`);
+  let data = td.decode(await response.arrayBuffer());
 
   let m = data.match(/^(#[^\n]*\n)*@@ HEADER_START/);
   // And that it has optional lead-in comments followed by a header.
@@ -140,6 +144,11 @@ const testData = function(terminal, name) {
 
   let startOffset = 0;
   const headerLines = header.split(/\r?\n/);
+
+  // Make sure the terminal has the exact dimensions now since we rely on this
+  // below with our final asserts.
+  terminal.setWidth(80);
+  terminal.setHeight(25);
 
   for (let headerIndex = 0; headerIndex < headerLines.length; headerIndex++) {
     const line = headerLines[headerIndex];
@@ -181,8 +190,8 @@ const testData = function(terminal, name) {
   'vttest-02',
   'charsets',
 ].forEach((name) => {
-  it(name, function() {
-    testData(this.terminal, name);
+  it(name, async function() {
+    await testData(this.terminal, name);
   }).timeout(5000);
 });
 

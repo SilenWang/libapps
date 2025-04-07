@@ -1,10 +1,11 @@
-// Copyright 2019 The Chromium OS Authors. All rights reserved.
+// Copyright 2019 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
 // Implementation for socket().
 
 #include <errno.h>
+#include <netinet/in.h>
 #include <sys/socket.h>
 
 #include "bh-syscalls.h"
@@ -13,8 +14,12 @@
 int socket(int domain, int c_type, int protocol) {
   _ENTER("domain=%i type=%i protocol=%i", domain, c_type, protocol);
 
-  // We don't support anything here currently.
-  if (protocol) {
+  // We don't support much here currently.
+  // 0: The default for most things.
+  // -1: Our fake delayed hostname logic from getaddrinfo.
+  if (protocol != 0 && protocol != -1 &&
+      !(c_type == SOCK_STREAM && protocol == IPPROTO_TCP) &&
+      !(c_type == SOCK_DGRAM && protocol == IPPROTO_UDP)) {
     _EXIT("|protocol| unknown");
     errno = EINVAL;
     return -1;
@@ -52,7 +57,7 @@ int socket(int domain, int c_type, int protocol) {
     return -1;
   }
 
-  int ret = sock_create(domain, sys_type);
+  int ret = sock_create(domain, sys_type, protocol);
   _EXIT("ret = %i", ret);
   return ret;
 }

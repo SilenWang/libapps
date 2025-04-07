@@ -1,25 +1,38 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import {lib} from '../../libdot/index.js';
+
+import {hterm} from '../index.js';
 
 /**
  * PreferenceManager subclass managing global NaSSH preferences.
  *
  * This is currently just an ordered list of known connection profiles.
- *
- * @param {string} profileId
- * @extends {lib.PreferenceManager}
- * @constructor
  */
-hterm.PreferenceManager = function(profileId) {
-  lib.PreferenceManager.call(this, hterm.defaultStorage,
-                             hterm.PreferenceManager.prefix_ + profileId);
-  Object.entries(hterm.PreferenceManager.defaultPreferences).forEach(
-      ([key, entry]) => {
-        this.definePreference(key, entry['default']);
-      });
+hterm.PreferenceManager = class extends lib.PreferenceManager {
+  /**
+   * @param {!lib.Storage} storage Where to store preferences.
+   * @param {string=} profileId Uses 'default' if not specified.
+   */
+  constructor(storage, profileId = hterm.Terminal.DEFAULT_PROFILE_ID) {
+    super(storage, hterm.PreferenceManager.prefix_ + profileId);
+    Object.entries(hterm.PreferenceManager.defaultPreferences).forEach(
+        ([key, entry]) => {
+          this.definePreference(key, entry['default']);
+        });
+  }
+
+  /**
+   * Changes profile and notifies all listeners with updated values.
+   *
+   * @param {string} profileId New profile to use.
+   * @return {!Promise<void>} When the profile has been setup.
+   */
+  setProfile(profileId) {
+    return this.setPrefix(hterm.PreferenceManager.prefix_ + profileId);
+  }
 };
 
 /**
@@ -31,21 +44,20 @@ hterm.PreferenceManager.prefix_ = '/hterm/profiles/';
  * List all the defined profiles.
  *
  * @param {!lib.Storage} storage Where to look for profiles.
- * @param {function(!Array<string>)} callback Called with the list of profiles.
+ * @return {!Promise<!Array<string>>} The list of profiles.
  */
-hterm.PreferenceManager.listProfiles = function(storage, callback) {
-  storage.getItems(null).then((items) => {
-    const profiles = {};
-    for (const key of Object.keys(items)) {
-      if (key.startsWith(hterm.PreferenceManager.prefix_)) {
-        // Turn "/hterm/profiles/foo/bar/cow" to "foo/bar/cow".
-        const subKey = key.slice(hterm.PreferenceManager.prefix_.length);
-        // Turn "foo/bar/cow" into "foo".
-        profiles[subKey.split('/', 1)[0]] = true;
-      }
+hterm.PreferenceManager.listProfiles = async function(storage) {
+  const items = await storage.getItems(null);
+  const profiles = {};
+  for (const key of Object.keys(items)) {
+    if (key.startsWith(hterm.PreferenceManager.prefix_)) {
+      // Turn "/hterm/profiles/foo/bar/cow" to "foo/bar/cow".
+      const subKey = key.slice(hterm.PreferenceManager.prefix_.length);
+      // Turn "foo/bar/cow" into "foo".
+      profiles[subKey.split('/', 1)[0]] = true;
     }
-    callback(Object.keys(profiles));
-  });
+  }
+  return Object.keys(profiles);
 };
 
 /** @enum {string} */
@@ -123,7 +135,7 @@ hterm.PreferenceManager.defaultPreferences = {
       'Alt+Backspace is Meta+Backspace',
       hterm.PreferenceManager.Categories.Keyboard,
       false, 'bool',
-      `If set, undoes the Chrome OS Alt+Backspace->Delete remap, so that ` +
+      `If set, undoes the ChromeOS Alt+Backspace->Delete remap, so that ` +
       `Alt+Backspace indeed is Alt+Backspace.`,
   ),
 
@@ -184,7 +196,7 @@ hterm.PreferenceManager.defaultPreferences = {
       `CSS value of the background image. Leave it blank for no image.\n` +
       `\n` +
       `For example:\n` +
-      `  url(https://goo.gl/anedTK)\n` +
+      `  url(https://hterm.org/x/example/bg-img)\n` +
       `  linear-gradient(top bottom, blue, red)`,
   ),
 
@@ -232,6 +244,7 @@ hterm.PreferenceManager.defaultPreferences = {
       `  "0": "\\u2588"\n} }`,
   ),
 
+  // TODO(crbug.com/1258487): remove this after all users has migrated.
   'close-on-exit': hterm.PreferenceManager.definePref_(
       'Close window on exit',
       hterm.PreferenceManager.Categories.Miscellaneous,
@@ -480,6 +493,13 @@ hterm.PreferenceManager.defaultPreferences = {
       `CSS font-smoothing property.`,
   ),
 
+  'line-height-padding-size': hterm.PreferenceManager.definePref_(
+      'Line height padding size',
+      hterm.PreferenceManager.Categories.Appearance,
+      0, 'int',
+      `The padding size in pixels between each row of the terminal screen.`,
+  ),
+
   'foreground-color': hterm.PreferenceManager.definePref_(
       'Text color',
       hterm.PreferenceManager.Categories.Appearance,
@@ -522,7 +542,7 @@ hterm.PreferenceManager.defaultPreferences = {
       `more modifier keys followed by a key code. Key codes can be decimal ` +
       `or hexadecimal numbers, or a key identifier. Key actions can be ` +
       `specified as a string to send to the host, or an action identifier. ` +
-      `For a full explanation of the format, see https://goo.gl/LWRndr.\n` +
+      `For a full explanation of the format, see https://hterm.org/x/docs/keyboard-bindings.\n` +
       `\n` +
       `Sample keybindings:\n` +
       `{\n` +
@@ -577,7 +597,7 @@ hterm.PreferenceManager.defaultPreferences = {
       `The mouse button to use for pasting.\n` +
       `\n` +
       `For autodetect, we'll use the middle mouse button for non-X11 ` +
-      `platforms (including Chrome OS). On X11, we'll use the right mouse ` +
+      `platforms (including ChromeOS). On X11, we'll use the right mouse ` +
       `button (since the window manager should handle pasting via the middle ` +
       `mouse button).\n` +
       `\n` +
@@ -772,17 +792,6 @@ hterm.PreferenceManager.defaultPreferences = {
       `If false, dropped text will be ignored.`,
   ),
 
-  'receive-encoding': hterm.PreferenceManager.definePref_(
-      'Receive encoding',
-      hterm.PreferenceManager.Categories.Encoding,
-      'utf-8', ['utf-8', 'raw'],
-      `Set the expected encoding for data received from the host.\n` +
-      `If the encodings do not match, visual bugs are likely to be ` +
-      `observed.\n` +
-      `\n` +
-      `Valid values are 'utf-8' and 'raw'.`,
-  ),
-
   'scroll-on-keystroke': hterm.PreferenceManager.definePref_(
       'Scroll to bottom after keystroke',
       hterm.PreferenceManager.Categories.Scrolling,
@@ -874,8 +883,3 @@ hterm.PreferenceManager.defaultPreferences = {
       `By default, we prompt until a choice is made.`,
   ),
 };
-
-hterm.PreferenceManager.prototype =
-    Object.create(lib.PreferenceManager.prototype);
-/** @override */
-hterm.PreferenceManager.constructor = hterm.PreferenceManager;

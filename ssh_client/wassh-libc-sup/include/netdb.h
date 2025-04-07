@@ -1,4 +1,4 @@
-// Copyright 2019 The Chromium OS Authors. All rights reserved.
+// Copyright 2019 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -55,6 +55,7 @@ struct addrinfo {
 
 // The new API.
 const char* gai_strerror(int);
+void freeaddrinfo(struct addrinfo*);
 int getaddrinfo(const char*, const char*, const struct addrinfo*,
                 struct addrinfo**);
 int getnameinfo(const struct sockaddr*, socklen_t, char*, socklen_t, char*,

@@ -1,55 +1,55 @@
-// Copyright 2018 The Chromium OS Authors. All rights reserved.
+// Copyright 2018 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
 
 /**
  * @fileoverview Implementation for the ssh-fe@google.com proxy.
  */
 
+import {getGnubbyExtension} from './nassh_google.js';
+import {Relay} from './nassh_relay.js';
+import {RelaySshfeWsStream} from './nassh_stream_relay_sshfe.js';
+
 /**
  * SSH-FE relay implementation.
- *
- * @param {!hterm.Terminal.IO} io
- * @param {!Object} options
- * @constructor
  */
-nassh.relay.Sshfe = function(io, options) {
-  this.io = io;
-  this.proxyHost = options['--proxy-host'];
-  this.proxyPort = options['--proxy-port'] || 443;
-  this.username = options['--proxy-user'];
-  this.sshAgent_ = options['--ssh-agent'] || nassh.goog.gnubby.defaultExtension;
-  this.relayServer = `wss://${this.proxyHost}:${this.proxyPort}`;
-};
+export class Sshfe extends Relay {
+  /** @inheritDoc */
+  constructor(io, options, location, storage, localPrefs) {
+    super(io, options, location, storage, localPrefs);
+    this.sshAgent_ = options['--ssh-agent'] || getGnubbyExtension();
+    this.relayServer = `wss://${this.proxyHost}:${this.proxyPort}`;
+  }
 
-/**
- * Initialize this relay object.
- */
-nassh.relay.Sshfe.prototype.init = function() {};
+  /** @inheritDoc */
+  redirect() {
+    // This shouldn't be called in the first place.
+    throw new Error('ssh-fe does not redirect');
+  }
 
-/**
- * Return an nassh.Stream object that will handle the socket stream
- * for this relay.
- *
- * @param {number} fd
- * @param {string} host
- * @param {number} port
- * @param {!nassh.StreamSet} streams
- * @param {function()} onOpen
- * @return {!nassh.Stream}
- */
-nassh.relay.Sshfe.prototype.openSocket = function(fd, host, port, streams,
-                                                  onOpen) {
-  const settings = {
-    io: this.io,
-    relayHost: this.proxyHost,
-    relayPort: this.proxyPort,
-    relayUser: this.username,
-    host: host,
-    port: port,
-    sshAgent: this.sshAgent_,
-  };
-  return streams.openStream(nassh.Stream.RelaySshfeWS, fd, settings, onOpen);
-};
+  /** @inheritDoc */
+  async init() {
+    // Most init happens in the stream below.
+    return true;
+  }
+
+  /** @inheritDoc */
+  saveState() { return {}; }
+
+  /** @inheritDoc */
+  loadState(state) {}
+
+  /** @inheritDoc */
+  openSocket(fd, host, port, streams, onOpen) {
+    const settings = {
+      io: this.io_,
+      relayHost: this.proxyHost,
+      relayPort: this.proxyPort,
+      relayUser: this.username,
+      host: host,
+      port: port,
+      sshAgent: this.sshAgent_,
+    };
+    return streams.openStream(RelaySshfeWsStream, fd, settings, onOpen);
+  }
+}

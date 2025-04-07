@@ -1,12 +1,12 @@
-// Copyright 2018 The Chromium OS Authors. All rights reserved.
+// Copyright 2018 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
 
 /**
  * @fileoverview hterm.ContextMenu unit tests.
  */
+
+import {hterm} from '../index.js';
 
 describe('hterm_contextmenu_tests.js', () => {
 
@@ -25,7 +25,7 @@ it('contextmenu-stub', () => {
  * Verify we can show/hide a simple menu.
  */
 it('contextmenu-simple', () => {
-  const document = window.document;
+  const document = globalThis.document;
   const menu = new hterm.ContextMenu();
   menu.setDocument(document);
 
@@ -41,7 +41,7 @@ it('contextmenu-simple', () => {
  * Check separator handling.
  */
 it('contextmenu-separator', () => {
-  const document = window.document;
+  const document = globalThis.document;
   const menu = new hterm.ContextMenu();
   menu.setDocument(document);
 

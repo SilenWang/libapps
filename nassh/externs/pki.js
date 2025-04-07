@@ -1,4 +1,4 @@
-// Copyright 2019 The Chromium OS Authors. All rights reserved.
+// Copyright 2019 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -8,9 +8,9 @@
  * @externs
  */
 
-var pkijs$$module$js$nassh_deps_rollup = {};
-pkijs$$module$js$nassh_deps_rollup.Certificate = Certificate;
-pkijs$$module$js$nassh_deps_rollup.RSAPublicKey = RSAPublicKey;
+var pkijs$$module$js$deps_pkijs_rollup = {};
+pkijs$$module$js$deps_pkijs_rollup.Certificate = Certificate;
+pkijs$$module$js$deps_pkijs_rollup.RSAPublicKey = RSAPublicKey;
 
 class AlgorithmIdentifier {
   constructor() {

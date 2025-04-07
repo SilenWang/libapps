@@ -1,38 +1,41 @@
 {
   "name": "hterm",
-  "version": "1.90.0",
+  "version": "1.92.1",
   "description": "A reasonably correct & fast terminal emulator.",
-  "main": "js/hterm_all.js",
-  "unpkg": "js/hterm_all.min.js",
+  "main": "dist/js/hterm_all.js",
+  "unpkg": "dist/js/hterm_all.min.js",
   "repository": {
     "type": "git",
     "url": "https://chromium.googlesource.com/apps/libapps.git"
   },
-  "author": "Chromium OS Authors",
+  "author": "ChromiumOS Authors",
   "license": "BSD-3-Clause",
   "files": [
-    "doc",
+    "docs",
     "html/hterm.html",
-    "js/hterm_all.js",
-    "js/hterm_all.min.js",
-    "js/hterm_all.min.js.map",
+    "dist/js/hterm_all.js",
+    "dist/js/hterm_all.min.js",
+    "dist/js/hterm_all.min.js.map",
     "README.md"
   ],
   "bugs": {
-    "url": "https://goo.gl/vb94JY",
+    "url": "https://hterm.org/x/newbug",
     "email": "chromium-hterm@chromium.org"
   },
   "homepage": "https://chromium.googlesource.com/apps/libapps/+/HEAD/hterm",
   "scripts": {
-    "prepare": "./bin/mkdist -o js concat/hterm_all.concat && cd js && terser hterm_all.js --compress --mangle --output hterm_all.min.js --source-map url=hterm_all.min.js.map,includeSources",
+    "prepare": "./bin/mkdist && cd dist/js && terser hterm_all.js --compress --mangle --output hterm_all.min.js --source-map url=hterm_all.min.js.map,includeSources",
     "test": "./bin/load_tests"
   },
   "devDependencies": {
-    "chai": "~4",
-    "eslint": "~7",
-    "mocha": "~8",
-    "mocha-headless-chrome": "~3",
-    "terser": "~4"
+    "@rollup/plugin-node-resolve": "~15",
+    "chai": "~5",
+    "eslint": "~8",
+    "mocha": "~11",
+    "mocha-headless-chrome": "~4",
+    "terser": "~5"
   },
-  "dependencies": {}
+  "dependencies": {
+    "punycode": "~2"
+  }
 }

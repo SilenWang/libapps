@@ -1,12 +1,12 @@
-// Copyright 2018 The Chromium OS Authors. All rights reserved.
+// Copyright 2018 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
 
 /**
  * @fileoverview hterm.AccessibilityReader unit tests.
  */
+
+import {hterm} from '../index.js';
 
 describe('hterm_accessibility_reader_tests.js', () => {
 
@@ -26,7 +26,7 @@ before(() => {
  * Called before each test case in this suite.
  */
 beforeEach(function() {
-  const document = window.document;
+  const document = globalThis.document;
 
   const div = this.div = document.createElement('div');
   div.style.position = 'absolute';
@@ -45,7 +45,7 @@ beforeEach(function() {
  * Clean up the hterm.AccessibilityReader object.
  */
 afterEach(function() {
-  window.document.body.removeChild(this.div);
+  globalThis.document.body.removeChild(this.div);
 });
 
 /**

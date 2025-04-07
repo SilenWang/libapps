@@ -1,12 +1,13 @@
-// Copyright 2017 The Chromium OS Authors. All rights reserved.
+// Copyright 2017 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
 
 /**
  * @fileoverview hterm unit tests.  Specifically for core/high-level functions.
  */
+
+import {hterm} from '../index.js';
+import {MockNotification} from './hterm_mock_notification.js';
 
 describe('hterm_tests.js', () => {
 
@@ -61,7 +62,7 @@ it('notification-fields', () => {
  * Test copying content via execCommand.
  */
 it.skip('copy-execCommand', (done) => {
-  const doc = window.document;
+  const doc = globalThis.document;
 
   // Mock out newer clipboard API to make sure we don't use it.
   let oldClipboardWrite;

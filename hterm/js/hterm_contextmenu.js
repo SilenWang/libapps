@@ -1,12 +1,12 @@
-// Copyright 2018 The Chromium OS Authors. All rights reserved.
+// Copyright 2018 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
 
 /**
  * @fileoverview Context menu handling.
  */
+
+import {hterm} from '../index.js';
 
 /**
  * Manage the context menu usually shown when right clicking.
@@ -65,7 +65,7 @@ hterm.ContextMenu.prototype.regenerate_ = function() {
   this.menu_.forEach(({name, action}) => {
     const menuitem = this.document_.createElement('menuitem');
     if (name === hterm.ContextMenu.SEPARATOR) {
-      menuitem.innerHTML = '<hr>';
+      menuitem.innerHTML = hterm.sanitizeHtml('<hr>');
       menuitem.className = 'separator';
     } else {
       menuitem.innerText = name;

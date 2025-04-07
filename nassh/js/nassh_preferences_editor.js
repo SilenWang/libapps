@@ -1,32 +1,44 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import {lib} from '../../libdot/index.js';
+
+import {hterm} from '../../hterm/index.js';
+
+import {
+  getManifest, getSyncStorage, loadWebFonts, localize,
+  runtimeSendMessage, sendFeedback, setupForWebApp,
+} from './nassh.js';
 
 /**
  * CSP means that we can't kick off the initialization from the html file,
  * so we do it like this instead.
  */
-window.addEventListener('DOMContentLoaded', (event) => {
-  nassh.setupForWebApp();
+globalThis.addEventListener('DOMContentLoaded', async (event) => {
+  await setupForWebApp();
 
   // Support multiple settings subpages.
   document.querySelectorAll('.navigation > .menu > li > a').forEach((ele) => {
-    ele.addEventListener('click', nassh.PreferencesEditor.onSettingsPageClick);
+    ele.addEventListener('click', PreferencesEditor.onSettingsPageClick);
   });
 
   function setupPreferences() {
-    const manifest = chrome.runtime.getManifest();
+    const manifest = getManifest();
+    const storage = getSyncStorage();
+
+    const params = new URLSearchParams(globalThis.location.search);
+    const profileId = params.get('profileId') ??
+        localize('FIELD_TERMINAL_PROFILE_PLACEHOLDER');
 
     // Create a local hterm instance so people can see their changes live.
-    const term = new hterm.Terminal();
+    const term = new hterm.Terminal({profileId, storage});
     term.onTerminalReady = function() {
-        nassh.loadWebFonts(term.getDocument());
+        loadWebFonts(term.getDocument());
         const io = term.io.push();
         io.onVTKeystroke = io.print;
         io.sendString = io.print;
-        io.println('# ' + nassh.msg('WELCOME_VERSION',
+        io.println('# ' + localize('WELCOME_VERSION',
                                     [manifest.name, manifest.version]));
         io.print('$ ./configure && make && make install');
         term.setCursorVisible(true);
@@ -34,19 +46,19 @@ window.addEventListener('DOMContentLoaded', (event) => {
     term.decorate(lib.notNull(document.querySelector('#terminal')));
     term.installKeyboard();
     term.contextMenu.setItems([
-      {name: nassh.msg('TERMINAL_CLEAR_MENU_LABEL'),
+      {name: localize('TERMINAL_CLEAR_MENU_LABEL'),
        action: function() { term.wipeContents(); }},
-      {name: nassh.msg('TERMINAL_RESET_MENU_LABEL'),
+      {name: localize('TERMINAL_RESET_MENU_LABEL'),
        action: function() { term.reset(); }},
     ]);
 
     // Useful for console debugging.
-    window.term_ = term;
+    globalThis.term_ = term;
 
-    const prefsEditor = new nassh.PreferencesEditor();
+    const prefsEditor = new PreferencesEditor(storage, profileId);
 
     let a = document.querySelector('#backup');
-    a.download = nassh.msg('PREF_BACKUP_FILENAME');
+    a.download = localize('PREF_BACKUP_FILENAME');
     a.onclick = prefsEditor.onBackupClick.bind(prefsEditor);
     prefsEditor.updateBackupLink();
 
@@ -81,14 +93,14 @@ window.addEventListener('DOMContentLoaded', (event) => {
     // Set up profile selection field.
     const profile = lib.notNull(document.getElementById('profile'));
     profile.oninput = function() {
-        nassh.PreferencesEditor.debounce(profile, function(input) {
-            prefsEditor.notify(nassh.msg('LOADING_LABEL'), 500);
+        PreferencesEditor.debounce(profile, function(input) {
+            prefsEditor.notify(localize('LOADING_LABEL'), 500);
             if (input.value.length) {
               prefsEditor.selectProfile(input.value);
             }
           });
       };
-    profile.value = nassh.msg('FIELD_TERMINAL_PROFILE_PLACEHOLDER');
+    profile.value = profileId;
 
     // Allow people to reset individual fields by pressing escape.
     document.onkeyup = function(e) {
@@ -98,31 +110,34 @@ window.addEventListener('DOMContentLoaded', (event) => {
       };
 
     // If the user wants a specific page, navigate to it now.
-    const page = document.location.hash;
+    const page = globalThis.location.hash;
     if (page) {
-      nassh.PreferencesEditor.switchSettingsPage(page.substr(1));
+      PreferencesEditor.switchSettingsPage(page.substr(1));
     }
   }
 
-  lib.init().then(setupPreferences);
+  setupPreferences();
 });
 
 /**
  * Class for editing hterm profiles.
  *
+ * @param {!lib.Storage} storage Where to store preferences.
  * @param {string=} profileId Profile name to read settings from.
  * @constructor
  */
-nassh.PreferencesEditor = function(profileId = 'default') {
+function PreferencesEditor(
+    storage, profileId = hterm.Terminal.DEFAULT_PROFILE_ID) {
+  this.storage_ = storage;
   this.selectProfile(profileId);
-};
+}
 
 /**
  * Helper for switching between settings panes.
  *
  * @param {string} page The new page to display.
  */
-nassh.PreferencesEditor.switchSettingsPage = function(page) {
+PreferencesEditor.switchSettingsPage = function(page) {
   const scrollTo = () => {
     const header = document.querySelector('.mainview > .selected > header');
     const anchor = document.querySelector(`a[name="${page}"]`);
@@ -170,10 +185,10 @@ nassh.PreferencesEditor.switchSettingsPage = function(page) {
  *
  * @param {!Event} e The event triggering the switch.
  */
-nassh.PreferencesEditor.onSettingsPageClick = function(e) {
+PreferencesEditor.onSettingsPageClick = function(e) {
   e.preventDefault();
   const url = new URL(e.currentTarget.href);
-  nassh.PreferencesEditor.switchSettingsPage(url.hash.substr(1));
+  PreferencesEditor.switchSettingsPage(url.hash.substr(1));
 };
 
 /**
@@ -188,7 +203,7 @@ nassh.PreferencesEditor.onSettingsPageClick = function(e) {
  *     debouncing while passing it the input object.
  * @param {number=} timeout Optional how long to debounce.
  */
-nassh.PreferencesEditor.debounce = function(input, callback, timeout = 500) {
+PreferencesEditor.debounce = function(input, callback, timeout = 500) {
   clearTimeout(input.timeout);
   input.timeout = setTimeout(function() {
       callback(input);
@@ -203,15 +218,14 @@ nassh.PreferencesEditor.debounce = function(input, callback, timeout = 500) {
  *
  * @param {string} profileId The profile name to read settings from.
  */
-nassh.PreferencesEditor.prototype.selectProfile = function(profileId) {
-  window.term_.setProfile(profileId);
-  const prefsEditor = this;
-  const prefs = new hterm.PreferenceManager(profileId);
+PreferencesEditor.prototype.selectProfile = function(profileId) {
+  globalThis.term_.setProfile(profileId);
+  const prefs = new hterm.PreferenceManager(this.storage_, profileId);
   this.prefs_ = prefs;
-  prefs.readStorage(function() {
-      prefs.notifyAll();
-      prefsEditor.syncPage();
-    });
+  prefs.readStorage().then(() => {
+    prefs.notifyAll();
+    this.syncPage();
+  });
 };
 
 /**
@@ -219,8 +233,8 @@ nassh.PreferencesEditor.prototype.selectProfile = function(profileId) {
  *
  * @param {?Event} e
  */
-nassh.PreferencesEditor.prototype.onFeedbackClick = function(e) {
-  nassh.sendFeedback();
+PreferencesEditor.prototype.onFeedbackClick = function(e) {
+  sendFeedback();
 
   e.preventDefault();
 };
@@ -236,19 +250,18 @@ nassh.PreferencesEditor.prototype.onFeedbackClick = function(e) {
  *
  * @param {?Event} e
  */
-nassh.PreferencesEditor.prototype.onBackupClick = function(e) {
+PreferencesEditor.prototype.onBackupClick = async function(e) {
   // If we generated this event, just let it happen.
   if (!e || e.synthetic) {
     return;
   }
 
-  this.updateBackupLink(function() {
-    const event = new MouseEvent(e.type, e);
-    event.synthetic = true;
-    e.target.dispatchEvent(event);
-  });
-
   e.preventDefault();
+
+  await this.updateBackupLink();
+  const event = new MouseEvent(e.type, e);
+  event.synthetic = true;
+  e.target.dispatchEvent(event);
 };
 
 /**
@@ -261,34 +274,44 @@ nassh.PreferencesEditor.prototype.onBackupClick = function(e) {
  *
  * @param {?Event} e
  */
-nassh.PreferencesEditor.prototype.onRestoreClick = function(e) {
+PreferencesEditor.prototype.onRestoreClick = function(e) {
   if (e) {
     e.preventDefault();
   }
   const input = document.querySelector('input.restore');
-  input.onchange = () => {
+  input.onchange = async () => {
     if (input.files.length != 1) {
       return;
     }
 
-    input.files[0].text().then((result) => {
-      const obj = /** @type {!Object} */ (JSON.parse(result));
-      nassh.importPreferences(obj, document.location.reload);
+    const prefs = await input.files[0].text();
+    await runtimeSendMessage({
+      command: 'prefsImport',
+      asJson: true,
+      prefs: prefs,
     });
+    globalThis.location.reload();
   };
 
   input.click();
 };
 
-/** @param {function()=} onComplete */
-nassh.PreferencesEditor.prototype.updateBackupLink = function(onComplete) {
-  nassh.exportPreferences(function(value) {
-    const a = document.querySelector('#backup');
-    a.href = `data:text/json,${encodeURIComponent(JSON.stringify(value))}`;
-    if (onComplete) {
-      onComplete();
-    }
+/**
+ * Update the backup link content.
+ */
+PreferencesEditor.prototype.updateBackupLink = async function() {
+  const a = document.querySelector('#backup');
+  if (a.href.startsWith('blob:')) {
+    // Revoke any previous URLs created from these blobs.
+    URL.revokeObjectURL(a.href);
+  }
+
+  const result = await runtimeSendMessage({
+    command: 'prefsExport',
+    asJson: true,
   });
+  const blob = new Blob([result.prefs], {type: 'text/json'});
+  a.href = URL.createObjectURL(blob);
 };
 
 /**
@@ -301,7 +324,7 @@ nassh.PreferencesEditor.prototype.updateBackupLink = function(onComplete) {
  *     object.  By appending ':alpha' to the key name, we can also locate
  *     the range input object.
  */
-nassh.PreferencesEditor.prototype.colorSave = function(key) {
+PreferencesEditor.prototype.colorSave = function(key) {
   const cinput = document.getElementById(key);
   const ainput = document.getElementById(key + ':alpha');
   const rgb = lib.colors.hexToRGB(cinput.value);
@@ -315,7 +338,7 @@ nassh.PreferencesEditor.prototype.colorSave = function(key) {
  * @param {!Element} input An HTML input element to update the corresponding
  *     preferences key.  Uses input.id to locate relevant preference.
  */
-nassh.PreferencesEditor.prototype.save = function(input) {
+PreferencesEditor.prototype.save = function(input) {
   // Skip ones we don't yet handle.
   if (input.disabled) {
     return;
@@ -361,7 +384,7 @@ nassh.PreferencesEditor.prototype.save = function(input) {
       try {
         value = JSON.parse(value);
       } catch (err) {
-        this.notify(nassh.msg('JSON_PARSE_ERROR', [key, err]), 5000);
+        this.notify(localize('JSON_PARSE_ERROR', [key, err]), 5000);
         value = prefs.get(key);
       }
       prefs.set(key, value);
@@ -382,7 +405,7 @@ nassh.PreferencesEditor.prototype.save = function(input) {
  * @param {string} pref The preference object to get the current state from.
  * @return {?string} The rgba color information.
  */
-nassh.PreferencesEditor.prototype.colorSync = function(key, pref) {
+PreferencesEditor.prototype.colorSync = function(key, pref) {
   const cinput = lib.notNull(document.getElementById(key));
   const ainput = lib.notNull(document.getElementById(key + ':alpha'));
 
@@ -408,7 +431,7 @@ nassh.PreferencesEditor.prototype.colorSync = function(key, pref) {
  *     corresponding preferences key.  Uses input.id to locate relevant
  *     preference.
  */
-nassh.PreferencesEditor.prototype.sync = function(input) {
+PreferencesEditor.prototype.sync = function(input) {
   const keys = input.id.split(':');
   const key = keys[0];
   const prefValue = this.prefs_.get(key);
@@ -458,7 +481,12 @@ nassh.PreferencesEditor.prototype.sync = function(input) {
       if (prefValue == null) {
         input.value = '';
       } else {
-        input.value = JSON.stringify(prefValue, null, '  ');
+        // Replace raw DEL characters with Unicode escapes.  We expect the
+        // conversion later on when saving the value will turn it back into
+        // the DEL character.  This is because Chrome will insert an actual
+        // DEL character into the text field which tends to be invisible.
+        input.value = JSON.stringify(prefValue, null, '  ').replace(
+            '\x7f', '\\u007f');
       }
       break;
   }
@@ -472,7 +500,7 @@ nassh.PreferencesEditor.prototype.sync = function(input) {
  *
  * @param {!Element} input An HTML input element to update from.
  */
-nassh.PreferencesEditor.prototype.onInputChange = function(input) {
+PreferencesEditor.prototype.onInputChange = function(input) {
   this.save(input);
   this.sync(input);
 };
@@ -482,7 +510,7 @@ nassh.PreferencesEditor.prototype.onInputChange = function(input) {
  *
  * Will basically rewrite the displayed HTML code on the fly.
  */
-nassh.PreferencesEditor.prototype.syncPage = function() {
+PreferencesEditor.prototype.syncPage = function() {
   const menu = document.getElementById('options-settings-menu');
   const eles = document.getElementById('settings');
 
@@ -521,7 +549,7 @@ nassh.PreferencesEditor.prototype.syncPage = function() {
  * @param {?Element} menu The menu to add linkage to.
  * @return {!Element} The new category section.
  */
-nassh.PreferencesEditor.prototype.addCategoryRow =
+PreferencesEditor.prototype.addCategoryRow =
     function(categoryDef, parent, menu) {
   const details = document.createElement('section');
   details.className = 'category-details';
@@ -543,7 +571,7 @@ nassh.PreferencesEditor.prototype.addCategoryRow =
   const a = document.createElement('a');
   a.textContent = desc;
   a.href = `#${anchor.name}`;
-  a.addEventListener('click', nassh.PreferencesEditor.onSettingsPageClick);
+  a.addEventListener('click', PreferencesEditor.onSettingsPageClick);
   li.appendChild(a);
   menu.appendChild(li);
 
@@ -557,7 +585,7 @@ nassh.PreferencesEditor.prototype.addCategoryRow =
  * @param {string} key
  * @param {!Element} parent
  */
-nassh.PreferencesEditor.prototype.addInputRow = function(key, parent) {
+PreferencesEditor.prototype.addInputRow = function(key, parent) {
   const input = this.createInput(key);
 
   // We want this element structure when we're done:
@@ -615,28 +643,26 @@ nassh.PreferencesEditor.prototype.addInputRow = function(key, parent) {
  * @param {string} key
  * @return {!Element}
  */
-nassh.PreferencesEditor.prototype.createInput = function(key) {
-  const prefsEditor = this;
-
-  const onchangeCursorReset = function() {
-      nassh.PreferencesEditor.debounce(this, function(input) {
-          // Chrome has a bug where it resets cursor position on us when
-          // we debounce the input.  So manually save & restore cursor.
-          const i = input.selectionStart;
-          prefsEditor.onInputChange(input);
-          if (document.activeElement === input) {
-            input.setSelectionRange(i, i);
-          }
-        });
-    };
-  let onchange = function() {
-      nassh.PreferencesEditor.debounce(this, function(input) {
-          prefsEditor.onInputChange(input);
-        });
-    };
+PreferencesEditor.prototype.createInput = function(key) {
+  const onchangeCursorReset = (event) => {
+    PreferencesEditor.debounce(event.target, (input) => {
+      // Chrome has a bug where it resets cursor position on us when
+      // we debounce the input.  So manually save & restore cursor.
+      const i = input.selectionStart;
+      this.onInputChange(input);
+      if (document.activeElement === input) {
+        input.setSelectionRange(i, i);
+      }
+    });
+  };
+  let onchange = (event) => {
+    PreferencesEditor.debounce(event.target, (input) => {
+      this.onInputChange(input);
+    });
+  };
   let oninput = null;
 
-  const addOption = function(parent, value) {
+  const addOption = (parent, value) => {
     const option = document.createElement('option');
     option.value = JSON.stringify(value);
     option.innerText = (value === null ? 'auto' : value);
@@ -683,6 +709,8 @@ nassh.PreferencesEditor.prototype.createInput = function(key) {
 
     case 'multiline-string':
       input = document.createElement('textarea');
+      input.setAttribute('autocomplete', 'off');
+      input.setAttribute('spellcheck', 'false');
       // Save simple strings immediately.
       oninput = onchangeCursorReset;
       onchange = null;
@@ -702,6 +730,8 @@ nassh.PreferencesEditor.prototype.createInput = function(key) {
     default:
       // We'll use JSON to go between object/user text.
       input = document.createElement('textarea');
+      input.setAttribute('autocomplete', 'off');
+      input.setAttribute('spellcheck', 'false');
       input.data = 'JSON';
       onchange = onchangeCursorReset;
       break;
@@ -719,7 +749,7 @@ nassh.PreferencesEditor.prototype.createInput = function(key) {
  * @param {string} key
  * @return {string}
  */
-nassh.PreferencesEditor.prototype.getPreferenceDescription = function(key) {
+PreferencesEditor.prototype.getPreferenceDescription = function(key) {
   const entry = hterm.PreferenceManager.defaultPreferences[key];
   if (entry === undefined) {
     return '';
@@ -735,7 +765,7 @@ nassh.PreferencesEditor.prototype.getPreferenceDescription = function(key) {
  * @param {string} key The hterm preference category object.
  * @return {string} The translated category text.
  */
-nassh.PreferencesEditor.prototype.getPreferenceName = function(key) {
+PreferencesEditor.prototype.getPreferenceName = function(key) {
   const entry = hterm.PreferenceManager.defaultPreferences[key];
   if (entry === undefined) {
     return '';
@@ -751,7 +781,7 @@ nassh.PreferencesEditor.prototype.getPreferenceName = function(key) {
  * @param {!Object} def The hterm preference category object.
  * @return {string} The translated category text.
  */
-nassh.PreferencesEditor.prototype.getCategoryDescription = function(def) {
+PreferencesEditor.prototype.getCategoryDescription = function(def) {
   const id = `TITLE_PREF_${def.id.toUpperCase()}`;
   return hterm.msg(id, [], def.text);
 };
@@ -760,7 +790,7 @@ nassh.PreferencesEditor.prototype.getCategoryDescription = function(def) {
  * @param {string} key
  * @return {string}
  */
-nassh.PreferencesEditor.prototype.getPreferenceType = function(key) {
+PreferencesEditor.prototype.getPreferenceType = function(key) {
   const entry = hterm.PreferenceManager.defaultPreferences[key];
   if (entry) {
     const prefType = entry['type'];
@@ -783,7 +813,7 @@ nassh.PreferencesEditor.prototype.getPreferenceType = function(key) {
  * @param {string} key
  * @return {!Array<string>}
  */
-nassh.PreferencesEditor.prototype.getPreferenceEnumValues = function(key) {
+PreferencesEditor.prototype.getPreferenceEnumValues = function(key) {
   const entry = hterm.PreferenceManager.defaultPreferences[key];
   if (entry) {
     const prefType = entry['type'];
@@ -800,7 +830,7 @@ nassh.PreferencesEditor.prototype.getPreferenceEnumValues = function(key) {
  * @param {string} key
  * @return {string}
  */
-nassh.PreferencesEditor.prototype.getPreferenceCategory = function(key) {
+PreferencesEditor.prototype.getPreferenceCategory = function(key) {
   const entry = hterm.PreferenceManager.defaultPreferences[key];
   if (entry) {
     return entry['category'];
@@ -812,14 +842,14 @@ nassh.PreferencesEditor.prototype.getPreferenceCategory = function(key) {
 /**
  * Reset all preferences to their default state and update the HTML objects.
  */
-nassh.PreferencesEditor.prototype.resetAll = function() {
+PreferencesEditor.prototype.resetAll = function() {
   const settings = document.getElementsByName('settings');
 
   this.prefs_.resetAll();
   for (let i = 0; i < settings.length; ++i) {
     this.sync(settings[i]);
   }
-  this.notify(nassh.msg('PREFERENCES_RESET'));
+  this.notify(localize('PREFERENCES_RESET'));
 };
 
 /**
@@ -827,7 +857,7 @@ nassh.PreferencesEditor.prototype.resetAll = function() {
  *
  * @param {!Element} input An HTML input element to reset.
  */
-nassh.PreferencesEditor.prototype.reset = function(input) {
+PreferencesEditor.prototype.reset = function(input) {
   const keys = input.id.split(':');
   const key = keys[0];
   this.prefs_.reset(key);
@@ -840,12 +870,12 @@ nassh.PreferencesEditor.prototype.reset = function(input) {
  * @param {string} msg The string to show to the user.
  * @param {number=} timeout Optional how long to show the message.
  */
-nassh.PreferencesEditor.prototype.notify = function(msg, timeout = 1000) {
+PreferencesEditor.prototype.notify = function(msg, timeout = 1000) {
   // Update status to let user know options were updated.
   clearTimeout(this.notifyTimeout_);
   const status = document.getElementById('label_status');
   status.innerText = msg;
   this.notifyTimeout_ = setTimeout(function() {
-      status.innerHTML = '&nbsp;';
+      status.innerText = '\u00A0';
     }, timeout);
 };

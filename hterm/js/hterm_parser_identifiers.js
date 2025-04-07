@@ -1,8 +1,8 @@
-// Copyright (c) 2015 The Chromium OS Authors. All rights reserved.
+// Copyright 2015 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import {hterm} from '../index.js';
 
 /**
  * Collections of identifier for hterm.Parser.
@@ -86,7 +86,7 @@ hterm.Parser.identifiers.keyCodes = {
   T: 84,
   Y: 89,
   U: 85,
-  // eslint-disable-next-line id-blacklist
+  // eslint-disable-next-line id-denylist
   I: 73,
   O: 79,
   P: 80,
@@ -171,7 +171,7 @@ hterm.Parser.identifiers.keyCodes = {
   KP_DECIMAL: 110,
   KP_PERIOD: 110,
 
-  // Chrome OS media keys
+  // ChromeOS media keys
   NAVIGATE_BACK: 166,
   NAVIGATE_FORWARD: 167,
   RELOAD: 168,
@@ -267,6 +267,17 @@ hterm.Parser.identifiers.actions = {
   },
 
   /**
+   * Select all lines in the terminal buffer.
+   *
+   * @param {!hterm.Terminal} terminal
+   * @return {!hterm.Keyboard.KeyActions}
+   */
+  selectAll: function(terminal) {
+    terminal.getScrollPort().selectAll();
+    return hterm.Keyboard.KeyActions.CANCEL;
+  },
+
+  /**
    * Clear the active screen and move the cursor to (0,0).
    *
    * @param {!hterm.Terminal} terminal
@@ -318,6 +329,28 @@ hterm.Parser.identifiers.actions = {
    */
   softReset: function(terminal) {
     terminal.softReset();
+    return hterm.Keyboard.KeyActions.CANCEL;
+  },
+
+  /**
+   * Copy current terminal selection.
+   *
+   * @param {!hterm.Terminal} terminal
+   * @return {!hterm.Keyboard.KeyActions}
+   */
+  copyCurrentSelection: function(terminal) {
+    terminal.copySelectionToClipboard();
+    return hterm.Keyboard.KeyActions.CANCEL;
+  },
+
+  /**
+   * Perform a paste operation.
+   *
+   * @param {!hterm.Terminal} terminal
+   * @return {!hterm.Keyboard.KeyActions}
+   */
+  pasteClipboard: function(terminal) {
+    terminal.paste();
     return hterm.Keyboard.KeyActions.CANCEL;
   },
 };

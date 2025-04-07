@@ -27,13 +27,16 @@
 		"message": "پاک کردن"
 	},
 	"command_complete": {
-		"message": "فرمان $1 با رمز وضعیت $2 خارج شد."
+		"message": "فرمان $1 با کد وضعیت $2 خارج شد."
 	},
 	"command_not_supported": {
 		"message": "$1 در این نسخه Chrome پشتیبانی نمی‌شود"
 	},
 	"command_startup_failed": {
 		"message": "راه‌اندازی $1 ناموفق بود: $2"
+	},
+	"confirm_button_label": {
+		"message": "تأیید"
 	},
 	"connect_button_label": {
 		"message": "اتصال"
@@ -47,12 +50,6 @@
 	"connection_dialog_name": {
 		"message": "کادر گفتگوی اتصال"
 	},
-	"console_crosh_options_notice": {
-		"message": "می‌دانستید صفحه‌ای اختصاصی برای گزینه‌ها وجود دارد؟\nدیگر نیاز به اصلاح مستقیم «_term» نیست!\nبرای باز کردن آن، $1 را فشار دهید یا روی این نشانی کلیک کنید:\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "می‌دانستید صفحه‌ای اختصاصی برای گزینه‌ها وجود دارد؟\nدیگر لازم نیست «_term» را مستقیماً تغییر دهید!\n$1"
-	},
 	"del_keycap": {
 		"message": "[DEL]"
 	},
@@ -60,7 +57,7 @@
 		"message": "حذف"
 	},
 	"disconnect_message": {
-		"message": "افزایه NaCl با رمز وضعیت $1 خارج شد."
+		"message": "برنامه با رمز وضعیت $1 خارج شد."
 	},
 	"enter_keycap": {
 		"message": "[ENTER]"
@@ -107,6 +104,9 @@
 	"field_username_placeholder": {
 		"message": "نام کاربری"
 	},
+	"file_label": {
+		"message": "فایل"
+	},
 	"found_relay": {
 		"message": "سرور رله پیدا شد: $1"
 	},
@@ -125,11 +125,29 @@
 	"hterm_button_block": {
 		"message": "مسدود کردن"
 	},
+	"hterm_button_close": {
+		"message": "بستن"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "بستن نوار جستجو"
+	},
+	"hterm_button_find": {
+		"message": "پیدا کردن"
+	},
+	"hterm_button_next": {
+		"message": "بعدی"
+	},
 	"hterm_button_page_down": {
 		"message": "پایین بردن صفحه"
 	},
 	"hterm_button_page_up": {
 		"message": "بالا بردن صفحه"
+	},
+	"hterm_button_previous": {
+		"message": "قبلی"
+	},
+	"hterm_find_result_count": {
+		"message": "$1 مورد منطبق"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "بار کردن $1 ناموفق بود"
@@ -138,7 +156,7 @@
 		"message": "درحال بار کردن $1 ..."
 	},
 	"hterm_name_pref_allow_images_inline": {
-		"message": "مجاز کردن نمایش تصویر متغیر"
+		"message": "مجاز کردن نمایش تصویر به‌خط"
 	},
 	"hterm_name_pref_alt_backspace_is_meta_backspace": {
 		"message": "Alt+Backspace همان Meta+Backspace است"
@@ -195,16 +213,16 @@
 		"message": "عملکرد جای‌گذاری Ctrl+V"
 	},
 	"hterm_name_pref_cursor_blink": {
-		"message": "چشمک زدن نشانگر"
+		"message": "چشمک زدن مکان‌نما"
 	},
 	"hterm_name_pref_cursor_blink_cycle": {
-		"message": "نرخ چشمک زدن نشانگر"
+		"message": "نرخ چشمک زدن مکان‌نما"
 	},
 	"hterm_name_pref_cursor_color": {
-		"message": "رنگ نشانگر نوشتار"
+		"message": "رنگ مکان‌نمای نوشتار"
 	},
 	"hterm_name_pref_cursor_shape": {
-		"message": "شکل نشانگر نوشتار"
+		"message": "شکل مکان‌نمای نوشتار"
 	},
 	"hterm_name_pref_desktop_notification_bell": {
 		"message": "ایجاد اعلان‌های میز کار برای زنگ‌های هشدار"
@@ -231,16 +249,22 @@
 		"message": "مجاز کردن نوشتن بریده‌دان ازراه‌دور"
 	},
 	"hterm_name_pref_enable_csi_j_3": {
-		"message": "مجاز کردن پاک کردن بافر پیمایش به عقب (CSI-J-3)"
+		"message": "مجاز کردن پاک کردن بافر پیمایش به‌عقب (CSI-J-3)"
 	},
 	"hterm_name_pref_enable_dec12": {
-		"message": "مجاز کردن تغییر چشمک زدن نشانگر نوشتار"
+		"message": "مجاز کردن تغییر چشمک زدن مکان‌نمای نوشتار"
 	},
 	"hterm_name_pref_enable_resize_status": {
 		"message": "نمایش ابعاد پایانه وقتی اندازه تغییر کرده است"
 	},
 	"hterm_name_pref_environment": {
 		"message": "متغیرهای محیط"
+	},
+	"hterm_name_pref_find_result_color": {
+		"message": "رنگ برجسته‌سازی «نتایج جستجو»"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "رنگ انتخابی برای برجسته‌سازی «نتایج جستجو»"
 	},
 	"hterm_name_pref_font_family": {
 		"message": "خانواده قلم نوشتار"
@@ -255,7 +279,7 @@
 		"message": "رنگ نوشتار"
 	},
 	"hterm_name_pref_hide_mouse_while_typing": {
-		"message": "پنهان کردن نشانگر موشواره درحین تایپ"
+		"message": "پنهان کردن مکان‌نمای موشواره درحین تایپ"
 	},
 	"hterm_name_pref_home_keys_scroll": {
 		"message": "عملکرد پیمایش کلید Home/End"
@@ -266,11 +290,14 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "استفاده از اتصال‌ها/ میان‌برهای صفحه‌کلید OS پیش‌فرض"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "اندازه لایه‌گذاری ارتفاع خط"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "کلیدهای رسانه، Fkeys هستند"
 	},
 	"hterm_name_pref_meta_sends_escape": {
-		"message": "کنترل کلید تغییردهنده Meta"
+		"message": "کنترل کلید توصیف‌گر Meta"
 	},
 	"hterm_name_pref_mouse_paste_button": {
 		"message": "دکمه جای‌گذاری موشواره"
@@ -282,7 +309,7 @@
 		"message": "عملکرد پیمایش کلید صفحه بالا/پایین"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "عملکرد تغییر برگه Alt+1..9"
+		"message": "عملکرد تغییر برگه/برنامه Alt+1..9"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "عملکرد پنجره جدید Ctrl+N"
@@ -308,8 +335,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "مجاز کردن کشیدن و رها کردن برای جای‌گذاری"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "دریافت رمزگذاری"
+	"hterm_name_pref_screen_border_color": {
+		"message": "رنگ حاشیه صفحه"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "اندازه حاشیه صفحه"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "اندازه لایی‌گذاری صفحه"
@@ -327,7 +357,7 @@
 		"message": "ضریب چرخ پیمایش موشواره"
 	},
 	"hterm_name_pref_scrollbar_visible": {
-		"message": "نمایان بودن نوار پیمایش"
+		"message": "رؤیت‌پذیری نوار پیمایش"
 	},
 	"hterm_name_pref_shift_insert_paste": {
 		"message": "جای‌گذاری Shift+Insert"
@@ -342,7 +372,7 @@
 		"message": "CSS سفارشی (URI)"
 	},
 	"hterm_name_pref_user_css_text": {
-		"message": "CSS سفارشی (نوشتار متغیر)"
+		"message": "CSS سفارشی (نوشتار به‌خط)"
 	},
 	"hterm_name_pref_word_break_match_left": {
 		"message": "توقف انتخاب خودکار (در سمت راست)"
@@ -353,20 +383,23 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "توقف انتخاب خودکار (در سمت راست)"
 	},
+	"hterm_notify_copy": {
+		"message": "کپی شد"
+	},
 	"hterm_options_button_label": {
 		"message": "گزینه‌ها"
 	},
 	"hterm_popup_inline_image": {
-		"message": "تصاویر متغیر"
+		"message": "تصاویر به‌خط"
 	},
 	"hterm_popup_inline_image_disabled": {
-		"message": "تصاویر متغیر غیرفعال شدند"
+		"message": "تصاویر به‌خط غیرفعال شدند"
 	},
 	"hterm_pref_allow_images_inline": {
 		"message": "اینکه به میزبان راه دور اجازه دهد تصاویر را در پایانه نمایش دهد یا نه.\n\nبه‌طور پیش‌فرض، تا وقتی انتخابی صورت گیرد، پیامی نشان می‌دهیم."
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "اگر تنظیم شود، بازنگاری Alt+Backspace->Delete در سیستم‌عامل Chrome واگرد می‌شود، طوری‌که Alt+Backspace همان Alt+Backspace باشد."
+		"message": "اگر تنظیم شود، بازنگاری Alt+Backspace->Delete در ChromeOS واگرد می‌شود، طوری‌که Alt+Backspace همان Alt+Backspace باشد."
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "روشی برای تشخیص AltGr انتخاب کنید.\n\n'null': تشخیص خودکار براساس navigator.language:\n      «fa» => «هیچ‌کدام»، در غیراین‌صورت => 'right-alt'\n'none': غیرفعال کردن هرگونه شبیه‌سازی AltGr.\n'ctrl- alt': فرض اینکه Ctrl+Alt به‌معنای AltGr باشد.\n'left-alt': فرض اینکه Alt سمت چپ به‌معنای AltGr باشد.\n'right-alt': فرض اینکه Alt سمت راست به‌معنای AltGr باشد."
@@ -384,7 +417,7 @@
 		"message": "رنگ پس‌زمینه برای نوشتار بدون هیچ مشخصه رنگی دیگری."
 	},
 	"hterm_pref_background_image": {
-		"message": "مقدار CSS تصویر پس‌زمینه. وقتی تصویری وجود ندارد، آن را خالی بگذارید.\n\nبرای مثال:\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "مقدار CSS تصویر پس‌زمینه. وقتی تصویری وجود ندارد، آن را خالی بگذارید.\n\nبرای مثال:\n  url(https://hterm.org/x/example/bg-img)\n  linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "مقدار CSS موقعیت تصویر پس‌زمینه.\n\nبرای مثال:\n  10% 10%\n  center"
@@ -423,13 +456,13 @@
 		"message": "اینکه مکان‌نمای نوشتار به‌طور پیش‌فرض چشمک‌زن باشد یا نه. این گزینه ممکن است در زمان اجرا ازطریق توالی گریز پایانه تغییر کند."
 	},
 	"hterm_pref_cursor_blink_cycle": {
-		"message": "سرعت چشمک زدن مکان‌نمای نوشتار به میلی‌ثانیه.\n\nآرایه‌ای دو عنصری، که عنصر اول به مدت‌زمان روشن بودن مکان‌نمای نوشتار و عنصر دوم به مدت‌زمان خاموش بودن آن مربوط است."
+		"message": "نرخ چشمک زدن مکان‌نمای نوشتار به میلی‌ثانیه.\n\nآرایه‌ای دو عنصری، که عنصر اول به مدت‌زمان روشن بودن مکان‌نمای نوشتار و عنصر دوم به مدت‌زمان خاموش بودن آن مربوط است."
 	},
 	"hterm_pref_cursor_color": {
 		"message": "رنگ مکان‌نمای نوشتار قابل‌مشاهده."
 	},
 	"hterm_pref_cursor_shape": {
-		"message": "شکل نشانگر نوشتار قابل‌مشاهده. این گزینه ممکن است در زمان اجرا ازطریق توالی گریز پایانه تغییر کند."
+		"message": "شکل مکان‌نمای نوشتار قابل‌مشاهده. این گزینه ممکن است در زمان اجرا ازطریق توالی گریز پایانه تغییر کند."
 	},
 	"hterm_pref_desktop_notification_bell": {
 		"message": "اگر روی «درست» تنظیم شده باشد، زنگ‌های پایانه در پس‌زمینه، «اعلان وب» ایجاد می‌کنند. https://www.w3.org/TR/notifications/‎\n\nنمایش اعلان‌ها به اجازه کاربر نیاز دارد. اگر این گزینه روی «درست» تنظیم شود، hterm ،درصورت لزوم، از کاربر کسب اجازه می‌کند. اگر درخواست اجازه ازطریق کنش کاربر صورت نگیرد، ممکن است مرورگرها آن را نشان ندهند.\n\nافزونه‌های Chrome که مجوز «اعلان‌ها» را دارند اجازه دارند اعلان‌ها را نمایش دهند."
@@ -456,16 +489,22 @@
 		"message": "اجازه به میزبان راه‌دور برای اینکه مستقیماً در بریده‌دان سیستم محلی بنویسید.\nهرگز بدون در نظر گرفتن این تنظیم، دسترسی به خواندن داده نمی‌شود.\n\nاین تنظیم برای کنترل دسترسی به ویژگی‌هایی مثل OSC-52 استفاده می‌شود."
 	},
 	"hterm_pref_enable_csi_j_3": {
-		"message": "آیا قابلیت «پاک کردن خطوط ذخیره‌شده» (حالت ۳) از فرمان «پاک کردن نمایش‌گر» (CSI-J) می‌تواند بافر پیمایش به عقب پایانه را پاک کند یا نه.\n\nفعال کردن این گزینه به‌طور پیش‌فرض ایمن است."
+		"message": "آیا قابلیت «پاک کردن خطوط ذخیره‌شده» (حالت ۳) از فرمان «پاک کردن نمایش‌گر» (CSI-J) می‌تواند بافر پیمایش به‌عقب پایانه را پاک کند یا نه.\n\nفعال کردن این گزینه به‌طور پیش‌فرض ایمن است."
 	},
 	"hterm_pref_enable_dec12": {
-		"message": "درنظر گرفتن تلاش میزبان برای تغییر وضعیت چشمک زدن نشانگر نوشتار با استفاده از DEC Private Mode 12."
+		"message": "درنظر گرفتن تلاش میزبان برای تغییر وضعیت چشمک زدن مکان‌نمای نوشتار با استفاده از DEC Private Mode 12."
 	},
 	"hterm_pref_enable_resize_status": {
 		"message": "اینکه وقتی پایانه اندازه را تغییر می‌دهد، ابعاد پایانه نشان داده شود یا نه."
 	},
 	"hterm_pref_environment": {
 		"message": "تنظیمات اولیه متغیرهای محیطی، به‌عنوان شیء."
+	},
+	"hterm_pref_find_result_color": {
+		"message": "رنگ پس‌زمینه برای برجسته کردن «نتایج جستجو»."
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "رنگ پس‌زمینه برای برجسته کردن «نتیجه جستجوی» انتخابی"
 	},
 	"hterm_pref_font_family": {
 		"message": "خانواده قلم پیش‌فرض برای نوشتار پایانه."
@@ -486,10 +525,13 @@
 		"message": "اگر «درست» باشد، دکمه‌های Home/End نوار پیمایش پایانه را کنترل می‌کند و دکمه‌های Shift+Home/Shift+End به میزبان راه‌دور ارسال می‌شود. اگر «نادرست» باشد، دکمه‌های Home/End به میزبان راه‌دور ارسال می‌شود و Shift+Home /Shift+End عمل پیمایش را انجام می‌دهد."
 	},
 	"hterm_pref_keybindings": {
-		"message": "نگاشتی از توالی کلید به کنش‌های کلید. توالی کلید شامل صفر یا چند کلید تغییردهنده به همراه کد یک کلید است. کدهای کلید می‌تواند اعداد بر مبنای اعشاری یا شانزده‌تایی، یا یک شناسه کلید باشد. می‌توان برای عملکردهای کلید، رشته‌ای برای ارسال به میزبان یا یک شناسه عملکرد تعیین کرد. برای توضیحات کامل این قالب، به https://goo.gl/LWRndr مراجعه کنید.\n\nنمونه اتصال کلید‌ها:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\"،\n  \"Ctrl+Shift+L\": \"PASS\"،\n  \"Ctrl+H\": \"'Hello World'\"\n}"
+		"message": "نگاشتی از توالی کلید به کنش‌های کلید. توالی کلید شامل صفر یا چند کلید توصیف‌گر به‌همراه کد یک کلید است. کدهای کلید می‌تواند اعداد بر مبنای اعشاری یا شانزده‌شانزدهی، یا یک شناسه کلید باشد. می‌توان برای عملکردهای کلید، رشته‌ای برای ارسال به میزبان یا یک شناسه عملکرد تعیین کرد. برای توضیحات کامل این قالب، به https://hterm.org/x/docs/keyboard-bindings مراجعه کنید.\n\nنمونه اتصال کلید‌ها:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\"،\n  \"Ctrl+Shift+L\": \"PASS\"،\n  \"Ctrl+H\": \"'Hello World'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "اینکه به‌جای ضبط همیشگی برای استفاده خود hterm باید اتصالات معمول صفحه‌کلید OS درنظر گرفته شود یا نه."
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "اندازه لایه‌گذاری به پیکسل بین هر ردیف صفحه پایانه."
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "اگر روی «درست» تنظیم شود، کلیدهای رسانه‌ای را به معادل کلیدهای F آن‌ها تبدیل می‌کند. اگر روی «نادرست» تنظیم شود، اجازه می‌دهد مرورگر کلیدها را کنترل کند."
@@ -498,16 +540,16 @@
 		"message": "وقتی درحال نگه داشتن کلید «مِتا»، کلیدی فشار داده شود، پیشوند ESC را ارسال می‌کند.\n\nبرای مثال، وقتی فعال باشد، با فشار دادن Meta+K ، ترکیب ‎^[k ارسال می‌شود، درست مثل‌اینکه Escape و سپس k را تایپ کرده باشید. وقتی غیرفعال باشد، فقط k ارسال می‌شود."
 	},
 	"hterm_pref_mouse_paste_button": {
-		"message": "‏دکمه جای‌گذاری موشواره یا null برای تشخیص خودکار.\n\nدر حالت تشخیص خودکار، ما در پلتفورم‌های غیر X11 (ازجمله سیستم‌عامل Chrome) از دکمه وسط موشواره استفاده می‌کنیم. در پلتفورم‌های X11، (به دلیل اینکه مدیر پنجره داخلی باید ازطریق دکمه وسط موشواره جای‌گذاری را انجام دهد) ما از دکمه راست موشواره استفاده می‌کنیم.\n\n‎0 == left (primary) button.‎\n‎1 == middle (auxiliary) button.‎\n‎2 == right (secondary) button.‎\n\nاین گزینه مستقل از تنظیم جای‌گذاری با کلیک راست عمل می‌کند.\n\nنکته: این گزینه موشواره چپ‌دست و راست‌دست را به‌درستی مدیریت می‌کند."
+		"message": "از دکمه موشواره برای جای‌گذاری استفاده می‌شود.\n\nبرای شناسایی خودکار، در پلاتفرم‌های غیر X11 (ازجمله ChromeOS) از دکمه وسط موشواره استفاده می‌کنیم. در پلاتفرم‌های X11، (به‌دلیل اینکه مدیر پنجره باید ازطریق دکمه وسط موشواره جای‌گذاری را انجام دهد)، از دکمه راست موشواره استفاده می‌کنیم.\n\n0 == دکمه چپ (اصلی).\n1 == دکمه وسط (کمکی).\n2 == دکمه راست (ثانوی).\n\nاین گزینه مستقل از تنظیم جای‌گذاری با کلیک راست عمل می‌کند.\n\nتوجه: دکمه‌های اصلی و ثانویه متناسب با موشواره‌های ویژه افراد چپ‌دست و راست‌دست تنظیم می‌شوند."
 	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "جای‌گذاری با کلیک دکمه راست موشواره.\n\nاین گزینه مستقل از تنظیم «mouse-paste-button» (دکمه جای‌گذاری موشواره) عمل می‌کند.\n\nنکته: این گزینه موشواره چپ‌دست و راست‌دست را به‌درستی مدیریت می‌کند."
+		"message": "جای‌گذاری با کلیک روی دکمه راست موشواره.\n\nاین گزینه مستقل از تنظیم «mouse-paste-button» است.\n\nتوجه: دکمه‌های اصلی و ثانویه متناسب با موشواره‌های ویژه افراد چپ‌دست و راست‌دست تنظیم می‌شوند."
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "اگر «درست» باشد، دکمه‌های Page Up/Page Down نوار پیمایش پایانه را کنترل می‌کند و دکمه‌های Shift+Page Up/Shift+Page Down به میزبان راه‌دور ارسال می‌شود. اگر «نادرست» باشد، کلید‌های Page Up/Page Down به میزبان راه‌دور ارسال می‌شود و Shift+Page Up/Shift+Page Down عمل پیمایش را انجام می‌دهد."
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "آیا ترکیب کلیدهای Alt+1..9 به مرورگر ارسال شود یا نه.\n\nاین گزینه هنگام اجرای hterm در برگه مرورگر سودمند است، به‌طوری که باعث می‌شود میان‌برهای صفحه‌کلید «جابه‌جایی به برگه» را در Chrome ازدست ندهید. هنگامی‌که آن را در برگه اجرا نمی‌کنید، بهتر است این کلیدها را به میزبان ارسال کنید تا بتوان از این کلیدها را در vim یا emacs استفاده کرد.\n\nاگر روی درست تنظیم شود، مرورگر ترکیب کلیدهای Alt+1..9 را مدیریت می‌کند. اگر روی نادرست تنظیم شود، ترکیب کلیدهای Alt+1..9 به میزبان ارسال می‌شود. اگر روی «تهی» تنظیم شود، تشخیص خودکار براساس پلتفورم مرورگر و نوع پنجره انجام می‌شود."
+		"message": "آیا ترکیب کلیدهای Alt+1..9 به مرورگر ارسال شود یا نه.\n\nاین گزینه هنگام اجرای hterm در برگه مرورگر سودمند است، به‌طوری که باعث می‌شود میان‌برهای صفحه‌کلید «جابه‌جایی به برگه» را در Chrome ازدست ندهید. هنگامی‌که آن را در برگه اجرا نمی‌کنید، بهتر است این کلیدها را به میزبان ارسال کنید تا بتوان از این کلیدها در vim یا emacs استفاده کرد.\n\nاگر روی درست تنظیم شود، مرورگر ترکیب کلیدهای Alt+1..9 را مدیریت می‌کند. اگر روی نادرست تنظیم شود، ترکیب کلیدهای Alt+1..9 به میزبان ارسال می‌شود. اگر روی «تهی» تنظیم شود، تشخیص خودکار براساس پلتفورم مرورگر و نوع پنجره انجام می‌شود."
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "آیا Ctrl+N به مرورگر ارسال شود یا نه.\n\nاگر روی درست تنظیم شود، مرورگر از Ctrl+N به‌عنوان میان‌بر صفحه‌کلید «پنجره جدید» استفاده می‌کند. اگر روی نادرست تنظیم شود، Ctrl+N به میزبان ارسال خواهد شد."
@@ -533,8 +575,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "اگر روی درست تنظیم شود، نوشتار کشیده‌شده و رهاشده در پایانه جای‌گذاری می‌شود.\nاگر روی نادرست تنظیم شود، نوشتار رهاشده نادیده گرفته می‌شود."
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "کدبندی موردانتظار را برای داده‌های دریافتی از میزبان تنظیم می‌کند.\nاگر کدبندی‌ها باهم مطابقت نداشته باشد، ممکن است خطاهای تصویری مشاهده شود.\n\nمقادیر معتبر «utf-8» و «raw» است."
+	"hterm_pref_screen_border_color": {
+		"message": "رنگ مخصوص حاشیه اطراف صفحه پایانه.\n\nبرای ایجاد کردن خطی قابل‌مشاهده در لبه‌های صفحه، رنگ حاشیه اطراف صفحه پایانه را کنترل می‌کند."
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "اندازه حاشیه به پیکسل در اطراف صفحه پایانه.\n\nبرای ایجاد کردن خطی قابل‌مشاهده در لبه‌های صفحه، اندازه حاشیه اطراف صفحه پایانه را کنترل می‌کند."
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "اندازه لایی‌گذاری به پیکسل در اطراف حاشیه صفحه پایانه.\n\nاین مورد اندازه حاشیه اطراف صفحه پایانه را کنترل می‌کند تا کاربر بتواند چند لایی‌گذاری قابل‌مشاهده را به لبه‌های صفحه اضافه کند."
@@ -567,7 +612,7 @@
 		"message": "نشانی وب برگه سبک نگارش برای قرار گرفتن در سند پایانه."
 	},
 	"hterm_pref_user_css_text": {
-		"message": "متن CSS سفارشی برای تعیین سبک در پایانه."
+		"message": "متن CSS سفارشی برای سبک‌پردازی پایانه."
 	},
 	"hterm_pref_word_break_match_left": {
 		"message": "عبارت باقاعده برای توقف تطبیق دادن در سمت راست (شروع) یک انتخاب.\n\nمعمولاً این گزینه، گروهی نویسه برای رد کردن برخی نویسه‌ها است.\nما به‌صورت پیش‌فرض به «~» و «.» به‌عنوان مسیرهایی که عبارت اغلب با آن‌ها شروع می‌شود، اجازه می‌دهیم."
@@ -641,9 +686,6 @@
 	"loading_label": {
 		"message": "درحال بار کردن…"
 	},
-	"migrate_to_ext": {
-		"message": "اعلان: لطفاً به افزونه «پوسته امن» جدید ($1) بروید.\nChrome Apps منسوخ شده‌اند تا این نسخه دیگر به‌روزرسانی‌ها را دریافت نکند.\nلطفاً برای جزئیات بیشتر، راهنمای انتقال ($2) را ببینید."
-	},
 	"missing_param": {
 		"message": "پارامتری که موجود نیست: $1"
 	},
@@ -660,7 +702,7 @@
 		"message": "رونوشت فایل در پایانه"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "تغییر فهرست راهنمای کار"
+		"message": "تغییر دایرکتوری کار از دور"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "تغییر گروه مسیرها"
@@ -675,7 +717,7 @@
 		"message": "پاک کردن"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "صفحه پایانه فعلی را پاک کنید."
+		"message": "پاک کردن صفحه پایانه فعلی"
 	},
 	"nasftp_cmd_clip": {
 		"message": "کلیپ"
@@ -696,7 +738,7 @@
 		"message": "کپی"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "کپی کردن منبع در مقصد"
+		"message": "کپی کردن مسیر راه‌دور در مسیر راه‌دور دیگر"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "حذف فایل‌ها"
@@ -720,7 +762,7 @@
 		"message": "بارگیری فایل: $1 به‌عنوان $2"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "بارگیری فایل‌ها"
+		"message": "بارگیری یک فایل"
 	},
 	"nasftp_cmd_help": {
 		"message": "راهنما"
@@ -728,14 +770,29 @@
 	"nasftp_cmd_help_help": {
 		"message": "این صفحه راهنما"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "تغییر دایرکتوری کار محلی"
+	},
 	"nasftp_cmd_list": {
 		"message": "فهرست"
 	},
 	"nasftp_cmd_list_help": {
 		"message": "فهرست‌بندی جزئیات فهرست راهنما"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "فهرست کردن جزئیات دایرکتوری محلی"
+	},
 	"nasftp_cmd_ln_help": {
 		"message": "ایجاد پیوند در مسیر مرتبط با هدف"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "نمایش دایرکتوری کار محلی فعلی"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "دایرکتوری کار محلی: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "بارگیری چند فایل"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "ایجاد فهرست‌های راهنما"
@@ -745,6 +802,21 @@
 	},
 	"nasftp_cmd_move_help": {
 		"message": "تغییر نام فایل"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "بارگذاری چند فایل"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "ازسر گرفتن بارگیری چند فایل"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "ازسر گرفتن بارگذاری چند فایل"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "اولویت‌ها"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "تنظیم کردن یا برداشتن تنظیم اولویت"
 	},
 	"nasftp_cmd_prompt": {
 		"message": "فرمان"
@@ -762,7 +834,7 @@
 		"message": "بارگذاری فایل: $1 به‌عنوان $2 ($3)"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "نمایش فهرست راهنمای کار فعلی"
+		"message": "نمایش دایرکتوری کار از دور فعلی"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "فهرست راهنمای کار ازراه‌دور: $1"
@@ -782,6 +854,9 @@
 	"nasftp_cmd_realpath_help": {
 		"message": "مسیرهای کانونیک کردن"
 	},
+	"nasftp_cmd_reget_help": {
+		"message": "ازسر گرفتن بارگیری یک فایل"
+	},
 	"nasftp_cmd_rename": {
 		"message": "تغییر نام"
 	},
@@ -798,7 +873,7 @@
 		"message": "نمایش"
 	},
 	"nasftp_cmd_show_help": {
-		"message": "نمایش متغیر فایل‌ها"
+		"message": "نمایش به‌خط فایل‌ها"
 	},
 	"nasftp_cmd_stat": {
 		"message": "آمار"
@@ -818,6 +893,12 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "ایجاد پیوند نمادین در مسیر مرتبط با هدف"
 	},
+	"nasftp_cmd_touch": {
+		"message": "لمس کردن"
+	},
+	"nasftp_cmd_touch_help": {
+		"message": "به‌روزرسانی زمان اصلاح و دسترسی به فایل‌ها"
+	},
 	"nasftp_cmd_truncate": {
 		"message": "کاهش"
 	},
@@ -834,7 +915,7 @@
 		"message": "نمایش نسخه پروتکل فعلی"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "اطلاعات نسخه پروتکل SFTP:\n  محلی: $1\n  سرور: $1"
+		"message": "اطلاعات نسخه پروتکل SFTP:\n  محلی: $1\n  سرور: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: پایان فایل"
@@ -855,7 +936,7 @@
 		"message": "خطا: $1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: افزونه «$2» در دسترس نیست"
+		"message": "$1: افزونه الزامی «$2» در این سرور دردسترس نیست"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2: فایلی معمولی نیست"
@@ -869,6 +950,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: تعداد متغیرهای مستقل بسیار زیاد است"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: متغیر مستقل ناشناس «$2»"
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: فرمان ناشناس"
 	},
@@ -880,6 +964,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "$1 بایت در $2 ثانیه ($3/ ثانیه) منتقل شد"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "اگر بارگیری کار نمی‌کند، این را اجرا کنید: $1"
 	},
 	"nassh_options_error": {
 		"message": "گزینه نامشخص: $1"
@@ -900,7 +987,7 @@
 		"message": "[نکته حرفه‌ای] برای اینکه کلید Ctrl+W پایانه‌تان را نبندد، «بازکردن به‌عنوان پنجره» یا «تمام صفحه» را انتخاب کنید!\n[نکته حرفه‌ای] برای اطلاعات بیشتر، به $1 مراجعه کنید."
 	},
 	"plugin_loading": {
-		"message": "در حال بارگیری افزایه NaCl..."
+		"message": "درحال بار کردن برنامه $1…"
 	},
 	"plugin_loading_complete": {
 		"message": " تمام."
@@ -912,7 +999,7 @@
 		"message": "برای باز کردن برگه جدید، Ctrl را نگه دارید."
 	},
 	"pref_backup_filename": {
-		"message": "تنظیمات برگزیده پوسته امن Backup.json"
+		"message": "اولویت‌های پوسته امن Backup.json"
 	},
 	"preferences_header_ssh_files": {
 		"message": "فایل‌های SSH"
@@ -923,8 +1010,14 @@
 	"preferences_header_uri": {
 		"message": "کنترل‌کننده‌های URI"
 	},
+	"preferences_key_is_local": {
+		"message": "اولویت محلی"
+	},
+	"preferences_key_is_synced": {
+		"message": "اولویت همگام‌سازی‌شده"
+	},
 	"preferences_reset": {
-		"message": "تمام تنظیمات برگزیده بازنشانی شد!"
+		"message": "همه اولویت‌ها بازنشانی شدند!"
 	},
 	"protocol_register_button": {
 		"message": "ثبت کنترل‌کنندگان پروتکل"
@@ -948,10 +1041,16 @@
 		"message": "اندازه خوانش (کیلوبایت)"
 	},
 	"reconnect_message": {
-		"message": "دوباره متصل شود(R)، اتصال دیگری انتخاب شود(C)، یا خارج می‌شوید(E)؟"
+		"message": "دوباره متصل شود(R) (پیش‌فرض)، اتصال دیگری انتخاب شود(C)، یا خارج می‌شوید(E)؟"
+	},
+	"relay_auth_error": {
+		"message": "هنگام اصالت‌سنجی با سرور رله خطایی روی داد: $1"
 	},
 	"relay_retry": {
 		"message": "در حال تلاش مجدد…"
+	},
+	"remove_label": {
+		"message": "برداشتن"
 	},
 	"request_pin_prompt": {
 		"message": "برای باز کردن قفل کلید $1 در «$2 ($3)»، پین را وارد کنید ($4 تلاش باقی‌مانده):"
@@ -961,6 +1060,9 @@
 	},
 	"save_label": {
 		"message": "ذخیره"
+	},
+	"select_label": {
+		"message": "انتخاب"
 	},
 	"send_feedback_label": {
 		"message": "ارسال بازخورد"
@@ -974,14 +1076,92 @@
 	"ssh_argstr_label": {
 		"message": "متغیرهای مستقل SSH"
 	},
+	"ssh_cert_check_error": {
+		"message": " انجام نشد: $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "درحال بازآوری گواهینامه SSH…"
+	},
+	"ssh_cert_check_result": {
+		"message": " حدود $1 ساعت تا انقضا باقی مانده است"
+	},
+	"ssh_cert_check_start": {
+		"message": "درحال بررسی تازگی گواهینامه SSH…"
+	},
 	"stream_open_error": {
 		"message": "باز کردن جریان $1 انجام نشد: $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "پاک کردن پایانه"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "سرپرست شما این ماشین مجازی را غیرفعال کرده است"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "برای حذف کردن مورد، کلید حذف را فشار دهید."
+	},
 	"terminal_font_unavailable": {
 		"message": "«$1» در دسترس نیست"
+	},
+	"terminal_home_add_ssh": {
+		"message": "افزودن SSH"
+	},
+	"terminal_home_default_identity": {
+		"message": "[پیش‌فرض]"
+	},
+	"terminal_home_developer_settings": {
+		"message": "تنظیمات توسعه‌دهنده"
+	},
+	"terminal_home_edit_linux": {
+		"message": "ویرایش Linux"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "ویرایش SSH"
+	},
+	"terminal_home_import_identity": {
+		"message": "وارد کردن"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "برای مدیریت Linux به «گزینه‌های توسعه‌دهندگان» بروید"
+	},
+	"terminal_home_manage": {
+		"message": "مدیریت"
+	},
+	"terminal_home_mount": {
+		"message": "نصب کردن در Files"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "این برگه را باز نگه دارید. درصورت بستن این برگه، اتصال نصب برنامه Files حذف خواهد شد"
+	},
+	"terminal_home_new_linux": {
+		"message": "Linux جدید"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "اتصال «پوسته ایمن» جدید"
+	},
+	"terminal_home_set_up": {
+		"message": "راه‌اندازی"
+	},
+	"terminal_home_ssh_command": {
+		"message": "فرمان"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "نام اتصال"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "سرپرستتان «پوسته ایمن» (SSH) را غیرفعال کرده است"
+	},
+	"terminal_home_ssh_empty": {
+		"message": "اتصال به دستگاه‌های راه دور در اینجا نشان داده می‌شود"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "مقصد را با «username@hostname» مشخص کنید"
+	},
+	"terminal_home_terminal_settings": {
+		"message": "تنظیمات پایانه"
+	},
+	"terminal_input_label": {
+		"message": "ورودی پایانه"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "رنگ‌های ANSI"
@@ -1004,6 +1184,12 @@
 	"terminal_name_pref_image": {
 		"message": "تصویر"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "ارتفاع خط"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "محدودیت پیمایش به‌عقب"
+	},
 	"terminal_name_pref_shape": {
 		"message": "شکل"
 	},
@@ -1019,11 +1205,17 @@
 	"terminal_pref_bell": {
 		"message": "زنگ پایانه شنیداری."
 	},
+	"terminal_pref_line_height": {
+		"message": "ارتفاع خط برای هریک از ردیف‌های صفحه نهایی."
+	},
 	"terminal_preview_label": {
 		"message": "پیش‌نمایش"
 	},
 	"terminal_profile_label": {
-		"message": "نمایه کنونی"
+		"message": "نمایه"
+	},
+	"terminal_profile_name_label": {
+		"message": "نام نمایه"
 	},
 	"terminal_reset_menu_label": {
 		"message": "بازنشانی پایانه"
@@ -1031,8 +1223,11 @@
 	"terminal_settings_about_label": {
 		"message": "درباره"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "تصویر خیلی بزرگ است"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "نشانی وب تصویر پس‌زمینه. باید با «http://‎» یا «https://‎» شروع شود. وقتی تصویری وجود ندارد، آن را خالی بگذارید.\n\nبرای مثال:\n  https://goo.gl/anedTK"
+		"message": "یک فایل تصویر پس‌زمینه از رایانه‌تان انتخاب کنید."
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "خودکار"
@@ -1049,20 +1244,35 @@
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "زیرخط"
 	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "ایجاد نمایه جدید"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "اتصال‌هایی که از این نمایه استفاده می‌کند به نمایه پیش‌فرض (default) تغییر خواهد یافت"
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "$1 حذف شود؟"
+	},
 	"terminal_settings_reset_dialog_message": {
-		"message": "مطمئنید می‌خواهید طرح زمینه را به پیش‌فرض‌های آن بازنشانی کنید؟"
+		"message": "مطمئنید می‌خواهید زمینه را به پیش‌فرض‌های آن بازنشانی کنید؟"
 	},
 	"terminal_settings_reset_dialog_title": {
-		"message": "بازنشانی طرح زمینه"
+		"message": "بازنشانی زمینه"
 	},
 	"terminal_settings_reset_label": {
-		"message": "بازنشاندن"
+		"message": "بازنشانی"
 	},
 	"terminal_theme_classic_label": {
 		"message": "قدیمی"
 	},
 	"terminal_theme_dark_label": {
 		"message": "تیره"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "شفق"
+	},
+	"terminal_theme_forest_label": {
+		"message": "جنگل"
 	},
 	"terminal_theme_haze_label": {
 		"message": "غبار"
@@ -1071,10 +1281,10 @@
 		"message": "روشن"
 	},
 	"terminal_theme_solarized_dark_label": {
-		"message": "طرح زمینه تیره Solarized"
+		"message": "زمینه تاریک Solarized"
 	},
 	"terminal_theme_solarized_light_label": {
-		"message": "طرح زمینه روشن Solarized"
+		"message": "زمینه روشن Solarized"
 	},
 	"terminal_title_ansi_color_tooltip_0": {
 		"message": "رنگ ۰: سیاه"
@@ -1134,7 +1344,7 @@
 		"message": "عملکرد"
 	},
 	"terminal_title_pref_cursor": {
-		"message": "نشانگر"
+		"message": "مکان‌نما"
 	},
 	"terminal_title_pref_keyboard": {
 		"message": "صفحه‌کلید"
@@ -1154,8 +1364,20 @@
 	"terminal_title_settings": {
 		"message": "تنظیمات"
 	},
+	"terminal_title_terminal": {
+		"message": "ترمینال"
+	},
 	"terminal_title_theme": {
-		"message": "طرح زمینه"
+		"message": "زمینه"
+	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "کنترل‌کننده Tmux با خطایی مواجه شد:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "حالت ادغام Tmux فعال شد. برای جدا کردن tmux، کلیدهای Ctrl-C را فشار دهید، یا فرمان‌های tmux را وارد کنید"
+	},
+	"terminal_too_much_output_message": {
+		"message": "تعداد خروجی‌ها برای اعلان زیاد است. برای خواندن، به‌طور دستی به ردیف‌ها پیمایش کنید."
 	},
 	"terminal_try_again_with_internet": {
 		"message": "به اینترنت متصل شوید و دوباره امتحان کنید."
@@ -1167,40 +1389,40 @@
 		"message": "هنگام اجرا در پنجره‌ای، Ctrl+Shift+N می‌تواند جلسه دیگری را باز کند."
 	},
 	"tip_11": {
-		"message": "می‌توانید کلیدها/ میان‌برها را دوباره مرتبط کنید: https://goo.gl/LWRndr"
+		"message": "می‌توانید کلیدها/ میان‌برها را دوباره مرتبط کنید: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "برای احراز هویت ssh از Yubikeys و سایر کارت‌های هوشمند استفاده می‌کند: https://goo.gl/Hu2o3v"
+		"message": "از Yubikeys و سایر کارت‌های هوشمند برای اصالت‌سنجی ssh استفاده می‌کند: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "نمایش تصاویر متغیر: https://goo.gl/MnSysj"
+		"message": "نمایش به‌خط تصاویر: https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "با نگه داشتن کلید Ctrl (کلید Cmd در سیستم‌عامل Mac) و کلیک راست کردن، منوی بافتی نشان داده می‌شود."
 	},
 	"tip_2": {
-		"message": "با استفاده از hterm-notify، اعلان‌ها را در مرورگر نمایش دهید: https://goo.gl/ZNxGdF"
+		"message": "با‌استفاده از hterm-notify، اعلان‌ها را در مرورگر نمایش دهید: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "با تایپ کردن «ssh <profile name>‎» از omnibox متصل شوید: https://goo.gl/V7o8ki"
+		"message": "با تایپ کردن «ssh<Tab><profile name>» از omnibox متصل شوید: https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
-		"message": "«سیستم‌عامل Chrome» می‌تواند سیستم‌های فایل را ازطریق SFTP بنشاند و ازطریق برنامه Files مرور کند. به‌جای «اتصال» از «نشاندن SFTP» استفاده کنید."
+		"message": "ChromeOS می‌تواند سیستم‌های فایل را ازطریق SFTP بنشاند و ازطریق برنامه Files مرور کند. به‌جای «اتصال» از «پایه SFTP» استفاده کنید."
 	},
 	"tip_5": {
-		"message": "با استفاده از ssh:// links in web pages متصل شوید یا نشانکی را ذخیره کنید: https://goo.gl/zS8EZD"
+		"message": "بااستفاده ازپیوندهای ‎ssh://‎ در صفحه‌های وب متصل شوید یا نشانک ذخیره کنید: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "با استفاده از ۱۶ رنگ اصلی، ۲۵۶ رنگ، و رنگ‌های کامل ۲۴ بیتی، خروجی/ فرمان را رنگ کنید: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "با استفاده از OSC-52، از emacs/vim/etc...‎ در بریده‌دان کپی کنید: https://goo.gl/XSnyLo"
+		"message": "بااستفاده از OSC-52 از emacs،‏ vim و غیره، نوشتار را در بریده‌دان کپی کنید: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "ازطریق chromium-hterm@chromium.org، با کاربران همکار hterm/Secure Shell گپ بزنید: https://goo.gl/RYHiK"
+		"message": "ازطریق chromium-hterm@chromium.org، با کاربران همکار hterm/Secure Shell گپ بزنید: https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "اشکالی پیدا کردید؟ می‌خواهید ویژگی جدیدی درخواست کنید؟ به ما اطلاع دهید: https://goo.gl/vb94JY"
+		"message": "اشکالی پیدا کرده‌اید؟  می‌خواهید ویژگی جدیدی را درخواست کنید؟  به ما اطلاع دهید: https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "خطای غیرمنتظره‌ای روی داد، برای جزئیات بیشتر لطفاً کنسول جاوااسکریپت را بررسی کنید."
@@ -1210,6 +1432,9 @@
 	},
 	"unmount_button_label": {
 		"message": "پیاده‌سازی SFTP"
+	},
+	"url_label": {
+		"message": "نشانی وب"
 	},
 	"welcome_changelog": {
 		"message": "گزارش تغییرات/ یادداشت‌های انتشار: $1"

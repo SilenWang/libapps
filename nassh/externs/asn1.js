@@ -1,4 +1,4 @@
-// Copyright 2019 The Chromium OS Authors. All rights reserved.
+// Copyright 2019 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -8,13 +8,13 @@
  * @externs
  */
 
-var asn1js$$module$js$nassh_deps_rollup = {};
+var asn1js$$module$js$deps_pkijs_rollup = {};
 
 /**
  * @param {!ArrayBuffer} buffer
  * @return {{offset: number, result: !BaseBlock}}
  */
-asn1js$$module$js$nassh_deps_rollup.fromBER = function(buffer) {};
+asn1js$$module$js$deps_pkijs_rollup.fromBER = function(buffer) {};
 
 class BaseBlock {
   constructor() {

@@ -35,6 +35,9 @@
 	"command_startup_failed": {
 		"message": "Не вдалося запустити команду $1: $2"
 	},
+	"confirm_button_label": {
+		"message": "Підтвердити"
+	},
 	"connect_button_label": {
 		"message": "Підключити"
 	},
@@ -47,12 +50,6 @@
 	"connection_dialog_name": {
 		"message": "Діалогове вікно з'єднання"
 	},
-	"console_crosh_options_notice": {
-		"message": "Чи знаєте ви про спеціальну сторінку з параметрами?\nБільше не потрібно змінювати безпосередньо параметр term_.\nЩоб відкрити цю сторінку, натисніть $1 або\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "Чи знаєте ви про спеціальну сторінку з параметрами?\nБільше не потрібно змінювати безпосередньо параметр term_.\n$1"
-	},
 	"del_keycap": {
 		"message": "[DEL]"
 	},
@@ -60,7 +57,7 @@
 		"message": "Видалити"
 	},
 	"disconnect_message": {
-		"message": "Плагін NaCl завершив роботу з кодом статусу $1."
+		"message": "Програма завершила роботу з кодом статусу $1."
 	},
 	"enter_keycap": {
 		"message": "[ENTER]"
@@ -107,6 +104,9 @@
 	"field_username_placeholder": {
 		"message": "ім'я користувача"
 	},
+	"file_label": {
+		"message": "Файл"
+	},
 	"found_relay": {
 		"message": "Знайдено сервер-ретранслятор: $1"
 	},
@@ -125,11 +125,29 @@
 	"hterm_button_block": {
 		"message": "Заблокувати"
 	},
+	"hterm_button_close": {
+		"message": "Закрити"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "Закрити панель пошуку"
+	},
+	"hterm_button_find": {
+		"message": "Шукати"
+	},
+	"hterm_button_next": {
+		"message": "Далі"
+	},
 	"hterm_button_page_down": {
 		"message": "Сторінка вниз"
 	},
 	"hterm_button_page_up": {
 		"message": "Сторінка вгору"
+	},
+	"hterm_button_previous": {
+		"message": "Назад"
+	},
+	"hterm_find_result_count": {
+		"message": "Збігів: $1"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "Не вдалося завантажити $1"
@@ -242,6 +260,12 @@
 	"hterm_name_pref_environment": {
 		"message": "Змінні середовища"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "Колір виділення результатів пошуку"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "Колір виділення вибраного результату пошуку"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "Сімейство текстових шрифтів"
 	},
@@ -266,6 +290,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "Використовувати призначення/комбінації клавіш в ОС за умовчанням"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "Розмір відступів дорівнює одному рядку"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "Клавіші медіа – це F-клавіші"
 	},
@@ -282,7 +309,7 @@
 		"message": "Клавіші PgUp/PgDn для прокручування"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Alt+1..9 (змінити вкладку)"
+		"message": "Alt+1..9 (змінити вкладку або додаток)"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Ctrl+N (нове вікно)"
@@ -308,8 +335,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "Дозволити перетягувати, щоб вставити"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "Отримати кодування"
+	"hterm_name_pref_screen_border_color": {
+		"message": "Колір полів екрана"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "Розмір полів екрана"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "Розмір відступів від меж екрана"
@@ -353,8 +383,11 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "Призупинення автоматичного вибору (праворуч)"
 	},
+	"hterm_notify_copy": {
+		"message": "Скопійовано"
+	},
 	"hterm_options_button_label": {
-		"message": "Опції"
+		"message": "Параметри"
 	},
 	"hterm_popup_inline_image": {
 		"message": "Вбудовані зображення"
@@ -366,7 +399,7 @@
 		"message": "Дозволити або заборонити віддаленому хосту показувати зображення в терміналі.\n\nЗа умовчанням ми надсилатимемо запит, доки ви не зробите вибір."
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "Якщо цей параметр налаштовано, комбінація Alt+Backspace в ОС Chrome не використовується для заміни клавіші Delete, тобто Alt+Backspace виконує функцію Alt+Backspace."
+		"message": "Якщо цей параметр налаштовано, комбінація Alt + Backspace у ChromeOS не використовується для заміни клавіші Delete, тобто Alt + Backspace виконує функцію Alt + Backspace."
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "Виберіть евристичний підхід до виявлення комбінації клавіш AltGr.\n\nnull: автоматичне виявлення залежно від мови користувача:\n      en-us => none, else => right-alt\nnone: вимикає емуляцію AltGr.\nctrl-alt: Ctrl+Alt означає AltGr.\nleft-alt: ліва клавіша Alt означає AltGr.\nright-alt: права клавіша Alt означає AltGr."
@@ -384,7 +417,7 @@
 		"message": "Колір фону для тексту без інших атрибутів кольору."
 	},
 	"hterm_pref_background_image": {
-		"message": "Значення фонового зображення в CSS. Якщо рядок порожній, зображення немає.\n\nНаприклад:\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "Значення фонового зображення в CSS. Якщо рядок порожній, зображення немає.\n\nНаприклад:\n  url(https://hterm.org/x/example/bg-img)\n  linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "Значення CSS позиції фонового зображення.\n\nНаприклад:\n  10% 10%\n  центр"
@@ -467,6 +500,12 @@
 	"hterm_pref_environment": {
 		"message": "Початковий набір змінних середовища, як об'єкт."
 	},
+	"hterm_pref_find_result_color": {
+		"message": "Колір фону, яким виділяються результати пошуку."
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "Колір фону, яким виділяється вибраний результат пошуку."
+	},
 	"hterm_pref_font_family": {
 		"message": "Сімейство шрифтів за умовчанням для тексту термінала."
 	},
@@ -486,10 +525,13 @@
 		"message": "Якщо вибрано значення true, клавіші Home/End керуватимуть панеллю прокручування термінала, а комбінація клавіш Shift+Home/End надсилатиме дані у віддалений хост. Якщо вибрано значення false, клавіші Home/End надсилатимуть дані у віддалений хост, а комбінація Shift+Home/End відповідатиме за прокручування."
 	},
 	"hterm_pref_keybindings": {
-		"message": "Карта послідовності для дій клавіші. Послідовності клавіш містять нуль або кілька клавіш-модифікаторів, а потім код клавіші. Коди клавіш можуть бути десятковими чи шістнадцятковими числами або ідентифікатором клавіші. Дії клавіш можна вказати як рядок для надсилання в хост або ідентифікатор дії. Докладніше цей формат пояснено за посиланням: https://goo.gl/LWRndr.\n\nЗразки призначення клавіш:\n{\n  Ctrl+Alt+K: видалити термінал\n  Ctrl+Shift+L: ПЕРЕДАТИ\n  Ctrl+H: ПРИВІТ\\n\n}"
+		"message": "Налаштування послідовності дій клавіш. Послідовності клавіш містять нуль або кілька клавіш-модифікаторів, після яких ставиться код клавіші. Він може вказуватися як десяткове чи шістнадцяткове число або ідентифікатор клавіші. Дії клавіш можна вказати у вигляді рядків, що надсилаються в хост, або ідентифікаторів дій. Щоб дізнатися більше про формати, відвідайте сайт https://hterm.org/x/docs/keyboard-bindings.\n\nЗразки призначення клавіш:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "Визначає, чи потрібно брати до уваги звичні призначення клавіш в ОС замість параметрів hterm."
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "Розмір відступів між рядками екрана термінала в пікселях."
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "Якщо вибрано значення true, медіа-клавіші перетворюватимуться на відповідні їм функціональні клавіші. Якщо вибрано значення false, налаштування клавіш залежатиме від веб-переглядача."
@@ -498,16 +540,16 @@
 		"message": "Надсилає префікс ESC, якщо натиснути клавішу, утримуючи мета-клавішу.\n\nНаприклад, коли цей параметр увімкнено, якщо натиснути мета-клавішу+K, буде надіслано ^[k так, ніби ви ввели Escape, а тоді – k. Якщо цей параметр вимкнено, буде надіслано лише k."
 	},
 	"hterm_pref_mouse_paste_button": {
-		"message": "Кнопка миші \"вставити\" або значення null для автоматичного визначення.\n\nДля автоматичного визначення використовуватиметься середня кнопка миші для всіх платформ, окрім X11 (зокрема, ОС Chrome). На платформах X11 використовуватиметься права кнопка миші (оскільки за допомогою середньої кнопки вставляється вміст рідного диспетчера вікон).\n\n0 == ліва (основна) кнопка.\n1 == середня (допоміжна) кнопка.\n2 == права (другорядна) кнопка.\n\nЦя опція не залежить від параметра \"вставити-натисканням-правою-кнопкою\".\n\nПримітка. Завдяки цьому мишу буде правильно налаштовано для правої чи лівої руки."
+		"message": "Кнопка миші для опції вставлення.\n\nЯкщо функцію автоматичного визначення ввімкнено, для всіх платформ, окрім X11 (зокрема ChromeOS), використовуватиметься середня кнопка миші. На платформах X11 використовуватиметься права кнопка миші (оскільки за допомогою середньої кнопки вставляється вміст диспетчера вікон).\n\n0 == ліва (основна) кнопка.\n1 == середня (допоміжна) кнопка.\n2 == права (другорядна) кнопка.\n\nЦя опція не залежить від параметрів для вставлення за допомогою правої кнопки миші.\n\nПримітка: функції основної й другорядної кнопок відповідають налаштуванням миші для правої та лівої руки."
 	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "Вставляти після натискання правої кнопки миші.\n\nЦя опція не залежить від параметра \"вставляти натисканням миші\".\n\nПримітка: завдяки цьому мишу буде правильно налаштовано для правої та лівої руки."
+		"message": "Вставляти натисканням правої кнопки миші.\n\nЦя опція не залежить від параметра \"Вставити натисканням кнопки миші\".\n\nПримітка: функції основної й другорядної кнопок відповідають налаштуванням миші для правої та лівої руки."
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "Якщо вибрано значення true, клавіші PgUp/PgDn керуватимуть панеллю прокручування термінала, а комбінація клавіш Shift+PgUp/PgDn надсилатиме дані у віддалений хост. Якщо вибрано значення false, клавіші PgUp/PgDn надсилатимуть дані у віддалений хост, а комбінація Shift+PgUp/PgDn відповідатиме за прокручування."
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "Визначає, чи потрібно застосовувати комбінації клавіш Alt+1..9 у веб-переглядачі.\n\nЦе налаштування допоможе зберегти комбінації для переходу на вкладку в Chrome, якщо у вкладці веб-переглядача запущено hterm. Якщо hterm не запущено, краще надсилати ці комбінації клавіш у хост, щоб вони використовувались у vim або emacs.\n\nЯкщо вибрано значення true, налаштування комбінацій клавіш Alt+1..9 залежатиме від веб-переглядача. Якщо встановлено значення false, комбінації клавіш Alt+1..9 надсилатимуться в хост. Якщо вибрано значення null, використовуватиметься автоматичне визначення на основі платформи веб-переглядача й типу вікна."
+		"message": "Визначає, чи потрібно застосовувати у веб-переглядачі комбінації клавіш Alt+1..9.\n\nЦе налаштування допоможе зберегти комбінації для переходу на вкладку або в додаток у Chrome, якщо у вкладці веб-переглядача запущено hterm. Якщо hterm не запущено, краще надсилати ці комбінації клавіш у хост, щоб вони використовувались у vim або emacs.\n\nЯкщо вибрано значення true, налаштування комбінацій клавіш Alt+1..9 залежатиме від веб-переглядача. Якщо встановлено значення false, комбінації клавіш Alt+1..9 надсилатимуться в хост. Якщо вибрано значення null, використовуватиметься автоматичне визначення на основі платформи веб-переглядача й типу вікна."
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "Визначає, чи потрібно застосовувати комбінацію клавіш Ctrl+N у веб-переглядачі.\n\nЯкщо вибрано значення true, Ctrl+N оброблятиметься веб-переглядачем як комбінація клавіш для відкриття нового вікна. Якщо вибрано значення false, комбінація Ctrl+N надсилатиметься в хост."
@@ -533,8 +575,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "Якщо вибрано значення true, перетягнутий текст вставлятиметься в термінал.\nЯкщо вибрано значення false, спроби перетягнути текст ігноруватимуться."
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "Налаштовує очікуване кодування даних, отриманих із хосту.\nЯкщо кодування не збігаються, імовірно, наявні візуальні помилки.\n\nДійсні значення: utf-8 і raw."
+	"hterm_pref_screen_border_color": {
+		"message": "Колір полів на екрані термінала.\n\nЦе налаштування визначає колір полів на екрані термінала, щоб створити видиму рамку на краях екрана."
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "Розмір полів на екрані термінала в пікселях.\n\nЦе налаштування визначає розмір полів на екрані термінала, щоб створити видиму рамку на краях екрана."
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "Розмір відступів від меж екрана термінала в пікселях.\n\nЦе налаштування визначає розмір полів на екрані термінала. Користувач може додавати більші відступи."
@@ -641,9 +686,6 @@
 	"loading_label": {
 		"message": "Завантаження…"
 	},
-	"migrate_to_ext": {
-		"message": "Примітка: перейдіть на нове розширення Secure Shell ($1).\nДодатки Chrome більше не підтримуються, тому ця версія не отримуватиме оновлення.\nЩоб дізнатися більше, перегляньте вказівки щодо переходу ($2)."
-	},
 	"missing_param": {
 		"message": "Відсутній параметр: $1"
 	},
@@ -660,7 +702,7 @@
 		"message": "Надіслати файл у термінал"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "Змінити робочий каталог"
+		"message": "Змінити віддалений робочий каталог"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "Змінити групу шляхів"
@@ -675,7 +717,7 @@
 		"message": "очистити"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "Очистити поточний екран термінала."
+		"message": "Очистити поточний екран термінала"
 	},
 	"nasftp_cmd_clip": {
 		"message": "копіювати"
@@ -696,7 +738,7 @@
 		"message": "копіювати"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "Копіювати з джерела в місце призначення"
+		"message": "Копіювати віддалений шлях в інший віддалений шлях"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "Видалити файли"
@@ -720,7 +762,7 @@
 		"message": "Завантажується файл: $1 як $2"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "Завантажити файли"
+		"message": "Завантажити один файл"
 	},
 	"nasftp_cmd_help": {
 		"message": "довідка"
@@ -728,17 +770,32 @@
 	"nasftp_cmd_help_help": {
 		"message": "Цей екран довідки"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "Змінити локальний робочий каталог"
+	},
 	"nasftp_cmd_list": {
 		"message": "список"
 	},
 	"nasftp_cmd_list_help": {
 		"message": "Список деталей каталогу"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "Показати деталі локального каталогу"
+	},
 	"nasftp_cmd_ln": {
 		"message": "У"
 	},
 	"nasftp_cmd_ln_help": {
 		"message": "Створити посилання на шлях, що вказує на ціль"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "Показати поточний локальний робочий каталог"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "Локальний робочий каталог: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "Завантажити кілька файлів на комп’ютер"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "Створити каталоги"
@@ -748,6 +805,21 @@
 	},
 	"nasftp_cmd_move_help": {
 		"message": "Перейменувати файл"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "Завантажити кілька файлів з комп’ютера"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "Відновити завантаження кількох файлів на комп’ютер"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "Відновити завантаження кількох файлів з комп’ютера"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "параметри"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "Увімкнути або вимкнути параметр"
 	},
 	"nasftp_cmd_prompt": {
 		"message": "підказка"
@@ -765,7 +837,7 @@
 		"message": "Завантаження файлу: $1 як $2 ($3)"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "Показати поточний робочий каталог"
+		"message": "Показати поточний віддалений робочий каталог"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "Віддалений робочий каталог: $1"
@@ -781,6 +853,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "Канонікалізувати шляхи"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "Відновити завантаження одного файлу на комп’ютер"
 	},
 	"nasftp_cmd_rename": {
 		"message": "перейменувати"
@@ -821,6 +896,12 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "Створити символічне посилання на шлях, що вказує на ціль"
 	},
+	"nasftp_cmd_touch": {
+		"message": "вибрати"
+	},
+	"nasftp_cmd_touch_help": {
+		"message": "Оновити час доступу й змінення файлів"
+	},
 	"nasftp_cmd_truncate": {
 		"message": "обрізати"
 	},
@@ -837,7 +918,7 @@
 		"message": "Показати поточну версію протоколу"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "Інформація про версію протоколу SFTP:\n  локально: $1\n  сервер: $1"
+		"message": "Інформація про версію протоколу SFTP:\n  локально: $1\n  сервер: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: кінець файлу"
@@ -858,7 +939,7 @@
 		"message": "ПОМИЛКА: $1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: розширення \"$2\" недоступне"
+		"message": "$1: обов’язкове розширення \"$2\" недоступне для цього сервера"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2 – не звичайний файл"
@@ -872,6 +953,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: забагато аргументів"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: невідомий аргумент \"$2\""
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: невідома команда"
 	},
@@ -883,6 +967,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "$1 Б перенесено за $2 с ($3/с)"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "Якщо не вдається завантажити, спробуйте запустити: $1"
 	},
 	"nassh_options_error": {
 		"message": "Невідомий варіант: $1"
@@ -903,7 +990,7 @@
 		"message": "[Порада спеціаліста] Вибирайте опцію \"Відкрити як вікно\" або \"На весь екран\", щоб команда Control+W не закривала термінал.\n[Порада спеціаліста] Дізнайтеся більше на сторінці $1."
 	},
 	"plugin_loading": {
-		"message": "Завантаження плагіна NaCl…"
+		"message": "Завантаження програми $1…"
 	},
 	"plugin_loading_complete": {
 		"message": " готово."
@@ -925,6 +1012,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "Обробники URI"
+	},
+	"preferences_key_is_local": {
+		"message": "Локальне налаштування"
+	},
+	"preferences_key_is_synced": {
+		"message": "Синхронізоване налаштування"
 	},
 	"preferences_reset": {
 		"message": "Усі налаштування скинуто."
@@ -951,10 +1044,16 @@
 		"message": "Розмір блока читання (КіБ)"
 	},
 	"reconnect_message": {
-		"message": "Підключитися ще раз (R), вибрати інше підключення (C) чи вийти (X)?"
+		"message": "Підключитися ще раз (R) (за умовчанням), вибрати інше підключення (C) чи вийти (X)?"
+	},
+	"relay_auth_error": {
+		"message": "Не вдалось автентифікувати за допомогою сервера-ретранслятора: $1"
 	},
 	"relay_retry": {
 		"message": "Повторна спроба…"
+	},
+	"remove_label": {
+		"message": "Вилучити"
 	},
 	"request_pin_prompt": {
 		"message": "Введіть PIN-код, щоб розблокувати ключ $1 у $2 ($3) (залишилося спроб: $4):"
@@ -964,6 +1063,9 @@
 	},
 	"save_label": {
 		"message": "Зберегти"
+	},
+	"select_label": {
+		"message": "Вибрати"
 	},
 	"send_feedback_label": {
 		"message": "Надіслати відгук"
@@ -977,14 +1079,92 @@
 	"ssh_argstr_label": {
 		"message": "Аргументи SSH"
 	},
+	"ssh_cert_check_error": {
+		"message": " помилка: $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "Оновлення сертифіката SSH…"
+	},
+	"ssh_cert_check_result": {
+		"message": " Приблизно $1 год до закінчення терміну дії"
+	},
+	"ssh_cert_check_start": {
+		"message": "Перевірка терміну дії SSH сертифіката…"
+	},
 	"stream_open_error": {
 		"message": "Не вдалося відкрити потік $1: $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "Очищення термінала"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "Адміністратор вимкнув цю віртуальну машину"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "Щоб видалити елемент меню, натисніть клавішу Delete."
+	},
 	"terminal_font_unavailable": {
 		"message": "Шрифт \"$1\" недоступний."
+	},
+	"terminal_home_add_ssh": {
+		"message": "Додати SSH"
+	},
+	"terminal_home_default_identity": {
+		"message": "[За умовчанням]"
+	},
+	"terminal_home_developer_settings": {
+		"message": "Налаштування розробника"
+	},
+	"terminal_home_edit_linux": {
+		"message": "Змінити контейнер Linux"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "Редагувати SSH"
+	},
+	"terminal_home_import_identity": {
+		"message": "Імпортувати"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "Щоб керувати ОС Linux, перейдіть у Параметри розробника"
+	},
+	"terminal_home_manage": {
+		"message": "Керувати"
+	},
+	"terminal_home_mount": {
+		"message": "Підключити до Файлів"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "Не закривайте цю вкладку, інакше додаток Файли буде від’єднано."
+	},
+	"terminal_home_new_linux": {
+		"message": "Новий контейнер Linux"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "Нове підключення SSH"
+	},
+	"terminal_home_set_up": {
+		"message": "Налаштувати"
+	},
+	"terminal_home_ssh_command": {
+		"message": "Команда"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "Назва підключення"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "Адміністратор вимкнув SSH"
+	},
+	"terminal_home_ssh_empty": {
+		"message": "Тут показуватимуться підключення до віддалених пристроїв"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "Введіть місце призначення у форматі \"username@hostname\""
+	},
+	"terminal_home_terminal_settings": {
+		"message": "Налаштування термінала"
+	},
+	"terminal_input_label": {
+		"message": "Елемент введення на терміналі"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "Кольори ANSI"
@@ -1007,6 +1187,12 @@
 	"terminal_name_pref_image": {
 		"message": "Зображення"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "Висота рядка"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "Обмеження прокручування"
+	},
 	"terminal_name_pref_shape": {
 		"message": "Форма"
 	},
@@ -1022,11 +1208,17 @@
 	"terminal_pref_bell": {
 		"message": "Чутний дзвінок термінала."
 	},
+	"terminal_pref_line_height": {
+		"message": "Висота кожного рядка на екрані термінала."
+	},
 	"terminal_preview_label": {
 		"message": "Попередній перегляд"
 	},
 	"terminal_profile_label": {
-		"message": "Поточний профіль"
+		"message": "Профіль"
+	},
+	"terminal_profile_name_label": {
+		"message": "Назва профілю"
 	},
 	"terminal_reset_menu_label": {
 		"message": "Скинути налаштування термінала"
@@ -1034,8 +1226,11 @@
 	"terminal_settings_about_label": {
 		"message": "Інформація"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "Розмір зображення завеликий"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "URL-адреса фонового зображення. Має починатися з http:// або https://. Якщо рядок порожній, зображення немає.\n\nНаприклад:\n  https://goo.gl/anedTK"
+		"message": "Виберіть файл фонового зображення на комп'ютері."
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "Авто"
@@ -1052,6 +1247,15 @@
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "Підкреслений"
 	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "Створити новий профіль"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "Будь-яке підключення, здійснене за допомогою цього профілю, буде змінено на підключення через профіль за умовчанням"
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "Вилучити профіль \"$1\"?"
+	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "Установити тему за умовчанням?"
 	},
@@ -1066,6 +1270,12 @@
 	},
 	"terminal_theme_dark_label": {
 		"message": "Темна"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "Сутінки"
+	},
+	"terminal_theme_forest_label": {
+		"message": "Ліс"
 	},
 	"terminal_theme_haze_label": {
 		"message": "Серпанок"
@@ -1157,8 +1367,20 @@
 	"terminal_title_settings": {
 		"message": "Налаштування"
 	},
+	"terminal_title_terminal": {
+		"message": "Термінал"
+	},
 	"terminal_title_theme": {
 		"message": "Тема"
+	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "У контролері Tmux сталася помилка:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "Увімкнено режим інтеграції Tmux. Натисніть комбінацію клавіш Ctrl + C, щоб від’єднати Tmux, або введіть команди Tmux."
+	},
+	"terminal_too_much_output_message": {
+		"message": "Забагато вихідних даних для зчитування. Щоб зчитати їх, переходьте до рядків вручну."
 	},
 	"terminal_try_again_with_internet": {
 		"message": "Підключіться до Інтернету й повторіть спробу."
@@ -1170,40 +1392,40 @@
 		"message": "Коли завдання виконується у вікні, комбінацією клавіш Ctrl+Shift+N можна почати новий сеанс."
 	},
 	"tip_11": {
-		"message": "Ви можете повторно призначати клавіші або комбінації клавіш: https://goo.gl/LWRndr"
+		"message": "Ви можете повторно призначати клавіші або їх комбінації: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "Використовуйте ключ Yubikey чи інші смарт-картки для автентифікації SSH: https://goo.gl/Hu2o3v"
+		"message": "Використовуйте ключі Yubikeys або інші смарт-картки для автентифікації за протоколом SSH: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "Показуйте вбудовані зображення: https://goo.gl/MnSysj"
+		"message": "Розміщуйте вбудовані зображення: https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "Утримуючи клавішу Ctrl (Cmd в macOS), натисніть правою кнопкою миші, щоб відкрити контекстне меню."
 	},
 	"tip_2": {
-		"message": "Увімкніть сповіщення у веб-переглядачі командою hterm-notify: https://goo.gl/ZNxGdF"
+		"message": "Увімкніть сповіщення у веб-переглядачі командою hterm-notify: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "Підключайтеся з універсального вікна пошуку, ввівши команду \"ssh <nazva profilyu>\": https://goo.gl/V7o8ki"
+		"message": "Щоб підключитися з універсального вікна пошуку, введіть \"ssh<Tab><profile name>\": https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
-		"message": "ОС Chrome може підключати файлові системи через протокол SFTP та переглядати їх через додаток Файли. Натисніть \"Підключити через SFTP\" замість \"Підключитися\"."
+		"message": "ChromeOS може підключати файлові системи через протокол SFTP та переглядати їх через додаток Файли. Натисніть \"Підключити протокол SFTP\" замість \"Підключити\"."
 	},
 	"tip_5": {
-		"message": "Підключайтеся за допомогою посилань ssh:// на веб-сторінках або збережіть закладку: https://goo.gl/zS8EZD"
+		"message": "Підключайтеся за допомогою посилань ssh:// на веб-сторінках або збережіть закладку: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "Позначайте вихідні дані та запити основними 16 чи 256 кольорами або повними 24-бітовими кольорами: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "Скопіюйте в буфер обміну з ресурсу emacs/vim/etc… за допомогою послідовності OSC-52: https://goo.gl/XSnyLo"
+		"message": "Копіюйте в буфер обміну з ресурсу emacs/vim/etc… за допомогою послідовності OSC-52: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "Спілкуйтеся в чаті з іншими користувачами hterm/Secure Shell на сторінці chromium-hterm@chromium.org: https://goo.gl/RYHiK"
+		"message": "Спілкуйтеся в чаті з іншими користувачами hterm/Secure Shell на сторінці chromium-hterm@chromium.org: https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "Виявили помилку? Хочете запропонувати нову функцію? Повідомте нас: https://goo.gl/vb94JY"
+		"message": "Знайшли помилку?  Пропонуєте нову функцію?  Повідомте нас про це: https://hterm.org/x/ssh/newbug."
 	},
 	"unexpected_error": {
 		"message": "Сталася неочікувана помилка. Щоб дізнатися більше, перегляньте консоль JavaScript."
@@ -1213,6 +1435,9 @@
 	},
 	"unmount_button_label": {
 		"message": "Відключити протокол SFTP"
+	},
+	"url_label": {
+		"message": "URL-адреса"
 	},
 	"welcome_changelog": {
 		"message": "Журнал змін/примітки до випуску: $1"

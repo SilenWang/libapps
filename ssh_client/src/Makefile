@@ -1,4 +1,4 @@
-# Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+# Copyright 2012 The ChromiumOS Authors
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
@@ -15,7 +15,7 @@ WORKDIR = $(OUTPUT)/build/$(BUILD_NAME)/$(RELEASE)
 EXEDIR = $(WORKDIR)
 D = $(OUTPUT)/plugin/$(BUILD_NAME)
 
-SSH_VERSION = 8.4
+SSH_VERSION = 8.8
 DEFAULT_VERSION = true
 ifeq ($(DEFAULT_VERSION),)
 D := $(D)-openssh-$(SSH_VERSION)
@@ -49,8 +49,7 @@ override CXXFLAGS+=-pthread -std=gnu++0x $(WARNINGS) -I$(TOPDIR)/include \
         -I$(NACL_SDK_ROOT)/include -I$(NACL_SDK_ROOT)/le32-nacl/include \
         -fno-rtti -fno-exceptions
 
-OSNAME:=$(shell python $(NACL_SDK_ROOT)/tools/getos.py)
-PNACL_TC_ROOT:=$(NACL_SDK_ROOT)/toolchain/$(OSNAME)_pnacl
+PNACL_TC_ROOT:=$(NACL_SDK_ROOT)/toolchain/linux_pnacl
 PNACL_CXX:=$(PNACL_TC_ROOT)/bin/pnacl-clang++
 PNACL_STRIP:=$(PNACL_TC_ROOT)/bin/pnacl-strip
 PNACL_FINALIZE:=$(PNACL_TC_ROOT)/bin/pnacl-finalize

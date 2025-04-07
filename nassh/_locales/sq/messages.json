@@ -32,6 +32,9 @@
 	"command_startup_failed": {
 		"message": "Hapja e $1 dështoi: $2"
 	},
+	"confirm_button_label": {
+		"message": "Konfirmo"
+	},
 	"connect_button_label": {
 		"message": "Lidh"
 	},
@@ -44,17 +47,11 @@
 	"connection_dialog_name": {
 		"message": "Dialogu i lidhjes"
 	},
-	"console_crosh_options_notice": {
-		"message": "A e dije se ka një faqe të dedikuar për opsionet?\nNuk është nevoja të modifikosh më drejtpërdrejt \"term_\"!\nShtyp $1 për ta hapur ose kliko:\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "A e dije se ka një faqe të dedikuar për opsionet?\nNuk është nevoja të modifikosh më drejtpërdrejt \"term_\"!\n$1"
-	},
 	"delete_button_label": {
 		"message": "Fshi"
 	},
 	"disconnect_message": {
-		"message": "Përbërësi shtesë NaCl u mbyll me kodin e statusit $1."
+		"message": "Programi u mbyll me kodin e statusit $1."
 	},
 	"faq_menu_label": {
 		"message": "Pyetjet e shpeshta"
@@ -98,6 +95,9 @@
 	"field_username_placeholder": {
 		"message": "emri i përdoruesit"
 	},
+	"file_label": {
+		"message": "Skedar"
+	},
 	"found_relay": {
 		"message": "U gjet serveri i ridrejtimit: $1"
 	},
@@ -116,11 +116,29 @@
 	"hterm_button_block": {
 		"message": "Blloko"
 	},
+	"hterm_button_close": {
+		"message": "Mbyll"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "Mbyll shiritin e gjetjes"
+	},
+	"hterm_button_find": {
+		"message": "Gjej"
+	},
+	"hterm_button_next": {
+		"message": "Para"
+	},
 	"hterm_button_page_down": {
 		"message": "Faqja poshtë"
 	},
 	"hterm_button_page_up": {
 		"message": "Faqja lart"
+	},
+	"hterm_button_previous": {
+		"message": "Prapa"
+	},
+	"hterm_find_result_count": {
+		"message": "$1 rezultate"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "Ngarkimi i $1 dështoi"
@@ -233,6 +251,12 @@
 	"hterm_name_pref_environment": {
 		"message": "Ndryshoret e mjedisit"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "Ngjyra e theksimit për rezultatet e kërkimit"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "Ngjyra e zgjedhur e theksimit për rezultatet e kërkimit"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "Familja e fontit të tekstit"
 	},
@@ -257,6 +281,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "Përdor shkurtoret/lidhjet e parazgjedhura të tastierës së sistemit operativ"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "Madhësia e mbushjes së lartësisë së rreshtit"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "Tastet e medias janë tastet F"
 	},
@@ -273,7 +300,7 @@
 		"message": "Sjellja e lëvizjes së tastit Page Up/Down"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Sjellja e ndërrimit së skedës Alt+1..9"
+		"message": "Sjellja e ndërrimit së skedës/aplikacionit Alt+1..9"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Sjellja e dritares së re Ctrl+N"
@@ -299,8 +326,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "Lejo zvarritjen dhe lëshimin për të ngjitur"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "Merr kodimin"
+	"hterm_name_pref_screen_border_color": {
+		"message": "Ngjyra e bordurës së ekranit"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "Madhësia e bordurës së ekranit"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "Madhësia e mbushjes së ekranit"
@@ -344,6 +374,9 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "Zbulimi automatik po ndalon (në të djathtë)"
 	},
+	"hterm_notify_copy": {
+		"message": "U kopjua"
+	},
 	"hterm_options_button_label": {
 		"message": "Opsionet"
 	},
@@ -357,7 +390,7 @@
 		"message": "Nëse lejohet që pritësi në distancë të shfaqë imazhet në terminal.\n\nSi parazgjedhje, ne e kërkojmë derisa të bëhet një zgjedhje."
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "Nëse caktohet, zhbën rishoqërimin e Alt+Backspace->Delete në Chrome OS, kështu që Alt+Backspace është në të vërtetë Alt+Backspace."
+		"message": "Nëse caktohet, zhbën rishoqërimin e Alt+Backspace->Delete në ChromeOS, kështu që Alt+Backspace është në të vërtetë Alt+Backspace."
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "Zgjidh një mënyrë deduktive zbulimi për AltGr.\n\n\"null\": Zbulo automatikisht në bazë të gjuhës së navigatorit:\n      \"en-us\" => \"none\", ose => \"right-alt\"\n\"none\": Çaktivizo çdo imitim të tastit AltGr.\n\"ctrl-alt\": Supozo se Ctrl+Alt nënkupton AltGr.\n\"left-alt\": Supozo se Alt i majtë nënkupton AltGr.\n\"right-alt\": Supozo se Alt i djathtë nënkupton AltGr."
@@ -375,7 +408,7 @@
 		"message": "Ngjyra e sfondit për tekstin pa asnjë atribut tjetër të ngjyrës."
 	},
 	"hterm_pref_background_image": {
-		"message": "Vlera CSS e imazhit në sfond. Lëre bosh kur nuk ka imazh.\n\nPër shembull:\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "Vlera CSS e imazhit në sfond. Lëre bosh kur nuk ka imazh.\n\nPër shembull:\n  url(https://hterm.org/x/example/bg-img)\n  linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "Vlera CSS e pozicionit të imazhit në sfond.\n\nPër shembull:\n  10% 10%\n  në qendër"
@@ -458,6 +491,12 @@
 	"hterm_pref_environment": {
 		"message": "Kompleti fillestar i ndryshoreve të mjedisit, si objekt."
 	},
+	"hterm_pref_find_result_color": {
+		"message": "Ngjyra e sfondit për të theksuar rezultatet e kërkimit."
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "Ngjyra e sfondit për të theksuar rezultatin e zgjedhur të kërkimit."
+	},
 	"hterm_pref_font_family": {
 		"message": "Familja e parazgjedhur e fonteve për tekstin e terminalit."
 	},
@@ -477,10 +516,13 @@
 		"message": "Nëse është e vërtetë, tastet Home/End kontrollojnë shiritin e lëvizjes së terminalit dhe Shift+Home/Shift+End dërgohen te pritësi në distancë. Nëse nuk është e vërtetë, atëherë Home/End dërgohen te pritësi në distancë dhe Shift+Home/Shift+End kryejnë lëvizjen."
 	},
 	"hterm_pref_keybindings": {
-		"message": "Një hartë e sekuencave të tasteve të veprimeve të tasteve. Sekuencat e tasteve përfshijnë zero ose më shumë taste modifikues të ndjekura nga kodi i tastit. Kodet e tasteve mund të jenë numra dhjetorë ose heksadhjetorë ose një identifikues tasti. Veprimet e tasteve mund të specifikohen si varg për t'u dërguar te pritësi ose identifikues veprimi. Për një shpjegim të plotë të formatit, shiko https://goo.gl/LWRndr.\n\nShembuj të lidhjeve me tastet:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
+		"message": "Një hartë e sekuencave të tasteve të veprimeve të tasteve. Sekuencat e tasteve përfshijnë zero ose më shumë taste modifikues të ndjekura nga kodi i tastit. Kodet e tasteve mund të jenë numra dhjetorë ose hekzadecimalë ose një identifikues tasti. Veprimet e tasteve mund të specifikohen si varg për t'u dërguar te pritësi ose identifikues veprimi. Për një shpjegim të plotë të formatit, shiko https://hterm.org/x/docs/keyboard-bindings.\n\nShembuj të lidhjeve me tastet:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "Nëse lidhjet e zakonshme me tastierën me sistemin operativ duhet të respektohen në vend që të regjistrohen për përdorim nga hterm."
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "Madhësia e mbushjes në pikselë ndërmjet çdo rreshti të ekranit të terminalit."
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "Nëse është e vërtetë, konverto tastet e medias në tastet ekuivalente F. Nëse nuk është e vërtetë, lejo që shfletuesi t'i menaxhojë tastet."
@@ -488,14 +530,17 @@
 	"hterm_pref_meta_sends_escape": {
 		"message": "Dërgo një parashtesë ESC kur shtyp një tast ndërkohë që mban të shtypur tastin Meta.\n\nPër shembull, kur është aktivizuar, shtypja e Meta+K do të dërgojë ^[k ashtu si kur shtyp Esc dhe më pas k. Kur është çaktivizuar, do të dërgohet vetëm k."
 	},
+	"hterm_pref_mouse_paste_button": {
+		"message": "Butoni i miut për përdorim për ngjitje.\n\nPër zbulimin automatik do të përdorim butonin e mesit të miut për platformat jo X11 (duke përfshirë ChromeOS). Në X11, ne do të përdorim butonin e djathtë të miut (pasi menaxheri i dritares duhet ta menaxhojë ngjitjen nëpërmjet butonit të mesit të miut).\n\n0 == butoni i majtë (parësor).\n1 == butoni i mesit (ndihmës).\n2 == butoni i djathtë (dytësor).\n\nKy opsion është i pavarur nga cilësimi për ngjitjen me klikimin me butonin djathtas.\n\nShënim. Butonat parësorë dhe dytësorë menaxhohen për ty me minjtë e krahut të majtë dhe të djathtë."
+	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "Ngjit me klikimet e butonit të djathtë të miut.\n\nKy opsion është i pavarur nga cilësimi i \"mouse-paste-button\".\n\nShënim. Kjo do t'i menaxhojë si duhet minjtë e krahut të majtë dhe të djathtë."
+		"message": "Ngjit me klikimet e butonit të djathtë të miut.\n\nKy opsion është i pavarur nga cilësimi i \"mouse-paste-button\".\n\nShënim. Butonat parësorë dhe dytësorë menaxhohen për ty me minjtë e krahut të majtë dhe të djathtë."
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "Nëse është e vërtetë, tastet Page Up/Page Down kontrollojnë shiritin e lëvizjes së terminalit dhe Shift+Page Up/Shift+Page Down dërgohen te pritësi në distancë. Nëse nuk është e vërtetë, atëherë Page Up/Page Down dërgohen te pritësi në distancë dhe Shift+Page Up/Shift+Page Down kryejnë lëvizjen."
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "Nëse Alt+1..9 i kalohet shfletuesit.\n\nKjo është e dobishme kur ekzekutohet hterm në një skedë shfletuesi, në mënyrë që të mos humbësh shkurtoret e tastierës së Chrome \"kalo te skeda\". Kur nuk ekzekutohen në një skedë, është më mirë që të dërgohen këto taste te një pritës në mënyrë që të mund të përdoren në vim ose emacs.\n\nNëse është e vërtetë, Alt+1..9 do të përpunohet nga shfletuesi. Nëse është jo e vërtetë, Alt+1..9 do t'i dërgohet pritësit. Nëse është \"null\", zbulohet automatikisht bazuar në platformën e shfletuesit dhe llojin e dritares."
+		"message": "Nëse Alt+1..9 i kalohet shfletuesit.\n\nKjo është e dobishme kur ekzekutohet hterm në një skedë shfletuesi, në mënyrë që të mos humbësh shkurtoret e tastierës së Chrome \"kalo te skeda/aplikacioni\". Kur nuk ekzekutohen në një skedë, është më mirë që të dërgohen këto taste te një pritës në mënyrë që të mund të përdoren në vim ose emacs.\n\nNëse është e vërtetë, Alt+1..9 do të përpunohet nga shfletuesi. Nëse është jo e vërtetë, Alt+1..9 do t'i dërgohet pritësit. Nëse është \"null\", zbulohet automatikisht bazuar në platformën e shfletuesit dhe llojin e dritares."
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "Nëse Ctrl+N i kalohet shfletuesit.\n\nNëse është e vërtetë, Ctrl+N do të përpunohet nga shfletuesi si shkurtore tastiere në \"dritare të re\". Nëse është jo e vërtetë, Ctrl+N do t'i dërgohet pritësit."
@@ -521,8 +566,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "Nëse është e vërtetë, teksti me zvarritje dhe lëshim do të ngjitet te terminali.\nNëse nuk është e vërtetë, teksti i lëshuar do të shpërfillet."
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "Cakto kodimin e pritur për të dhënat e marra nga pritësi.\nNëse kodimet nuk përputhen, mund të vihen re gabime vizuale.\n\nVlerat e vlefshme janë \"utf-8\" dhe \"raw\"."
+	"hterm_pref_screen_border_color": {
+		"message": "Ngjyra për bordurën rreth ekranit të terminalit.\n\nKjo kontrollon ngjyrën e bordurës rreth ekranit të terminalit për të krijuar një vijë të dukshme në skajet e ekranit."
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "Madhësia e bordurës në pikselë rreth ekranit të terminalit.\n\nKjo kontrollon madhësinë e bordurës rreth ekranit të terminalit për të krijuar një vijë të dukshme në skajet e ekranit."
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "Madhësia e mbushjes në pikselë rrotull bordurës së ekranit të terminalit.\n\nKjo kontrollon madhësinë e bordurës rrotull ekranit të terminalit në mënyrë që përdoruesi të mund të shtojë mbushje të dukshme në skajet e ekranit."
@@ -629,9 +677,6 @@
 	"loading_label": {
 		"message": "Po ngarkohet..."
 	},
-	"migrate_to_ext": {
-		"message": "Njoftim: Migroje te një prapashtesë e re e Secure Shell ($1).\nAplikacionet e Chrome janë të vjetruara, kështu që ky version nuk do të marrë më përditësime.\nShiko udhëzuesin e migrimit ($2) për më shumë detaje."
-	},
 	"missing_param": {
 		"message": "Parametri i munguar: $1"
 	},
@@ -648,7 +693,7 @@
 		"message": "Hidhe një skedar në terminal"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "Ndrysho direktorinë e punës"
+		"message": "Ndrysho direktorinë e punës në distancë"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "Ndrysho grupin e shtigjeve"
@@ -660,7 +705,7 @@
 		"message": "Ndrysho zotëruesin e skedarëve"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "Pastro ekranin aktual të terminalit."
+		"message": "Pastro ekranin aktual të terminalit"
 	},
 	"nasftp_cmd_clip_help": {
 		"message": "Kopjo një skedar në kujtesën e fragmenteve (parazgjedhja: 10 MiB nga fillimi)"
@@ -672,7 +717,7 @@
 		"message": "Ndrysho përdorimin e ngjyrës"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "Kopjo burimin te destinacioni"
+		"message": "Kopjo një shteg në distancë te një shteg tjetër në distancë"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "Fshi skedarët"
@@ -693,22 +738,52 @@
 		"message": "Po shkarkohet skedari: $1 si $2"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "Shkarko skedarët"
+		"message": "Shkarko një skedar"
 	},
 	"nasftp_cmd_help_help": {
 		"message": "Ky ekran ndihme"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "Ndrysho direktorinë e punës lokale"
+	},
 	"nasftp_cmd_list_help": {
 		"message": "Listo detajet e direktorisë"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "Listo detajet e direktorisë lokale"
+	},
 	"nasftp_cmd_ln_help": {
 		"message": "Krijo një lidhje te shtegu që tregon drejt objektivit"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "Shfaq direktorinë aktuale të punës lokale"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "Direktoria e punës lokale: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "Shkarko disa skedarë"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "Krijo direktoritë"
 	},
 	"nasftp_cmd_move_help": {
 		"message": "Riemërto një skedar"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "Ngarko disa skedarë"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "Vazhdo shkarkimin e disa skedarëve"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "Vazhdo ngarkimin e disa skedarëve"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "preferencat"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "Cakto ose anulo një preferencë"
 	},
 	"nasftp_cmd_prompt_help": {
 		"message": "Cakto vargun e kërkesës"
@@ -720,7 +795,7 @@
 		"message": "Po ngarkohet skedari: $1 si $2 ($3)"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "Shfaq direktorinë aktuale të punës"
+		"message": "Shfaq direktorinë aktuale të punës në distancë"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "Direktoria e punës në distancë: $1"
@@ -730,6 +805,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "Kanonikalizo shtigjet"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "Vazhdo shkarkimin e një skedari"
 	},
 	"nasftp_cmd_rename": {
 		"message": "riemërto"
@@ -761,6 +839,12 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "Krijo një lidhje simbolike te shtegu që tregon drejt objektivit"
 	},
+	"nasftp_cmd_touch": {
+		"message": "prekje"
+	},
+	"nasftp_cmd_touch_help": {
+		"message": "Përditëso kohët e qasjes dhe modifikimit të skedarëve"
+	},
 	"nasftp_cmd_truncate_help": {
 		"message": "Shkurto shtigjet në 0 bajte"
 	},
@@ -774,7 +858,7 @@
 		"message": "Shfaq versionin aktual të protokollit"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "Informacione për versionin e protokollit SFTP:\n  lokal: $1\n  serveri: $1"
+		"message": "Informacione për versionin e protokollit SFTP:\n  lokal: $1\n  serveri: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: fundi i skedarit"
@@ -795,7 +879,7 @@
 		"message": "GABIM: $1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: shtesa \"$2\" nuk ofrohet"
+		"message": "$1: shtesa \"$2\" e kërkuar nuk ofrohet në këtë server"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2: nuk është një skedar i rregullt"
@@ -809,6 +893,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: shumë argumente"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: argument i panjohur \"$2\""
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: komandë e panjohur"
 	},
@@ -820,6 +907,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "$1 bajte të transferuara në $2 sekonda ($3/s)"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "Nëse shkarkimi nuk funksionon, provo të ekzekutosh: $1"
 	},
 	"nassh_options_error": {
 		"message": "Opsion i panjohur: $1"
@@ -840,7 +930,7 @@
 		"message": "[Këshillë profesioniste] Përdor \"Hap si dritare\" ose \"Ekrani i plotë\" për të parandaluar mbylljen e terminalit tënd nga Ctrl+W!\n[Këshillë profesioniste] Shiko $1 për më shumë informacion."
 	},
 	"plugin_loading": {
-		"message": "Po ngarkon përbërësin shtesë NaCl..."
+		"message": "Po ngarkohet programi $1..."
 	},
 	"plugin_loading_complete": {
 		"message": " u krye."
@@ -862,6 +952,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "Përpunuesit e URI-së"
+	},
+	"preferences_key_is_local": {
+		"message": "Preferencë lokale"
+	},
+	"preferences_key_is_synced": {
+		"message": "Preferencë e sinkronizuar"
 	},
 	"preferences_reset": {
 		"message": "Të gjitha preferencat u rivendosën!"
@@ -888,10 +984,16 @@
 		"message": "Madhësia e leximit (KiB)"
 	},
 	"reconnect_message": {
-		"message": "Të rilidhet (R), të zgjidhet një lidhje tjetër (C) apo të dilet (X)?"
+		"message": "Të rilidhet (R) (parazgjedhje), të zgjidhet një lidhje tjetër (C) apo të dilet (X)?"
+	},
+	"relay_auth_error": {
+		"message": "Gabim gjatë vërtetimit me serverin e ridrejtimit: $1"
 	},
 	"relay_retry": {
 		"message": "Po riprovon..."
+	},
+	"remove_label": {
+		"message": "Hiq"
 	},
 	"request_pin_prompt": {
 		"message": "Fut kodin PIN për të shkyçur tastin $1 në \"$2 ($3)\" ($4 prova të mbetura):"
@@ -901,6 +1003,9 @@
 	},
 	"save_label": {
 		"message": "Ruaj"
+	},
+	"select_label": {
+		"message": "Zgjidh"
 	},
 	"send_feedback_label": {
 		"message": "Dërgo komente"
@@ -914,14 +1019,95 @@
 	"ssh_argstr_label": {
 		"message": "Argumentet e protokollit SSH"
 	},
+	"ssh_cert_check_error": {
+		"message": " dështoi: $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "Certifikata SSH po rifreskohet..."
+	},
+	"ssh_cert_check_result": {
+		"message": " ~$1 orë deri në afatin e skadimit"
+	},
+	"ssh_cert_check_start": {
+		"message": "Po kontrollohet rifreskimi i certifikatës SSH..."
+	},
 	"stream_open_error": {
 		"message": "Hapja e transmetimit $1 dështoi: $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "Pastro terminalin"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "Kjo pajisje virtuale është çaktivizuar nga administratori"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "Shtyp tastin DELETE për ta fshirë artikullin."
+	},
 	"terminal_font_unavailable": {
 		"message": "\"$1\" nuk ofrohet"
+	},
+	"terminal_home_add_ssh": {
+		"message": "Shto SSH-në"
+	},
+	"terminal_home_default_identity": {
+		"message": "[Parazgjedhur]"
+	},
+	"terminal_home_developer_settings": {
+		"message": "Cilësimet e zhvilluesit"
+	},
+	"terminal_home_edit_linux": {
+		"message": "Modifiko Linux"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "Modifiko SSH-në"
+	},
+	"terminal_home_import_identity": {
+		"message": "Importo"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "Vizito \"Opsionet e zhvilluesit\" për të menaxhuar Linux"
+	},
+	"terminal_home_manage": {
+		"message": "Menaxho"
+	},
+	"terminal_home_mount": {
+		"message": "Monto te \"Skedarët\""
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "Mbaje të hapur këtë skedë. Mbyllja e kësaj skede do të heqë lidhjen e montimit nga aplikacioni \"Skedarët\"."
+	},
+	"terminal_home_new_linux": {
+		"message": "Kontejner i ri i Linux"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "Lidhje e re SSH"
+	},
+	"terminal_home_set_up": {
+		"message": "Konfiguro"
+	},
+	"terminal_home_ssh": {
+		"message": "SSH-ja"
+	},
+	"terminal_home_ssh_command": {
+		"message": "Komanda"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "Emri i lidhjes"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "SSH-ja është çaktivizuar nga administratori yt"
+	},
+	"terminal_home_ssh_empty": {
+		"message": "Lidhjet me pajisjet në distancë do të shfaqen këtu"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "Specifiko destinacionin me \"username@hostname\""
+	},
+	"terminal_home_terminal_settings": {
+		"message": "Cilësimet e terminalit"
+	},
+	"terminal_input_label": {
+		"message": "Hyrja e terminalit"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "Ngjyrat ANSI"
@@ -944,6 +1130,12 @@
 	"terminal_name_pref_image": {
 		"message": "Imazh"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "Lartësia e rreshtit"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "Kufiri i lëvizjes prapa"
+	},
 	"terminal_name_pref_shape": {
 		"message": "Forma"
 	},
@@ -959,11 +1151,17 @@
 	"terminal_pref_bell": {
 		"message": "Zilja e dëgjueshme e terminalit."
 	},
+	"terminal_pref_line_height": {
+		"message": "Lartësia e rreshtit për çdo rresht të ekranit të terminalit."
+	},
 	"terminal_preview_label": {
 		"message": "Pamja paraprake"
 	},
 	"terminal_profile_label": {
-		"message": "Profili aktual"
+		"message": "Profili"
+	},
+	"terminal_profile_name_label": {
+		"message": "Emri i profilit"
 	},
 	"terminal_reset_menu_label": {
 		"message": "Rivendosja e terminalit"
@@ -971,8 +1169,11 @@
 	"terminal_settings_about_label": {
 		"message": "Rreth"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "Imazhi është tepër i madh"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "URL-ja e imazhit të sfondit. Duhet të fillojë me \"http://\" ose \"https://\". Lëre bosh kur nuk ka imazh.\n\nPër shembull:\n  https://goo.gl/anedTK"
+		"message": "Zgjidh një skedar të imazhit të sfondit nga kompjuteri yt."
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "Automatik"
@@ -989,6 +1190,15 @@
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "Nënvizo"
 	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "Krijo një profil të ri"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "Çdo lidhje që përdor këtë profil do të kalojë te profili \"default\""
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "Të hiqet $1?"
+	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "Je i sigurt që dëshiron ta rivendosësh temën te parazgjedhjet?"
 	},
@@ -1003,6 +1213,12 @@
 	},
 	"terminal_theme_dark_label": {
 		"message": "E errët"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "Muzg"
+	},
+	"terminal_theme_forest_label": {
+		"message": "Pyll"
 	},
 	"terminal_theme_haze_label": {
 		"message": "Mjegull"
@@ -1094,8 +1310,20 @@
 	"terminal_title_settings": {
 		"message": "Cilësimet"
 	},
+	"terminal_title_terminal": {
+		"message": "Terminali"
+	},
 	"terminal_title_theme": {
 		"message": "Tema"
+	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "Kontrolluesi i Tmux ndeshi një gabim:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "Modaliteti i integrimit të Tmux u aktivizua. Shtyp Ctrl-C për të shkëputur Tmux ose fut komandat e Tmux"
+	},
+	"terminal_too_much_output_message": {
+		"message": "Ka shumë përmbajtje për të lexuar. Navigo në mënyrë manuale te rreshtat për t'i lexuar."
 	},
 	"terminal_try_again_with_internet": {
 		"message": "Lidhu me internetin dhe provo sërish"
@@ -1107,40 +1335,40 @@
 		"message": "Kur ekzekutohet në një dritare, Ctrl+Shift+N mund të hapë një sesion tjetër."
 	},
 	"tip_11": {
-		"message": "Mund ta ndryshosh sjelljen e tasteve/shkurtoreve: https://goo.gl/LWRndr"
+		"message": "Mund ta ndryshosh sjelljen e tasteve/shkurtoreve: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "Përdor Yubikeys dhe karta të tjera inteligjente për vërtetimin e SSH-së: https://goo.gl/Hu2o3v"
+		"message": "Përdor Yubikeys dhe karta të tjera inteligjente për vërtetimin e SSH-së: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "Shfaq imazhet e ndërfutura: https://goo.gl/MnSysj"
+		"message": "Shfaq imazhet e ndërfutura: https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "Mbajtja shtypur e tastit Ctrl (Cmd në macOS) kur klikon me të djathtin hap një meny kontekstuale."
 	},
 	"tip_2": {
-		"message": "Shfaq njoftimet në shfletues duke përdorur hterm-notify: https://goo.gl/ZNxGdF"
+		"message": "Shfaq njoftimet në shfletues duke përdorur hterm-notify: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "Lidhu nga shiriti omnibox duke shkruar \"ssh <emri i profilit>\": https://goo.gl/V7o8ki"
+		"message": "Lidhu nga shiriti omnibox duke shkruar \"ssh<Tab><profile name>\": https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
-		"message": "Sistemi operativ i Chrome mund të montojë sisteme skedarësh përmes SFTP dhe të shfletojë përmes aplikacionit Files. Përdor \"Montimi i protokollit SFTP\" në vend të \"Lidhu\"."
+		"message": "ChromeOS mund të montojë sisteme skedarësh përmes SFTP dhe të shfletojë përmes aplikacionit Files. Përdor \"Montimi i protokollit SFTP\" në vend të \"Lidhu\"."
 	},
 	"tip_5": {
-		"message": "Lidhu duke përdorur lidhjet ssh:// në faqet e uebit ose ruaj një faqeshënues: https://goo.gl/zS8EZD"
+		"message": "Lidhu duke përdorur lidhjet ssh:// në faqet e uebit ose ruaj një faqeshënues: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "Përdor ngjyrën për daljen/kërkesën duke përdorur 16 ngjyrat bazë dhe 256 ngjyrat dhe ngjyrat e plota me 24 bite: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "Kopjo te kujtesa e fragmenteve nga emacs/vim/etc... duke përdorur OSC-52: https://goo.gl/XSnyLo"
+		"message": "Kopjo te kujtesa e fragmenteve nga emacs/vim/etc... duke përdorur OSC-52: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "Bisedo me përdoruesit e hterm/Secure Shell që ke shokë nëpërmjet chromium-hterm@chromium.org: https://goo.gl/RYHiK"
+		"message": "Bisedo me përdoruesit e hterm/Secure Shell që ke shokë nëpërmjet chromium-hterm@chromium.org: https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "Gjete një defekt në kod?  Kërko një veçori të re?  Na trego: https://goo.gl/vb94JY"
+		"message": "Gjete një defekt në kod?  Kërko një veçori të re?  Na informo: https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "Ndodhi një gabim i papritur. Kontrollo panelin e JavaScript-it për më shumë detaje."

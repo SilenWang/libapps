@@ -32,6 +32,9 @@
 	"command_startup_failed": {
 		"message": "$1 লঞ্চ করা যায়নি: $2"
 	},
+	"confirm_button_label": {
+		"message": "কনফার্ম করুন"
+	},
 	"connect_button_label": {
 		"message": "কানেক্ট করুন"
 	},
@@ -44,12 +47,6 @@
 	"connection_dialog_name": {
 		"message": "কানেকশন ডায়ালগ"
 	},
-	"console_crosh_options_notice": {
-		"message": "আপনি কি জানেন আমাদের একটি বিশেষ বিকল্পের পৃষ্ঠা আছে?\nসরাসরি 'term_' পরিবর্তন করার আর কোনও প্রয়োজনই নেই!\nএটি খুলতে $1 প্রেস করুন বা এই ইউআরএলে ক্লিক করুন:\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "আপনি কি জানেন আমাদের একটি বিশেষ বিকল্পের পৃষ্ঠা আছে?\nসরাসরি 'term_' পরিবর্তন করার আর কোনও প্রয়োজনই নেই!\n$1"
-	},
 	"del_keycap": {
 		"message": "[DEL]"
 	},
@@ -57,7 +54,7 @@
 		"message": "মুছে দিন"
 	},
 	"disconnect_message": {
-		"message": "$1 স্ট্যাটাস কোড দেখিয়ে NaCl প্লাগ-ইন বেরিয়ে এসেছে।"
+		"message": "স্ট্যাটাস কোড$1-এর মাধ্যমে প্রোগ্রাম বন্ধ হয়েছে।"
 	},
 	"enter_keycap": {
 		"message": "[ENTER]"
@@ -104,6 +101,9 @@
 	"field_username_placeholder": {
 		"message": "ইউজারনেম"
 	},
+	"file_label": {
+		"message": "ফাইল"
+	},
 	"found_relay": {
 		"message": "এই রিলে সার্ভার পাওয়া গেছে: $1"
 	},
@@ -122,11 +122,29 @@
 	"hterm_button_block": {
 		"message": "ব্লক করুন"
 	},
+	"hterm_button_close": {
+		"message": "বন্ধ করুন"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "সার্চ বার বন্ধ করুন"
+	},
+	"hterm_button_find": {
+		"message": "খুঁজুন"
+	},
+	"hterm_button_next": {
+		"message": "পরবর্তী"
+	},
 	"hterm_button_page_down": {
 		"message": "পেজ-ডাউন"
 	},
 	"hterm_button_page_up": {
 		"message": "পেজ-আপ"
+	},
+	"hterm_button_previous": {
+		"message": "পূর্ববর্তী"
+	},
+	"hterm_find_result_count": {
+		"message": "$1টি ফলাফল"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "$1 লোড করা যায়নি"
@@ -239,6 +257,12 @@
 	"hterm_name_pref_environment": {
 		"message": "এনভায়রনমেন্ট ভেরিয়েবল"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "সার্চ ফলাফল হাইলাইট করার রঙ"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "সার্চ ফলাফলের জন্য বেছে নেওয়া হাইলাইট রঙ"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "টেক্সট ফন্ট ফ্যামিলি"
 	},
@@ -263,6 +287,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "ডিফল্ট OS কীবোর্ড বাইন্ডিং/শর্টকাট ব্যবহার করুন"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "লাইন হাইট প্যাডিং সাইজ"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "Fkeys হল মিডিয়া কী"
 	},
@@ -279,7 +306,7 @@
 		"message": "পেজ-আপ/ডাউন কী স্ক্রলের আচরণ"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Alt+1..9 ট্যাব পাল্টানোর আচরণ"
+		"message": "Alt+1..9 কী কমান্ডের সাহায্যে ট্যাব/অ্যাপ পাল্টানোর বিকল্প"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Ctrl+N নতুন উইন্ডোর আচরণ"
@@ -305,8 +332,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "পেস্ট করতে টেনে এনে রাখার অনুমতি দিন"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "এনকোডিং গ্রহণ করুন"
+	"hterm_name_pref_screen_border_color": {
+		"message": "স্ক্রিন বর্ডারের রঙ"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "স্ক্রিন বর্ডারের সাইজ"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "স্ক্রিন প্যাডিং সাইজ"
@@ -350,6 +380,9 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "অটোমেটিক বেছে নেওয়া থামানো (ডানদিকে)"
 	},
+	"hterm_notify_copy": {
+		"message": "কপি করা হয়েছে"
+	},
 	"hterm_options_button_label": {
 		"message": "বিকল্প"
 	},
@@ -363,7 +396,7 @@
 		"message": "রিমোট হোস্ট টার্মিনালে ছবি দেখাতে পারবে কিনা তা নির্ধারণ করে।\n\nডিফল্ট হিসেবে, বেছে না নেওয়া পর্যন্ত প্রম্পট করা হয়।"
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "এটি সেট করা হলে, Chrome OS-এ Alt+Backspace->Delete রিম্যাপ আগের অবস্থায় ফিরে যায়। এর ফলে Alt+Backspace কী দিয়ে সত্যিই Alt+Backspace কীয়ের কাজ হয়।"
+		"message": "সেট করা হলে, ChromeOS-এ 'Alt+Backspace->Delete' রিম্যাপ আগের অবস্থায় ফিরে যায়, যাতে Alt+Backspace কী দিয়ে প্রকৃতপক্ষেই Alt+Backspace কীয়ের কাজ হয়।"
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "AltGr কী শনাক্তকরণের একটি হিউরিস্টিক পদ্ধতি বেছে নিন।\n\n'null': navigator.language-এর উপর ভিত্তি করে অটোমেটিক শনাক্ত করুন:\n      'en-us' => 'none', নয়ত => 'right-alt'\n'none': যেকোনও AltGr কী সংক্রান্ত অনুকরণ বন্ধ করুন।\n'ctrl-alt': Ctrl+Alt মানে AltGr কী বলে ধরে নিন।\n'left-alt': কীবোর্ডের বাঁদিকের Alt কী মানে AltGr বলে ধরে নিন।\n'right-alt': কীবোর্ডের ডানদিকের Alt কী মানে AltGr বলে ধরে নিন।"
@@ -381,7 +414,7 @@
 		"message": "রঙের অন্য অ্যাট্রিবিউট ছাড়া টেক্সট ব্যাকগ্রাউন্ডের রঙ।"
 	},
 	"hterm_pref_background_image": {
-		"message": "ব্যাকগ্রাউন্ড ছবির CSS মান। কোনও ছবি না থাকলে এটি ফাঁকা রাখুন।\n\nযেমন:\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "ব্যাকগ্রাউন্ড ছবির CSS মান। কোনও ছবি না থাকলে এটি ফাঁকা রাখুন।\n\nযেমন:\n  url(https://hterm.org/x/example/bg-img)\n  linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "ব্যাকগ্রাউন্ড ছবির পজিশনের CSS মান।\n\nযেমন:\n  10% 10%\n  center"
@@ -464,6 +497,12 @@
 	"hterm_pref_environment": {
 		"message": "অবজেক্ট হিসেবে ডিফল্ট এনভায়রনমেন্ট ভেরিয়েবলের প্রারম্ভিক সেট।"
 	},
+	"hterm_pref_find_result_color": {
+		"message": "সার্চ ফলাফল হাইলাইট করার জন্য ব্যাকগ্রাউন্ড রঙ।"
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "বেছে নেওয়া সার্চ ফলাফল হাইলাইট করার জন্য ব্যাকগ্রাউন্ড রঙ।"
+	},
 	"hterm_pref_font_family": {
 		"message": "টার্মিনাল টেক্সটের জন্য ডিফল্ট ফন্ট ফ্যামিলি।"
 	},
@@ -483,10 +522,13 @@
 		"message": "'ট্রু' হলে, Home/End টার্মিনাল স্ক্রলবারকে নিয়ন্ত্রণ করে এবং Shift+Home/Shift+End রিমোট হোস্টে পাঠানো হয়। 'ফলস' হলে, Home/End রিমোট হোস্টে পাঠানো হয় এবং Shift+Home/Shift+End স্ক্রল করে।"
 	},
 	"hterm_pref_keybindings": {
-		"message": "'কী সিকোয়েন্স' থেকে 'কী অ্যাকশনের' একটি ম্যাপ। 'কী সিকোয়েন্সের' মধ্যে শূন্য অথবা একাধিক মডিফায়ার কীয়ের পরে 'কী কোড' থাকে। 'কী কোড' ডেসিমেল বা হেক্সাডেসিমেল নম্বর অথবা 'কী শনাক্তকারী' হতে পারে। হোস্টে পাঠানো যাবে এমন স্ট্রিং অথবা অ্যাকশন শনাক্তকারী হিসেবে 'কী অ্যাকশন' উল্লেখ করা যেতে পারে। ফর্ম্যাটের সম্পূর্ণ ব্যাখ্যার জন্য https://goo.gl/LWRndr দেখুন।\n\nকী-বাইন্ডিংয়ের নমুনা:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
+		"message": "'কী' সিকোয়েন্স থেকে 'কী' অ্যাকশনের একটি ম্যাপ। 'কী' সিকোয়েন্সের মধ্যে শূন্য অথবা একাধিক পরিবর্তক 'কী'র পরে 'কী' কোড থাকে। 'কী' কোড ডেসিমেল বা হেক্সাডেসিমেল নম্বর অথবা 'কী' শনাক্তকারী হতে পারে। হোস্টে পাঠানো যায় এমন স্ট্রিং অথবা অ্যাকশন শনাক্তকারী হিসেবে 'কী' অ্যাকশন নির্দিষ্ট করা যেতে পারে। ফর্ম্যাটের সম্পূর্ণ ব্যাখ্যার জন্য https://hterm.org/x/docs/keyboard-bindings দেখুন।\n\nকী-বাইন্ডিংয়ের নমুনা:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "সবসময় hterm-এর নিজস্ব ব্যবহার ক্যাপচার করার পরিবর্তে সাধারণ OS কীবোর্ড বাইন্ডিং মেনে চলা হবে কিনা তা নির্ধারণ করে।"
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "টার্মিনাল স্ক্রিনের প্রতিটি লাইনের মধ্যের প্যাডিং সাইজ পিক্সেলে।"
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "'ট্রু' হলে, মিডিয়া কী সমতুল্য Fkey-তে পরিবর্তন করা হয়, 'ফলস' হলে ব্রাউজার কীগুলি ম্যানেজ করে।"
@@ -495,16 +537,16 @@
 		"message": "Meta কী ধরে থেকে আরেকটি কী প্রেস করার সময় একটি ESC প্রিফিক্স পাঠানো হয়।\n\nযেমন, আপনি Escape টাইপ করে k টিপলে যেমন হয়, তেমনই চালু করা অবস্থায় Meta+K টিপলে ^[k পাঠানো হবে। বন্ধ করা থাকলে, শুধু k পাঠানো হবে।"
 	},
 	"hterm_pref_mouse_paste_button": {
-		"message": "মাউসের পেস্ট করার বোতাম বা অটোমেটিকভাবে শনাক্ত করতে ফাঁকা রাখা।\n\nঅটোমেটিকভাবে শনাক্ত করতে, non-X11 প্ল্যাটফর্মে (Chrome OS সহ) আমরা মাঝখানের মাউস বোতামটি ব্যবহার করব। X11-এ আমরা মাউসের ডানদিকের বোতামটি ব্যবহার করব (যেহেতু নেটিভ উইন্ডো ম্যানেজার মাঝখানের মাউস বোতাম দিয়ে পেস্ট করবে)।\n\n০ == বাঁ দিকের (প্রাথমিক) বোতাম।\n১ == মাঝখানের (অতিরিক্ত) বোতাম।\n২ == ডানদিকের (গৌণ) বোতাম।\n\nডানদিকের বোতাম ক্লিক করে পেস্ট করার সেটিংয়ের উপর এই বিকল্পটি নির্ভর করে না।\n\nদ্রষ্টব্য: এটি বাঁ-হাতি ও ডান-হাতি মাউস সঠিকভাবে পরিচালনা করবে।"
+		"message": "পেস্ট করার কাজে ব্যবহার করার জন্য মাউসের বোতাম।\n\nঅটোমেটিক শনাক্ত করতে, X11 ছাড়া অন্যান্য প্ল্যাটফর্মে (ChromeOS সহ) আমরা মাঝখানের মাউস বোতামটি ব্যবহার করব। X11 প্ল্যাটফর্মে মাউসের ডানদিকের বোতাম ব্যবহার করব (যেহেতু মাউসের মাঝখানের বোতাম দিয়ে উইন্ডো ম্যানেজার পেস্ট করা ম্যানেজ করে)।\n\n০ == বাঁদিকের (প্রাথমিক) বোতাম।\n১ == মাঝখানের (অতিরিক্ত) বোতাম।\n২ == ডানদিকের (সেকেন্ডারি) বোতাম।\n\nএই বিকল্প 'ডানদিকে ক্লিক করে পেস্ট করুন'-এর সেটিং থেকে সম্পূর্ণ আলাদা।\n\nমনে রাখবেন: বাঁহাতি ও ডান-হাতি মাউসের সাহায্যে প্রাথমিক এবং সেকেন্ডারি বোতামগুলি আপনার জন্য ম্যানেজ করা হয়।"
 	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "মাউসের ডানদিকের বোতাম ক্লিক করলে পেস্ট হবে।\n\nএটি \"mouse-paste-button\" সেটিংয়ের উপর নির্ভর করে না।\n\nমনে রাখবেন: এটি বাঁ ও ডান-হাতি মাউস সঠিকভাবে ম্যানেজ করবে।"
+		"message": "মাউসে ডানদিকের বোতাম ক্লিক করলে পেস্ট হবে।\n\nএই বিকল্পটি \"mouse-paste-button\" সেটিংয়ের উপর নির্ভরশীল নয়।\n\nমনে রাখবেন: বাঁহাতি ও ডান-হাতি মাউসের সাহায্যে প্রাথমিক এবং সেকেন্ডারি বোতামগুলি আপনার জন্য নিয়ন্ত্রিত হয়।"
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "'ট্রু' হলে, Page Up/Page Down টার্মিনাল স্ক্রলবারকে নিয়ন্ত্রণ করে এবং Shift+Page Up/Shift+Page Down রিমোট হোস্টে পাঠানো হয়। 'ফলস' হলে, Page Up/Page Down রিমোট হোস্টে পাঠানো হয় এবং Shift+Page Up/Shift+Page Down স্ক্রল করে।"
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "Alt+1..9 ব্রাউজারে পাঠানো হবে কিনা তা নির্ধারণ করে।\n\nChrome-এর \"ট্যাব পাল্টান\" কীবোর্ড শর্টকাট যাতে আপনি হারিয়ে না ফেলেন, সেই জন্য ব্রাউজার ট্যাবে hterm রান করানোর সময় এটি কাজে আসে। ট্যাবে রান করা না হলে, vim বা emacs-এ যাতে ব্যবহার করা যায়, সেই জন্য এই কীগুলি হোস্টে পাঠানো ভাল।\n\n'ট্রু' হলে, ব্রাউজার Alt+1..9 ম্যানেজ করবে। 'ফলস' হলে, Alt+1..9 হোস্টে পাঠানো হবে। ফাঁকা থাকলে, ব্রাউজার প্ল্যাটফর্ম ও উইন্ডোর ধরনের উপর নির্ভর করে অটোমেটিক শনাক্ত করা হবে।"
+		"message": "Alt+1..9 কী কমান্ডগুলি ব্রাউজারে পাঠানো হবে কিনা তা নির্ধারণ করে।\n\nChrome-এর \"ট্যাব/অ্যাপ পাল্টান\" কীবোর্ড শর্টকাট যাতে আপনি হারিয়ে না ফেলেন, সেই জন্য ব্রাউজার ট্যাবে hterm রান করানোর সময় এটি কাজে আসে। ট্যাবে রান করা না হলে, vim বা emacs-এ যাতে ব্যবহার করা যায়, সেই জন্য এইসব কী কমান্ড হোস্টে পাঠানো ভাল।\n\n'ট্রু' হলে, ব্রাউজার Alt+1..9 ম্যানেজ করবে। 'ফলস' হলে, Alt+1..9 হোস্টে পাঠানো হবে। ফাঁকা থাকলে, ব্রাউজার প্ল্যাটফর্ম ও উইন্ডোর ধরনের উপর নির্ভর করে অটোমেটিক শনাক্ত করা হবে।"
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "Ctrl+N ব্রাউজারে পাঠানো হবে কিনা তা নির্ধারণ করে।\n\n'ট্রু' হলে, ব্রাউজার \"নতুন উইন্ডো\" কীবোর্ড শর্টকাট হিসেবে Ctrl+N ম্যানেজ করবে। 'ফলস' হলে, Ctrl+N হোস্টে পাঠানো হবে।"
@@ -530,8 +572,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "'ট্রু' হলে, টেনে এনে রাখা টেক্সট টার্মিনালে পেস্ট হয়ে যাবে।\n'ফলস' হলে, টেনে এনে রাখা টেক্সট উপেক্ষা করা হবে।"
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "হোস্ট থেকে পাওয়া ডেটার জন্য প্রত্যাশিত এনকোডিং সেট করুন।\nএনকোডিং না মিললে, ভিজ্যুয়াল বাগ দেখা যেতে পারে।\n\n'utf-8' ও 'raw' হল সঠিক মান।"
+	"hterm_pref_screen_border_color": {
+		"message": "টার্মিনাল স্ক্রিনের বর্ডারের রঙ।\n\nস্ক্রিনের চারধারে একটি দৃশ্যমান লাইন তৈরি করতে, এই সেটিং টার্মিনাল স্ক্রিনের বর্ডারের রঙ নিয়ন্ত্রণ করে।"
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "পিক্সেলে টার্মিনাল স্ক্রিনের বর্ডারের সাইজ।\n\nস্ক্রিনের চারধারে একটি দৃশ্যমান লাইন তৈরি করতে, এই সেটিং টার্মিনাল স্ক্রিনের বর্ডারের সাইজ নিয়ন্ত্রণ করে।"
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "টার্মিনাল স্ক্রিনে বর্ডারের চারপাশে প্যাডিং সাইজ পিক্সেলে দেখানো আছে।\n\nএটি টার্মিনাল স্ক্রিনে বর্ডারের চারপাশে সাইজকে নিয়ন্ত্রণ করে, যাতে ব্যবহারকারী স্ক্রিনের প্রান্তে দেখা যাওয়ার মতো কিছু প্যাডিং যোগ করতে পারেন।"
@@ -638,9 +683,6 @@
 	"loading_label": {
 		"message": "লোড করা হচ্ছে…"
 	},
-	"migrate_to_ext": {
-		"message": "বিজ্ঞপ্তি: নতুন Secure Shell এক্সটেনশনে ($1) মাইগ্রেট করুন।\nChrome অ্যাপ বন্ধ করে দেওয়া হয়েছে, তাই এই ভার্সনের জন্য আর আপডেট পাঠানো হবে না।\nআরও জানতে মাইগ্রেশনের নির্দেশিকা ($2) পড়ুন।"
-	},
 	"missing_param": {
 		"message": "অনুপস্থিত প্যারামিটার: $1"
 	},
@@ -657,7 +699,7 @@
 		"message": "একটি ফাইল সরিয়ে টার্মিনালে রাখুন"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "ওয়ার্কিং ডিরেক্টরি পরিবর্তন করুন"
+		"message": "রিমোট ওয়ার্কিং ডিরেক্টরি পরিবর্তন করুন"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "পাথের গ্ৰুপ পরিবর্তন করুন"
@@ -669,7 +711,7 @@
 		"message": "পাথের মালিককে পরিবর্তন করুন"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "বর্তমান টার্মিনাল স্ক্রিনে যা দেখানো হচ্ছে তা মুছে দিন।"
+		"message": "বর্তমান টার্মিনাল স্ক্রিনের কন্টেন্ট মুছে দিন"
 	},
 	"nasftp_cmd_clip_help": {
 		"message": "ক্লিপবোর্ডে একটি ফাইল কপি করুন (ডিফল্ট: প্রথম ১০ মেবিবাইট কপি হবে)"
@@ -681,7 +723,7 @@
 		"message": "রঙ ব্যবহার টগল করুন"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "সোর্স থেকে গন্তব্যে কপি করুন"
+		"message": "রিমোট পাথটি অন্য একটি রিমোট পাথে কপি করুন"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "ফাইল মুছে দিন"
@@ -699,22 +741,52 @@
 		"message": "ডাউনলোড করা হচ্ছে: $1 ফাইলকে $2 হিসেবে"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "ফাইল ডাউনলোড করুন"
+		"message": "একটি ফাইল ডাউনলোড করুন"
 	},
 	"nasftp_cmd_help_help": {
 		"message": "এই সহায়তার স্ক্রিন"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "লোকাল ওয়ার্কিং ডিরেক্টরি পরিবর্তন করুন"
+	},
 	"nasftp_cmd_list_help": {
 		"message": "ডিরেক্টরির বিবরণের তালিকা"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "লোকাল ডিরেক্টরির বিবরণের তালিকা তৈরি করুন"
+	},
 	"nasftp_cmd_ln_help": {
 		"message": "টার্গেট নির্দেশ করে পাথে একটি লিঙ্ক তৈরি করুন"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "বর্তমান লোকাল ওয়ার্কিং ডিরেক্টরি দেখুন"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "লোকাল ওয়ার্কিং ডিরেক্টরি: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "একাধিক ফাইল ডাউনলোড করুন"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "ডিরেক্টরি তৈরি করুন"
 	},
 	"nasftp_cmd_move_help": {
 		"message": "ফাইলের নাম পরিবর্তন করুন"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "একাধিক ফাইল আপলোড করুন"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "একাধিক ফাইল ডাউনলোড করা চালু করুন"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "একাধিক ফাইল আপলোড করা চালু করুন"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "পছন্দ"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "পছন্দ সেট বা আনসেট করুন"
 	},
 	"nasftp_cmd_prompt_help": {
 		"message": "প্রম্পট স্ট্রিং সেট করুন"
@@ -726,7 +798,7 @@
 		"message": "ফাইল আপলোড করা হচ্ছে: $1 ফাইলকে $2 ($3) হিসেবে"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "বর্তমান ওয়ার্কিং ডিরেক্টরি দেখুন"
+		"message": "বর্তমান রিমোট ওয়ার্কিং ডিরেক্টরি দেখুন"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "রিমোট ওয়ার্কিং ডিরেক্টরি: $1"
@@ -736,6 +808,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "সেরা পাথ"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "একটি ফাইল ডাউনলোড করা চালু করুন"
 	},
 	"nasftp_cmd_reput_help": {
 		"message": "ফাইল আবার আপলোড করা শুরু করুন"
@@ -761,6 +836,12 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "টার্গেট নির্দেশ করছে এমন পাথে symlink তৈরি করুন"
 	},
+	"nasftp_cmd_touch": {
+		"message": "টাচ"
+	},
+	"nasftp_cmd_touch_help": {
+		"message": "ফাইলের অ্যাক্সেস ও পরিবর্তনের সময় আপডেট করুন"
+	},
 	"nasftp_cmd_truncate_help": {
 		"message": "পাথ ছোট করে ০ বাইট করুন"
 	},
@@ -771,7 +852,7 @@
 		"message": "বর্তমান প্রোটোকল ভার্সন দেখুন"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "SFTP প্রোটোকল ভার্সনের তথ্য:\n  স্থানীয়: $1\n  সার্ভার: $1"
+		"message": "SFTP প্রোটোকল ভার্সনের তথ্য:\n  স্থানীয়: $1\n  সার্ভার: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: ফাইলের শেষে পৌঁছে গেছে"
@@ -792,7 +873,7 @@
 		"message": "সমস্যা: $1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: '$2' এক্সটেনশন উপলভ্য নেই"
+		"message": "$1: এই সার্ভারের জন্য প্রয়োজনীয় '$2' এক্সটেনশন উপলভ্য নেই"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2: ফাইলের ধরন সঠিক নয়"
@@ -806,6 +887,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: খুব বেশি আর্গুমেন্ট"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: অজানা আর্গুমেন্ট '$2'"
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: অজানা কমান্ড"
 	},
@@ -817,6 +901,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "$2 সেকেন্ডে $1 বাইট ট্রান্সফার করা হয়েছে ($3/সেকেন্ড)"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "ডাউনলোড করার পদ্ধতি কাজ না করলে, চালানোর চেষ্টা করে দেখুন: $1"
 	},
 	"nassh_options_error": {
 		"message": "অজানা বিকল্প: $1"
@@ -837,7 +924,7 @@
 		"message": "[পেশাদারি পরামর্শ] Ctrl+W যাতে আপনার টার্মিনাল বন্ধ করে না দেয়, সেই জন্য 'উইন্ডো হিসেবে খুলুন' বা 'ফুলস্ক্রিন' ব্যবহার করুন!\n[পেশাদারি পরামর্শ] আরও জানতে $1 দেখুন।"
 	},
 	"plugin_loading": {
-		"message": "NaCl প্লাগ-ইন লোড করা হচ্ছে…"
+		"message": "$1 প্রোগ্রাম লোড হচ্ছে..."
 	},
 	"plugin_loading_complete": {
 		"message": " হয়ে গেছে।"
@@ -859,6 +946,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "URI হ্যান্ডলার বেছে নিন"
+	},
+	"preferences_key_is_local": {
+		"message": "স্থানীয় পছন্দ"
+	},
+	"preferences_key_is_synced": {
+		"message": "সিঙ্ক করা পছন্দ"
 	},
 	"preferences_reset": {
 		"message": "সমস্ত অভিরুচি রিসেট করুন!"
@@ -885,10 +978,16 @@
 		"message": "পড়ার সাইজ (কিবিবাইট)"
 	},
 	"reconnect_message": {
-		"message": "আবার কানেক্ট (R) করতে, অন্য একটি কানেকশন (C) বেছে নিতে নাকি বেরিয়ে (x) আসতে চান?"
+		"message": "আপনি ডিফল্ট হিসেবে আবার কানেক্ট করতে চান (R), অন্য একটি কানেকশন বেছে নিতে চান (C) বা বেরিয়ে আসতে চান (x)?"
+	},
+	"relay_auth_error": {
+		"message": "রিলে সার্ভার ব্যবহার করে যাচাইকরণে সমস্যা: $1"
 	},
 	"relay_retry": {
 		"message": "আবার চেষ্টা করা হচ্ছে…"
+	},
+	"remove_label": {
+		"message": "সরিয়ে দিন"
 	},
 	"request_pin_prompt": {
 		"message": "'$2 ($3)'-এ কী $1 আনলক করতে পিন লিখুন (আর ($4 বার চেষ্টা করা যাবে):"
@@ -898,6 +997,9 @@
 	},
 	"save_label": {
 		"message": "সেভ করুন"
+	},
+	"select_label": {
+		"message": "বেছে নিন"
 	},
 	"send_feedback_label": {
 		"message": "মতামত জানান"
@@ -911,14 +1013,92 @@
 	"ssh_argstr_label": {
 		"message": "SSH আর্গুমেন্ট"
 	},
+	"ssh_cert_check_error": {
+		"message": " লোড করা যায়নি: $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "SSH সার্টিফিকেট রিফ্রেশ করা হচ্ছে..."
+	},
+	"ssh_cert_check_result": {
+		"message": " মেয়াদ শেষ হতে ~$1 ঘণ্টা বাকি"
+	},
+	"ssh_cert_check_start": {
+		"message": "SSH সার্টিফিকেটের মেয়াদ চেক করা হচ্ছে..."
+	},
 	"stream_open_error": {
 		"message": "স্ট্রিম $1 খোলা যায়নি: $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "টার্মিনাল স্ক্রিনে যা দেখানো হচ্ছে তা মুছে দিন"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "এই VM আপনার অ্যাডমিনিস্ট্রেটর বন্ধ করে দিয়েছে"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "আইটেম মোছার জন্য 'ডিলিট কী' প্রেস করুন।"
+	},
 	"terminal_font_unavailable": {
 		"message": "\"$1\" পাওয়া যাচ্ছে না"
+	},
+	"terminal_home_add_ssh": {
+		"message": "SSH যোগ করুন"
+	},
+	"terminal_home_default_identity": {
+		"message": "[ডিফল্ট]"
+	},
+	"terminal_home_developer_settings": {
+		"message": "'ডেভেলপার' সেটিংস"
+	},
+	"terminal_home_edit_linux": {
+		"message": "Linux এডিট করুন"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "SSH এডিট করুন"
+	},
+	"terminal_home_import_identity": {
+		"message": "ইমপোর্ট করুন"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "Linux ম্যানেজ করতে ডেভেলপার বিকল্প দেখুন"
+	},
+	"terminal_home_manage": {
+		"message": "ম্যানেজ করুন"
+	},
+	"terminal_home_mount": {
+		"message": "ChromeOS Files অ্যাপে মাউন্ট করুন"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "এই ট্যাবটি খোলা রাখুন। এই ট্যাবটি বন্ধ করলে Files অ্যাপ থেকে মাউন্ট কানেকশন সরানো হবে।"
+	},
+	"terminal_home_new_linux": {
+		"message": "নতুন Linux"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "নতুন SSH কানেকশন"
+	},
+	"terminal_home_set_up": {
+		"message": "সেট আপ করুন"
+	},
+	"terminal_home_ssh_command": {
+		"message": "কমান্ড"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "কানেকশনের নাম"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "আপনার অ্যাডমিনিস্ট্রেটর SSH বন্ধ করেছে"
+	},
+	"terminal_home_ssh_empty": {
+		"message": "রিমোট ডিভাইসের কানেকশন এখানে দেখা যাবে"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "\"username@hostname\" ব্যবহার করে গন্তব্য নির্দিষ্ট করুন"
+	},
+	"terminal_home_terminal_settings": {
+		"message": "'টার্মিনাল' সেটিংস"
+	},
+	"terminal_input_label": {
+		"message": "Terminal ইনপুট"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "ANSI রঙ"
@@ -941,6 +1121,12 @@
 	"terminal_name_pref_image": {
 		"message": "ছবি"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "লাইনের উচ্চতা"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "স্ক্রলব্যাক করার সীমা"
+	},
 	"terminal_name_pref_shape": {
 		"message": "আকৃতি"
 	},
@@ -956,11 +1142,17 @@
 	"terminal_pref_bell": {
 		"message": "শোনা যায় এমন টার্মিনাল ঘণ্টা।"
 	},
+	"terminal_pref_line_height": {
+		"message": "টার্মিনাল স্ক্রিনের প্রতিটি সারির লাইনের উচ্চতা।"
+	},
 	"terminal_preview_label": {
 		"message": "প্রিভিউ"
 	},
 	"terminal_profile_label": {
-		"message": "বর্তমান প্রোফাইল"
+		"message": "প্রোফাইল"
+	},
+	"terminal_profile_name_label": {
+		"message": "প্রোফাইলের নাম"
 	},
 	"terminal_reset_menu_label": {
 		"message": "টার্মিনাল রিসেট করুন"
@@ -968,8 +1160,11 @@
 	"terminal_settings_about_label": {
 		"message": "সম্পর্কে"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "ছবিটি অনেক বড়"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "ব্যাকগ্রাউন্ড ছবির ইউআরএল। 'http://' বা 'https://' দিয়ে শুরু হতে হবে। কোনও ছবি না থাকলে এটি ফাঁকা রাখুন।\n\nযেমন:\n  https://goo.gl/anedTK"
+		"message": "আপনার কম্পিউটার থেকে একটি ব্যাকগ্রাউন্ডের ছবির ফাইল বেছে নিন।"
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "অটো"
@@ -986,6 +1181,15 @@
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "আন্ডারলাইন"
 	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "নতুন প্রোফাইল তৈরি করা"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "এই প্রোফাইল ব্যবহার করে এমন যেকোনও প্রোফাইল default প্রোফাইলে পরিবর্তন করা হবে"
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "$1 সরাবেন?"
+	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "আপনি কি সত্যিই থিমটিকে আবার ডিফল্টে সেট করতে চান?"
 	},
@@ -1000,6 +1204,12 @@
 	},
 	"terminal_theme_dark_label": {
 		"message": "গাঢ়"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "গোধূলি"
+	},
+	"terminal_theme_forest_label": {
+		"message": "অরণ্য"
 	},
 	"terminal_theme_haze_label": {
 		"message": "কুয়াশা"
@@ -1091,8 +1301,20 @@
 	"terminal_title_settings": {
 		"message": "সেটিংস"
 	},
+	"terminal_title_terminal": {
+		"message": "টার্মিনাল"
+	},
 	"terminal_title_theme": {
 		"message": "থিম"
+	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "Tmux কন্ট্রোলারে কোনও সমস্যা হয়েছে:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "Tmux ইন্টিগ্রেশন মোড চালু আছে। tmux বিচ্ছিন্ন করতে অথবা tmux কমান্ড ইনপুট করতে Ctrl-C প্রেস করুন"
+	},
+	"terminal_too_much_output_message": {
+		"message": "ঘোষণা করার জন্য অনেক বেশি আউটপুট, পড়ার জন্য ম্যানুয়ালি সারি নেভিগেট করুন।"
 	},
 	"terminal_try_again_with_internet": {
 		"message": "ইন্টারনেটের সাথে কানেক্ট করে আবার চেষ্টা করুন।"
@@ -1104,40 +1326,40 @@
 		"message": "কোনও উইন্ডোতে রান করার সময় Ctrl+Shift+N টিপে আরেকটি সেশন খোলা যাবে।"
 	},
 	"tip_11": {
-		"message": "আপনি কী/শর্টকাটের আচরণে পরিবর্তন করতে পারেন: https://goo.gl/LWRndr"
+		"message": "আপনি 'কী'/শর্টকাট আবার নির্ধারণ করতে পারবেন: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "ssh যাচাইকরণের জন্য Yubikeys এবং অন্যান্য স্মার্ট কার্ড ব্যবহার করুন: https://goo.gl/Hu2o3v"
+		"message": "ssh যাচাইকরণের জন্য Yubikeys ও অন্যান্য স্মার্ট কার্ড ব্যবহার করুন: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "ইনলাইনে ছবি প্রদর্শন করুন: https://goo.gl/MnSysj"
+		"message": "সরাসরি ছবি দেখান: https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "Ctrl (macOS-এ Cmd) প্রেস করা অবস্থায় ডানদিকের বোতাম ক্লিক করলে সংশ্লিষ্ট মেনু খুলে যায়।"
 	},
 	"tip_2": {
-		"message": "ব্রাউজারে hterm-notify ব্যবহার করে বিজ্ঞপ্তি দেখান: https://goo.gl/ZNxGdF"
+		"message": "hterm-notify ব্যবহার করে ব্রাউজারে বিজ্ঞপ্তি দেখান: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "'ssh <profile name>' টাইপ করে ওমনিবক্স থেকে কানেক্ট করুন: https://goo.gl/V7o8ki"
+		"message": "'ssh<Tab><profile name>' টাইপ করে বহুউপযোগী ক্ষেত্র থেকে কানেক্ট করুন: https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
-		"message": "SFTP-র মাধ্যমে Chrome OS ফাইল সিস্টেম মাউন্ট করতে পারে এবং Files অ্যাপ দিয়ে ব্রাউজ করতে পারে। 'কানেক্ট করুন' বোতামের পরিবর্তে 'SFTP মাউন্ট করুন' ব্যবহার করুন।"
+		"message": "SFTP-র মাধ্যমে ChromeOS ফাইল সিস্টেম মাউন্ট করতে পারে এবং Files অ্যাপের মাধ্যমে ব্রাউজ করতে পারে। 'কানেক্ট করুন' বোতামের পরিবর্তে 'SFTP মাউন্ট করুন' ব্যবহার করুন।"
 	},
 	"tip_5": {
-		"message": "ওয়েব পৃষ্ঠায় ssh:// লিঙ্ক ব্যবহার করে কানেক্ট করুন বা বুকমার্ক হিসাবে সেভ করুন: https://goo.gl/zS8EZD"
+		"message": "ওয়েব পৃষ্ঠায় ssh:// লিঙ্ক ব্যবহার করে কানেক্ট করুন অথবা বুকমার্ক সেভ করুন: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "আউটপুট/প্রম্পট, প্রাথমিক ১৬ ও ২৫৬টি রঙ বা পুরো ২৪-বিট রঙে দেখান: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "emacs/vim/ইত্যাদি… থেকে OSC-52 ব্যবহার করে কপি করুন: https://goo.gl/XSnyLo"
+		"message": "OSC-52 ব্যবহার করে emacs/vim/etc... থেকে আপনার ক্লিপবোর্ডে কপি করুন: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "chromium-hterm@chromium.org আইডি ব্যবহার করে অন্যান্য hterm/Secure Shell ব্যবহারকারীর সাথে চ্যাট করুন: https://goo.gl/RYHiK"
+		"message": "chromium-hterm@chromium.org আইডি ব্যবহার করে অন্যান্য hterm/Secure Shell ব্যবহারকারীর সাথে চ্যাট করুন: https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "কোনও ত্রুটি পাওয়া গেছে? নতুন ফিচারের জন্য অনুরোধ করতে চান? আমাদের জানান: https://goo.gl/vb94JY"
+		"message": "সমস্যা হয়েছে?  নতুন ফিচারের জন্য অনুরোধ করবেন?  আমাদের জানান: https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "একটি অপ্রত্যাশিত সমস্যা হয়েছে, আরও তথ্যের জন্য জাভাস্ক্রিপ্ট কনসোল দেখুন।"
@@ -1147,6 +1369,9 @@
 	},
 	"unmount_button_label": {
 		"message": "SFTP আনমাউন্ট করুন"
+	},
+	"url_label": {
+		"message": "ইউআরএল"
 	},
 	"welcome_changelog": {
 		"message": "ChangeLog/প্রকাশের তথ্য: $1"

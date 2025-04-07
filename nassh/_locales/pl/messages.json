@@ -35,6 +35,9 @@
 	"command_startup_failed": {
 		"message": "Nie udało się uruchomić $1: $2"
 	},
+	"confirm_button_label": {
+		"message": "Potwierdź"
+	},
 	"connect_button_label": {
 		"message": "Połącz"
 	},
@@ -47,12 +50,6 @@
 	"connection_dialog_name": {
 		"message": "Okno połączenia"
 	},
-	"console_crosh_options_notice": {
-		"message": "Czy wiesz, że istnieje specjalna strona opcji?\nNie musisz już modyfikować bezpośrednio „term_”.\nAby ją otworzyć, naciśnij $1 lub kliknij:\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "Czy wiesz, że istnieje specjalna strona opcji?\nNie musisz już bezpośrednio edytować „term_”.\n$1"
-	},
 	"del_keycap": {
 		"message": "[DEL]"
 	},
@@ -60,7 +57,7 @@
 		"message": "Usuń"
 	},
 	"disconnect_message": {
-		"message": "Wtyczka NaCl zakończyła działanie. Kod stanu: $1."
+		"message": "Program został zamknięty z kodem stanu $1."
 	},
 	"enter_keycap": {
 		"message": "[ENTER]"
@@ -107,6 +104,9 @@
 	"field_username_placeholder": {
 		"message": "nazwa użytkownika"
 	},
+	"file_label": {
+		"message": "Plik"
+	},
 	"found_relay": {
 		"message": "Znaleziono serwer przekazujący: $1"
 	},
@@ -125,11 +125,29 @@
 	"hterm_button_block": {
 		"message": "Zablokuj"
 	},
+	"hterm_button_close": {
+		"message": "Zamknij"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "Zamknij pasek wyszukiwania"
+	},
+	"hterm_button_find": {
+		"message": "Znajdź"
+	},
+	"hterm_button_next": {
+		"message": "Dalej"
+	},
 	"hterm_button_page_down": {
 		"message": "Strona w dół"
 	},
 	"hterm_button_page_up": {
 		"message": "Strona w górę"
+	},
+	"hterm_button_previous": {
+		"message": "Wstecz"
+	},
+	"hterm_find_result_count": {
+		"message": "Dopasowania: $1"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "Nie udało się załadować zasobu $1"
@@ -242,6 +260,12 @@
 	"hterm_name_pref_environment": {
 		"message": "Zmienne środowiskowe"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "Kolor podświetlenia znalezionych wyników"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "Kolor podświetlenia zaznaczonych znalezionych wyników"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "Rodzina czcionek"
 	},
@@ -266,6 +290,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "Używaj domyślnych powiązań/skrótów klawiszowych systemu operacyjnego"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "Rozmiar dopełnienia wysokości wiersza"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "Klawisze multimedialne to klawisze funkcyjne"
 	},
@@ -282,7 +309,7 @@
 		"message": "Przewijanie za pomocą klawiszy Page Up i Page Down"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Przełączanie kart za pomocą kombinacji Alt+1...9"
+		"message": "Przełączanie kart/aplikacji za pomocą kombinacji Alt+1...9"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Otwieranie nowego okna za pomocą kombinacji Ctrl+N"
@@ -308,8 +335,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "Zezwalaj na wklejanie za pomocą przeciągania i upuszczania"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "Odbierane kodowanie"
+	"hterm_name_pref_screen_border_color": {
+		"message": "Kolor obramowania okna"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "Rozmiar obramowania okna"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "Rozmiar dopełnienia ekranu"
@@ -353,6 +383,9 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "Automatycznie zatrzymaj zaznaczenie (do prawej)"
 	},
+	"hterm_notify_copy": {
+		"message": "Skopiowano"
+	},
 	"hterm_options_button_label": {
 		"message": "Opcje"
 	},
@@ -384,7 +417,7 @@
 		"message": "Kolor tła dla tekstu bez żadnych innych atrybutów koloru."
 	},
 	"hterm_pref_background_image": {
-		"message": "Wartość CSS obrazu tła. Pusty ciąg to brak obrazu.\n\nNa przykład:\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "Wartość CSS obrazu tła. Pusty ciąg to brak obrazu.\n\nNa przykład:\n  url(https://hterm.org/x/example/bg-img)\n  linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "Wartość CSS pozycji obrazu tła.\n\nNa przykład:\n  10% 10%\n  center"
@@ -467,6 +500,12 @@
 	"hterm_pref_environment": {
 		"message": "Początkowy zbiór zmiennych środowiskowych jako obiekt."
 	},
+	"hterm_pref_find_result_color": {
+		"message": "Kolor tła do podświetlania znalezionych wyników."
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "Kolor tła do podświetlania zaznaczonego znalezionego wyniku."
+	},
 	"hterm_pref_font_family": {
 		"message": "Domyślna rodzina czcionek dla tekstu terminala."
 	},
@@ -486,10 +525,13 @@
 		"message": "Jeśli wybrano wartość „prawda”, klawisze Home/End przewijają terminal, a kombinacje Shift+Home/End są wysyłane do zdalnego hosta. Jeśli wybrano „fałsz”, klawisze Home/End są wysyłane do zdalnego hosta, a kombinacje Shift+Home/End przewijają."
 	},
 	"hterm_pref_keybindings": {
-		"message": "Mapowanie sekwencji klawiszy na działania. Sekwencje klawiszy zawierają zero lub więcej klawiszy modyfikujących, a po nich kod klawisza. Kody klawiszy mogą mieć postać liczb dziesiętnych lub szesnastkowych albo identyfikatorów klawiszy. Działania mogą mieć postać ciągu znaków, który jest wysyłany do hosta, albo postać identyfikatora działania. Pełny opis formatu znajdziesz na https://goo.gl/LWRndr\n\nPrzykładowe powiązania klawiszy:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PRZEKAŻ\",\n  \"Ctrl+H\": \"Witaj, świecie\"\n}"
+		"message": "Mapowanie sekwencji klawiszy na działania. Sekwencje klawiszy zawierają 0 lub więcej klawiszy modyfikujących, a po nich kod klawisza. Kody klawiszy mogą mieć postać liczb dziesiętnych lub szesnastkowych albo identyfikatorów klawiszy. Działania mogą mieć postać ciągu znaków, który jest wysyłany do hosta, albo postać identyfikatora działania. Pełny opis formatu znajdziesz na https://hterm.org/x/docs/keyboard-bindings.\n\nPrzykładowe powiązania klawiszy:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PRZEKAŻ\",\n  \"Ctrl+H\": \"Witaj, świecie\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "Określa, czy hterm ma respektować typowe powiązania klawiszy systemu operacyjnego, zamiast przechwytywać je na własny użytek."
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "Rozmiar dopełnienia między każdym wierszem okna terminala w pikselach."
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "Jeśli wybrano wartość „prawda”, klawisze multimedialne będą traktowane jako odpowiadające im klawisze funkcyjne. Jeśli wybrano „fałsz”, naciśnięcia tych klawiszy będzie obsługiwać przeglądarka."
@@ -498,16 +540,16 @@
 		"message": "Wyślij prefiks ESC po naciśnięciu klawisza z przytrzymanym klawiszem Meta.\n\nNa przykład gdy ta opcja jest włączona, naciśnięcie Meta+K spowoduje wysłanie ^[k (jakby naciśnięto Escape, a następnie k). Gdy jest wyłączona, wysłany zostanie tylko znak k."
 	},
 	"hterm_pref_mouse_paste_button": {
-		"message": "Przycisk myszy używany do wklejania. Opcja null to wykrywanie automatyczne.\n\nW przypadku wykrywania automatycznego na platformach innych niż X11 (w tym w Chrome OS) używany jest środkowy przycisk myszy. Na platformach X11 używany jest prawy przycisk myszy (ponieważ natywny menedżer okien powinien używać środkowego przycisku myszy do wklejania).\n\n0 == lewy (pierwszy) przycisk.\n1 == środkowy (pomocniczy) przycisk.\n2 == prawy (drugi) przycisk.\n\nTo ustawienie jest niezależne od ustawienia wklejania prawym przyciskiem.\n\nUwaga: to ustawienie działa poprawnie z myszą używaną zarówno lewą, jak i prawą ręką."
+		"message": "Przycisk myszy używany do wklejania.\n\nW przypadku wykrywania automatycznego na platformach innych niż X11 (w tym w Chrome OS) używany jest środkowy przycisk myszy. Na platformach X11 używany jest prawy przycisk myszy (ponieważ menedżer okien powinien używać środkowego przycisku myszy do wklejania).\n\n0 == lewy (pierwszy) przycisk.\n1 == środkowy (pomocniczy) przycisk.\n2 == prawy (drugi) przycisk.\n\nTo ustawienie jest niezależne od ustawienia wklejania prawym przyciskiem.\n\nUwaga: przyciski pierwszy i drugi są obsługiwane zarówno w przypadku myszy używanej lewą, jak i prawą ręką."
 	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "Wklejanie prawym przyciskiem myszy.\n\nTo ustawienie jest niezależne od „mouse-paste-button”.\n\nUwaga: to ustawienie działa poprawnie z myszą używaną zarówno lewą, jak i prawą ręką."
+		"message": "Wklejanie kliknięciem prawego przycisku myszy.\n\nTa opcja jest niezależna od ustawienia przycisku myszy używanego do wklejania.\n\nUwaga: przyciski pierwszy i drugi są obsługiwane zarówno w przypadku myszy używanej lewą, jak i prawą ręką."
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "Jeśli wybrano wartość „prawda”, klawisze Page Up/Down przewijają terminal, a kombinacje Shift+Page Up/Down są wysyłane do zdalnego hosta. Jeśli wybrano „fałsz”, klawisze Page Up/Down są wysyłane do zdalnego hosta, a kombinacje Shift+Page Up/Down przewijają."
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "Określa, czy kombinacje Alt+1…9 mają być przekazywane do przeglądarki.\n\nJest to przydatne podczas używania emulatora hterm na karcie przeglądarki – pozwala nadal używać skrótów umożliwiających przełączanie kart w Chrome. Gdy emulator hterm nie jest uruchomiony na karcie, lepiej wysyłać te kombinacje do hosta, by można było używać ich w edytorach vim czy emacs.\n\nJeśli wybrano wartość „prawda”, kombinacje Alt+1…9 będą obsługiwane przez przeglądarkę. Jeśli wybrano „fałsz”, kombinacje Alt+1…9 będą wysyłane do hosta. Jeśli wybrano „null”, stosowane będzie automatyczne wykrywanie na podstawie typu okna i platformy przeglądarki."
+		"message": "Określa, czy kombinacje Alt+1…9 mają być przekazywane do przeglądarki.\n\nJest to przydatne podczas używania emulatora hterm na karcie przeglądarki – pozwala nadal używać skrótów umożliwiających przełączanie kart lub aplikacji w Chrome. Gdy emulator hterm nie jest uruchomiony na karcie, lepiej wysyłać te kombinacje do hosta, by można było używać ich w edytorach vim lub emacs.\n\nJeśli wybrano wartość prawda, kombinacje Alt+1…9 będą obsługiwane przez przeglądarkę. Jeśli wybrano fałsz, kombinacje Alt+1…9 będą wysyłane do hosta. Jeśli wybrano null, stosowane będzie automatyczne wykrywanie na podstawie typu okna i platformy przeglądarki."
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "Określa, czy kombinacja Ctrl+N ma być przekazywana do przeglądarki.\n\nJeśli wybrano wartość „prawda”, kombinacja Ctrl+N będzie uznawana przez przeglądarkę za skrót klawiszowy „Nowe okno”. Jeśli wybrano „fałsz”, kombinacja Ctrl+N będzie przesyłana do hosta."
@@ -533,8 +575,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "Jeśli wybrano wartość „prawda”, tekst będzie można wklejać przez przeciąganie i upuszczanie.\nJeśli wybrano „fałsz”, upuszczony tekst będzie ignorowany."
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "Określa oczekiwane kodowanie danych odbieranych z hosta.\nJeśli używane jest niewłaściwe kodowanie, prawdopodobnie będą widoczne nieprawidłowe znaki.\n\nDozwolone wartości to „utf-8” i „raw”."
+	"hterm_pref_screen_border_color": {
+		"message": "Kolor obramowania wokół okna terminala.\n\nPozwala ustawić kolor obramowania wokół okna terminala, tak by na krawędziach okna była widoczna linia."
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "Rozmiar obramowania wokół okna terminala w pikselach.\n\nPozwala ustawić rozmiar obramowania wokół okna terminala, tak by na krawędziach okna była widoczna linia."
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "Rozmiar dopełnienia wokół obramowania okna terminala w pikselach.\n\nOkreśla rozmiar obramowania wokół okna terminala. Użytkownik może dodać widoczne dopełnienie krawędzi okna."
@@ -641,11 +686,11 @@
 	"loading_label": {
 		"message": "Ładuję…"
 	},
-	"migrate_to_ext": {
-		"message": "Uwaga: przejdź na nowe rozszerzenie Secure Shell ($1).\nAplikacje Chrome zostały wycofane i ta wersja już nie będzie aktualizowana.\nSzczegółowe informacje znajdziesz w przewodniku po migracji ($2)."
-	},
 	"missing_param": {
 		"message": "Brak parametru: $1"
+	},
+	"mosh_name": {
+		"message": "Mobilna powłoka"
 	},
 	"mount_button_label": {
 		"message": "Podłącz SFTP"
@@ -660,7 +705,7 @@
 		"message": "Zrzuć plik do terminala"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "Zmień katalog roboczy"
+		"message": "Zmień zdalny katalog roboczy"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "Zmień grupę ścieżek"
@@ -684,7 +729,7 @@
 		"message": "Przełącznik używanych kolorów"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "Kopiuj źródło w miejsce docelowe"
+		"message": "Kopiuj ścieżkę do elementu zdalnego do innej ścieżki do elementu zdalnego"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "Usuń pliki"
@@ -702,22 +747,52 @@
 		"message": "Pobieram plik: $1 jako $2"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "Pobieranie plików"
+		"message": "Pobierz 1 plik"
 	},
 	"nasftp_cmd_help_help": {
 		"message": "Ten ekran pomocy"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "Zmień lokalny katalog roboczy"
+	},
 	"nasftp_cmd_list_help": {
 		"message": "Wyświetl listę szczegółów katalogu"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "Wyświetl szczegóły katalogu lokalnego"
+	},
 	"nasftp_cmd_ln_help": {
 		"message": "Utwórz dowiązanie do elementu docelowego w określonej ścieżce"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "Pokaż bieżący lokalny katalog roboczy"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "Lokalny katalog roboczy: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "Pobierz kilka plików"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "Utwórz katalogi"
 	},
 	"nasftp_cmd_move_help": {
 		"message": "Zmiana nazwy pliku"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "Prześlij kilka plików"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "Wznów pobieranie kilku plików"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "Wznów przesyłanie kilku plików"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "ustawienia"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "Konfigurowanie i anulowanie ustawień"
 	},
 	"nasftp_cmd_prompt_help": {
 		"message": "Ustaw ciąg wiersza poleceń"
@@ -729,7 +804,7 @@
 		"message": "Przesyłam plik: $1 jako $2 ($3)"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "Wyświetlanie aktualnego katalogu roboczego"
+		"message": "Pokaż bieżący zdalny katalog roboczy"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "Zdalny katalog roboczy: $1"
@@ -739,6 +814,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "Utwórz ścieżki kanoniczne"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "Wznów pobieranie 1 pliku"
 	},
 	"nasftp_cmd_reput_help": {
 		"message": "Wznów przesyłanie plików"
@@ -764,6 +842,12 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "Utwórz dowiązanie symboliczne do elementu docelowego w określonej ścieżce"
 	},
+	"nasftp_cmd_touch": {
+		"message": "dotknij"
+	},
+	"nasftp_cmd_touch_help": {
+		"message": "Zaktualizuj czas dostępu do plików i ich modyfikacji"
+	},
 	"nasftp_cmd_truncate_help": {
 		"message": "Skróć ścieżki do 0 bajtów"
 	},
@@ -774,7 +858,7 @@
 		"message": "Wyświetl aktualną wersję protokołu"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "Informacje o wersjach protokołu SFTP:\n  Lokalna: $1\n  Serwer: $1"
+		"message": "Informacje o wersjach protokołu SFTP:\n  Lokalna: $1\n  Serwer: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: koniec pliku"
@@ -795,7 +879,7 @@
 		"message": "BŁĄD: $1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: rozszerzenie „$2” niedostępne"
+		"message": "$1: wymagane rozszerzenie „$2” jest niedostępne w przypadku tego serwera"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2: nie jest zwykłym plikiem"
@@ -809,6 +893,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: zbyt wiele argumentów"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: nieznany argument „$2”"
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: nieznane polecenie"
 	},
@@ -820,6 +907,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "Przesłano $1 B w ciągu $2 s ($3/s)"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "Jeśli pobieranie nie działa, spróbuj uruchomić polecenie $1"
 	},
 	"nassh_options_error": {
 		"message": "Nieznana opcja: $1"
@@ -840,7 +930,7 @@
 		"message": "[Wskazówka] Użyj opcji „Otwórz jako okno” lub „Pełny ekran”, by skrót Ctrl+W nie zamykał terminala.\n[Wskazówka] Więcej informacji znajdziesz na $1."
 	},
 	"plugin_loading": {
-		"message": "Ładuję wtyczkę NaCl…"
+		"message": "Ładuję program $1…"
 	},
 	"plugin_loading_complete": {
 		"message": " gotowe."
@@ -862,6 +952,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "Moduły obsługi identyfikatorów URI"
+	},
+	"preferences_key_is_local": {
+		"message": "Ustawienie lokalne"
+	},
+	"preferences_key_is_synced": {
+		"message": "Ustawienie synchronizowane"
 	},
 	"preferences_reset": {
 		"message": "Wszystkie ustawienia zostały zresetowane."
@@ -888,10 +984,16 @@
 		"message": "Rozmiar odczytu (KiB)"
 	},
 	"reconnect_message": {
-		"message": "Połącz ponownie (R), Wybierz inne połączenie (C) lub Zakończ (X)."
+		"message": "Połącz ponownie (R) (domyślnie), Wybierz inne połączenie (C) lub Zakończ (X)."
+	},
+	"relay_auth_error": {
+		"message": "Błąd uwierzytelniania na serwerze przekazującym: $1"
 	},
 	"relay_retry": {
 		"message": "Próbuję ponownie…"
+	},
+	"remove_label": {
+		"message": "Usuń"
 	},
 	"request_pin_prompt": {
 		"message": "Wpisz kod PIN, by odblokować klucz $1 na urządzeniu „$2 ($3)” (pozostało prób: $4):"
@@ -901,6 +1003,9 @@
 	},
 	"save_label": {
 		"message": "Zapisz"
+	},
+	"select_label": {
+		"message": "Wybierz"
 	},
 	"send_feedback_label": {
 		"message": "Prześlij opinię"
@@ -914,14 +1019,92 @@
 	"ssh_argstr_label": {
 		"message": "Argumenty SSH"
 	},
+	"ssh_cert_check_error": {
+		"message": " niepowodzenie: $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "Odświeżam certyfikat SSH..."
+	},
+	"ssh_cert_check_result": {
+		"message": " Termin ważności upływa za około $1 godz."
+	},
+	"ssh_cert_check_start": {
+		"message": "Sprawdzam aktualność certyfikatów SSH..."
+	},
 	"stream_open_error": {
 		"message": "Nie udało się otworzyć strumienia $1: $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "Wyczyść terminal"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "Ta maszyna wirtualna została wyłączona przez administratora"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "Aby usunąć element, naciśnij klawisz usuwania."
+	},
 	"terminal_font_unavailable": {
 		"message": "Czcionka „$1” jest niedostępna"
+	},
+	"terminal_home_add_ssh": {
+		"message": "Dodaj SSH"
+	},
+	"terminal_home_default_identity": {
+		"message": "[Domyślnie]"
+	},
+	"terminal_home_developer_settings": {
+		"message": "Ustawienia programisty"
+	},
+	"terminal_home_edit_linux": {
+		"message": "Edytuj kontener Linuksa"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "Edytuj SSH"
+	},
+	"terminal_home_import_identity": {
+		"message": "Importuj"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "Aby zarządzać systemem Linux, otwórz Opcje programisty"
+	},
+	"terminal_home_manage": {
+		"message": "Zarządzaj"
+	},
+	"terminal_home_mount": {
+		"message": "Podłącz do aplikacji Pliki"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "Pozostaw tę kartę otwartą. Jej zamknięcie spowoduje odłączenie od aplikacji Pliki."
+	},
+	"terminal_home_new_linux": {
+		"message": "Nowy kontener Linuksa"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "Nowe połączenie SSH"
+	},
+	"terminal_home_set_up": {
+		"message": "Konfiguracja"
+	},
+	"terminal_home_ssh_command": {
+		"message": "Polecenie"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "Nazwa połączenia"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "Protokół SSH wyłączył administrator"
+	},
+	"terminal_home_ssh_empty": {
+		"message": "Tutaj wyświetlą się połączenia z urządzeniami zdalnymi"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "Podaj miejsce docelowe zawierające ciąg „nazwa_użytkownika@nazwa_hosta”"
+	},
+	"terminal_home_terminal_settings": {
+		"message": "Ustawienia terminala"
+	},
+	"terminal_input_label": {
+		"message": "Pole wpisywania w terminalu"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "Kolory ANSI"
@@ -944,6 +1127,12 @@
 	"terminal_name_pref_image": {
 		"message": "Obraz"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "Wysokość wiersza"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "Limit przewijania"
+	},
 	"terminal_name_pref_shape": {
 		"message": "Kształt"
 	},
@@ -959,11 +1148,17 @@
 	"terminal_pref_bell": {
 		"message": "Sygnał dźwiękowy terminala."
 	},
+	"terminal_pref_line_height": {
+		"message": "Wysokość każdego wiersza okna terminala."
+	},
 	"terminal_preview_label": {
 		"message": "Podgląd"
 	},
 	"terminal_profile_label": {
-		"message": "Bieżący profil"
+		"message": "Profil"
+	},
+	"terminal_profile_name_label": {
+		"message": "Nazwa profilu"
 	},
 	"terminal_reset_menu_label": {
 		"message": "Zresetuj terminal"
@@ -971,8 +1166,11 @@
 	"terminal_settings_about_label": {
 		"message": "Informacje"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "Obraz jest za duży"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "URL obrazu tła. Musi rozpoczynać się od „http://” lub „https://”. Pusty ciąg to brak obrazu.\n\nNa przykład:\n  https://goo.gl/anedTK"
+		"message": "Wybierz obraz tła z komputera."
 	},
 	"terminal_settings_dropdown_alt_gr_mode_disable": {
 		"message": "Wyłącz"
@@ -985,6 +1183,15 @@
 	},
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "Podkreślenie"
+	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "Utwórz nowy profil"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "Każde połączenie korzystające z tego profilu zostanie zmienione na profil domyślny"
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "Usunąć $1?"
 	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "Czy na pewno chcesz przywrócić motyw domyślny?"
@@ -1000,6 +1207,12 @@
 	},
 	"terminal_theme_dark_label": {
 		"message": "Ciemny"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "Zmierzch"
+	},
+	"terminal_theme_forest_label": {
+		"message": "Las"
 	},
 	"terminal_theme_haze_label": {
 		"message": "Zamglenie"
@@ -1094,6 +1307,15 @@
 	"terminal_title_theme": {
 		"message": "Motyw"
 	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "Kontroler tmux napotkał błąd:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "Włączono tryb integracji tmux. Naciśnij Ctrl+C, aby odłączyć tmux, lub wpisz polecenia tmux."
+	},
+	"terminal_too_much_output_message": {
+		"message": "Danych wyjściowych jest za dużo i nie można ich przeczytać na głos. Aby je odczytać, przejdź do wierszy ręcznie."
+	},
 	"terminal_try_again_with_internet": {
 		"message": "Połącz się z internetem i spróbuj ponownie."
 	},
@@ -1104,40 +1326,40 @@
 		"message": "Naciskając Ctrl+Shift+N podczas pracy w oknie, możesz otworzyć nową sesję."
 	},
 	"tip_11": {
-		"message": "Możesz ponownie powiązać klawisze/skróty: https://goo.gl/LWRndr"
+		"message": "Możesz ponownie powiązać klawisze/skróty: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "Używanie Yubikey i innych kart inteligentnych do uwierzytelniania ssh: https://goo.gl/Hu2o3v"
+		"message": "Używanie Yubikey i innych kart inteligentnych do uwierzytelniania ssh: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "Wyświetlanie obrazów w tekście: https://goo.gl/MnSysj"
+		"message": "Wyświetlanie obrazów w tekście: https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "Przytrzymanie Ctrl (Cmd w macOS) podczas kliknięcia prawym przyciskiem powoduje otwarcie menu kontekstowego."
 	},
 	"tip_2": {
-		"message": "Powiadomienia możesz wyświetlać w przeglądarce, korzystając z polecenia hterm-notify: https://goo.gl/ZNxGdF"
+		"message": "Powiadomienia możesz wyświetlać w przeglądarce, korzystając z polecenia hterm-notify: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "Aby połączyć się z poziomu omniboksa, wpisz „ssh <nazwa profilu>”: https://goo.gl/V7o8ki"
+		"message": "Aby połączyć się z poziomu omniboksa, wpisz „ssh<Karta><nazwa profilu>”: https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
 		"message": "Chrome OS pozwala podłączać systemy plików przez SFTP i przeglądać je w aplikacji Pliki. Użyj polecenia „Podłącz SFTP” zamiast „Połącz”."
 	},
 	"tip_5": {
-		"message": "Połącz się, korzystając z linków ssh:// na stronach internetowych, lub zapisz zakładkę: https://goo.gl/zS8EZD"
+		"message": "Połącz się, korzystając z linków ssh:// na stronach internetowych, lub zapisz zakładkę: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "Możesz pokolorować wynik lub komunikat, używając podstawowych 16 kolorów, 256 kolorów lub pełnych kolorów 24-bitowych: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "Zawartość edytora emacs/vim/etc i innych możesz skopiować do schowka, korzystając z sekwencji OSC-52: https://goo.gl/XSnyLo"
+		"message": "Zawartość edytora emacs/vim/etc i innych możesz skopiować do schowka, korzystając z sekwencji OSC-52: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "Z innymi użytkownikami hterm / bezpiecznej powłoki możesz rozmawiać w grupie chromium-hterm na chromium.org: https://goo.gl/RYHiK"
+		"message": "Z innymi użytkownikami hterm / bezpiecznej powłoki możesz rozmawiać w grupie chromium-hterm na chromium.org: https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "Widzisz błąd? Chcesz zaproponować nową funkcję? Daj nam znać: https://goo.gl/vb94JY"
+		"message": "Widzisz błąd?  Chcesz poprosić o nową funkcję?  Daj nam znać: https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "Wystąpił nieoczekiwany błąd. Aby dowiedzieć się więcej, sprawdź konsolę JavaScript."

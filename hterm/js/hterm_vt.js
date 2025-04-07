@@ -1,8 +1,10 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import {lib} from '../../libdot/index.js';
+
+import {hterm} from '../index.js';
 
 /**
  * Constructor for the VT escape sequence interpreter.
@@ -13,7 +15,7 @@
  * This interpreter is intended to be compatible with xterm, though it
  * ignores some of the more esoteric escape sequences.
  *
- * Control sequences are documented in hterm/doc/ControlSequences.md.
+ * Control sequences are documented in hterm/docs/ControlSequences.md.
  *
  * @param {!hterm.Terminal} terminal Terminal to use with the interpreter.
  * @constructor
@@ -78,11 +80,6 @@ hterm.VT = function(terminal) {
    * Respect the host's attempt to clear the scrollback buffer using CSI-J-3.
    */
   this.enableCsiJ3 = true;
-
-  /**
-   * The expected encoding method for data received from the host.
-   */
-  this.characterEncoding = 'utf-8';
 
   /**
    * If true, emit warnings when we encounter a control character or escape
@@ -362,6 +359,13 @@ hterm.VT.ParseState.prototype.isComplete = function() {
 };
 
 /**
+ * Reset the parse state.
+ */
+hterm.VT.prototype.resetParseState = function() {
+  this.parseState_.reset();
+};
+
+/**
  * Reset the VT back to baseline state.
  */
 hterm.VT.prototype.reset = function() {
@@ -545,8 +549,6 @@ hterm.VT.prototype.onTerminalMouse_ = function(e) {
  * Interpret a string of characters, displaying the results on the associated
  * terminal object.
  *
- * The buffer will be decoded according to the 'receive-encoding' preference.
- *
  * @param {string} buf The buffer to interpret.
  */
 hterm.VT.prototype.interpret = function(buf) {
@@ -726,6 +728,133 @@ hterm.VT.prototype.parseCSI_ = function(parseState) {
   }
 
   parseState.advance(1);
+};
+
+/**
+ * Parse a Device Control String and dispatch it.
+ *
+ * See [DCS] for some useful information about these codes.
+ *
+ * @param {!hterm.VT.ParseState} parseState The current parse state.
+ */
+hterm.VT.prototype.parseDCS_ = function(parseState) {
+  const ch = parseState.peekChar();
+  const args = parseState.args;
+
+  const finishParsing = () => {
+    // Resetting the arguments isn't strictly necessary, but it makes debugging
+    // less confusing (otherwise args will stick around until the next sequence
+    // that needs arguments).
+    parseState.resetArguments();
+    parseState.resetParseFunction();
+  };
+
+  if (ch >= '@' && ch <= '~') {
+    // This is the final character.
+    parseState.advance(1);
+    this.dispatch('DCS', this.leadingModifier_ + this.trailingModifier_ + ch,
+                  parseState);
+
+    // Don't reset the parser function if it's being handled.
+    // The dispatched method must handle ST termination itself.
+    if (parseState.func === this.parseDCS_) {
+      parseState.func = this.parseUntilStringTerminator_;
+    }
+    return;
+
+  } else if (ch === ';') {
+    // Parameter delimiter.
+    if (this.trailingModifier_) {
+      // Parameter delimiter after the trailing modifier.  Abort parsing.
+      finishParsing();
+
+    } else {
+      if (!args.length) {
+        // They omitted the first param, we need to supply it.
+        args.push('');
+      }
+
+      args.push('');
+    }
+
+  } else if (ch >= '0' && ch <= '9') {
+    // Next byte in the current parameter.
+
+    if (this.trailingModifier_) {
+      // Numeric parameter after the trailing modifier.  Abort parsing.
+      finishParsing();
+    } else {
+      if (!args.length) {
+        args[0] = ch;
+      } else {
+        args[args.length - 1] += ch;
+      }
+    }
+
+  } else if (ch >= ' ' && ch <= '?') {
+    // Modifier character.
+    if (!args.length) {
+      this.leadingModifier_ += ch;
+    } else {
+      this.trailingModifier_ += ch;
+    }
+
+  } else if (this.cc1Pattern_.test(ch)) {
+    // Control character.
+    this.dispatch('CC1', ch, parseState);
+
+  } else {
+    // Unexpected character in sequence, bail out.
+    finishParsing();
+  }
+
+  parseState.advance(1);
+};
+
+
+/**
+ * Parse tmux control mode data, which is terminated with ST.
+ *
+ * @param {!hterm.VT.ParseState} parseState
+ */
+hterm.VT.prototype.parseTmuxControlModeData_ = function(parseState) {
+  const args = parseState.args;
+  if (!args.length) {
+    // This stores the unfinished line.
+    args[0] = '';
+  }
+  // Consume as many lines as possible.
+  while (true) {
+    const args0InitialLength = args[0].length;
+    const buf = args[0] + parseState.peekRemainingBuf();
+    args[0] = '';
+
+    // Find either ST or line break.
+    // eslint-disable-next-line no-control-regex
+    const index = buf.search(/\x1b\\|\r\n/);
+    if (index === -1) {
+      parseState.args[0] = buf;
+      parseState.resetBuf();
+      return;
+    }
+
+    const data = buf.slice(0, index);
+    parseState.advance(index + 2 - args0InitialLength);
+
+    // Check if buf ends with ST.
+    if (buf[index] === '\x1b') {
+      if (data) {
+        console.error(`unexpected data before ST: ${data}`);
+      }
+      this.terminal.onTmuxControlModeLine(null);
+      parseState.resetArguments();
+      parseState.resetParseFunction();
+      return;
+    }
+
+    // buf ends with line break.
+    this.terminal.onTmuxControlModeLine(data);
+  }
 };
 
 /**
@@ -1077,6 +1206,15 @@ hterm.VT.ESC = {};
 hterm.VT.CSI = {};
 
 /**
+ * Collection of DCS (Device Control String) sequences.
+ *
+ * These sequences begin with 'ESC P', may take zero or more arguments, and are
+ * normally terminated by ST.  Registered handlers have to consume the ST if
+ * they change the active parser func.
+ */
+hterm.VT.DCS = {};
+
+/**
  * Collection of OSC (Operating System Control) sequences.
  *
  * These sequences begin with 'ESC ]', followed by a function number and a
@@ -1347,7 +1485,6 @@ hterm.VT.ESC['O'] = hterm.VT.ignore;
  * Device Control String (DCS).
  *
  * Indicate a DCS sequence.  See Device-Control functions in [XTERM].
- * Not currently implemented.
  *
  * TODO(rginda): Consider implementing DECRQSS, the rest don't seem applicable.
  *
@@ -1357,7 +1494,9 @@ hterm.VT.ESC['O'] = hterm.VT.ignore;
 hterm.VT.CC1['\x90'] =
 hterm.VT.ESC['P'] = function(parseState) {
   parseState.resetArguments();
-  parseState.func = this.parseUntilStringTerminator_;
+  this.leadingModifier_ = '';
+  this.trailingModifier_ = '';
+  parseState.func = this.parseDCS_;
 };
 
 /**
@@ -1626,13 +1765,12 @@ hterm.VT.ESC['-'] =
 hterm.VT.ESC['.'] =
 hterm.VT.ESC['/'] = function(parseState, code) {
   parseState.func = function(parseState) {
-    const ch = parseState.consumeChar();
-    if (ch == '\x1b') {
+    if (parseState.peekChar() === '\x1b') {
+      // Invalid SCS sequence, treat this ESC as a new sequence starting.
       parseState.resetParseFunction();
-      parseState.func();
       return;
     }
-
+    const ch = parseState.consumeChar();
     const map = this.characterMaps.getMap(ch);
     if (map !== undefined) {
       if (code == '(') {
@@ -1722,6 +1860,33 @@ hterm.VT.ESC['c'] = function() {
 };
 
 /**
+ * Set window name. This is used by tmux (maybe also screen) and it is different
+ * from window title. See the "NAMES AND TITLES" section in `man tmux`.
+ *
+ * @this {!hterm.VT}
+ * @param {!hterm.VT.ParseState} parseState The current parse state.
+ */
+hterm.VT.ESC['k'] = function(parseState) {
+  function parse(parseState) {
+    if (!this.parseUntilStringTerminator_(parseState)) {
+      // The string sequence was too long.
+      return;
+    }
+
+    if (parseState.func === parse) {
+      // We're not done parsing the string yet.
+      return;
+    }
+
+    this.terminal.setWindowName(parseState.args[0]);
+    parseState.resetArguments();
+  }
+
+  parseState.resetArguments();
+  parseState.func = parse;
+};
+
+/**
  * Memory lock/unlock.
  *
  * Will not implement.
@@ -1782,6 +1947,19 @@ hterm.VT.ESC['}'] = function() {
  */
 hterm.VT.ESC['~'] = function() {
   this.GR = 'G1';
+};
+
+/**
+ * Tmux control mode if the args === ['1000'].
+ *
+ * @this {!hterm.VT}
+ * @param {!hterm.VT.ParseState} parseState The current parse state.
+ */
+hterm.VT.DCS['p'] = function(parseState) {
+  if (parseState.args.length === 1 && parseState.args[0] === '1000') {
+    parseState.resetArguments();
+    parseState.func = this.parseTmuxControlModeData_;
+  }
 };
 
 /**
@@ -1864,9 +2042,8 @@ hterm.VT.OSC['8'] = function(parseState) {
   let id = null;
   let uri = null;
 
-  if (args.length != 2 || args[1].length == 0) {
-    // Reset link.
-  } else {
+  // If it doesn't take this exact form, we'll fall thru & reset the link.
+  if (args.length === 2 && args[1].length) {
     // Pull out any colon separated parameters in the first argument.
     const params = args[0].split(':');
     id = '';
@@ -1973,7 +2150,9 @@ hterm.VT.OSC['12'] = function(parseState) {
 
   const colorX11 = lib.colors.x11ToCSS(args.shift());
   if (colorX11) {
-    this.terminal.setCursorColor(colorX11);
+    // Preserve existing alpha channel.
+    const alpha = lib.colors.crackRGB(this.terminal.getCursorColor())[3];
+    this.terminal.setCursorColor(lib.colors.setAlpha(colorX11, alpha));
   }
 
   /* Note: If we support OSC 13+, we'd chain it here.
@@ -2030,9 +2209,6 @@ hterm.VT.OSC['50'] = function(parseState) {
  * that is able to both write and read to the clipboard could essentially
  * take over your session.
  *
- * The clipboard data will be decoded according to the 'receive-encoding'
- * preference.
- *
  * @this {!hterm.VT}
  * @param {!hterm.VT.ParseState} parseState The current parse state.
  */
@@ -2051,16 +2227,14 @@ hterm.VT.OSC['52'] = function(parseState) {
 
   let data;
   try {
-    data = window.atob(args[1]);
+    data = globalThis.atob(args[1]);
   } catch (e) {
     // If the user sent us invalid base64 content, silently ignore it.
     return;
   }
-  if (this.characterEncoding == 'utf-8') {
-    const decoder = new TextDecoder();
-    const bytes = lib.codec.stringToCodeUnitArray(data);
-    data = decoder.decode(bytes);
-  }
+  const decoder = new TextDecoder();
+  const bytes = lib.codec.stringToCodeUnitArray(data);
+  data = decoder.decode(bytes);
   if (data) {
     this.terminal.copyStringToClipboard(data);
   }
@@ -2156,7 +2330,7 @@ hterm.VT.OSC['1337'] = function(parseState) {
     switch (kv[1]) {
       case 'name':
         try {
-          options.name = window.atob(kv[2]);
+          options.name = globalThis.atob(kv[2]);
         } catch (e) {
           // Ignore invalid base64 from user.
         }
@@ -3142,9 +3316,23 @@ hterm.VT.CSI['?s'] = hterm.VT.ignore;
 /**
  * Window manipulation (from dtterm, as well as extensions).
  *
- * Will not implement.
+ * @this {!hterm.VT}
+ * @param {!hterm.VT.ParseState} parseState
  */
-hterm.VT.CSI['t'] = hterm.VT.ignore;
+hterm.VT.CSI['t'] = function(parseState) {
+  const args = parseState.args;
+  const op = args[0] ? parseInt(args[0], 10) : 0;
+
+  switch (op) {
+    // Report xterm character cell size in pixels.
+    case 16: {
+      const height = Math.floor(this.terminal.scrollPort_.characterSize.height);
+      const width = Math.floor(this.terminal.scrollPort_.characterSize.width);
+      this.terminal.io.sendString(`\x1b[6;${height};${width}t`);
+      break;
+    }
+  }
+};
 
 /**
  * Reverse Attributes in Rectangular Area (DECRARA).

@@ -18,5 +18,10 @@ js/*.rollup.js
 # npm related dirs.
 node_modules
 
-# Local dev files.
-/manifest.json
+# wassh related dev paths.
+/hterm
+/libdot
+/nassh
+/ssh_client
+/wasi-js-bindings
+/wassh

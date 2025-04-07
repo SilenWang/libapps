@@ -1,8 +1,17 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+/**
+ * @fileoverview
+ * @suppress {moduleLoad}
+ */
+
+import {punycode} from './deps_punycode.rollup.js';
+
+import {lib} from '../../libdot/index.js';
+
+import {hterm} from '../index.js';
 
 /**
  * Constructor for TextAttribute objects.
@@ -178,7 +187,7 @@ hterm.TextAttributes.prototype.isDefault = function() {
  *
  * This method will create a plain text node if the text is unstyled, or
  * an HTML span if the text is styled.  Due to lack of monospace wide character
- * fonts on certain systems (e.g. Chrome OS), we need to put each wide character
+ * fonts on certain systems (e.g. ChromeOS), we need to put each wide character
  * in a span of CSS class '.wc-node' which has double column width.
  * Each vt_tiledata tile is also represented by a span with a single
  * character, with CSS classes '.tile' and '.tile_<glyph number>'.
@@ -206,6 +215,10 @@ hterm.TextAttributes.prototype.createContainer = function(textContent = '') {
 
   if (this.background != this.DEFAULT_COLOR) {
     style.backgroundColor = this.background.toString();
+    // Make sure the span fills the line when changing the background color.
+    // Otherwise, if the line happens to be taller than this glyph, we won't
+    // fill the color completely leading to visual gaps.
+    style.display = 'inline-block';
   }
 
   if (this.enableBold && this.bold) {
@@ -262,6 +275,16 @@ hterm.TextAttributes.prototype.createContainer = function(textContent = '') {
     classes.push('uri-node');
     span.uriId = this.uriId;
     span.title = this.uri;
+    try {
+      const uri = new URL(this.uri);
+      const idn_host = punycode.toASCII(uri.host);
+      const disp_host = idn_host === uri.host ? uri.host : idn_host;
+      if (disp_host) {
+        span.title += `\n(${disp_host})`;
+      }
+    } catch (e) {
+      // If the URL doesn't parse, then it won't open, so don't need a label.
+    }
     span.addEventListener('click', hterm.openUrl.bind(this, this.uri));
   }
 
@@ -450,7 +473,7 @@ hterm.TextAttributes.containerIsDefault = function(obj) {
  */
 hterm.TextAttributes.nodeWidth = function(node) {
   if (!node.asciiNode) {
-    return lib.wc.strWidth(node.textContent);
+    return hterm.wc.strWidth(node.textContent);
   } else {
     return node.textContent.length;
   }
@@ -468,7 +491,7 @@ hterm.TextAttributes.nodeWidth = function(node) {
  */
 hterm.TextAttributes.nodeSubstr = function(node, start, width) {
   if (!node.asciiNode) {
-    return lib.wc.substr(node.textContent, start, width);
+    return hterm.wc.substr(node.textContent, start, width);
   } else {
     return node.textContent.substr(start, width);
   }
@@ -486,7 +509,7 @@ hterm.TextAttributes.nodeSubstr = function(node, start, width) {
  */
 hterm.TextAttributes.nodeSubstring = function(node, start, end) {
   if (!node.asciiNode) {
-    return lib.wc.substring(node.textContent, start, end);
+    return hterm.wc.substring(node.textContent, start, end);
   } else {
     return node.textContent.substring(start, end);
   }
@@ -529,9 +552,9 @@ hterm.TextAttributes.splitWidecharString = function(str) {
   for (const segment of it) {
     const grapheme = segment.segment;
     const isAscii = asciiRegex.test(grapheme);
-    const strWidth = isAscii ? 1 : lib.wc.strWidth(grapheme);
+    const strWidth = isAscii ? 1 : hterm.wc.strWidth(grapheme);
     const isWideChar =
-        isAscii ? false : (lib.wc.charWidth(grapheme.codePointAt(0)) == 2);
+        isAscii ? false : (hterm.wc.charWidth(grapheme.codePointAt(0)) == 2);
 
     // Only merge non-wide characters together.  Every wide character needs to
     // be separate so it can get a unique container.

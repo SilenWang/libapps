@@ -1,4 +1,4 @@
-// Copyright 2019 The Chromium OS Authors. All rights reserved.
+// Copyright 2019 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -7,10 +7,13 @@
  *
  * @suppress {moduleLoad}
  */
-import {LitElement, css, html} from './lit_element.js';
+
+import {lib} from '../../libdot/index.js';
+
+import {LitElement, css, html, ifDefined} from './lit.js';
 import {CHROME_VERSION} from './terminal_common.js';
 import {TerminalSettingsElement} from './terminal_settings_element.js';
-import './terminal_settings_button.js';
+import './terminal_button.js';
 import './terminal_settings_hue_slider.js';
 import './terminal_settings_saturation_value_picker.js';
 import './terminal_settings_transparency_slider.js';
@@ -19,8 +22,9 @@ import './terminal_dialog.js';
 
 // Export for testing.
 export const TOO_WHITE_BOX_SHADOW = 'inset 0 0 0 1px black';
+export const TOO_BLACK_BOX_SHADOW = 'inset 0 0 0 1px white';
 export const FOCUS_BOX_SHADOW =
-    '0 0 0 2px var(--focus-shadow-color)';
+    '0 0 0 2px var(--cros-color-prominent)';
 
 /**
  * Convert CSS color to hex color.  Always use uppercase for display.
@@ -47,10 +51,14 @@ function swatchStyle(color, showFocusRing) {
     const c = lib.colors;
     const contrastRatio = c.contrastRatio(1, c.luminance(
         ...lib.notNull(c.crackRGB(lib.notNull(c.normalizeCSS(color))))));
-    if (contrastRatio < 1.25) {
+    const darkMode = window.matchMedia &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (!darkMode && contrastRatio < 1.25) {
       // The color is too white. Put a "border" to make it stands out from the
       // background.
       boxShadows.push(TOO_WHITE_BOX_SHADOW);
+    } else if (darkMode && contrastRatio > 8) {
+      boxShadows.push(TOO_BLACK_BOX_SHADOW);
     }
   }
 
@@ -70,6 +78,9 @@ export class TerminalColorpickerElement extends LitElement {
       value: {
         type: String,
         reflect: true,
+      },
+      ariaLabel: {
+        type: String,
       },
       inputInDialog: {
         type: Boolean,
@@ -111,17 +122,17 @@ export class TerminalColorpickerElement extends LitElement {
         #swatch {
           background-image: linear-gradient(
               45deg,
-              rgba(0,0,0,0.1) 25%,
+              var(--cros-selection-outline) 25%,
               transparent 25%,
               transparent 75%,
-              rgba(0,0,0,0.1) 75%,
-              rgba(0,0,0,0.1) 0), linear-gradient(
+              var(--cros-selection-outline) 75%,
+              var(--cros-selection-outline) 0), linear-gradient(
               45deg,
               rgba(0,0,0,0.1) 25%,
               transparent 25%,
               transparent 75%,
-              rgba(0,0,0,0.1) 75%,
-              rgba(0,0,0,0.1) 0);
+              var(--cros-selection-outline) 75%,
+              var(--cros-selection-outline) 0);
           background-position: 0px 0, 5px 5px;
           background-size: 10px 10px, 10px 10px;
           border-radius: 50%;
@@ -155,6 +166,10 @@ export class TerminalColorpickerElement extends LitElement {
         terminal-dialog #hexinput {
           margin: 0;
         }
+
+        terminal-dialog {
+          --terminal-dialog-overflow: hidden;
+        }
     `;
   }
 
@@ -168,11 +183,13 @@ export class TerminalColorpickerElement extends LitElement {
     const input = html`
         <terminal-textfield id="hexinput"
             .value="${cssToHex(/** @type {string} */(this.value))}"
+            ariaLabel="${ifDefined(this.ariaLabel)}"
             @change="${this.onInputChange_}"
             @keydown="${this.onInputKeydown_}"/>`;
     return html`
         <div id="smallview">
           <div id="swatch" tabindex="0"
+              aria-label="${ifDefined(this.ariaLabel)}"
               @blur="${this.onSwatchBlur_}"
               @click="${this.onSwatchActivated_}"
               @focus="${this.onSwatchFocus_}"
@@ -220,6 +237,7 @@ export class TerminalColorpickerElement extends LitElement {
   constructor() {
     super();
 
+    this.ariaLabel = undefined;
     /** If true, hex input is shown in dialog rather than next to swatch. */
     this.inputInDialog = false;
     /** If true, transparency is not shown. */
@@ -370,6 +388,9 @@ export class TerminalSettingsColorpickerElement extends
         type: String,
         reflect: true,
       },
+      ariaLabel: {
+        type: String,
+      },
       disableTransparency: {
         type: Boolean,
       },
@@ -381,6 +402,7 @@ export class TerminalSettingsColorpickerElement extends
     return html`
         <terminal-colorpicker @change="${this.scheduleUpdate_}"
             value="${this.value}"
+            ariaLabel="${ifDefined(this.ariaLabel)}"
             ?disableTransparency="${this.disableTransparency}"/>
     `;
   }
@@ -388,6 +410,7 @@ export class TerminalSettingsColorpickerElement extends
   constructor() {
     super();
 
+    this.ariaLabel = undefined;
     /** If true, transparency is not shown. */
     this.disableTransparency = false;
     /** @private {string} */

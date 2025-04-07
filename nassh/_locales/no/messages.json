@@ -35,6 +35,9 @@
 	"command_startup_failed": {
 		"message": "Kunne ikke starte $1: $2"
 	},
+	"confirm_button_label": {
+		"message": "Bekreft"
+	},
 	"connect_button_label": {
 		"message": "Koble til"
 	},
@@ -47,12 +50,6 @@
 	"connection_dialog_name": {
 		"message": "Tilkoblingsdialogboks"
 	},
-	"console_crosh_options_notice": {
-		"message": "Visste du at det finnes en egen side for alternativer?\nDet betyr at du ikke trenger å endre «term_» direkte lenger.\nTrykk på $1 for å åpne den, eller klikk på\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "Visste du at det finnes en egen alternativside?\nDet betyr at du ikke trenger å endre «term_» direkte lenger.\n$1"
-	},
 	"del_keycap": {
 		"message": "[DEL]"
 	},
@@ -60,7 +57,7 @@
 		"message": "Slett"
 	},
 	"disconnect_message": {
-		"message": "NaCl-programtillegget ble avsluttet med statuskoden $1."
+		"message": "Programmet ble avsluttet med statuskoden $1."
 	},
 	"enter_keycap": {
 		"message": "[ENTER]"
@@ -107,6 +104,9 @@
 	"field_username_placeholder": {
 		"message": "brukernavn"
 	},
+	"file_label": {
+		"message": "Fil"
+	},
 	"found_relay": {
 		"message": "Fant denne relétjeneren: $1"
 	},
@@ -125,11 +125,29 @@
 	"hterm_button_block": {
 		"message": "Blokkér"
 	},
+	"hterm_button_close": {
+		"message": "Lukk"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "Lukk søkeraden"
+	},
+	"hterm_button_find": {
+		"message": "Finn"
+	},
+	"hterm_button_next": {
+		"message": "Neste"
+	},
 	"hterm_button_page_down": {
 		"message": "Ned en side"
 	},
 	"hterm_button_page_up": {
 		"message": "Opp en side"
+	},
+	"hterm_button_previous": {
+		"message": "Forrige"
+	},
+	"hterm_find_result_count": {
+		"message": "$1 treff"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "Kunne ikke laste inn $1"
@@ -242,6 +260,12 @@
 	"hterm_name_pref_environment": {
 		"message": "Miljøvariabler"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "Farge for fremheving av søkeresultater"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "Valgt farge for fremheving av søkeresultater"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "Skriftfamilie"
 	},
@@ -266,6 +290,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "Bruk operativsystemets standardhurtigtaster"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "Utfyllingsstørrelse for linjehøyde"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "Medietaster er F-taster"
 	},
@@ -282,7 +309,7 @@
 		"message": "Atferd for rulling med PageUp/PageDown"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Atferd for bytting av fane med Alt+1..9"
+		"message": "Atferd for bytting av fane/app med Alt+1..9"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Atferd for åpning av nytt vindu med Ctrl+N"
@@ -308,8 +335,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "Tillat dra-og-slipp for å lime inn"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "Motta omgjøring til kode"
+	"hterm_name_pref_screen_border_color": {
+		"message": "Fargen på skjermkantlinjen"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "Størrelsen på skjermkantlinjen"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "Størrelsen på skjermutfyllingen"
@@ -353,6 +383,9 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "Automatisk stans av merking (til høyre)"
 	},
+	"hterm_notify_copy": {
+		"message": "Kopiert"
+	},
 	"hterm_options_button_label": {
 		"message": "Alternativer"
 	},
@@ -384,7 +417,7 @@
 		"message": "Bakgrunnsfargen for tekst uten andre fargeattributter."
 	},
 	"hterm_pref_background_image": {
-		"message": "CSS-verdien for bakgrunnsbildet. La den stå tom hvis du ikke vil bruke noe bilde.\n\nEksempel:\n  url(https://goo.gl/anedTK)\n  linear-gradient(to bottom, blue, red)"
+		"message": "CSS-verdien for bakgrunnsbildet. La den stå tom hvis du ikke vil bruke noe bilde.\n\nEksempel:\n  url(https://hterm.org/x/example/bg-img)\n  linear-gradient(to bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "CSS-verdien for bakgrunnsbildets posisjon.\n\nEksempel:\n  10 % 10 %\n  center"
@@ -467,6 +500,12 @@
 	"hterm_pref_environment": {
 		"message": "Den innledende konfigureringen av miljøvariabler, som et objekt."
 	},
+	"hterm_pref_find_result_color": {
+		"message": "Bakgrunnsfarge for fremheving av søkeresultater."
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "Bakgrunnsfarge for fremheving av de valgte søkeresultatene."
+	},
 	"hterm_pref_font_family": {
 		"message": "Standard skriftfamilie for terminaltekst."
 	},
@@ -486,10 +525,13 @@
 		"message": "Hvis «true» (sant) er valgt, kontrollerer Home/End terminalens rullefelt, og Shift+Home/Shift+End sendes til den eksterne verten. Hvis «false» (usant) er valgt, sendes Home/End til den eksterne verten, og Shift+Home/Shift+End ruller."
 	},
 	"hterm_pref_keybindings": {
-		"message": "En oversikt over tastesekvenser for tastehandlinger. Tastesekvensene har null eller flere modifikatortaster som etterfølges av en tastekode. Tastekoder kan være desimaltall, heksadesimaltall eller tasteidentifikatorer. Tastehandlinger kan angis som strenger som sendes til verten, eller som funksjonsidentifikatorer. Du finner en fullstendig forklaring av formatet på https://goo.gl/LWRndr.\n\nEksempler på tastekombinasjoner:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hei, verden'\"\n}"
+		"message": "En oversikt over tastesekvenser for tastehandlinger. Tastesekvensene har null eller flere modifikatortaster etterfulgt av en tastekode. Tastekoder kan være desimaltall, heksadesimaltall eller tasteidentifikatorer. Tastehandlinger kan angis som strenger som sendes til verten, eller de kan være funksjonsidentifikatorer. Du finner en fullstendig forklaring av formatet på https://hterm.org/x/docs/keyboard-bindings.\n\nEksempler på tastekombinasjoner:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hei, verden'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "Om vanlige hurtigtaster for operativsystemet skal respekteres i stedet for at de alltid fanges opp for intern bruk i hterm."
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "Størrelsen på utfyllingen i piksler mellom hver rad på terminalskjermen."
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "Hvis «true» (sann) er valgt, konverteres medietastene til de tilsvarende funksjonstastene. Hvis «false» (usann) er valgt, håndteres tastene av nettleseren."
@@ -498,16 +540,16 @@
 		"message": "Sender et ESC-prefiks når du trykker på en tast samtidig som du holder inne Meta-tasten.\n\nEksempel: Når innstillingen er slått på og du trykker på Meta+K, sendes ^[k som om du hadde trykket på Escape og deretter på K-tasten. Når innstillingen er slått av, sendes bare K-tasten."
 	},
 	"hterm_pref_mouse_paste_button": {
-		"message": "Musens innlimingsknapp (null for automatisk gjenkjenning).\n\nVed automatisk gjenkjenning bruker vi den midtre museknappen på ikke-X11-plattformer (inkludert Chrome OS). På X11 bruker vi den høyre museknappen (siden den innebygde vindusbehandleren bør lime inn med den midtre museknappen).\n\n0 == venstre (primær) knapp.\n1 == midtre (ekstra) knapp.\n2 == høyre (sekundær) knapp.\n\nDette alternativet er uavhengig av «right-click-paste»-innstillingen.\n\nMerk: Dette håndterer både høyrehendte og venstrehendte mus riktig."
+		"message": "Museknappen som skal brukes for å lime inn.\n\nVed automatisk gjenkjenning bruker vi den midtre museknappen på ikke-X11-plattformer (inkludert Chrome OS). På X11 bruker vi den høyre museknappen (siden vindusbehandleren bør lime inn med den midtre museknappen).\n\n0 == venstre (primær) knapp.\n1 == midtre (ekstra) knapp.\n2 == høyre (sekundær) knapp.\n\nDette alternativet er uavhengig av «right-click-paste»-innstillingen.\n\nMerk: Primær- og sekundærknappene blir håndtert for deg enten du bruker høyrehendt eller venstrehendt mus."
 	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "Lim inn med høyreklikk.\n\nDette alternativet er uavhengig av «mouse-paste-button»-innstillingen.\n\nMerk: Dette håndterer både høyrehendte og venstrehendte mus riktig."
+		"message": "Lim inn ved å klikke med høyre museknapp.\n\nDette alternativet er uavhengig av «mouse-paste-button»-innstillingen.\n\nMerk: Primær- og sekundærknappene håndteres for deg med både høyrehendt og venstrehendt mus."
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "Hvis «true» (sant) er valgt, kontrollerer PageUp/PageDown terminalens rullefelt, og Shift+PageUp/Shift+PageDown sendes til den eksterne verten. Hvis «false» (usant) er valgt, sendes PageUp/PageDown til den eksterne verten, og Shift+PageUp/Shift+PageDown ruller."
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "Om Alt+1..9 sendes til nettleseren.\n\nDette er nyttig ved kjøring av hterm i en nettleserfane, slik at du ikke mister «bytt til fane»-hurtigtastene i Chrome. Når det ikke kjøres i en fane, er det bedre å sende disse tastene til verten, slik at de kan brukes i vim eller emacs.\n\nHvis «true» (sant) er valgt, håndteres Alt+1..9 av nettleseren. Hvis «false» (usant) er valgt, sendes Alt+1..9 til verten. Hvis null er valgt, baseres automatisk gjenkjenning på nettleserplattformen og vindustypen."
+		"message": "Om Alt+1..9 sendes til nettleseren.\n\nDette er nyttig ved kjøring av hterm i en nettleserfane, slik at du ikke mister «bytt til fane/app»-hurtigtastene i Chrome. Når det ikke kjøres i en fane, er det bedre å sende disse tastene til verten, slik at de kan brukes i vim eller emacs.\n\nHvis «true» (sant) gjelder, håndteres Alt+1..9 av nettleseren. Hvis «false» (usant) gjelder, sendes Alt+1..9 til verten. Hvis null gjelder, baseres automatisk gjenkjenning på nettleserplattformen og vindustypen."
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "Om Ctrl+N sendes til nettleseren.\n\nHvis «true» (sant) er valgt, håndterer nettleseren Ctrl+N som hurtigtasten for «nytt vindu». Hvis «false» (usant) er valgt, sendes Ctrl+N til verten."
@@ -533,8 +575,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "Hvis «true» (sant) er valgt, kan tekst limes inn i terminalen ved bruk av dra-og-slipp.\nHvis «false» (usant) er valgt, ignoreres tekst som slippes."
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "Angi forventet koding for data som mottas fra verten.\nHvis kodingene ikke samsvarer, er det sannsynlig at visuelle feil oppstår.\n\nGyldige verdier er «utf-8» og «raw»."
+	"hterm_pref_screen_border_color": {
+		"message": "Fargen på kantlinjen rundt terminalskjermen.\n\nDette kontrollerer fargen på kantlinjen rundt terminalskjermen for å opprette en synlig linje rundt kantene på skjermen."
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "Størrelsen på kantlinjen i piksler rundt terminalskjermen.\n\nDette kontrollerer størrelsen på kantlinjen rundt terminalskjermen for å opprette en synlig linje rundt kantene på skjermen."
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "Størrelsen på utfyllingen i piksler rundt kantlinjen på terminalskjermen.\n\nDette kontrollerer størrelsen på kantlinjen rundt terminalskjermen, slik at brukerne kan legge til synlig utfylling i kantene på skjermen."
@@ -641,9 +686,6 @@
 	"loading_label": {
 		"message": "Laster inn …"
 	},
-	"migrate_to_ext": {
-		"message": "Merknad: Overfør til den nye Secure Shell-utvidelsen ($1).\nChrome-apper er avviklet, så denne versjonen kommer ikke til å få flere oppdateringer.\nSe overføringsveiledningen ($2) for mer informasjon."
-	},
 	"missing_param": {
 		"message": "Manglende parameter: $1"
 	},
@@ -660,7 +702,7 @@
 		"message": "Eksportér en fil til terminalen"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "Bytt arbeidskatalog"
+		"message": "Bytt ekstern arbeidskatalog"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "Endre gruppe med baner"
@@ -672,7 +714,7 @@
 		"message": "Endre eier av baner"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "Tøm den aktive terminalskjermen."
+		"message": "Tøm den aktive terminalskjermen"
 	},
 	"nasftp_cmd_clip_help": {
 		"message": "Kopiér en fil til utklippstavlen (standard: 10 MiB fra begynnelsen)"
@@ -684,7 +726,7 @@
 		"message": "Slå av/på fargebruk"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "Kopiér kilden til destinasjonen"
+		"message": "Kopier en ekstern bane til en annen ekstern bane"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "Slett filer"
@@ -702,22 +744,49 @@
 		"message": "Laster ned fil: $1 som $2"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "Last ned filer"
+		"message": "Last ned én fil"
 	},
 	"nasftp_cmd_help_help": {
 		"message": "Denne hjelpeskjermen"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "Bytt lokal arbeidskatalog"
+	},
 	"nasftp_cmd_list_help": {
 		"message": "Vis en liste med katalogdetaljer"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "Vis informasjon om den lokale katalogen"
+	},
 	"nasftp_cmd_ln_help": {
 		"message": "Opprett en link på banen som peker på målet"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "Vis den gjeldende lokale arbeidskatalogen"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "Lokal arbeidskatalog: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "Last ned flere filer"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "Opprett kataloger"
 	},
 	"nasftp_cmd_move_help": {
 		"message": "Bytt navn på filer"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "Last opp flere filer"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "Gjenoppta nedlasting av flere filer"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "Gjenoppta opplasting av flere filer"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "Angi eller opphev en innstilling"
 	},
 	"nasftp_cmd_prompt_help": {
 		"message": "Angi ledetekststrengen"
@@ -729,7 +798,7 @@
 		"message": "Laster opp fil: $1 som $2 ($3)"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "Vis gjeldende arbeidskatalog"
+		"message": "Vis den gjeldende eksterne arbeidskatalogen"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "Ekstern arbeidskatalog: $1"
@@ -739,6 +808,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "Kanonikaliser baner"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "Fortsett nedlastingen av én fil"
 	},
 	"nasftp_cmd_reput_help": {
 		"message": "Gjenoppta filopplasting"
@@ -764,6 +836,9 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "Opprett en symlink på banen som peker på målet"
 	},
+	"nasftp_cmd_touch_help": {
+		"message": "Oppdater tilgangs- og endringstider for filer"
+	},
 	"nasftp_cmd_truncate_help": {
 		"message": "Avkort baner til 0 byte"
 	},
@@ -774,7 +849,7 @@
 		"message": "Vis gjeldende protokollversjon"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "Versjonsinformasjon om SFTP-protokollen:\n  lokal: $1\n  tjener: $1"
+		"message": "Versjonsinformasjon om SFTP-protokollen:\n  lokal: $1\n  tjener: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: slutt på filen"
@@ -795,7 +870,7 @@
 		"message": "FEIL: $1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: Utvidelsen «$2» er ikke tilgjengelig"
+		"message": "$1: den obligatoriske utvidelsen «$2» er ikke tilgjengelig for denne tjeneren"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2: ikke en ordinær fil"
@@ -809,6 +884,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: for mange argumenter"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: ukjent argument «$2»"
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: ukjent kommando"
 	},
@@ -820,6 +898,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "$1 byte overført på $2 sekunder ($3/s)"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "Hvis nedlastingen ikke fungerer, kan du prøve å kjøre denne kommandoen: $1"
 	},
 	"nassh_options_error": {
 		"message": "Ukjent alternativ: $1"
@@ -840,7 +921,7 @@
 		"message": "[Profftips] Bruk «Åpne som vindu» eller «Fullskjerm» for å hindre at terminalen lukkes med Ctrl+W.\n[Profftips] Se $1 for mer informasjon."
 	},
 	"plugin_loading": {
-		"message": "Laster inn NaCl-programtillegget …"
+		"message": "Laster inn $1-programmet …"
 	},
 	"plugin_loading_complete": {
 		"message": " ferdig."
@@ -863,6 +944,12 @@
 	"preferences_header_uri": {
 		"message": "URI-behandlere"
 	},
+	"preferences_key_is_local": {
+		"message": "Lokal innstilling"
+	},
+	"preferences_key_is_synced": {
+		"message": "Synkronisert innstilling"
+	},
 	"preferences_reset": {
 		"message": "Alle innstillingene er tilbakestilt."
 	},
@@ -873,7 +960,7 @@
 		"message": "Knappen under prøver å registrere behandlere for alle protokollene vi støtter. Dette lar oss for eksempel støtte ssh://-linker direkte. Nettleseren spør deg for hver protokoll, så du må bekrefte/godta dem individuelt etter hvert som du blir spurt. Hvis du ikke får noen spørsmål fra nettleseren, finner du tips til feilsøking i neste del."
 	},
 	"protocol_register_explain_settings": {
-		"message": "Hvis vi allerede har registrert behandlere, eller hvis tidligere registreringsforsøk ble avvist, vises ingen flere beskjeder. Åpne dialogboksen under, og kontrollér innstillingene for registrerte behandlere i delene ssh/sftp/osv. Hvis dette programmet er blokkert, kan du slette de innstillingene. Da kan du prøve å registrere på nytt. Hvis programmet allerede er registrert, men ikke er satt som standardbehandler, kan du bytte standardbehandler også."
+		"message": "Hvis vi allerede har registrert behandlere, eller hvis tidligere registreringsforsøk ble avvist, vises ingen flere beskjeder. Åpne dialogboksen under, og kontroller innstillingene for registrerte behandlere i delene ssh/sftp/osv. Hvis dette programmet er blokkert, kan du slette de innstillingene. Da kan du prøve å registrere på nytt. Hvis programmet allerede er registrert, men ikke er satt som standardbehandler, kan du bytte standardbehandler også."
 	},
 	"protocol_register_options_link": {
 		"message": "Protokollregister"
@@ -888,10 +975,16 @@
 		"message": "Lesestørrelse (KiB)"
 	},
 	"reconnect_message": {
-		"message": "Vil du koble til på nytt (R), velge en annen tilkobling (C) eller avslutte (X)?"
+		"message": "Vil du koble til på nytt (R) (standard), velge en annen tilkobling (C) eller avslutte (X)?"
+	},
+	"relay_auth_error": {
+		"message": "Feil ved autentisering med overføringstjener: $1"
 	},
 	"relay_retry": {
 		"message": "Prøver igjen …"
+	},
+	"remove_label": {
+		"message": "Fjern"
 	},
 	"request_pin_prompt": {
 		"message": "Skriv inn PIN-koden for å låse opp nøkkelen $1 på «$2 ($3)» ($4 forsøk igjen):"
@@ -901,6 +994,9 @@
 	},
 	"save_label": {
 		"message": "Lagre"
+	},
+	"select_label": {
+		"message": "Velg"
 	},
 	"send_feedback_label": {
 		"message": "Send tilbakemelding"
@@ -914,14 +1010,92 @@
 	"ssh_argstr_label": {
 		"message": "SSH-argumenter"
 	},
+	"ssh_cert_check_error": {
+		"message": " mislyktes: $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "Laster inn SSH-sertifikatet på nytt …"
+	},
+	"ssh_cert_check_result": {
+		"message": " ~$1 timer til sertifikatet utløper"
+	},
+	"ssh_cert_check_start": {
+		"message": "Kontrollerer når SSH-sertifikatet utløper …"
+	},
 	"stream_open_error": {
 		"message": "Åpning av strømmen $1 mislyktes: $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "Tøm terminalen"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "Administratoren din har deaktivert denne VM-en"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "Trykk på Delete-tasten for å slette elementet."
+	},
 	"terminal_font_unavailable": {
 		"message": "«$1» er ikke tilgjengelig"
+	},
+	"terminal_home_add_ssh": {
+		"message": "Legg til SSH"
+	},
+	"terminal_home_default_identity": {
+		"message": "[Standard]"
+	},
+	"terminal_home_developer_settings": {
+		"message": "Utviklerinnstillinger"
+	},
+	"terminal_home_edit_linux": {
+		"message": "Rediger Linux"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "Rediger SSH"
+	},
+	"terminal_home_import_identity": {
+		"message": "Importér"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "Gå til Utvikleralternativer for å administrere Linux"
+	},
+	"terminal_home_manage": {
+		"message": "Administrer"
+	},
+	"terminal_home_mount": {
+		"message": "Fest til filer"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "Hold denne fanen åpen. Hvis du lukker denne fanen, fjernes festet kobling fra Filer."
+	},
+	"terminal_home_new_linux": {
+		"message": "Ny Linux"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "Ny SSH-tilkobling"
+	},
+	"terminal_home_set_up": {
+		"message": "Konfigurer"
+	},
+	"terminal_home_ssh_command": {
+		"message": "Kommando"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "Tilkoblingsnavn"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "Administratoren din har deaktivert SSH"
+	},
+	"terminal_home_ssh_empty": {
+		"message": "Tilkoblinger til eksterne enheter vises her"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "Angi destinasjonen med «brukernavn@vertsnavn»"
+	},
+	"terminal_home_terminal_settings": {
+		"message": "Terminalinnstillinger"
+	},
+	"terminal_input_label": {
+		"message": "Terminalinndata"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "ANSI-farger"
@@ -941,6 +1115,12 @@
 	"terminal_name_pref_image": {
 		"message": "Bilde"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "Linjehøyde"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "Grense for tilbakerulling"
+	},
 	"terminal_name_pref_shape": {
 		"message": "Form"
 	},
@@ -956,11 +1136,17 @@
 	"terminal_pref_bell": {
 		"message": "Hørbar terminalklokke."
 	},
+	"terminal_pref_line_height": {
+		"message": "Linjehøyden for hver rad på terminalskjermen."
+	},
 	"terminal_preview_label": {
 		"message": "Forhåndsvisning"
 	},
 	"terminal_profile_label": {
-		"message": "Nåværende profil"
+		"message": "Profil"
+	},
+	"terminal_profile_name_label": {
+		"message": "Profilnavn"
 	},
 	"terminal_reset_menu_label": {
 		"message": "Tilbakestill terminalen"
@@ -968,14 +1154,17 @@
 	"terminal_settings_about_label": {
 		"message": "Info"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "Bildet er for stort"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "Nettadressen til bakgrunnsbildet. Må begynne med «http://» eller «https://». La den stå tom hvis du ikke vil bruke noe bilde.\n\nFor eksempel:\n  https://goo.gl/anedTK"
+		"message": "Velg en bakgrunnsbildefil fra datamaskinen."
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "Automatisk"
 	},
 	"terminal_settings_dropdown_alt_gr_mode_disable": {
-		"message": "Slå av"
+		"message": "Deaktiver"
 	},
 	"terminal_settings_dropdown_cursor_shape_beam": {
 		"message": "Strek"
@@ -985,6 +1174,15 @@
 	},
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "Understreking"
+	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "Opprett ny profil"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "Alle tilkoblinger der denne profilen brukes, endres til standardprofilen"
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "Vil du fjerne $1?"
 	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "Er du sikker på at du vil tilbakestille temaet til standardverdiene?"
@@ -1000,6 +1198,12 @@
 	},
 	"terminal_theme_dark_label": {
 		"message": "Mørkt"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "Skumring"
+	},
+	"terminal_theme_forest_label": {
+		"message": "Skog"
 	},
 	"terminal_theme_haze_label": {
 		"message": "Tåke"
@@ -1094,6 +1298,15 @@
 	"terminal_title_theme": {
 		"message": "Tema"
 	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "Det oppsto en feil i tmux-kontrolleren:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "Modus for tmux-integrering er aktivert. Trykk på Ctrl-C for å koble fra tmux, eller skriv inn tmux-kommandoer"
+	},
+	"terminal_too_much_output_message": {
+		"message": "Det er for mye utdata til at alt kan leses opp. Naviger til enkeltrader manuelt for å få dem opplest."
+	},
 	"terminal_try_again_with_internet": {
 		"message": "Koble til internett og prøv på nytt."
 	},
@@ -1104,40 +1317,40 @@
 		"message": "Når du kjører i et vindu, kan du trykke på Ctrl+Shift+N for å åpne en ny økt."
 	},
 	"tip_11": {
-		"message": "Du kan binde taster/hurtigtaster på nytt: https://goo.gl/LWRndr"
+		"message": "Du kan endre tilordningen av taster og hurtigtaster: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "Bruk Yubikeys og andre smartkort for ssh-autentisering: https://goo.gl/Hu2o3v"
+		"message": "Bruk Yubikeys og andre smartkort for ssh-autentisering: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "Vis bilder innebygd: https://goo.gl/MnSysj"
+		"message": "Vis bilder linjebundet: https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "Hvis du holder inne Ctrl (Cmd på macOS) samtidig som du høyreklikker, får du opp en kontekstuell meny."
 	},
 	"tip_2": {
-		"message": "Vis varsler i nettleseren med hterm-notify: https://goo.gl/ZNxGdF"
+		"message": "Vis varsler i nettleseren med hterm-notify: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "Koble til fra multifunksjonsfeltet ved å skrive inn «ssh <profilnavn>»: https://goo.gl/V7o8ki"
+		"message": "Koble til via multifunksjonsfeltet ved å skrive inn «ssh<Tab><profilnavn>»: https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
 		"message": "Chrome OS kan sette inn filsystemer via SFTP og bla gjennom dem via Filer-appen. Bruk «SFTP Mount» i stedet for «Connect»."
 	},
 	"tip_5": {
-		"message": "Koble til med «ssh://»-linker på nettsider, eller lagre et bokmerke: https://goo.gl/zS8EZD"
+		"message": "Koble til via ssh://-linker på nettsider, eller lagre et bokmerke: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "Legg til farger for utdata/ledetekst med 16 farger, 256 farger eller 24-bits farger: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "Kopiér fra Emacs/Vim/osv. til utklippstavlen med OSC-52: https://goo.gl/XSnyLo"
+		"message": "Kopier til utklippstavlen fra emacs/vim/osv. med OSC-52: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "Chat med andre hterm / Secure Shell-brukere via chromium-hterm@chromium.org: https://goo.gl/RYHiK"
+		"message": "Chat med andre hterm / Secure Shell-brukere via chromium-hterm@chromium.org: https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "Har du funnet en feil? Vil du be oss om å legge til en ny funksjon? Si fra til oss: https://goo.gl/vb94JY"
+		"message": "Har du funnet en feil?  Vil du foreslå en ny funksjon?  Gi oss en lyd: https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "Det har oppstått en uventet feil. Du finner mer informasjon i JavaScript-konsollen."
@@ -1147,6 +1360,9 @@
 	},
 	"unmount_button_label": {
 		"message": "Koble fra SFTP"
+	},
+	"url_label": {
+		"message": "Nettadresse"
 	},
 	"welcome_changelog": {
 		"message": "Endringslogg/versjonsnotater: $1"

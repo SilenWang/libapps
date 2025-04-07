@@ -1,12 +1,15 @@
-// Copyright 2019 The Chromium OS Authors. All rights reserved.
+// Copyright 2019 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
 
 /**
  * @fileoverview Runtime SFTP connect dialog.
  */
+
+import {lib} from '../../libdot/index.js';
+
+import {runtimeSendMessage} from './nassh.js';
+import {MountInfo} from './nassh_external_api.js';
 
 /**
  * Constructor for the ConfigDialog instance.
@@ -15,36 +18,31 @@
  * current window.
  *
  * @param {string} fsId The filesystem mount id.
- * @param {!nassh.External.MountInfo} info The mount information.
+ * @param {!MountInfo} info The mount information.
  * @constructor
  */
-nassh.ConfigDialog = function(fsId, info) {
+export function ConfigDialog(fsId, info) {
   this.fsId_ = fsId;
   this.info_ = info;
   this.updateLabels_();
   this.bindInputs_();
   this.refresh_();
-};
+}
 
 /**
  * Translate the dialog.
  */
-nassh.ConfigDialog.prototype.updateLabels_ = function() {
+ConfigDialog.prototype.updateLabels_ = function() {
   lib.i18n.getAcceptLanguages().then((languages) => {
     const mm = new lib.MessageManager(languages);
     mm.processI18nAttributes(document.body);
-
-    const labels = document.querySelectorAll('.aligned-dialog-labels');
-    let maxWidth = 0;
-    labels.forEach((el) => maxWidth = Math.max(maxWidth, el.clientWidth));
-    labels.forEach((el) => el.style.width = `${maxWidth}px`);
   });
 };
 
 /**
  * Bind all the labels and inputs to our runtime state.
  */
-nassh.ConfigDialog.prototype.bindInputs_ = function() {
+ConfigDialog.prototype.bindInputs_ = function() {
   this.fieldMountPath_ = document.querySelector('#field-mount-path');
   this.fieldMountPath_.onchange = this.onInputChange_.bind(this);
   this.fieldReadSize_ = document.querySelector('#field-read-size');
@@ -59,12 +57,12 @@ nassh.ConfigDialog.prototype.bindInputs_ = function() {
  *
  * Sync the data from the forms to our SFTP client runtime.
  */
-nassh.ConfigDialog.prototype.onInputChange_ = function() {
+ConfigDialog.prototype.onInputChange_ = function() {
   this.info_.basePath = this.fieldMountPath_.value;
   this.info_.readChunkSize = parseInt(this.fieldReadSize_.value, 10) * 1024;
   this.info_.writeChunkSize = parseInt(this.fieldWriteSize_.value, 10) * 1024;
 
-  nassh.runtimeSendMessage({
+  runtimeSendMessage({
     command: 'setMountInfo', fileSystemId: this.fsId_, info: this.info_,
   })
     .then(({error, message}) => {
@@ -79,7 +77,7 @@ nassh.ConfigDialog.prototype.onInputChange_ = function() {
  *
  * Sync the SFTP client runtime to the forms.
  */
-nassh.ConfigDialog.prototype.refresh_ = function() {
+ConfigDialog.prototype.refresh_ = function() {
   this.fieldMountPath_.value = this.info_.basePath;
   this.fieldReadSize_.value = this.info_.readChunkSize / 1024;
   this.fieldWriteSize_.value = this.info_.writeChunkSize / 1024;
@@ -100,21 +98,19 @@ nassh.ConfigDialog.prototype.refresh_ = function() {
 /**
  * Event when the window finishes loading.
  */
-window.addEventListener('DOMContentLoaded', (event) => {
-  lib.init().then(() => {
-    const params = new URLSearchParams(document.location.search);
-    const profileId = lib.notNull(params.get('profile-id'));
-    document.title = `SFTP: ${profileId}`;
-    nassh.runtimeSendMessage({
-      command: 'getMountInfo', fileSystemId: profileId,
-    })
-      .then(({error, message, info}) => {
-        if (error) {
-          console.error(message);
-          window.close();
-        } else {
-          window.dialog_ = new nassh.ConfigDialog(profileId, info);
-        }
-      });
-  });
+globalThis.addEventListener('DOMContentLoaded', (event) => {
+  const params = new URLSearchParams(globalThis.location.search);
+  const profileId = lib.notNull(params.get('profile-id'));
+  document.title = `SFTP: ${profileId}`;
+  runtimeSendMessage({
+    command: 'getMountInfo', fileSystemId: profileId,
+  })
+    .then(({error, message, info}) => {
+      if (error) {
+        console.error(message);
+        globalThis.close();
+      } else {
+        globalThis.dialog_ = new ConfigDialog(profileId, info);
+      }
+    });
 });

@@ -1,4 +1,4 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 #include <errno.h>
@@ -6,6 +6,7 @@
 #include <netdb.h>
 #include <pthread.h>
 #include <pwd.h>
+#include <readpassphrase.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
@@ -336,6 +337,21 @@ void _exit(int status) {
   abort();  // Can we chain to the real _exit?
 }
 
+int getgroups(int size, gid_t list[]) {
+  LOG_SYSCALL_STUB(0, "size=%i, list=%p", size, list);
+  return 0;
+}
+
+int setgroups(size_t size, const gid_t *list) {
+  LOG_SYSCALL_STUB(0, "size=%i, list=%p", size, list);
+  return 0;
+}
+
+int initgroups(const char *user, gid_t group) {
+  LOG_SYSCALL_STUB(0, "user=%s, group=%i", user, group);
+  return 0;
+}
+
 int seteuid(uid_t euid) {
   LOG_SYSCALL_STUB(0, "euid=%i", euid);
   return 0;
@@ -615,6 +631,21 @@ int cfsetospeed(struct termios* t, speed_t speed) {
 int cfsetispeed(struct termios* t, speed_t speed) {
   t->c_ispeed = speed;
   return 0;
+}
+
+char* readpassphrase(const char* prompt, char* buf, size_t buf_len, int flags) {
+  LOG_SYSCALL_ENTER();
+  LOG("prompt={%s}, buf=%p, buf_len=%zu, flags=%#x",
+      prompt, buf, buf_len, flags);
+  write(2, prompt, strlen(prompt));
+  FileSystem::GetFileSystem()->readpass(
+      prompt, buf, buf_len, flags & RPP_ECHO_ON);
+  LOG(") = {%s}\n", buf);
+  if (flags & RPP_ECHO_ON) {
+    write(2, buf, strlen(buf));
+  }
+  write(2, "\n", 1);
+  return buf;
 }
 
 }  // extern "C"

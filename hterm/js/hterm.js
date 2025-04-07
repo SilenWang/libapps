@@ -1,13 +1,15 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
 
 /**
  * @fileoverview Declares the hterm.* namespace and some basic shared utilities
  * that are too small to deserve dedicated files.
  */
+
+import {lib} from '../../libdot/index.js';
+
+/** @const */
 const hterm = {};
 
 /**
@@ -17,6 +19,31 @@ const hterm = {};
  * initialization completes.
  */
 hterm.windowType = null;
+
+/**
+ * Initialize hterm.windowType.
+ */
+hterm.initWindowType_ = async function() {
+  if (globalThis.chrome?.tabs?.getCurrent) {
+    // The getCurrent method gets the tab that is "currently running",
+    // not the topmost or focused tab.
+    const tab = await new Promise((resolve) => {
+      chrome.tabs.getCurrent(resolve);
+    });
+    if (tab && globalThis.chrome?.windows?.get) {
+      const win = await new Promise((resolve) => {
+        chrome.windows.get(tab.windowId, null, resolve);
+      });
+      hterm.windowType = win.type;
+    } else {
+      // TODO(rginda): This is where we end up for a v1 app's background page.
+      // Maybe windowType = 'none' would be more appropriate, or something.
+      hterm.windowType = 'normal';
+    }
+  } else {
+    hterm.windowType = 'normal';
+  }
+};
 
 /**
  * The OS we're running under.
@@ -29,6 +56,18 @@ hterm.windowType = null;
 hterm.os = null;
 
 /**
+ * Initialize hterm.os.
+ *
+ * @return {!Promise<void>}
+ */
+hterm.initOs_ = function() {
+  // If OS detection fails, then we'll still set the value to something.
+  // The OS logic in hterm tends to be best effort anyways.
+  const initOs = (os) => { hterm.os = os; };
+  return lib.f.getOs().then(initOs).catch(initOs);
+};
+
+/**
  * Text shown in a desktop notification for the terminal
  * bell.  \u226a is a unicode EIGHTH NOTE, %(title) will
  * be replaced by the terminal title.
@@ -38,84 +77,49 @@ hterm.desktopNotificationTitle = '\u266A %(title) \u266A';
 /** @type {?lib.MessageManager} */
 hterm.messageManager = null;
 
-lib.registerInit(
-    'hterm',
-    /**
-     * The hterm init function, registered with lib.registerInit().
-     *
-     * This is called during lib.init().
-     *
-     * @return {!Promise<void>}
-     */
-    async () => {
-      function initMessageManager() {
-        return lib.i18n.getAcceptLanguages()
-          .then((languages) => {
-            if (!hterm.messageManager) {
-              hterm.messageManager = new lib.MessageManager(languages);
-            }
-          })
-          .then(() => {
-            // If OS detection fails, then we'll still set the value to
-            // something.  The OS logic in hterm tends to be best effort
-            // anyways.
-            const initOs = (os) => { hterm.os = os; };
-            return lib.f.getOs().then(initOs).catch(initOs);
-          });
-      }
+/**
+ * Initialize some global hterm state.
+ *
+ * @return {!Promise<void>}
+ */
+hterm.init_ = async function() {
+  await hterm.initWindowType_();
+  await hterm.initOs_();
+  return lib.i18n.getAcceptLanguages().then((languages) => {
+    if (!hterm.messageManager) {
+      hterm.messageManager = new lib.MessageManager(languages);
+    }
+  });
+};
 
-      function onWindow(window) {
-        hterm.windowType = window.type;
-        return initMessageManager();
-      }
+/**
+ * Allow people to track when init has finished.  If you're only using the
+ * hterm.Terminal API, you can ignore this.  But if you rely on other APIs
+ * (like hterm.msg or hterm.messageManager), you should wait on this first.
+ */
+hterm.initPromise = hterm.init_();
 
-      function onTab(tab = undefined) {
-        if (tab && window.chrome) {
-          return new Promise((resolve) => {
-            chrome.windows.get(tab.windowId, null, (win) => {
-              onWindow(win).then(resolve);
-            });
-          });
-        } else {
-          // TODO(rginda): This is where we end up for a v1 app's background
-          // page. Maybe windowType = 'none' would be more appropriate, or
-          // something.
-          hterm.windowType = 'normal';
-          return initMessageManager();
-        }
-      }
-
-      if (!hterm.defaultStorage) {
-        if (window.chrome && chrome.storage && chrome.storage.sync) {
-          hterm.defaultStorage = new lib.Storage.Chrome(chrome.storage.sync);
-        } else {
-          hterm.defaultStorage = new lib.Storage.Local();
-        }
-      }
-
-      // The chrome.tabs API is not supported in packaged apps, and detecting if
-      // you're a packaged app is a little awkward.
-      let isPackagedApp = false;
-      if (window.chrome && chrome.runtime && chrome.runtime.getManifest) {
-        const manifest = chrome.runtime.getManifest();
-        isPackagedApp = manifest.app && manifest.app.background;
-      }
-
-      return new Promise((resolve) => {
-        if (isPackagedApp) {
-          // Packaged apps are never displayed in browser tabs.
-          onWindow({type: 'popup'}).then(resolve);
-        } else {
-          if (window.chrome && chrome.tabs) {
-            // The getCurrent method gets the tab that is "currently running",
-            // not the topmost or focused tab.
-            chrome.tabs.getCurrent((tab) => onTab(tab).then(resolve));
-          } else {
-            onWindow({type: 'normal'}).then(resolve);
-          }
-        }
+/**
+ * Sanitizes the given HTML source into a TrustedHTML, or a string if the
+ * Trusted Types API is not available.
+ *
+ * For now, we wrap the given HTML into a TrustedHTML without modifying it.
+ *
+ * @param {string} html
+ * @return {!TrustedHTML|string}
+ */
+hterm.sanitizeHtml = function(html) {
+  if (globalThis.trustedTypes?.createPolicy) {
+    if (!hterm.sanitizeHtml.policy) {
+      hterm.sanitizeHtml.policy = trustedTypes.createPolicy('default', {
+        createHTML: (source) => source,
       });
-    });
+    }
+    return hterm.sanitizeHtml.policy.createHTML(html);
+  }
+
+  return html;
+};
 
 /**
  * Copy the specified text to the system clipboard.
@@ -220,7 +224,7 @@ hterm.copySelectionToClipboard = function(document, str) {
       }
     }
 
-    copySource.parentNode.removeChild(copySource);
+    copySource.remove();
 
     // Since execCommand is synchronous, resolve right away.
     return Promise.resolve();
@@ -264,7 +268,7 @@ hterm.notify = function(params) {
       'icon': def(params.icon, lib.resource.getDataUrl('hterm/images/icon-96')),
   };
 
-  let title = def(params.title, window.document.title);
+  let title = def(params.title, globalThis.document.title);
   if (!title) {
     title = 'hterm';
   }
@@ -272,7 +276,7 @@ hterm.notify = function(params) {
 
   const n = new Notification(title, options);
   n.onclick = function() {
-    window.focus();
+    globalThis.focus();
     n.close();
   };
   return n;
@@ -284,12 +288,14 @@ hterm.notify = function(params) {
  * @param {string} url URL to launch in a new tab.
  */
 hterm.openUrl = function(url) {
-  if (window.chrome && chrome.browser && chrome.browser.openTab) {
+  if (globalThis.chrome?.browser?.openTab) {
     // For Chrome v2 apps, we need to use this API to properly open windows.
     chrome.browser.openTab({'url': url});
   } else {
     const win = lib.f.openWindow(url, '_blank');
-    win.focus();
+    if (win) {
+      win.focus();
+    }
   }
 };
 
@@ -446,3 +452,5 @@ hterm.RowCol = class {
     return `[hterm.RowCol: ${this.row}, ${this.column}, ${this.overflow}]`;
   }
 };
+
+export {hterm};

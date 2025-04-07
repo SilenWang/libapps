@@ -1,4 +1,4 @@
-// Copyright 2019 The Chromium OS Authors. All rights reserved.
+// Copyright 2019 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -6,6 +6,10 @@
  * @fileoverview Terminal Settings Checkbox Element unit tests.
  */
 
+import {lib} from '../../libdot/index.js';
+import {hterm} from '../../hterm/index.js';
+
+import {listenForPrefChange} from './terminal_test.js';
 import {TerminalSettingsCheckboxElement} from './terminal_settings_checkbox.js';
 
 describe('terminal_settings_checkbox_tests.js', () => {
@@ -13,7 +17,7 @@ describe('terminal_settings_checkbox_tests.js', () => {
 
   beforeEach(function() {
     window.preferenceManager =
-      new lib.PreferenceManager(new lib.Storage.Memory());
+        new hterm.PreferenceManager(new lib.Storage.Memory());
     window.preferenceManager.definePreference(preference, 'off');
 
     const converter = {
@@ -52,13 +56,13 @@ describe('terminal_settings_checkbox_tests.js', () => {
     assert.equal(window.preferenceManager.get(preference), 'off');
     assert.isFalse(this.el.shadowRoot.getElementById('checkbox').checked);
 
-    let prefChanged = test.listenForPrefChange(
+    let prefChanged = listenForPrefChange(
         window.preferenceManager, preference);
     this.el.shadowRoot.getElementById('checkbox').click();
     await prefChanged;
     assert.equal(window.preferenceManager.get(preference), 'on');
 
-    prefChanged = test.listenForPrefChange(
+    prefChanged = listenForPrefChange(
         window.preferenceManager, preference);
     this.el.shadowRoot.getElementById('checkbox').click();
     await prefChanged;

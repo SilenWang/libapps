@@ -1,4 +1,4 @@
-// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Copyright 2020 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -6,18 +6,23 @@
  * @fileoverview Syscall handler APIs.  These actually implement syscalls.
  */
 
-import * as WASI from './wasi.js';
 import {SyscallLock} from './syscall_lock.js';
 import * as util from './util.js';
+import * as WASI from './wasi.js';
 
 /**
  * Base class for creating syscall handlers.
+ *
+ * @abstract
+ * @extends {SyscallHandler}
  */
 export class Base {
   constructor() {
+    /** @type {?Process} */
     this.process_ = null;
   }
 
+  /** @override */
   setProcess(process) {
     this.process_ = process;
   }
@@ -28,7 +33,7 @@ export class Base {
 
   getHandlers_() {
     const gen = util.getAllPropertyNames(this);
-    return new Set({
+    return new Set(/** @type {!Iterable<string>} */ ({
       [Symbol.iterator]: function* () {
         while (1) {
           const ele = gen.next();
@@ -40,14 +45,16 @@ export class Base {
           }
         }
       },
-    });
+    }));
   }
 }
 
 /**
  * This handler dispatches all requests to a worker thread.
+ *
+ * @unrestricted https://github.com/google/closure-compiler/issues/1737
  */
-export class ProxyWasiUnstable extends Base {
+export class ProxyWasiPreview1 extends Base {
   constructor(worker, sab, handlers) {
     super();
 
@@ -75,14 +82,16 @@ export class ProxyWasiUnstable extends Base {
     }
   }
 
+  /** @override */
   handle_proc_exit(status) {
     this.worker.postMessage('exit', status);
-    return new Promise(() => {});
+    return WASI.errno.ESUCCESS;
   }
 
+  /** @override */
   handle_proc_raise(signal) {
     this.worker.postMessage('signal', signal);
-    return new Promise(() => {});
+    return WASI.errno.ESUCCESS;
   }
 }
 
@@ -94,11 +103,13 @@ const kNanosecToMillisec = 1000000;
 /**
  * This handler implements syscalls directly.
  */
-export class DirectWasiUnstable extends Base {
+export class DirectWasiPreview1 extends Base {
+  /** @override */
   handle_args_get() {
     return {argv: this.process_.argv};
   }
 
+  /** @override */
   handle_args_sizes_get() {
     const te = new TextEncoder();
     const argv = this.process_.argv;
@@ -108,6 +119,7 @@ export class DirectWasiUnstable extends Base {
     };
   }
 
+  /** @override */
   handle_clock_res_get(clockid) {
     switch (clockid) {
       case WASI.clock.REALTIME:
@@ -116,13 +128,15 @@ export class DirectWasiUnstable extends Base {
         // due to security concerns.
         return {res: BigInt(kNanosecToMillisec)};
       case WASI.clock.MONOTONIC:
-        // performance.now is guaranteed to be monotonic.
-        return {res: BigInt(1)};
+        // performance.now is guaranteed to be monotonic and provides
+        // microsecond resolution.
+        return {res: BigInt(1000)};
       default:
         return WASI.errno.EINVAL;
     }
   }
 
+  /** @override */
   handle_clock_time_get(clockid) {
     switch (clockid) {
       case WASI.clock.REALTIME: {
@@ -130,13 +144,16 @@ export class DirectWasiUnstable extends Base {
         return {now: BigInt(Date.now()) * BigInt(kNanosecToMillisec)};
       }
       case WASI.clock.MONOTONIC: {
-        return {now: BigInt(Math.floor(performance.now() * 1000000000))};
+        return {
+          now: BigInt(Math.floor(performance.now() * kNanosecToMillisec)),
+        };
       }
       default:
         return WASI.errno.EINVAL;
     }
   }
 
+  /** @return {!Array<string>} */
   flattenEnviron_() {
     const ret = [];
     Object.entries(this.process_.environ).forEach(
@@ -144,10 +161,12 @@ export class DirectWasiUnstable extends Base {
     return ret;
   }
 
+  /** @override */
   handle_environ_get() {
     return {env: this.flattenEnviron_()};
   }
 
+  /** @override */
   handle_environ_sizes_get() {
     const te = new TextEncoder();
     const env = this.flattenEnviron_();
@@ -157,38 +176,102 @@ export class DirectWasiUnstable extends Base {
     };
   }
 
+  /** @override */
   handle_fd_datasync(fd) {
     return WASI.errno.ESUCCESS;
   }
 
+  /** @override */
   handle_fd_sync(fd) {
     return WASI.errno.ESUCCESS;
   }
 
+  /** @override */
   handle_proc_exit(status) {
+    this.process_.exit(status);
     throw new util.CompletedProcessError({status});
   }
 
+  /** @override */
+  handle_poll_oneoff(subscriptions) {
+    // We can handle clock events only.
+    const events = [];
+    const now = BigInt(Date.now());
+
+    // Find the earliest clock timeout.
+    let timeout;
+    let userdata;
+    subscriptions.forEach((subscription) => {
+      if (subscription.tag === WASI.eventtype.CLOCK) {
+        // The standard C lib doesn't use other clocks, so this is future-proof.
+        if (subscription.clock.id !== WASI.clock.REALTIME) {
+          return WASI.errno.ENOTSUP;
+        }
+
+        let subTimeout;
+        // The timeout is in nanoseconds.  We can do milliseconds at best.
+        subTimeout = subscription.clock.timeout / BigInt(kNanosecToMillisec);
+        if ((subscription.clock.flags & 1) === 0) {
+          // The timeout is relative.
+          subTimeout += now;
+        }
+
+        if (!timeout || subTimeout < timeout) {
+          userdata = subscription.userdata;
+          timeout = subTimeout;
+        }
+      }
+    });
+
+    // If there's a timeout, wait for it.
+    if (timeout !== undefined) {
+      events.push(/** @type {!WASI_t.event} */({
+        userdata: userdata,
+        error: WASI.errno.ESUCCESS,
+        type: WASI.eventtype.CLOCK,
+        fd_readwrite: {
+          flags: 0,
+          nbytes: 0n,
+        },
+      }));
+
+      while (Date.now() < timeout) {
+        // Burn the cpu.
+      }
+    } else {
+      // If we found no clock events, but there are other events, then fail.
+      if (subscriptions.length) {
+        return WASI.errno.ENOTSUP;
+      }
+    }
+
+    return {events};
+  }
+
+  /** @override */
   handle_proc_raise(signal) {
     throw new util.CompletedProcessError({signal});
   }
 
+  /** @override */
   handle_random_get(bytes) {
     // The crypto calls cannot operate on shared memory, so an additional copy
     // to a non-shared type is required. Other types of syscall will be able to
     // operate directly on the memory supplied.
     // https://github.com/w3c/webcrypto/issues/213
-    if (0 && bytes instanceof SharedArrayBuffer) {
+    if (bytes instanceof SharedArrayBuffer) {
       const u8 = new Uint8Array(bytes);
       const temp = new Uint8Array(u8.length);
       crypto.getRandomValues(temp);
       u8.set(temp);
     } else {
-      crypto.getRandomValues(bytes);
+      const temp = bytes instanceof ArrayBuffer ? new Uint8Array(bytes) : bytes;
+      crypto.getRandomValues(temp);
     }
     return WASI.errno.ESUCCESS;
   }
 
+  /** @override */
   handle_sched_yield() {
     return WASI.errno.ESUCCESS;
   }

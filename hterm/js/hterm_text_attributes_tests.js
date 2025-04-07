@@ -1,17 +1,17 @@
-// Copyright (c) 2015 The Chromium OS Authors. All rights reserved.
+// Copyright 2015 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
 
 /**
  * @fileoverview Unit tests for hterm.TextAttributes.
  */
 
+import {hterm} from '../index.js';
+
 describe('hterm_text_attributes_tests.js', () => {
 
 /**
- * Make sure isDefault works sanely.
+ * Make sure isDefault works reasonably.
  */
 it('isDefault', () => {
   const tattrs = new hterm.TextAttributes();
@@ -29,10 +29,10 @@ it('isDefault', () => {
 });
 
 /**
- * Make sure createContainer works sanely.
+ * Make sure createContainer works reasonably.
  */
 it('createContainer', () => {
-  const tattrs = new hterm.TextAttributes(window.document);
+  const tattrs = new hterm.TextAttributes(globalThis.document);
   let node;
 
   // We don't check all the fields currently.  Not clear it's worth the effort.
@@ -58,7 +58,7 @@ it('createContainer', () => {
  * Make sure matchesContainer works correctly.
  */
 it('matchesContainer', () => {
-  const tattrs = new hterm.TextAttributes(window.document);
+  const tattrs = new hterm.TextAttributes(globalThis.document);
   let node;
 
   // For plain string, this is just isDefault.
@@ -80,7 +80,7 @@ it('matchesContainer', () => {
  * Check combination of text decorations.
  */
 it('decoration-combos', () => {
-  const tattrs = new hterm.TextAttributes(window.document);
+  const tattrs = new hterm.TextAttributes(globalThis.document);
   let node;
 
   // Underline.
@@ -123,7 +123,7 @@ it('decoration-combos', () => {
  * Underline colors.
  */
 it('underline-colors', () => {
-  const tattrs = new hterm.TextAttributes(window.document);
+  const tattrs = new hterm.TextAttributes(globalThis.document);
   let node;
 
   tattrs.underline = 'solid';
@@ -155,15 +155,15 @@ it('underline-colors', () => {
  * Inverse color processing.
  */
 it('inverse-colors', () => {
-  const tattrs = new hterm.TextAttributes(window.document);
+  const tattrs = new hterm.TextAttributes(globalThis.document);
   let node;
 
   // Set an attribute to force a container (rather than a text node),
   // but doesn't affect the color behavior in syncColors.
   tattrs.underline = true;
-  window.document.documentElement.style.setProperty(
+  globalThis.document.documentElement.style.setProperty(
       '--hterm-foreground-color', 'rgb(1, 2, 3)');
-  window.document.documentElement.style.setProperty(
+  globalThis.document.documentElement.style.setProperty(
       '--hterm-background-color', 'rgb(3, 2, 1)');
 
   // Test with default colors.
@@ -214,14 +214,14 @@ it('inverse-colors', () => {
  * Handling of invisible tags.
  */
 it('invisible', () => {
-  const tattrs = new hterm.TextAttributes(window.document);
+  const tattrs = new hterm.TextAttributes(globalThis.document);
 
   // Set an attribute to force a container (rather than a text node),
   // but doesn't affect the color behavior in syncColors.
   tattrs.underline = true;
-  window.document.documentElement.style.setProperty(
+  globalThis.document.documentElement.style.setProperty(
       '--hterm-foreground-color', 'rgb(1, 2, 3)');
-  window.document.documentElement.style.setProperty(
+  globalThis.document.documentElement.style.setProperty(
       '--hterm-background-color', 'rgb(3, 2, 1)');
 
   // Set colors to something other than the default.
@@ -234,6 +234,28 @@ it('invisible', () => {
   const node = tattrs.createContainer('asdf');
   assert.equal(tattrs.backgroundSource, node.style.color);
   assert.equal(tattrs.backgroundSource, node.style.backgroundColor);
+});
+
+/**
+ * Handling of URIs.
+ */
+describe('uris', () => {
+  const tattrs = new hterm.TextAttributes(globalThis.document);
+
+  [
+    ['http://example.com', 'http://example.com\n(example.com)'],
+    ['example.com', 'example.com'],
+    ['mailto:u@example.com', 'mailto:u@example.com'],
+    ['https://日本.com/foo', 'https://日本.com/foo\n(xn--wgv71a.com)'],
+    ['http://\u202E@example.com/moc.elgoog\u202D',
+     'http://‮@example.com/moc.elgoog‭\n(example.com)'],
+  ].forEach(([uri, exp]) => {
+    it(uri, () => {
+      tattrs.uri = uri;
+      const node = tattrs.createContainer('asdf');
+      assert.equal(node.title, exp);
+    });
+  });
 });
 
 it('splitWidecharString-ascii', () => {

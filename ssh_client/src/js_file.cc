@@ -1,4 +1,4 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -276,7 +276,7 @@ int JsFile::isatty() {
 }
 
 void JsFile::InitTerminal() {
-  // Some sane values that produce good result.
+  // Some reasonable values that produce good result.
   tio_.c_iflag = ICRNL | IXON | IXOFF | IUTF8;
   tio_.c_oflag = OPOST | ONLCR;
   tio_.c_cflag = CREAD | 077;

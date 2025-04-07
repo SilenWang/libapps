@@ -1,4 +1,4 @@
-// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Copyright 2020 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -7,7 +7,10 @@
  *
  * @suppress {moduleLoad}
  */
-import {css, html} from './lit_element.js';
+
+import {hterm} from '../../hterm/index.js';
+
+import {css, html} from './lit.js';
 import {TerminalSettingsElement} from './terminal_settings_element.js';
 import {DEFAULT_ANSI_COLORS} from './terminal_common.js';
 

@@ -1,0 +1,1 @@
+../../wasi-js-bindings/index.js

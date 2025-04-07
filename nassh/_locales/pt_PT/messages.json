@@ -12,7 +12,7 @@
 		"message": "Se fechar este separador, irá encerrar a sessão."
 	},
 	"cache_pin_prompt": {
-		"message": "Pretende colocar o PIN em cache para esta sessão SSH? (y/N):"
+		"message": "Quer colocar o PIN em cache para esta sessão SSH? (y/N):"
 	},
 	"cancel_button_label": {
 		"message": "Cancelar"
@@ -35,23 +35,20 @@
 	"command_startup_failed": {
 		"message": "Falha ao iniciar o comando $1: $2."
 	},
+	"confirm_button_label": {
+		"message": "Confirmar"
+	},
 	"connect_button_label": {
 		"message": "Ligar"
 	},
 	"connect_or_exit_message": {
-		"message": "Pretende escolher outra ligação (C) ou sair (X)?"
+		"message": "Quer escolher outra ligação (C) ou sair (X)?"
 	},
 	"connecting": {
 		"message": "A ligar a $1…"
 	},
 	"connection_dialog_name": {
 		"message": "Caixa de diálogo de ligação"
-	},
-	"console_crosh_options_notice": {
-		"message": "Sabia que existe uma página de opções dedicada?\nJá não precisa de modificar diretamente \"term_\".\nPrima $1 para a abrir ou clique em:\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "Sabia que existe uma página de opções dedicada?\nJá não precisa de modificar diretamente \"term_\"!\n$1"
 	},
 	"del_keycap": {
 		"message": "[DEL]"
@@ -60,7 +57,7 @@
 		"message": "Eliminar"
 	},
 	"disconnect_message": {
-		"message": "O plug-in NaCl foi concluído com o código de estado $1."
+		"message": "O programa saiu com o código de estado $1."
 	},
 	"enter_keycap": {
 		"message": "[ENTER]"
@@ -107,6 +104,9 @@
 	"field_username_placeholder": {
 		"message": "nome de utilizador"
 	},
+	"file_label": {
+		"message": "Ficheiro"
+	},
 	"found_relay": {
 		"message": "Servidor de transmissão encontrado: $1"
 	},
@@ -125,11 +125,29 @@
 	"hterm_button_block": {
 		"message": "Bloquear"
 	},
+	"hterm_button_close": {
+		"message": "Fechar"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "Fechar barra Localizar"
+	},
+	"hterm_button_find": {
+		"message": "Localizar"
+	},
+	"hterm_button_next": {
+		"message": "Seguinte"
+	},
 	"hterm_button_page_down": {
 		"message": "Página para baixo"
 	},
 	"hterm_button_page_up": {
 		"message": "Página para cima"
+	},
+	"hterm_button_previous": {
+		"message": "Anterior"
+	},
+	"hterm_find_result_count": {
+		"message": "$1 correspondências"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "Falha ao carregar o recurso $1."
@@ -222,7 +240,7 @@
 		"message": "Comportamento do texto a negrito"
 	},
 	"hterm_name_pref_enable_bold_as_bright": {
-		"message": "Utilizar cores vivas com texto a negrito"
+		"message": "Usar cores vivas com texto a negrito"
 	},
 	"hterm_name_pref_enable_clipboard_notice": {
 		"message": "Mostrar notificação ao copiar conteúdo"
@@ -242,11 +260,17 @@
 	"hterm_name_pref_environment": {
 		"message": "Variáveis de ambiente"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "Cor de realce dos resultados de localizar"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "Cor de realce dos resultados de localizar selecionados"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "Família de tipos de letra do texto"
 	},
 	"hterm_name_pref_font_size": {
-		"message": "Tamanho do tipo de letra do texto"
+		"message": "Tamanho da letra do texto"
 	},
 	"hterm_name_pref_font_smoothing": {
 		"message": "Suavização do tipo de letra do texto"
@@ -264,7 +288,10 @@
 		"message": "Vinculações/atalhos de teclado"
 	},
 	"hterm_name_pref_keybindings_os_defaults": {
-		"message": "Utilizar vinculações/atalhos de teclado do SO predefinidos"
+		"message": "Usar vinculações/atalhos de teclado do SO predefinidos"
+	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "Tamanho do preenchimento da altura da linha"
 	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "As teclas de multimédia são teclas de função"
@@ -282,7 +309,7 @@
 		"message": "Comportamento de deslocamento das teclas Página para cima/Página para baixo"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Alt+1..9, comportamento de mudança de separador"
+		"message": "Comportamento de mudar para o separador/a app de Alt+1..9"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Ctrl+N, comportamento da nova janela"
@@ -308,8 +335,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "Permitir arrastar e largar para colar"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "Receber codificação"
+	"hterm_name_pref_screen_border_color": {
+		"message": "Cor do limite do ecrã"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "Tamanho do limite do ecrã"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "Tamanho do preenchimento do ecrã"
@@ -353,6 +383,9 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "Interrupção da seleção automática (à direita)"
 	},
+	"hterm_notify_copy": {
+		"message": "Copiado"
+	},
 	"hterm_options_button_label": {
 		"message": "Opções"
 	},
@@ -366,7 +399,7 @@
 		"message": "Se permite que o anfitrião remoto apresente imagens no terminal.\n\nPor predefinição, perguntamos até escolher uma opção."
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "Se esta opção estiver definida, anula o remapeamento de Alt+Retrocesso->Eliminar no Chrome OS para que Alt+Retrocesso seja mesmo Alt+Retrocesso."
+		"message": "Se esta opção estiver definida, anula o remapeamento de Alt+Retrocesso->Eliminar no ChromeOS para que Alt+Retrocesso seja mesmo Alt+Retrocesso."
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "Selecione um algoritmo de deteção de AltGr.\n\n\"null\": detetar automaticamente com base em navigator.language:\n      \"en-us\" => \"none\", outro => \"right-alt\"\n\"none\": desativar qualquer emulação de AltGr.\n\"ctrl-alt\": assumir que Ctrl+Alt significa AltGr.\n\"left-alt\": assumir que Alt da esquerda significa AltGr.\n\"right-alt\": assumir que Alt da direita significa AltGr."
@@ -384,7 +417,7 @@
 		"message": "A cor de fundo para o texto sem outro atributo de cor."
 	},
 	"hterm_pref_background_image": {
-		"message": "Valor CSS da imagem de fundo. Deixe-o vazio quando não há imagem.\n\nPor exemplo:\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "Valor CSS da imagem de fundo. Deixe-o vazio quando não há imagem.\n\nPor exemplo:\n  url(https://hterm.org/x/example/bg-img)\n linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "Valor CSS da posição da imagem de fundo.\n\nPor exemplo:\n  10% 10%\n  center"
@@ -467,6 +500,12 @@
 	"hterm_pref_environment": {
 		"message": "O conjunto inicial das variáveis de ambiente como um objeto."
 	},
+	"hterm_pref_find_result_color": {
+		"message": "A cor de fundo para realçar os resultados de localizar."
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "A cor de fundo para realçar o resultado de localizar selecionado."
+	},
 	"hterm_pref_font_family": {
 		"message": "Família de tipos de letra predefinida para o texto do terminal."
 	},
@@ -480,34 +519,37 @@
 		"message": "A cor de primeiro plano para o texto sem outro atributo de cor."
 	},
 	"hterm_pref_hide_mouse_while_typing": {
-		"message": "Se pretende ocultar automaticamente o cursor do rato ao digitar. Por predefinição, deteta automaticamente se a plataforma/o SO processa isto.\n\nNota: o seu sistema operativo pode substituir esta definição, pelo que nem sempre a poderá desativar."
+		"message": "Se quer ocultar automaticamente o cursor do rato ao digitar. Por predefinição, deteta automaticamente se a plataforma/o SO processa isto.\n\nNota: o seu sistema operativo pode substituir esta definição, pelo que nem sempre a poderá desativar."
 	},
 	"hterm_pref_home_keys_scroll": {
 		"message": "Se definido como verdadeiro, as teclas Home/End controlam a barra de deslocamento do terminal e o comando Shift+Home/Shift+End é enviado para o anfitrião remoto. Se definido como falso, as teclas Home/End são enviadas para o anfitrião remoto e o comando Shift+Home/Shift+End efetua o deslocamento."
 	},
 	"hterm_pref_keybindings": {
-		"message": "Um mapa da sequência de teclas para as ações das teclas. As sequências de teclas incluem zero ou mais teclas de modificação seguidas de um código de teclas. Os códigos de teclas podem ser números decimais ou hexadecimais, ou um identificador de teclas. As ações das teclas podem ser especificadas por uma string a enviar ao anfitrião ou um identificador de ações. Para obter uma explicação completa do formato, aceda a https://goo.gl/LWRndr.\n\nExemplos de associações de teclas:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
+		"message": "Um mapa da sequência de teclas para as ações das teclas. As sequências de teclas incluem zero ou mais teclas de modificação seguidas de um código de teclas. Os códigos de teclas podem ser números decimais ou hexadecimais, ou um identificador de teclas. As ações das teclas podem ser especificadas por uma string a enviar ao anfitrião ou um identificador de ações. Para obter uma explicação completa do formato, aceda a https://hterm.org/x/docs/keyboard-bindings.\n\nExemplos de associações de teclas:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "Se as vinculações comuns do teclado do SO devem ser respeitadas em vez de serem sempre capturadas para utilização do próprio hterm."
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "O tamanho do preenchimento em píxeis entre cada linha do ecrã do terminal."
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "Se for definida como verdadeira, deve converter as teclas multimédia nas respetivas teclas de função equivalentes. Se for definida como falsa, permita que o navegador processe as teclas."
 	},
 	"hterm_pref_meta_sends_escape": {
-		"message": "Envie um prefixo ESC ao premir uma tecla enquanto mantém premida a tecla Meta.\n\nPor exemplo, se estiver ativado, premir Meta+K envia ^[k como se tivesse digitado Escape, seguido de k. Se estiver desativado, apenas k é enviado."
+		"message": "Envie um prefixo ESC ao premir uma tecla enquanto mantém pressionada a tecla Meta.\n\nPor exemplo, se estiver ativado, premir Meta+K envia ^[k como se tivesse digitado Escape, seguido de k. Se estiver desativado, apenas k é enviado."
 	},
 	"hterm_pref_mouse_paste_button": {
-		"message": "Botão para colar do rato ou definição nula para a deteção automática.\n\nPara a deteção automática, vamos utilizar o botão do meio do rato para outras plataformas que não o X11 (incluindo o Chrome OS). No X11, vamos utilizar o botão direito do rato (uma vez que o gestor de janela nativo deverá utilizar o botão do meio do rato para colar).\n\n0 == botão esquerdo (principal).\n1 == botão do meio (auxiliar).\n2 == botão direito (secundário).\n\nEsta opção é independente da definição para colar ao clicar no botão direito.\n\nNota: esta opção processa corretamente os ratos para utilizadores canhotos e destros."
+		"message": "O botão do rato a usar para colar.\n\nPara a deteção automática, vamos usar o botão central do rato para outras plataformas que não o X11 (incluindo o ChromeOS). No X11, vamos usar o botão direito do rato (uma vez que o gestor de janela deverá usar o botão central do rato para colar).\n\n0 == botão esquerdo (principal).\n1 == botão central (auxiliar).\n2 == botão direito (secundário).\n\nEsta opção é independente da definição para colar ao clicar com o botão direito do rato.\n\nNota: os botões principal e secundário são processados para si com ratos para utilizadores canhotos e destros."
 	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "Colar ao clicar no botão do lado direito do rato.\n\nEsta opção é independente da definição \"mouse-paste-button\".\n\nNota: esta opção processa corretamente os ratos para utilizadores canhotos e destros."
+		"message": "Cole ao clicar no botão do lado direito do rato.\n\nEsta opção é independente da definição \"mouse-paste-button\".\n\nNota: os botões primário e secundário são processados para si com ratos para utilizadores canhotos e destros."
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "Se definido como verdadeiro, as teclas Página para cima/Página para baixo controlam a barra de deslocamento do terminal e o comando Shift+Página para cima/Shift+Página para baixo é enviado para o anfitrião remoto. Se definido como falso, as teclas Página para cima/Página para baixo são enviadas para o anfitrião remoto e o comando Shift+Página para cima/Shift+Página para baixo efetua o deslocamento."
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "Se devemos atribuir o comando Alt+1..9 ao navegador.\n\nEsta ação é útil ao executar hterm num separador do navegador, para não perder os atalhos de teclado \"mudar para o separador\" do Chrome. Quando não estiver a executar num separador, é melhor enviar estas teclas ao anfitrião para que possam ser utilizadas no Vim ou Emacs.\n\nSe definido como verdadeiro, o comando Alt+1..9 é processado pelo navegador. Se definido como falso, o comando é enviado ao anfitrião. Se definida como nulo, a deteção automática é efetuada com base no tipo de janela e na plataforma do navegador."
+		"message": "Se devemos atribuir o comando Alt+1..9 ao navegador.\n\nEsta ação é útil ao executar hterm num separador do navegador, para não perder os atalhos de teclado \"mudar para o separador/a app\" do Chrome. Quando não estiver a executar num separador, é melhor enviar estas teclas ao anfitrião para que possam ser utilizadas no Vim ou Emacs.\n\nSe definido como verdadeiro, o comando Alt+1..9 é processado pelo navegador. Se definido como falso, o comando é enviado ao anfitrião. Se definido como nulo, a deteção automática é efetuada com base no tipo de janela e na plataforma do navegador."
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "Se Ctrl+N é transmitido ao navegador.\n\nSe definido como verdadeiro, Ctrl+N é processado pelo navegador como o atalho de teclado \"nova janela\". Se definido como falso, Ctrl+N é enviado para o anfitrião."
@@ -533,8 +575,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "Se definido como verdadeiro, o texto arrastado e largado é colado no terminal.\nSe definido como falso, o texto largado é ignorado."
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "Defina a codificação esperada para os dados recebidos do anfitrião.\nSe as codificações não corresponderem, é provável que sejam observados erros visuais.\n\nOs valores válidos são \"utf-8\" e \"raw\"."
+	"hterm_pref_screen_border_color": {
+		"message": "A cor do limite em torno do ecrã do terminal.\n\nIsto controla a cor do limite em torno do ecrã do terminal para criar uma linha visível nas extremidades do ecrã."
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "O tamanho do limite em píxeis em torno do ecrã do terminal.\n\nIsto controla o tamanho do limite em torno do ecrã do terminal para criar uma linha visível nas extremidades do ecrã."
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "O tamanho do preenchimento em píxeis em torno do limite do ecrã do terminal.\n\nIsto controla o tamanho do limite em torno do ecrã do terminal para que o utilizador possa adicionar algum preenchimento visível às extremidades do ecrã."
@@ -561,7 +606,7 @@
 		"message": "A codificação do terminal predefinida (DOCS).\n\nA ISO-2022 ativa as traduções dos mapas de carateres (tais como mapas de gráficos).\nA UTF-8 desativa o suporte para as mesmas.\n\nA variante de bloqueio significa que não é possível alterar a codificação no tempo de execução através de sequências de escape do terminal.\n\nDeve utilizar a UTF-8, a menos que se depare com uma renderização danificada das aplicações antigas."
 	},
 	"hterm_pref_use_default_window_copy": {
-		"message": "Se pretende utilizar o comportamento de cópia do navegador/SO padrão.\n\nPermita ao navegador/SO processar o evento de cópia diretamente, o que pode melhorar a compatibilidade com alguns sistemas (onde a cópia não funciona), mas torna a seleção de texto menos robusta.\n\nPor exemplo, linhas compridas que tenham sido automaticamente agrupadas serão copiadas com as novas linhas nas mesmas."
+		"message": "Se quer utilizar o comportamento de cópia do navegador/SO padrão.\n\nPermita ao navegador/SO processar o evento de cópia diretamente, o que pode melhorar a compatibilidade com alguns sistemas (onde a cópia não funciona), mas torna a seleção de texto menos robusta.\n\nPor exemplo, linhas compridas que tenham sido automaticamente agrupadas serão copiadas com as novas linhas nas mesmas."
 	},
 	"hterm_pref_user_css": {
 		"message": "O URL da folha de estilos do utilizador a incluir no documento do terminal."
@@ -641,9 +686,6 @@
 	"loading_label": {
 		"message": "A carregar…"
 	},
-	"migrate_to_ext": {
-		"message": "Aviso: migre para a nova extensão do Secure Shell ($1).\nAs Apps do Chrome foram descontinuadas, pelo que esta versão irá deixar de receber atualizações.\nConsulte o guia de migração ($2) para mais detalhes."
-	},
 	"missing_param": {
 		"message": "Parâmetro em falta: $1."
 	},
@@ -660,7 +702,7 @@
 		"message": "Exportar um ficheiro para o terminal"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "Alterar diretório de trabalho"
+		"message": "Altere o diretório de trabalho remoto"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "Alterar o grupo de caminhos"
@@ -672,7 +714,7 @@
 		"message": "Alterar proprietário de caminhos"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "Limpar o ecrã do terminal atual."
+		"message": "Limpe o ecrã do terminal atual"
 	},
 	"nasftp_cmd_clip_help": {
 		"message": "Copiar um ficheiro para a área de transferência (predefinição: 10 MiB ao início)"
@@ -684,7 +726,7 @@
 		"message": "Ativar/desativar utilização de cor"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "Copiar origem para destino"
+		"message": "Copie um caminho remoto para um caminho remoto diferente"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "Eliminar ficheiros"
@@ -702,22 +744,52 @@
 		"message": "A transferir o ficheiro $1 como $2…"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "Transferir ficheiros"
+		"message": "Transfira um ficheiro"
 	},
 	"nasftp_cmd_help_help": {
 		"message": "Este ecrã de ajuda"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "Altere o diretório de trabalho local"
+	},
 	"nasftp_cmd_list_help": {
 		"message": "Lista de detalhes do diretório"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "Liste os detalhes do diretório local"
+	},
 	"nasftp_cmd_ln_help": {
 		"message": "Criar um link no caminho que aponta para o destino"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "Mostre o diretório de trabalho local atual"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "Diretório de trabalho local: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "Transfira vários ficheiros"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "Criar diretórios"
 	},
 	"nasftp_cmd_move_help": {
 		"message": "Mudar o nome de um ficheiro"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "Carregue vários ficheiros"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "Retome a transferência de vários ficheiros"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "Retome o carregamento de vários ficheiros"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "preferências"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "Defina ou anule a definição de uma preferência"
 	},
 	"nasftp_cmd_prompt_help": {
 		"message": "Definir string de pedido"
@@ -729,7 +801,7 @@
 		"message": "A carregar ficheiro $1 como $2 ($3)…"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "Mostrar diretório de trabalho atual"
+		"message": "Mostre o diretório de trabalho remoto atual"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "Diretório de trabalho remoto: $1"
@@ -739,6 +811,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "Canonicalizar caminhos"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "Retome a transferência de um ficheiro"
 	},
 	"nasftp_cmd_reput_help": {
 		"message": "Retomar o carregamento de ficheiros"
@@ -764,6 +839,12 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "Criar uma ligação simbólica no caminho que aponta para o destino"
 	},
+	"nasftp_cmd_touch": {
+		"message": "toque"
+	},
+	"nasftp_cmd_touch_help": {
+		"message": "Atualize as horas de acesso e modificação dos ficheiros"
+	},
 	"nasftp_cmd_truncate_help": {
 		"message": "Truncar os caminhos em 0 bytes"
 	},
@@ -774,7 +855,7 @@
 		"message": "Mostrar versão do protocolo atual"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "Informações da versão do protocolo SFTP:\n  local: $1\n  servidor: $1"
+		"message": "Informações da versão do protocolo SFTP:\n  local: $1\n  servidor: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: fim do ficheiro."
@@ -795,7 +876,7 @@
 		"message": "ERRO: $1."
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: a extensão \"$2\" não está disponível."
+		"message": "$1: extensão \"$2\" obrigatória indisponível com este servidor"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2: não é um ficheiro normal."
@@ -812,6 +893,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: demasiados argumentos."
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: argumento desconhecido \"$2\""
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: comando desconhecido."
 	},
@@ -823,6 +907,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "$1 bytes transferidos em $2 segundos ($3/s)"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "Se a transferência não estiver a funcionar, experimente executar o seguinte comando: $1"
 	},
 	"nassh_options_error": {
 		"message": "Opção desconhecida: $1."
@@ -843,7 +930,7 @@
 		"message": "[Sugestão] Utilize a opção \"Abrir como janela\" ou \"Ecrã inteiro\" para evitar que o comando Ctrl+W feche o terminal.\n[Sugestão] Aceda a $1 para obter mais informações."
 	},
 	"plugin_loading": {
-		"message": "A carregar o plug-in NaCl…"
+		"message": "A carregar o programa $1…"
 	},
 	"plugin_loading_complete": {
 		"message": " concluído."
@@ -865,6 +952,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "Controladores de URI"
+	},
+	"preferences_key_is_local": {
+		"message": "Preferência local"
+	},
+	"preferences_key_is_synced": {
+		"message": "Preferência sincronizada"
 	},
 	"preferences_reset": {
 		"message": "Todas as preferências repostas!"
@@ -891,10 +984,16 @@
 		"message": "Tamanho de leitura (KiB)"
 	},
 	"reconnect_message": {
-		"message": "Pretende voltar a ligar (R), escolher outra ligação (C) ou sair (X)?"
+		"message": "Quer voltar a ligar (R) (predefinição), escolher outra ligação (C) ou sair (X)?"
+	},
+	"relay_auth_error": {
+		"message": "Erro ao autenticar com o servidor de transmissão: $1"
 	},
 	"relay_retry": {
 		"message": "A tentar novamente…"
+	},
+	"remove_label": {
+		"message": "Remover"
 	},
 	"request_pin_prompt": {
 		"message": "Introduza o PIN para desbloquear a chave $1 no \"$2 ($3)\" ($4 tentativas restantes):"
@@ -904,6 +1003,9 @@
 	},
 	"save_label": {
 		"message": "Guardar"
+	},
+	"select_label": {
+		"message": "Selecionar"
 	},
 	"send_feedback_label": {
 		"message": "Enviar feedback"
@@ -917,14 +1019,92 @@
 	"ssh_argstr_label": {
 		"message": "Argumentos SSH"
 	},
+	"ssh_cert_check_error": {
+		"message": " Falhou: $1."
+	},
+	"ssh_cert_check_refresh": {
+		"message": "A atualizar o certificado de SSH…"
+	},
+	"ssh_cert_check_result": {
+		"message": " Cerca de $1 horas até expirar"
+	},
+	"ssh_cert_check_start": {
+		"message": "A verificar a validade do certificado de SSH…"
+	},
 	"stream_open_error": {
 		"message": "Falha ao abrir stream $1: $2."
 	},
 	"terminal_clear_menu_label": {
 		"message": "Apagar terminal"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "Esta VM (máquina virtual) foi desativada pelo seu administrador"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "Prima a tecla Eliminar para eliminar o item."
+	},
 	"terminal_font_unavailable": {
 		"message": "\"$1\" não está disponível"
+	},
+	"terminal_home_add_ssh": {
+		"message": "Adicionar SSH"
+	},
+	"terminal_home_default_identity": {
+		"message": "[Predefinição]"
+	},
+	"terminal_home_developer_settings": {
+		"message": "Definições do programador"
+	},
+	"terminal_home_edit_linux": {
+		"message": "Editar Linux"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "Editar SSH"
+	},
+	"terminal_home_import_identity": {
+		"message": "Importar"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "Visite as Opções de programador para gerir o Linux"
+	},
+	"terminal_home_manage": {
+		"message": "Gerir"
+	},
+	"terminal_home_mount": {
+		"message": "Montar no Files"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "Mantenha este separador aberto. Ao fechar este separador, remove a ligação de montagem da app Files."
+	},
+	"terminal_home_new_linux": {
+		"message": "Novo Linux"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "Nova ligação SSH"
+	},
+	"terminal_home_set_up": {
+		"message": "Configurar"
+	},
+	"terminal_home_ssh_command": {
+		"message": "Comando"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "Nome da ligação"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "O SSH foi desativado pelo seu administrador"
+	},
+	"terminal_home_ssh_empty": {
+		"message": "As ligações a dispositivos remotos aparecem aqui"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "Especifique o destino com \"nomedeutilizador@nomedoanfitriao\""
+	},
+	"terminal_home_terminal_settings": {
+		"message": "Definições do terminal"
+	},
+	"terminal_input_label": {
+		"message": "Entrada do terminal"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "Cores ANSI"
@@ -944,6 +1124,12 @@
 	"terminal_name_pref_image": {
 		"message": "Imagem"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "Altura da linha"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "Limite de deslocamento para trás"
+	},
 	"terminal_name_pref_shape": {
 		"message": "Forma"
 	},
@@ -959,11 +1145,17 @@
 	"terminal_pref_bell": {
 		"message": "Campainha do terminal audível."
 	},
+	"terminal_pref_line_height": {
+		"message": "A altura de cada linha do ecrã do terminal."
+	},
 	"terminal_preview_label": {
 		"message": "Pré-visualização"
 	},
 	"terminal_profile_label": {
-		"message": "Perfil atual"
+		"message": "Perfil"
+	},
+	"terminal_profile_name_label": {
+		"message": "Nome do perfil"
 	},
 	"terminal_reset_menu_label": {
 		"message": "Repor terminal"
@@ -971,8 +1163,11 @@
 	"terminal_settings_about_label": {
 		"message": "Acerca de"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "A imagem é demasiado grande."
+	},
 	"terminal_settings_background_image_help": {
-		"message": "URL da imagem de fundo. Deve começar com \"http://\" ou \"https://\". Deixe-o vazio quando não há imagem.\n\nPor exemplo:\n  https://goo.gl/anedTK"
+		"message": "Selecione um ficheiro de imagem de fundo no computador."
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "Automático"
@@ -989,8 +1184,17 @@
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "Sublinhado"
 	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "Crie um novo perfil"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "Qualquer ligação com este perfil será alterada para o perfil default"
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "Remover $1?"
+	},
 	"terminal_settings_reset_dialog_message": {
-		"message": "Tem a certeza de que pretende repor o tema para os valores predefinidos?"
+		"message": "Tem a certeza de que quer repor o tema para os valores predefinidos?"
 	},
 	"terminal_settings_reset_dialog_title": {
 		"message": "Reponha o tema"
@@ -1003,6 +1207,12 @@
 	},
 	"terminal_theme_dark_label": {
 		"message": "Escuro"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "Anoitecer"
+	},
+	"terminal_theme_forest_label": {
+		"message": "Floresta"
 	},
 	"terminal_theme_haze_label": {
 		"message": "Neblina"
@@ -1094,6 +1304,15 @@
 	"terminal_title_theme": {
 		"message": "Tema"
 	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "O controlador tmux encontrou um erro:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "Modo de integração do tmux ativado. Prima Ctrl-C para desanexar o tmux ou introduza comandos do tmux"
+	},
+	"terminal_too_much_output_message": {
+		"message": "Demasiados resultados para anunciar. Navegue manualmente para as linhas para ler."
+	},
 	"terminal_try_again_with_internet": {
 		"message": "Estabeleça ligação à Internet e tente novamente."
 	},
@@ -1104,40 +1323,40 @@
 		"message": "Quando estiver em execução numa janela, premir Ctrl+Shift+N pode abrir outra sessão."
 	},
 	"tip_11": {
-		"message": "Pode voltar a vincular teclas/atalhos: https://goo.gl/LWRndr"
+		"message": "Pode voltar a vincular teclas/atalhos: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "Utilize Yubikeys e outros cartões inteligentes para autenticação SSH: https://goo.gl/Hu2o3v"
+		"message": "Use Yubikeys e outros cartões inteligentes para autenticação SSH: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "Apresente imagens inline: https://goo.gl/MnSysj"
+		"message": "Apresente imagens inline: https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "Premir sem soltar Ctrl (Cmd no macOS) enquanto clica com o botão direito do rato apresenta um menu de contexto."
 	},
 	"tip_2": {
-		"message": "Apresente notificações no navegador através de hterm-notify: https://goo.gl/ZNxGdF"
+		"message": "Apresente notificações no navegador através de hterm-notify: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "Estabeleça ligação a partir da caixa geral ao introduzir \"ssh <nome do perfil>\": https://goo.gl/V7o8ki"
+		"message": "Ligue a partir da caixa geral ao introduzir \"ssh<Tab><profile name>\": https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
-		"message": "O Chrome OS pode montar sistemas de ficheiros através de SFTP e procurar através da app Files. Utilize \"Montar SFTP\" em vez de \"Ligar\"."
+		"message": "O ChromeOS pode montar sistemas de ficheiros através de SFTP e procurar através da app Files. Use \"Montar SFTP\" em vez de \"Ligar\"."
 	},
 	"tip_5": {
-		"message": "Estabeleça ligação através de links ssh:// em páginas Web ou guarde um marcador: https://goo.gl/zS8EZD"
+		"message": "Ligue através de links ssh:// em páginas Web ou guarde um marcador: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "Dê cor à saída/pedido com 16 cores básicas, 256 cores e cores completas de 24 bits: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "Copie para a área de transferência a partir de Emacs/Vim/etc. com OSC-52: https://goo.gl/XSnyLo"
+		"message": "Copie para a área de transferência a partir de emacs/vim/etc… com OSC-52: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "Converse no chat com outros utilizadores de hterm/Secure Shell através de chromium-hterm@chromium.org: https://goo.gl/RYHiK"
+		"message": "Converse com outros utilizadores de hterm/Secure Shell através de chromium-hterm@chromium.org: https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "Encontrou um erro? Pretende solicitar uma nova funcionalidade? Informe-nos: https://goo.gl/vb94JY"
+		"message": "Encontrou um erro?  Quer pedir uma nova funcionalidade?  Informe-nos: https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "Ocorreu um erro inesperado. Verifique a Consola de JavaScript para obter mais detalhes."

@@ -35,6 +35,9 @@
 	"command_startup_failed": {
 		"message": "Gagal meluncurkan $1: $2"
 	},
+	"confirm_button_label": {
+		"message": "Konfirmasi"
+	},
 	"connect_button_label": {
 		"message": "Hubungkan"
 	},
@@ -47,12 +50,6 @@
 	"connection_dialog_name": {
 		"message": "Dialog Koneksi"
 	},
-	"console_crosh_options_notice": {
-		"message": "Tahukah Anda ada halaman opsi khusus?\nTidak perlu lagi mengubah 'term_' secara langsung.\nTekan $1 untuk membukanya, atau klik:\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "Tahukah Anda ada halaman khusus untuk opsi?\nTidak perlu lagi mengubah 'term_' secara langsung.\n$1"
-	},
 	"del_keycap": {
 		"message": "[DEL]"
 	},
@@ -60,7 +57,7 @@
 		"message": "Hapus"
 	},
 	"disconnect_message": {
-		"message": "Plugin NaCl dihentikan dengan kode status $1."
+		"message": "Program ditutup dengan kode status $1."
 	},
 	"enter_keycap": {
 		"message": "[ENTER]"
@@ -125,11 +122,29 @@
 	"hterm_button_block": {
 		"message": "Blokir"
 	},
+	"hterm_button_close": {
+		"message": "Tutup"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "Tutup kotak temukan"
+	},
+	"hterm_button_find": {
+		"message": "Temukan"
+	},
+	"hterm_button_next": {
+		"message": "Berikutnya"
+	},
 	"hterm_button_page_down": {
 		"message": "Halaman ke bawah"
 	},
 	"hterm_button_page_up": {
 		"message": "Halaman ke atas"
+	},
+	"hterm_button_previous": {
+		"message": "Sebelumnya"
+	},
+	"hterm_find_result_count": {
+		"message": "$1 kecocokan"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "Gagal memuat $1"
@@ -242,6 +257,12 @@
 	"hterm_name_pref_environment": {
 		"message": "Variabel lingkungan"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "Warna sorotan hasil pencarian"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "Warna sorotan hasil pencarian yang dipilih"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "Jenis font teks"
 	},
@@ -266,6 +287,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "Gunakan binding/pintasan Keyboard OS default"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "Ukuran padding tinggi baris"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "Tombol media adalah Fkeys"
 	},
@@ -282,7 +306,7 @@
 		"message": "Perilaku scroll dengan tombol Page Up/Down"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Perilaku beralih tab dengan Alt+1-9"
+		"message": "Perilaku beralih tab/aplikasi dengan Alt+1-9"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Perilaku jendela baru dengan Ctrl+N"
@@ -308,8 +332,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "Izinkan tarik & lepas untuk menempel"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "Terima encoding"
+	"hterm_name_pref_screen_border_color": {
+		"message": "Warna batas layar"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "Ukuran batas layar"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "Ukuran padding layar"
@@ -353,6 +380,9 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "Penghentian pemilihan otomatis (ke kanan)"
 	},
+	"hterm_notify_copy": {
+		"message": "Disalin"
+	},
 	"hterm_options_button_label": {
 		"message": "Opsi"
 	},
@@ -366,7 +396,7 @@
 		"message": "Menentukan apakah akan mengizinkan host jarak jauh untuk menampilkan gambar di terminal.\n\nSecara default, kami meminta hingga pilihan dibuat."
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "Jika ditetapkan, pemetaan ulang Chrome OS Alt+Backspace->Delete akan diurungkan, sehingga Alt+Backspace memang Alt+Backspace."
+		"message": "Jika disetel, pemetaan ulang ChromeOS Alt+Backspace->Delete akan diurungkan, sehingga Alt+Backspace memang Alt+Backspace."
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "Memilih heuristik deteksi AltGr.\n\n'null': Mendeteksi otomatis berdasarkan navigator.language:\n      'en-us' => 'none', lainnya => 'right-alt'\n'none': Menonaktifkan semua emulasi AltGr.\n'ctrl-alt': Mengasumsikan Ctrl+Alt berarti AltGr.\n'left-alt': Mengasumsikan Alt kiri berarti AltGr.\n'right-alt': Mengasumsikan Alt kanan berarti AltGr."
@@ -384,7 +414,7 @@
 		"message": "Warna latar belakang untuk teks tanpa atribut warna lainnya."
 	},
 	"hterm_pref_background_image": {
-		"message": "Nilai CSS gambar latar. Biarkan kosong jika tidak ada gambar.\n\nMisalnya:\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "Nilai CSS gambar latar. Biarkan kosong jika tidak ada gambar.\n\nMisalnya:\n  url(https://hterm.org/x/example/bg-img)\n  linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "Nilai CSS posisi gambar latar.\n\nMisalnya:\n  10% 10%\n  tengah"
@@ -467,6 +497,12 @@
 	"hterm_pref_environment": {
 		"message": "Serangkaian awal variabel lingkungan, sebagai objek."
 	},
+	"hterm_pref_find_result_color": {
+		"message": "Warna latar belakang untuk menandai hasil pencarian."
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "Warna latar belakang untuk menandai hasil pencarian yang dipilih."
+	},
 	"hterm_pref_font_family": {
 		"message": "Jenis font default untuk teks terminal."
 	},
@@ -486,10 +522,13 @@
 		"message": "Jika benar, Home/End akan mengontrol scroll bar terminal dan Shift+Home/Shift+End akan dikirim ke host jarak jauh. Jika salah, Home/End akan dikirim ke host jarak jauh dan Shift+Home/Shift+End akan men-scroll."
 	},
 	"hterm_pref_keybindings": {
-		"message": "Peta berisi urutan tombol untuk tindakan tombol. Urutan tombol mencakup nol atau kunci pengubah lainnya yang diikuti oleh kode tombol. Kode tombol dapat berupa angka desimal atau heksadesimal, atau ID tombol. Tindakan tombol dapat ditentukan sebagai string untuk dikirim ke host, atau ID tindakan. Untuk penjelasan selengkapnya mengenai format, lihat https://goo.gl/LWRndr.\n\nContoh binding tombol:\n{\n  \"Ctrl+Alt-K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'HELLO\\n'\"\n}"
+		"message": "Peta berisi urutan tombol untuk tindakan tombol. Urutan tombol mencakup nol atau tombol pengubah lainnya yang diikuti oleh kode tombol. Kode tombol dapat berupa angka desimal atau heksadesimal, atau ID tombol. Tindakan tombol dapat ditentukan sebagai string untuk dikirim ke host, atau ID tindakan. Untuk penjelasan selengkapnya mengenai format, lihat https://hterm.org/x/docs/keyboard-bindings.\n\nContoh pintasan tombol keyboard:\n{\n  \"Ctrl+Alt-K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Halo Dunia\\n'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "Menentukan apakah binding keyboard OS umum harus dipatuhi, bukan selalu mengambil gambar untuk penggunaan hterm sendiri."
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "Ukuran padding dalam piksel antar-tiap baris layar terminal."
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "Jika benar, akan mengonversi tombol media ke yang setara Fkey. Jika salah, akan mengizinkan browser menangani tombol."
@@ -498,16 +537,16 @@
 		"message": "Mengirim prefiks ESC saat menekan tombol sambil menahan tombol Meta.\n\nMisalnya, jika diaktifkan, tindakan menekan Meta+K akan mengirim ^[k seolah-olah Anda mengetik Escape lalu k. Jika dinonaktifkan, hanya k yang akan dikirim."
 	},
 	"hterm_pref_mouse_paste_button": {
-		"message": "Tombol tempel mouse, atau null untuk deteksi otomatis.\n\nUntuk deteksi otomatis, kami akan menggunakan tombol mouse tengah untuk platform non-X11 (termasuk Chrome OS). Di X11, kami akan menggunakan tombol mouse kanan (karena pengelola jendela asli akan melakukan aktivitas tempel melalui tombol mouse tengah).\n\n0 == tombol (utama) kiri.\n1 == tombol (auxiliary) tengah.\n2 == tombol (sekunder) kanan.\n\nOpsi ini terpisah dengan setelan tempel menggunakan klik kanan.\n\nCatatan: Opsi ini akan menangani mouse tangan kiri & kanan dengan tepat."
+		"message": "Tombol mouse untuk menempelkan.\n\nUntuk deteksi otomatis, kami akan menggunakan tombol tengah mouse untuk platform non-X11 (termasuk ChromeOS). Di X11, kami akan menggunakan tombol kanan mouse (karena pengelola jendela akan menangani penempelan melalui tombol tengah mouse).\n\n0 == tombol kiri (utama).\n1 == tombol tengah (tambahan).\n2 == tombol kanan (sekunder).\n\nOpsi ini tidak bergantung pada setelan tempel dengan klik kanan.\n\nCatatan: Tombol utama & sekunder dapat disesuaikan tergantung mouse untuk tangan kanan atau kiri."
 	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "Melakukan aktivitas tempel dengan mengklik kanan tombol mouse.\n\nOpsi ini berbeda dari setelan \"tombol-tempel-mouse\".\n\nCatatan: Opsi ini akan menangani mouse tangan kiri dan kanan dengan tepat."
+		"message": "Tempel dengan klik kanan tombol mouse.\n\nOpsi ini tidak bergantung pada setelan \"mouse-paste-button\".\n\nCatatan: Tombol utama & sekunder akan ditangani dengan sesuai tergantung mouse untuk tangan kanan atau kiri."
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "Jika benar, Page Up/Page Down akan mengontrol scroll bar terminal dan Shift+Page Up/Shift+Page Down akan dikirim ke host jarak jauh. Jika salah, Page Up/Page Down akan dikirim ke host jarak jauh dan Shift+Page Up/Shift+Page Down akan men-scroll."
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "Menentukan apakah Alt+1-9 diteruskan ke browser.\n\nIni berguna saat menjalankan hterm di tab browser, agar Anda tidak kehilangan pintasan keyboard \"beralih ke tab\" di Chrome. Saat tidak berjalan di tab, sebaiknya kirimkan tombol ini ke host agar dapat digunakan di vim atau emacs.\n\nJika benar, Alt+1-9 akan ditangani oleh browser. Jika salah, Alt+1-9 akan dikirimkan ke host. Jika null, deteksi otomatis berdasarkan platform browser dan jenis jendela."
+		"message": "Menentukan apakah Alt+1-9 diteruskan ke browser.\n\nIni berguna saat menjalankan hterm di tab browser, agar Anda tidak kehilangan pintasan keyboard \"beralih ke tab/aplikasi\" di Chrome. Saat tidak berjalan di tab, sebaiknya kirimkan tombol ini ke host agar dapat digunakan di vim atau emacs.\n\nJika benar (true), Alt+1-9 akan ditangani oleh browser. Jika salah (false), Alt+1-9 akan dikirimkan ke host. Jika null, deteksi otomatis akan didasarkan pada platform browser dan jenis jendela."
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "Menentukan apakah Ctrl+N diteruskan ke browser.\n\nJika benar, Ctrl+N akan ditangani oleh browser sebagai pintasan keyboard \"jendela baru\". Jika salah, Ctrl+N akan dikirimkan ke host."
@@ -533,8 +572,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "Jika benar, teks yang ditarik lalu dilepas akan ditempel ke terminal.\nJika salah, teks yang dilepas akan diabaikan."
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "Menyetel encoding yang diharapkan untuk data yang diterima dari host.\nJika encoding tidak cocok, bug visual kemungkinan akan ditemukan.\n\nNilai yang valid adalah 'utf-8' dan 'raw'."
+	"hterm_pref_screen_border_color": {
+		"message": "Warna batas di sekeliling layar terminal.\n\nIni mengontrol warna batas di sekeliling layar terminal untuk membentuk garis yang mudah dilihat di tepi layar."
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "Ukuran batas dalam piksel di sekeliling layar terminal.\n\nIni mengontrol ukuran batas di sekeliling layar terminal untuk membentuk garis yang mudah dilihat di tepi layar."
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "Ukuran padding dalam piksel di sekeliling batas layar terminal.\n\nIni mengontrol ukuran batas di sekeliling layar terminal sehingga pengguna dapat menambahkan beberapa padding yang mudah dilihat ke tepi layar."
@@ -570,13 +612,13 @@
 		"message": "Teks CSS khusus untuk mengatur gaya terminal."
 	},
 	"hterm_pref_word_break_match_left": {
-		"message": "Ekspresi reguler untuk menghentikan pencocokan ke sebelah kiri (awal) pilihan.\n\nBiasanya, ini merupakan kelas karakter untuk menolak karakter tertentu.\nKami mengizinkan \"~\" dan \".\" secara default karena jalur biasanya dimulai dengan ini."
+		"message": "Regular expression untuk menghentikan pencocokan ke sebelah kiri (awal) pilihan.\n\nBiasanya, ini merupakan kelas karakter untuk menolak karakter tertentu.\nKami mengizinkan \"~\" dan \".\" secara default karena jalur biasanya dimulai dengan ini."
 	},
 	"hterm_pref_word_break_match_middle": {
-		"message": "Ekspresi reguler untuk mencocokkan semua karakter di tengah.\n\nBiasanya, ini merupakan kelas karakter untuk menolak karakter tertentu.\n\nDigunakan untuk meluaskan pilihan yang mengelilingi titik awal."
+		"message": "Regular expression untuk mencocokkan semua karakter di tengah.\n\nBiasanya, ini merupakan kelas karakter untuk menolak karakter tertentu.\n\nDigunakan untuk meluaskan pilihan yang mengelilingi titik awal."
 	},
 	"hterm_pref_word_break_match_right": {
-		"message": "Ekspresi reguler untuk menghentikan pencocokan ke sebelah kanan (akhir) pilihan.\n\nBiasanya, ini merupakan karakter kelas untuk menolak karakter tertentu."
+		"message": "Regular expression untuk menghentikan pencocokan ke sebelah kanan (akhir) pilihan.\n\nBiasanya, ini merupakan karakter kelas untuk menolak karakter tertentu."
 	},
 	"hterm_space_character": {
 		"message": "Spasi"
@@ -641,9 +683,6 @@
 	"loading_label": {
 		"message": "Memuat …"
 	},
-	"migrate_to_ext": {
-		"message": "Pemberitahuan: Harap migrasi ke ekstensi Secure Shell baru ($1).\nAplikasi Chrome tidak digunakan lagi, sehingga versi ini akan berhenti menerima update.\nLihat panduan migrasi ($2) untuk mengetahui detail selengkapnya."
-	},
 	"missing_param": {
 		"message": "Parameter yang tidak ada: $1"
 	},
@@ -660,7 +699,7 @@
 		"message": "Membuang file ke terminal"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "Mengubah direktori kerja"
+		"message": "Ubah direktori kerja jarak jauh"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "Mengubah grup jalur"
@@ -675,7 +714,7 @@
 		"message": "hapus"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "Menghapus layar terminal saat ini."
+		"message": "Hapus layar terminal saat ini"
 	},
 	"nasftp_cmd_clip": {
 		"message": "klip"
@@ -696,7 +735,7 @@
 		"message": "salin"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "Menyalin sumber ke tujuan"
+		"message": "Salin jalur jarak jauh ke jalur jarak jauh lain"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "Menghapus file"
@@ -711,7 +750,7 @@
 		"message": "keluar"
 	},
 	"nasftp_cmd_exit_help": {
-		"message": "Memutuskan koneksi"
+		"message": "Berhenti hubungkan"
 	},
 	"nasftp_cmd_get": {
 		"message": "download"
@@ -720,7 +759,7 @@
 		"message": "Mendownload file: $1 sebagai $2"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "Mendownload file"
+		"message": "Download satu file"
 	},
 	"nasftp_cmd_help": {
 		"message": "bantuan"
@@ -728,14 +767,29 @@
 	"nasftp_cmd_help_help": {
 		"message": "Layar bantuan ini"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "Ubah direktori kerja lokal"
+	},
 	"nasftp_cmd_list": {
 		"message": "daftar"
 	},
 	"nasftp_cmd_list_help": {
 		"message": "Daftar detail direktori"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "Tampilkan detail direktori lokal"
+	},
 	"nasftp_cmd_ln_help": {
 		"message": "Membuat link di jalur yang mengarah ke target"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "Tampilkan direktori kerja lokal saat ini"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "Direktori kerja lokal: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "Download beberapa file"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "Membuat direktori"
@@ -745,6 +799,21 @@
 	},
 	"nasftp_cmd_move_help": {
 		"message": "Mengganti nama file"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "Upload beberapa file"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "Lanjutkan mendownload beberapa file"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "Lanjutkan mengupload beberapa file"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "preferensi"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "Menyetel atau membatalkan setelan preferensi"
 	},
 	"nasftp_cmd_prompt": {
 		"message": "perintah"
@@ -762,7 +831,7 @@
 		"message": "Mengupload file: $1 sebagai $2 ($3)"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "Menampilkan direktori kerja saat ini"
+		"message": "Tampilkan direktori kerja jarak jauh saat ini"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "Direktori kerja jarak jauh: $1"
@@ -775,6 +844,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "Melakukan kanonikalisasi jalur"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "Lanjutkan mendownload satu file"
 	},
 	"nasftp_cmd_rename": {
 		"message": "ganti"
@@ -809,6 +881,12 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "Membuat symlink di jalur yang mengarah ke target"
 	},
+	"nasftp_cmd_touch": {
+		"message": "sentuhan"
+	},
+	"nasftp_cmd_touch_help": {
+		"message": "Memperbarui waktu akses dan perubahan file"
+	},
 	"nasftp_cmd_truncate": {
 		"message": "potong"
 	},
@@ -825,7 +903,7 @@
 		"message": "Menampilkan versi protokol saat ini"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "Info versi protokol SFTP:\n  lokal: $1\n  server: $1"
+		"message": "Info versi protokol SFTP:\n  lokal: $1\n  server: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: akhir file"
@@ -843,7 +921,7 @@
 		"message": "$1: $2: nomor tidak valid: $3"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: ekstensi '$2' tidak tersedia"
+		"message": "$1: ekstensi '$2' yang diperlukan tidak tersedia dengan server ini"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2: bukan file reguler"
@@ -857,6 +935,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: terlalu banyak argumen"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: argumen '$2' tidak diketahui"
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: perintah tidak diketahui"
 	},
@@ -868,6 +949,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "$1 byte ditransfer dalam $2 detik ($3/detik)"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "Jika proses download tidak berhasil, coba jalankan: $1"
 	},
 	"nassh_options_error": {
 		"message": "Opsi tidak dikenal: $1"
@@ -888,7 +972,7 @@
 		"message": "[Tips Pro] Gunakan 'Buka sebagai Jendela' atau 'Layar penuh' agar Ctrl+W tidak menutup terminal.\n[Tips Pro] Lihat $1 untuk informasi selengkapnya."
 	},
 	"plugin_loading": {
-		"message": "Memuat plugin NaCl ..."
+		"message": "Memuat program $1 ..."
 	},
 	"plugin_loading_complete": {
 		"message": " selesai."
@@ -910,6 +994,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "Pengendali URI"
+	},
+	"preferences_key_is_local": {
+		"message": "Preferensi lokal"
+	},
+	"preferences_key_is_synced": {
+		"message": "Preferensi yang disinkronkan"
 	},
 	"preferences_reset": {
 		"message": "Semua preferensi direset."
@@ -936,10 +1026,16 @@
 		"message": "Ukuran Baca (KiB)"
 	},
 	"reconnect_message": {
-		"message": "Hubungkan ulang (R), Pilih koneksi lainnya (C), atau Keluar (X)?"
+		"message": "Hubungkan kembali (R) (default), Pilih koneksi lainnya (C), atau Keluar (X)?"
+	},
+	"relay_auth_error": {
+		"message": "Terjadi error saat mengautentikasi dengan server relai: $1"
 	},
 	"relay_retry": {
 		"message": "Mencoba ulang ..."
+	},
+	"remove_label": {
+		"message": "Hapus"
 	},
 	"request_pin_prompt": {
 		"message": "Masukkan PIN untuk membuka kunci tombol $1 pada $2 ($3)' (Tersisa $4 kali percobaan):"
@@ -949,6 +1045,9 @@
 	},
 	"save_label": {
 		"message": "Simpan"
+	},
+	"select_label": {
+		"message": "Pilih"
 	},
 	"send_feedback_label": {
 		"message": "Kirim Masukan"
@@ -962,14 +1061,83 @@
 	"ssh_argstr_label": {
 		"message": "Argumen SSH"
 	},
+	"ssh_cert_check_error": {
+		"message": " gagal: $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "Memperbarui sertifikat SSH ..."
+	},
+	"ssh_cert_check_result": {
+		"message": " ~$1 jam sampai habis masa berlaku"
+	},
+	"ssh_cert_check_start": {
+		"message": "Memeriksa validitas sertifikat SSH ..."
+	},
 	"stream_open_error": {
 		"message": "Gagal membuka streaming $1: $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "Penghapusan Terminal"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "VM ini telah dinonaktifkan oleh administrator Anda"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "Tekan tombol Delete untuk menghapus item."
+	},
 	"terminal_font_unavailable": {
 		"message": "\"$1\" tidak tersedia"
+	},
+	"terminal_home_add_ssh": {
+		"message": "Tambahkan SSH"
+	},
+	"terminal_home_developer_settings": {
+		"message": "Setelan Developer"
+	},
+	"terminal_home_import_identity": {
+		"message": "Impor"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "Buka Opsi Developer untuk mengelola Linux"
+	},
+	"terminal_home_manage": {
+		"message": "Kelola"
+	},
+	"terminal_home_mount": {
+		"message": "Pasang ke File"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "Biarkan tab ini tetap terbuka. Menutup tab ini akan menghapus folder komputer jarak jauh dari File."
+	},
+	"terminal_home_new_linux": {
+		"message": "Linux Baru"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "Koneksi SSH baru"
+	},
+	"terminal_home_set_up": {
+		"message": "Siapkan"
+	},
+	"terminal_home_ssh_command": {
+		"message": "Perintah"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "Nama koneksi"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "SSH dinonaktifkan oleh administrator Anda"
+	},
+	"terminal_home_ssh_empty": {
+		"message": "Koneksi ke perangkat jarak jauh akan muncul di sini"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "Tentukan tujuan dengan \"namapengguna@namahost\""
+	},
+	"terminal_home_terminal_settings": {
+		"message": "Setelan Terminal"
+	},
+	"terminal_input_label": {
+		"message": "Input terminal"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "Warna ANSI"
@@ -986,6 +1154,12 @@
 	"terminal_name_pref_image": {
 		"message": "Gambar"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "Tinggi baris"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "Batas scrollback"
+	},
 	"terminal_name_pref_shape": {
 		"message": "Bentuk"
 	},
@@ -1001,11 +1175,17 @@
 	"terminal_pref_bell": {
 		"message": "Bel terminal dapat didengar."
 	},
+	"terminal_pref_line_height": {
+		"message": "Tinggi baris untuk setiap baris layar terminal."
+	},
 	"terminal_preview_label": {
 		"message": "Pratinjau"
 	},
 	"terminal_profile_label": {
-		"message": "Profil saat ini"
+		"message": "Profil"
+	},
+	"terminal_profile_name_label": {
+		"message": "Nama profil"
 	},
 	"terminal_reset_menu_label": {
 		"message": "Reset Terminal"
@@ -1013,8 +1193,11 @@
 	"terminal_settings_about_label": {
 		"message": "Tentang"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "Gambar terlalu besar"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "URL gambar latar. Harus diawali dengan 'http://' atau 'https://'. Biarkan kosong jika tidak ada gambar.\n\nMisalnya:\n  https://goo.gl/anedTK"
+		"message": "Pilih file gambar latar dari komputer."
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "Otomatis"
@@ -1028,6 +1211,15 @@
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "Garis bawah"
 	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "Buat profil baru"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "Semua koneksi yang menggunakan profil ini akan diubah menjadi profil default"
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "Hapus $1?"
+	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "Yakin ingin mereset tema ke default?"
 	},
@@ -1039,6 +1231,12 @@
 	},
 	"terminal_theme_dark_label": {
 		"message": "Gelap"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "Senja"
+	},
+	"terminal_theme_forest_label": {
+		"message": "Hutan"
 	},
 	"terminal_theme_light_label": {
 		"message": "Terang"
@@ -1118,6 +1316,15 @@
 	"terminal_title_theme": {
 		"message": "Tema"
 	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "Pengontrol tmux mengalami error:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "Mode integrasi tmux diaktifkan. Tekan Ctrl-C untuk melepaskan tmux, atau masukkan perintah tmux"
+	},
+	"terminal_too_much_output_message": {
+		"message": "Terlalu banyak output untuk diumumkan. Buka baris secara manual untuk membaca."
+	},
 	"terminal_try_again_with_internet": {
 		"message": "Hubungkan ke Internet, lalu coba lagi."
 	},
@@ -1128,40 +1335,40 @@
 		"message": "Saat berjalan di jendela, menekan tombol Ctrl+Shift+N dapat membuka sesi lainnya."
 	},
 	"tip_11": {
-		"message": "Anda dapat mengubah binding kunci/pintasan: https://goo.gl/LWRndr"
+		"message": "Anda dapat mengubah perilaku tombol/pintasan: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "Gunakan Yubikeys dan kartu smart lain untuk autentikasi ssh: https://goo.gl/Hu2o3v"
+		"message": "Gunakan Yubikeys dan kartu smart lainnya untuk autentikasi ssh: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "Tampilkan gambar inline: https://goo.gl/MnSysj"
+		"message": "Tampilkan gambar inline: https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "Menekan tombol Ctrl (Cmd di macOS) sambil mengklik kanan akan membuka menu konteks."
 	},
 	"tip_2": {
-		"message": "Tampilkan notifikasi di browser menggunakan hterm-notify: https://goo.gl/ZNxGdF"
+		"message": "Tampilkan notifikasi di browser menggunakan hterm-notify: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "Hubungkan dari omnibox dengan mengetik 'ssh <profile name>': https://goo.gl/V7o8ki"
+		"message": "Hubungkan dari omnibox dengan mengetik 'ssh<Tab><profile name>': https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
-		"message": "Chrome OS dapat memasang sistem file melalui SFTP dan mencari melalui aplikasi File. Gunakan 'Pasang SFTP', bukan 'Hubungkan'."
+		"message": "ChromeOS dapat memasang sistem file melalui SFTP dan mencari file melalui aplikasi File. Gunakan 'Pasang SFTP', bukan 'Hubungkan'."
 	},
 	"tip_5": {
-		"message": "Hubungkan menggunakan link ssh:// di halaman web, atau simpan bookmark: https://goo.gl/zS8EZD"
+		"message": "Hubungkan menggunakan link ssh:// di halaman web, atau simpan bookmark: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "Beri warna masukan/permintaan Anda menggunakan warna 16 & 256 dasar & warna 24-bit lengkap: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "Salin ke papan klip dari emacs/vim/etc... menggunakan OSC-52: https://goo.gl/XSnyLo"
+		"message": "Salin ke papan klip dari emacs/vim/etc... menggunakan OSC-52: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "Chat dengan sesama pengguna hterm/Secure Shell melalui chromium-hterm@chromium.org: https://goo.gl/RYHiK"
+		"message": "Chat dengan sesama pengguna hterm/Secure Shell melalui chromium-hterm@chromium.org: https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "Menemukan bug? Ingin meminta fitur baru? Beri tahu kami di: https://goo.gl/vb94JY"
+		"message": "Menemukan bug?  Ingin meminta fitur baru?  Beri tahu kami: https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "Terjadi error yang tidak terduga, harap periksa konsol JavaScript untuk detail selengkapnya."

@@ -35,6 +35,9 @@
 	"command_startup_failed": {
 		"message": "Стартирането на $1 не бе успешно: $2"
 	},
+	"confirm_button_label": {
+		"message": "Потвърждаване"
+	},
 	"connect_button_label": {
 		"message": "Свързване"
 	},
@@ -47,12 +50,6 @@
 	"connection_dialog_name": {
 		"message": "Диалогов прозорец за връзка"
 	},
-	"console_crosh_options_notice": {
-		"message": "Знаете ли, че има отделна страница за опциите?\nВече няма нужда да променяте term_ директно!\nНатиснете $1, за да я отворите, или кликнете върху:\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "Знаете ли, че има отделна страница за опциите?\nВече няма нужда да променяте term_ директно!\n$1"
-	},
 	"del_keycap": {
 		"message": "[DEL]"
 	},
@@ -60,7 +57,7 @@
 		"message": "Изтриване"
 	},
 	"disconnect_message": {
-		"message": "Приставката за клиента с директно изпълнение се затвори с код на състоянието $1."
+		"message": "Програмата се затвори с код на състоянието $1."
 	},
 	"enter_keycap": {
 		"message": "[ENTER]"
@@ -107,6 +104,9 @@
 	"field_username_placeholder": {
 		"message": "потребителско име"
 	},
+	"file_label": {
+		"message": "Файл"
+	},
 	"found_relay": {
 		"message": "Препредаващият сървър е намерен: $1"
 	},
@@ -125,11 +125,29 @@
 	"hterm_button_block": {
 		"message": "Блокиране"
 	},
+	"hterm_button_close": {
+		"message": "Затваряне"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "Затваряне на лентата за търсене"
+	},
+	"hterm_button_find": {
+		"message": "Намиране"
+	},
+	"hterm_button_next": {
+		"message": "Напред"
+	},
 	"hterm_button_page_down": {
 		"message": "Страница надолу"
 	},
 	"hterm_button_page_up": {
 		"message": "Страница нагоре."
+	},
+	"hterm_button_previous": {
+		"message": "Назад"
+	},
+	"hterm_find_result_count": {
+		"message": "$1 съответствия"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "Зареждането на $1 не бе успешно"
@@ -242,6 +260,12 @@
 	"hterm_name_pref_environment": {
 		"message": "Променливи на обкръжението"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "Цвят за открояване на резултатите от търсенето"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "Цвят за открояване на избраните резултати от търсенето"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "Шрифтово семейство за текста"
 	},
@@ -266,6 +290,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "Използване на стандартните клавишни комбинации в ОС"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "Размер на вътрешните полета на височината на редовете"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "Мултимедийните клавиши са функционални"
 	},
@@ -282,7 +309,7 @@
 		"message": "Поведение при превъртане с клавиши Page Up/Page Down"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Поведение на Alt+1…9 (превключване между раздели)"
+		"message": "Поведение на Alt+1..9 (превключване между раздели/приложения)"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Поведение на Ctrl+N (нов прозорец)"
@@ -308,8 +335,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "Разрешаване на поставяне с хващане и преместване с мишката"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "Кодировка при получаване"
+	"hterm_name_pref_screen_border_color": {
+		"message": "Цвят на рамката на екрана"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "Размер на рамката на екрана"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "Размер на вътрешните полета на екрана"
@@ -353,6 +383,9 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "Автоматично спиране на избирането (отдясно)"
 	},
+	"hterm_notify_copy": {
+		"message": "Копирано"
+	},
 	"hterm_options_button_label": {
 		"message": "Опции"
 	},
@@ -366,7 +399,7 @@
 		"message": "Дали да се разреши на отдалечения хост да показва изображения в терминала.\n\nПо подразбиране се извежда подкана за избор."
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "Ако е зададено, отменя съответствието Alt+Backspace -> Delete в Chrome OS, така че Alt+Backspace остава непроменено."
+		"message": "Ако е зададено, отменя съответствието Alt+Backspace -> Delete в ChromeOS, така че Alt+Backspace остава непроменено."
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "Избиране на евристичен метод за откриване на AltGr.\n\nnull: Автоматично откриване въз основа на navigator.language:\n      en-us => none, друго => right-alt\nnone: Деактивиране на всички емулации на AltGr.\nctrl-alt: Допускане, че Ctrl + Alt означава AltGr.\nleft-alt: Допускане, че левият Alt означава AltGr.\nright-alt: Допускане, че десният Alt означава AltGr."
@@ -384,7 +417,7 @@
 		"message": "Цветът на фона на текста, който няма други атрибути за цвят."
 	},
 	"hterm_pref_background_image": {
-		"message": "Стойност в CSS за фоновото изображение. За да няма изображение, не посочвайте стойност.\n\nНапример:\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "Стойност в CSS за фоновото изображение. За да няма изображение, не посочвайте стойност.\n\nНапример:\n  url(https://hterm.org/x/example/bg-img)\n linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "Стойност в CSS за позицията на фоновото изображение.\n\nНапример:\n  10% 10%\n  center"
@@ -467,6 +500,12 @@
 	"hterm_pref_environment": {
 		"message": "Първоначалните променливи на обкръжението във вид на обект."
 	},
+	"hterm_pref_find_result_color": {
+		"message": "Цветът на фона за открояване на резултатите от търсенето."
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "Цветът на фона за открояване на избраните резултати от търсенето."
+	},
 	"hterm_pref_font_family": {
 		"message": "Стандартното семейство шрифтове за текста в терминала."
 	},
@@ -486,10 +525,13 @@
 		"message": "Ако е true, Home/End ще управляват лентата за превъртане на терминала, а Shift+Home/Shift+End ще се изпращат до отдалечения хост. При false Home/End ще се изпращат до отдалечения хост, а Shift+Home/Shift+End ще служат за превъртане."
 	},
 	"hterm_pref_keybindings": {
-		"message": "Съпоставяне между последователност от клавиши и действия на клавишите. Последователностите от клавиши включват нула или повече модифициращи клавиши, следвани от код на клавиш. Кодовете на клавиши могат да са десетични или шестнадесетични числа или идентификатори на клавиши. Като действие на клавиша може да се посочи низ, който да се изпрати до хоста, или идентификатор на действие. За пълно обяснение на формата вижте https://goo.gl/LWRndr.\n\nПримерни клавишни комбинации:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
+		"message": "Съпоставяне между последователност от клавиши и действия на клавишите. Последователностите от клавиши включват нула или повече модифициращи клавиши, следвани от код на клавиш. Кодовете на клавиши могат да са десетични или шестнадесетични числа или идентификатори на клавиши. Като действие на клавиша може да се посочи низ, който да се изпрати до хоста, или идентификатор на действие. За пълно обяснение на формата вижте https://hterm.org/x/docs/keyboard-bindings.\n\nПримерни клавишни комбинации:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "Дали често използваните клавишни комбинации в операционната система да бъдат зачитани, вместо винаги да се прихващат за употреба от hterm."
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "Размерът на вътрешните полета (в пиксели) между всеки ред на екрана на терминала."
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "Ако е true, мултимедийните клавиши се преобразуват в еквивалентните им функционални. Ако е false, се оставя на браузъра да обработва клавишите."
@@ -498,16 +540,16 @@
 		"message": "Изпращане на префикс ESC при натискане на клавиш, докато е задържан клавишът Meta.\n\nАко например тази функция е активирана и натиснете Meta+K, ще се изпрати ^[k – както ако сте натиснали Escape и след това k. Когато функцията е деактивирана, ще се изпрати само k."
 	},
 	"hterm_pref_mouse_paste_button": {
-		"message": "Бутон на мишката за поставяне или null за автоматично откриване.\n\nЗа автоматично откриване ще използваме средния бутон на мишката за платформи, различни от X11 (включително Chrome OS). Под X11 ще използваме десния бутон на мишката (тъй като собственият мениджър на прозорци следва да извършва поставяне чрез средния бутон).\n\n0 == левият (основният) бутон.\n1 == средният (спомагателният) бутон.\n2 == десният (вторичният) бутон.\n\nТази опция е независима от настройката за поставяне при кликване с десния бутон на мишката.\n\nЗабележка: Настройката третира правилно мишките за лява и за дясна ръка."
+		"message": "Бутонът на мишката, който да се използва за поставяне.\n\nПри автоматично откриване ще използваме средния бутон на мишката при платформи, различни от X11 (включително ChromeOS). Под X11 ще използваме десния бутон на мишката (тъй като мениджърът на прозорци следва да извършва поставяне чрез средния бутон на мишката).\n\n0 == левият (основният) бутон.\n1 == средният (спомагателният) бутон.\n2 == десният (вторичният) бутон.\n\nТази опция е независима от настройката за поставяне при кликване с десния бутон на мишката.\n\nЗабележка: Основният и вторичният бутони се обработват вместо вас при мишки, настроени за лява и за дясна ръка."
 	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "Поставяне при кликване с десния бутон на мишката.\n\nТази опция е независима от настройката mouse-paste-button.\n\nЗабележка: Настройката третира правилно мишките за лява и за дясна ръка."
+		"message": "Поставяне при кликване с десния бутон на мишката.\n\nТази опция е независима от настройката mouse-paste-button.\n\nЗабележка: Основният и вторичният бутони се обработват вместо вас при мишки, настроени за лява и за дясна ръка."
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "Ако е true, Page Up/Page Down ще управляват лентата за превъртане на терминала, а Shift+Page Up/Shift+Page Down ще се изпращат до отдалечения хост. При false Page Up/Page Down ще се изпращат до отдалечения хост, а Shift+Page Up/Shift+Page Down ще служат за превъртане."
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "Дали Alt+1...9 да се предават към браузъра.\n\nТова е удобно, когато hterm работи в раздел на браузъра, така че да не загубите клавишните комбинации на Chrome за превключване към раздел. Когато не се работи в раздел, по-добре е тези клавиши да се изпращат към хоста, за да могат да се използват във vim или emacs.\n\nАко е true, Alt+1...9 ще се обработват от браузъра. При false Alt+1...9 ще се изпращат към хоста. Ако е null, ще се извършва автоматично откриване въз основа на платформата на браузъра и типа на прозореца."
+		"message": "Дали Alt+1..9 да се предават към браузъра.\n\nТова е удобно, когато hterm работи в раздел на браузъра, така че да не загубите клавишните комбинации на Chrome за превключване към раздел/приложение. Когато не се работи в раздел, по-добре е тези клавиши да се изпращат към хоста, за да могат да се използват във vim или emacs.\n\nАко е true, Alt+1..9 ще се обработват от браузъра. При false Alt+1..9 ще се изпращат към хоста. Ако е null, ще се извършва автоматично откриване въз основа на платформата на браузъра и типа на прозореца."
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "Дали Ctrl+N да се предава на браузъра.\n\nАко е true, Ctrl+N ще се обработва от браузъра като клавишната комбинация за нов прозорец. Ако е false, Ctrl+N ще се изпраща до хоста."
@@ -533,8 +575,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "Ако е true, в терминала ще може да се поставя текст с хващане и преместване с мишката.\nАко е false, така преместеният текст ще бъде пренебрегван."
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "Задаване на очакваната кодировка за данните, получени от хоста.\nНесъответствието на кодировките може да доведе до грешки при изобразяването.\n\nВалидните стойности са utf-8 и raw."
+	"hterm_pref_screen_border_color": {
+		"message": "Цветът на рамката около екрана на терминала.\n\nТази настройка контролира цвета на рамката, която създава видима линия по очертанията на екрана."
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "Размерът на рамката (в пиксели) около екрана на терминала.\n\nТази настройка контролира размера на рамката, която създава видима линия по очертанията на екрана."
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "Размерът на вътрешните полета (в пиксели) около рамката на екрана на терминала.\n\nТази настройка контролира размера на въпросната рамка, за да може потребителят да добави видими вътрешни полета към очертанията на екрана."
@@ -641,9 +686,6 @@
 	"loading_label": {
 		"message": "Зарежда се..."
 	},
-	"migrate_to_ext": {
-		"message": "Съобщение: Моля, преминете към новото разширение за Secure Shell ($1).\nПриложенията за Chrome са оттеглени и тази версия ще престане да получава актуализации.\nЗа повече подробности, моля, вижте ръководството за мигриране ($2)."
-	},
 	"missing_param": {
 		"message": "Липсващ параметър: $1"
 	},
@@ -660,7 +702,7 @@
 		"message": "Извеждане на файл в терминала"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "Смяна на работната директория"
+		"message": "Промяна на отдалечената работна директория"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "Промяна на групата за пътищата"
@@ -672,7 +714,7 @@
 		"message": "Промяна на собственика на пътищата"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "Изчистване на текущия екран на терминала."
+		"message": "Изчистване на текущия екран на терминала"
 	},
 	"nasftp_cmd_clip_help": {
 		"message": "Копиране на файл в буферната памет (по подразбиране: 10 МБ от началото)"
@@ -684,7 +726,7 @@
 		"message": "Превключване на използването на цвят"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "Копиране на източника към дестинацията"
+		"message": "Копиране на отдалечен път до друг такъв"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "Изтриване на файлове"
@@ -702,22 +744,52 @@
 		"message": "Файлът „$1“ се изтегля като „$2“"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "Изтегляне на файлове"
+		"message": "Изтегляне на един файл"
 	},
 	"nasftp_cmd_help_help": {
 		"message": "Този помощен екран"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "Промяна на локалната работна директория"
+	},
 	"nasftp_cmd_list_help": {
 		"message": "Извеждане на подробности за директорията"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "Показване на подробности за локалните директории"
+	},
 	"nasftp_cmd_ln_help": {
 		"message": "Създава в директорията връзка, водеща към целта"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "Показване на текущата локална работна директория"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "Локална работна директория: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "Изтегляне на няколко файла"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "Създаване на директория"
 	},
 	"nasftp_cmd_move_help": {
 		"message": "Преименуване на файл"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "Качване на няколко файла"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "Възобновяване на изтеглянето на няколко файла"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "Възобновяване на качването на няколко файла"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "предпочитания"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "Задаване или премахване на задаването на предпочитание"
 	},
 	"nasftp_cmd_prompt_help": {
 		"message": "Задаване на низа за подканата"
@@ -729,7 +801,7 @@
 		"message": "Файлът „$1“ се качва като „$2“ ($3)"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "Показване на текущата работна директория"
+		"message": "Показване на текущата отдалечена работна директория"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "Отдалечена работна директория: $1"
@@ -739,6 +811,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "Превръщане на пътищата в канонични"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "Възобновяване на изтеглянето на един файл"
 	},
 	"nasftp_cmd_reput_help": {
 		"message": "Възобновяване на качването на файлове"
@@ -764,6 +839,12 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "Създава в директорията символична връзка, водеща към целта"
 	},
+	"nasftp_cmd_touch": {
+		"message": "докосване"
+	},
+	"nasftp_cmd_touch_help": {
+		"message": "Актуализиране на часовете за достъп и промяна на файловете"
+	},
 	"nasftp_cmd_truncate_help": {
 		"message": "Съкращаване на пътя до 0 байта"
 	},
@@ -774,7 +855,7 @@
 		"message": "Показване на текущата версия на протокола"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "Информация за версията на протокола SFTP:\n  локално: $1\n  на сървъра: $1"
+		"message": "Информация за версията на протокола SFTP:\n  локално: $1\n  на сървъра: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: край на файла"
@@ -795,7 +876,7 @@
 		"message": "ГРЕШКА: $1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: разширението $2 не е налице"
+		"message": "$1: изискваното разширение $2 не е налице в този сървър"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2: не е обикновен файл"
@@ -809,6 +890,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: твърде много аргументи"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: неизвестен аргумент $2"
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: неизвестна команда"
 	},
@@ -820,6 +904,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "$1 байта, прехвърлени за $2 секунди ($3/сек)"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "Ако изтеглянето не работи, стартирайте: $1"
 	},
 	"nassh_options_error": {
 		"message": "Неизвестна опция: $1"
@@ -840,7 +927,7 @@
 		"message": "[Експертен съвет] Използвайте „Отваряне като прозорец“ или „Цял екран“, така че терминалът да не се затваря с Ctrl+W.\n[Експертен съвет] За повече информация вижте $1."
 	},
 	"plugin_loading": {
-		"message": "Приставката NaCl се зарежда..."
+		"message": "Програмата $1 се зарежда..."
 	},
 	"plugin_loading_complete": {
 		"message": " е готово."
@@ -862,6 +949,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "Манипулатори за URI адреси"
+	},
+	"preferences_key_is_local": {
+		"message": "Локално предпочитание"
+	},
+	"preferences_key_is_synced": {
+		"message": "Синхронизирано предпочитание"
 	},
 	"preferences_reset": {
 		"message": "Всички предпочитания са нулирани!"
@@ -888,10 +981,16 @@
 		"message": "Размер при четене (КБ)"
 	},
 	"reconnect_message": {
-		"message": "Натиснете R, за да се свържете отново, C за избиране на друга връзка или Х за изход."
+		"message": "Можете да натиснете R, за да се свържете отново (опцията по подразбиране), C за избиране на друга връзка или Х за изход."
+	},
+	"relay_auth_error": {
+		"message": "Грешка при удостоверяването с препредаващия сървър: $1"
 	},
 	"relay_retry": {
 		"message": "Извършва се нов опит..."
+	},
+	"remove_label": {
+		"message": "Премахване"
 	},
 	"request_pin_prompt": {
 		"message": "Въведете ПИН за отключване на ключа $1 от „$2 ($3)“ (остават $4 опита):"
@@ -901,6 +1000,9 @@
 	},
 	"save_label": {
 		"message": "Запазване"
+	},
+	"select_label": {
+		"message": "Избиране"
 	},
 	"send_feedback_label": {
 		"message": "Изпращане на отзиви"
@@ -914,14 +1016,89 @@
 	"ssh_argstr_label": {
 		"message": "Аргументи за SSH"
 	},
+	"ssh_cert_check_error": {
+		"message": " не бе успешно: $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "Сертификатът за SSH се опреснява..."
+	},
+	"ssh_cert_check_result": {
+		"message": " ~$1 часа до изтичане"
+	},
+	"ssh_cert_check_start": {
+		"message": "Актуалността на сертификата за SSH се опреснява..."
+	},
 	"stream_open_error": {
 		"message": "Потокът $1 не бе отворен: $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "Изчистване на терминала"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "Тази виртуална машина бе деактивирана от администратора ви"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "Натиснете клавиша Delete, за да изтриете елемента."
+	},
 	"terminal_font_unavailable": {
 		"message": "$1 не е налице"
+	},
+	"terminal_home_add_ssh": {
+		"message": "Добавяне на SSH"
+	},
+	"terminal_home_developer_settings": {
+		"message": "Настройки за програмисти"
+	},
+	"terminal_home_edit_linux": {
+		"message": "Редактиране на контейнер в Linux"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "Редактиране на SSH"
+	},
+	"terminal_home_import_identity": {
+		"message": "Импортиране"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "Отворете опциите за програмисти, за да управлявате Linux"
+	},
+	"terminal_home_manage": {
+		"message": "Управление"
+	},
+	"terminal_home_mount": {
+		"message": "Свързване с „Файлове“"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "Не затваряйте този раздел. Затварянето му ще премахне връзката за свързване с „Файлове“."
+	},
+	"terminal_home_new_linux": {
+		"message": "Нов контейнер в Linux"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "Нова SSH връзка"
+	},
+	"terminal_home_set_up": {
+		"message": "Настройване"
+	},
+	"terminal_home_ssh_command": {
+		"message": "Команда"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "Име на връзката"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "Администраторът ви е деактивирал SSH"
+	},
+	"terminal_home_ssh_empty": {
+		"message": "Тук ще се показват връзките с отдалечени устройства"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "Посочете местоназначението чрез potrebitelskoime@imenahost"
+	},
+	"terminal_home_terminal_settings": {
+		"message": "Настройки на терминала"
+	},
+	"terminal_input_label": {
+		"message": "Вход на терминала"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "ANSI цветове"
@@ -944,6 +1121,12 @@
 	"terminal_name_pref_image": {
 		"message": "Изображения"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "Височина на редовете"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "Ограничение за превъртане назад"
+	},
 	"terminal_name_pref_shape": {
 		"message": "Форма"
 	},
@@ -959,11 +1142,17 @@
 	"terminal_pref_bell": {
 		"message": "Звънец на терминала със звук."
 	},
+	"terminal_pref_line_height": {
+		"message": "Височината на редовете за всеки ред на екрана на терминала."
+	},
 	"terminal_preview_label": {
 		"message": "Визуализация"
 	},
 	"terminal_profile_label": {
-		"message": "Текущ потребителски профил"
+		"message": "Потребителски профил"
+	},
+	"terminal_profile_name_label": {
+		"message": "Име на потребителския профил"
 	},
 	"terminal_reset_menu_label": {
 		"message": "Нулиране на настройките на терминала"
@@ -971,8 +1160,11 @@
 	"terminal_settings_about_label": {
 		"message": "Информация"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "Изображението е твърде голямо"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "URL адрес на фоновото изображение. Трябва да започва с http:// или https://. За да няма изображение, не посочвайте стойност.\n\nНапример:\n  https://goo.gl/anedTK"
+		"message": "Изберете файл за фоновото изображение от компютъра си."
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "Автоматично"
@@ -989,6 +1181,15 @@
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "Долна черта"
 	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "Създаване на нов потребителски профил"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "Всяка връзка, направена чрез този потребителски профил, ще бъде променена така, че да ползва стандартния"
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "Да се премахне ли $1?"
+	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "Наистина ли искате да възстановите повторно стандартните настройки за темата?"
 	},
@@ -1003,6 +1204,12 @@
 	},
 	"terminal_theme_dark_label": {
 		"message": "Тъмна"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "Здрач"
+	},
+	"terminal_theme_forest_label": {
+		"message": "Гора"
 	},
 	"terminal_theme_light_label": {
 		"message": "Светла"
@@ -1091,8 +1298,20 @@
 	"terminal_title_settings": {
 		"message": "Настройки"
 	},
+	"terminal_title_terminal": {
+		"message": "Терминал"
+	},
 	"terminal_title_theme": {
 		"message": "Тема"
+	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "В контролера на Tmux възникна грешка:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "Режимът на интегриране на Tmux е активиран. Натиснете Ctrl + C, за да отделите Tmux, или въведете команди за Tmux"
+	},
+	"terminal_too_much_output_message": {
+		"message": "Резултатите са твърде много, за да бъдат съобщени. Навигирайте до редовете ръчно, за да ги прочетете."
 	},
 	"terminal_try_again_with_internet": {
 		"message": "Свържете се с интернет и опитайте отново."
@@ -1104,40 +1323,40 @@
 		"message": "При работа в прозорец Ctrl+Shift+N може да отвори друга сесия."
 	},
 	"tip_11": {
-		"message": "Можете да преконфигурирате клавиши/клавишни комбинации: https://goo.gl/LWRndr"
+		"message": "Можете да преконфигурирате клавиши/клавишни комбинации: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "Използвайте Yubikey и други смарткарти за удостоверяване през ssh: https://goo.gl/Hu2o3v"
+		"message": "Използвайте Yubikey и други смарткарти за удостоверяване през ssh: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "Показване на изображенията в текста: https://goo.gl/MnSysj"
+		"message": "Показване на изображенията в текста: https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "При задържане на Ctrl (Cmd под macOS) и кликване с десния бутон на мишката се извежда контекстно меню."
 	},
 	"tip_2": {
-		"message": "Задайте известията да се показват в браузъра посредством hterm-notify: https://goo.gl/ZNxGdF"
+		"message": "Задайте известията да се показват в браузъра посредством hterm-notify: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "Свържете се от полето за всичко, като въведете „ssh <име на потребителския профил>“: https://goo.gl/V7o8ki"
+		"message": "Свързвайте се от полето за всичко, като въведете „ssh<Tab><име на потребителския профил>“: https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
-		"message": "Под Chrome OS можете да свържете файлова система през SFTP и да разглеждате съдържанието ѝ посредством приложението „Файлове“. Използвайте „Свързване през SFTP“ вместо „Свързване“."
+		"message": "Под ChromeOS можете да свържете файлова система през SFTP и да разглеждате съдържанието ѝ посредством приложението „Файлове“. Използвайте „Свързване през SFTP“ вместо „Свързване“."
 	},
 	"tip_5": {
-		"message": "Свързвайте се посредством връзки с ssh:// в уеб страниците или запазвайте отметки: https://goo.gl/zS8EZD"
+		"message": "Свързвайте се, като използвате ssh:// връзки в уеб страници, или запазвайте отметки: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "Оцветете извежданите данни/командния ред посредством основните 16 цвята, 256 цвята или пълната 24-битова цветова гама: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "Копирайте в буферната памет от emacs, vim и др. посредством OSC-52: https://goo.gl/XSnyLo"
+		"message": "Копирайте в буферната памет от emacs, vim и др. посредством OSC-52: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "Разговаряйте с други потребители на hterm/Secure Shell чрез chromium-hterm@chromium.org: https://goo.gl/RYHiK"
+		"message": "Разговаряйте с други потребители на hterm/Secure Shell чрез chromium-hterm@chromium.org: https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "Открили сте програмна грешка? Искате да въведем нова функция? Уведомете ни: https://goo.gl/vb94JY"
+		"message": "Открили сте програмна грешка?  Искате да заявите нова функция?  Уведомете ни: https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "Възникна неочаквана грешка. Mоля, проверете конзолата на JavaScript за още подробности."
@@ -1147,6 +1366,9 @@
 	},
 	"unmount_button_label": {
 		"message": "Прекратяване на връзката през SFTP"
+	},
+	"url_label": {
+		"message": "URL адрес"
 	},
 	"welcome_changelog": {
 		"message": "Регистрационен файл с промени/бележки по версията: $1"

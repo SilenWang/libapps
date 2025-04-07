@@ -1,19 +1,19 @@
-// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Copyright 2020 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
 
 /**
  * @fileoverview Common storage API tests.
  */
+
+import {lib} from '../index.js';
 
 /**
  * Testsuite for the generic storage API.
  *
  * Each implementation should call this to verify functionality.
  */
-lib.Storage.ApiTest = function() {
+export function storageApiTest() {
 
 /**
  * @param {!Object} storage The storage object under test.
@@ -39,6 +39,13 @@ it('get-set', async function() {
   await storage.setItem('foo', 1);
   value = await storage.getItem('foo');
   assert.equal(value, 1);
+
+  // Adding another item should leave existing ones alone.
+  await storage.setItem('bar', 2);
+  value = await storage.getItem('bar');
+  assert.equal(value, 2);
+  value = await storage.getItem('foo');
+  assert.equal(value, 1);
 });
 
 /**
@@ -50,8 +57,10 @@ it('gets-sets', async function() {
   let value = await storage.getItems(null);
   assert.deepEqual(value, {});
 
-  value = await storage.getItems(['foo']);
+  const key = ['foo'];
+  value = await storage.getItems(key);
   assert.deepEqual(value, {});
+  assert.deepEqual(key, ['foo']);
 
   await storage.setItems({'foo': 1, 'bar': 2, 'cow': 3});
   value = await storage.getItems(['foo']);
@@ -62,6 +71,11 @@ it('gets-sets', async function() {
 
   value = await storage.getItems(null);
   assert.deepEqual(value, {'foo': 1, 'bar': 2, 'cow': 3});
+
+  // Changing one item should leave existing ones alone.
+  await storage.setItems({'cow': 4});
+  value = await storage.getItems(null);
+  assert.deepEqual(value, {'foo': 1, 'bar': 2, 'cow': 4});
 });
 
 /**
@@ -234,4 +248,4 @@ it('observe', function(done) {
   check();
 });
 
-};
+}

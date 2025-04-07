@@ -1,5 +1,10 @@
 # WASI JavaScript Bindings
 
+*** note
+**Warning: This document is old & has moved.  Please update any links:**<br>
+https://chromium.googlesource.com/apps/libapps/+/HEAD/wasi-js-bindings/
+***
+
 This project aims to provide a generic framework for [WASM] programs built using
 [WASI] and run on the Web platform using JavaScript.
 It is meant to be portable across projects and avoids encoding project-specific
@@ -28,7 +33,7 @@ align with your particular use case.
 
 ## Background
 
-[Wassh] is the project for building OpenSSH for [WASM] & [WASI].
+[wassh] is the project for building OpenSSH for [WASM] & [WASI].
 As part of the development, we found that the [WASI] project lacked any real
 JS binding support.
 There is [generated emscripten code](https://wasi.dev/polyfill/polyfill.js),
@@ -55,11 +60,16 @@ servicing the syscall requests.
 As [WASI] is still under development, we often require current browser runtimes.
 No attempt is made to provide backwards compatibility or transpiling.
 
-* [WASI SDK] 8.0
+* [WASI SDK] 12.0
 * [ES2020]
 * [Module workers](https://web.dev/module-workers/)
   * Chrome 80+
+* [WebAssembly BigInt Integration](https://www.chromestatus.com/feature/5648655109324800)
+  * Chrome 85+
 * Non-blocking message behavior between main thread & web workers
+
+Note that the supported [WASI API] version matches the aforementioned [WASI SDK]
+version only.
 
 ## Framework Overview
 
@@ -76,12 +86,12 @@ see the [API Reference] for more details.
 *   SyscallEntry: The initial entry point from the WASM world into JS.
     Takes care of reading/writing content to the WASM side and handing off
     to syscall handlers to implement things (using normal JS APIs).
-    *   WasiUnstable: Implementation of the [WASI API].
+    *   WasiPreview1: Implementation of the (snapshot preview1) [WASI API].
 *   SyscallHandler: The code that handles syscall requests using JS APIs.
     Does not speak to the WASM side at all -- everything is via standard JS.
-    *   DirectWasiUnstable: Handlers [WASI API] calls directly when possible
+    *   DirectWasiPreview1: Handlers [WASI API] calls directly when possible
         (i.e. there is a general web platform implementation).
-    *   ProxyWasiUnstable: Dispatches [WASI API] calls via message passing and
+    *   ProxyWasiPreview1: Dispatches [WASI API] calls via message passing and
         shared memory to a different thread so calls may be implemented
         asynchronously; does not provide any implementations itself.
 *   Worker: Framework for implementing background web worker as
@@ -94,14 +104,22 @@ It is responsible for actually handling the syscalls via whatever unique state
 or paradigms used in your JS application.
 
 For simple programs, it is expected that people will use Process.Foreground and
-SyscallEntry.WasiUnstable and SyscallHandler.DirectWasiUnstable APIs unmodified,
+SyscallEntry.WasiPreview1 and SyscallHandler.DirectWasiPreview1 APIs unmodified,
 perhaps with their own additional SyscallHandler class for things
-DirectWasiUnstable does not support.
+DirectWasiPreview1 does not support.
 
 For complicated programs, it is expected that people will use Process.Background
-SyscallEntry.WasiUnstable and SyscallHandler.ProxyWasiUnstable and
-SyscallHandler.DirectWasiUnstable APIs unmodified, and provide their own Worker
+SyscallEntry.WasiPreview1 and SyscallHandler.ProxyWasiPreview1 and
+SyscallHandler.DirectWasiPreview1 APIs unmodified, and provide their own Worker
 and SyscallHandler implementations to round things out.
+
+### Networking
+
+While the [WASI API] includes some basic networking support (`sock_recv`,
+`sock_send`, and `sock_shutdown`), they haven't really been fleshed out upstream
+as of yet, so they are currently stubs here too.
+
+See the [wassh] docs for details on how it implements networking support.
 
 ## Examples
 
@@ -164,7 +182,7 @@ rejecting the promise).
 
 *   WasiView: [DataView] class with extensions for [WASI C library] structures.
 *   SyscallLock: Utility class for managing shared memory/IPC between
-    SyscallHandler.ProxyWasiUnstable and your syscall handler in another thread.
+    SyscallHandler.ProxyWasiPreview1 and your syscall handler in another thread.
     Takes care of locking, passing return/error codes, and serializing objects.
 
 ## Contact
@@ -176,7 +194,8 @@ See the common [libapps HACK.md](../HACK.md) for details.
 [emscripten]: https://emscripten.org/
 [ES2020]: https://tc39.es/ecma262/
 [WASI]: https://wasi.dev/
-[WASI API]: https://github.com/WebAssembly/WASI/blob/HEAD/phases/snapshot/docs.md
+[WASI API]: https://github.com/WebAssembly/WASI/blob/a206794fea66118945a520f6e0af3754cc51860b/phases/snapshot/docs.md
 [WASI C library]: https://github.com/WebAssembly/wasi-libc
 [WASI SDK]: https://github.com/WebAssembly/wasi-sdk
 [WASM]: https://webassembly.org/
+[wassh]: ../wassh/

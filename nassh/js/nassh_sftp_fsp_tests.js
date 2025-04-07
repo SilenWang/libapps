@@ -1,58 +1,63 @@
-// Copyright 2019 The Chromium OS Authors. All rights reserved.
+// Copyright 2019 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
 
 /**
  * @fileoverview FileSystemProvider tests.
  */
 
+import {Client as sftpClient} from './nassh_sftp_client.js';
+import {SftpFsp, sanitizeMetadata} from './nassh_sftp_fsp.js';
+import {Packet} from './nassh_sftp_packet.js';
+import {
+  File, FileAttrs, OpenFlags, StatusCodes, StatusPacket,
+} from './nassh_sftp_packet_types.js';
+import {StatusError} from './nassh_sftp_status.js';
+
 /**
  * A mock SFTP client.
  *
- * @constructor
+ * @suppress {checkTypes}
  */
-const MockSftpClient = function() {
-  this.protocolClientVersion = 3;
-  this.protocolServerVersion = null;
-  this.protocolServerExtensions = {};
-  this.openedFiles = {};
+export class MockSftpClient extends sftpClient {
+  constructor() {
+    super();
 
-  // Methods in nassh.sftp.Client that we mock.
-  const methods = [
-    'closeFile', 'fileStatus', 'linkStatus', 'makeDirectory', 'openDirectory',
-    'openFile', 'readDirectory', 'readLink', 'realPath', 'removeDirectory',
-    'removeFile', 'renameFile', 'scanDirectory', 'symLink',
-  ];
-  methods.forEach((method) => {
-    this[method] = (...args) => this.automock_(method, ...args);
-  });
-};
+    // Methods in sftp client that we mock.
+    const methods = [
+      'closeFile', 'fileStatus', 'linkStatus', 'makeDirectory', 'openDirectory',
+      'openFile', 'readDirectory', 'readLink', 'realPath', 'removeDirectory',
+      'removeFile', 'renameFile', 'scanDirectory', 'symLink',
+    ];
+    methods.forEach((method) => {
+      this[method] = (...args) => this.automock_(method, ...args);
+    });
+  }
 
-/**
- * Mock helper for stubbing out calls.
- *
- * @param {string} method
- * @param {!Array} args
- * @return {!Promise}
- */
-MockSftpClient.prototype.automock_ = function(method, ...args) {
-  return new Promise((resolve) => {
-    if ('return' in this[method]) {
-      let ret = this[method].return;
-      if (typeof ret == 'function') {
-        ret = ret(...args);
+  /**
+   * Mock helper for stubbing out calls.
+   *
+   * @param {string} method
+   * @param {!Array} args
+   * @return {!Promise}
+   */
+  automock_(method, ...args) {
+    return new Promise((resolve) => {
+      if ('return' in this[method]) {
+        let ret = this[method].return;
+        if (typeof ret == 'function') {
+          ret = ret(...args);
+        }
+        return resolve(ret);
       }
-      return resolve(ret);
-    }
 
-    throw new nassh.sftp.StatusError({
-      'code': nassh.sftp.packets.StatusCodes.NO_SUCH_FILE,
-      'message': 'no mock data',
-    }, method);
-  });
-};
+      throw new StatusError({
+        'code': StatusCodes.NO_SUCH_FILE,
+        'message': 'no mock data',
+       }, method);
+    });
+  }
+}
 
 describe('nassh_sftp_fsp_tests.js', () => {
 
@@ -60,14 +65,11 @@ describe('nassh_sftp_fsp_tests.js', () => {
  * Reset any FSP state.
  */
 beforeEach(function() {
+  this.fsp = new SftpFsp();
   this.client = new MockSftpClient();
-  nassh.sftp.fsp.sftpInstances = {
-    'id': {
-      'sftpClient': this.client,
-    },
-  };
+  this.fsp.addMount('id', {'sftpClient': this.client});
 
-  const packet = new nassh.sftp.Packet([
+  const packet = new Packet([
       // 32-bit request id.
       0x01, 0x02, 0x03, 0x04,
       // 32-bit code.
@@ -77,115 +79,84 @@ beforeEach(function() {
       // Language string.
       0x00, 0x00, 0x00, 0x00,
   ]);
-  this.eofPacket = new nassh.sftp.packets.StatusPacket(packet);
+  this.eofPacket = new StatusPacket(packet);
 });
 
 /**
  * Verify all FSP methods are properly registered.
  */
 it('fsp-known-methods', function() {
-  // Sanity check that we have some methods.
-  assert.isAbove(nassh.sftp.fsp.providerMethods.length, 10);
+  // Check that we have some methods.
+  const providerMethods = this.fsp.providerMethods();
+  assert.isAbove(providerMethods.length, 10);
 
   // Make sure every method is registered.
-  nassh.sftp.fsp.providerMethods.forEach((method) => {
-    assert.equal('function', typeof nassh.sftp.fsp[method]);
+  providerMethods.forEach((method) => {
+    assert.typeOf(method, 'function');
   });
 });
 
 /**
- * Check all calls w/invalid or unknown filesystem ids fail.
+ * Check all calls w/invalid or unknown filesystem ids are ignored.
  *
  * This shows up when the Files app state is out of sync with us.
  */
 it('fsp-invalid-fsid', function() {
-  let count = 0;
-  nassh.sftp.fsp.providerMethods.forEach((method) => {
+  this.fsp.providerMethods().forEach((method) => {
     // onMountRequested doesn't make callbacks.
-    if (method == 'onMountRequested') {
-      ++count;
+    if (method.name === 'onMountRequested') {
       return;
     }
 
-    nassh.sftp.fsp[method]({}, assert.fail, (error) => {
-      assert.equal('FAILED', error);
-      ++count;
-    });
+    method.call(this.fsp, {}, assert.fail, assert.fail);
   });
-
-  // Make sure every error callback was actually called.
-  assert.equal(count, nassh.sftp.fsp.providerMethods.length);
-});
-
-/**
- * Verify the checkInstanceExists utility function.
- */
-it('fsp-instance-check', function() {
-  let called;
-  let ret;
-
-  // Unknown ids should error.
-  called = false;
-  ret = nassh.sftp.fsp.checkInstanceExists('1234', (error) => {
-    assert.equal('FAILED', error);
-    called = true;
-  });
-  assert.isTrue(called);
-  assert.isFalse(ret);
-
-  // Valid ids should pass.
-  nassh.sftp.fsp.sftpInstances['1234'] = {
-    sftpClient: /** @type {!nassh.sftp.Client} */ ({}),
-  };
-  ret = nassh.sftp.fsp.checkInstanceExists('1234', assert.fail);
-  assert.isTrue(ret);
 });
 
 /**
  * Verify the sanitizeMetadata utility function.
  */
 it('fsp-sanitize-metadata', function() {
-  // Reduced mock for nassh.sftp.packets.getFileAttrs like fileStatus returns.
-  const /** @type {!nassh.sftp.FileAttrs} */ fileStat = {
+  // Reduced mock for getFileAttrs like fileStatus returns.
+  const /** @type {!FileAttrs} */ fileStat = {
     flags: 0,
     size: 1024,
     isDirectory: false,
     lastModified: 100,
   };
-  const /** @type {!nassh.sftp.FileAttrs} */ dirStat = {
+  const /** @type {!FileAttrs} */ dirStat = {
     flags: 0,
     size: 0,
     isDirectory: true,
     lastModified: 200,
   };
   // Mock for directory entry like readDirectory returns.
-  const fileEntry = /** @type {!nassh.sftp.File} */ (
+  const fileEntry = /** @type {!File} */ (
       Object.assign({filename: 'foo.txt'}, fileStat));
-  const dirEntry = /** @type {!nassh.sftp.File} */ (
+  const dirEntry = /** @type {!File} */ (
       Object.assign({filename: 'dir'}, dirStat));
 
   let ret;
 
   // Nothing is requested so nothing is returned or even checked.
-  ret = nassh.sftp.fsp.sanitizeMetadata({flags: 0}, {});
+  ret = sanitizeMetadata({flags: 0}, {});
   assert.deepStrictEqual([], Object.keys(ret));
 
   // Check each field by itself.
-  ret = nassh.sftp.fsp.sanitizeMetadata(fileEntry, {name: true});
+  ret = sanitizeMetadata(fileEntry, {name: true});
   assert.deepStrictEqual(['name'], Object.keys(ret));
   assert.equal('foo.txt', ret.name);
-  ret = nassh.sftp.fsp.sanitizeMetadata(fileEntry, {isDirectory: true});
+  ret = sanitizeMetadata(fileEntry, {isDirectory: true});
   assert.deepStrictEqual(['isDirectory'], Object.keys(ret));
   assert.isFalse(ret.isDirectory);
-  ret = nassh.sftp.fsp.sanitizeMetadata(fileEntry, {size: true});
+  ret = sanitizeMetadata(fileEntry, {size: true});
   assert.deepStrictEqual(['size'], Object.keys(ret));
   assert.equal(1024, ret.size);
-  ret = nassh.sftp.fsp.sanitizeMetadata(fileEntry, {modificationTime: true});
+  ret = sanitizeMetadata(fileEntry, {modificationTime: true});
   assert.deepStrictEqual(['modificationTime'], Object.keys(ret));
   assert.equal(100000, ret.modificationTime.getTime());
 
   // Check requesting multiple things at once.
-  ret = nassh.sftp.fsp.sanitizeMetadata(dirEntry, {
+  ret = sanitizeMetadata(dirEntry, {
     name: true,
     isDirectory: true,
     size: true,
@@ -199,14 +170,14 @@ it('fsp-sanitize-metadata', function() {
   assert.equal(200000, ret.modificationTime.getTime());
 
   // Check filtering of attrs.
-  ret = nassh.sftp.fsp.sanitizeMetadata(dirStat, {
+  ret = sanitizeMetadata(dirStat, {
     name: true,
     directoryPath: '/a/b/c',
   });
   assert.deepStrictEqual(['name'], Object.keys(ret));
   assert.equal('c', ret.name);
 
-  ret = nassh.sftp.fsp.sanitizeMetadata(fileStat, {
+  ret = sanitizeMetadata(fileStat, {
     name: true,
     entryPath: '/a/b/c.txt',
   });
@@ -220,7 +191,7 @@ it('fsp-sanitize-metadata', function() {
 it('fsp-onGetMetadata-missing', function(done) {
   const options = {fileSystemId: 'id', entryPath: '/foo'};
 
-  nassh.sftp.fsp.onGetMetadataRequested(
+  this.fsp.onGetMetadataRequested(
       options,
       (metadata) => assert.fail(),
       (error) => {
@@ -247,7 +218,7 @@ it('fsp-onGetMetadata-found', function(done) {
       size: 100,
     };
   };
-  nassh.sftp.fsp.onGetMetadataRequested(
+  this.fsp.onGetMetadataRequested(
       options,
       (metadata) => {
         assert.isFalse(metadata.isDirectory);
@@ -263,7 +234,7 @@ it('fsp-onGetMetadata-found', function(done) {
 it('fsp-onReadDirectory-missing', function(done) {
   const options = {fileSystemId: 'id', directoryPath: '/dir'};
 
-  nassh.sftp.fsp.onReadDirectoryRequested(
+  this.fsp.onReadDirectoryRequested(
       options,
       (entries, hasMore) => assert.fail(),
       (error) => {
@@ -290,7 +261,7 @@ it('fsp-onReadDirectory-empty', function(done) {
     assert.equal('handle', handle);
     done();
   };
-  nassh.sftp.fsp.onReadDirectoryRequested(
+  this.fsp.onReadDirectoryRequested(
       options,
       (entries, hasMore) => {
         assert.deepStrictEqual([], entries);
@@ -338,7 +309,7 @@ it('fsp-onReadDirectory-found', function(done) {
     assert.equal('handle', handle);
     done();
   };
-  nassh.sftp.fsp.onReadDirectoryRequested(
+  this.fsp.onReadDirectoryRequested(
       options,
       (entries, hasMore) => {
         assert.equal(2, entries.length);
@@ -410,7 +381,7 @@ it('fsp-onReadDirectory-symlinks', function(done) {
     assert.equal('handle', handle);
     done();
   };
-  nassh.sftp.fsp.onReadDirectoryRequested(
+  this.fsp.onReadDirectoryRequested(
       options,
       (entries, hasMore) => {
         assert.equal(2, entries.length);
@@ -429,7 +400,7 @@ it('fsp-onReadDirectory-symlinks', function(done) {
 it('fsp-onWriteFile-missing', function(done) {
   const options = {fileSystemId: 'id', openRequestId: 1};
 
-  nassh.sftp.fsp.onWriteFileRequested(
+  this.fsp.onWriteFileRequested(
       options,
       assert.fail,
       (error) => {
@@ -444,7 +415,7 @@ it('fsp-onWriteFile-missing', function(done) {
 it('fsp-onOpenFile-missing', function(done) {
   const options = {fileSystemId: 'id', filePath: '/foo'};
 
-  nassh.sftp.fsp.onOpenFileRequested(
+  this.fsp.onOpenFileRequested(
       options,
       assert.fail,
       (error) => {
@@ -466,10 +437,10 @@ it('fsp-onOpenFile-read', function(done) {
 
   this.client.openFile.return = (path, pflags) => {
     assert.equal('./foo', path);
-    assert.equal(nassh.sftp.packets.OpenFlags.READ, pflags);
+    assert.equal(OpenFlags.READ, pflags);
     return 'handle';
   };
-  nassh.sftp.fsp.onOpenFileRequested(
+  this.fsp.onOpenFileRequested(
       options,
       () => {
         assert.equal('handle', this.client.openedFiles[1]);
@@ -491,10 +462,10 @@ it('fsp-onOpenFile-write', function(done) {
 
   this.client.openFile.return = (path, pflags) => {
     assert.equal('./foo', path);
-    assert.equal(nassh.sftp.packets.OpenFlags.WRITE, pflags);
+    assert.equal(OpenFlags.WRITE, pflags);
     return 'handle';
   };
-  nassh.sftp.fsp.onOpenFileRequested(
+  this.fsp.onOpenFileRequested(
       options,
       () => {
         assert.equal('handle', this.client.openedFiles[1]);
@@ -509,7 +480,7 @@ it('fsp-onOpenFile-write', function(done) {
 it('fsp-onCreateFile-missing', function(done) {
   const options = {fileSystemId: 'id', filePath: '/foo'};
 
-  nassh.sftp.fsp.onCreateFileRequested(
+  this.fsp.onCreateFileRequested(
       options,
       assert.fail,
       (error) => {
@@ -530,11 +501,10 @@ it('fsp-onCreateFile-found', function(done) {
 
   this.client.openFile.return = (path, pflags) => {
     assert.equal('./foo', path);
-    assert.equal(nassh.sftp.packets.OpenFlags.CREAT |
-                 nassh.sftp.packets.OpenFlags.EXCL, pflags);
+    assert.equal(OpenFlags.CREAT | OpenFlags.EXCL, pflags);
     return 'handle';
   };
-  nassh.sftp.fsp.onCreateFileRequested(
+  this.fsp.onCreateFileRequested(
       options,
       () => {
         assert.equal('handle', this.client.openedFiles[1]);
@@ -553,7 +523,7 @@ it('fsp-onDeleteEntry-missing-dir', function(done) {
     recursive: true,
   };
 
-  nassh.sftp.fsp.onDeleteEntryRequested(
+  this.fsp.onDeleteEntryRequested(
       options,
       assert.fail,
       (error) => {
@@ -580,7 +550,7 @@ it('fsp-onDeleteEntry-dir', function(done) {
     assert.equal('./dir', path);
     assert.isTrue(recursive);
   };
-  nassh.sftp.fsp.onDeleteEntryRequested(
+  this.fsp.onDeleteEntryRequested(
       options,
       done,
       assert.fail);
@@ -596,7 +566,7 @@ it('fsp-onDeleteEntry-missing-file', function(done) {
     recursive: false,
   };
 
-  nassh.sftp.fsp.onDeleteEntryRequested(
+  this.fsp.onDeleteEntryRequested(
       options,
       assert.fail,
       (error) => {
@@ -618,7 +588,7 @@ it('fsp-onDeleteEntry-file', function(done) {
   this.client.removeFile.return = (path) => {
     assert.equal('./path', path);
   };
-  nassh.sftp.fsp.onDeleteEntryRequested(
+  this.fsp.onDeleteEntryRequested(
       options,
       done,
       assert.fail);
@@ -641,7 +611,7 @@ it('fsp-onDeleteEntry-symlink', function(done) {
   this.client.removeFile.return = (path) => {
     assert.equal('./sym', path);
   };
-  nassh.sftp.fsp.onDeleteEntryRequested(
+  this.fsp.onDeleteEntryRequested(
       options,
       done,
       assert.fail);
@@ -653,7 +623,7 @@ it('fsp-onDeleteEntry-symlink', function(done) {
 it('fsp-onTruncate-missing', function(done) {
   const options = {fileSystemId: 'id', filePath: '/foo'};
 
-  nassh.sftp.fsp.onTruncateRequested(
+  this.fsp.onTruncateRequested(
       options,
       assert.fail,
       (error) => {
@@ -674,14 +644,13 @@ it('fsp-onTruncate-found', function(done) {
 
   this.client.openFile.return = (path, pflags) => {
     assert.equal('./foo', path);
-    assert.equal(nassh.sftp.packets.OpenFlags.CREAT |
-                 nassh.sftp.packets.OpenFlags.TRUNC, pflags);
+    assert.equal(OpenFlags.CREAT | OpenFlags.TRUNC, pflags);
     return 'handle';
   };
   this.client.closeFile.return = (handle) => {
     assert.equal('handle', handle);
   };
-  nassh.sftp.fsp.onTruncateRequested(
+  this.fsp.onTruncateRequested(
       options,
       () => {
         assert.deepStrictEqual([], Object.keys(this.client.openedFiles));
@@ -696,7 +665,7 @@ it('fsp-onTruncate-found', function(done) {
 it('fsp-onCloseFile-missing', function(done) {
   const options = {fileSystemId: 'id', openRequestId: 1};
 
-  nassh.sftp.fsp.onCloseFileRequested(
+  this.fsp.onCloseFileRequested(
       options,
       assert.fail,
       (error) => {
@@ -715,7 +684,7 @@ it('fsp-onCloseFile-found', function(done) {
   this.client.closeFile.return = (handle) => {
     assert.equal('handle', handle);
   };
-  nassh.sftp.fsp.onCloseFileRequested(
+  this.fsp.onCloseFileRequested(
       options,
       () => {
         assert.deepStrictEqual([], Object.keys(this.client.openedFiles));
@@ -730,7 +699,7 @@ it('fsp-onCloseFile-found', function(done) {
 it('fsp-onCreateDirectory-missing', function(done) {
   const options = {fileSystemId: 'id', directoryPath: '/foo'};
 
-  nassh.sftp.fsp.onCreateDirectoryRequested(
+  this.fsp.onCreateDirectoryRequested(
       options,
       assert.fail,
       (error) => {
@@ -749,7 +718,7 @@ it('fsp-onCreateDirectory-recursive', function(done) {
     recursive: true,
   };
 
-  nassh.sftp.fsp.onCreateDirectoryRequested(
+  this.fsp.onCreateDirectoryRequested(
       options,
       assert.fail,
       (error) => {
@@ -767,7 +736,7 @@ it('fsp-onCreateDirectory-found', function(done) {
   this.client.makeDirectory.return = (path) => {
     assert.equal('./foo', path);
   };
-  nassh.sftp.fsp.onCreateDirectoryRequested(
+  this.fsp.onCreateDirectoryRequested(
       options,
       done,
       assert.fail);
@@ -779,7 +748,7 @@ it('fsp-onCreateDirectory-found', function(done) {
 it('fsp-onMoveEntry-missing', function(done) {
   const options = {fileSystemId: 'id', sourcePath: '/src', targetPath: '/dst'};
 
-  nassh.sftp.fsp.onMoveEntryRequested(
+  this.fsp.onMoveEntryRequested(
       options,
       assert.fail,
       (error) => {
@@ -798,7 +767,7 @@ it('fsp-onMoveEntry-found', function(done) {
     assert.equal('./src', sourcePath);
     assert.equal('./dst', targetPath);
   };
-  nassh.sftp.fsp.onMoveEntryRequested(
+  this.fsp.onMoveEntryRequested(
       options,
       done,
       assert.fail);
@@ -810,7 +779,7 @@ it('fsp-onMoveEntry-found', function(done) {
 it('fsp-onReadFile-missing', function(done) {
   const options = {fileSystemId: 'id', openRequestId: 1};
 
-  nassh.sftp.fsp.onReadFileRequested(
+  this.fsp.onReadFileRequested(
       options,
       (chunk, hasMore) => assert.fail(),
       (error) => {
@@ -825,7 +794,7 @@ it('fsp-onReadFile-missing', function(done) {
 it('fsp-onCopyEntry-missing', function(done) {
   const options = {fileSystemId: 'id', sourcePath: '/src', targetPath: '/dst'};
 
-  nassh.sftp.fsp.onCopyEntryRequested(
+  this.fsp.onCopyEntryRequested(
       options,
       assert.fail,
       (error) => {
@@ -854,7 +823,7 @@ it('fsp-onCopyEntry-symlink', function(done) {
     assert.equal('/sym', target);
     assert.equal('./dst', path);
   };
-  nassh.sftp.fsp.onCopyEntryRequested(
+  this.fsp.onCopyEntryRequested(
       options,
       done,
       assert.fail);
@@ -864,16 +833,16 @@ it('fsp-onCopyEntry-symlink', function(done) {
  * Verify onUnmount works normally.
  */
 it('fsp-onUnmount-exit', function() {
-  // Create a dummy instance mock that has an exit method.
+  // Create a stub instance that has an exit method.
   let exitStatus;
-  nassh.sftp.fsp.sftpInstances['id'] = {
-    sftpClient: /** @type {!nassh.sftp.Client} */ ({}),
+  this.fsp.addMount('id', {
+    sftpClient: /** @type {!sftpClient} */ ({}),
     exit: (status) => exitStatus = status,
-  };
+  });
 
   // The tests don't have access to chrome.fileSystemProvider, so stub out the
   // success & error callbacks since they won't be used currently.
-  nassh.sftp.fsp.onUnmountRequested(
+  this.fsp.onUnmountRequested(
       {fileSystemId: 'id'},
       assert.fail,
       assert.fail);

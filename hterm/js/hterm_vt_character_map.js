@@ -1,8 +1,10 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import {lib} from '../../libdot/index.js';
+
+import {hterm} from '../index.js';
 
 /**
  * Character map object.
@@ -28,7 +30,7 @@ hterm.VT.CharacterMap = function(description, glmap) {
   this.GL = null;
 
   // Always keep an unmodified reference to the map.
-  // This allows us to sanely reset back to the original state.
+  // This allows us to easily reset back to the original state.
   this.glmapBase_ = glmap;
 
   // Now sync the internal state as needed.
@@ -60,8 +62,8 @@ hterm.VT.CharacterMap.prototype.sync_ = function(glmap = undefined) {
     this.glmap_ = this.glmapBase_;
   }
 
-  const glchars = Object.keys(lib.notNull(this.glmap_)).map((key) =>
-      '\\x' + lib.f.zpad(key.charCodeAt(0).toString(16), 2));
+  const glchars = Object.keys(lib.notNull(this.glmap_)).map(
+      (key) => '\\x' + lib.f.zpad(key.charCodeAt(0).toString(16), 2));
   this.glre_ = new RegExp('[' + glchars.join('') + ']', 'g');
 
   this.GL = (str) => str.replace(this.glre_, (ch) => this.glmap_[ch]);
@@ -114,7 +116,7 @@ hterm.VT.CharacterMaps = function() {
   this.maps_ = hterm.VT.CharacterMaps.DefaultMaps;
 
   // Always keep an unmodified reference to the map.
-  // This allows us to sanely reset back to the original state.
+  // This allows us to easily reset back to the original state.
   this.mapsBase_ = this.maps_;
 };
 

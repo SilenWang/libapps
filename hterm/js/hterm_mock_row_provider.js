@@ -1,13 +1,15 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
+
+import {hterm} from '../index.js';
 
 /**
  * MockRowProvider implements RowProvider for tests.
  *
  * @implements {hterm.RowProvider}
  */
-class MockRowProvider {
+export class MockRowProvider {
   /**
    * @param {!Document} document Document.
    * @param {number} count Number of visible rows.

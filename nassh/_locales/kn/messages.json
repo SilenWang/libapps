@@ -3,7 +3,7 @@
 		"message": "ಫೈಲ್ ಸಿಸ್ಟಂ ಅನ್ನು ಈಗಾಗಲೇ ಅಳವಡಿಸಲಾಗಿದೆ!"
 	},
 	"backup_prefs": {
-		"message": "ಬ್ಯಾಕಪ್ ಅನ್ನು ಉಳಿಸಿ"
+		"message": "ಬ್ಯಾಕಪ್ ಅನ್ನು ಸೇವ್ ಮಾಡಿ"
 	},
 	"bad_destination": {
 		"message": "ಗಮ್ಯಸ್ಥಾನವನ್ನು ಪಾರ್ಸ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ: $1"
@@ -32,6 +32,9 @@
 	"command_startup_failed": {
 		"message": "$1 ಅನ್ನು ಪ್ರಾರಂಭಿಸಲು ವಿಫಲವಾಗಿದೆ: $2"
 	},
+	"confirm_button_label": {
+		"message": "ದೃಢೀಕರಿಸಿ"
+	},
 	"connect_button_label": {
 		"message": "ಕನೆಕ್ಟ್ ಮಾಡಿ"
 	},
@@ -44,12 +47,6 @@
 	"connection_dialog_name": {
 		"message": "ಕನೆಕ್ಷನ್ ಡೈಲಾಗ್"
 	},
-	"console_crosh_options_notice": {
-		"message": "ಆಯ್ಕೆಗಳಿಗಾಗಿ ಮೀಸಲಾದ ಪುಟ ಇದೆ ಎಂದು ನಿಮಗೆ ತಿಳಿದಿತ್ತೇ?\nಇನ್ನು ಮುಂದೆ 'term_' ಅನ್ನು ನೇರವಾಗಿ ಮಾರ್ಪಡಿಸುವ ಅಗತ್ಯವಿಲ್ಲ!\nಇದನ್ನು ತೆರೆಯಲು $1 ಅನ್ನು ಒತ್ತಿ ಅಥವಾ ಇದನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿ:\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "ಆಯ್ಕೆಗಳಿಗಾಗಿ ಮೀಸಲಾದ ಪುಟ ಇದೆ ಎಂದು ನಿಮಗೆ ತಿಳಿದಿತ್ತೇ?\nಇನ್ನು ಮುಂದೆ 'term_' ಅನ್ನು ನೇರವಾಗಿ ಮಾರ್ಪಡಿಸುವ ಅಗತ್ಯವಿಲ್ಲ!\n$1"
-	},
 	"del_keycap": {
 		"message": "[DEL]"
 	},
@@ -57,7 +54,7 @@
 		"message": "ಅಳಿಸಿ"
 	},
 	"disconnect_message": {
-		"message": "NaCl ಪ್ಲಗ್‌ಇನ್ $1 ಸ್ಥಿತಿ ಕೋಡ್‌ನೊಂದಿಗೆ ನಿರ್ಗಮಿಸಿದೆ."
+		"message": "$1 ಸ್ಥಿತಿ ಕೋಡ್‌ನೊಂದಿಗೆ ಪ್ರೋಗ್ರಾಂನಿಂದ ನಿರ್ಗಮಿಸಲಾಗಿದೆ."
 	},
 	"enter_keycap": {
 		"message": "[ENTER]"
@@ -104,6 +101,9 @@
 	"field_username_placeholder": {
 		"message": "ಬಳಕೆದಾರರ ಹೆಸರು"
 	},
+	"file_label": {
+		"message": "ಫೈಲ್‌"
+	},
 	"found_relay": {
 		"message": "ರಿಲೇ ಸರ್ವರ್ ಕಂಡುಬಂದಿದೆ: $1"
 	},
@@ -122,11 +122,29 @@
 	"hterm_button_block": {
 		"message": "ನಿರ್ಬಂಧಿಸಿ"
 	},
+	"hterm_button_close": {
+		"message": "ಮುಚ್ಚಿರಿ"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "ಹುಡುಕುವ ಪಟ್ಟಿಯನ್ನು ಮುಚ್ಚಿ"
+	},
+	"hterm_button_find": {
+		"message": "ಹುಡುಕಿ"
+	},
+	"hterm_button_next": {
+		"message": "ಮುಂದಿನದು"
+	},
 	"hterm_button_page_down": {
 		"message": "ಕೆಳಗಿನ ಪುಟಕ್ಕೆ ಹೋಗಿ"
 	},
 	"hterm_button_page_up": {
 		"message": "ಮೇಲಿನ ಪುಟಕ್ಕೆ ಹೋಗಿ"
+	},
+	"hterm_button_previous": {
+		"message": "ಹಿಂದಿನದು"
+	},
+	"hterm_find_result_count": {
+		"message": "$1 ಹೊಂದಾಣಿಕೆಗಳು"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "$1 ಲೋಡ್ ಮಾಡುವಿಕೆ ವಿಫಲವಾಗಿದೆ"
@@ -239,6 +257,12 @@
 	"hterm_name_pref_environment": {
 		"message": "ಪರಿಸರದ ವೇರಿಯೇಬಲ್‌ಗಳು"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "ಹುಡುಕಾಟ ಫಲಿತಾಂಶಗಳ ಬಣ್ಣವನ್ನು ಹೈಲೈಟ್ ಮಾಡಿ"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "ಆಯ್ದ ಹುಡುಕಾಟ ಫಲಿತಾಂಶಗಳ ಬಣ್ಣವನ್ನು ಹೈಲೈಟ್ ಮಾಡಿ"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "ಪಠ್ಯ ಫಾಂಟ್ ಕುಟುಂಬ"
 	},
@@ -263,6 +287,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "ಡೀಫಾಲ್ಟ್ OS ಕೀಬೋರ್ಡ್ ಬೈಂಡಿಂಗ್‌ಗಳು/ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ಬಳಸಿ"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "ಸಾಲಿನ ಎತ್ತರದ ಪ್ಯಾಡಿಂಗ್ ಗಾತ್ರ"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "ಮೀಡಿಯಾ ಕೀಗಳು Fkey ಗಳಾಗಿರುತ್ತವೆ"
 	},
@@ -279,7 +306,7 @@
 		"message": "Page Up/Down ಕೀ ಸ್ಕ್ರಾಲ್ ನಡವಳಿಕೆ"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Alt+1..9 ಟ್ಯಾಬ್ ಬದಲಾವಣೆ ನಡವಳಿಕೆ"
+		"message": "Alt+1..9 ಸಹಾಯದಿಂದ ಟ್ಯಾಬ್/ಆ್ಯಪ್ ಬದಲಾಯಿಸಿ"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Ctrl+N ಹೊಸ ವಿಂಡೋ ನಡವಳಿಕೆ"
@@ -305,8 +332,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "ಡ್ರ್ಯಾಗ್ ಮತ್ತು ಡ್ರಾಪ್ ಮಾಡಿದರೆ, ಅಂಟಿಸಲು ಅನುಮತಿಸಿ"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "ಎನ್‌ಕೋಡಿಂಗ್ ಅನ್ನು ಸ್ವೀಕರಿಸಿ"
+	"hterm_name_pref_screen_border_color": {
+		"message": "ಸ್ಕ್ರೀನ್‌ನ ಅಂಚಿನ ಬಣ್ಣ"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "ಸ್ಕ್ರೀನ್‌ನ ಅಂಚಿನ ಗಾತ್ರ"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "ಸ್ಕ್ರೀನ್ ಪ್ಯಾಡಿಂಗ್ ಗಾತ್ರ"
@@ -350,6 +380,9 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "ಸ್ವಯಂಚಾಲಿತ ಆಯ್ಕೆ ನಿಲುಗಡೆ (ಬಲಕ್ಕೆ)"
 	},
+	"hterm_notify_copy": {
+		"message": "ನಕಲಿಸಲಾಗಿದೆ"
+	},
 	"hterm_options_button_label": {
 		"message": "ಆಯ್ಕೆಗಳು"
 	},
@@ -363,7 +396,7 @@
 		"message": "ಟರ್ಮಿನಲ್‌ನಲ್ಲಿ ಚಿತ್ರಗಳನ್ನು ಪ್ರದರ್ಶಿಸಲು ರಿಮೋಟ್ ಹೋಸ್ಟ್‌ಗೆ ಅನುಮತಿಸಬೇಕೇ.\n\nಡೀಫಾಲ್ಟ್ ಆಗಿ, ಆಯ್ಕೆ ಮಾಡುವವರೆಗೆ ನಾವು ಪ್ರಾಂಪ್ಟ್ ಮಾಡುತ್ತೇವೆ."
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "ಇದನ್ನು ಹೊಂದಿಸಿದರೆ, Chrome OS Alt+ಬ್ಯಾಕ್‌ಸ್ಪೇಸ್->ಅಳಿಸಿ ಮರುನಕ್ಷೆ ಮಾಡುವಿಕೆಯನ್ನು ರದ್ದುಗೊಳಿಸುತ್ತದೆ, ಇದರಿಂದ Alt+ಬ್ಯಾಕ್‌ಸ್ಪೇಸ್ ನಿಜವಾಗಿಯೂ Alt+ಬ್ಯಾಕ್‌ಸ್ಪೇಸ್ ಆಗಿರುತ್ತದೆ."
+		"message": "ಇದನ್ನು ಸೆಟ್ ಮಾಡಿದರೆ, ChromeOS Alt+ಬ್ಯಾಕ್‌ಸ್ಪೇಸ್->ಅಳಿಸಿ ರೀಮ್ಯಾಪ್ ಅನ್ನು ರದ್ದುಗೊಳಿಸುತ್ತದೆ, ಇದರಿಂದ Alt+ಬ್ಯಾಕ್‌ಸ್ಪೇಸ್ ನಿಜವಾಗಿಯೂ Alt+ಬ್ಯಾಕ್‌ಸ್ಪೇಸ್ ಆಗಿರುತ್ತದೆ."
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "AltGr ಪತ್ತೆಹಚ್ಚುವಿಕೆ ಹ್ಯೂರಿಸ್ಟಿಕ್ ಒಂದನ್ನು ಆಯ್ಕೆ ಮಾಡಿ.\n\n'ಶೂನ್ಯ': navigator.language ಆಧಾರದ ಮೇಲೆ ಸ್ವಯಂ-ಪತ್ತೆಮಾಡಿ:\n      'en-us' => 'ಯಾವುದೂ ಇಲ್ಲ', ಇಲ್ಲದಿದ್ದರೆ => 'right-alt'\n'ಯಾವುದೂ ಇಲ್ಲ': ಯಾವುದೇ AltGr ಸಂಬಂಧಿತ ಅನುಕರಣೆಯನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ.\n'ctrl-alt': Ctrl+Alt ಎಂದರೆ AltGr ಎಂದು ಭಾವಿಸಿ.\n'left-alt': ಎಡ Alt ಎಂದರೆ AltGr ಎಂದು ಭಾವಿಸಿ.\n'right-alt': ಬಲ Alt ಎಂದರೆ AltGr ಎಂದು ಭಾವಿಸಿ."
@@ -381,7 +414,7 @@
 		"message": "ಬೇರೆ ಯಾವುದೇ ಬಣ್ಣದ ಗುಣಲಕ್ಷಣಗಳನ್ನು ಹೊಂದಿಲ್ಲದ ಪಠ್ಯಕ್ಕಾಗಿ ಹಿನ್ನೆಲೆ ಬಣ್ಣ."
 	},
 	"hterm_pref_background_image": {
-		"message": "ಹಿನ್ನೆಲೆಯ ಚಿತ್ರದ CSS ಮೌಲ್ಯ. ಚಿತ್ರ ಬೇಡದಿದ್ದರೆ ಅದನ್ನು ಖಾಲಿ ಬಿಡಿ.\n\nಉದಾಹರಣೆಗೆ:\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "ಹಿನ್ನೆಲೆಯ ಚಿತ್ರದ CSS ಮೌಲ್ಯ. ಚಿತ್ರ ಬೇಡದಿದ್ದರೆ ಅದನ್ನು ಖಾಲಿ ಬಿಡಿ.\n\nಉದಾಹರಣೆಗೆ:\n  url(https://hterm.org/x/example/bg-img)\n  linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "ಹಿನ್ನೆಲೆಯ ಚಿತ್ರದ ಸ್ಥಾನದ CSS ಮೌಲ್ಯ.\n\nಉದಾಹರಣೆಗೆ:\n  10% 10%\n  ಕೇಂದ್ರ"
@@ -429,7 +462,7 @@
 		"message": "ಗೋಚರಿಸುವ ಪಠ್ಯ ಕರ್ಸರ್‌ನ ಆಕಾರ. ಟರ್ಮಿನಲ್ ಎಸ್ಕೇಪ್ ಅನುಕ್ರಮಗಳ ಮೂಲಕ ಇದನ್ನು ರನ್‌ಟೈಮ್‌ನಲ್ಲಿ ಬದಲಾಯಿಸಬಹುದು."
 	},
 	"hterm_pref_desktop_notification_bell": {
-		"message": "ಸರಿ ಎಂದಾದರೆ, ಟರ್ಮಿನಲ್ ಬೆಲ್‌ಗಳು ಹಿನ್ನೆಲೆಯಲ್ಲಿ ವೆಬ್‌ ಅಧಿಸೂಚನೆಯೊಂದನ್ನು ರಚಿಸುತ್ತವೆ. https://www.w3.org/TR/notifications/\n\nಅಧಿಸೂಚನೆಗಳನ್ನು ಪ್ರದರ್ಶಿಸಲು ಬಳಕೆದಾರರ ಅನುಮತಿ ಬೇಕಾಗುತ್ತದೆ. ಈ ಆಯ್ಕೆಯನ್ನು ಸರಿ ಎಂದು ಹೊಂದಿಸಿದ್ದರೆ, ಅಗತ್ಯವಿದ್ದರೆ ಬಳಕೆದಾರರ ಅನುಮತಿ ಕೇಳಲು hterm ಪ್ರಯತ್ನಿಸುತ್ತದೆ. ಈ ಅನುಮತಿ ವಿನಂತಿಯು ಬಳಕೆದಾರರ ಕ್ರಮದಿಂದ ಟ್ರಿಗರ್ ಆಗದೇ ಇದ್ದರೆ ಬ್ರೌಸರ್‌ಗಳು ಇದನ್ನು ತೋರಿಸದೇ ಇರಬಹುದು.\n\n\"ಅಧಿಸೂಚನೆಗಳು\" ಎಂಬ ಅನುಮತಿ ಹೊಂದಿರುವ Chrome ವಿಸ್ತರಣೆಗಳು ಅಧಿಸೂಚನೆಗಳನ್ನು ಪ್ರದರ್ಶಿಸಲು ಅನುಮತಿಯನ್ನು ಹೊಂದಿರುತ್ತವೆ."
+		"message": "ಸರಿ ಎಂದಾದರೆ, ಟರ್ಮಿನಲ್ ಬೆಲ್‌ಗಳು ಹಿನ್ನೆಲೆಯಲ್ಲಿ ವೆಬ್‌ ಅಧಿಸೂಚನೆಯೊಂದನ್ನು ರಚಿಸುತ್ತವೆ. https://www.w3.org/TR/notifications/\n\nಅಧಿಸೂಚನೆಗಳನ್ನು ಪ್ರದರ್ಶಿಸಲು ಬಳಕೆದಾರರ ಅನುಮತಿ ಬೇಕಾಗುತ್ತದೆ. ಈ ಆಯ್ಕೆಯನ್ನು ಸರಿ ಎಂದು ಹೊಂದಿಸಿದ್ದರೆ, ಅಗತ್ಯವಿದ್ದರೆ ಬಳಕೆದಾರರ ಅನುಮತಿ ಕೇಳಲು hterm ಪ್ರಯತ್ನಿಸುತ್ತದೆ. ಈ ಅನುಮತಿ ವಿನಂತಿಯು ಬಳಕೆದಾರರ ಕ್ರಮದಿಂದ ಟ್ರಿಗರ್ ಆಗದೇ ಇದ್ದರೆ ಬ್ರೌಸರ್‌ಗಳು ಇದನ್ನು ತೋರಿಸದೇ ಇರಬಹುದು.\n\n\"ಅಧಿಸೂಚನೆಗಳು\" ಎಂಬ ಅನುಮತಿ ಹೊಂದಿರುವ Chrome ಎಕ್ಸ್‌ಟೆನ್ಷನ್‌‌ಗಳು ಅಧಿಸೂಚನೆಗಳನ್ನು ಪ್ರದರ್ಶಿಸಲು ಅನುಮತಿಯನ್ನು ಹೊಂದಿರುತ್ತವೆ."
 	},
 	"hterm_pref_east_asian_ambiguous_as_two_column": {
 		"message": "ಪೂರ್ವ ಏಷ್ಯಾದ ಅಸ್ಪಷ್ಟ ಅಕ್ಷರಗಳು ಎರಡು ಕಾಲಮ್‌ಗಳಷ್ಟು ಅಗಲ ಇವೆಯೇ."
@@ -464,6 +497,12 @@
 	"hterm_pref_environment": {
 		"message": "ವಸ್ತುವಿನ ಹಾಗೆ, ಪರಿಸರ ವೇರಿಯಬಲ್‌ಗಳ ಪ್ರಾರಂಭಿಕ ಸೆಟ್‌."
 	},
+	"hterm_pref_find_result_color": {
+		"message": "ಹುಡುಕಾಟ ಫಲಿತಾಂಶಗಳನ್ನು ಹೈಲೈಟ್ ಮಾಡುವ ಹಿನ್ನೆಲೆ ಬಣ್ಣ."
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "ಆಯ್ದ ಹುಡುಕಾಟ ಫಲಿತಾಂಶವನ್ನು ಹೈಲೈಟ್ ಮಾಡುವ ಹಿನ್ನೆಲೆ ಬಣ್ಣ."
+	},
 	"hterm_pref_font_family": {
 		"message": "ಟರ್ಮಿನಲ್ ಪಠ್ಯಕ್ಕಾಗಿ ಡೀಫಾಲ್ಟ್ ಫಾಂಟ್ ಕುಟುಂಬ."
 	},
@@ -483,10 +522,13 @@
 		"message": "ಸರಿ ಎಂದಾದರೆ, ಟರ್ಮಿನಲ್‌ ಸ್ಕ್ರಾಲ್‌ಬಾರ್‌ ಅನ್ನು Home/End ನಿಯಂತ್ರಿಸುತ್ತದೆ ಮತ್ತು Shift+Home/Shift+End ಅನ್ನು ರಿಮೋಟ್‌ ಹೋಸ್ಟ್‌ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ತಪ್ಪು ಎಂದಾದರೆ, Home/End ಅನ್ನು ರಿಮೋಟ್‌ ಹೋಸ್ಟ್‌ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ ಮತ್ತು Shift+Home/Shift+End ಸ್ಕ್ರಾಲ್‌ ಆಗುತ್ತವೆ."
 	},
 	"hterm_pref_keybindings": {
-		"message": "ಕೀ ಕ್ರಿಯೆಗಳಿಗಾಗಿ ಕೀ ಅನುಕ್ರಮದ ನಕ್ಷೆ. ಕೀ ಅನುಕ್ರಮಗಳು ಶೂನ್ಯ ಅಥವಾ ಹೆಚ್ಚು ಮಾರ್ಪಡಿಸುವ ಕೀಗಳ ನಂತರ ಕೀ ಕೋಡ್ ಅನ್ನು ಒಳಗೊಂಡಿರುತ್ತವೆ. ಕೀ ಕೋಡ್‌ಗಳು ಡೆಸಿಮಲ್‌ ಅಥವಾ ಹೆಕ್ಸಾಡೆಸಿಮಲ್‌ ಸಂಖ್ಯೆಗಳನ್ನು ಹೊಂದಿರಬಹುದು ಅಥವಾ ಕೀ ಗುರುತಿಸುವಿಕೆಯಾಗಿರಬಹುದು. ಹೋಸ್ಟ್‌ಗೆ ಕಳುಹಿಸಲು ಕೀ ಕ್ರಿಯೆಗಳನ್ನು ಸ್ಟ್ರಿಂಗ್ ಅಥವಾ ಕ್ರಿಯೆಯ ಗುರುತಿಸುವಿಕೆಯ ರೂಪದಲ್ಲಿ ನಿರ್ದಿಷ್ಟಪಡಿಸಬಹುದು. ಫಾರ್ಮ್ಯಾಟ್‌ನ ಸಂಪೂರ್ಣ ವಿವರಣೆಗಾಗಿ, https://goo.gl/LWRndr ಅನ್ನು ನೋಡಿ. \n\nಮಾದರಿ ಕೀಬೈಂಡಿಂಗ್‌ಗಳು:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'ಹಲೋ ವರ್ಲ್ಡ್'\"\n}"
+		"message": "ಕೀ ಸಂಯೋಜನೆಗಳ ನಕ್ಷೆ ಮತ್ತು ಅನುಗುಣವಾದ ಕೀ ಕ್ರಿಯೆಗಳು. ಕೀ ಸಂಯೋಜನೆಗಳು ಶೂನ್ಯ ಅಥವಾ ಹೆಚ್ಚು ಮಾರ್ಪಡಿಸುವ ಕೀಗಳ ನಂತರ ಕೀ ಕೋಡ್ ಅನ್ನು ಒಳಗೊಂಡಿರುತ್ತವೆ. ಕೀ ಕೋಡ್‌ಗಳು ಡೆಸಿಮಲ್‌ ಅಥವಾ ಹೆಕ್ಸಾಡೆಸಿಮಲ್‌ ಸಂಖ್ಯೆಗಳನ್ನು ಹೊಂದಿರಬಹುದು ಅಥವಾ ಕೀ ಗುರುತಿಸುವಿಕೆಯಾಗಿರಬಹುದು. ಹೋಸ್ಟ್‌ಗೆ ಕಳುಹಿಸಲು ಕೀ ಕ್ರಿಯೆಗಳನ್ನು ಸ್ಟ್ರಿಂಗ್ ಅಥವಾ ಕ್ರಿಯೆಯ ಗುರುತಿಸುವಿಕೆಯ ರೂಪದಲ್ಲಿ ನಿರ್ದಿಷ್ಟಪಡಿಸಬಹುದು. ಫಾರ್ಮ್ಯಾಟ್‌ನ ಸಂಪೂರ್ಣ ವಿವರಣೆಗಾಗಿ, https://hterm.org/x/docs/keyboard-bindings ಅನ್ನು ನೋಡಿ. \n\nಮಾದರಿ ಕೀಬೈಂಡಿಂಗ್‌ಗಳು:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'ಹಲೋ ವರ್ಲ್ಡ್'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "hterm ನ ಸ್ವಂತ ಬಳಕೆಗಾಗಿ ಯಾವಾಗಲೂ ಕ್ಯಾಪ್ಚರ್ ಮಾಡುವ ಬದಲಿಗೆ ಸಾಮಾನ್ಯ OS ಕೀಬೋರ್ಡ್ ಬೈಂಡಿಂಗ್‌ಗಳನ್ನು ಗೌರವಿಸಬೇಕೇ."
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "ಟರ್ಮಿನಲ್ ಸ್ಕ್ರೀನ್‌ನ ಪ್ರತಿ ಸಾಲಿನ ನಡುವಿನ ಪ್ಯಾಡಿಂಗ್‌ನ ಗಾತ್ರ (ಪಿಕ್ಸೆಲ್‌ಗಳಲ್ಲಿ)."
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "ಸರಿ ಎಂದಾದರೆ, ಮೀಡಿಯಾ ಕೀಗಳನ್ನು ಅವುಗಳ ಸಮಾನಕ Fkey ಗೆ ಪರಿವರ್ತಿಸಿ. ತಪ್ಪು ಎಂದಾದರೆ, ಕೀಗಳನ್ನು ಬ್ರೌಸರ್ ನಿರ್ವಹಿಸಲಿ."
@@ -495,16 +537,16 @@
 		"message": "Meta ಕೀ ಅನ್ನು ಒತ್ತಿ ಹಿಡಿದಿರುವಾಗ ಕೀ ಅನ್ನು ಒತ್ತುವುದರ ಮೂಲಕ ESC ಪೂರ್ವಪ್ರತ್ಯಯವನ್ನು ಕಳುಹಿಸಲಾಗುವುದು.\n\nಉದಾಹರಣೆಗೆ, ಇದನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿದಾಗ, Meta+K ಅನ್ನು ಒತ್ತಿದರೆ ^[k ಅನ್ನು ಕಳುಹಿಸಲಾಗುತ್ತದೆ (Escape ಕೀ ಟೈಪ್ ಮಾಡಿದ ನಂತರ k ಕೀಲಿಯನ್ನು ಟೈಪ್ ಮಾಡಿದಾಗಲೂ ಹೀಗೆಯೇ ಆಗುತ್ತದೆ). ಇದನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿದಾಗ, k ಅನ್ನು ಮಾತ್ರ ಕಳುಹಿಸಲಾಗುತ್ತದೆ."
 	},
 	"hterm_pref_mouse_paste_button": {
-		"message": "ಮೌಸ್ ಮೂಲಕ ಅಂಟಿಸುವ ಬಟನ್ ಅಥವಾ ಸ್ವಯಂಪತ್ತೆಹಚ್ಚಲು null.\n\nಸ್ವಯಂ-ಪತ್ತೆಹಚ್ಚುವುದಕ್ಕಾಗಿ, X11-ಅಲ್ಲದ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳಿಗಾಗಿ (Chrome OS ಒಳಗೊಂಡಂತೆ) ಮಧ್ಯದ ಮೌಸ್ ಬಟನ್ ಅನ್ನು ನಾವು ಬಳಸುತ್ತೇವೆ. X11 ನಲ್ಲಿ, ನಾವು ಬಲ ಮೌಸ್ ಬಟನ್ ಅನ್ನು ಬಳಸುತ್ತೇವೆ (ಸ್ಥಳೀಯ ವಿಂಡೋ ನಿರ್ವಾಹಕವು ಮಧ್ಯದ ಮೌಸ್ ಬಟನ್ ಮೂಲಕ ಅಂಟಿಸಬೇಕಾದ ಕಾರಣ). \n\n0 == ಎಡ (ಪ್ರಾಥಮಿಕ) ಬಟನ್.\n1 == ಮಧ್ಯದ (ಆಕ್ಸಿಲರಿ) ಬಟನ್.\n2 == ಬಲ (ದ್ವಿತೀಯ) ಬಟನ್. \n\nಈ ಆಯ್ಕೆಯು \"right-click-paste\" ಸೆಟ್ಟಿಂಗ್‌ ಅನ್ನು ಪರಿಗಣಿಸುವುದಿಲ್ಲ.\n\nಗಮನಿಸಿ: ಇದು ಎಡ ಮತ್ತು ಬಲಗೈ ಮೌಸ್‌ಗಳನ್ನು ಸರಿಯಾಗಿ ನಿರ್ವಹಿಸುತ್ತದೆ."
+		"message": "ಪೇಸ್ಟ್ ಮಾಡುವುದಕ್ಕಾಗಿ ಬಳಸುವ ಮೌಸ್ ಬಟನ್.\n\nಸ್ವಯಂಪತ್ತೆಹಚ್ಚುವಿಕೆಗಾಗಿ, X11-ಅಲ್ಲದ ಪ್ಲ್ಯಾಟ್‌ಫಾರ್ಮ್‌ಗಳಲ್ಲಿ (ChromeOS ಸೇರಿದಂತೆ) ನಾವು ಮೌಸ್‌ನ ಮಧ್ಯದ ಬಟನ್ ಅನ್ನು ಬಳಸುತ್ತೇವೆ. X11 ನಲ್ಲಿ, ನಾವು ಮೌಸ್‌ನ ಬಲ ಬಟನ್ ಅನ್ನು ಬಳಸುತ್ತೇವೆ (ಏಕೆಂದರೆ, ವಿಂಡೋ ನಿರ್ವಾಹಕವು ಮೌಸ್‌ನ ಮಧ್ಯದ ಬಟನ್‌ನ ಮೂಲಕ ಪೇಸ್ಟ್ ಮಾಡಬೇಕಾಗುತ್ತದೆ).\n\n0 == ಎಡ (ಪ್ರೈಮರಿ) ಬಟನ್.\n1 == ಮಧ್ಯದ (ಆಕ್ಸಿಲರಿ) ಬಟನ್.\n2 == ಬಲ (ಸೆಕೆಂಡರಿ) ಬಟನ್.\n\nಈ ಆಯ್ಕೆಯು ಬಲ-ಕ್ಲಿಕ್ ಪೇಸ್ಟ್ ಸೆಟ್ಟಿಂಗ್ ಅನ್ನು ಪರಿಗಣಿಸುವುದಿಲ್ಲ.\n\nಗಮನಿಸಿ: ಪ್ರೈಮರಿ ಮತ್ತು ಸಕೆಂಡರಿ ಬಟನ್‌ಗಳನ್ನು ಎಡ ಮತ್ತು ಬಲಗೈ ಮೈಸ್ ಮೂಲಕ ನಿಮಗಾಗಿ ನಿರ್ವಹಿಸಲಾಗುತ್ತದೆ."
 	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "ಬಲ ಮೌಸ್‌ ಬಟನ್‌ ಕ್ಲಿಕ್‌ ಮಾಡಿದರೆ ಅಂಟಿಸಿ.\n\nಈ ಆಯ್ಕೆಯು \"ಮೌಸ್-ಪೇಸ್ಟ್-ಬಟನ್\" ಸೆಟ್ಟಿಂಗ್‌ ಅನ್ನು ಪರಿಗಣಿಸುವುದಿಲ್ಲ.\n\nಗಮನಿಸಿ: ಇದು ಎಡ ಮತ್ತು ಬಲಗೈ ಮೌಸ್‌ಗಳನ್ನು ಸರಿಯಾಗಿ ನಿರ್ವಹಿಸುತ್ತದೆ."
+		"message": "ಬಲ ಮೌಸ್ ಬಟನ್ ಕ್ಲಿಕ್‌ಗಳಲ್ಲಿ ಅಂಟಿಸಿ.\n\nಈ ಆಯ್ಕೆಯು \"ಮೌಸ್-ಪೇಸ್ಟ್-ಬಟನ್\" ಸೆಟ್ಟಿಂಗ್ ಅನ್ನು ಪರಿಗಣಿಸುವುದಿಲ್ಲ.\n\nಗಮನಿಸಿ: ಪ್ರಾಥಮಿಕ ಮತ್ತು ದ್ವಿತೀಯ ಬಟನ್‌ಗಳನ್ನು ಎಡ ಮತ್ತು ಬಲಗೈ ಮೌಸ್‌ಗಳೊಂದಿಗೆ ನಿಮಗಾಗಿ ನಿರ್ವಹಿಸಲಾಗುತ್ತದೆ."
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "ಸರಿ ಎಂದಾದರೆ, Page Up/Page Down, ಟರ್ಮಿನಲ್ ಸ್ಕ್ರಾಲ್‌ಬಾಲ್ ಅನ್ನು ನಿಯಂತ್ರಿಸುತ್ತದೆ ಮತ್ತು Shift+Page Up/Shift+Page Down ಅನ್ನು ರಿಮೋಟ್‌ ಹೋಸ್ಟ್‌ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ತಪ್ಪು ಎಂದಾದರೆ, Page Up/Page Down ಅನ್ನು ರಿಮೋಟ್‌ ಹೋಸ್ಟ್‌ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ ಮತ್ತು Shift+Page Up/Shift+Page Down ಸ್ಕ್ರಾಲ್‌ ಮಾಡುತ್ತವೆ."
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "Alt+1..9 ಅನ್ನು ಬ್ರೌಸರ್‌ಗೆ ರವಾನಿಸಬೇಕೇ.\n\nಬ್ರೌಸರ್ ಟ್ಯಾಬ್‌ನಲ್ಲಿ hterm ರನ್ ಮಾಡುವಾಗ ಇದು ಉಪಯುಕ್ತವಾಗಿರುತ್ತದೆ, ಇದರಿಂದ ನೀವು Chrome ನ \"ಟ್ಯಾಬ್‌ಗೆ ಬದಲಿಸಿ\" ಕೀಬೋರ್ಡ್ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ಕಳೆದುಕೊಳ್ಳುವುದಿಲ್ಲ. ಟ್ಯಾಬ್‌ನಲ್ಲಿ ರನ್ ಮಾಡದೇ ಇದ್ದಾಗ ಈ ಕೀಗಳನ್ನು ಹೋಸ್ಟ್‌ಗೆ ಕಳುಹಿಸುವುದು ಉತ್ತಮ, ಇದರಿಂದ ಅವುಗಳನ್ನು vim ಅಥವಾ emacs ನಲ್ಲಿ ಬಳಸಬಹುದಾಗಿದೆ. \n\nಸರಿ ಎಂದಾದರೆ, Alt+1..9 ಅನ್ನು ಬ್ರೌಸರ್ ಮೂಲಕ ನಿರ್ವಹಿಸಲಾಗುತ್ತದೆ. ತಪ್ಪು ಎಂದಾದರೆ, Alt+1..9 ಅನ್ನು ಹೋಸ್ಟ್‌ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. null ಆಗಿದ್ದರೆ, ಸ್ವಯಂ ಪತ್ತೆಹಚ್ಚುವಿಕೆಯು ಬ್ರೌಸರ್ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಮತ್ತು ವಿಂಡೋ ಪ್ರಕಾರವನ್ನು ಆಧರಿಸಿರುತ್ತದೆ."
+		"message": "Alt+1..9 ಅನ್ನು ಬ್ರೌಸರ್‌ಗೆ ರವಾನಿಸಬೇಕೇ.\n\nಬ್ರೌಸರ್ ಟ್ಯಾಬ್‌ನಲ್ಲಿ hterm ರನ್ ಮಾಡುವಾಗ ಇದು ಉಪಯುಕ್ತವಾಗಿರುತ್ತದೆ, ಇದರಿಂದ ನೀವು Chrome ನ \"ಟ್ಯಾಬ್/ಆ್ಯಪ್‌ಗೆ ಬದಲಿಸಿ\" ಕೀಬೋರ್ಡ್ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ಕಳೆದುಕೊಳ್ಳುವುದಿಲ್ಲ. ಟ್ಯಾಬ್‌ನಲ್ಲಿ ರನ್ ಮಾಡದೇ ಇದ್ದಾಗ ಈ ಕೀಗಳನ್ನು ಹೋಸ್ಟ್‌ಗೆ ಕಳುಹಿಸುವುದು ಉತ್ತಮ, ಇದರಿಂದ ಅವುಗಳನ್ನು vim ಅಥವಾ emacs ನಲ್ಲಿ ಬಳಸಬಹುದಾಗಿದೆ. \n\nಸರಿ ಎಂದಾದರೆ, Alt+1..9 ಅನ್ನು ಬ್ರೌಸರ್ ಮೂಲಕ ನಿರ್ವಹಿಸಲಾಗುತ್ತದೆ. ತಪ್ಪು ಎಂದಾದರೆ, Alt+1..9 ಅನ್ನು ಹೋಸ್ಟ್‌ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ಒಂದು ವೇಳೆ ಶೂನ್ಯವಾಗಿದ್ದರೆ, ಬ್ರೌಸರ್ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಮತ್ತು ವಿಂಡೋ ಪ್ರಕಾರವನ್ನು ಆಧರಿಸಿ ಸ್ವಯಂ ಪತ್ತೆಹಚ್ಚಲಾಗುತ್ತದೆ ."
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "Ctrl+N ಅನ್ನು ಬ್ರೌಸರ್‌ಗೆ ಕಳುಹಿಸಬೇಕೇ.\n\nಸರಿ ಎಂದಾದರೆ, Ctrl+N ಅನ್ನು ಬ್ರೌಸರ್, \"ಹೊಸ ವಿಂಡೋ\" ಕೀಬೋರ್ಡ್ ಶಾರ್ಟ್‌ಕಟ್ ಎಂಬ ಹಾಗೆ ನಿರ್ವಹಿಸುತ್ತದೆ. ತಪ್ಪು ಎಂದಾದರೆ, Ctrl+N ಅನ್ನು ಹೋಸ್ಟ್‌ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ."
@@ -530,8 +572,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "ಸರಿ ಎಂದಾದರೆ, ಡ್ರ್ಯಾಗ್ ಮತ್ತು ಡ್ರಾಪ್ ಮಾಡಿದ ಪಠ್ಯವನ್ನು ಟರ್ಮಿನಲ್‌ನಲ್ಲಿ ಅಂಟಿಸಲಾಗುತ್ತದೆ.\nತಪ್ಪು ಎಂದಾದರೆ, ಡ್ರಾಪ್ ಮಾಡಿದ ಪಠ್ಯವನ್ನು ನಿರ್ಲಕ್ಷಿಸಲಾಗುತ್ತದೆ."
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "ಹೋಸ್ಟ್‌ನಿಂದ ಸ್ವೀಕರಿಸಲಾದ ಡೇಟಾಕ್ಕಾಗಿ ನಿರೀಕ್ಷಿತ ಎನ್‌ಕೋಡಿಂಗ್ ಅನ್ನು ಹೊಂದಿಸಿ.\nಎನ್‌ಕೋಡಿಂಗ್‌ಗಳು ಹೊಂದಾಣಿಕೆಯಾಗದಿದ್ದಲ್ಲಿ, ವಿಷುವಲ್ ದೋಷಗಳನ್ನು ಗಮನಿಸುವ ಸಾಧ್ಯತೆಯಿದೆ.\n\nಮಾನ್ಯ ಮೌಲ್ಯಗಳೆಂದರೆ 'utf-8' ಮತ್ತು 'raw' ಆಗಿವೆ."
+	"hterm_pref_screen_border_color": {
+		"message": "ಟರ್ಮಿನಲ್ ಸ್ಕ್ರೀನ್‌ನ ಸುತ್ತಲಿನ ಅಂಚಿನ ಬಣ್ಣ.\n\nಇದು ಟರ್ಮಿನಲ್ ಸ್ಕ್ರೀನ್ ಸುತ್ತಲಿನ ಅಂಚಿನ ಬಣ್ಣವನ್ನು ನಿಯಂತ್ರಿಸುತ್ತದೆ, ಇದರಿಂದ ಸ್ಕ್ರೀನ್‌ನ ಬದಿಗಳಲ್ಲಿ ಗೋಚರವಾಗುವ ಗೆರೆ ರಚಿಸಬಹುದು."
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "ಟರ್ಮಿನಲ್ ಸ್ಕ್ರೀನ್‌ನ ಸುತ್ತಲಿನ ಅಂಚಿನ ಗಾತ್ರ, ಪಿಕ್ಸೆಲ್‌ಗಳಲ್ಲಿ.\n\nಇದು ಟರ್ಮಿನಲ್ ಸ್ಕ್ರೀನ್ ಸುತ್ತಲಿನ ಅಂಚಿನ ಗಾತ್ರವನ್ನು ನಿಯಂತ್ರಿಸುತ್ತದೆ, ಇದರಿಂದ ಸ್ಕ್ರೀನ್‌ನ ಬದಿಗಳಲ್ಲಿ ಗೋಚರವಾಗುವ ಗೆರೆ ರಚಿಸಬಹುದು."
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "ಟರ್ಮಿನಲ್ ಸ್ಕ್ರೀನ್‌ನ ಅಂಚಿನ ಸುತ್ತ ಪ್ಯಾಡಿಂಗ್‌ನ ಗಾತ್ರ (ಪಿಕ್ಸೆಲ್‌ಗಳಲ್ಲಿ).\n\nಇದು ಟರ್ಮಿನಲ್ ಸ್ಕ್ರೀನ್‌ ಸುತ್ತಲಿನ ಅಂಚಿನ ಗಾತ್ರವನ್ನು ನಿಯಂತ್ರಿಸುತ್ತದೆ, ಇದರಿಂದ ಬಳಕೆದಾರರು ಸ್ಕ್ರೀನ್‌ನ ಬದಿಗಳಿಗೆ ಕೆಲವು ಗೋಚರಿಸುವ ಪ್ಯಾಡಿಂಗ್ ಅನ್ನು ಸೇರಿಸಬಹುದು."
@@ -588,7 +633,7 @@
 		"message": "ಎನ್‌ಕೋಡಿಂಗ್‌"
 	},
 	"hterm_title_pref_extensions": {
-		"message": "ವಿಸ್ತರಣೆಗಳು"
+		"message": "ಎಕ್ಸ್‌ಟೆನ್ಷನ್‌‌ಗಳು"
 	},
 	"hterm_title_pref_keyboard": {
 		"message": "ಕೀಬೋರ್ಡ್"
@@ -638,9 +683,6 @@
 	"loading_label": {
 		"message": "ಲೋಡ್ ಆಗುತ್ತಿದೆ..."
 	},
-	"migrate_to_ext": {
-		"message": "ಸೂಚನೆ: ಹೊಸ, Secure Shell ವಿಸ್ತರಣೆಗೆ ಡೇಟಾವನ್ನು ರವಾನಿಸಿ ($1).\nChrome ಆ್ಯಪ್‌ಗಳನ್ನು ತಡೆಹಿಡಿಯಲಾಗಿದೆ, ಆದ್ದರಿಂದ ಈ ಆವೃತ್ತಿಯು ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಸ್ವೀಕರಿಸುವುದಿಲ್ಲ.\nಹೆಚ್ಚಿನ ವಿವರಗಳಿಗಾಗಿ, ಡೇಟಾ ರವಾನೆ ಮಾರ್ಗಸೂಚಿಯನ್ನು ($2) ನೋಡಿ."
-	},
 	"missing_param": {
 		"message": "ಬಿಟ್ಟುಹೋಗಿರುವ ಪ್ಯಾರಾಮೀಟರ್: $1"
 	},
@@ -657,7 +699,7 @@
 		"message": "ಫೈಲ್ ಅನ್ನು ಟರ್ಮಿನಲ್‌ನಲ್ಲಿ ಡಂಪ್ ಮಾಡಿ"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಡೈರೆಕ್ಟರಿಯನ್ನು ಬದಲಾಯಿಸಿ"
+		"message": "ರಿಮೋಟ್ ಆಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಡೈರೆಕ್ಟರಿಯನ್ನು ಬದಲಾಯಿಸಿ"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "ಪಾಥ್‌ಗಳ ಗುಂಪನ್ನು ಬದಲಾಯಿಸಿ"
@@ -672,7 +714,7 @@
 		"message": "ತೆರವುಗೊಳಿಸಿ"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "ಪ್ರಸ್ತುತ ಟರ್ಮಿನಲ್ ಪರದೆಯನ್ನು ತೆರವುಗೊಳಿಸಿ."
+		"message": "ಪ್ರಸ್ತುತ ಟರ್ಮಿನಲ್ ಸ್ಕ್ರೀನ್ ಅನ್ನು ತೆರವುಗೊಳಿಸಿ"
 	},
 	"nasftp_cmd_clip": {
 		"message": "ಕ್ಲಿಪ್"
@@ -693,7 +735,7 @@
 		"message": "ನಕಲಿಸಿ"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "ಮೂಲ ವಿಷಯವನ್ನು ಗಮ್ಯಸ್ಥಾನದಲ್ಲಿ ನಕಲಿಸಿ"
+		"message": "ರಿಮೋಟ್ ಪಾಥ್ ಒಂದನ್ನು ಬೇರೊಂದು ರಿಮೋಟ್ ಪಾಥ್‌ಗೆ ನಕಲಿಸಿ"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "ಫೈಲ್‌ಗಳನ್ನು ಅಳಿಸಿ"
@@ -717,13 +759,16 @@
 		"message": "ಫೈಲ್ ಅನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ: $1 ಅನ್ನು $2 ಎಂಬ ಹಾಗೆ"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "ಫೈಲ್‌ಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
+		"message": "ಒಂದು ಫೈಲ್ ಅನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
 	},
 	"nasftp_cmd_help": {
 		"message": "ಸಹಾಯ"
 	},
 	"nasftp_cmd_help_help": {
-		"message": "ಈ ಸಹಾಯ ಪರದೆ"
+		"message": "ಈ ಸಹಾಯ ಸ್ಕ್ರೀನ್"
+	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "ಸ್ಥಳೀಯವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಡೈರೆಕ್ಟರಿಯನ್ನು ಬದಲಾಯಿಸಿ"
 	},
 	"nasftp_cmd_list": {
 		"message": "ಪಟ್ಟಿ"
@@ -731,8 +776,20 @@
 	"nasftp_cmd_list_help": {
 		"message": "ಡೈರೆಕ್ಟರಿಯ ವಿವರಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಿ"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "ಸ್ಥಳೀಯ ಡೈರೆಕ್ಟರಿಯ ವಿವರಗಳನ್ನು ಪಟ್ಟಿಮಾಡಿ"
+	},
 	"nasftp_cmd_ln_help": {
 		"message": "ಪಾಥ್‌ನಲ್ಲಿ, ಲಕ್ಷ್ಯದತ್ತ ಗುರಿ ಮಾಡಿರುವ ಲಿಂಕ್ ಅನ್ನು ರಚಿಸಿ"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "ಪ್ರಸ್ತುತ ಸ್ಥಳೀಯವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಡೈರೆಕ್ಟರಿಯನ್ನು ತೋರಿಸಿ"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "ಸ್ಥಳೀಯವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಡೈರೆಕ್ಟರಿ: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "ಅನೇಕ ಫೈಲ್‌ಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "ಡೈರೆಕ್ಟರಿಗಳನ್ನು ರಚಿಸಿ"
@@ -743,11 +800,26 @@
 	"nasftp_cmd_move_help": {
 		"message": "ಫೈಲ್ ಅನ್ನು ಮರುಹೆಸರಿಸಿ"
 	},
+	"nasftp_cmd_mput_help": {
+		"message": "ಅನೇಕ ಫೈಲ್ ಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "ಅನೇಕ ಫೈಲ್‌ಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡುವುದನ್ನು ಪುನರಾರಂಭಿಸಿ"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "ಅನೇಕ ಫೈಲ್‌ಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡುವುದನ್ನು ಪುನರಾರಂಭಿಸಿ"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "ಆದ್ಯತೆಗಳು"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "ಆದ್ಯತೆಯೊಂದನ್ನು ಸೆಟ್ ಮಾಡಿ ಅಥವಾ ಅನ್‌ಸೆಟ್ ಮಾಡಿ"
+	},
 	"nasftp_cmd_prompt": {
 		"message": "ಪ್ರಾಂಪ್ಟ್"
 	},
 	"nasftp_cmd_prompt_help": {
-		"message": "ಪ್ರಾಂಪ್ಟ್ ಸ್ಟ್ರಿಂಗ್ ಅನ್ನು ಹೊಂದಿಸಿ"
+		"message": "ಪ್ರಾಂಪ್ಟ್ ಸ್ಟ್ರಿಂಗ್ ಅನ್ನು ಸೆಟ್ ಮಾಡಿ"
 	},
 	"nasftp_cmd_put": {
 		"message": "ಹಾಕಿರಿ"
@@ -762,7 +834,7 @@
 		"message": "PWD"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "ಪ್ರಸ್ತುತ ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಡೈರೆಕ್ಟರಿಯನ್ನು ತೋರಿಸಿ"
+		"message": "ಪ್ರಸ್ತುತ ರಿಮೋಟ್ ಆಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಡೈರೆಕ್ಟರಿಯನ್ನು ತೋರಿಸಿ"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "ರಿಮೋಟ್ ಆಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಡೈರೆಕ್ಟರಿ: $1"
@@ -778,6 +850,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "ಪಾಥ್‌ಗಳನ್ನು ಅಂಗೀಕೃತಗೊಳಿಸಿ"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "ಒಂದು ಫೈಲ್ ಅನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡುವುದನ್ನು ಪುನರಾರಂಭಿಸಿ"
 	},
 	"nasftp_cmd_rename": {
 		"message": "ಮರುಹೆಸರಿಸಿ"
@@ -807,19 +882,25 @@
 		"message": "ಅಂಕಿ‍ಅಂಶ"
 	},
 	"nasftp_cmd_stat_extensions_header": {
-		"message": "ವಿಸ್ತರಣೆಗಳು:"
+		"message": "ಎಕ್ಸ್‌ಟೆನ್ಷನ್‌‌ಗಳು:"
 	},
 	"nasftp_cmd_stat_help": {
 		"message": "ಫೈಲ್‌ನ ಸ್ಥಿತಿಯನ್ನು ತೋರಿಸಿ"
 	},
 	"nasftp_cmd_stat_summary": {
-		"message": "  ಫೈಲ್: $1\n  ಗಾತ್ರ: $2 ಬೈಟ್‌ಗಳು\n   UID: $3\n   GID: $4\nಪ್ರವೇಶ: $5\n ಪ್ರವೇಶಿಸಿದ ಸಮಯ: $6\n ಮಾರ್ಪಡಿಸಿದ ಸಮಯ: $7"
+		"message": "ಫೈಲ್: $1\n  ಗಾತ್ರ: $2 ಬೈಟ್‌ಗಳು\n   UID: $3\n   GID: $4\nಆ್ಯಕ್ಸೆಸ್: $5\n ಪ್ರವೇಶಿಸಿದ ಸಮಯ: $6\n ಮಾರ್ಪಡಿಸಿದ ಸಮಯ: $7"
 	},
 	"nasftp_cmd_symlink": {
 		"message": "ಸಿಮ್‍‍‍ಲಿಂಕ್"
 	},
 	"nasftp_cmd_symlink_help": {
 		"message": "ಪಾಥ್‌ನಲ್ಲಿ, ಲಕ್ಷ್ಯದತ್ತ ಗುರಿ ಮಾಡಿರುವ ಸಿಮ್‌ಲಿಂಕ್ ಅನ್ನು ರಚಿಸಿ"
+	},
+	"nasftp_cmd_touch": {
+		"message": "ಸ್ಪರ್ಶ"
+	},
+	"nasftp_cmd_touch_help": {
+		"message": "ಫೈಲ್‌ಗಳ ಆ್ಯಕ್ಸೆಸ್ ಮತ್ತು ಮಾರ್ಪಡಿಸುವಿಕೆಯ ಸಮಯವನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಿ"
 	},
 	"nasftp_cmd_truncate": {
 		"message": "ಮೊಟಕುಗೊಳಿಸಿ"
@@ -831,13 +912,13 @@
 		"message": "ಆವೃತ್ತಿ"
 	},
 	"nasftp_cmd_version_extensions_header": {
-		"message": "  ಸರ್ವರ್ ವಿಸ್ತರಣೆಗಳು:"
+		"message": "ಸರ್ವರ್ ಎಕ್ಸ್‌ಟೆನ್ಷನ್‌‌ಗಳು:"
 	},
 	"nasftp_cmd_version_help": {
 		"message": "ಪ್ರಸ್ತುತ ಪ್ರೊಟೊಕಾಲ್ ಆವೃತ್ತಿಯನ್ನು ತೋರಿಸಿ"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "SFTP ಪ್ರೊಟೊಕಾಲ್ ಆವೃತ್ತಿಯ ಮಾಹಿತಿ:\n  ಸ್ಥಳೀಯ: $1\n  ಸರ್ವರ್: $1"
+		"message": "SFTP ಪ್ರೊಟೊಕಾಲ್ ಆವೃತ್ತಿಯ ಮಾಹಿತಿ:\n  ಸ್ಥಳೀಯ: $1\n  ಸರ್ವರ್: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: ಫೈಲ್‌ನ ಕೊನೆ"
@@ -858,7 +939,7 @@
 		"message": "ದೋಷ: $1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: '$2' ವಿಸ್ತರಣೆ ಲಭ್ಯವಿಲ್ಲ"
+		"message": "$1: ಅಗತ್ಯವಿರುವ '$2' ವಿಸ್ತರಣೆ ಈ ಸರ್ವರ್‌ನ ಜೊತೆಯಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2: ನಿಯಮಿತ ಫೈಲ್ ಅಲ್ಲ"
@@ -872,6 +953,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: ತುಂಬಾ ಹೆಚ್ಚು ಆರ್ಗ್ಯುಮೆಂಟ್‌ಗಳಿವೆ"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: ಅಪರಿಚಿತ ಆರ್ಗ್ಯುಮೆಂಟ್ '$2'"
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: ಅಪರಿಚಿತ ಕಮಾಂಡ್"
 	},
@@ -883,6 +967,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "$2 ಸೆಕೆಂಡುಗಳಲ್ಲಿ $1 ಬೈಟ್‌ಗಳನ್ನು ವರ್ಗಾಯಿಸಲಾಗಿದೆ ($3/s)"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "ಡೌನ್‌ಲೋಡ್ ಮಾಡುವಿಕೆ ಕೆಲಸ ಮಾಡದಿದ್ದರೆ, ಇದನ್ನು ರನ್ ಮಾಡಿ ನೋಡಿ: $1"
 	},
 	"nassh_options_error": {
 		"message": "ಅಪರಿಚಿತ ಆಯ್ಕೆ: $1"
@@ -903,7 +990,7 @@
 		"message": "[ಸಲಹೆ] Ctrl+W ನಿಮ್ಮ ಟರ್ಮಿನಲ್ ಅನ್ನು ಮುಚ್ಚುವುದನ್ನು ತಡೆಯಲು 'ವಿಂಡೋದಂತೆ ತೆರೆಯಿರಿ' ಅಥವಾ 'ಪೂರ್ಣಪರದೆ' ಬಳಸಿ!\n[ಸಲಹೆ] ಹೆಚ್ಚಿನ ಮಾಹಿತಿಗಾಗಿ $1 ವೀಕ್ಷಿಸಿ."
 	},
 	"plugin_loading": {
-		"message": "NaCl ಪ್ಲಗ್‌ಇನ್‌ ಲೋಡ್‌ ಆಗುತ್ತಿದೆ..."
+		"message": "$1 ಪ್ರೋಗ್ರಾಂ ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ..."
 	},
 	"plugin_loading_complete": {
 		"message": " ಪೂರ್ಣಗೊಂಡಿದೆ."
@@ -925,6 +1012,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "URI ಹ್ಯಾಂಡ್‌ಲರ್‌ಗಳು"
+	},
+	"preferences_key_is_local": {
+		"message": "ಸ್ಥಳೀಯ ಆದ್ಯತೆ"
+	},
+	"preferences_key_is_synced": {
+		"message": "ಸಿಂಕ್ ಮಾಡಿದ ಆದ್ಯತೆ"
 	},
 	"preferences_reset": {
 		"message": "ಎಲ್ಲಾ ಆದ್ಯತೆಗಳನ್ನು ಮರುಹೊಂದಿಸಲಾಗಿದೆ!"
@@ -951,10 +1044,16 @@
 		"message": "ಓದುವ ಗಾತ್ರ (KiB)"
 	},
 	"reconnect_message": {
-		"message": "ರೀಕನೆಕ್ಟ್ ಮಾಡಬೇಕೇ (R), ಬೇರೊಂದು ಕನೆಕ್ಷನ್ ಅನ್ನು ಆಯ್ಕೆ ಮಾಡಬೇಕೇ (C), ಅಥವಾ ನಿರ್ಗಮಿಸಬೇಕೇ (x)?"
+		"message": "ರೀಕನೆಕ್ಟ್ ಮಾಡಬೇಕೆ (R) (ಡೀಫಾಲ್ಟ್), ಬೇರೊಂದು ಕನೆಕ್ಷನ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಬೇಕೆ (C) ಅಥವಾ ನಿರ್ಗಮಿಸಬೇಕೆ (x)?"
+	},
+	"relay_auth_error": {
+		"message": "ರಿಲೇ ಸರ್ವರ್ ದೃಢೀಕರಿಸುವಾಗ ದೋಷ ಕಂಡುಬಂದಿದೆ: $1"
 	},
 	"relay_retry": {
 		"message": "ಮರುಪ್ರಯತ್ನಿಸಲಾಗುತ್ತಿದೆ..."
+	},
+	"remove_label": {
+		"message": "ತೆಗೆದುಹಾಕಿ"
 	},
 	"request_pin_prompt": {
 		"message": "'$2 ($3)' ನಲ್ಲಿ $1 ಕೀಯನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಲು ಪಿನ್ ನಮೂದಿಸಿ ($4 ಪ್ರಯತ್ನಗಳು ಬಾಕಿಯಿವೆ):"
@@ -963,7 +1062,10 @@
 		"message": "ಬ್ಯಾಕಪ್ ಅನ್ನು ಮರುಸ್ಥಾಪಿಸಿ"
 	},
 	"save_label": {
-		"message": "ಉಳಿಸಿ"
+		"message": "ಸೇವ್ ಮಾಡಿ"
+	},
+	"select_label": {
+		"message": "ಆಯ್ಕೆಮಾಡಿ"
 	},
 	"send_feedback_label": {
 		"message": "ಪ್ರತಿಕ್ರಿಯೆ ಕಳುಹಿಸಿ"
@@ -977,14 +1079,92 @@
 	"ssh_argstr_label": {
 		"message": "SSH ಆರ್ಗ್ಯುಮೆಂಟ್‌ಗಳು"
 	},
+	"ssh_cert_check_error": {
+		"message": " ವಿಫಲವಾಗಿದೆ: $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "SSH ಪ್ರಮಾಣಪತ್ರವನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಲಾಗುತ್ತಿದೆ..."
+	},
+	"ssh_cert_check_result": {
+		"message": " ~$1 ಗಂಟೆಗಳಲ್ಲಿ ಮುಕ್ತಾಯಗೊಳ್ಳುತ್ತದೆ"
+	},
+	"ssh_cert_check_start": {
+		"message": "SSH ಪ್ರಮಾಣಪತ್ರದ ಮುಕ್ತಾಯ ಸಮಯವನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ..."
+	},
 	"stream_open_error": {
 		"message": "$1 ಸ್ಟ್ರೀಮ್ ಅನ್ನು ತೆರೆಯಲು ವಿಫಲವಾಗಿದೆ: $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "ಟರ್ಮಿನಲ್‌ ತೆರವುಗೊಳಿಸುವಿಕೆ"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "ಈ VM ಅನ್ನು ನಿಮ್ಮ ನಿರ್ವಾಹಕರು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿದ್ದಾರೆ"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "ಐಟಂ ಅನ್ನು ಅಳಿಸಲು ಅಳಿಸು ಕೀ ಅನ್ನು ಒತ್ತಿರಿ."
+	},
 	"terminal_font_unavailable": {
 		"message": "\"$1\" ಲಭ್ಯವಿಲ್ಲ"
+	},
+	"terminal_home_add_ssh": {
+		"message": "SSH ಸೇರಿಸಿ"
+	},
+	"terminal_home_default_identity": {
+		"message": "[ಡಿಫಾಲ್ಟ್]"
+	},
+	"terminal_home_developer_settings": {
+		"message": "ಡೆವಲಪರ್ ಸೆಟ್ಟಿಂಗ್‍ಗಳು"
+	},
+	"terminal_home_edit_linux": {
+		"message": "Linux ಅನ್ನು ಎಡಿಟ್ ಮಾಡಿ"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "SSH ಎಡಿಟ್ ಮಾಡಿ"
+	},
+	"terminal_home_import_identity": {
+		"message": "ಆಮದು ಮಾಡಿ"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "Linux ಅನ್ನು ನಿರ್ವಹಿಸಲು, ಡೆವಲಪರ್ ಆಯ್ಕೆಗಳಿಗೆ ಭೇಟಿ ನೀಡಿ."
+	},
+	"terminal_home_manage": {
+		"message": "ನಿರ್ವಹಿಸಿ"
+	},
+	"terminal_home_mount": {
+		"message": "Files ಗೆ ಮೌಂಟ್ ಮಾಡಿ"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "ಈ ಟ್ಯಾಬ್ ಅನ್ನು ತೆರೆದಿಡಿ. ಈ ಟ್ಯಾಬ್ ಅನ್ನು ಮುಚ್ಚುವುದರಿಂದ Files ಆ್ಯಪ್ ಮೌಂಟ್ ಕನೆಕ್ಷನ್ ಅನ್ನು ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ."
+	},
+	"terminal_home_new_linux": {
+		"message": "ಹೊಸ Linux"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "ಹೊಸ SSH ಸಂಪರ್ಕ"
+	},
+	"terminal_home_set_up": {
+		"message": "ಸೆಟಪ್"
+	},
+	"terminal_home_ssh_command": {
+		"message": "ಕಮಾಂಡ್"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "ಸಂಪರ್ಕದ ಹೆಸರು"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "ನಿಮ್ಮ ನಿರ್ವಾಹಕರು SSH ಅನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿದ್ದಾರೆ."
+	},
+	"terminal_home_ssh_empty": {
+		"message": "ರಿಮೋಟ್ ಸಾಧನಗಳ ಕನೆಕ್ಷನ್‌ಗಳು ಇಲ್ಲಿ ಗೋಚರಿಸುತ್ತವೆ."
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "ಡೆಸ್ಟಿನೇಶನ್ ಅನ್ನು \"username@hostname\" ಬಳಸಿ ನಿರ್ದಿಷ್ಟಪಡಿಸಿ"
+	},
+	"terminal_home_terminal_settings": {
+		"message": "ಟರ್ಮಿನಲ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+	},
+	"terminal_input_label": {
+		"message": "ಟರ್ಮಿನಲ್ ಇನ್‌ಪುಟ್"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "ANSI ಬಣ್ಣಗಳು"
@@ -1007,6 +1187,12 @@
 	"terminal_name_pref_image": {
 		"message": "ಚಿತ್ರ"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "ಸಾಲಿನ ಎತ್ತರ"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "ಸ್ಕ್ರಾಲ್‌ಬ್ಯಾಕ್ ಮಿತಿ"
+	},
 	"terminal_name_pref_shape": {
 		"message": "ಆಕಾರ"
 	},
@@ -1017,16 +1203,22 @@
 		"message": "AltGr ಪತ್ತೆಹಚ್ಚುವಿಕೆ ಹ್ಯೂರಿಸ್ಟಿಕ್ ಒಂದನ್ನು ಆಯ್ಕೆ ಮಾಡಿ.\n\n'ಸ್ವಯಂಚಾಲಿತ': navigator.language ಆಧಾರದ ಮೇಲೆ ಸ್ವಯಂ-ಪತ್ತೆಮಾಡಿ:\n      'en-us' => 'ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ', ಇಲ್ಲದಿದ್ದರೆ => 'right-alt'\n'ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ': ಯಾವುದೇ AltGr ಸಂಬಂಧಿತ ಅನುಕರಣೆಯನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ.\n'ctrl-alt': Ctrl+Alt ಎಂದರೆ AltGr ಎಂದು ಭಾವಿಸಿ.\n'left-alt': ಎಡ Alt ಎಂದರೆ AltGr ಎಂದು ಭಾವಿಸಿ.\n'right-alt': ಬಲ Alt ಎಂದರೆ AltGr ಎಂದು ಭಾವಿಸಿ."
 	},
 	"terminal_pref_ansi_colors": {
-		"message": "ಡೀಫಾಲ್ಟ್ ಪ್ಯಾಲೆಟ್‌ಗಾಗಿ ಬಣ್ಣಗಳನ್ನು ಹೊಂದಿಸಿ."
+		"message": "ಡೀಫಾಲ್ಟ್ ಪ್ಯಾಲೆಟ್‌ಗಾಗಿ ಬಣ್ಣಗಳನ್ನು ಸೆಟ್ ಮಾಡಿ."
 	},
 	"terminal_pref_bell": {
 		"message": "ಆಲಿಸಬಹುದಾದ ಟರ್ಮಿನಲ್ ಬೆಲ್."
+	},
+	"terminal_pref_line_height": {
+		"message": "ಟರ್ಮಿನಲ್ ಸ್ಕ್ರೀನ್‌ನ ಪ್ರತಿ ಅಡ್ಡಸಾಲಿನ ಎತ್ತರ."
 	},
 	"terminal_preview_label": {
 		"message": "ಪೂರ್ವವೀಕ್ಷಣೆ"
 	},
 	"terminal_profile_label": {
-		"message": "ಪ್ರಸ್ತುತ ಪ್ರೊಫೈಲ್"
+		"message": "ಪ್ರೊಫೈಲ್"
+	},
+	"terminal_profile_name_label": {
+		"message": "ಪ್ರೊಫೈಲ್ ಹೆಸರು"
 	},
 	"terminal_reset_menu_label": {
 		"message": "ಟರ್ಮಿನಲ್‌ ಮರುಹೊಂದಿಸುವಿಕೆ"
@@ -1034,8 +1226,11 @@
 	"terminal_settings_about_label": {
 		"message": "ಕುರಿತು"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "ಚಿತ್ರವು ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "ಹಿನ್ನೆಲೆಯ ಚಿತ್ರದ URL. 'http://' ಅಥವಾ 'https://' ನೊಂದಿಗೆ ಆರಂಭವಾಗಬೇಕು. ಚಿತ್ರ ಬೇಡದಿದ್ದರೆ ಅದನ್ನು ಖಾಲಿ ಬಿಡಿ.\n\nಉದಾಹರಣೆಗೆ:\n  https://goo.gl/anedTK"
+		"message": "ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನಿಂದ ಹಿನ್ನೆಲೆ ಚಿತ್ರದ ಫೈಲ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ."
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "ಸ್ವಯಂಚಾಲಿತ"
@@ -1052,6 +1247,15 @@
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "ಅಡಿಗೆರೆ"
 	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "ಹೊಸ ಪ್ರೊಫೈಲ್ ಅನ್ನು ರಚಿಸಿ"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "ಈ ಪ್ರೊಫೈಲ್ ಅನ್ನು ಬಳಸುವ ಯಾವುದೇ ಕನೆಕ್ಷನ್ ಅನ್ನು ಡೀಫಾಲ್ಟ್ ಪ್ರೊಫೈಲ್‌ಗೆ ಬದಲಾಯಿಸಲಾಗುತ್ತದೆ"
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "$1 ಅನ್ನು ತೆಗೆದುಹಾಕಬೇಕೆ?"
+	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "ಈ ಥೀಮ್ ಅನ್ನು ಖಂಡಿತವಾಗಿಯೂ ಡೀಫಾಲ್ಟ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಗೆ ಮರುಹೊಂದಿಸಲು ಬಯಸುತ್ತೀರಾ?"
 	},
@@ -1066,6 +1270,12 @@
 	},
 	"terminal_theme_dark_label": {
 		"message": "ಡಾರ್ಕ್"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "ಮುಸ್ಸಂಜೆ"
+	},
+	"terminal_theme_forest_label": {
+		"message": "ಅರಣ್ಯ"
 	},
 	"terminal_theme_haze_label": {
 		"message": "ಮಸುಕು"
@@ -1157,8 +1367,20 @@
 	"terminal_title_settings": {
 		"message": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
 	},
+	"terminal_title_terminal": {
+		"message": "ಟರ್ಮಿನಲ್‌"
+	},
 	"terminal_title_theme": {
 		"message": "ಥೀಮ್"
+	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "Tmux ಕಂಟ್ರೋಲರ್ ದೋಷವನ್ನು ಎದುರಿಸಿದೆ:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "Tmux ಇಂಟಿಗ್ರೇಶನ್ ಮೋಡ್ ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ. tmux ಅನ್ನು ಬೇರ್ಪಡಿಸಲು Ctrl-C ಒತ್ತಿರಿ ಅಥವಾ tmux ಕಮಾಂಡ್‌ಗಳನ್ನು ಸೇರಿಸಿ"
+	},
+	"terminal_too_much_output_message": {
+		"message": "ಓದಿ ಹೇಳಲು ತುಂಬಾ ಔಟ್‌ಪುಟ್ ಇರುವ ಕಾರಣ, ನೀವು ಓದಲು ಬಯಸುವ ಸಾಲುಗಳಿಗೆ ಹಸ್ತಚಾಲಿತವಾಗಿ ನ್ಯಾವಿಗೇಟ್ ಮಾಡಿ."
 	},
 	"terminal_try_again_with_internet": {
 		"message": "ಇಂಟರ್ನೆಟ್‌ಗೆ ಕನೆಕ್ಟ್ ಮಾಡಿ ಹಾಗೂ ಪುನಃ ಪ್ರಯತ್ನಿಸಿ."
@@ -1170,40 +1392,40 @@
 		"message": "ವಿಂಡೋದಲ್ಲಿ ರನ್ ಮಾಡುವಾಗ, Ctrl+Shift+N ಮತ್ತೊಂದು ಸೆಶನ್ ಅನ್ನು ತೆರೆಯಬಹುದು."
 	},
 	"tip_11": {
-		"message": "ನೀವು ಕೀಗಳನ್ನು/ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ರೀಬೈಂಡ್ ಮಾಡಬಹುದು: https://goo.gl/LWRndr"
+		"message": "ನೀವು ಕೀಗಳನ್ನು/ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ರೀಬೈಂಡ್ ಮಾಡಬಹುದು: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "ssh ಪ್ರಮಾಣೀಕರಣಕ್ಕಾಗಿ Yubikeys ಮತ್ತು ಇತರ ಸ್ಮಾರ್ಟ್‌ ಕಾರ್ಡ್‌ಗಳನ್ನು ಬಳಸಿ: https://goo.gl/Hu2o3v"
+		"message": "ssh ಪ್ರಮಾಣೀಕರಣಕ್ಕಾಗಿ Yubikeys ಮತ್ತು ಇತರ ಸ್ಮಾರ್ಟ್‌ ಕಾರ್ಡ್‌ಗಳನ್ನು ಬಳಸಿ: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "ಚಿತ್ರಗಳನ್ನು ಇನ್‌ಲೈನ್‌ನಲ್ಲಿ ಪ್ರದರ್ಶಿಸಿ: https://goo.gl/MnSysj"
+		"message": "ಚಿತ್ರಗಳನ್ನು ಇನ್‌ಲೈನ್‌ನಲ್ಲಿ ಪ್ರದರ್ಶಿಸಿ: https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "ನೀವು ರೈಟ್ ಕ್ಲಿಕ್ ಮಾಡಿದಾಗ Ctrl (macOS ನಲ್ಲಿ Cmd) ಅನ್ನು ಒತ್ತಿ ಹಿಡಿದರೆ, ಸಂದರ್ಭದ ಮೆನು ಕಾಣಿಸಿಕೊಳ್ಳುತ್ತದೆ."
 	},
 	"tip_2": {
-		"message": "hterm-notify: https://goo.gl/ZNxGdF ಬಳಸಿಕೊಂಡು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಅಧಿಸೂಚನೆಗಳನ್ನು ಪ್ರದರ್ಶಿಸಿ"
+		"message": "hterm-notify ಬಳಸಿಕೊಂಡು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ನೋಟಿಫಿಕೇಶನ್‌ಗಳನ್ನು ಪ್ರದರ್ಶಿಸಿ: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "'ssh <profile name>': https://goo.gl/V7o8ki ಟೈಪ್ ಮಾಡುವ ಮೂಲಕ ಆಮ್ನಿಬಾಕ್ಸ್‌ನಿಂದ ಕನೆಕ್ಟ್ ಮಾಡಿ"
+		"message": "'ssh<Tab><profile name>' ಅನ್ನು ಟೈಪ್ ಮಾಡುವ ಮೂಲಕ ಆಮ್ನಿಬಾಕ್ಸ್‌ನಿಂದ ಕನೆಕ್ಟ್ ಮಾಡಿ: https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
-		"message": "SFTP ಮೂಲಕ Chrome OS ಫೈಲ್ ಸಿಸ್ಟಂಗಳನ್ನು ಅಳವಡಿಸಬಹುದು ಮತ್ತು ಫೈಲ್‌ಗಳ ಆ್ಯಪ್‌ನ ಮೂಲಕ ಬ್ರೌಸ್ ಮಾಡಬಹುದು. 'ಕನೆಕ್ಟ್' ಬದಲಿಗೆ 'SFTP ಅಳವಡಿಕೆ' ಬಳಸಿ."
+		"message": "ChromeOS, SFTP ಮೂಲಕ ಫೈಲ್ ಸಿಸ್ಟಂಗಳನ್ನು ಮೌಂಟ್ ಮಾಡಬಹುದು ಮತ್ತು Files ಆ್ಯಪ್‌ನ ಮೂಲಕ ಬ್ರೌಸ್ ಮಾಡಬಹುದು. 'ಕನೆಕ್ಟ್' ಬದಲಿಗೆ 'SFTP ಮೌಂಟ್' ಬಳಸಿ."
 	},
 	"tip_5": {
-		"message": "ವೆಬ್‌ ಪುಟಗಳಲ್ಲಿ ssh:// ಲಿಂಕ್‌ಗಳನ್ನು ಬಳಸಿ ಕನೆಕ್ಟ್ ಮಾಡಿ ಅಥವಾ ಬುಕ್‌ಮಾರ್ಕ್ ಅನ್ನು ಉಳಿಸಿ: https://goo.gl/zS8EZD"
+		"message": "ವೆಬ್‌ ಪುಟಗಳಲ್ಲಿ ssh:// ಲಿಂಕ್‌ಗಳನ್ನು ಬಳಸಿ ಕನೆಕ್ಟ್ ಮಾಡಿ ಅಥವಾ ಬುಕ್‌ಮಾರ್ಕ್ ಅನ್ನು ಸೇವ್ ಮಾಡಿ: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "16 ಪ್ರಾಥಮಿಕ ಬಣ್ಣಗಳು ಮತ್ತು 256 ಬಣ್ಣಗಳು ಹಾಗೂ ಸಂಪೂರ್ಣ 24-ಬಿಟ್‌ ಬಣ್ಣಗಳನ್ನು ಬಳಸಿಕೊಂಡು ನಿಮ್ಮ ಔಟ್‌ಪುಟ್/ಪ್ರಾಂಪ್ಟ್‌ಗೆ ಬಣ್ಣ ತುಂಬಿ: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "OSC-52 ಬಳಸಿಕೊಂಡು emacs/vim/etc... ನಿಂದ ನಿಮ್ಮ ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಿ: https://goo.gl/XSnyLo"
+		"message": "OSC-52 ಬಳಸಿಕೊಂಡು emacs/vim/etc... ನಿಂದ ನಿಮ್ಮ ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಿ: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "chromium-hterm@chromium.org: https://goo.gl/RYHiK ಮೂಲಕ ಸಹಭಾಗಿ hterm/Secure Shell ಬಳಕೆದಾರರೊಂದಿಗೆ ಚಾಟ್ ಮಾಡಿ"
+		"message": "chromium-hterm@chromium.org: https://hterm.org/x/contact ಮೂಲಕ ಸಹಭಾಗಿ hterm/Secure Shell ಬಳಕೆದಾರರೊಂದಿಗೆ ಚಾಟ್ ಮಾಡಿ"
 	},
 	"tip_9": {
-		"message": "ದೋಷ ಕಂಡುಬಂದಿದೆಯೇ? ಹೊಸ ವೈಶಿಷ್ಟ್ಯಕ್ಕಾಗಿ ವಿನಂತಿಸಬೇಕೇ? ನಮಗೆ ತಿಳಿಸಿ: https://goo.gl/vb94JY"
+		"message": "ಬಗ್ ಕಂಡುಬಂದಿತೇ?  ಹೊಸ ಫೀಚರ್‌ಗಾಗಿ ವಿನಂತಿಸಬೇಕೇ?  ನಮಗೆ ತಿಳಿಸಿ: https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "ಅನಿರೀಕ್ಷಿತ ದೋಷ ಸಂಭವಿಸಿದೆ, ಹೆಚ್ಚಿನ ವಿವರಗಳಿಗಾಗಿ JavaScript ಕನ್ಸೋಲ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ."
@@ -1233,6 +1455,6 @@
 		"message": "ಬರೆಯುವ ಗಾತ್ರ (KiB)"
 	},
 	"zoom_warning": {
-		"message": "Chrome ಮೆನು->100% ಗೆ ಝೂಮ್ ಮಾಡಿ ಎಂಬುದಾಗಿ ಹೊಂದಿಸಿ"
+		"message": "Chrome ಮೆನು->100% ಗೆ ಝೂಮ್ ಮಾಡಿ ಎಂಬುದಾಗಿ ಸೆಟ್ ಮಾಡಿ"
 	}
 }

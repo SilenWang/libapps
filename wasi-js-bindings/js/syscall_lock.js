@@ -1,4 +1,4 @@
-// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Copyright 2020 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -6,6 +6,12 @@
  * @fileoverview Shared locking structure suitable for synchronising syscalls
  * between webworkers.
  */
+
+/**
+ * A magic string to mark bigints serialized in JSON as a string.
+ */
+const BIGINT_MAGIC = '_WASI\x00BigInt\x01';
+const ARRAY_BUFFER_MAGIC = '_WASI\x00ArrayBuffer\x01';
 
 /**
  * Locking type that's more analagous to a Win32-style signal. This class
@@ -18,9 +24,8 @@ export class SyscallLock {
   /**
    * Creates an instance of SyscallLock.
    *
-   * @param offset
-   * @param buffer
-   * @param {SharedArrayBuffer!} shared_buffer Shared memory for this lock.
+   * @param {!SharedArrayBuffer} buffer Shared memory for this lock.
+   * @param {number=} offset
    */
   constructor(buffer, offset = 0) {
     // Constants for keeping track of the locked state.
@@ -34,17 +39,20 @@ export class SyscallLock {
     }
 
     // Space for integers shared memory.
-    this.sabArr = new Int32Array(buffer, offset, 3);
+    this.sabArr = new Int32Array(buffer, offset, 4);
     // Offset of the lock itself.
     this.lockIndex = 0;
     // Offset of the return value.
     this.retcodeIndex = 1;
     // Offset of the data object.
     this.dataLengthIndex = 2;
+    // Offset of the array buffer.
+    this.arrLengthIndex = 3;
 
     // The space for passing shared objects around.
-    this.sabDataArr = new Uint8Array(buffer, offset + this.sabArr.byteLength,
-                                     64 * 1024 - this.sabArr.byteLength);
+    this.sabDataArr = new Uint8Array(
+        buffer, offset + this.sabArr.byteLength,
+        buffer.byteLength - offset - this.sabArr.byteLength);
   }
 
   /**
@@ -56,7 +64,8 @@ export class SyscallLock {
   lock() {
     // TODO(ajws@): Check if the lock is already held.
     return Atomics.compareExchange(
-        this.sabArr, this.lockIndex, this.UNLOCKED, this.LOCKED) == this.UNLOCKED;
+        this.sabArr, this.lockIndex, this.UNLOCKED, this.LOCKED) ===
+        this.UNLOCKED;
   }
 
   /**
@@ -106,19 +115,44 @@ export class SyscallLock {
    */
   setData(obj) {
     const te = new TextEncoder();
-    // encodeInto doesn't support shared array buffers yet.
+    /** @type {?ArrayBufferView} */
+    let ab = null;
     const str = JSON.stringify(obj, (key, value) => {
-      return (typeof value === 'bigint') ? {'bigint': value.toString()} : value;
+      switch (typeof value) {
+        case 'bigint':
+          return BIGINT_MAGIC + value.toString();
+        case 'object':
+          if (ArrayBuffer.isView(value)) {
+            // closure-compiler misses the ArrayBuffer.isView check above, so we
+            // have to cast it when using it below.
+            if (ab !== null) {
+              console.warn('Can only handle one array buffer at a time.');
+              return Array.from(
+                  /** @type {!IArrayLike<!ArrayBufferView>} */ (value));
+            }
+            ab = /** @type {!ArrayBufferView} */ (value);
+            return ARRAY_BUFFER_MAGIC;
+          }
+        default:
+          return value;
+      }
     });
+    // TODO(crbug.com/1012656): Chrome's encodeInto doesn't support shared array
+    // buffers yet.
     const bytes = te.encode(str);
     this.sabDataArr.set(bytes);
     this.sabArr[this.dataLengthIndex] = bytes.length;
+    if (ab !== null) {
+      // closure-compiler is missing the null check here for some reason.
+      this.sabDataArr.set(/** @type {!ArrayBufferView} */ (ab), bytes.length);
+      this.sabArr[this.arrLengthIndex] = ab.length;
+    }
   }
 
   /**
    * Deserialize complicated objects.
    *
-   * @return {Object?} The object returned by the syscall handler, or null if
+   * @return {?Object} The object returned by the syscall handler, or null if
    *    there is no object passed back.
    */
   getData() {
@@ -131,11 +165,19 @@ export class SyscallLock {
     // We have to use slice to get a copy as decode doesn't support shared array
     // buffers yet.
     const bytes = this.sabDataArr.slice(0, length);
-    const ret = JSON.parse(td.decode(bytes));
-    for (const key in ret) {
-      if (ret[key].bigint !== undefined) {
-        ret[key] = BigInt(ret[key].bigint);
+    const ret = JSON.parse(td.decode(bytes), (key, value) => {
+      if (typeof value === 'string') {
+        if (value.startsWith(BIGINT_MAGIC)) {
+          return BigInt(value.substr(BIGINT_MAGIC.length));
+        } else if (value.startsWith(ARRAY_BUFFER_MAGIC)) {
+          const arrLength = this.sabArr[this.arrLengthIndex];
+          return Array.from(this.sabDataArr.slice(length, length + arrLength));
+        }
       }
+      return value;
+    });
+    if (!(ret instanceof Object)) {
+      throw new Error(`Invalid serialized object`);
     }
     return ret;
   }

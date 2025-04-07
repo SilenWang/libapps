@@ -35,6 +35,9 @@
 	"command_startup_failed": {
 		"message": "Izvedba ukaza $1 ni uspela: $2"
 	},
+	"confirm_button_label": {
+		"message": "Potrdi"
+	},
 	"connect_button_label": {
 		"message": "Poveži"
 	},
@@ -47,12 +50,6 @@
 	"connection_dialog_name": {
 		"message": "Pogovorno okno za povezovanje"
 	},
-	"console_crosh_options_notice": {
-		"message": "Ali ste vedeli, da je na voljo namenska stran z možnostmi?\nNi vam treba več neposredno spreminjati operatorja »term_«.\nPritisnite $1, če jo želite odpreti, ali kliknite:\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "Ali ste vedeli, da je na voljo namenska stran z možnostmi?\nNi vam več treba spreminjati operatorja »term_«.\n$1"
-	},
 	"del_keycap": {
 		"message": "[DEL]"
 	},
@@ -60,7 +57,7 @@
 		"message": "Izbriši"
 	},
 	"disconnect_message": {
-		"message": "Vtičnik NaCl se je zaprl s kodo stanja $1."
+		"message": "Program se je končal s kodo statusa: $1."
 	},
 	"enter_keycap": {
 		"message": "[ENTER]"
@@ -107,6 +104,9 @@
 	"field_username_placeholder": {
 		"message": "uporabniško ime"
 	},
+	"file_label": {
+		"message": "Datoteka"
+	},
 	"found_relay": {
 		"message": "Strežnik za posredovanje je bil najden: $1"
 	},
@@ -125,11 +125,29 @@
 	"hterm_button_block": {
 		"message": "Blokiraj"
 	},
+	"hterm_button_close": {
+		"message": "Zapri"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "Zapri vrstico za iskanje"
+	},
+	"hterm_button_find": {
+		"message": "Najdi"
+	},
+	"hterm_button_next": {
+		"message": "Naprej"
+	},
 	"hterm_button_page_down": {
 		"message": "Stran dol"
 	},
 	"hterm_button_page_up": {
 		"message": "Stran gor"
+	},
+	"hterm_button_previous": {
+		"message": "Nazaj"
+	},
+	"hterm_find_result_count": {
+		"message": "Št. ujemanj: $1"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "Nalaganje sredstva $1 ni uspelo"
@@ -242,6 +260,12 @@
 	"hterm_name_pref_environment": {
 		"message": "Spremenljivke okolja"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "Barva označitve rezultatov iskanja"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "Izbrana barva označitve rezultatov iskanja"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "Družina pisav besedila"
 	},
@@ -266,6 +290,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "Uporaba privzetih povezav tipk tipkovnice/bližnjic operacijskega sistema"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "Velikost odmika višine vrstice"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "Predstavnostne tipke so funkcijske tipke"
 	},
@@ -282,7 +309,7 @@
 		"message": "Delovanje tipk za pomikanje Page Up/Down"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Delovanje preklapljanja med zavihki s kombinacijo tipk Alt + 1..9"
+		"message": "Delovanje preklapljanja med zavihki/aplikacijami s kombinacijo tipk Alt + 1..9"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Delovanje novega okna s kombinacijo tipk Ctrl + N"
@@ -308,8 +335,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "Omogočanje lepljenja z vlečenjem in spuščanjem"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "Prejemanje kodiranja"
+	"hterm_name_pref_screen_border_color": {
+		"message": "Barva obrobe zaslona"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "Velikost obrobe zaslona"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "Velikost odmika na zaslonu"
@@ -353,6 +383,9 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "Ustavitev samodejne izbire (proti desni)"
 	},
+	"hterm_notify_copy": {
+		"message": "Kopirano"
+	},
 	"hterm_options_button_label": {
 		"message": "Možnosti"
 	},
@@ -366,7 +399,7 @@
 		"message": "Določa, ali naj se oddaljenemu gostitelju dovoli prikazovanje slik v terminalu.\n\nPrivzeto je prikazan poziv, dokler ni uveljavljena izbira."
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "Če je to nastavljeno, razveljavi preslikavo kombinacije tipk Alt + vračalka -> Delete v sistemu Chrome OS, tako da se s kombinacijo tipk Alt + vračalka dejansko izvrši kombinacija Alt + vračalka."
+		"message": "Če je to nastavljeno, razveljavi preslikavo kombinacije tipk Alt + vračalka -> Delete v sistemu ChromeOS, tako da se s kombinacijo tipk Alt + vračalka dejansko izvrši kombinacija Alt + vračalka."
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "Izbira hevrističnega postopka za zaznavanje tipke AltGr.\n\n»null«: Samodejno zaznavanje na podlagi parametra »navigator.language«:\n      »en-us« => »none«, drugo => »right-alt«\n»none«: Onemogočanje emulacij tipke AltGr.\n»ctrl- alt«: Predvidevanje, da kombinacija tipk Ctrl + Alt pomeni tipko AltGr.\n»left-alt«: Predvidevanje, da leva tipka Alt pomeni tipko AltGr.\n»right-alt«: Predvidevanje, da desna tipka Alt pomeni tipko AltGr."
@@ -384,7 +417,7 @@
 		"message": "Barva ozadja za besedilo brez drugih barvnih atributov."
 	},
 	"hterm_pref_background_image": {
-		"message": "Vrednost CSS slike ozadja. Pustite prazno, če ni slike.\n\nPrimer:\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "Vrednost CSS slike ozadja. Pustite prazno, če ni slike.\n\nPrimer:\n  url(https://hterm.org/x/example/bg-img)\n  linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "Vrednost CSS položaja slike ozadja.\n\nNa primer:\n  10% 10%\n  center"
@@ -467,6 +500,12 @@
 	"hterm_pref_environment": {
 		"message": "Prvotni niz spremenljivk okolja kot predmet."
 	},
+	"hterm_pref_find_result_color": {
+		"message": "Barva ozadja za označitev rezultatov iskanja."
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "Barva ozadja za označitev izbranega rezultata iskanja."
+	},
 	"hterm_pref_font_family": {
 		"message": "Privzeta družina pisav za besedilo terminala."
 	},
@@ -486,10 +525,13 @@
 		"message": "Če je omogočeno, tipki Home/End upravljata drsno vrstico terminala, kombinaciji Shift + Home/Shift + End pa sta poslani oddaljenemu gostitelju. Če je onemogočeno, sta tipki Home/End poslani oddaljenemu gostitelju, kombinaciji Shift + Home/Shift + End pa upravljata drsenje."
 	},
 	"hterm_pref_keybindings": {
-		"message": "Preslikava zaporedij tipk na dejanja tipk. Zaporedja tipk vključujejo nič ali več modifikatorskih tipk in kodo tipke. Kode tipk so lahko desetiške ali šestnajstiške številke oziroma identifikator tipke. Dejanja tipk so lahko določena kot niz, ki se pošlje gostitelju, ali identifikator dejanja. Celotno pojasnilo oblike zapisa je na voljo tukaj: https://goo.gl/LWRndr.\n\nPrimer povezav tipk:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Pozdravljen, svet\"\n}"
+		"message": "Preslikava zaporedij tipk na dejanja tipk. Zaporedja tipk vključujejo nič ali več modifikatorskih tipk in kodo tipke. Kode tipk so lahko desetiške ali šestnajstiške številke oziroma identifikator tipke. Dejanja tipk so lahko določena kot niz, ki se pošlje gostitelju, ali identifikator dejanja. Celotno pojasnilo oblike zapisa je na voljo tukaj: https://hterm.org/x/docs/keyboard-bindings.\n\nPrimer povezav tipk:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Pozdravljen, svet\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "Določa, ali naj se upoštevajo običajne povezave tipk tipkovnice operacijskega sistema namesto stalnega zajemanja za lastno uporabo hterma."
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "Velikost odmika v slikovnih pikah med posameznimi vrsticami zaslona terminala."
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "Če je omogočeno, pretvori predstavnostne tipke v enakovredne za Fkey. Če je onemogočeno, tipke obdela brskalnik."
@@ -498,16 +540,16 @@
 		"message": "Pošiljanje predpone ESC ob pritisku tipke in pridržanju metatipke.\n\nČe je omogočeno, se na primer ob pritisku metatipke in tipke K pošlje ^[k, kot da ste natipkali Escape in nato k. Če je onemogočeno, se pošlje samo k."
 	},
 	"hterm_pref_mouse_paste_button": {
-		"message": "Miškin gumb za lepljenje ali nič za samozaznavanje.\n\nZa samozaznavanje bomo uporabili srednjo miškino tipko za okolja, ki niso X11 (tudi OS Chrome). V okoljih X11 bomo uporabili desno miškino tipko (ker naj bi izvorni upravitelj oken lepil s srednjo miškino tipko).\n\n0 == leva (primarna) tipka\n1 == sredinska (pomožna) tipka\n2 == desna (sekundarna) tipka\n\nTa možnost je neodvisna od nastavitve »right-click-paste«.\n\nOpomba: to pravilno obravnava miške za levičarje in za desničarje."
+		"message": "Gumb miške, uporabljen za lepljenje.\n\nZa samozaznavanje bomo uporabili srednjo miškino tipko za okolja, ki niso X11 (tudi ChromeOS). V okoljih X11 bomo uporabili desno miškino tipko (ker naj bi upravitelj oken obravnaval lepljenje s srednjo miškino tipko).\n\n0 == leva (primarna) tipka.\n1 == sredinska (pomožna) tipka.\n2 == desna (sekundarna) tipka.\n\nTa možnost je neodvisna od nastavitve za lepljenje s klikom desne miškine tipke.\n\nOpomba: Primarni in sekundarni gumb sta obravnavana za levičarje in za desničarje."
 	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "Lepljenje ob klikih desne miškine tipke.\n\nTa možnost je neodvisna od nastavitve »mouse-paste-button«.\n\nOpomba: To pravilno obravnava miške za levičarje in za desničarje."
+		"message": "Lepljenje ob klikih desne miškine tipke.\n\nTa možnost je neodvisna od nastavitve »mouse-paste-button«.\n\nOpomba: Primarni in sekundarni gumb sta obravnavana za levičarje in za desničarje."
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "Če je omogočeno, tipki Page Up/Page Down upravljata drsno vrstico terminala, kombinaciji Shift-Page Up/Shift + Page Down pa sta poslani oddaljenemu gostitelju. Če je onemogočeno, sta tipki Page Up/Page Down poslani oddaljenemu gostitelju, kombinaciji Shift + Page Up/Shift + Page Down pa upravljata drsenje."
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "Določa, ali naj se kombinacija tipk Alt + 1..9 posreduje brskalniku.\n\nTo je priročno pri izvajanju terminala hterm na zavihku brskalnika, tako da ne izgubite Chromovih bližnjičnih tipk za preklop na zavihek. Če se ne izvaja na zavihku, je te tipke bolje poslati gostitelju, da jih je mogoče uporabiti v programih vim ali emacs.\n\nČe je omogočeno, bo kombinacijo tipk Alt + 1..9 obdelal brskalnik. Če je onemogočeno, se kombinacija tipk Alt + 1..9 pošlje gostitelju. Če je nastavljeno na »null«, se uporabi samozaznavanje na podlagi vrste brskalnika in okna."
+		"message": "Določa, ali naj se kombinacija tipk Alt + 1..9 posreduje brskalniku.\n\nTo je priročno pri izvajanju terminala hterm na zavihku brskalnika, tako da ne izgubite Chromovih bližnjičnih tipk za preklop na zavihek/aplikacijo. Če se ne izvaja na zavihku, je te tipke bolje poslati gostitelju, da jih je mogoče uporabiti v programih vim ali emacs.\n\nČe je omogočeno, bo kombinacijo tipk Alt + 1..9 obdelal brskalnik. Če je onemogočeno, se kombinacija tipk Alt + 1..9 pošlje gostitelju. Če je nastavljeno na »null«, se uporabi samozaznavanje na podlagi vrste brskalnika in okna."
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "Določa, ali se kombinacija tipk Ctrl + N pošlje brskalniku.\n\nČe je nastavitev omogočena, brskalnik kombinacijo tipk Ctrl + N obravnava kot bližnjični tipki za »novo okno«. Če nastavitev ni omogočena, se kombinacija tipk Ctrl + N pošlje gostitelju."
@@ -533,8 +575,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "Če je nastavitev omogočena, se bo vlečeno in spuščeno besedilo kopiralo v terminal.\nČe ni omogočena, bo spuščeno besedilo prezrto."
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "Nastavitev pričakovanega kodiranja podatkov, prejetih iz gostitelja.\nČe se kodiranja ne ujemajo, so verjetno zaznane vidne napake.\n\nVeljavni vrednosti sta »utf-8« in »raw«."
+	"hterm_pref_screen_border_color": {
+		"message": "Barve obrobe zaslona terminala.\n\nS tem se nadzira barva obrobe zaslona terminala zaradi ustvarjanja vidne črte pri robovih zaslona."
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "Velikost obrobe zaslona terminala v slikovnih pikah.\n\nS tem se nadzira velikost obrobe zaslona terminala zaradi ustvarjanja vidne črte pri robovih zaslona."
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "Velikost odmika v slikovnih pikah okoli obrobe zaslona terminala.\n\nS tem se nadzira velikost obrobe zaslona terminala, da lahko uporabnik robovom zaslona doda nekaj vidnega odmika."
@@ -641,9 +686,6 @@
 	"loading_label": {
 		"message": "Nalaganje …"
 	},
-	"migrate_to_ext": {
-		"message": "Obvestilo: Začnite uporabljati novo razširitev Secure Shell ($1).\nAplikacije za Chrome so zastarele, zato bo ta različica prenehala prejemati posodobitve.\nVeč podrobnosti je na voljo v vodniku za selitev ($2)."
-	},
 	"missing_param": {
 		"message": "Manjka parameter: $1"
 	},
@@ -666,7 +708,7 @@
 		"message": "sprimen"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "Spreminjanje delovnega imenika"
+		"message": "Spreminjanje oddaljenega delovnega imenika"
 	},
 	"nasftp_cmd_chgrp": {
 		"message": "spskp"
@@ -690,7 +732,7 @@
 		"message": "izbriši"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "Izbris trenutnega zaslona terminala."
+		"message": "Izbris trenutnega zaslona terminala"
 	},
 	"nasftp_cmd_clip": {
 		"message": "izreži"
@@ -711,7 +753,7 @@
 		"message": "kopiraj"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "Kopiranje vira v cilj"
+		"message": "Kopiranje oddaljene poti v drugo oddaljeno pot"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "Brisanje datotek"
@@ -738,7 +780,7 @@
 		"message": "Prenos datoteke: $1 kot $2"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "Prenos datotek"
+		"message": "Prenos ene datoteke"
 	},
 	"nasftp_cmd_help": {
 		"message": "pomoč"
@@ -746,17 +788,32 @@
 	"nasftp_cmd_help_help": {
 		"message": "Ta zaslon za pomoč"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "Spreminjanje lokalnega delovnega imenika"
+	},
 	"nasftp_cmd_list": {
 		"message": "seznam"
 	},
 	"nasftp_cmd_list_help": {
 		"message": "Prikaz podrobnosti imenika"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "Seznam podrobnosti lokalnega imenika"
+	},
 	"nasftp_cmd_ln": {
 		"message": "pz"
 	},
 	"nasftp_cmd_ln_help": {
 		"message": "Ustvarjanje povezave do poti, ki vodi do cilja"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "Prikaz trenutnega lokalnega delovnega imenika"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "Lokalni delovni imenik: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "Prenos več datotek"
 	},
 	"nasftp_cmd_mkdir": {
 		"message": "usime"
@@ -769,6 +826,21 @@
 	},
 	"nasftp_cmd_move_help": {
 		"message": "Preimenovanje datoteke"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "Nalaganje več datotek"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "Nadaljevanje prenašanja več datotek"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "Nadaljevanje nalaganja več datotek"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "nastavitve"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "Nastavitev ali preklic osebne nastavitve"
 	},
 	"nasftp_cmd_prompt": {
 		"message": "poziv"
@@ -789,7 +861,7 @@
 		"message": "tdi"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "Prikaz trenutnega delovnega imenika"
+		"message": "Prikaz trenutnega oddaljenega delovnega imenika"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "Oddaljeni delovni imenik: $1"
@@ -808,6 +880,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "Kanonikalizacija poti"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "Nadaljevanje prenašanja ene datoteke"
 	},
 	"nasftp_cmd_rename": {
 		"message": "preimenuj"
@@ -851,6 +926,12 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "Ustvarjanje simbolične povezave do poti, ki vodi do cilja"
 	},
+	"nasftp_cmd_touch": {
+		"message": "dotik"
+	},
+	"nasftp_cmd_touch_help": {
+		"message": "Posodobitev dostopa do datotek in časov spreminjanja datotek"
+	},
 	"nasftp_cmd_truncate": {
 		"message": "skrajšaj"
 	},
@@ -867,7 +948,7 @@
 		"message": "Prikaz trenutne različice protokola"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "Podatki o različici protokola SFTP:\n  Lokalno: $1\n  Strežnik: $1"
+		"message": "Podatki o različici protokola SFTP:\n  Lokalno: $1\n  Strežnik: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: Konec datoteke"
@@ -888,7 +969,7 @@
 		"message": "NAPAKA: $1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: Razširitev »$2« ni na voljo"
+		"message": "$1: zahtevana razširitev »$2« ni na voljo v tem strežniku."
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2: Ni običajna datoteka"
@@ -902,6 +983,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: Preveč argumentov"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: Neznan argument »$2«"
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: Neznan ukaz"
 	},
@@ -913,6 +997,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "$1 b, prenesenih v $2 s ($3/s)"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "Če prenos ne deluje, poskusite zagnati to: $1"
 	},
 	"nassh_options_error": {
 		"message": "Neznana možnost: $1"
@@ -933,7 +1020,7 @@
 		"message": "[Nasvet strokovnjaka] Uporabite ukaz »Odpri kot okno« ali »Celozaslonsko«, da preprečite zapiranje terminala z bližnjico »CTRL + W«.\n[Nasvet strokovnjaka] Več informacij poiščite na $1."
 	},
 	"plugin_loading": {
-		"message": "Nalaganje vtičnika NaCl ..."
+		"message": "Nalaganje programa $1 …"
 	},
 	"plugin_loading_complete": {
 		"message": " končano."
@@ -955,6 +1042,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "Rutine za obravnavo URI-jev"
+	},
+	"preferences_key_is_local": {
+		"message": "Lokalna nastavitev"
+	},
+	"preferences_key_is_synced": {
+		"message": "Sinhronizirana nastavitev"
 	},
 	"preferences_reset": {
 		"message": "Vse nastavitve so ponastavljene."
@@ -981,10 +1074,16 @@
 		"message": "Velikost za branje (KiB)"
 	},
 	"reconnect_message": {
-		"message": "Želite znova vzpostaviti povezavo (R), izbrati drugo povezavo (C) ali zapreti (X)?"
+		"message": "Želite znova vzpostaviti povezavo (R) (privzeto), izbrati drugo povezavo (C) ali zapreti (X)?"
+	},
+	"relay_auth_error": {
+		"message": "Napaka pri preverjanju pristnosti v posredovalnem strežniku: $1"
 	},
 	"relay_retry": {
 		"message": "Vnovičen poskus ..."
+	},
+	"remove_label": {
+		"message": "Odstrani"
 	},
 	"request_pin_prompt": {
 		"message": "Vnesite kodo PIN za odklepanje ključa $1 v bralniku »$2 ($3)« (še toliko poskusov: $4):"
@@ -994,6 +1093,9 @@
 	},
 	"save_label": {
 		"message": "Shrani"
+	},
+	"select_label": {
+		"message": "Izberite"
 	},
 	"send_feedback_label": {
 		"message": "Pošljite povratne informacije"
@@ -1007,14 +1109,92 @@
 	"ssh_argstr_label": {
 		"message": "Argumenti SSH"
 	},
+	"ssh_cert_check_error": {
+		"message": " ni uspelo: $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "Osveževanje potrdila SSH …"
+	},
+	"ssh_cert_check_result": {
+		"message": " ~$1 h do poteka"
+	},
+	"ssh_cert_check_start": {
+		"message": "Preverjanje aktualnosti potrdila SSH …"
+	},
 	"stream_open_error": {
 		"message": "Odpiranje toka $1 ni uspelo: $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "Brisanje vsebine zaslona terminala"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "Ta navidezni računalnik je onemogočil vaš skrbnik"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "Pritisnite tipko za brisanje, če želite izbrisati element."
+	},
 	"terminal_font_unavailable": {
 		"message": "Pisava »$1« ni na voljo"
+	},
+	"terminal_home_add_ssh": {
+		"message": "Dodaj SSH"
+	},
+	"terminal_home_default_identity": {
+		"message": "[Privzeto]"
+	},
+	"terminal_home_developer_settings": {
+		"message": "Nastavitve za razvijalce"
+	},
+	"terminal_home_edit_linux": {
+		"message": "Urejanje Linuxa"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "Uredi SSH"
+	},
+	"terminal_home_import_identity": {
+		"message": "Uvozi"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "Odprite možnosti za razvijalce, če želite upravljati Linux."
+	},
+	"terminal_home_manage": {
+		"message": "Upravljanje"
+	},
+	"terminal_home_mount": {
+		"message": "Vpni v Datoteke"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "Ta zavihek naj ostane odprt. Če ga zaprete, iz aplikacije Datoteke odstranite mapo povezave z vpenjanjem."
+	},
+	"terminal_home_new_linux": {
+		"message": "Nov Linux"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "Nova povezava SSH"
+	},
+	"terminal_home_set_up": {
+		"message": "Nastavitev"
+	},
+	"terminal_home_ssh_command": {
+		"message": "Ukaz"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "Ime povezave"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "SSH je onemogočil skrbnik."
+	},
+	"terminal_home_ssh_empty": {
+		"message": "Povezave z oddaljenimi napravami bodo prikazane tukaj."
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "Določite cilj z »username@hostname«"
+	},
+	"terminal_home_terminal_settings": {
+		"message": "Nastavitve terminala"
+	},
+	"terminal_input_label": {
+		"message": "Vnos v terminal"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "Barve ANSI"
@@ -1037,6 +1217,12 @@
 	"terminal_name_pref_image": {
 		"message": "Slika"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "Višina vrstice"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "Omejitev pomika nazaj"
+	},
 	"terminal_name_pref_shape": {
 		"message": "Oblika"
 	},
@@ -1052,11 +1238,17 @@
 	"terminal_pref_bell": {
 		"message": "Slišen zvonec terminala."
 	},
+	"terminal_pref_line_height": {
+		"message": "Višina vrstice za posamezno vrstico zaslona terminala."
+	},
 	"terminal_preview_label": {
 		"message": "Predogled"
 	},
 	"terminal_profile_label": {
-		"message": "Trenutni profil"
+		"message": "Profil"
+	},
+	"terminal_profile_name_label": {
+		"message": "Ime profila"
 	},
 	"terminal_reset_menu_label": {
 		"message": "Ponastavitev terminala"
@@ -1064,8 +1256,11 @@
 	"terminal_settings_about_label": {
 		"message": "O aplikaciji"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "Slika je prevelika"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "URL slike ozadja. Začeti se mora s »http://« ali »https://«. Pustite prazno, če ni slike.\n\nPrimer:\n  https://goo.gl/anedTK"
+		"message": "V računalniku izberite datoteko s sliko ozadja."
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "Samodejno"
@@ -1082,6 +1277,15 @@
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "Podčrtano"
 	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "Ustvarjanje novega profila"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "Vsaka povezava, ki uporablja ta profil, bo spremenjena v privzeti profil (default)."
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "Želite odstraniti profil $1?"
+	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "Ali ste prepričani, da želite ponastaviti temo na privzeto vrednost?"
 	},
@@ -1096,6 +1300,12 @@
 	},
 	"terminal_theme_dark_label": {
 		"message": "Temna"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "Mrak"
+	},
+	"terminal_theme_forest_label": {
+		"message": "Gozd"
 	},
 	"terminal_theme_haze_label": {
 		"message": "Koprena"
@@ -1190,6 +1400,15 @@
 	"terminal_title_theme": {
 		"message": "Tema"
 	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "V krmilniku tmux je prišlo do napake:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "Aktiviran je način integracije tmux. Pritisnite Ctrl-C, če želite odpeti tmux ali vnesti ukaze za tmux."
+	},
+	"terminal_too_much_output_message": {
+		"message": "Izhodnih podatkov je preveč za objavo. Ročno se premaknite na vrstice, če jih želite prebrati."
+	},
 	"terminal_try_again_with_internet": {
 		"message": "Vzpostavite internetno povezavo in poskusite znova."
 	},
@@ -1200,40 +1419,40 @@
 		"message": "Med izvajanjem v oknu lahko s kombinacijo tipk Ctrl + Shift + N odprete novo sejo."
 	},
 	"tip_11": {
-		"message": "Tipke/bližnjice lahko znova povežete: https://goo.gl/LWRndr"
+		"message": "Tipke/bližnjice lahko znova povežete: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "Uporaba pametnih kartic Yubikey in drugih za preverjanje pristnosti za ssh: https://goo.gl/Hu2o3v"
+		"message": "Uporabite pametne kartice Yubikey in druge za preverjanje pristnosti za ssh: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "Prikaz slik v vrstici: https://goo.gl/MnSysj"
+		"message": "Prikažite slike v vrstici: https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "Če želite odpreti kontekstni meni, pridržite tipko Ctrl (tipko Cmd v sistemu macOS) in kliknite z desnim gumbom."
 	},
 	"tip_2": {
-		"message": "Obvestila v brskalniku lahko prikažete z možnostjo hterm-notify: https://goo.gl/ZNxGdF"
+		"message": "Obvestila v brskalniku lahko prikažete z možnostjo hterm-notify: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "Povezavo lahko vzpostavite v naslovni vrstici tako, da vnesete »ssh <ime profila>«: https://goo.gl/V7o8ki"
+		"message": "Povezavo lahko vzpostavite v naslovni vrstici tako, da vnesete »ssh<Tab><profile name>« https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
-		"message": "OS Chrome omogoča vpetje datotečnih sistemov prek SFTP-ja in brskanje z aplikacijo Datoteke. Namesto možnosti »Poveži« uporabite »Vpenjanje SFTP-ja«."
+		"message": "ChromeOS omogoča vpetje datotečnih sistemov prek SFTP-ja in brskanje z aplikacijo Datoteke. Namesto možnosti »Poveži« uporabite »Vpenjanje SFTP-ja«."
 	},
 	"tip_5": {
-		"message": "Povežite se s povezavami ssh:// na spletnih straneh ali dodajte zaznamek: https://goo.gl/zS8EZD"
+		"message": "Povežite se s povezavami ssh:// na spletnih straneh ali dodajte zaznamek: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "Pobarvajte izhodne nize/pozive z osnovnimi 16 barvami, 256 barvami in polnimi 24-bitni barvami: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "Kopirajte v odložišče iz urejevalnikov besedila emac/vim/ipd. z nizom OSC-52: https://goo.gl/XSnyLo"
+		"message": "Kopirajte v odložišče iz urejevalnikov besedila emac/vim/ipd. z nizom OSC-52: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "Klepetajte z drugimi uporabniki hterma/varne lupine prek naslova chromium-hterm@chromium.org: https://goo.gl/RYHiK"
+		"message": "Klepetajte z drugimi uporabniki hterma/varne lupine prek naslova chromium-hterm@chromium.org: https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "Ste našli napako?  Zahtevate novo funkcijo?  Pišite nam: https://goo.gl/vb94JY"
+		"message": "Ste našli napako?  Želite zahtevati novo funkcijo?  Sporočite nam: https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "Nepričakovana napaka. Podrobnosti najdete v konzoli za JavaScript."

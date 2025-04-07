@@ -32,6 +32,9 @@
 	"command_startup_failed": {
 		"message": "$1 લૉન્ચ કરવામાં નિષ્ફળ થયાં: $2"
 	},
+	"confirm_button_label": {
+		"message": "કન્ફર્મ કરો"
+	},
 	"connect_button_label": {
 		"message": "કનેક્ટ કરો"
 	},
@@ -44,12 +47,6 @@
 	"connection_dialog_name": {
 		"message": "કનેક્શન સંવાદ"
 	},
-	"console_crosh_options_notice": {
-		"message": "શું તમે જાણો છો કે વિકલ્પો માટે સમર્પિત એક પેજ છે?\nહવે 'શબ્દ_'માં સીધો ફેરફાર કરવાની જરૂર નથી!\nતેને ખોલવા માટે $1 દબાવો અથવા આ લિંક પર ક્લિક કરો:\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "શું તમે જાણો છો કે વિકલ્પો માટે એક સમર્પિત પેજ છે?\nહવે 'term_' સીધો બદલવાની જરૂર નથી!\n$1"
-	},
 	"del_keycap": {
 		"message": "[DEL]"
 	},
@@ -57,7 +54,7 @@
 		"message": "ડિલીટ કરો"
 	},
 	"disconnect_message": {
-		"message": "સ્ટેટસ કોડ $1 ધરાવતા NaCl પ્લગ-ઇનમાંથી બહાર નીકળ્યાં."
+		"message": "$1 સ્ટેટસ કોડ સાથે પ્રોગ્રામ બંધ થઈ ગયો."
 	},
 	"enter_keycap": {
 		"message": "[ENTER]"
@@ -104,6 +101,9 @@
 	"field_username_placeholder": {
 		"message": "વપરાશકર્તાનું નામ"
 	},
+	"file_label": {
+		"message": "ફાઇલ"
+	},
 	"found_relay": {
 		"message": "રિલે સર્વર મળ્યું: $1"
 	},
@@ -122,11 +122,29 @@
 	"hterm_button_block": {
 		"message": "બ્લૉક કરો"
 	},
+	"hterm_button_close": {
+		"message": "બંધ કરો"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "શોધો બાર બંધ કરો"
+	},
+	"hterm_button_find": {
+		"message": "શોધો"
+	},
+	"hterm_button_next": {
+		"message": "આગળ"
+	},
 	"hterm_button_page_down": {
 		"message": "એક પેજ નીચે"
 	},
 	"hterm_button_page_up": {
 		"message": "એક પેજ ઉપર"
+	},
+	"hterm_button_previous": {
+		"message": "પાછળ"
+	},
+	"hterm_find_result_count": {
+		"message": "$1 મેળ"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "$1 લોડ કરવામાં નિષ્ફળ થયાં"
@@ -239,6 +257,12 @@
 	"hterm_name_pref_environment": {
 		"message": "વાતાવરણના ચલ"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "શોધના પરિણામો હાઇલાઇટ કરવાના રંગ"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "પસંદ કરેલા હાઇલાઇટ રંગના પરિણામો જુઓ"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "ટેક્સ્ટ ફોન્ટ ફેમિલી"
 	},
@@ -263,6 +287,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "ડિફૉલ્ટ OS કીબોર્ડ બાઇન્ડિંગ/શૉર્ટકટનો ઉપયોગ કરો"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "લાઇનની ઊંચાઈ અનુસાર જાહેરાતની આજુબાજુની ખાલી જગ્યાનું કદ"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "મીડિયા કી એ Fkeys છે"
 	},
@@ -279,7 +306,7 @@
 		"message": "Page Up/Down કી વડે સ્ક્રોલ કરવાની વર્તણૂક"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Alt+1..9 ટૅબ સ્વિચ કરોની વર્તણૂક"
+		"message": "Alt+1..9 કી વડે થતી ટૅબ/ઍપની વર્તણૂક સ્વિચ કરો"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Ctrl+N નવી વિંડોની વર્તણૂક"
@@ -305,8 +332,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "ખેંચો અને છોડોને પેસ્ટ કરવાની મંજૂરી આપો"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "એન્કોડિંગ મેળવો"
+	"hterm_name_pref_screen_border_color": {
+		"message": "સ્ક્રીનની કિનારીનો રંગ"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "સ્ક્રીનની કિનારીનું કદ"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "સ્ક્રીન પર જાહેરાતની આજુબાજુની ખાલી જગ્યાનું કદ"
@@ -350,6 +380,9 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "ઑટોમૅટિક રીતે પસંદગી અટકાવવી (જમણી બાજુએ)"
 	},
+	"hterm_notify_copy": {
+		"message": "કૉપિ કરી"
+	},
 	"hterm_options_button_label": {
 		"message": "વિકલ્પો"
 	},
@@ -363,7 +396,7 @@
 		"message": "રિમોટ હોસ્ટને ટર્મિનલમાં છબીઓને પ્રદર્શિત કરવાની મંજૂરી આપવી કે નહીં.\n\nડિફૉલ્ટ તરીકે, જ્યાં સુધી પસંદગી કરવામાં ન આવે, ત્યાં સુધી અમે સંકેત આપીએ છીએ."
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "જો સેટ કર્યું હોય, તો Chrome OS Alt+Backspace->Delete રિમૅપને રદ કરે છે, જેથી Alt+Backspace એ ખરેખર Alt-Backspace જ રહે."
+		"message": "જો સેટ કર્યું હોય, તો ChromeOS Alt+Backspace->Delete રિમૅપને રદ કરે છે, જેથી Alt+Backspace એ ખરેખર Alt+Backspace જ રહે."
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "AltGr શોધ heuristic પસંદ કરો.\n\n'null': navigator.language આધારિત ઑટોમૅટિક રીતે શોધ:\n      'en-us' => 'none', નહીં તો => 'right-alt'\n'none': કોઈ પણ AltGr સંબંધિત ઇમ્યુલેશન બંધ કરો.\n'ctrl-alt': ધારો કે Ctrl+Alt એટલે AltGr.\n'left-alt': ધારો કે ડાબી Alt એટલે AltGr.\n'right-alt': ધારો કે જમણી Alt એટલે AltGr."
@@ -381,7 +414,7 @@
 		"message": "અન્ય રંગ વિશેષતાઓ વિનાના ટેક્સ્ટના બૅકગ્રાઉન્ડનો રંગ."
 	},
 	"hterm_pref_background_image": {
-		"message": "બૅકગ્રાઉન્ડની છબીનું CSS મૂલ્ય. કોઈપણ છબી ન જોઈતી હોય, તો તેને ખાલી રાખો.\n\nઉદાહરણ તરીકે:\n  url(https://goo.gl/anedTK)\n  રેખીય શ્રેણી(ઉપર નીચે, વાદળી, લાલ)"
+		"message": "બૅકગ્રાઉન્ડની છબીનું CSS મૂલ્ય. કોઈપણ છબી ન જોઈતી હોય, તો તેને ખાલી રાખો.\n\nઉદાહરણ તરીકે:\n  url(https://hterm.org/x/example/bg-img)\n  રેખીય શ્રેણી(ઉપર નીચે, વાદળી, લાલ)"
 	},
 	"hterm_pref_background_position": {
 		"message": "બૅકગ્રાઉન્ડની છબીના સ્થાનનું CSS મૂલ્ય.\n\nઉદાહરણ તરીકે:\n  10% 10%\n  કેન્દ્ર"
@@ -447,7 +480,7 @@
 		"message": "True હોય તો, બોલ્ડ વિશેષતા ધરાવતી કોઈપણ ટેક્સ્ટ માટે બ્રાઇટ રંગોનો ઉપયોગ કરો (16 વિવિધ રંગ પર 8-15). નહિતર False."
 	},
 	"hterm_pref_enable_clipboard_notice": {
-		"message": "જ્યારે હોસ્ટ ક્લિપબોર્ડ પર લખે, ત્યારે ટર્મિનલમાં સંદેશ બતાવવો કે નહીં."
+		"message": "જ્યારે હોસ્ટ ક્લિપબોર્ડ પર લખે, ત્યારે ટર્મિનલમાં મેસેજ બતાવવો કે નહીં."
 	},
 	"hterm_pref_enable_clipboard_write": {
 		"message": "રિમોટ હોસ્ટને સીધા સ્થાનિક સિસ્ટમ ક્લિપબોર્ડ પર લખવાની મંજૂરી આપો.\nઆ સેટિંગને ધ્યાનમાં લીધા વિના વાંચવાનો ઍક્સેસ ક્યારેય આપવામાં આવતો નથી.\n\nઆનો ઉપયોગ OSC-52 જેવી સુવિધાઓના ઍક્સેસનું નિયંત્રણ કરવા માટે થાય છે."
@@ -463,6 +496,12 @@
 	},
 	"hterm_pref_environment": {
 		"message": "વાતાવરણના ચલનો પ્રારંભિક સેટ, એક ઑબ્જેક્ટ તરીકે."
+	},
+	"hterm_pref_find_result_color": {
+		"message": "શોધેલા પરિણામો બહેતર રીતે જોઈ શકાય તે માટે તેને હાઇલાઇટ કરી શકે તેવા બૅકગ્રાઉન્ડના રંગ."
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "પસંદ કરેલું શોધનું પરિણામ હાઇલાઇટ કરવા માટેનો બૅકગ્રાઉન્ડ રંગ."
 	},
 	"hterm_pref_font_family": {
 		"message": "ટર્મિનલ ટેક્સ્ટ માટે ડિફૉલ્ટ ફોન્ટ ફેમિલી."
@@ -483,10 +522,13 @@
 		"message": "જો True હોય તો, Home/End ટર્મિનલ સ્ક્રોલબારને નિયંત્રિત કરે છે અને Shift+Home/Shift+End રિમોટ હોસ્ટને મોકલવામાં આવે છે. જો False હોય તો, Home/End રિમોટ હોસ્ટને મોકલવામાં આવે છે અને Shift+Home/Shift+End સ્ક્રોલ કરે છે."
 	},
 	"hterm_pref_keybindings": {
-		"message": "કી અનુક્રમથી કી ક્રિયાઓ સુધીનો નકશો. કી અનુક્રમોમાં શૂન્ય અથવા વધુ મૉડિફાયર કી અને ત્યાર બાદ એક કી કોડ શામેલ હોય છે. કી કોડ દશાંશ અથવા હેક્ઝાડેસિમલ નંબર અથવા એક કી ઓળખકર્તા હોઈ શકે છે. હોસ્ટને અથવા ક્રિયા ઓળખકર્તાને મોકલવા માટે કી ક્રિયાઓને સ્ટ્રિંગ તરીકે ઉલ્લેખિત કરી શકાય છે. ફોર્મેટની પૂર્ણ સમજૂતી માટે, https://goo.gl/LWRndr જુઓ.\n\nકીબાઇન્ડિંગનો નમૂનો:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
+		"message": "કી અનુક્રમથી કી ક્રિયાઓ સુધીનો નકશો. કી અનુક્રમોમાં શૂન્ય અથવા વધુ મૉડિફાયર કી અને ત્યાર બાદ એક કી કોડ શામેલ હોય છે. કી કોડ દશાંશ અથવા હેક્સાડેસિમલ નંબર અથવા એક કી ઓળખકર્તા હોઈ શકે છે. હોસ્ટને અથવા ક્રિયા ઓળખકર્તાને મોકલવા માટે કી ક્રિયાઓને સ્ટ્રિંગ તરીકે ઉલ્લેખિત કરી શકાય છે. ફૉર્મેટની પૂર્ણ સમજૂતી માટે, https://hterm.org/x/docs/keyboard-bindings જુઓ.\n\nકીબાઇન્ડિંગનો નમૂનો:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "હંમેશાં htermના પોતાના ઉપયોગ માટે કૅપ્ચર કરવાને બદલે, સામાન્ય OS કીબોર્ડ બાઇન્ડિંગને માનવા જોઈએ કે નહીં."
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "ટર્મિનલ સ્ક્રીનની પ્રત્યેક પંક્તિની વચ્ચે જાહેરાતની આજુબાજુની ખાલી જગ્યાનું કદ, પિક્સેલમાં."
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "જો સાચું હોય, તો મીડિયા કીને તેમના બરાબરના Fkeyમાં બદલો. જો ખોટું હોય, તો બ્રાઉઝરને કી હૅન્ડલ કરવા દો."
@@ -495,16 +537,16 @@
 		"message": "કોઈ કી દબાવતી વખતે Meta કી દબાવી રાખીને ESC પ્રીફિક્સ મોકલો.\n\nઉદાહરણ તરીકે, જ્યારે ચાલુ કરવામાં આવે, ત્યારે Meta+K તમે Escape પછી k ટાઇપ કર્યું હોય તે રીતે ^[k મોકલશે. બંધ કરવામાં આવે ત્યારે ફક્ત k મોકલશે."
 	},
 	"hterm_pref_mouse_paste_button": {
-		"message": "માઉસ પેસ્ટ બટન અથવા ઑટોમૅટિક રીતે શોધવા માટે Null.\n\nઑટોમૅટિક રીતે શોધવા માટે, આપણે (Chrome OS સહિત) બિન-X11 પ્લૅટફૉર્મ પર માઉસના વચલા \nબટનનો ઉપયોગ કરીશું. X11 પર, આપણે માઉસના જમણા બટનનો ઉપયોગ કરીશું (કારણ \nકે મૂળ વિંડો મેનેજરે માઉસના વચલા બટન દ્વારા પેસ્ટ કરવું જોઈએ).\n\n0 == ડાબું (પ્રાથમિક) બટન.\n1 == વચલું (અતિરિક્ત) બટન.\n2 == જમણું (ગૌણ) બટન.\n\nઆ વિકલ્પ રાઇટ-ક્લિક પેસ્ટ સેટિંગથી સ્વતંત્ર છે.\n\nનોંધ: આ ડાબા અને જમણા હાથવાળા માઉસ બન્નેને યોગ્ય રીતે હૅન્ડલ કરશે."
+		"message": "પેસ્ટ કરવા માટે માઉસ બટનનો ઉપયોગ કરવો.\n\nઑટોમૅટિક રીતે શોધવા માટે, X11 સિવાયના પ્લૅટફૉર્મ (ChromeOS સહિત) માટે આપણે માઉસના વચલા બટનનો ઉપયોગ કરીશું. X11 પર, આપણે માઉસના જમણા બટનનો ઉપયોગ કરીશું (કારણ કે વિન્ડો મેનેજરે માઉસના વચલા બટન દ્વારા પેસ્ટની ક્રિયા હૅન્ડલ કરવી જોઈએ).\n\n0 == ડાબું (મુખ્ય) બટન.\n1 == વચલું (વધારાનું) બટન.\n2 == જમણું (ગૌણ) બટન.\n\nઆ વિકલ્પ રાઇટ ક્લિક કરીને પેસ્ટ કરવા માટેના સેટિંગથી અલગ છે.\n\nનોંધ: મુખ્ય બટન અને ગૌણ બટનને તમે ડાબા અને જમણા હાથથી ચાલતા માઉસ વડે હૅન્ડલ કરી શકો છો."
 	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "માઉસના જમણા બટનના ક્લિકથી પેસ્ટ કરો.\n\nઆ વિકલ્પ \"માઉસ-પેસ્ટ-બટન\" સેટિંગથી સ્વતંત્ર છે.\n\nનોંધ: આ ડાબા અને જમણા હાથવાળા માઉસ બન્નેને યોગ્ય રીતે હૅન્ડલ કરશે."
+		"message": "માઉસના જમણા બટનના ક્લિકથી પેસ્ટ કરો.\n\nઆ વિકલ્પ \"mouse-paste-button\"ના સેટિંગથી અલગ છે.\n\nનોંધ: મુખ્ય બટન અને બીજું બટન, ડાબા અને જમણા હાથવાળા માઉસ માટે આપવામાં આવ્યા છે, જેથી તમે તેને સરળતાથી હૅન્ડલ કરી શકો."
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "જો True હોય, તો Page Up/Page Down ટર્મિનલ સ્ક્રોલબારને નિયંત્રિત કરે છે અને Shift+Page Up/Shift+Page Down રિમોટ હોસ્ટને મોકલવામાં આવે છે. જો False હોય તો, Page Up/Page Down રિમોટ હોસ્ટને મોકલવામાં આવે છે અને Shift+Page Up/Shift+Page Down સ્ક્રોલ કરે છે."
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "બ્રાઉઝર પર Alt+1..9 મોકલવું કે નહીં.\n\nજ્યારે બ્રાઉઝર ટૅબમાં hterm ચલાવો, ત્યારે આ હાથવગું છે, જેથી તમે Chromeના \"ટૅબ પર સ્વિચ કરો\" કીબોર્ડ શૉર્ટકટની સુવિધા ગુમાવો નહીં. જ્યારે તે ટૅબમાં ન ચલાવતા હો, ત્યારે આ બધી કી હોસ્ટને મોકલવી વધુ યોગ્ય છે, જેથી તેનો vim અથવા emacsમાં ઉપયોગ કરી શકાય.\n\nજો True હોય, તો Alt+1..9 બ્રાઉઝર દ્વારા હૅન્ડલ કરવામાં આવશે. જો False હોય, તો Alt+1..9 હોસ્ટને મોકલવામાં આવશે. જો Null હોય, તો બ્રાઉઝરના પ્લૅટફૉર્મ અને વિંડોના પ્રકારના આધારે ઑટોમૅટિક રીતે શોધશે."
+		"message": "Alt+1..9 કી વડે કીબોર્ડના શૉર્ટકટ વાપરવાની ક્ષમતા બ્રાઉઝરને આપવામાં આવશે કે નહીં.\n\nજ્યારે બ્રાઉઝર ટૅબમાં htermનો વપરાશ કરવામાં આવે, ત્યારે આ ઉપયોગી છે, આને લીધે તમે Chromeના \"ટૅબ/ઍપ પર સ્વિચ કરો\" કીબોર્ડ શૉર્ટકટની સુવિધા ગુમાવશો નહીં. જ્યારે આનો ઉપયોગ ટૅબમાં કરવામાં ન આવે, ત્યારે આ કીબોર્ડ શૉર્ટકટની સુવિધા હોસ્ટને મોકલવી હિતાવહ છે, જેથી તેનો vim અથવા emacsમાં ઉપયોગ કરી શકાય.\n\nજો આને true તરીકે પસંદ કરવામાં આવે, તો Alt+1..9 કીબોર્ડ શૉર્ટકટની સુવિધા બ્રાઉઝરના ફાળે જશે. જો આ false તરીકે રહે, તો Alt+1..9 કીબોર્ડ શૉર્ટકટની સુવિધા હોસ્ટના તાબામાં રહેશે. અને જો તે null રહે, તો બ્રાઉઝર પ્લૅટફોર્મ અને વિંડોના પ્રકારના ઑટોમૅટિક રીતે શોધાશે."
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "બ્રાઉઝર પર Ctrl+N મોકલવું કે નહીં.\n\nજો True હોય, તો Ctrl+Nને બ્રાઉઝર દ્વારા \"નવી વિંડો\" કીબોર્ડ શૉર્ટકટ તરીકે હૅન્ડલ કરવામાં આવશે. જો False હોય, તો Ctrl+N હોસ્ટને મોકલવામાં આવશે."
@@ -530,8 +572,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "જો True હોય, તો 'ખેંચી અને છોડેલી' ટેક્સ્ટ ટર્મિનલમાં પેસ્ટ કરવામાં આવશે.\nજો False હોય, તો છોડી દીધેલી ટેક્સ્ટને અવગણવામાં આવશે."
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "હોસ્ટ પાસેથી મેળવેલા ડેટા માટે અપેક્ષિત એન્કોડિંગ સેટ કરો.\nએન્કોડિંગ મેળ ખાતું ન હોય, તો જોઈ શકાય તેવી ખામી ધ્યાન પર આવવાની શક્યતા છે.\n\n'utf-8' અને 'raw' માન્ય મૂલ્યો છે."
+	"hterm_pref_screen_border_color": {
+		"message": "ટર્મિનલ સ્ક્રીનની આસપાસની કિનારીનો રંગ.\n\nઆ સ્ક્રીનની કિનારીઓ પર એક જોઈ શકાય તેવી રેખા બનાવવા માટે ટર્મિનલ સ્ક્રીનની આસપાસની કિનારીના રંગનું નિયંત્રણ કરે છે."
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "ટર્મિનલ સ્ક્રીનની આસપાસ પિક્સેલમાં કિનારીનું કદ.\n\nઆ સ્ક્રીનની કિનારીઓ પર એક જોઈ શકાય તેવી રેખા બનાવવા માટે ટર્મિનલ સ્ક્રીનની આસપાસની કિનારીના કદનું નિયંત્રણ કરે છે."
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "ટર્મિનલ સ્ક્રીનની કિનારીની આસપાસ પિક્સેલમાં જાહેરાતની આજુબાજુની ખાલી જગ્યાનું કદ.\n\nઆ ટર્મિનલ સ્ક્રીનની આસપાસ કિનારીના કદનું નિણંત્રણ કરે છે જેથી વપરાશકર્તા સ્ક્રીનની કિનારીઓ પર થોડી જોઈ શકાય તેવી જાહેરાતની આજુબાજુની ખાલી જગ્યા ઉમેરી શકે."
@@ -638,9 +683,6 @@
 	"loading_label": {
 		"message": "લોડ થઈ રહી છે…"
 	},
-	"migrate_to_ext": {
-		"message": "સૂચના: કૃપા કરીને નવા સુરક્ષિત શેલ એક્સ્ટેંશન પર સ્થાનાંતરણ કરો ($1).\nChrome ઍપ ટાળવામાં આવી છે, તેથી આ વર્ઝનને અપડેટ મળવાનું બંધ થશે.\nકૃપા કરીને વધુ વિગતો માટે સ્થાનાંતરણ માર્ગદર્શિકા ($2) જુઓ."
-	},
 	"missing_param": {
 		"message": "પરિમાણ ખૂટે છે: $1"
 	},
@@ -657,7 +699,7 @@
 		"message": "ટર્મિનલ પર ફાઇલને ડમ્પ કરો"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "કામ કરતી ડિરેક્ટરી બદલો"
+		"message": "ઑફિસથી રિમોટલી કામ કરવા માટે ઉપયોગી ડિરેક્ટરી બદલો"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "પથનું ગ્રૂપ બદલો"
@@ -669,7 +711,7 @@
 		"message": "પથના માલિકને બદલો"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "વર્તમાન ટર્મિનલ સ્ક્રીન સાફ કરો."
+		"message": "વર્તમાન ટર્મિનલ સ્ક્રીન સાફ કરો"
 	},
 	"nasftp_cmd_clip_help": {
 		"message": "ક્લિપબોર્ડ પર ફાઇલને કૉપિ કરો (ડિફૉલ્ટ: શરૂઆતથી 10MiB)"
@@ -681,7 +723,7 @@
 		"message": "રંગના ઉપયોગને ટૉગલ કરો"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "નિર્ધારિત સ્થાન પર સૉર્સને કૉપિ કરો"
+		"message": "કોઈ અલગ રિમોટ પથ માટે રિમોટ પથને કૉપિ કરો"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "ફાઇલોને ડિલીટ કરો"
@@ -699,22 +741,52 @@
 		"message": "ફાઇલ ડાઉનલોડ કરી રહ્યાં છીએ: $1ને $2 તરીકે"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "ફાઈલો ડાઉનલોડ કરો"
+		"message": "એક ફાઇલ ડાઉનલોડ કરો"
 	},
 	"nasftp_cmd_help_help": {
 		"message": "સહાય માટેની આ સ્ક્રીન"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "સ્થાનિક ઑફિસ ડિરેક્ટરી બદલો"
+	},
 	"nasftp_cmd_list_help": {
 		"message": "ડિરેક્ટરીની વિગતોની સૂચિ બનાવો"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "સ્થાનિક ડિરેક્ટરીની વિગતોવાળી સૂચિ બતાવો"
+	},
 	"nasftp_cmd_ln_help": {
 		"message": "લક્ષ્યનો સંકેત આપતા પથ પર લિંક બનાવો"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "વર્તમાન સ્થાનિક ઑફિસ ડિરેક્ટરી બતાવો"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "સ્થાનિક ઑફિસ ડિરેક્ટરી: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "એકથી વધુ ફાઇલો ડાઉનલોડ કરો"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "ડિરેક્ટરી બનાવો"
 	},
 	"nasftp_cmd_move_help": {
 		"message": "ફાઇલનું નામ બદલો"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "એકથી વધુ ફાઇલો અપલોડ કરો"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "એકથી વધુ ફાઇલો ડાઉનલોડ કરવાનું ફરી શરૂ કરો"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "એકથી વધુ ફાઇલો અપલોડ કરવાનું ફરી શરૂ કરો"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "પસંદગીઓ"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "પસંદગીનું સેટઅપ કરો અથવા સેટઅપ રદ કરો"
 	},
 	"nasftp_cmd_prompt_help": {
 		"message": "સંકેતની સ્ટ્રિંગ સેટ કરો"
@@ -726,7 +798,7 @@
 		"message": "ફાઇલ અપલોડ કરી રહ્યાં છીએ: $1ને $2 ($3) તરીકે"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "કામ કરતી વર્તમાન ડિરેક્ટરી બતાવો"
+		"message": "ઑફિસથી રિમોટલી કામ કરવા માટે ઉપયોગી વર્તમાન ડિરેક્ટરી બતાવો"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "કામ કરતી રિમોટ ડિરેક્ટરી: $1"
@@ -736,6 +808,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "પથને સ્વીકૃત બનાવો"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "એક ફાઇલ ડાઉનલોડ કરવાનું ફરી શરૂ કરો"
 	},
 	"nasftp_cmd_reput_help": {
 		"message": "ફાઇલો અપલોડ કરવાનું ફરી શરૂ કરો"
@@ -761,6 +836,12 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "લક્ષ્યનો સંકેત આપતા પથ પર સંદર્ભ ધરાવતી લિંક બનાવો"
 	},
+	"nasftp_cmd_touch": {
+		"message": "ટચ"
+	},
+	"nasftp_cmd_touch_help": {
+		"message": "ફાઇલ ઍક્સેસ કર્યાનો અને તેમાં ફેરફાર કર્યાનો સમય અપડેટ કરો"
+	},
 	"nasftp_cmd_truncate_help": {
 		"message": "પથને 0 બાઇટ જેટલા ટૂંકા કરો"
 	},
@@ -771,7 +852,7 @@
 		"message": "વર્તમાન પ્રોટોકૉલનું વર્ઝન બતાવો"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "SFTP પ્રોટોકૉલ વર્ઝનની માહિતી:\n  સ્થાનિક: $1\n  સર્વર: $1"
+		"message": "SFTP પ્રોટોકૉલ વર્ઝનની માહિતી:\n  સ્થાનિક: $1\n  સર્વર: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: ફાઇલને અંતે"
@@ -792,7 +873,7 @@
 		"message": "ભૂલ: $1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: '$2' એક્સ્ટેંશન ઉપલબ્ધ નથી"
+		"message": "$1: આ સર્વર આવશ્યક '$2' એક્સ્ટેન્શન ધરાવતું નથી"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2: નિયમિત ફાઇલ નથી"
@@ -806,6 +887,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: ઘણા બધા તર્ક"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: અજાણ્યું તર્ક '$2'"
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: અજાણ્યો આદેશ"
 	},
@@ -817,6 +901,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "$2 સેકન્ડમાં $1 બાઇટ ટ્રાન્સફર કર્યા ($3/સેકન્ડ)"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "જો ડાઉનલોડ કામ ન કરતું હોય, તો આ ચલાવવાનો પ્રયાસ કરો: $1"
 	},
 	"nassh_options_error": {
 		"message": "અજાણ્યો વિકલ્પ: $1"
@@ -837,7 +924,7 @@
 		"message": "[નિષ્ણાતની ટિપ] Ctrl+Wને તમારું ટર્મિનલ બંધ કરવાથી રોકવા માટે, 'વિંડો તરીકે ખોલો' અથવા 'પૂર્ણ-સ્ક્રીન'નો ઉપયોગ કરો!\n[નિષ્ણાતની ટિપ] વધુ માહિતી માટે $1 જુઓ."
 	},
 	"plugin_loading": {
-		"message": "NaCl પ્લગઇન લોડ કરી રહ્યું છે..."
+		"message": "$1 પ્રોગ્રામ લોડ કરી રહ્યાં છીએ..."
 	},
 	"plugin_loading_complete": {
 		"message": " પૂર્ણ થયું."
@@ -859,6 +946,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "URI હૅન્ડલર"
+	},
+	"preferences_key_is_local": {
+		"message": "સ્થાનિક પસંદગી"
+	},
+	"preferences_key_is_synced": {
+		"message": "સિંક કરેલી પસંદગી"
 	},
 	"preferences_reset": {
 		"message": "બધી પસંદગીઓને રીસેટ કરી!"
@@ -885,10 +978,16 @@
 		"message": "વાંચવાનું કદ (KiB)"
 	},
 	"reconnect_message": {
-		"message": "ફરી કનેક્ટ કરીએ (R), બીજું કનેક્શન પસંદ કરીએ (C) અથવા બહાર નીકળીએ (x)?"
+		"message": "શું (R) વડે ફરી કનેક્ટ કરીએ (ડિફૉલ્ટ), (C) વડે કોઈ અન્ય કનેક્શન પસંદ કરીએ કે (E) વડે બહાર નીકળીએ?"
+	},
+	"relay_auth_error": {
+		"message": "પ્રસારણના સર્વરમાં પ્રમાણિત કરવામાં ભૂલ આવી: $1"
 	},
 	"relay_retry": {
 		"message": "ફરી પ્રયાસ કરી રહ્યાં છીએ…"
+	},
+	"remove_label": {
+		"message": "કાઢી નાખો"
 	},
 	"request_pin_prompt": {
 		"message": "'$2 ($3)' પર $1 કીને અનલૉક કરવા માટે પિન દાખલ કરો ($4 પ્રયાસો બાકી):"
@@ -898,6 +997,9 @@
 	},
 	"save_label": {
 		"message": "સાચવો"
+	},
+	"select_label": {
+		"message": "પસંદ કરો"
 	},
 	"send_feedback_label": {
 		"message": "પ્રતિસાદ મોકલો"
@@ -911,14 +1013,92 @@
 	"ssh_argstr_label": {
 		"message": "SSH તર્ક"
 	},
+	"ssh_cert_check_error": {
+		"message": " નિષ્ફળ રહ્યાં: $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "SSH પ્રમાણપત્રની માહિતી રિફ્રેશ કરી રહ્યાં છીએ..."
+	},
+	"ssh_cert_check_result": {
+		"message": " મંજૂરી સમાપ્ત થવામાં ~$1 કલાક બાકી છે"
+	},
+	"ssh_cert_check_start": {
+		"message": "SSH પ્રમાણપત્રની મંજૂરીની સમાપ્તિનો સમય ચેક કરી રહ્યાં છીએ..."
+	},
 	"stream_open_error": {
 		"message": "સ્ટ્રીમ $1 ખોલવાનું નિષ્ફળ રહ્યું: $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "ટર્મિનલ સાફ કરો"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "તમારા ઍડમિનિસ્ટ્રેટર દ્વારા આ VM બંધ કરવામાં આવ્યું છે"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "આઇટમ ડિલીટ કરવા માટે Delete કી દબાવો."
+	},
 	"terminal_font_unavailable": {
 		"message": "\"$1\" ઉપલબ્ધ નથી"
+	},
+	"terminal_home_add_ssh": {
+		"message": "SSH ઉમેરો"
+	},
+	"terminal_home_default_identity": {
+		"message": "[ડિફૉલ્ટ]"
+	},
+	"terminal_home_developer_settings": {
+		"message": "ડેવલપર સેટિંગ"
+	},
+	"terminal_home_edit_linux": {
+		"message": "Linux કન્ટેનરમાં ફેરફાર કરો"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "SSHમાં ફેરફાર કરો"
+	},
+	"terminal_home_import_identity": {
+		"message": "આયાત કરો"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "Linux મેનેજ કરવા માટે ડેવલપરના વિકલ્પોની મુલાકાત લો"
+	},
+	"terminal_home_manage": {
+		"message": "મેનેજ કરો"
+	},
+	"terminal_home_mount": {
+		"message": "Files પર માઉન્ટ કરો"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "આ ટૅબ ખુલ્લું રાખો. આ ટૅબ બંધ કરવાથી Filesમાંથી માઉન્ટ કનેક્શન કાઢી નાખવામાં આવશે."
+	},
+	"terminal_home_new_linux": {
+		"message": "નવું Linux કન્ટેનર"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "નવું SSH કનેક્શન"
+	},
+	"terminal_home_set_up": {
+		"message": "સેટ કરો"
+	},
+	"terminal_home_ssh_command": {
+		"message": "આદેશ"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "કનેક્શનનું નામ"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "તમારા ઍડમિનિસ્ટ્રેટર દ્વારા SSH બંધ કરવામાં આવ્યું છે"
+	},
+	"terminal_home_ssh_empty": {
+		"message": "રિમોટ ડિવાઇસ સાથેના કનેક્શન અહીં દેખાશે"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "\"username@hostname\" સાથે સ્થાનનો ઉલ્લેખ કરો"
+	},
+	"terminal_home_terminal_settings": {
+		"message": "ટર્મિનલ સેટિંગ"
+	},
+	"terminal_input_label": {
+		"message": "ટર્મિનલ ઇનપુટ"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "ANSI રંગો"
@@ -941,6 +1121,12 @@
 	"terminal_name_pref_image": {
 		"message": "છબી"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "લાઇનની ઊંચાઈ"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "સ્ક્રોલબૅક કરવાની મર્યાદા"
+	},
 	"terminal_name_pref_shape": {
 		"message": "આકાર"
 	},
@@ -956,11 +1142,17 @@
 	"terminal_pref_bell": {
 		"message": "ટર્મિનલની સાંભળી શકાય તેવી ઘંટડી."
 	},
+	"terminal_pref_line_height": {
+		"message": "ટર્મિનલ સ્ક્રીનની પ્રત્યેક પંક્તિ માટે લાઇનની ઊંચાઈ."
+	},
 	"terminal_preview_label": {
 		"message": "પ્રીવ્યૂ કરો"
 	},
 	"terminal_profile_label": {
-		"message": "વર્તમાન પ્રોફાઇલ"
+		"message": "પ્રોફાઇલ"
+	},
+	"terminal_profile_name_label": {
+		"message": "પ્રોફાઇલનું નામ"
 	},
 	"terminal_reset_menu_label": {
 		"message": "ટર્મિનલ રીસેટ કરો"
@@ -968,8 +1160,11 @@
 	"terminal_settings_about_label": {
 		"message": "ઍપ વિશે"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "છબી ઘણી મોટી છે"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "બૅકગ્રાઉન્ડની છબીનું URL. 'http://' અથવા 'https://'થી શરૂ થવું આવશ્યક છે. કોઈપણ છબી ન જોઈતી હોય, તો તેને ખાલી રાખો.\n\nઉદાહરણ તરીકે:\n  https://goo.gl/anedTK"
+		"message": "તમારા કમ્પ્યુટરમાંથી બૅકગ્રાઉન્ડની છબી ફાઇલ પસંદ કરો."
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "ઑટો"
@@ -986,6 +1181,15 @@
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "નીચે લીટી દોરો"
 	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "નવી પ્રોફાઇલ બનાવો"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "આ પ્રોફાઇલનો ઉપયોગ કરનારા કોઈપણ કનેક્શનને default પ્રોફાઇલ પર બદલવામાં આવશે"
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "$1 કાઢી નાખીએ?"
+	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "શું તમે ખરેખર થીમને તેની ડિફૉલ્ટ પર રીસેટ કરવા માગો છો?"
 	},
@@ -1000,6 +1204,12 @@
 	},
 	"terminal_theme_dark_label": {
 		"message": "ઘેરી"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "સંધ્યા"
+	},
+	"terminal_theme_forest_label": {
+		"message": "જંગલ"
 	},
 	"terminal_theme_light_label": {
 		"message": "આછી"
@@ -1088,8 +1298,20 @@
 	"terminal_title_settings": {
 		"message": "સેટિંગ"
 	},
+	"terminal_title_terminal": {
+		"message": "ટર્મિનલ"
+	},
 	"terminal_title_theme": {
 		"message": "થીમ"
+	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "Tmux કન્ટ્રોલરમાં ભૂલ આવી:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "Tmuxનો એકીકરણ મોડ સક્રિય કરવામાં આવ્યો. tmuxને ડિટૅચ કરવા માટે, Ctrl-C દબાવો અથવા tmux આદેશો ઇનપુટ કરો"
+	},
+	"terminal_too_much_output_message": {
+		"message": "ઘોષણા કરવા માટે ઘણું વધુ આઉટપુટ છે, વાંચવા માટે પંક્તિઓ પર મેન્યુઅલી નૅવિગેટ કરો."
 	},
 	"terminal_try_again_with_internet": {
 		"message": "ઇન્ટરનેટ સાથે કનેક્ટ કરો અને ફરી પ્રયાસ કરો."
@@ -1101,40 +1323,40 @@
 		"message": "વિંડોમાં ચલાવતી વખતે, Ctrl+Shift+N બીજું સત્ર ખોલી શકે છે."
 	},
 	"tip_11": {
-		"message": "તમે કી/શૉર્ટકટને રિબાઇન્ડ કરી શકો છો: https://goo.gl/LWRndr"
+		"message": "તમે કી/શૉર્ટકટને રિબાઇન્ડ કરી શકો છો: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "ssh પ્રમાણીકરણ માટે Yubikeys અને અન્ય સ્માર્ટ કાર્ડનો ઉપયોગ કરો: https://goo.gl/Hu2o3v"
+		"message": "ssh પ્રમાણીકરણ માટે Yubikeys અને અન્ય સ્માર્ટ કાર્ડનો ઉપયોગ કરો: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "છબીઓ ઇનલાઇન ડિસ્પ્લે કરો: https://goo.gl/MnSysj"
+		"message": "છબીઓ ઇનલાઇન ડિસ્પ્લે કરો: https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "રાઇટ ક્લિક કરતી વખતે Ctrl (macOS પર Cmd) દબાવી રાખવાથી સંદર્ભ મેનૂ ખુલે છે."
 	},
 	"tip_2": {
-		"message": "hterm-notifyનો ઉપયોગ કરીને બ્રાઉઝરમાં નોટિફિકેશન બતાવો: https://goo.gl/ZNxGdF"
+		"message": "hterm-notifyનો ઉપયોગ કરીને બ્રાઉઝરમાં નોટિફિકેશન બતાવો: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "'ssh <profile name>' ટાઇપ કરીને ઑમ્નિબૉક્સ પરથી કનેક્ટ કરો: https://goo.gl/V7o8ki"
+		"message": "'ssh<Tab><profile name>' ટાઇપ કરીને ઑમ્નિબૉક્સ પરથી કનેક્ટ કરો: https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
-		"message": "Chrome OS ફાઇલ સિસ્ટમને SFTP મારફતે માઉન્ટ કરી શકે છે અને Files ઍપ મારફતે બ્રાઉઝ કરી શકે છે. 'કનેક્ટ કરો'ને બદલે 'SFTP માઉન્ટ'નો ઉપયોગ કરો."
+		"message": "ChromeOS ફાઇલ સિસ્ટમને SFTP મારફતે માઉન્ટ કરી શકે છે અને Files ઍપ મારફતે બ્રાઉઝ કરી શકે છે. 'કનેક્ટ કરો'ને બદલે 'SFTP માઉન્ટ'નો ઉપયોગ કરો."
 	},
 	"tip_5": {
-		"message": "વેબપેજમાં ssh:// લિંકનો ઉપયોગ કરીને કનેક્ટ કરો અથવા બુકમાર્ક સાચવો: https://goo.gl/zS8EZD"
+		"message": "વેબપેજમાં ssh:// લિંકનો ઉપયોગ કરીને કનેક્ટ કરો અથવા બુકમાર્ક સાચવો: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "પ્રાથમિક 16 રંગ અને 256 રંગ અને સંપૂર્ણ 24-બિટ રંગોનો ઉપયોગ કરીને તમારા આઉટપુટ/પ્રોમ્પ્ટને રંગ આપો: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "OSC-52નો ઉપયોગ કરીને emacs/vim/etc... પરથી તમારા ક્લિપબોર્ડ પર કૉપિ કરો: https://goo.gl/XSnyLo"
+		"message": "OSC-52નો ઉપયોગ કરીને emacs/vim/etc... પરથી તમારા ક્લિપબોર્ડ પર કૉપિ કરો: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "chromium-hterm@chromium.org દ્વારા સાથી hterm/Secure Shell વપરાશકર્તા સાથે ચૅટ કરો: https://goo.gl/RYHiK"
+		"message": "chromium-hterm@chromium.org દ્વારા સાથી hterm/Secure Shell વપરાશકર્તા સાથે ચૅટ કરો: https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "ખામી મળી?  નવી સુવિધાની વિનંતી કરવી છે?  અમને જણાવો: https://goo.gl/vb94JY"
+		"message": "કોઈ બગ મળ્યો છે?  નવી સુવિધા માટે વિનંતી કરીએ?  અમને જણાવો: https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "અનપેક્ષિત ભૂલ આવી, કૃપા કરીને વધુ વિગતો માટે JavaScript કન્સોલ જુઓ."

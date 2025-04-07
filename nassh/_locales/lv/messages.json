@@ -32,6 +32,9 @@
 	"command_startup_failed": {
 		"message": "Komandas $1 palaišana neizdevās: $2"
 	},
+	"confirm_button_label": {
+		"message": "Apstiprināt"
+	},
 	"connect_button_label": {
 		"message": "Izveidot savienojumu"
 	},
@@ -44,12 +47,6 @@
 	"connection_dialog_name": {
 		"message": "Savienojuma izveides dialoglodziņš"
 	},
-	"console_crosh_options_notice": {
-		"message": "Vai zinājāt, ka ir pieejama atsevišķa opciju lapa?\nVairs nav tieši jāpārveido parametrs term_.\nNospiediet $1, lai atvērtu lapu, vai noklikšķiniet uz šīs saites:\n$2."
-	},
-	"console_nassh_options_notice": {
-		"message": "Vai zinājāt, ka ir pieejama atsevišķa opciju lapa?\nVairs nav tieši jāpārveido parametrs term_.\n$1"
-	},
 	"del_keycap": {
 		"message": "[DZĒST]"
 	},
@@ -57,7 +54,7 @@
 		"message": "Dzēst"
 	},
 	"disconnect_message": {
-		"message": "NaCl spraudnis tika aizvērts ar statusa kodu $1."
+		"message": "Programma beidza darbu ar statusa kodu $1."
 	},
 	"enter_keycap": {
 		"message": "[IEVADĪT]"
@@ -104,6 +101,9 @@
 	"field_username_placeholder": {
 		"message": "lietotājvārds"
 	},
+	"file_label": {
+		"message": "Fails"
+	},
 	"found_relay": {
 		"message": "Atrasts pārraides serveris: $1"
 	},
@@ -122,11 +122,32 @@
 	"hterm_button_block": {
 		"message": "Bloķēt"
 	},
+	"hterm_button_close": {
+		"message": "Aizvērt"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "Aizvērt atrašanas joslu"
+	},
+	"hterm_button_find": {
+		"message": "Atrast"
+	},
+	"hterm_button_next": {
+		"message": "Nākamais"
+	},
 	"hterm_button_page_down": {
 		"message": "Pāriet par lapu uz leju"
 	},
 	"hterm_button_page_up": {
 		"message": "Pāriet par lapu uz augšu"
+	},
+	"hterm_button_previous": {
+		"message": "Iepriekšējais"
+	},
+	"hterm_find_counter_label": {
+		"message": "$1. no $2"
+	},
+	"hterm_find_result_count": {
+		"message": "Atbilstību skaits: $1"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "Neizdevās ielādēt šādu resursu: $1."
@@ -239,6 +260,12 @@
 	"hterm_name_pref_environment": {
 		"message": "Vides mainīgie"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "Krāsa atrasto rezultātu izcelšanai"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "Krāsa atlasīto atrasto rezultātu izcelšanai"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "Teksta fontu saime"
 	},
@@ -263,6 +290,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "Izmantot noklusējuma OS saistītos taustiņus/īsinājumtaustiņus"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "Rindiņu augstuma iekšējās atkāpes lielums"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "Multivides taustiņi ir F taustiņi."
 	},
@@ -279,7 +309,7 @@
 		"message": "Ritināšana, izmantojot taustiņus Page Up/Page Down"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Ciļņu pārslēgšana, izmantojot taustiņu kombinācijas Alt+1–Alt+9"
+		"message": "Ciļņu/lietotņu pārslēgšana, izmantojot taustiņu kombinācijas Alt+1–Alt+9"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Jauna loga atvēršana, izmantojot taustiņu kombināciju Ctrl+N"
@@ -305,8 +335,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "Atļaut vilkt un nomest, lai ielīmētu"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "Saņemt kodējumu"
+	"hterm_name_pref_screen_border_color": {
+		"message": "Ekrāna apmales krāsa"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "Ekrāna apmales lielums"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "Ekrāna apmales lielums"
@@ -318,7 +351,7 @@
 		"message": "Ritināt līdz apakšai pēc jaunas izejas"
 	},
 	"hterm_name_pref_scroll_wheel_may_send_arrow_keys": {
-		"message": "Emulēt bulttaustiņus, izmantojot ritenīti"
+		"message": "Emulēt bultiņas, izmantojot ritenīti"
 	},
 	"hterm_name_pref_scroll_wheel_move_multiplier": {
 		"message": "Peles ritenīša kustības"
@@ -350,6 +383,9 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "Apturēt automātisko atlasi (pa labi)"
 	},
+	"hterm_notify_copy": {
+		"message": "Nokopēts"
+	},
 	"hterm_options_button_label": {
 		"message": "Opcijas"
 	},
@@ -363,7 +399,7 @@
 		"message": "Norāda, vai atļaut rādīt terminālī attēlus no attālā saimniekdatora.\n\nPēc noklusējuma uzvedne tiek rādīta, līdz tiek veikta izvēle."
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "Ja šī preference ir iestatīta, tiek atcelta Chrome OS taustiņu Alt+Backspace->Delete pārkartēšana, lai taustiņu kombinācija Alt+Backspace nozīmētu Alt+Backspace."
+		"message": "Ja šī preference ir iestatīta, tiek atsaukta Chrome OS taustiņu Alt+Backspace->Delete pārkartēšana, lai taustiņu kombinācija Alt+Backspace nozīmētu Alt+Backspace."
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "Atlasiet AltGr noteikšanas heiristikas metodi.\n\n'null': automātiskās noteikšanas pamatā ir navigator.language:\n      'en-us' => 'none', else => 'right-alt'\n'none': atspējot jebkādu ar AltGr saistītu emulāciju.\n'ctrl- alt': pieņemt, ka Ctrl+Alt nozīmē AltGr.\n'left-alt': pieņemt, ka kreisais Alt taustiņš nozīmē AltGr.\n'right-alt': pieņemt, ka labais Alt taustiņš nozīmē AltGr."
@@ -381,7 +417,7 @@
 		"message": "Fona krāsa tekstam bez citiem krāsu atribūtiem"
 	},
 	"hterm_pref_background_image": {
-		"message": "Fona attēla CSS vērtība. Ja nav attēla, atstājiet lauku tukšu.\n\nPiemērs:\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "Fona attēla CSS vērtība. Ja nav attēla, atstājiet lauku tukšu.\n\nPiemērs:\n  url(https://hterm.org/x/example/bg-img)\n  linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "Fona attēla pozīcijas CSS vērtība.\n\nPiemērs:\n  10% 10%\n  center"
@@ -464,6 +500,12 @@
 	"hterm_pref_environment": {
 		"message": "Vides mainīgo sākotnējā kopa, kā objekts"
 	},
+	"hterm_pref_find_result_color": {
+		"message": "Fona krāsa atrasto rezultātu izcelšanai."
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "Fona krāsa atlasītā atrastā rezultāta izcelšanai."
+	},
 	"hterm_pref_font_family": {
 		"message": "Noklusējuma fontu saime termināļa tekstam"
 	},
@@ -483,10 +525,13 @@
 		"message": "Ja ir iestatīta vērtība “true”, ar taustiņiem Home/End tiek kontrolēta termināļa ritjosla, bet taustiņu kombinācijas Shift+Home/Shift+End tiek nodotas attālajam saimniekdatoram. Ja ir iestatīta vērtība “false”, taustiņi Home/End tiek nodoti attālajam saimniekdatoram, bet ar taustiņu kombinācijām Shift+Home/Shift+End notiek ritināšana."
 	},
 	"hterm_pref_keybindings": {
-		"message": "Karte ar taustiņu kombināciju veiktajām taustiņu darbībām. Taustiņu kombinācijās ir ietverts nulles taustiņš vai citi modificētājtaustiņi un taustiņa kods. Taustiņu kodi var būt decimāli vai heksadecimāli skaitļi vai taustiņa identifikators. Taustiņu darbības var būt norādītas kā virkne, ko sūtīt saimniekdatoram, vai kā darbības identifikators. Visu formāta skaidrojumu skatiet vietnē https://goo.gl/LWRndr.\n\nSaistīto taustiņu piemēri:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
+		"message": "Karte ar taustiņu kombināciju veiktajām taustiņu darbībām. Taustiņu kombinācijās ir ietverts nulles taustiņš vai citi modificētājtaustiņi un taustiņa kods. Taustiņu kodi var būt decimāli vai heksadecimāli skaitļi vai taustiņa identifikators. Taustiņu darbības var būt norādītas kā virkne, ko sūtīt saimniekdatoram, vai kā darbības identifikators. Visu formāta skaidrojumu skatiet vietnē https://hterm.org/x/docs/keyboard-bindings.\n\nSaistīto taustiņu piemēri:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "Norāda, vai jāņem vērā bieži lietotie OS saistītie taustiņi, nevis vienmēr jāuztver komandas “hterm” lietojums."
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "Termināļa ekrāna iekšējās atkāpes lielums pikseļos starp katru rindiņu."
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "Ja ir iestatīta vērtība “true”, multivides taustiņi tiek mainīti uz to funkciju taustiņu ekvivalentiem. Ja ir iestatīta vērtība “false”, pārlūkprogrammai tiek atļauts apstrādāt taustiņus."
@@ -495,16 +540,16 @@
 		"message": "Sūtiet ESC prefiksu, nospiežot taustiņu, kad tiek turēts nospiests taustiņš Meta.\n\nPiemēram, kad šis prefikss ir iespējots, nospiežot taustiņu kombināciju Meta+K, tiks nosūtīts ^[k, it kā būtu nospiests taustiņš Esc un taustiņš k. Ja šis prefikss ir atspējots, tiek nosūtīts tikai taustiņš k."
 	},
 	"hterm_pref_mouse_paste_button": {
-		"message": "Ielīmēšanai izmantojamā peles poga; vērtība “null” automātiskai noteikšanai.\n\nAutomātiskai noteikšanai platformās, kas nav X11 platformas (tostarp Chrome OS), tiek izmantota peles vidējā poga. X11 platformā tiek izmantota peles labā poga (jo vietējam logu pārvaldniekam ir jāveic ielīmēšana, izmantojot peles vidējo pogu).\n\n0 == kreisā (galvenā) poga.\n1 == vidējā (palīga) poga.\n2 == labā (sekundārā) poga.\n\nŠī opcija ir aktivizēta neatkarīgi no iestatījuma “mouse-right-click-paste”.\n\nPiezīme. Šis iestatījums tiek pareizi lietots kreiļiem un labročiem paredzētām pelēm."
+		"message": "Peles poga ielīmēšanai.\n\nLai veiktu automātisku noteikšanu, platformām, kas nav X11 platformas (tostarp Chrome OS), tiks izmantota peles vidējā poga. Platformā X11 tiks izmantota peles labā poga (jo logu pārvaldniekam jāveic ielīmēšana, izmantojot peles vidējo pogu).\n\n0 == kreisā (galvenā) poga.\n1 == vidējā (palīga) poga.\n2 == labā (sekundārā) poga.\n\nŠī opcija nav atkarīga no labā klikšķa ielīmēšanas iestatījuma.\n\nPiezīme. Galvenā un sekundārā poga tiek lietota kreiļiem un labročiem paredzētām pelēm."
 	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "Ielīmēšana, noklikšķinot ar peles labo pogu.\n\nŠī opcija ir aktivizēta neatkarīgi no iestatījuma “mouse-paste-button”.\n\nPiezīme. Šis iestatījums tiek pareizi lietots kreiļiem un labročiem paredzētām pelēm."
+		"message": "Ielīmēšana, noklikšķinot ar peles labo pogu.\n\nŠī opcija ir aktivizēta neatkarīgi no iestatījuma “mouse-paste-button”.\n\nPiezīme. Galvenā un sekundārā poga tiek lietota kreiļiem un labročiem paredzētām pelēm."
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "Ja ir iestatīta vērtība “true”, ar taustiņiem Page Up/Page Down tiek kontrolēta termināļa ritjosla, bet taustiņu kombinācijas Shift+Page up/Shift+Page down tiek nodotas attālajam saimniekdatoram. Ja ir iestatīta vērtība “false”, taustiņi Page Up/Page Down tiek nodoti attālajam saimniekdatoram, bet ar taustiņu kombinācijām Shift+Page up/Shift+Page down notiek ritināšana."
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "Norāda, vai taustiņu kombinācijas Alt+1–Alt+9 tiek nodotas pārlūkprogrammai.\n\nŠis iestatījums ir noderīgs, izpildot komandu “hterm” pārlūkprogrammas cilnē, lai nepazaudētu Chrome tastatūras īsinājumtaustiņus ciļņu pārslēgšanai. Ja nenotiek izpildīšana cilnē, vēlams nodot šos taustiņus saimniekdatoram, lai tos varētu izmantot teksta redaktorā “vim” vai “emacs”.\n\nJa ir iestatīta vērtība “true”, taustiņu kombinācijas Alt+1–Alt+9 tiek apstrādātas pārlūkprogrammā. Ja ir iestatīta vērtība “false”, taustiņu kombinācijas Alt+1–Alt+9 tiek nodotas saimniekdatoram. Ja ir iestatīta vērtība “null”, notiek automātiska noteikšana, pamatojoties uz pārlūkprogrammas platformu un loga veidu."
+		"message": "Norāda, vai taustiņu kombinācijas Alt+1–Alt+9 tiek nodotas pārlūkprogrammai.\n\nŠis iestatījums ir noderīgs, izpildot komandu “hterm” pārlūkprogrammas cilnē, lai nezaudētu Chrome īsinājumtaustiņus ciļņu/lietotņu pārslēgšanai. Ja izpilde nenotiek cilnē, vēlams šos taustiņus nodot saimniekdatoram, lai tos varētu izmantot teksta redaktorā “vim” vai “emacs”.\n\nJa ir iestatīta vērtība “true”, taustiņu kombinācijas Alt+1–Alt+9 tiek apstrādātas pārlūkprogrammā. Ja ir iestatīta vērtība “false”, taustiņu kombinācijas Alt+1–Alt+9 tiek nodotas saimniekdatoram. Ja ir iestatīta vērtība “null”, notiek automātiska noteikšana, pamatojoties uz pārlūkprogrammas platformu un loga veidu."
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "Norāda, vai taustiņu kombinācija Ctrl+N tiek nodota pārlūkprogrammai.\n\nJa vērtība ir “true”, pārlūkprogrammā tiek izmantota taustiņu kombinācija Ctrl+N kā tastatūras īsinājumtaustiņš jaunam logam. Ja vērtība ir “false”, taustiņu kombinācija Ctrl+N tiek nodota saimniekdatoram."
@@ -530,8 +575,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "Ja vērtība ir “true”, vilktais un nomestais teksts tiks ielīmēts terminālī.\nJa vērtība ir “false”, nomestais teksts tiks ignorēts."
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "Iestatiet paredzamo kodējumu no saimnienkdatora saņemtajiem datiem.\nJa kodējums nesakrīt, iespējams, tiks novērotas vizuālas kļūdas.\n\n\nDerīgas vērtības ir “utf-8” un “raw”."
+	"hterm_pref_screen_border_color": {
+		"message": "Termināļa ekrāna apmales krāsa.\n\nTiek kontrolēta termināļa ekrāna apmales krāsa, lai izveidotu redzamu līniju ekrāna malās."
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "Termināļa ekrāna apmales lielums pikseļos.\n\nTiek kontrolēts termināļa ekrāna apmales lielums, lai izveidotu redzamu līniju ekrāna malās."
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "Termināļa ekrāna apmales lielums pikseļos.\n\nTiek kontrolēts termināļa ekrāna apmales lielums, lai lietotājs varētu pievienot redzamu joslu ekrāna malās."
@@ -543,7 +591,7 @@
 		"message": "Norāda, vai termināļa izvaddatos notiek ritināšana līdz apakšai."
 	},
 	"hterm_pref_scroll_wheel_may_send_arrow_keys": {
-		"message": "Ja tiek izmantots alternatīvs ekrāna buferis un ir aktīva funkcija DECCKM (lietojumprogrammas kursora taustiņi), ritinot ar peli, tiek imitētas bulttaustiņu darbības.\n\nŠo iestatījumu var īslaicīgi atspējot, turot nospiestu taustiņu Shift.\n\nTas tiek izmantots, lietojot lapu programmas (less), lasot manuāli veidotas lapas vai teksta redaktorus (vi/nano) vai lietojot screen vai tmux."
+		"message": "Ja tiek izmantots alternatīvs ekrāna buferis un ir aktīva funkcija DECCKM (lietojumprogrammas kursora taustiņi), ritinot ar peli, tiek imitētas bultiņu darbības.\n\nŠo iestatījumu var īslaicīgi atspējot, turot nospiestu taustiņu Shift.\n\nTas tiek izmantots, lietojot lapu programmas (less), lasot manuāli veidotas lapas vai teksta redaktorus (vi/nano) vai lietojot screen vai tmux."
 	},
 	"hterm_pref_scroll_wheel_move_multiplier": {
 		"message": "Peles ritenīša kustību notikumu reizinātājs, mērot pikseļos.\n\nTiek mainīts lapas ritināšanas ātrums."
@@ -638,9 +686,6 @@
 	"loading_label": {
 		"message": "Notiek ielāde…"
 	},
-	"migrate_to_ext": {
-		"message": "Paziņojums: lūdzu, veiciet migrēšanu uz jauno Secure Shell paplašinājumu ($1).\nChrome lietotņu darbība ir pārtraukta, tādēļ šī versija vairs nesaņems atjauninājumus.\nPlašāku informāciju skatiet migrācijas ceļvedī ($2)."
-	},
 	"missing_param": {
 		"message": "Trūkst parametra $1."
 	},
@@ -657,7 +702,7 @@
 		"message": "Faila izmete terminālī"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "Mainīt darba katalogu"
+		"message": "Mainīt attālo darba direktoriju"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "Mainīt ceļu grupas"
@@ -681,7 +726,7 @@
 		"message": "Pārslēgt krāsu izmantojumu"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "Kopēt avotu galamērķī"
+		"message": "Kopēt attālo ceļu uz citu attālo ceļu"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "Dzēst failus"
@@ -702,22 +747,49 @@
 		"message": "Notiek faila lejupielāde: $1 kā $2"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "Lejupielādēt failus"
+		"message": "Lejupielādēt vienu failu"
 	},
 	"nasftp_cmd_help_help": {
 		"message": "Šis palīdzības ekrāns"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "Mainīt vietējo darba katalogu"
+	},
 	"nasftp_cmd_list_help": {
 		"message": "Detalizēta informācija par saraksta katalogu"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "Parādīt vietējā kataloga informāciju"
+	},
 	"nasftp_cmd_ln_help": {
 		"message": "Izveidot saiti ceļā, norādot uz mērķi"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "Parādīt pašreizējo vietējo darba katalogu"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "Vietējais darba katalogs: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "Lejupielādēt vairākus failus"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "Izveidot katalogus"
 	},
 	"nasftp_cmd_move_help": {
 		"message": "Pārdēvēt failu"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "Augšupielādēt vairākus failus"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "Atsākt vairāku failu lejupielādi"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "Atsākt vairāku failu augšupielādi"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "Preferenču iestatīšana vai atiestatīšana"
 	},
 	"nasftp_cmd_prompt_help": {
 		"message": "Iestatīt uzvednes virkni"
@@ -729,7 +801,7 @@
 		"message": "Notiek faila augšupielāde: $1 kā $2 ($3)"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "Rādīt pašreizējo darba katalogu"
+		"message": "Parādīt pašreizējo attālo darba katalogu"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "Attālā darba katalogs: $1"
@@ -739,6 +811,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "Kanoniskot ceļus"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "Atsākt viena faila lejupielādi"
 	},
 	"nasftp_cmd_reput_help": {
 		"message": "Atsākt failu augšupielādi"
@@ -764,6 +839,12 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "Izveidot simbolisku saiti ceļā, norādot uz mērķi"
 	},
+	"nasftp_cmd_touch": {
+		"message": "skāriens"
+	},
+	"nasftp_cmd_touch_help": {
+		"message": "Failu piekļuves un izmaiņu ieviešanas laika atjaunināšana"
+	},
 	"nasftp_cmd_truncate_help": {
 		"message": "Saīsināt ceļu līdz 0 baitiem"
 	},
@@ -774,7 +855,7 @@
 		"message": "Rādīt pašreizējo protokola versiju"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "SFTP protokola versijas informācija —\n  lokāli: $1\n  serveris: $1"
+		"message": "SFTP protokola versijas informācija —\n  lokāli: $1\n  serveris: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: faila beigas"
@@ -795,7 +876,7 @@
 		"message": "KĻŪDA: $1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: paplašinājums “$2” nav pieejams."
+		"message": "$1: šajā serverī nav pieejams nepieciešamais paplašinājums “$2”."
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2: nav regulārs fails"
@@ -809,6 +890,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: pārāk daudz argumentu"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: nezināms arguments “$2”"
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: nezināma komanda"
 	},
@@ -820,6 +904,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "$1 baiti nosūtīti $2 sekundēs ($3/s)"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "Ja lejupielāde nedarbojas, mēģiniet palaist $1"
 	},
 	"nassh_options_error": {
 		"message": "Nezināma opcija: $1"
@@ -840,7 +927,7 @@
 		"message": "[Profesionāļa padoms] Izmantojiet “Atvērt kā logu” vai “Pilnekrāns”, lai ar taustiņu kombināciju Ctrl+W neaizvērtu termināli.\n[Profesionāļa padoms] Plašāku informāciju skatiet vietnē $1."
 	},
 	"plugin_loading": {
-		"message": "Notiek NaCl spraudņa ielāde..."
+		"message": "Notiek programmas “$1” ielāde…"
 	},
 	"plugin_loading_complete": {
 		"message": " pabeigta."
@@ -862,6 +949,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "URI apstrādātāji"
+	},
+	"preferences_key_is_local": {
+		"message": "Lokāli saglabāta preference"
+	},
+	"preferences_key_is_synced": {
+		"message": "Sinhronizēta preference"
 	},
 	"preferences_reset": {
 		"message": "Visas preferences ir atiestatītas."
@@ -888,10 +981,16 @@
 		"message": "Lasīšanas lielums (KiB)"
 	},
 	"reconnect_message": {
-		"message": "Vai atkārtoti izveidot savienojumu (R), izvēlēties citu savienojumu (C) vai iziet (X)?"
+		"message": "Vai atkārtoti izveidot savienojumu (R) (noklusējums), izvēlēties citu savienojumu (C) vai iziet (X)?"
+	},
+	"relay_auth_error": {
+		"message": "Neizdevās veikt autentificēšanu, izmantojot pārraides serveri: $1"
 	},
 	"relay_retry": {
 		"message": "Notiek atkārtots mēģinājums..."
+	},
+	"remove_label": {
+		"message": "Noņemt"
 	},
 	"request_pin_prompt": {
 		"message": "Ievadiet PIN, lai atbloķētu taustiņu $1 šeit: $2 ($3). (Atlikušo mēģinājumu skaits: $4)."
@@ -901,6 +1000,9 @@
 	},
 	"save_label": {
 		"message": "Saglabāt"
+	},
+	"select_label": {
+		"message": "Atlasīt"
 	},
 	"send_feedback_label": {
 		"message": "Sūtīt atsauksmes"
@@ -914,14 +1016,92 @@
 	"ssh_argstr_label": {
 		"message": "SSH argumenti"
 	},
+	"ssh_cert_check_error": {
+		"message": " kļūda: $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "Notiek SSH sertifikāta atsvaidzināšana..."
+	},
+	"ssh_cert_check_result": {
+		"message": " ~$1 stundas līdz derīguma termiņa beigām"
+	},
+	"ssh_cert_check_start": {
+		"message": "Notiek SSH sertifikāta derīguma pārbaude..."
+	},
 	"stream_open_error": {
 		"message": "Neizdevās atvērt straumi $1: $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "Notīrīt termināli"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "Jūsu administrators ir atspējojis šo virtuālo mašīnu."
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "Lai dzēstu vienumu, nospiediet dzēšanas taustiņu."
+	},
 	"terminal_font_unavailable": {
 		"message": "Fonts $1 nav pieejams"
+	},
+	"terminal_home_add_ssh": {
+		"message": "Pievienot SSH"
+	},
+	"terminal_home_default_identity": {
+		"message": "[Noklusējums]"
+	},
+	"terminal_home_developer_settings": {
+		"message": "Izstrādātāja iestatījumi"
+	},
+	"terminal_home_edit_linux": {
+		"message": "Rediģēt Linux"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "Rediģēt SSH"
+	},
+	"terminal_home_import_identity": {
+		"message": "Importēt"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "Apmeklējiet izstrādātāju opciju sadaļu, lai pārvaldītu Linux."
+	},
+	"terminal_home_manage": {
+		"message": "Pārvaldīt"
+	},
+	"terminal_home_mount": {
+		"message": "Piekļūt, izmantojot lietotni Faili"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "Neaizveriet šo cilni. Aizverot šo cilni, tiks noņemta piekļuve, izmantojot lietotni Faili."
+	},
+	"terminal_home_new_linux": {
+		"message": "Jaunais Linux"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "Jauns SSH savienojums"
+	},
+	"terminal_home_set_up": {
+		"message": "Iestatīt"
+	},
+	"terminal_home_ssh_command": {
+		"message": "Komanda"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "Savienojuma nosaukums"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "Jūsu administrators ir atspējojis SSH."
+	},
+	"terminal_home_ssh_empty": {
+		"message": "Šeit būs redzami savienojumi ar attālajām ierīcēm."
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "Norādiet galamērķi šādā formātā: “username@hostname”."
+	},
+	"terminal_home_terminal_settings": {
+		"message": "Termināļa iestatījumi"
+	},
+	"terminal_input_label": {
+		"message": "Termināļa ievades lauks"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "ANSI krāsas"
@@ -944,6 +1124,12 @@
 	"terminal_name_pref_image": {
 		"message": "Attēls"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "Rindiņu augstums"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "Ritināšanas ierobežojums"
+	},
 	"terminal_name_pref_shape": {
 		"message": "Forma"
 	},
@@ -959,11 +1145,17 @@
 	"terminal_pref_bell": {
 		"message": "Termināla skaņas zvans"
 	},
+	"terminal_pref_line_height": {
+		"message": "Katras termināļa ekrāna rindiņas augstums."
+	},
 	"terminal_preview_label": {
 		"message": "Priekšskatījums"
 	},
 	"terminal_profile_label": {
-		"message": "Pašreizējais profils"
+		"message": "Profils"
+	},
+	"terminal_profile_name_label": {
+		"message": "Profila nosaukums"
 	},
 	"terminal_reset_menu_label": {
 		"message": "Atiestatīt termināli"
@@ -971,8 +1163,11 @@
 	"terminal_settings_about_label": {
 		"message": "Par"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "Attēls ir pārāk liels."
+	},
 	"terminal_settings_background_image_help": {
-		"message": "Fona attēla URL. Tam ir jāsākas ar: http:// vai https://. Ja nav attēla, atstājiet lauku tukšu.\n\nPiemērs:\n  https://goo.gl/anedTK"
+		"message": "Atlasiet fona attēla failu datorā."
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "Automātiski"
@@ -989,6 +1184,15 @@
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "Pasvītrojums"
 	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "Jauna profila izveide"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "Visi ar šo profilu saistītie pakalpojumi tiks saistīti ar noklusējuma profilu."
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "Vai noņemt profilu $1?"
+	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "Vai tiešām vēlaties atiestatīt motīva noklusējuma vērtības?"
 	},
@@ -1003,6 +1207,12 @@
 	},
 	"terminal_theme_dark_label": {
 		"message": "Tumšs"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "Krēsla"
+	},
+	"terminal_theme_forest_label": {
+		"message": "Mežs"
 	},
 	"terminal_theme_haze_label": {
 		"message": "Viegla migla"
@@ -1094,8 +1304,20 @@
 	"terminal_title_settings": {
 		"message": "Iestatījumi"
 	},
+	"terminal_title_terminal": {
+		"message": "Terminālis"
+	},
 	"terminal_title_theme": {
 		"message": "Motīvs"
+	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "Radās kļūda tmux kontrollerī:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "Ir aktivizēts tmux integrācijas režīms. Nospiediet Ctrl-C, lai atsaistītu tmux, vai ievadiet tmux komandas."
+	},
+	"terminal_too_much_output_message": {
+		"message": "Pārāk liels izvades teksta apjoms. Lai to noklausītos, manuāli pārvietojieties starp rindām."
 	},
 	"terminal_try_again_with_internet": {
 		"message": "Izveidojiet savienojumu ar internetu un mēģiniet vēlreiz."
@@ -1107,40 +1329,40 @@
 		"message": "Nospiežot taustiņu kombināciju Ctrl+Shift+N atvērtā logā, var atvērt jaunu sesiju."
 	},
 	"tip_11": {
-		"message": "Varat atkārtoti saistīt īsinājumtaustiņus šeit: https://goo.gl/LWRndr."
+		"message": "Varat atkārtoti saistīt taustiņus/īsinājumtaustiņus: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "Izmantojiet Yubikeys un citas viedkartes SSH autentifikācijai: https://goo.gl/Hu2o3v."
+		"message": "Izmantojiet Yubikeys un citas viedkartes SSH autentifikācijai: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "Rādīt iekļautus attēlus: https://goo.gl/MnSysj"
+		"message": "Rādiet iekļautus attēlus: https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "Turot nospiestu taustiņu Ctrl (Cmd uz macOS tastatūras) un vienlaikus noklikšķinot ar labo peles taustiņu, tiek parādīta kontekstizvēlne."
 	},
 	"tip_2": {
-		"message": "Rādiet paziņojumus pārlūkprogrammā, izmantojot hterm-notify: https://goo.gl/ZNxGdF."
+		"message": "Rādiet paziņojumus pārlūkprogrammā, izmantojot hterm-notify: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "Izveidojiet savienojumu no universālā lodziņa, ierakstot “ssh <profila nosaukums>”: https://goo.gl/V7o8ki."
+		"message": "Izveidojiet savienojumu no universālā lodziņa, ierakstot “ssh<Tab><profile name>”: https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
 		"message": "Operētājsistēmā Chrome OS var iekļaut failu sistēmas, izmantojot SFTP, un veikt pārlūkošanu, izmantojot lietotni Faili. Izmantojiet funkciju “SFTP iekļaušana”, nevis “Savienojuma izveide”."
 	},
 	"tip_5": {
-		"message": "Izveidojiet savienojumu, izmantojot ssh:// saites tīmekļa lapās, vai saglabājiet grāmatzīmi: https://goo.gl/zS8EZD."
+		"message": "Izveidojiet savienojumu, izmantojot ssh:// saites tīmekļa lapās, vai saglabājiet grāmatzīmi: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "Iekrāsojiet izvadi/uzvedni, izmantojot 16 pamatkrāsas, 256 krāsas un pilnas 24 bitu krāsas: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html."
 	},
 	"tip_7": {
-		"message": "Kopējiet saturu starpliktuvē no emacs/vim/etc..., izmantojot OSC-52: https://goo.gl/XSnyLo."
+		"message": "Kopējiet saturu starpliktuvē no emacs/vim/etc..., izmantojot OSC-52: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "Tērzējiet ar citiem hterm/Secure Shell lietotājiem, izmantojot chromium-hterm@chromium.org: https://goo.gl/RYHiK."
+		"message": "Tērzējiet ar citiem hterm/Secure Shell lietotājiem, izmantojot chromium-hterm@chromium.org: https://hterm.org/x/contact."
 	},
 	"tip_9": {
-		"message": "Vai atradāt kļūdu? Vai vēlaties pieprasīt jaunu funkciju? Informējiet mūs: https://goo.gl/vb94JY."
+		"message": "Vai atradāt kļūdu?  Vai vēlaties pieprasīt jaunu funkciju?  Informējiet mūs: https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "Radās neparedzēta kļūda. Plašāku informāciju skatiet JavaScript konsolē."

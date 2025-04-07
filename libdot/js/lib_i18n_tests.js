@@ -1,17 +1,17 @@
-// Copyright 2018 The Chromium OS Authors. All rights reserved.
+// Copyright 2018 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
 
 /**
  * @fileoverview i18n functions test suite.
  */
 
+import {lib} from '../index.js';
+
 describe('lib_i18n_tests.js', () => {
 
 /**
- * Basic sanity test.  Hard to validate real values here.
+ * Basic smoke test.  Hard to validate real values here.
  */
 it('getAcceptLanguages', (done) => {
   // Just make sure we're called with an array of some sort.
@@ -22,7 +22,7 @@ it('getAcceptLanguages', (done) => {
 });
 
 /**
- * Basic sanity test.  Hard to validate real values here.
+ * Basic smoke test.  Hard to validate real values here.
  */
 it('getMessage', () => {
   // There shouldn't be any registered messages.
@@ -63,18 +63,22 @@ it('resolveLanguage', () => {
     ['zh-MO', ['zh_TW']],
     ['zh-RR', ['zh_CN']],
     ['zh', ['zh_CN']],
-    ['en-AU', ['en_GB']],
-    ['en-CA', ['en_GB']],
-    ['en-IN', ['en_GB']],
-    ['en-NZ', ['en_GB']],
-    ['en-ZA', ['en_GB']],
     ['en-US', ['en']],
-    ['en-RR', ['en']],
+    ['en-LR', ['en']],
+    ['en-PH', ['en']],
     ['en', ['en']],
+    ['en-AU', ['en_GB', 'en']],
+    ['en-CA', ['en_GB', 'en']],
+    ['en-IN', ['en_GB', 'en']],
+    ['en-NZ', ['en_GB', 'en']],
+    ['en-ZA', ['en_GB', 'en']],
+    ['en-GB', ['en_GB', 'en']],
+    ['en-RR', ['en_GB', 'en']],
     ['de-DE', ['de_DE', 'de']],
     ['ll-RR', ['ll_RR', 'll']],
-  ].forEach(([input, exp]) =>
-      assert.deepEqual(exp, lib.i18n.resolveLanguage(input)));
+  ].forEach(([input, exp]) => {
+    assert.deepEqual(exp, lib.i18n.resolveLanguage(input));
+  });
 });
 
 });

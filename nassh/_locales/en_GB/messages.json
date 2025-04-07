@@ -11,12 +11,6 @@
 	"connection_dialog_name": {
 		"message": "Connection dialogue"
 	},
-	"console_crosh_options_notice": {
-		"message": "Did you know that there is a dedicated options page?\nNo need to modify 'term_' directly anymore.\nPress $1 to open it, or click:\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "Did you know that there is a dedicated options page?\nNo need to modify 'term_' directly anymore.\n$1"
-	},
 	"disconnect_message": {
 		"message": "NaCl plug-in exited with status code $1."
 	},
@@ -56,6 +50,12 @@
 	"hterm_name_pref_enable_bold_as_bright": {
 		"message": "Use bright colours with bold text"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "Find results highlight colour"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "Find results selected highlight colour"
+	},
 	"hterm_name_pref_foreground_color": {
 		"message": "Text colour"
 	},
@@ -72,7 +72,7 @@
 		"message": "Page Up/Down key scroll behaviour"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Alt+1..9 switch tab behaviour"
+		"message": "Alt+1..9 switch tab/app behaviour"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Ctrl+N new window behaviour"
@@ -98,6 +98,9 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "Allow drag and drop to paste"
 	},
+	"hterm_name_pref_screen_border_color": {
+		"message": "Screen border colour"
+	},
 	"hterm_popup_inline_image": {
 		"message": "Inline images"
 	},
@@ -105,7 +108,7 @@
 		"message": "Inline images disabled"
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "If set, undoes the Chrome OS Alt+Backspace->Delete remap, so that Alt+Backspace is indeed Alt+Backspace."
+		"message": "If set, undoes the ChromeOS Alt+Backspace->Delete remap so that Alt+Backspace indeed is Alt+Backspace."
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "Select an AltGr detection heuristic.\n\n'null': Auto-detect based on navigator.language:\n      'en-us' => 'none', else => 'right-alt'\n'none': Disable any AltGr emulation.\n'ctrl-alt': Assume Ctrl+Alt means AltGr.\n'left-alt': Assume left Alt means AltGr.\n'right-alt': Assume right Alt means AltGr."
@@ -143,23 +146,32 @@
 	"hterm_pref_enable_csi_j_3": {
 		"message": "Whether the 'Erase saved lines' function (mode 3) of the 'Erase display' command (CSI-J) may clear the terminal scrollback buffer.\n\nEnabling this by default is safe."
 	},
+	"hterm_pref_find_result_color": {
+		"message": "The background colour to highlight find results."
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "The background colour to highlight the selected find result."
+	},
 	"hterm_pref_foreground_color": {
 		"message": "The foreground colour for text with no other colour attributes."
 	},
 	"hterm_pref_hide_mouse_while_typing": {
 		"message": "Whether to automatically hide the mouse cursor when typing. By default, auto-detect whether the platform/OS handles this.\n\nNote: Your operating system might override this setting and thus you might not always be able to disable it."
 	},
+	"hterm_pref_keybindings": {
+		"message": "A map of key sequence to key actions. Key sequences include zero or more modifier keys followed by a key code. Key codes can be decimal or hexadecimal numbers or a key identifier. Key actions can be specified as a string to send to the host or an action identifier. For a full explanation of the format, see https://hterm.org/x/docs/keyboard-bindings.\n\nSample keybindings:\n{\n  'Ctrl+Alt+K': 'clearTerminal',\n  'Ctrl+Shift+L': 'PASS',\n  'Ctrl+H': '\"Hello World\"'\n}"
+	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "Whether common OS keyboard bindings should be respected instead of always capturing for HTerm's own use."
 	},
 	"hterm_pref_mouse_paste_button": {
-		"message": "Mouse paste button, or null to auto-detect.\n\nFor auto-detect, we'll use the middle mouse button for non-X11 platforms (including Chrome OS). On X11, we'll use the right mouse button (since the native window manager should paste via the middle mouse button).\n\n0 == left (primary) button.\n1 == middle (auxiliary) button.\n2 == right (secondary) button.\n\nThis option is independent of the setting for right-click paste.\n\nNote: This will handle left- & right-handed mice correctly."
+		"message": "The mouse button to use for pasting.\n\nFor autodetect, we'll use the middle mouse button for non-X11 platforms (including ChromeOS). On X11, we'll use the right mouse button (since the window manager should handle pasting via the middle mouse button).\n\n0 == left (primary) button.\n1 == middle (auxiliary) button.\n2 == right (secondary) button.\n\nThis option is independent of the setting for right-click paste.\n\nNote: The primary and secondary buttons are handled for you with left- and right-handed mice."
 	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "Paste on right mouse button clicks.\n\nThis option is independent of the 'mouse-paste-button' setting.\n\nNote: This will handle left- and right-handed mice correctly."
+		"message": "Paste on right mouse button clicks.\n\nThis option is independent of the 'mouse-paste-button' setting.\n\nNote: The primary and secondary buttons are handled for you with left- and right-handed mice."
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "Whether Alt+1..9 is passed to the browser.\n\nThis is handy when running hterm in a browser tab, so that you don't lose Chrome's 'switch to tab' keyboard shortcuts. When not running in a tab, it's better to send these keys to the host so that they can be used in Vim or Emacs.\n\nIf true, Alt+1..9 will be handled by the browser. If false, Alt+1..9 will be sent to the host. If null, auto-detect based on browser platform and window type."
+		"message": "Whether Alt+1..9 is passed to the browser.\n\nThis is handy when running hterm in a browser tab, so that you don't lose Chrome's 'switch to tab/app' keyboard shortcuts. When not running in a tab it's better to send these keys to the host so that they can be used in Vim or Emacs.\n\nIf true, Alt+1..9 will be handled by the browser. If false, Alt+1..9 will be sent to the host. If null, auto-detect based on browser platform and window type."
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "Whether Ctrl+N is passed to the browser.\n\nIf true, Ctrl+N will be handled by the browser as the 'new window' keyboard shortcut. If false, Ctrl+N will be sent to the host."
@@ -181,6 +193,9 @@
 	},
 	"hterm_pref_paste_on_drop": {
 		"message": "If true, drag and dropped text will paste into terminal.\nIf false, dropped text will be ignored."
+	},
+	"hterm_pref_screen_border_color": {
+		"message": "The colour for the border around the terminal screen.\n\nThis controls the colour of the border around the terminal screen to create a visible line at the edges of the screen."
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "The padding size in pixels around the border of the terminal screen.\n\nThis controls the size of the border around the terminal screen so that the user can add some visible padding to the edges of the screen."
@@ -237,7 +252,7 @@
 		"message": "[Pro Tip] Use 'Open as window' or 'Fullscreen' to prevent Ctrl+W from closing your terminal!\n[Pro Tip] See $1 for more information."
 	},
 	"plugin_loading": {
-		"message": "Loading NaCl plug-in…"
+		"message": "Loading $1 program…"
 	},
 	"preferences_header_ssh_files": {
 		"message": "SSH files"
@@ -261,7 +276,7 @@
 		"message": "Read size (KiB)"
 	},
 	"reconnect_message": {
-		"message": "(R)econnect, (C)hoose another connection or E(x)it?"
+		"message": "(R)econnect (default), (C)hoose another connection or E(x)it?"
 	},
 	"relay_retry": {
 		"message": "Retrying…"
@@ -275,11 +290,32 @@
 	"ssh_argstr_label": {
 		"message": "SSH arguments"
 	},
+	"ssh_cert_check_refresh": {
+		"message": "Refreshing SSH certificate…"
+	},
+	"ssh_cert_check_result": {
+		"message": " ~$1 hours until expiry"
+	},
+	"ssh_cert_check_start": {
+		"message": "Checking SSH certificate freshness…"
+	},
 	"terminal_clear_menu_label": {
 		"message": "Terminal clear"
 	},
 	"terminal_font_unavailable": {
 		"message": "'$1' is not available"
+	},
+	"terminal_home_developer_settings": {
+		"message": "Developer settings"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "Visit Developer options to manage Linux"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "Specify the destination with 'username@hostname'"
+	},
+	"terminal_home_terminal_settings": {
+		"message": "Terminal settings"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "ANSI colours"
@@ -295,6 +331,9 @@
 	},
 	"terminal_reset_menu_label": {
 		"message": "Terminal reset"
+	},
+	"terminal_settings_background_image_error_size": {
+		"message": "The image is too large"
 	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "Are you sure that you want to reset the theme to its defaults?"
@@ -353,26 +392,35 @@
 	"terminal_title_pref_keyboard_mouse": {
 		"message": "Keyboard and mouse"
 	},
+	"terminal_tmux_integration_activated": {
+		"message": "Tmux integration mode activated. Press Ctrl-C to detach tmux or input tmux commands"
+	},
+	"terminal_too_much_output_message": {
+		"message": "Too much output to announce; navigate to rows manually to read."
+	},
 	"tip_12": {
-		"message": "Use Yubikeys and other smart cards for SSH authentication: https://goo.gl/Hu2o3v"
+		"message": "Use Yubikeys and other smart cards for SSH authentication: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_14": {
 		"message": "Holding Ctrl (Cmd on macOS) while right-clicking brings up a context menu."
 	},
 	"tip_4": {
-		"message": "Chrome OS can mount file systems via SFTP and browse via the Files app. Use 'SFTP mount' instead of 'Connect'."
+		"message": "ChromeOS can mount file systems via SFTP and browse via the Files app. Use 'SFTP mount' instead of 'Connect'."
+	},
+	"tip_5": {
+		"message": "Connect using ssh:// links in web pages or save a bookmark: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "Colour your output/prompt using basic 16 colours & 256 colours & full 24-bit colours: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "Copy to your clipboard from Emacs/Vim/etc. using OSC-52: https://goo.gl/XSnyLo"
+		"message": "Copy to your clipboard from emacs/vim/etc… using OSC-52: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "Chat with fellow HTerm/Secure Shell users via chromium-hterm@chromium.org: https://goo.gl/RYHiK"
+		"message": "Chat with fellow HTerm/Secure Shell users via chromium-hterm@chromium.org: https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "Found a bug? Want to request a new feature? Let us know: https://goo.gl/vb94JY"
+		"message": "Found a bug? Want to request a new feature? Let us know: https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "An unexpected error occurred; please check the JavaScript console for more details."

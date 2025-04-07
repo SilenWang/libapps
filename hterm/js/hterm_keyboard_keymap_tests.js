@@ -1,8 +1,6 @@
-// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Copyright 2020 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
 
 /**
  * @fileoverview KeyMap test suite.
@@ -10,15 +8,18 @@
  * Tests that key events are dispatched correctly.
  */
 
+import {hterm} from '../index.js';
+
 describe('hterm_keyboard_keymap_tests.js', () => {
 
   /**
    * Mock window.open, set up keyMap.
    */
   beforeEach(function() {
-    this.originalOpen = window.open;
-    window.open = function() { return null; };
+    this.originalOpen = globalThis.open;
+    globalThis.open = function() { return null; };
     this.terminal = {
+      onOpenNewSession: () => {},
       passCtrlN: false,
       passCtrlT: false,
       passCtrlW: false,
@@ -32,7 +33,7 @@ describe('hterm_keyboard_keymap_tests.js', () => {
    * Restore window.open.
    */
   afterEach(function() {
-    window.open = this.originalOpen;
+    globalThis.open = this.originalOpen;
   });
 
   /** Verify tab shortcuts. */

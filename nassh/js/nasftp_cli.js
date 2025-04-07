@@ -1,14 +1,27 @@
-// Copyright 2018 The Chromium OS Authors. All rights reserved.
+// Copyright 2018 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
  * @fileoverview This file manages the command line sftp client logic.  Not to
- *                be confused with the nassh.sftp.client class which provides a
- *                JS API only.
+ *                be confused with the sftpClient class which provides a JS API
+ *                only.
  */
+
+import {lib} from '../../libdot/index.js';
+
+import {hterm} from '../../hterm/index.js';
+
+import {localize, sgrSequence} from './nassh.js';
+import {CommandInstance, splitCommandLine} from './nassh_command_instance.js';
+import {storageQuotasAreHigh} from './nassh_preference_manager.js';
+import {Client as sftpClient} from './nassh_sftp_client.js';
+import {SftpFsp} from './nassh_sftp_fsp.js';
+import {
+  bitsToUnixModeLine, epochToLocal, File, FileAttrs, FileXferAttrs, OpenFlags,
+  StatusCodes,
+} from './nassh_sftp_packet_types.js';
+import {StatusError} from './nassh_sftp_status.js';
 
 /**
  * Progress bar helper.
@@ -17,12 +30,13 @@
  * @param {number=} max The highest byte count we expect.
  * @constructor
  */
-nasftp.ProgressBar = function(terminal, max) {
+export function ProgressBar(terminal, max) {
   this.terminal_ = terminal;
   this.io_ = terminal.io;
 
   this.startTime_ = performance.now();
   this.endTime_ = this.startTime_;
+  this.lastUpdate_ = this.startTime_;
 
   if (max === undefined) {
     this.mode_ = this.RANDOM;
@@ -36,35 +50,46 @@ nasftp.ProgressBar = function(terminal, max) {
     this.max_ = max;
     this.pos_ = 0;
   }
-  this.maxFormat_ = nasftp.Cli.format_(this.max_);
-};
+  this.maxFormat_ = Cli.format_(this.max_);
+}
 
 /**
  * Progress is tracked as a random spinner.
  */
-nasftp.ProgressBar.prototype.RANDOM = Symbol('Random');
+ProgressBar.prototype.RANDOM = Symbol('Random');
 
 /**
  * Progress is tracked as a percentage output.
  */
-nasftp.ProgressBar.prototype.PERCENTAGE = Symbol('Percentage');
+ProgressBar.prototype.PERCENTAGE = Symbol('Percentage');
 
 /**
  * Display the next step in the progress bar.
  *
  * @param {number=} pos The new byte count.
  */
-nasftp.ProgressBar.prototype.update = function(pos = 0) {
+ProgressBar.prototype.update = function(pos = 0) {
+  const now = performance.now();
+
   if (this.mode_ == this.RANDOM) {
     this.io_.print(`${String.fromCodePoint(this.pos_)}\r`);
     // Pick a new random code point.
     this.pos_ =
         Math.floor(Math.random() * (this.max_ - this.min_ + 1)) + this.min_;
   } else {
+    // Rate limit how often we update.  Updating too often can slow us down.
+    // 250ms seems to be a decent balance between user feedback and not being
+    // too much slower.
+    if (now - this.lastUpdate_ < 250) {
+      return;
+    }
+
     const percent = Math.round(pos / this.max_ * 100);
     this.pos_ = pos;
     this.io_.print(`\r${pos} / ${this.maxFormat_} (${percent}%)`);
   }
+
+  this.lastUpdate_ = now;
 };
 
 /**
@@ -72,7 +97,7 @@ nasftp.ProgressBar.prototype.update = function(pos = 0) {
  *
  * @param {boolean=} summarize Whether to display a statistics summary.
  */
-nasftp.ProgressBar.prototype.finish = function(summarize = false) {
+ProgressBar.prototype.finish = function(summarize = false) {
   this.endTime_ = performance.now();
   this.terminal_.eraseLine();
   this.terminal_.setCursorColumn(0);
@@ -87,39 +112,296 @@ nasftp.ProgressBar.prototype.finish = function(summarize = false) {
  *
  * @param {number=} max The final byte count.
  */
-nasftp.ProgressBar.prototype.summarize = function(max) {
+ProgressBar.prototype.summarize = function(max) {
   if (max === undefined) {
     max = this.max_;
   }
   const delta = this.endTime_ - this.startTime_;
   const secs = Math.round(delta) / 1000;
   const rate = Math.round(max / delta * 1000);
-  this.io_.println(nassh.msg(
-      'NASFTP_PROGRESS_SUMMARY', [max, secs, nasftp.Cli.format_(rate)]));
+  this.io_.println(localize(
+      'NASFTP_PROGRESS_SUMMARY', [max, secs, Cli.format_(rate)]));
 };
+
+/**
+ * Global nasftp preferences.
+ *
+ * These are synced between devices.
+ */
+export class PreferenceManager extends lib.PreferenceManager {
+  /**
+   * @param {!lib.Storage} storage
+   */
+  constructor(storage) {
+    super(storage, '/nasftp/', {
+      // Condense only if underlying storage has quota limits.
+      finegrain: storageQuotasAreHigh(storage),
+    });
+
+    this.definePreferences([
+      /**
+       * The shell prompt.
+       */
+      ['prompt', null],
+
+      /**
+       * Whether to use colors.
+       */
+      ['color', true],
+    ]);
+  }
+}
+
+/**
+ * Global nasftp preferences.
+ *
+ * These are not synced between devices.
+ */
+export class LocalPreferenceManager extends lib.PreferenceManager {
+  /**
+   * @param {!lib.Storage} storage
+   */
+  constructor(storage) {
+    super(storage, '/nasftp/');
+
+    this.definePreferences([
+      /**
+       * Download mode method.
+       *
+       * Can be:
+       * - null: Autoselect the right mode.
+       * - a: Use <a> tags.
+       * - fsapi: Use FileSystem APIs.
+       */
+      ['downloadMode', null],
+
+      /**
+       * Previous commands run.
+       */
+      ['history', []],
+    ]);
+  }
+}
+
+/**
+ * Wrapper around various web methods for downloading files.
+ *
+ * @abstract
+ */
+class FileWriter {
+  /**
+   * @param {string} name The local filename to save as.
+   * @param {{
+   *   document: (!Document|undefined),
+   *   window: (!Window|undefined),
+   *   size: number,
+   *   cli: (!Cli|undefined),
+   * }=} options
+   */
+  constructor(name, {size, document, window, cli} = {}) {
+    this.name = name;
+    this.size = size;
+  }
+
+  /**
+   * @param {boolean} resume
+   * @return {!Promise<number>}
+   */
+  async init(resume) {}
+
+  /** @param {!ArrayBuffer} chunk */
+  async write(chunk) {}
+
+  /** @return {!Promise<void>} */
+  async close() {}
+}
+
+/**
+ * File downloader using HTML <a> tag.
+ *
+ * Pro: Very little user interaction.  The filename is provided, automatically
+ *     used, and if there's a collision, a diff filename is automatically used.
+ * Con: The entire file is buffered in memory before saving.  This can cause
+ *     Chrome to basically OOM the system.
+ */
+class AnchorTagFileWriter extends FileWriter {
+  /** @override */
+  constructor(name, {size, document}) {
+    super(name, {size});
+    this.document = document;
+    this.chunks = [];
+    this.a = null;
+  }
+
+  /** @override */
+  async init(resume) {
+    if (resume) {
+      return Promise.reject('unimplemented');
+    }
+
+    this.a = this.document.createElement('a');
+    this.a.download = this.name;
+
+    // Need to add to the DOM to process events properly.
+    this.document.body.appendChild(this.a);
+
+    return 0;
+  }
+
+  /** @override */
+  async write(chunk) {
+    this.chunks.push(new Blob([chunk]));
+  }
+
+  /** @override */
+  async close() {
+    // Create a base64 encoded URI.
+    const blob = new Blob(this.chunks);
+    this.a.href = URL.createObjectURL(blob);
+    this.a.click();
+    this.a.remove();
+    URL.revokeObjectURL(this.a.href);
+
+    // Hint to the runtime that we're done with the chunks and they can
+    // release the underlying memory/blobs.
+    this.chunks.length = 0;
+  }
+}
+
+/**
+ * File downloader using File System APIs.
+ *
+ * Pro: No memory limitations.
+ * Con: Requires user interaction to open initial directory.  Collisions result
+ *      in silent clobbering.  Not all browsers support this (yet?).
+ */
+class FileSystemApiFileWriter extends FileWriter {
+  /** @override */
+  constructor(name, {size, window, cli}) {
+    super(name, {size});
+    this.window = window;
+    this.cli = cli;
+    this.stream = null;
+  }
+
+  /** @override */
+  async init(resume) {
+    if (this.cli.lcwd === null) {
+      await this.cli.dispatchCommand_(['lcd']);
+    }
+    if (this.cli.lcwd === null) {
+      // If it's still null, the user aborted selection, so give up here too.
+      throw new DOMException('lcd aborted', 'AbortError');
+    }
+
+    const fsDirHandle = this.cli.lcwd;
+    let fsFileHandle;
+    try {
+      fsFileHandle = await fsDirHandle.getFileHandle(this.name, {create: true});
+    } catch (e) {
+      if (e instanceof TypeError) {
+        // User tried to download a file with characters the local system does
+        // not allow.  For example, Chrome blocks files with ":" in them.  Force
+        // them to pick the filename explicitly in this case.
+        this.cli.showError_(e.toString());
+        fsFileHandle = await globalThis.showSaveFilePicker({
+          id: 'lcd',
+          startIn: 'downloads',
+          suggestedName: this.name,
+        });
+      } else {
+        throw e;
+      }
+    }
+
+    // See if we've already completed.  If we get a writable handle, Chrome will
+    // create a tempfile with its contents, and this is wasteful when resuming a
+    // completed file.
+    const file = await fsFileHandle.getFile();
+    if (resume && this.size <= file.size) {
+      return file.size;
+    }
+
+    this.stream = await fsFileHandle.createWritable({
+      keepExistingData: true,
+    });
+
+    if (resume) {
+      await this.stream.seek(file.size);
+      return file.size;
+    } else {
+      await this.stream.truncate(0);
+      return 0;
+    }
+  }
+
+  /** @override */
+  async write(chunk) {
+    return this.stream.write(chunk);
+  }
+
+  /** @override */
+  async close() {
+    if (this.stream !== null) {
+      return this.stream.close();
+    }
+  }
+}
+
+/**
+ * Get an appropriate FileWriter object for the file to transfer.
+ *
+ * @param {string} name The local filename to use.
+ * @param {!File|!FileAttrs} attrs The remote file attributes.
+ * @param {!Object} options Options to pass to the file writer.
+ * @return {!FileWriter} The file writer.
+ */
+function getFileWriter(name, attrs, options) {
+  if (globalThis.showDirectoryPicker === undefined ||
+      options.prefs.get('downloadMode') === 'a') {
+    return new AnchorTagFileWriter(
+        name, {size: attrs.size, document: options.document});
+  } else {
+    return new FileSystemApiFileWriter(
+        name, {size: attrs.size, window: options.window, cli: options.cli});
+  }
+}
 
 /**
  * The command line sftp client.
  *
- * @param {!nassh.CommandInstance} commandInstance The command instance to bind.
+ * @param {!CommandInstance} commandInstance The command instance to bind.
+ * @param {!Object=} opts Various options.
  * @constructor
  */
-nasftp.Cli = function(commandInstance) {
+export function Cli(commandInstance, {localStorage} = {}) {
   // The nassh command instance we're bound to.
   this.commandInstance_ = commandInstance;
+
+  // Various prefs that persist across sessions.
+  this.prefs_ = new PreferenceManager(this.commandInstance_.syncStorage);
+  if (localStorage === undefined) {
+    localStorage = new lib.Storage.Local();
+  }
+  this.localPrefs_ = new LocalPreferenceManager(localStorage);
 
   // The user's terminal.
   // A local shortcut since we use it often in this class.
   this.io = this.commandInstance_.io;
   this.terminal = this.io.terminal_;
 
-  // The nassh.sftp.client object.
+  // The sftpClient object.
   // A local shortcut since we use it often in this class.
   this.client = this.commandInstance_.sftpClient;
 
-  // The initial path for the sftp client.  The user can change at runtime via
-  // the `cd` command.
+  // The initial remote path for the sftp client.  The user can change at
+  // runtime via the `cd` command.
   this.cwd = './';
+
+  // The initial local path for the sftp client.  The user can change at
+  // runtime via the `lcd` command.
+  /** @type {?FileSystemDirectoryHandle} */
+  this.lcwd = null;
 
   // The pending user line buffer.
   this.stdin_ = '';
@@ -131,22 +413,28 @@ nasftp.Cli = function(commandInstance) {
   // Used to manually break a connection.
   this.killCount_ = 0;
 
+  // Swallow unhandled errors.  This is good for release, but not for testing.
+  this.swallowErrors_ = globalThis.chai === undefined;
+
   // Command line history.
   this.history_ = [];
   this.historyPosition_ = -1;
   this.historyStash_ = '';
 
-  // The color settings for this session.
-  this.colorMap_ = Object.assign({}, nasftp.Cli.colorMap_);
+  // The color settings for this session.  Enabled by default.
+  this.colorMap_ = {};
+  this.toggleColors_(true);
 
   // The prompt settings for this session.
-  this.prompt_ = undefined;
+  this.prompt_ = null;
 
   // Whether the user has interrupted long running commands.
   this.userInterrupted_ = false;
 
   // Bind user input functions.
-  this.io.sendString = this.io.onVTKeystroke = this.onInput_.bind(this);
+  this.io.sendString = this.io.onVTKeystroke =
+      /** @type {function(this:hterm.Terminal.IO, string)} */ (
+          this.onInput_.bind(this));
 
   // Set up keyboard shortcuts.
   this.terminal.keyboard.bindings.addBindings({
@@ -174,7 +462,35 @@ nasftp.Cli = function(commandInstance) {
   });
 
   // Take care of translating the available commands.
-  this.commands_ = this.translateCommands(nasftp.Cli.commands);
+  this.commands_ = this.translateCommands(Cli.commands);
+}
+
+/**
+ * Start the nasftp command.
+ */
+Cli.prototype.run = async function() {
+  await this.prefs_.readStorage();
+  await this.localPrefs_.readStorage();
+
+  const prompt = this.prefs_.get('prompt');
+  if (typeof prompt === 'string') {
+    this.prompt_ = prompt;
+  } else {
+    this.prefs_.reset('prompt');
+  }
+
+  if (!this.prefs_.getBoolean('color')) {
+    // Assume colors default to on, so we only have to turn them off.
+    this.toggleColors_(false);
+  }
+
+  const history = this.localPrefs_.get('history');
+  if (Array.isArray(history)) {
+    // Create a copy so we don't mutate the value in storage.
+    this.history_ = [...history];
+  } else {
+    this.localPrefs_.reset('history');
+  }
 
   // Now that we're ready, show the user the prompt.
   this.showPrompt_();
@@ -188,7 +504,7 @@ nasftp.Cli = function(commandInstance) {
  * @param {string=} string The string to filter.
  * @return {string} The escaped string for printing.
  */
-nasftp.Cli.prototype.escapeString_ = function(string = '') {
+Cli.prototype.escapeString_ = function(string = '') {
   const map = (ch) => {
     const cp = ch.codePointAt(0);
     return String.fromCodePoint(cp == 0x7f ? 0x2421 : cp + 0x2400);
@@ -203,7 +519,7 @@ nasftp.Cli.prototype.escapeString_ = function(string = '') {
  * @param {number} number The number to format.
  * @return {string} The formatted number.
  */
-nasftp.Cli.format_ = function(number) {
+Cli.format_ = function(number) {
   const sfx = 'BKMGTPEZY';
   let i = 1;
   while (i < sfx.length && Math.pow(1024, i) < number) {
@@ -225,7 +541,7 @@ nasftp.Cli.format_ = function(number) {
  *
  * @param {string=} string The string to filter and display.
  */
-nasftp.Cli.prototype.rawprint_ = function(string = '') {
+Cli.prototype.rawprint_ = function(string = '') {
   this.io.print(this.escapeString_(string));
 };
 
@@ -234,7 +550,7 @@ nasftp.Cli.prototype.rawprint_ = function(string = '') {
  *
  * @param {string} string The string to filter and display.
  */
-nasftp.Cli.prototype.rawprintln_ = function(string) {
+Cli.prototype.rawprintln_ = function(string) {
   this.rawprint_(string);
   this.io.println('');
 };
@@ -245,11 +561,11 @@ nasftp.Cli.prototype.rawprintln_ = function(string) {
  * @param {string|!Array<string>} userArgs The command to run.
  * @return {!Promise} A promise that resolves once the command finishes.
  */
-nasftp.Cli.prototype.dispatchCommand_ = function(userArgs) {
+Cli.prototype.dispatchCommand_ = function(userArgs) {
   let args;
   if (typeof userArgs == 'string') {
     // The existing func isn't great, but it's better than nothing.
-    const cmdline = nassh.CommandInstance.splitCommandLine(userArgs);
+    const cmdline = splitCommandLine(userArgs);
     args = cmdline.args;
   } else if (Array.isArray(userArgs)) {
     args = Array.from(userArgs);
@@ -263,7 +579,7 @@ nasftp.Cli.prototype.dispatchCommand_ = function(userArgs) {
   const handler = this.commands_[cmd];
 
   const showCrash = (e) => {
-    this.showError_(nassh.msg('NASFTP_ERROR_INTERNAL', [e]));
+    this.showError_(localize('NASFTP_ERROR_INTERNAL', [e]));
     const lines = e.stack.split(/[\r\n]/);
     lines.forEach((line) => this.rawprintln_(line));
   };
@@ -271,13 +587,22 @@ nasftp.Cli.prototype.dispatchCommand_ = function(userArgs) {
   try {
     return handler.call(this, args)
       .catch((response) => {
-        if (response instanceof nassh.sftp.StatusError) {
+        if (response instanceof StatusError) {
           this.showSftpStatusError_(response, args.cmd);
-        } else if (response !== undefined) {
+        } else {
+          // Don't swallow test failures, but diagnosis the others via the
+          // command output.  This avoids bugs in one command crashing the
+          // entire program.
+          if (!this.swallowErrors_) {
+            throw response;
+          }
           showCrash(response);
         }
       });
   } catch (e) {
+    if (!this.swallowErrors_) {
+      throw e;
+    }
     showCrash(e);
     return Promise.reject();
   }
@@ -291,7 +616,7 @@ nasftp.Cli.prototype.dispatchCommand_ = function(userArgs) {
  * @param {string} ch The character to process.
  * @return {!Promise} A promise that resolves once the command finishes.
  */
-nasftp.Cli.prototype.onInputChar_ = function(ch) {
+Cli.prototype.onInputChar_ = function(ch) {
   // New input means we reset the force quit counter.
   this.killCount_ = 0;
 
@@ -311,23 +636,25 @@ nasftp.Cli.prototype.onInputChar_ = function(ch) {
        *     the event with the uncaught promise that we need to handle.
        */
       const finishCommand = (e) => {
-        window.removeEventListener('unhandledrejection', finishCommand);
+        globalThis.removeEventListener('unhandledrejection', finishCommand);
         resolve();
 
         if (e) {
-          if (e.reason instanceof nassh.sftp.StatusError) {
+          if (e.reason instanceof StatusError) {
             this.showSftpStatusError_(e.reason, data);
           } else {
-            this.showError_(nassh.msg('NASFTP_ERROR_INTERNAL', [e.reason]));
+            this.showError_(localize('NASFTP_ERROR_INTERNAL', [e.reason]));
           }
         }
 
-        // Add non-empty entries into the history.
-        if (this.stdin_.length) {
+        // Add non-empty non-recent-duplicate entries into the history.
+        if (this.stdin_.length && this.history_[0] !== this.stdin_) {
           this.history_.unshift(this.stdin_);
           if (this.history_.length > 100) {
             this.history_.length = 100;
           }
+          // Create a copy so we don't mutate the value in storage.
+          this.localPrefs_.set('history', [...this.history_]);
         }
         this.historyPosition_ = -1;
         this.stdin_ = '';
@@ -348,14 +675,14 @@ nasftp.Cli.prototype.onInputChar_ = function(ch) {
 
       // If the subcommand uses an async handler that rejects or crashes,
       // catch it and recover gracefully.
-      window.addEventListener('unhandledrejection', finishCommand);
+      globalThis.addEventListener('unhandledrejection', finishCommand);
 
       // Dispatch the command and wait for it to finish.
       return this.dispatchCommand_(data)
         .catch((cmd) => {
           // Don't warn when the user just hits enter w/out a command.
           if (cmd) {
-            this.showError_(nassh.msg('NASFTP_ERROR_UNKNOWN_CMD', [cmd]));
+            this.showError_(localize('NASFTP_ERROR_UNKNOWN_CMD', [cmd]));
           }
         })
         .finally(finishCommand);
@@ -376,41 +703,34 @@ nasftp.Cli.prototype.onInputChar_ = function(ch) {
  * e.g. When typing on the keyboard or pasting strings.
  *
  * @param {string} string The string of characters to process.
- * @return {!Promise} A promise that resolves once all processing is done.
+ * @return {!Promise<void>} A promise that resolves once all processing is done.
  */
-nasftp.Cli.prototype.onInput_ = function(string) {
+Cli.prototype.onInput_ = async function(string) {
   // If we got an empty event, just return;
   if (string.length == 0) {
-    return Promise.resolve();
+    return;
   }
   this.buffered_ += string;
 
   // If we're in the middle of processing a command, only queue new input.
   if (this.holdInput_) {
-    return Promise.resolve();
+    return;
   }
 
-  const processNextChar = () => {
-    // If we're done processing the whole buffer, return.
-    if (this.buffered_.length == 0) {
-      return;
-    }
-
-    // Note: This splits UTF-16 surrogate pairs incorrectly.  However, this
-    // shouldn't be a problem in practice as we only run commands based on
-    // newlines, and the commands should only match on complete strings.
-    const ch = this.buffered_[0];
-    this.buffered_ = this.buffered_.slice(1);
-
-    return this.onInputChar_(ch)
-      .then(processNextChar);
-  };
-
   this.holdInput_ = true;
-  return processNextChar()
-    .finally(() => {
-      this.holdInput_ = false;
-    });
+  try {
+    while (this.buffered_.length) {
+      // Note: This splits UTF-16 surrogate pairs incorrectly.  However, this
+      // shouldn't be a problem in practice as we only run commands based on
+      // newlines, and the commands should only match on complete strings.
+      const ch = this.buffered_[0];
+      this.buffered_ = this.buffered_.slice(1);
+
+      await this.onInputChar_(ch);
+    }
+  } finally {
+    this.holdInput_ = false;
+  }
 };
 
 /**
@@ -418,7 +738,7 @@ nasftp.Cli.prototype.onInput_ = function(string) {
  *
  * @return {!hterm.Keyboard.KeyActions}
  */
-nasftp.Cli.prototype.onCtrlCKey_ = function() {
+Cli.prototype.onCtrlCKey_ = function() {
   // If we're processing a command still, don't do anything.
   if (this.holdInput_) {
     this.userInterrupted_ = true;
@@ -439,7 +759,7 @@ nasftp.Cli.prototype.onCtrlCKey_ = function() {
  *
  * @return {!hterm.Keyboard.KeyActions}
  */
-nasftp.Cli.prototype.onCtrlDKey_ = function() {
+Cli.prototype.onCtrlDKey_ = function() {
   // If we're processing a command still, don't do anything.
   if (this.holdInput_) {
     return hterm.Keyboard.KeyActions.CANCEL;
@@ -447,7 +767,7 @@ nasftp.Cli.prototype.onCtrlDKey_ = function() {
 
   if (this.stdin_ == '') {
     this.io.println('');
-    nasftp.Cli.commandQuit_.call(this, []);
+    Cli.commandQuit_.call(this, []);
   }
 
   return hterm.Keyboard.KeyActions.CANCEL;
@@ -458,7 +778,7 @@ nasftp.Cli.prototype.onCtrlDKey_ = function() {
  *
  * @return {!hterm.Keyboard.KeyActions}
  */
-nasftp.Cli.prototype.onCtrlLKey_ = function() {
+Cli.prototype.onCtrlLKey_ = function() {
   // If we're processing a command still, don't do anything.
   if (this.holdInput_) {
     return hterm.Keyboard.KeyActions.CANCEL;
@@ -476,7 +796,7 @@ nasftp.Cli.prototype.onCtrlLKey_ = function() {
  *
  * @return {!hterm.Keyboard.KeyActions}
  */
-nasftp.Cli.prototype.onCtrlUKey_ = function() {
+Cli.prototype.onCtrlUKey_ = function() {
   // If we're processing a command still, don't do anything.
   if (this.holdInput_) {
     return hterm.Keyboard.KeyActions.CANCEL;
@@ -495,7 +815,7 @@ nasftp.Cli.prototype.onCtrlUKey_ = function() {
  *
  * @return {!hterm.Keyboard.KeyActions}
  */
-nasftp.Cli.prototype.onCtrlWKey_ = function() {
+Cli.prototype.onCtrlWKey_ = function() {
   // If we're processing a command still, don't do anything.
   if (this.holdInput_) {
     return hterm.Keyboard.KeyActions.CANCEL;
@@ -518,11 +838,11 @@ nasftp.Cli.prototype.onCtrlWKey_ = function() {
  *
  * @return {!hterm.Keyboard.KeyActions}
  */
-nasftp.Cli.prototype.onCtrlBackslashKey_ = function() {
+Cli.prototype.onCtrlBackslashKey_ = function() {
   if (this.holdInput_) {
     if (++this.killCount_ > 2) {
-      this.io.println(nassh.msg('NASFTP_FORCE_QUIT'));
-      nasftp.Cli.commandQuit_.call(this, []);
+      this.io.println(localize('NASFTP_FORCE_QUIT'));
+      Cli.commandQuit_.call(this, []);
     }
   }
 
@@ -534,7 +854,7 @@ nasftp.Cli.prototype.onCtrlBackslashKey_ = function() {
  *
  * @return {!hterm.Keyboard.KeyActions}
  */
-nasftp.Cli.prototype.onBackspaceKey_ = function() {
+Cli.prototype.onBackspaceKey_ = function() {
   // If we're processing a command still, don't do anything.
   if (this.holdInput_) {
     return hterm.Keyboard.KeyActions.CANCEL;
@@ -549,36 +869,279 @@ nasftp.Cli.prototype.onBackspaceKey_ = function() {
 };
 
 /**
+ * @typedef {{
+ *   arg: string,
+ *   matches: !Array<string>,
+ *   colorize: (!Object<string, string>|undefined),
+ *   skip: (number|undefined),
+ * }}
+ */
+Cli.Completion;
+
+/**
+ * Complete a CLI command.
+ *
+ * Match partial command names like "he" into "help".
+ *
+ * @param {string} input The argument to complete.
+ * @return {!Cli.Completion} The set of commands that matcht he input.
+ */
+Cli.prototype.completeCommand_ = function(input) {
+  const matches = [];
+  for (const command in this.commands_) {
+    // Hack: don't expand internal commands unless explicitly requested.
+    if (input.length == 0 && command.startsWith('_')) {
+      continue;
+    }
+
+    // Add commands that match the user's input.
+    if (command.startsWith(input)) {
+      matches.push(command);
+    }
+  }
+  return /** @type {!Cli.Completion} */ ({arg: input, matches});
+};
+
+/**
+ * Complete CLI options.
+ *
+ * Display all valid short options for this particular command.  If the option
+ * has already been used, it will not be suggested.  If the arguments include
+ * --, then processing halts and no matches will suggested.  If a non-option
+ * argument is encountered, we also stop processing.
+ *
+ * @param {!Array<string>} args The current command line arguments.
+ * @param {string} opts The valid short options.
+ * @return {?Cli.Completion} The short options that match.
+ */
+Cli.prototype.completeCommandOptions_ = function(args, opts) {
+  // Walk the args the user has already provided and pull out options.
+  const matches = new Set(opts.split(''));
+
+  for (let i = 1; i < args.length; ++i) {
+    const arg = args[i];
+    // Stop parsing at -- to delimit options from arguments.
+    if (arg == '--') {
+      return null;
+    }
+
+    // If this isn't an option, assume everything remaining is also not.
+    if (arg[0] != '-') {
+      return null;
+    }
+
+    // Record these options so we don't suggest them as completions.
+    arg.substr(1).split('').forEach((c) => matches.delete(c));
+  }
+
+  return /** @type {!Cli.Completion} */ ({
+    arg: args[args.length - 1],
+    matches: Array.from(matches).sort().map((opt) => `-${opt}`),
+  });
+};
+
+/**
+ * Complete paths against the remote system.
+ *
+ * @param {!Array<string>} args The current command line arguments.
+ * @param {function(string, (!File|!FileAttrs))=} filter Callback to filter
+ *     possible matches.
+ * @return {!Promise<!Cli.Completion>} The remote paths that match.
+ */
+Cli.prototype.completeRemotePath_ = async function(
+    args, filter = undefined) {
+  const input = args[args.length - 1];
+  const lastSlash = input.lastIndexOf('/') + 1;
+  const parent = input.substr(0, lastSlash);
+  const lastpath = input.substr(lastSlash);
+  const expandedParent = this.makePath_(parent);
+
+  const matches = await
+    this.client.openDirectory(expandedParent)
+      .then((handle) => {
+        // Enumerate all the entries in this path.
+        return this.client.scanDirectory(handle, (entry) => {
+          if (this.userInterrupted_) {
+            return;
+          }
+
+          // Skip dot paths unless input starts with an explicit dot.
+          if (!lastpath && entry.filename[0] === '.') {
+            return false;
+          } else if (!entry.filename.startsWith(lastpath)) {
+            return false;
+          }
+
+          return filter ? filter(expandedParent, entry) : true;
+        })
+        .finally(() => this.client.closeFile(handle));
+      });
+
+  const fullPaths = matches.map((entry) => {
+    let ret = parent + entry.filename;
+    if (entry.isDirectory) {
+      ret += '/';
+    }
+    return ret;
+  });
+  return /** @type {!Cli.Completion} */ ({
+    arg: input,
+    matches: fullPaths,
+    colorize: matches.reduce((color, entry, i) => {
+      color[fullPaths[i]] = this.getColorForAttrs_(entry);
+      return color;
+    }, {}),
+    skip: parent.length,
+  });
+};
+
+/**
+ * Helper to expand a symlink for completion purposes.
+ *
+ * This will retain the original entry, but replace some of the attributes with
+ * attributes of the target of the symlink.  The isLink field will still be left
+ * alone, so the caller can detect the situation if need be.
+ *
+ * @param {string} parent The expanded parent path for this entry.
+ * @param {(!File|!FileAttrs)} entry Path to check.
+ * @return {!Promise<(!File|!FileAttrs)>} Path with symlinked attrs expanded.
+ */
+Cli.prototype.completeResolveTargetAttrs_ = async function(parent, entry) {
+  if (entry.isLink) {
+    // If it's a symlink, resolve the target for file/directory stats.
+    await this.client.fileStatus(`${parent}/${entry.filename}`)
+      .then((attrs) => {
+        entry.isDirectory = attrs.isDirectory;
+        entry.isRegularFile = attrs.isRegularFile;
+      })
+      .catch((e) => {
+        // If the symlink is broken, we'll get an error, so ignore it.  Don't
+        // swallow any other errors though (like test failures).
+        if (!(e instanceof StatusError)) {
+          throw e;
+        }
+      });
+  }
+
+  return entry;
+};
+
+/**
+ * Helper to only complete directories.
+ *
+ * Symlinks to directories will also be included.
+ *
+ * @param {!Array<string>} args The current command line arguments.
+ * @param {boolean=} onlyDirs Only return directories.
+ * @return {!Promise<!Cli.Completion>} The remote paths that match.
+ */
+Cli.prototype.completeResolvedRemotePath_ = async function(
+    args, onlyDirs = false) {
+  return this.completeRemotePath_(args, (parent, entry) => {
+    return this.completeResolveTargetAttrs_(parent, entry)
+      .then((entry) => {
+        if (onlyDirs) {
+          return entry.isDirectory ? entry : false;
+        } else {
+          return entry;
+        }
+      });
+  });
+};
+
+/**
  * Callback for handling autocomplete matches.
  *
  * @return {!hterm.Keyboard.KeyActions}
  */
-nasftp.Cli.prototype.onTabKey_ = function() {
+Cli.prototype.onTabKey_ = function() {
   // If we're processing a command still, don't do anything.
   if (this.holdInput_) {
     return hterm.Keyboard.KeyActions.CANCEL;
   }
 
-  // Autocomplete.  We support the first word only currently.
-  const ary = this.stdin_.split(/\s+/);
-  if (ary.length != 1) {
-    return hterm.Keyboard.KeyActions.CANCEL;
+  // Since hterm does not support async callbacks, we handle it ourselves by
+  // holding any further input until we finish processing.
+  this.holdInput_ = true;
+  this.completeInputBuffer_(this.stdin_)
+    .then((result) => {
+      if (!result) {
+        result = {arg: this.stdin_, matches: []};
+      }
+      const {arg, matches, colorize, skip} = result;
+      return this.completeFinishMatches_(arg, matches, colorize, skip);
+    })
+    .finally(() => this.holdInput_ = false);
+
+  return hterm.Keyboard.KeyActions.CANCEL;
+};
+
+/**
+ * Find possible completions for a command line.
+ *
+ * This takes care of tokenizing and dispatching to the right subcompleter
+ * depending on what part of the command line the user is completing.
+ *
+ * @param {string} buffer The command line to complete.
+ * @return {!Promise<?Cli.Completion>} Completion results.
+ */
+Cli.prototype.completeInputBuffer_ = async function(buffer) {
+  // Autocomplete based on the position in the command.
+  const ary = buffer.split(/\s+/);
+  let input;
+  if (ary.length === 1) {
+    // Complete the first arg which is the command.
+    input = ary[0];
+    return this.completeCommand_(input);
   }
 
-  // See what matches are available.
-  const matches = [];
-  const usercmd = ary[0];
-  for (const command in this.commands_) {
-    // Hack: don't expand internal commands unless explicitly requested.
-    if (usercmd.length == 0 && command.startsWith('_')) {
-      continue;
+  // Support completing of command arguments.
+  const cmd = ary[0];
+  if (!this.commands_.hasOwnProperty(cmd)) {
+    // Unknown command.
+    return {arg: cmd, matches: []};
+  }
+
+  // If the command has an option completer, run it.
+  const handler = this.commands_[cmd];
+  if (handler.optstring) {
+    // Try to see if we want to match command line options.
+    const result = this.completeCommandOptions_(ary, handler.optstring);
+    if (result) {
+      return result;
     }
 
-    // Add commands that match the user's input.
-    if (command.startsWith(usercmd)) {
-      matches.push(command);
-    }
+    // completeCommandOptions_ handled option parsing vs arguments, so if we're
+    // still here, we can try completing the argument even if it starts with -.
   }
+
+  // If the command has an argument completer, run it.
+  const completer = handler.complete;
+  if (completer) {
+    return completer.call(this, ary);
+  }
+
+  return null;
+};
+
+/**
+ * Process the set of possible completions.
+ *
+ * This takes the set of completions found and updates the UI accordingly.  It
+ * might do the actual completion, or it might show all the possibilities for
+ * the user to refine.
+ *
+ * @param {string} arg The specific argument that is being completed.
+ * @param {!Array<string>} matches All the matching completions.
+ * @param {?Object<string, string>=} colorize How to color each completion.
+ * @param {number=} skip How many leading characters to skip when showing
+ *     completions.  This provides tigher output when the prefix is the same
+ *     among all completions.
+ */
+Cli.prototype.completeFinishMatches_ = async function(
+    arg, matches, colorize = {}, skip = 0) {
+  // Workaround closure compiler that ignores !undefined assertion.
+  const skip_ = lib.notUndefined(skip);
 
   // Process the matches.
   switch (matches.length) {
@@ -587,28 +1150,65 @@ nasftp.Cli.prototype.onTabKey_ = function() {
       this.terminal.ringBell();
       break;
     }
+
     case 1: {
       // Exactly one match -- complete it.
-      const complete = `${matches[0].substr(usercmd.length)} `;
+      let complete = matches[0].substr(arg.length);
+      // If we're completing a directory, don't finish the argument.  This
+      // allows quick completion of subdirs by pressing Tab multiple times.
+      // This is a bit of a heuristic, but we don't use / for anything else
+      // atm, so it's OK.
+      if (!complete.endsWith('/')) {
+        complete += ' ';
+      }
       this.io.print(complete);
       this.stdin_ += complete;
       break;
     }
+
     default: {
-      // More than one match -- show them all.
+      // More than one match.
+      // See if there's a common prefix we can autocomplete first.
+      const partial = lib.f.longestCommonPrefix(matches);
+      if (partial > arg.length) {
+        const complete = matches[0].substr(arg.length, partial - arg.length);
+        this.io.print(complete);
+        this.stdin_ += complete;
+        break;
+      }
+
+      // Show all the completions.
       this.terminal.ringBell();
       this.io.println('');
-      matches.forEach((complete) => {
-        this.io.print(`${complete}   `);
+      // Figure out the max width of the matches so we can print them all in
+      // tidy columns.  They're currently sorted left-to-right rather than
+      // top-to-bottom as it's easier (read: lazier) to do it this way.
+      const maxWidth = matches.reduce(
+          (a, b) => Math.max(a, b.length - skip_), 0) + 3;
+      const perLine = Math.floor(this.terminal.screenSize.width / maxWidth);
+      let lineCount = 0;
+      matches.sort().forEach((complete) => {
+        const color = colorize[complete];
+        if (color) {
+          this.io.print(color);
+        }
+        this.io.print(complete.substr(skip_).padEnd(maxWidth));
+        if (color) {
+          this.io.print(this.colorMap_['reset']);
+        }
+        if (++lineCount >= perLine) {
+          this.io.println('');
+          lineCount = 0;
+        }
       });
-      this.io.println('');
+      if (lineCount) {
+        this.io.println('');
+      }
       this.showPrompt_();
       this.io.print(this.stdin_);
       break;
     }
   }
-
-  return hterm.Keyboard.KeyActions.CANCEL;
 };
 
 /**
@@ -616,7 +1216,7 @@ nasftp.Cli.prototype.onTabKey_ = function() {
  *
  * @return {!hterm.Keyboard.KeyActions}
  */
-nasftp.Cli.prototype.onUpArrowKey_ = function() {
+Cli.prototype.onUpArrowKey_ = function() {
   // If we're processing a command still, don't do anything.
   if (this.holdInput_) {
     return hterm.Keyboard.KeyActions.CANCEL;
@@ -647,7 +1247,7 @@ nasftp.Cli.prototype.onUpArrowKey_ = function() {
  *
  * @return {!hterm.Keyboard.KeyActions}
  */
-nasftp.Cli.prototype.onDownArrowKey_ = function() {
+Cli.prototype.onDownArrowKey_ = function() {
   // If we're processing a command still, don't do anything.
   if (this.holdInput_) {
     return hterm.Keyboard.KeyActions.CANCEL;
@@ -677,7 +1277,7 @@ nasftp.Cli.prototype.onDownArrowKey_ = function() {
 /**
  * Color settings for the interface.
  */
-nasftp.Cli.colorMap_ = {
+export const defaultColorMap = {
   'reset': {},
   'bold': {bold: true},
   'prompt': {bold: true, fg: 30},
@@ -693,23 +1293,68 @@ nasftp.Cli.colorMap_ = {
 };
 
 /**
+ * Toggle color usage in output.
+ *
+ * @param {boolean=} state Whether to toggle or set color usage.
+ */
+Cli.prototype.toggleColors_ = function(state = undefined) {
+  if (state === undefined) {
+    state = !this.colorMap_['prompt'];
+  }
+
+  if (!state) {
+    Object.keys(defaultColorMap).forEach((key) => {
+      this.colorMap_[key] = '';
+    });
+  } else {
+    this.colorMap_ = Object.assign({}, defaultColorMap);
+  }
+
+  // Always keep 'reset' working for the prompt.
+  this.colorMap_['reset'] = defaultColorMap['reset'];
+};
+
+/**
  * Cache the SGR sequences.
  */
-lib.registerInit('nasftp color cache', () => {
-  Object.entries(nasftp.Cli.colorMap_).forEach(([key, setting]) => {
-    nasftp.Cli.colorMap_[key] = nassh.sgrSequence(setting);
-  });
+Object.entries(defaultColorMap).forEach(([key, setting]) => {
+  defaultColorMap[key] = sgrSequence(setting);
 });
+
+/**
+ * Return color for a path based on its attributes.
+ *
+ * @param {!File|!FileAttrs} attrs The path attributes.
+ * @return {?string} The color.
+ */
+Cli.prototype.getColorForAttrs_ = function(attrs) {
+  // NB: Check link before others.
+  if (attrs.isLink) {
+    return this.colorMap_['sym'];
+  } else if (attrs.isDirectory) {
+    return this.colorMap_['dir'];
+  } else if (attrs.isCharacterDevice) {
+    return this.colorMap_['char'];
+  } else if (attrs.isBlockDevice) {
+    return this.colorMap_['block'];
+  } else if (attrs.isFifo) {
+    return this.colorMap_['fifo'];
+  } else if (attrs.isSocket) {
+    return this.colorMap_['socket'];
+  } else {
+    return null;
+  }
+};
 
 /**
  * Helper to show the CLI prompt to the user.
  *
  * TODO: Allow customization.
  */
-nasftp.Cli.prototype.showPrompt_ = function() {
+Cli.prototype.showPrompt_ = function() {
   let prompt = this.prompt_;
-  const defaultPrompt = nassh.msg('NASFTP_PROMPT', ['%(cwd)']);
-  if (prompt === undefined) {
+  const defaultPrompt = localize('NASFTP_PROMPT', ['%(cwd)']);
+  if (prompt === null) {
     // Normally one should not mess with translation text.  But it's a bit hard
     // to preserve colorization settings.  So hand insert it if possible.
     prompt = defaultPrompt.replace('nasftp', '%(prompt)nasftp%(reset)');
@@ -717,12 +1362,12 @@ nasftp.Cli.prototype.showPrompt_ = function() {
     prompt = defaultPrompt.replace(
         'nasftp',
         '%(bold)' +
-        nassh.sgrSequence({fg: '38:2:51:105:232'}) + 'n' +
-        nassh.sgrSequence({fg: '38:2:213:15:37'}) + 'a' +
-        nassh.sgrSequence({fg: '38:2:238:178:17'}) + 's' +
-        nassh.sgrSequence({fg: '38:2:51:105:232'}) + 'f' +
-        nassh.sgrSequence({fg: '38:2:0:153:37'}) + 't' +
-        nassh.sgrSequence({fg: '38:2:213:15:37'}) + 'p' +
+        sgrSequence({fg: '38:2:51:105:232'}) + 'n' +
+        sgrSequence({fg: '38:2:213:15:37'}) + 'a' +
+        sgrSequence({fg: '38:2:238:178:17'}) + 's' +
+        sgrSequence({fg: '38:2:51:105:232'}) + 'f' +
+        sgrSequence({fg: '38:2:0:153:37'}) + 't' +
+        sgrSequence({fg: '38:2:213:15:37'}) + 'p' +
         '%(reset)');
   }
 
@@ -730,7 +1375,7 @@ nasftp.Cli.prototype.showPrompt_ = function() {
     'cwd': this.escapeString_(this.cwd),
   });
 
-  this.io.print(lib.f.replaceVars(lib.notUndefined(prompt), vars));
+  this.io.print(lib.f.replaceVars(prompt, vars));
 };
 
 /**
@@ -738,27 +1383,27 @@ nasftp.Cli.prototype.showPrompt_ = function() {
  *
  * @param {string} msg The message to show.
  */
-nasftp.Cli.prototype.showError_ = function(msg) {
-  this.io.println(nassh.msg('NASFTP_ERROR_MESSAGE', [msg]));
+Cli.prototype.showError_ = function(msg) {
+  this.io.println(localize('NASFTP_ERROR_MESSAGE', [msg]));
 };
 
 /**
  * Helper to decode SFTP status errors for the user.
  *
- * @param {!nassh.sftp.StatusError} response The status error packet.
+ * @param {!StatusError} response The status error packet.
  * @param {string} cmd The current command we're processing.
  */
-nasftp.Cli.prototype.showSftpStatusError_ = function(response, cmd) {
+Cli.prototype.showSftpStatusError_ = function(response, cmd) {
   let msgId;
   const msgArgs = [cmd];
   switch (response.code) {
-    case nassh.sftp.packets.StatusCodes.EOF:
+    case StatusCodes.EOF:
       msgId = 'NASFTP_ERROR_END_OF_FILE';
       break;
-    case nassh.sftp.packets.StatusCodes.NO_SUCH_FILE:
+    case StatusCodes.NO_SUCH_FILE:
       msgId = 'NASFTP_ERROR_FILE_NOT_FOUND';
       break;
-    case nassh.sftp.packets.StatusCodes.PERMISSION_DENIED:
+    case StatusCodes.PERMISSION_DENIED:
       msgId = 'NASFTP_ERROR_PERMISSION_DENIED';
       break;
     default:
@@ -766,7 +1411,7 @@ nasftp.Cli.prototype.showSftpStatusError_ = function(response, cmd) {
       msgArgs.push(response.message);
       break;
   }
-  this.showError_(nassh.msg(msgId, msgArgs));
+  this.showError_(localize(msgId, msgArgs));
 };
 
 /**
@@ -779,7 +1424,7 @@ nasftp.Cli.prototype.showSftpStatusError_ = function(response, cmd) {
  * @param {number=} radix The radix to parse the argument.
  * @return {?number} The parsed number, or false if the value is invalid.
  */
-nasftp.Cli.prototype.parseInt_ = function(
+Cli.prototype.parseInt_ = function(
     cmd, argName, argValue, defaultValue = 0, radix = undefined) {
   if (argValue === undefined) {
     return defaultValue;
@@ -787,7 +1432,7 @@ nasftp.Cli.prototype.parseInt_ = function(
 
   let ret = parseInt(argValue, radix);
   if (!isFinite(ret)) {
-    this.showError_(nassh.msg('NASFTP_ERROR_INVALID_NUMBER', [
+    this.showError_(localize('NASFTP_ERROR_INVALID_NUMBER', [
       cmd, argName, argValue,
     ]));
     return null;
@@ -810,7 +1455,7 @@ nasftp.Cli.prototype.parseInt_ = function(
   if (offset !== undefined) {
     const sfx = argValue[argValue.length - offset];
     if (!knownSuffix.includes(sfx)) {
-      this.showError_(nassh.msg('NASFTP_ERROR_INVALID_NUMBER', [
+      this.showError_(localize('NASFTP_ERROR_INVALID_NUMBER', [
         cmd, argName, argValue,
       ]));
       return null;
@@ -839,7 +1484,7 @@ nasftp.Cli.prototype.parseInt_ = function(
  * @param {string} optstring List of valid short options.
  * @return {?Object} Object holding the parsed values.
  */
-nasftp.Cli.prototype.parseOpts_ = function(args, optstring) {
+Cli.prototype.parseOpts_ = function(args, optstring) {
   const opts = {};
 
   while (args.length) {
@@ -853,7 +1498,7 @@ nasftp.Cli.prototype.parseOpts_ = function(args, optstring) {
       for (let f = 0; f < flags.length; ++f) {
         const opt = flags[f];
         if (optstring.indexOf(opt) == -1) {
-          this.showError_(nassh.msg(
+          this.showError_(localize(
               'NASFTP_ERROR_UNKNOWN_OPTION', [args.cmd, opt]));
           return null;
         } else {
@@ -875,7 +1520,7 @@ nasftp.Cli.prototype.parseOpts_ = function(args, optstring) {
  * @param {string} path The path (relative or absolute) to convert.
  * @return {string} The absolute path.
  */
-nasftp.Cli.prototype.basename = function(path) {
+Cli.prototype.basename = function(path) {
   const ary = path.replace(/\/+$/, '').split('/');
   return ary[ary.length - 1];
 };
@@ -886,7 +1531,7 @@ nasftp.Cli.prototype.basename = function(path) {
  * @param {string} path The path (relative or absolute) to convert.
  * @return {string} The absolute path.
  */
-nasftp.Cli.prototype.makePath_ = function(path) {
+Cli.prototype.makePath_ = function(path) {
   return path.startsWith('/') ? path : this.cwd + path;
 };
 
@@ -896,7 +1541,7 @@ nasftp.Cli.prototype.makePath_ = function(path) {
  * @param {!Object} commands A map of registered commands and their callbacks.
  * @return {!Object} The command map with translated strings.
  */
-nasftp.Cli.prototype.translateCommands = function(commands) {
+Cli.prototype.translateCommands = function(commands) {
   const rv = {};
 
   let msgId;
@@ -910,14 +1555,14 @@ nasftp.Cli.prototype.translateCommands = function(commands) {
 
     // If a different translation is available, register it too.
     msgId = `NASFTP_CMD_${upper}`;
-    msg = nassh.msg(msgId);
+    msg = localize(msgId);
     if (msg != msgId) {
       rv[msg] = obj;
     }
 
     // Add the help translation text if available.
     msgId += '_HELP';
-    msg = nassh.msg(msgId);
+    msg = localize(msgId);
     if (msg != msgId) {
       obj.help = msg;
     } else {
@@ -934,7 +1579,7 @@ nasftp.Cli.prototype.translateCommands = function(commands) {
 /**
  * All the commands available to the user.
  */
-nasftp.Cli.commands = {};
+Cli.commands = {};
 
 /**
  * Helper to register a command.
@@ -945,15 +1590,19 @@ nasftp.Cli.commands = {};
  *     accepts.
  * @param {string} optstring Supported short options.
  * @param {string} usage Example command arguments.
- * @param {function(!Array<string>, !Object)} callback The function to run the
- *     command.
+ * @param {function(!Array<string>, !Object): !Promise<void>} callback The
+ *     function to run the command.
+ * @param {function(!Array<string>):
+ *         !Promise<?Cli.Completion>=} completer Helper for completing
+ *     arguments.
  */
-nasftp.Cli.addCommand_ = function(
-    commands, minArgs, maxArgs, optstring, usage, callback) {
+Cli.addCommand_ = function(
+    commands, minArgs, maxArgs, optstring, usage, callback,
+    completer = undefined) {
   commands.forEach((command) => {
 
     /**
-     * @this {nasftp.Cli}
+     * @this {Cli}
      * @param {!Array<string>} args
      * @return {!Promise<void>}
      */
@@ -967,20 +1616,21 @@ nasftp.Cli.addCommand_ = function(
 
       // Now check the set of arguments.
       if (args.length < minArgs) {
-        this.showError_(nassh.msg('NASFTP_ERROR_NOT_ENOUGH_ARGS', [args.cmd]));
+        this.showError_(localize('NASFTP_ERROR_NOT_ENOUGH_ARGS', [args.cmd]));
         return Promise.resolve();
       }
 
       if (maxArgs !== null && args.length > maxArgs) {
-        this.showError_(nassh.msg('NASFTP_ERROR_TOO_MANY_ARGS', [args.cmd]));
+        this.showError_(localize('NASFTP_ERROR_TOO_MANY_ARGS', [args.cmd]));
         return Promise.resolve();
       }
 
       return callback.call(this, args, opts);
     };
 
-    nasftp.Cli.commands[command] = wrapper;
+    Cli.commands[command] = wrapper;
     wrapper.command = command;
+    wrapper.complete = completer;
     wrapper.optstring = optstring;
     wrapper.usage = optstring ? `[-${optstring}] ${usage}` : usage;
     // We'll fill this in later during the translation step.
@@ -991,11 +1641,11 @@ nasftp.Cli.addCommand_ = function(
 /**
  * User command to dump a file.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} args The command arguments.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandCat_ = function(args) {
+Cli.commandCat_ = function(args) {
   const path = args.shift();
   const offset = this.parseInt_(args.cmd, 'offset', args.shift());
   let length = this.parseInt_(args.cmd, 'length', args.shift(), -1);
@@ -1050,17 +1700,31 @@ nasftp.Cli.commandCat_ = function(args) {
       }
     });
 };
-nasftp.Cli.addCommand_(['cat'], 1, 3, '', '<path> [offset] [length]',
-                       nasftp.Cli.commandCat_);
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<?Cli.Completion>} Possible completions.
+ */
+Cli.completeCat_ = async function(args) {
+  // Only complete the first argument.
+  if (args.length <= 2) {
+    return this.completeResolvedRemotePath_(args);
+  }
+  return null;
+};
+Cli.addCommand_(['cat'], 1, 3, '', '<path> [offset] [length]',
+                Cli.commandCat_, Cli.completeCat_);
 
 /**
  * User command to change the directory.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} args The command arguments.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandCd_ = function(args) {
+Cli.commandCd_ = function(args) {
   // Make sure the path ends in a slash to make logic simpler.
   const normalize = (path) => path.replace(/\/*$/, '') + '/';
 
@@ -1092,21 +1756,39 @@ nasftp.Cli.commandCd_ = function(args) {
       }
     });
 };
-nasftp.Cli.addCommand_(['chdir', 'cd'], 0, 1, '', '[path]',
-                       nasftp.Cli.commandCd_);
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<?Cli.Completion>} Possible completions.
+ */
+Cli.completeCd_ = async function(args) {
+  // Only complete the first path.
+  if (args.length === 2) {
+    return this.completeResolvedRemotePath_(args, true);
+  }
+  return null;
+};
+Cli.addCommand_(['chdir', 'cd'], 0, 1, '', '[path]',
+                Cli.commandCd_, Cli.completeCd_);
 
 /**
  * User command to change path permissions.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} args The command arguments.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandChmod_ = function(args) {
-  const mode = parseInt(args.shift(), 8);
+Cli.commandChmod_ = function(args) {
+  const mode = this.parseInt_(args.cmd, 'mode', args.shift(), 0, 8);
+
+  if (mode === null) {
+    return Promise.resolve();
+  }
 
   const attrs = {
-    'flags': nassh.sftp.packets.FileXferAttrs.PERMISSIONS,
+    'flags': FileXferAttrs.PERMISSIONS,
     'permissions': mode,
   };
 
@@ -1115,17 +1797,31 @@ nasftp.Cli.commandChmod_ = function(args) {
     return this.client.setFileStatus(this.makePath_(path), attrs);
   }), Promise.resolve());
 };
-nasftp.Cli.addCommand_(['chmod'], 2, null, '', '<mode> <paths...>',
-                       nasftp.Cli.commandChmod_);
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<?Cli.Completion>} Possible completions.
+ */
+Cli.completeChmod_ = async function(args) {
+  // Only complete the paths.
+  if (args.length > 2) {
+    return this.completeResolvedRemotePath_(args);
+  }
+  return null;
+};
+Cli.addCommand_(['chmod'], 2, null, '', '<mode> <paths...>',
+                Cli.commandChmod_, Cli.completeChmod_);
 
 /**
  * User command to change user/group ownership.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} args The command arguments.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandChown_ = function(args) {
+Cli.commandChown_ = function(args) {
   const account = this.parseInt_(args.cmd, 'account', args.shift());
 
   if (account === null) {
@@ -1136,45 +1832,56 @@ nasftp.Cli.commandChown_ = function(args) {
   return args.reduce((chain, path) => chain.then(() => {
     return this.client.fileStatus(this.makePath_(path))
       .then((attrs) => {
-        const newAttrs = {
-          'flags': nassh.sftp.packets.FileXferAttrs.UIDGID,
-          'uid': attrs.uid,
-          'gid': attrs.gid,
+        // Need the lib.notNull again as closure compiler is unable to handle
+        // the check above for some reason.
+        const /** @type {!FileAttrs} */ newAttrs = {
+          'flags': FileXferAttrs.UIDGID,
+          'uid': args.cmd === 'chown' ? lib.notNull(account) : attrs.uid,
+          'gid': args.cmd !== 'chown' ? lib.notNull(account) : attrs.gid,
         };
-        if (args.cmd == 'chown') {
-          newAttrs.uid = account;
-        } else {
-          newAttrs.gid = account;
-        }
         return this.client.setFileStatus(this.makePath_(path), newAttrs);
       });
   }), Promise.resolve());
 };
-nasftp.Cli.addCommand_(['chgrp', 'chown'], 2, null, '', '<account> <paths...>',
-                       nasftp.Cli.commandChown_);
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<?Cli.Completion>} Possible completions.
+ */
+Cli.completeChown_ = async function(args) {
+  // Only complete the paths.
+  if (args.length > 2) {
+    return this.completeResolvedRemotePath_(args);
+  }
+  return null;
+};
+Cli.addCommand_(['chgrp', 'chown'], 2, null, '', '<account> <paths...>',
+                Cli.commandChown_, Cli.completeChown_);
 
 /**
  * User command to clear the screen.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} _args The command arguments.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandClear_ = function(_args) {
+Cli.commandClear_ = function(_args) {
   this.terminal.clearHome();
   return Promise.resolve();
 };
-nasftp.Cli.addCommand_(['clear'], 0, 0, '', '',
-                       nasftp.Cli.commandClear_);
+Cli.addCommand_(['clear'], 0, 0, '', '',
+                Cli.commandClear_);
 
 /**
  * User command to copy a file to the clipboard.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} args The command arguments.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandClip_ = function(args) {
+Cli.commandClip_ = function(args) {
   const path = args.shift();
   const offset = this.parseInt_(args.cmd, 'offset', args.shift());
   const length = this.parseInt_(args.cmd, 'length', args.shift(),
@@ -1184,7 +1891,7 @@ nasftp.Cli.commandClip_ = function(args) {
     return Promise.resolve();
   }
 
-  const spinner = new nasftp.ProgressBar(this.terminal);
+  const spinner = new ProgressBar(this.terminal);
   spinner.update();
 
   const chunks = [];
@@ -1200,51 +1907,55 @@ nasftp.Cli.commandClip_ = function(args) {
   return this.client.readFile(this.makePath_(path), handleChunk, offset, length)
     .then(() => (new Blob(chunks)).text())
     .then((string) => {
-      this.io.println(nassh.msg('NASFTP_CMD_CLIP_SUMMARY', [string.length]));
+      this.io.println(localize('NASFTP_CMD_CLIP_SUMMARY', [string.length]));
       this.terminal.copyStringToClipboard(string);
     });
 };
-nasftp.Cli.addCommand_(['clip', 'clipboard'], 1, 3, '',
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<?Cli.Completion>} Possible completions.
+ */
+Cli.completeClip_ = async function(args) {
+  // Only complete the first argument.
+  if (args.length <= 2) {
+    return this.completeResolvedRemotePath_(args);
+  }
+  return null;
+};
+Cli.addCommand_(['clip', 'clipboard'], 1, 3, '',
                        '<path> [offset] [length]',
-                       nasftp.Cli.commandClip_);
+                Cli.commandClip_, Cli.completeClip_);
 
 /**
  * User command to toggle color support.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} _args The command arguments.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandColor_ = function(_args) {
-  if (this.colorMap_['prompt']) {
-    Object.keys(this.colorMap_).forEach((key) => {
-      this.colorMap_[key] = '';
-    });
-  } else {
-    this.colorMap_ = Object.assign({}, nasftp.Cli.colorMap_);
-  }
-
-  // Always keep 'reset' working for the prompt.
-  this.colorMap_['reset'] = nasftp.Cli.colorMap_['reset'];
-
-  return Promise.resolve();
+Cli.commandColor_ = async function(_args) {
+  this.toggleColors_();
+  this.prefs_.set('color', !!this.colorMap_['prompt']);
 };
-nasftp.Cli.addCommand_(['color'], 0, 0, '', '',
-                       nasftp.Cli.commandColor_);
+Cli.addCommand_(['color'], 0, 0, '', '',
+                Cli.commandColor_);
 
 /**
  * User command to copy files.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} args The command arguments.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandCopy_ = function(args) {
+Cli.commandCopy_ = function(args) {
   const src = this.makePath_(args.shift());
   const dst = this.makePath_(args.shift());
 
   if (this.client.protocolServerExtensions['copy-data'] === undefined) {
-    this.showError_(nassh.msg(
+    this.showError_(localize(
         'NASFTP_ERROR_MISSING_PROTOCOL_EXTENSION', [args.cmd, 'copy-data']));
     return Promise.resolve();
   }
@@ -1254,20 +1965,18 @@ nasftp.Cli.commandCopy_ = function(args) {
     .then((attrs) => {
       // Only copy regular files.
       if (attrs.isRegularFile !== true) {
-        this.showError_(nassh.msg(
+        this.showError_(localize(
             'NASFTP_ERROR_NON_REG_FILE', [args.cmd, src]));
         return;
       }
 
       // Open the source file for reading.
       let readHandle;
-      return this.client.openFile(src, nassh.sftp.packets.OpenFlags.READ)
+      return this.client.openFile(src, OpenFlags.READ)
         .then((handle) => {
           readHandle = handle;
 
-          const flags = nassh.sftp.packets.OpenFlags.WRITE |
-              nassh.sftp.packets.OpenFlags.CREAT |
-              nassh.sftp.packets.OpenFlags.TRUNC;
+          const flags = OpenFlags.WRITE | OpenFlags.CREAT | OpenFlags.TRUNC;
 
           // Open the destination file for writing.
           let writeHandle;
@@ -1291,18 +2000,32 @@ nasftp.Cli.commandCopy_ = function(args) {
         });
     });
 };
-nasftp.Cli.addCommand_(['copy', 'cp'], 2, 2, '', '<src> <dst>',
-                       nasftp.Cli.commandCopy_);
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<?Cli.Completion>} Possible completions.
+ */
+Cli.completeCopy_ = async function(args) {
+  // Only complete the paths.
+  if (args.length <= 3) {
+    return this.completeResolvedRemotePath_(args);
+  }
+  return null;
+};
+Cli.addCommand_(['copy', 'cp'], 2, 2, '', '<src> <dst>',
+                Cli.commandCopy_, Cli.completeCopy_);
 
 /**
  * User command to get filesystem information.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} args The command arguments.
  * @param {!Object} opts The set of seen options.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandDiskFree_ = function(args, opts) {
+Cli.commandDiskFree_ = function(args, opts) {
   // Translate short options into something more readable.
   opts.human = opts.h;
   opts.inode = opts.i;
@@ -1331,7 +2054,7 @@ nasftp.Cli.commandDiskFree_ = function(args, opts) {
           percent = used / total;
         } else if (opts.human) {
           // Display human byte sizes.
-          const fmt = nasftp.Cli.format_;
+          const fmt = Cli.format_;
           total = fmt(st.frsize * st.blocks);
           used = fmt(st.frsize * (st.blocks - st.bfree));
           uavail = fmt(st.frsize * st.bavail);
@@ -1345,7 +2068,7 @@ nasftp.Cli.commandDiskFree_ = function(args, opts) {
           ravail = Math.floor(st.frsize * st.bfree / 1024);
           percent = (st.blocks - st.bfree) / st.blocks;
         }
-        this.io.println(nassh.msg('NASFTP_CMD_DF_SUMMARY', [
+        this.io.println(localize('NASFTP_CMD_DF_SUMMARY', [
           this.escapeString_(fullpath),
           `${st.fsid_hi.toString(16)}${st.fsid_lo.toString(16)}`,
           total,
@@ -1357,37 +2080,41 @@ nasftp.Cli.commandDiskFree_ = function(args, opts) {
       });
   }), Promise.resolve());
 };
-nasftp.Cli.addCommand_(['df'], 0, null, 'hi', '[paths...]',
-                       nasftp.Cli.commandDiskFree_);
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<!Cli.Completion>} Possible completions.
+ */
+Cli.completeDiskFree_ = async function(args) {
+  return this.completeResolvedRemotePath_(args);
+};
+Cli.addCommand_(['df'], 0, null, 'hi', '[paths...]',
+                Cli.commandDiskFree_, Cli.completeDiskFree_);
 
 /**
- * User command to download files.
+ * User command to download a single file.
  *
- * Note: Large files will run into Chrome's data-uri limit which is 1MB - 2MB.
- *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} args The command arguments.
+ * @param {!Object} opts The set of seen options.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandGet_ = function(args) {
-  const doc = this.terminal.getDocument();
-  const a = doc.createElement('a');
+Cli.commandGet_ = async function(args, opts) {
+  opts.resume = opts.a || args.cmd === 'reget';
 
   const src = args.shift();
   const dst = args.length == 0 ? this.basename(src) : args.shift();
-  a.download = dst;
 
-  this.io.println(nassh.msg('NASFTP_CMD_GET_DOWNLOAD_FILE', [
+  this.io.println(localize('NASFTP_CMD_GET_DOWNLOAD_FILE', [
     this.escapeString_(src),
     this.escapeString_(dst),
   ]));
 
-  // Need to add to the DOM to process events properly.
-  doc.body.appendChild(a);
-
+  let writer;
   let spinner;
   let offset = 0;
-  const chunks = [];
   const handleChunk = (chunk) => {
     if (this.userInterrupted_) {
       return false;
@@ -1395,38 +2122,64 @@ nasftp.Cli.commandGet_ = function(args) {
 
     offset += chunk.length;
     spinner.update(offset);
-    chunks.push(chunk);
+    return writer.write(chunk);
   };
 
   return this.client.fileStatus(this.makePath_(src))
-    .then((attrs) => {
-      spinner = new nasftp.ProgressBar(this.terminal, attrs.size);
-      return this.client.readFile(this.makePath_(src), handleChunk);
-    })
-    .then(() => {
-      spinner.finish(true);
-
-      // Create a base64 encoded URI.
-      const blob = new Blob(chunks);
-      a.href = URL.createObjectURL(blob);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(a.href);
+    .then(async (attrs) => {
+      spinner = new ProgressBar(this.terminal, attrs.size);
+      writer = getFileWriter(dst, attrs, {
+        document: this.terminal.getDocument(),
+        window: globalThis,
+        cli: this,
+        prefs: this.localPrefs_,
+      });
+      return writer.init(opts.resume).then((offset) => {
+        return this.client.readFile(this.makePath_(src), handleChunk, offset);
+      }).then(() => spinner.finish(true))
+        .catch((e) => {
+          spinner.finish(false);
+          if (e instanceof DOMException && e.code === DOMException.ABORT_ERR) {
+            // User canceled things.  This is not an error.
+            if (writer instanceof FileSystemApiFileWriter) {
+              this.io.println(localize('NASFTP_TIP_FILE_WRTIER_API_PREF', [
+                `${localize('NASFTP_CMD_PREFERENCES')} downloadMode a`,
+              ]));
+            }
+          } else {
+            throw e;
+          }
+        })
+        .finally(() => writer.close());
     });
 };
-nasftp.Cli.addCommand_(['get'], 1, 2, '', '<remote name> [local name]',
-                       nasftp.Cli.commandGet_);
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<?Cli.Completion>} Possible completions.
+ */
+Cli.completeGet_ = async function(args) {
+  // Only complete the first argument.
+  if (args.length <= 2 || (args.length === 3 && args[1] === '-a')) {
+    return this.completeResolvedRemotePath_(args);
+  }
+  return null;
+};
+Cli.addCommand_(['get', 'reget'], 1, 2, 'a', '<remote name> [local name]',
+                Cli.commandGet_, Cli.completeGet_);
 
 /**
  * User command to show help for registered commands.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} args The command arguments.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandHelp_ = function(args) {
+Cli.commandHelp_ = function(args) {
   const lhs = (command) => {
-    return nassh.msg('NASFTP_CMD_HELP_LHS', [command.command, command.usage]);
+    return localize('NASFTP_CMD_HELP_LHS', [command.command, command.usage]);
   };
   let pad = 0;
 
@@ -1438,7 +2191,7 @@ nasftp.Cli.commandHelp_ = function(args) {
   // Calculate the length of commands to align the final output.
   for (const command of args) {
     if (!this.commands_.hasOwnProperty(command)) {
-      this.showError_(nassh.msg('NASFTP_ERROR_UNKNOWN_CMD', [command]));
+      this.showError_(localize('NASFTP_ERROR_UNKNOWN_CMD', [command]));
       return Promise.resolve();
     }
 
@@ -1454,25 +2207,89 @@ nasftp.Cli.commandHelp_ = function(args) {
     }
 
     const obj = this.commands_[command];
-    this.io.println(nassh.msg('NASFTP_CMD_HELP_LINE', [
+    this.io.println(localize('NASFTP_CMD_HELP_LINE', [
       lhs(obj).padEnd(pad), obj.help,
     ]));
   }
 
   return Promise.resolve();
 };
-nasftp.Cli.addCommand_(['help', '?'], 0, null, '', '[commands]',
-                       nasftp.Cli.commandHelp_);
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<!Cli.Completion>} Possible completions.
+ */
+Cli.completeHelp_ = async function(args) {
+  const input = args[args.length - 1];
+  return this.completeCommand_(input);
+};
+Cli.addCommand_(['help', '?'], 0, null, '', '[commands]',
+                Cli.commandHelp_, Cli.completeHelp_);
 
 /**
- * User command to list information about files/directories.
+ * User command to manage command line history.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} args The command arguments.
  * @param {!Object} opts The set of seen options.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandList_ = function(args, opts) {
+Cli.commandHistory_ = async function(args, opts) {
+  if (opts.c) {
+    this.history_.length = 0;
+    await this.localPrefs_.reset('history');
+    return;
+  }
+
+  const len = this.history_.length;
+  for (let i = 0; i < len; ++i) {
+    this.io.println(`${i + 1}  ${this.history_[len - i - 1]}`);
+  }
+};
+Cli.addCommand_(['history'], 0, 0, 'c', '',
+                Cli.commandHistory_);
+
+/**
+ * User command to change the local working directory.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<void>}
+ */
+Cli.commandLcd_ = async function(args) {
+  if (globalThis.showDirectoryPicker === undefined) {
+    this.showError_(localize('NASFTP_ERROR_MISSING_FILE_SYSTEM_ACCESS_API'));
+    return;
+  }
+
+  try {
+    this.lcwd = await globalThis.showDirectoryPicker({
+      id: 'lcd',
+      mode: 'readwrite',
+      startIn: 'downloads',
+    });
+  } catch (e) {
+    if (e instanceof DOMException && e.code === DOMException.ABORT_ERR) {
+      // User canceled picker action.  This is not an error, so ignore it.
+    } else {
+      this.showError_(localize('NASFTP_ERROR_PERMISSION_DENIED', [args.cmd]));
+    }
+  }
+};
+Cli.addCommand_(['lchdir', 'lcd'], 0, 0, '', '',
+                Cli.commandLcd_);
+
+/**
+ * User command to list information about files/directories.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @param {!Object} opts The set of seen options.
+ * @return {!Promise<void>}
+ */
+Cli.commandList_ = function(args, opts) {
   // Translate short options into something more readable.
   opts.all = opts.a;
   opts.long = opts.l;
@@ -1488,7 +2305,7 @@ nasftp.Cli.commandList_ = function(args, opts) {
     args.unshift('');
   }
 
-  const spinner = new nasftp.ProgressBar(this.terminal);
+  const spinner = new ProgressBar(this.terminal);
   spinner.update();
 
   // List this directory.
@@ -1517,16 +2334,14 @@ nasftp.Cli.commandList_ = function(args, opts) {
         .finally(() => this.client.closeFile(handle));
       })
       .catch((response) => {
-        if (response instanceof nassh.sftp.StatusError) {
+        if (response instanceof StatusError) {
           // Maybe they tried to list a file.  Synthesize a result.
-          if (response.code == nassh.sftp.packets.StatusCodes.NO_SUCH_FILE) {
+          if (response.code == StatusCodes.NO_SUCH_FILE) {
             return this.client.linkStatus(path)
               .then((attrs) => {
                 const basename = this.basename(path);
-                const mode =
-                    nassh.sftp.packets.bitsToUnixModeLine(attrs.permissions);
-                const date =
-                    nassh.sftp.packets.epochToLocal(attrs.lastModified);
+                const mode = bitsToUnixModeLine(attrs.permissions);
+                const date = epochToLocal(attrs.lastModified);
                 const longFilename =
                     `${mode}  ${attrs.uid} ${attrs.gid}  ${attrs.size}  ` +
                     `${date.toDateString()}  ${basename}`;
@@ -1583,23 +2398,12 @@ nasftp.Cli.commandList_ = function(args, opts) {
           entries.forEach((entry) => {
             let filename = entry.filename;
             if (opts.all || !filename.startsWith('.')) {
-              let color;
-              if (entry.isDirectory) {
-                filename += '/';
-                color = this.colorMap_['dir'];
-              } else if (entry.isLink) {
-                color = this.colorMap_['sym'];
-              } else if (entry.isCharacterDevice) {
-                color = this.colorMap_['char'];
-              } else if (entry.isBlockDevice) {
-                color = this.colorMap_['block'];
-              } else if (entry.isFifo) {
-                color = this.colorMap_['fifo'];
-              } else if (entry.isSocket) {
-                color = this.colorMap_['socket'];
-              }
+              const color = this.getColorForAttrs_(entry);
               if (color) {
                 this.io.print(color);
+              }
+              if (entry.isDirectory) {
+                filename += '/';
               }
               this.rawprint_(filename);
               if (color) {
@@ -1661,18 +2465,51 @@ nasftp.Cli.commandList_ = function(args, opts) {
     return listDir(this.makePath_(path), opts.recursive || args.length > 1);
   }), Promise.resolve());
 };
-nasftp.Cli.addCommand_(['list', 'ls', 'dir'], 0, null, '1aflrRSt', '[dirs...]',
-                       nasftp.Cli.commandList_);
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<!Cli.Completion>} Possible completions.
+ */
+Cli.completeList_ = async function(args) {
+  return this.completeResolvedRemotePath_(args);
+};
+Cli.addCommand_(['list', 'ls', 'dir'], 0, null, '1aflrRSt', '[dirs...]',
+                Cli.commandList_, Cli.completeList_);
+
+/**
+ * User command to list information about local files/directories.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<void>}
+ */
+Cli.commandLocalList_ = async function(args) {
+  if (this.lcwd === null) {
+    return;
+  }
+
+  // TODO(vapier): Unify with `ls` command for sorting/coloring/etc...
+  const paths = [];
+  for await (const key of this.lcwd.keys()) {
+    paths.push(key);
+  }
+  paths.sort();
+  paths.map((path) => this.io.println(path));
+};
+Cli.addCommand_(['llist', 'lls', 'ldir'], 0, 0, '', '',
+                Cli.commandLocalList_);
 
 /**
  * User command to create hardlinks & symlinks.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} args The command arguments.
  * @param {!Object} opts The set of seen options.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandLink_ = function(args, opts) {
+Cli.commandLink_ = function(args, opts) {
   // Translate short options into something more readable.
   opts.symlink = opts.s;
 
@@ -1681,71 +2518,300 @@ nasftp.Cli.commandLink_ = function(args, opts) {
   const func = opts.symlink ? 'symLink' : 'hardLink';
   return this.client[func](this.makePath_(target), this.makePath_(path));
 };
-nasftp.Cli.addCommand_(['ln'], 2, 2, 's', '<target> <path>',
-                       nasftp.Cli.commandLink_);
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<?Cli.Completion>} Possible completions.
+ */
+Cli.completeLink_ = async function(args) {
+  // Only complete the paths.
+  if (args.length <= 3) {
+    return this.completeResolvedRemotePath_(args);
+  }
+  return null;
+};
+Cli.addCommand_(['ln'], 2, 2, 's', '<target> <path>',
+                Cli.commandLink_, Cli.completeLink_);
+
+/**
+ * User command to show the active local working directory.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<void>}
+ */
+Cli.commandLpwd_ = async function(args) {
+  this.io.println(localize('NASFTP_CMD_LPWD_OUTPUT', [
+    this.escapeString_(this.lcwd?.name ?? ''),
+  ]));
+};
+Cli.addCommand_(['lpwd'], 0, 0, '', '',
+                Cli.commandLpwd_);
+
+/**
+ * User command to download multiple files.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @param {!Object} opts The set of seen options.
+ * @return {!Promise<void>}
+ */
+Cli.commandMget_ = async function(args, opts) {
+  opts.resume = opts.a || args.cmd === 'mreget';
+
+  // Construct base command for chaining.
+  const basecmd = [args.cmd.slice(1)];
+  if (opts.resume) {
+    basecmd.push('-a');
+  }
+
+  // Create a chain of promises by processing each path in serial.
+  return args.reduce((chain, path) => chain.then(() => {
+    // Pretend the user typed in 'get' for each file.
+    return this.dispatchCommand_([...basecmd, path]);
+  }), Promise.resolve());
+};
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<?Cli.Completion>} Possible completions.
+ */
+Cli.completeMget_ = async function(args) {
+  return this.completeResolvedRemotePath_(args);
+};
+Cli.addCommand_(['mget', 'mreget'], 1, null, 'a', '<remote paths...>',
+                Cli.commandMget_, Cli.completeMget_);
 
 /**
  * User command to create directories.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} args The command arguments.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandMkdir_ = function(args) {
+Cli.commandMkdir_ = function(args) {
   // Create a chain of promises by processing each path in serial.
   return args.reduce((chain, path) => chain.then(() => {
     return this.client.makeDirectory(this.makePath_(path));
   }), Promise.resolve());
 };
-nasftp.Cli.addCommand_(['mkdir'], 1, null, '', '<paths...>',
-                       nasftp.Cli.commandMkdir_);
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<!Cli.Completion>} Possible completions.
+ */
+Cli.completeMkdir_ = async function(args) {
+  // Can't mkdir files, so only allow completing (through) dirs.
+  return this.completeResolvedRemotePath_(args, true);
+};
+Cli.addCommand_(['mkdir'], 1, null, '', '<paths...>',
+                Cli.commandMkdir_, Cli.completeMkdir_);
 
 /**
  * User command to rename paths.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} args The command arguments.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandMove_ = function(args) {
+Cli.commandMove_ = function(args) {
   const src = args.shift();
   const dst = args.shift();
-  return this.client.renameFile(this.makePath_(src), this.makePath_(dst));
+  return this.client.renameFile(this.makePath_(src), this.makePath_(dst))
+    .then(() => {});
 };
-nasftp.Cli.addCommand_(['move', 'mv', 'ren', 'rename'], 2, 2, '', '<src> <dst>',
-                       nasftp.Cli.commandMove_);
-
 /**
- * User command to control the prompt.
+ * Complete the command.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} args The command arguments.
- * @return {!Promise<void>}
+ * @return {!Promise<?Cli.Completion>} Possible completions.
  */
-nasftp.Cli.commandPrompt_ = function(args) {
-  if (args.length) {
-    this.prompt_ = args.shift();
-  } else {
-    if (this.prompt_ === undefined) {
-      this.prompt_ = '';
-    } else {
-      this.prompt_ = undefined;
-    }
+Cli.completeMove_ = async function(args) {
+  // Only complete the paths.
+  if (args.length <= 3) {
+    return this.completeResolvedRemotePath_(args);
   }
-  return Promise.resolve();
+  return null;
 };
-nasftp.Cli.addCommand_(['prompt'], 0, 1, '', '[prompt]',
-                       nasftp.Cli.commandPrompt_);
+Cli.addCommand_(['move', 'mv', 'ren', 'rename'], 2, 2, '', '<src> <dst>',
+                Cli.commandMove_, Cli.completeMove_);
 
 /**
- * User command to upload files.
+ * User command to upload multiple files.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} args The command arguments.
  * @param {!Object} opts The set of seen options.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandPut_ = function(args, opts) {
+Cli.commandMput_ = async function(args, opts) {
+  opts.resume = opts.a || args.cmd === 'mreput';
+  opts.fsync = opts.f;
+
+  // Construct base command for chaining.
+  const basecmd = [args.cmd.slice(1)];
+  if (opts.resume) {
+    basecmd.push('-a');
+  }
+  if (opts.fsync) {
+    basecmd.push('-f');
+  }
+
+  // Pretend the user typed in 'put' without any arguments.
+  // This command is basically a forced alias to 'put' for people who don't
+  // immediately realize that 'put' already supports multiple files, and for
+  // people used to OpenSSH sftp that has a dedicated mput command.
+  return this.dispatchCommand_(basecmd);
+};
+Cli.addCommand_(['mput', 'mreput'], 0, 0, 'af', '',
+                Cli.commandMput_);
+
+/**
+ * The set of known preferences the user may interact with.
+ */
+const knownUserPreferences = new Set([
+  'downloadMode',
+]);
+
+/**
+ * User command to control various preferences.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @param {!Object} opts The set of seen options.
+ * @return {!Promise<void>}
+ */
+Cli.commandPreferences_ = async function(args, opts) {
+  opts.unset = opts.u;
+
+  if (args.length === 0) {
+    if (opts.unset) {
+      // Reset all preferences.
+      knownUserPreferences.forEach((key) => {
+        this.localPrefs_.reset(key);
+      });
+    } else {
+      // Show current preferences.
+      Array.from(knownUserPreferences).sort().forEach((key) => {
+        const value = this.localPrefs_.get(key);
+        this.io.println(localize('NASFTP_CMD_PREFERENCES_LINE', [key, value]));
+      });
+    }
+    return;
+  }
+
+  const key = args.shift();
+  if (!knownUserPreferences.has(key)) {
+    this.showError_(localize('NASFTP_ERROR_UNKNOWN_ARGUMENT', [args.cmd, key]));
+    return;
+  }
+
+  if (opts.unset) {
+    // Unset the preference.
+    if (args.length !== 0) {
+      this.showError_(localize('NASFTP_ERROR_TOO_MANY_ARGS', [args.cmd]));
+      return;
+    }
+
+    this.localPrefs_.reset(key);
+  } else {
+    // Set the preference.
+    if (args.length === 0) {
+      this.showError_(localize('NASFTP_ERROR_NOT_ENOUGH_ARGS', [args.cmd]));
+      return;
+    } else if (args.length !== 1) {
+      this.showError_(localize('NASFTP_ERROR_TOO_MANY_ARGS', [args.cmd]));
+      return;
+    }
+
+    let value = args.shift();
+    if (value === 'null') {
+      value = null;
+    }
+    this.localPrefs_.set(key, value);
+  }
+};
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<?Cli.Completion>} Possible completions.
+ */
+Cli.completePreferences_ = async function(args) {
+  const key = args[1];
+  const value = args[2];
+
+  if (args.length === 2) {
+    // Complete the preference name.
+    const matches = [];
+    knownUserPreferences.forEach((pref) => {
+      if (pref.startsWith(key)) {
+        matches.push(pref);
+      }
+    });
+    return /** @type {!Cli.Completion} */ ({arg: key, matches});
+  } else if (args.length === 3) {
+    // Complete the preference value.
+    let values = [];
+    switch (key) {
+      case 'downloadMode':
+        values = ['null', 'a', 'fsapi'];
+        break;
+    }
+
+    const matches = [];
+    values.forEach((v) => {
+      if (v.startsWith(value)) {
+        matches.push(v);
+      }
+    });
+    return /** @type {!Cli.Completion} */ ({arg: value, matches});
+  }
+  return null;
+};
+Cli.addCommand_(['preferences', 'cfg', 'config'], 0, 2, 'u', '[key] [value]',
+                Cli.commandPreferences_, Cli.completePreferences_);
+
+/**
+ * User command to control the prompt.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<void>}
+ */
+Cli.commandPrompt_ = async function(args) {
+  if (args.length) {
+    this.prompt_ = args.shift();
+  } else {
+    if (this.prompt_ === null) {
+      this.prompt_ = '';
+    } else {
+      this.prompt_ = null;
+    }
+  }
+
+  await this.prefs_.set('prompt', this.prompt_);
+};
+Cli.addCommand_(['prompt'], 0, 1, '', '[prompt]',
+                Cli.commandPrompt_);
+
+/**
+ * User command to upload files.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @param {!Object} opts The set of seen options.
+ * @return {!Promise<void>}
+ */
+Cli.commandPut_ = function(args, opts) {
   // Translate short options into something more readable.
   opts.resume = opts.a || args.cmd === 'reput';
   opts.fsync = opts.f;
@@ -1789,13 +2855,13 @@ nasftp.Cli.commandPut_ = function(args, opts) {
         // If the user specified a name, use it.
         const name = dst === undefined ? file.name : dst;
 
-        this.io.println(nassh.msg('NASFTP_CMD_PUT_UPLOAD_FILE', [
+        this.io.println(localize('NASFTP_CMD_PUT_UPLOAD_FILE', [
           this.escapeString_(file.name),
           this.escapeString_(name),
-          nasftp.Cli.format_(file.size),
+          Cli.format_(file.size),
         ]));
 
-        const spinner = new nasftp.ProgressBar(this.terminal, file.size);
+        const spinner = new ProgressBar(this.terminal, file.size);
 
         // Next promise waits for the file to be processed (read+uploaded).
         return new Promise(async (resolveOneFile) => {
@@ -1803,16 +2869,16 @@ nasftp.Cli.commandPut_ = function(args, opts) {
           let offset = 0;
 
           // Figure out whether to resume or clobber the file.
-          let flags = nassh.sftp.packets.OpenFlags.WRITE;
+          let flags = OpenFlags.WRITE;
           let resume = opts.resume;
           if (resume) {
             try {
               const attrs = await this.client.fileStatus(path);
               offset = attrs.size;
-              flags |= nassh.sftp.packets.OpenFlags.APPEND;
+              flags |= OpenFlags.APPEND;
             } catch (e) {
               // File doesn't exist, so disable resuming.
-              if (e instanceof nassh.sftp.StatusError) {
+              if (e instanceof StatusError) {
                 resume = false;
               } else {
                 throw e;
@@ -1820,8 +2886,7 @@ nasftp.Cli.commandPut_ = function(args, opts) {
             }
           }
           if (!resume) {
-            flags |= nassh.sftp.packets.OpenFlags.CREAT |
-                nassh.sftp.packets.OpenFlags.TRUNC;
+            flags |= OpenFlags.CREAT | OpenFlags.TRUNC;
           }
 
           // Start by opening the remote path.
@@ -1879,48 +2944,62 @@ nasftp.Cli.commandPut_ = function(args, opts) {
   })
   .finally(() => doc.body.removeChild(input));
 };
-nasftp.Cli.addCommand_(['put', 'reput'], 0, 1, 'af', '[remote name]',
-                       nasftp.Cli.commandPut_);
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<?Cli.Completion>} Possible completions.
+ */
+Cli.completePut_ = async function(args) {
+  // Only complete the first argument.
+  if (args.length <= 2) {
+    return this.completeResolvedRemotePath_(args);
+  }
+  return null;
+};
+Cli.addCommand_(['put', 'reput'], 0, 1, 'af', '[remote name]',
+                Cli.commandPut_, Cli.completePut_);
 
 /**
  * User command to show the active working directory.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} _args The command arguments.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandPwd_ = function(_args) {
-  this.io.println(nassh.msg('NASFTP_CMD_PWD_OUTPUT', [
+Cli.commandPwd_ = function(_args) {
+  this.io.println(localize('NASFTP_CMD_PWD_OUTPUT', [
     this.escapeString_(this.cwd),
   ]));
   return Promise.resolve();
 };
-nasftp.Cli.addCommand_(['pwd'], 0, 0, '', '',
-                       nasftp.Cli.commandPwd_);
+Cli.addCommand_(['pwd'], 0, 0, '', '',
+                Cli.commandPwd_);
 
 /**
  * User command to quit the session.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} _args The command arguments.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandQuit_ = function(_args) {
+Cli.commandQuit_ = function(_args) {
   this.terminal.keyboard.bindings.clear();
   this.commandInstance_.exit(0, /* noReconnect= */ false);
   return Promise.resolve();
 };
-nasftp.Cli.addCommand_(['exit', 'quit', 'bye'], 0, 0, '', '',
-                       nasftp.Cli.commandQuit_);
+Cli.addCommand_(['exit', 'quit', 'bye'], 0, 0, '', '',
+                Cli.commandQuit_);
 
 /**
  * User command to read a symlink.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} args The command arguments.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandReadlink_ = function(args) {
+Cli.commandReadlink_ = function(args) {
   // Create a chain of promises by processing each path in serial.
   return args.reduce((chain, path) => chain.then(() => {
     return this.client.readLink(this.makePath_(path))
@@ -1930,17 +3009,27 @@ nasftp.Cli.commandReadlink_ = function(args) {
       });
   }), Promise.resolve());
 };
-nasftp.Cli.addCommand_(['readlink'], 1, null, '', '<paths...>',
-                       nasftp.Cli.commandReadlink_);
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<!Cli.Completion>} Possible completions.
+ */
+Cli.completeReadlink_ = async function(args) {
+  return this.completeResolvedRemotePath_(args);
+};
+Cli.addCommand_(['readlink'], 1, null, '', '<paths...>',
+                Cli.commandReadlink_, Cli.completeReadlink_);
 
 /**
  * User command to resolve a path remotely.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} args The command arguments.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandRealpath_ = function(args) {
+Cli.commandRealpath_ = function(args) {
   // Create a chain of promises by processing each path in serial.
   return args.reduce((chain, path) => chain.then(() => {
     return this.client.realPath(this.makePath_(path))
@@ -1950,18 +3039,28 @@ nasftp.Cli.commandRealpath_ = function(args) {
       });
   }), Promise.resolve());
 };
-nasftp.Cli.addCommand_(['realpath'], 1, null, '', '<paths...>',
-                       nasftp.Cli.commandRealpath_);
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<!Cli.Completion>} Possible completions.
+ */
+Cli.completeRealpath_ = async function(args) {
+  return this.completeResolvedRemotePath_(args);
+};
+Cli.addCommand_(['realpath'], 1, null, '', '<paths...>',
+                Cli.commandRealpath_, Cli.completeRealpath_);
 
 /**
  * User command to remove files.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} args The command arguments.
  * @param {!Object} opts The set of seen options.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandRemove_ = function(args, opts) {
+Cli.commandRemove_ = function(args, opts) {
   // Translate short options into something more readable.
   opts.force = opts.f;
   opts.recursive = opts.r || opts.R;
@@ -1976,42 +3075,68 @@ nasftp.Cli.commandRemove_ = function(args, opts) {
     return (opts.recursive ?
         this.client.removeDirectory(path, true) :
         this.client.removeFile(path))
-      .catch((result) => {
-        if (!opts.force) {
-          throw result;
+      .catch((e) => {
+        // If the file is missing or permission denied or something, ignore the
+        // error when using f.  Don't swallow any other errors though (like test
+        // failures).
+        if (e instanceof StatusError) {
+          if (!opts.force) {
+            throw e;
+          }
         }
       });
   }), Promise.resolve());
 };
-nasftp.Cli.addCommand_(['rm', 'del'], 1, null, 'rRfv', '<paths...>',
-                       nasftp.Cli.commandRemove_);
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<!Cli.Completion>} Possible completions.
+ */
+Cli.completeRemove_ = async function(args) {
+  return this.completeResolvedRemotePath_(args);
+};
+Cli.addCommand_(['rm', 'del'], 1, null, 'rRfv', '<paths...>',
+                Cli.commandRemove_, Cli.completeRemove_);
 
 /**
  * User command to remove directories.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} args The command arguments.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandRmdir_ = function(args) {
+Cli.commandRmdir_ = function(args) {
   // Create a chain of promises by processing each path in serial.
   return args.reduce((chain, path) => chain.then(() => {
     return this.client.removeDirectory(this.makePath_(path));
   }), Promise.resolve());
 };
-nasftp.Cli.addCommand_(['rmdir'], 1, null, '', '<paths...>',
-                       nasftp.Cli.commandRmdir_);
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<!Cli.Completion>} Possible completions.
+ */
+Cli.completeRmdir_ = async function(args) {
+  // Can't rmdir files, so only allow dirs.
+  return this.completeResolvedRemotePath_(args, true);
+};
+Cli.addCommand_(['rmdir'], 1, null, '', '<paths...>',
+                Cli.commandRmdir_, Cli.completeRmdir_);
 
 /**
  * User command to show images.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} args The command arguments.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandShow_ = function(args) {
+Cli.commandShow_ = function(args) {
   // Create a chain of promises by processing each path in serial.
-  const spinner = new nasftp.ProgressBar(this.terminal);
+  const spinner = new ProgressBar(this.terminal);
   spinner.update();
   return args.reduce((chain, path) => chain.then(() => {
     const chunks = [];
@@ -2034,39 +3159,49 @@ nasftp.Cli.commandShow_ = function(args) {
       });
   }), Promise.resolve());
 };
-nasftp.Cli.addCommand_(['show'], 1, null, '', '<paths...>',
-                       nasftp.Cli.commandShow_);
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<!Cli.Completion>} Possible completions.
+ */
+Cli.completeShow_ = async function(args) {
+  return this.completeResolvedRemotePath_(args);
+};
+Cli.addCommand_(['show'], 1, null, '', '<paths...>',
+                Cli.commandShow_, Cli.completeShow_);
 
 /**
  * User command to show path status/details.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} args The command arguments.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandStat_ = function(args) {
+Cli.commandStat_ = function(args) {
   const func = args.cmd == 'stat' ? 'fileStatus' : 'linkStatus';
 
   // Create a chain of promises by processing each path in serial.
   return args.reduce((chain, path) => chain.then(() => {
     return this.client[func](this.makePath_(path))
       .then((attrs) => {
-        this.io.println(nassh.msg('NASFTP_CMD_STAT_SUMMARY', [
+        this.io.println(localize('NASFTP_CMD_STAT_SUMMARY', [
           this.escapeString_(path),
           attrs.size,
           attrs.uid,
           attrs.gid,
           `0${lib.f.zpad(attrs.permissions.toString(8), 7)} ` +
-          `(${nassh.sftp.packets.bitsToUnixModeLine(attrs.permissions)})`,
+          `(${bitsToUnixModeLine(attrs.permissions)})`,
           `${attrs.lastAccessed} (` +
-          `${nassh.sftp.packets.epochToLocal(attrs.lastAccessed)})`,
+          `${epochToLocal(attrs.lastAccessed)})`,
           `${attrs.lastModified} (` +
-          `${nassh.sftp.packets.epochToLocal(attrs.lastModified)})`,
+          `${epochToLocal(attrs.lastModified)})`,
         ]));
         if (attrs.extensions) {
-          this.io.println(nassh.msg('NASFTP_CMD_STAT_EXTENSIONS_HEADER'));
+          this.io.println(localize('NASFTP_CMD_STAT_EXTENSIONS_HEADER'));
           attrs.extensions.forEach((ele) => {
-            this.io.println(nassh.msg('NASFTP_CMD_STAT_EXTENSIONS_LINE', [
+            this.io.println(localize('NASFTP_CMD_STAT_EXTENSIONS_LINE', [
               this.escapeString_(ele.type),
               this.escapeString_(ele.data),
             ]));
@@ -2075,18 +3210,74 @@ nasftp.Cli.commandStat_ = function(args) {
       });
   }), Promise.resolve());
 };
-nasftp.Cli.addCommand_(['stat', 'lstat'], 1, null, '', '<paths...>',
-                       nasftp.Cli.commandStat_);
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<!Cli.Completion>} Possible completions.
+ */
+Cli.completeStat_ = async function(args) {
+  return this.completeResolvedRemotePath_(args);
+};
+Cli.addCommand_(['stat', 'lstat'], 1, null, '', '<paths...>',
+                Cli.commandStat_, Cli.completeStat_);
 
 /**
- * User command to truncate files.
+ * User command to touch files.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} args The command arguments.
  * @param {!Object} opts The set of seen options.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandTruncate_ = function(args, opts) {
+Cli.commandTouch_ = function(args, opts) {
+  const flags = (opts.c ? 0 : OpenFlags.CREAT) | OpenFlags.WRITE;
+  const date = Math.trunc(Date.now() / 1e3);
+  const attrs = {
+    flags: FileXferAttrs.ACMODTIME,
+    lastAccessed: date,
+    lastModified: date,
+  };
+
+  // Create a chain of promises by processing each path in serial.
+  return args.reduce((chain, path) => chain.then(() => {
+    // Final promise series sends open+set+close packets.
+    let writeHandle;
+    return this.client.openFile(this.makePath_(path), flags)
+      .then((handle) => {
+        writeHandle = handle;
+        return this.client.setFileHandleStatus(handle, attrs);
+      })
+      .finally(() => {
+        if (writeHandle !== undefined) {
+          return this.client.closeFile(writeHandle);
+        }
+      });
+  }), Promise.resolve());
+};
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<?Cli.Completion>} Possible completions.
+ */
+Cli.completeTouch_ = async function(args) {
+  return this.completeResolvedRemotePath_(args);
+};
+Cli.addCommand_(['touch'], 1, null, 'c', '<paths...>',
+                Cli.commandTouch_, Cli.completeTouch_);
+
+/**
+ * User command to truncate files.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @param {!Object} opts The set of seen options.
+ * @return {!Promise<void>}
+ */
+Cli.commandTruncate_ = function(args, opts) {
   // Peel off the first positional argument if using the -s option.
   let size = 0;
   if (opts.s) {
@@ -2096,9 +3287,8 @@ nasftp.Cli.commandTruncate_ = function(args, opts) {
   // Create a chain of promises by processing each path in serial.
   return args.reduce((chain, path) => chain.then(() => {
     // Clobber whatever file might already exist.
-    const flags = nassh.sftp.packets.OpenFlags.CREAT |
-      (size ? nassh.sftp.packets.OpenFlags.WRITE :
-              nassh.sftp.packets.OpenFlags.TRUNC);
+    const flags = OpenFlags.CREAT |
+      (size ? OpenFlags.WRITE : OpenFlags.TRUNC);
 
     // Final promise series sends open(trunc)+close packets.
     let writeHandle;
@@ -2110,7 +3300,7 @@ nasftp.Cli.commandTruncate_ = function(args, opts) {
         // Otherwise, the open itself truncated down to 0 bytes already.
         if (size) {
           const attrs = {
-            flags: nassh.sftp.packets.FileXferAttrs.SIZE,
+            flags: FileXferAttrs.SIZE,
             size,
           };
           return this.client.setFileHandleStatus(handle, attrs);
@@ -2123,60 +3313,85 @@ nasftp.Cli.commandTruncate_ = function(args, opts) {
       });
   }), Promise.resolve());
 };
-nasftp.Cli.addCommand_(['truncate'], 1, null, 's', '[-s <size>] <paths...>',
-                       nasftp.Cli.commandTruncate_);
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<!Cli.Completion>} Possible completions.
+ */
+Cli.completeTruncate_ = async function(args) {
+  return this.completeResolvedRemotePath_(args);
+};
+Cli.addCommand_(['truncate'], 1, null, 's', '[-s <size>] <paths...>',
+                Cli.commandTruncate_, Cli.completeTruncate_);
 
 /**
  * User command to create symlinks.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} args The command arguments.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandSymlink_ = function(args) {
+Cli.commandSymlink_ = function(args) {
   const target = args.shift();
   const path = args.shift();
 
-  return this.client.symLink(this.makePath_(target), this.makePath_(path));
+  return this.client.symLink(this.makePath_(target), this.makePath_(path))
+    .then(() => {});
 };
-nasftp.Cli.addCommand_(['symlink'], 2, 2, '', '<target> <path>',
-                       nasftp.Cli.commandSymlink_);
+/**
+ * Complete the command.
+ *
+ * @this {Cli}
+ * @param {!Array<string>} args The command arguments.
+ * @return {!Promise<?Cli.Completion>} Possible completions.
+ */
+Cli.completeSymlink_ = async function(args) {
+  // Only complete the paths.
+  if (args.length <= 3) {
+    return this.completeResolvedRemotePath_(args);
+  }
+  return null;
+};
+Cli.addCommand_(['symlink'], 2, 2, '', '<target> <path>',
+                Cli.commandSymlink_, Cli.completeSymlink_);
 
 /**
  * User command to show the active SFTP version.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} _args The command arguments.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandVersion_ = function(_args) {
-  this.io.println(nassh.msg('NASFTP_CMD_VERSION_SUMMARY', [
+Cli.commandVersion_ = function(_args) {
+  this.io.println(localize('NASFTP_CMD_VERSION_SUMMARY', [
     this.client.protocolClientVersion,
     this.client.protocolServerVersion,
   ]));
-  this.io.println(nassh.msg('NASFTP_CMD_VERSION_EXTENSIONS_HEADER'));
+  this.io.println(localize('NASFTP_CMD_VERSION_EXTENSIONS_HEADER'));
 
   const names = Object.keys(this.client.protocolServerExtensions).sort();
   names.forEach((name) => {
     const data = this.client.protocolServerExtensions[name];
-    this.io.println(nassh.msg('NASFTP_CMD_VERSION_EXTENSIONS_LINE', [
+    this.io.println(localize('NASFTP_CMD_VERSION_EXTENSIONS_LINE', [
       name, data,
     ]));
   });
 
   return Promise.resolve();
 };
-nasftp.Cli.addCommand_(['version'], 0, 0, '', '',
-                       nasftp.Cli.commandVersion_);
+Cli.addCommand_(['version'], 0, 0, '', '',
+                Cli.commandVersion_);
 
 /**
  * Run self tests.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} _args The command arguments.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandTestCli_ = function(_args) {
+Cli.commandTestCli_ = function(_args) {
   const base = '/tmp/.nasftp-tests';
   this.io.println(`cli: starting test under ${base}`);
 
@@ -2194,6 +3409,7 @@ nasftp.Cli.commandTestCli_ = function(_args) {
     .then(() => wrap('help', 'xxxxxxx'))
     .then(() => wrap('color'))
     .then(() => wrap('color'))
+    .then(() => wrap('preferences'))
     .then(() => wrap('chdir', '/tmp'))
     .then(() => wrap('rm', '-Rf', base))
     .then(() => wrap('mkdir', base))
@@ -2203,6 +3419,7 @@ nasftp.Cli.commandTestCli_ = function(_args) {
     .then(() => wrap('df', '-i', '.'))
     .then(() => wrap('df', '-h', '/'))
     .then(() => wrap('pwd'))
+    .then(() => wrap('touch', 'touch'))
     .then(() => wrap('chmod', '750', '.'))
     .then(() => wrap('mkdir', 'subdir', 'subdir2', 'subdir3', 'emptydir'))
     .then(() => wrap('rmdir', 'emptydir'))
@@ -2239,43 +3456,20 @@ nasftp.Cli.commandTestCli_ = function(_args) {
       this.cwd = oldCwd;
     });
 };
-nasftp.Cli.addCommand_(['_run_test_cli'], 0, 0, '', '',
-                       nasftp.Cli.commandTestCli_);
+Cli.addCommand_(['_run_test_cli'], 0, 0, '', '',
+                Cli.commandTestCli_);
 
 /**
  * Run live tests of the FSP code.
  *
- * @this {nasftp.Cli}
+ * @this {Cli}
  * @param {!Array<string>} _args The command arguments.
  * @return {!Promise<void>}
  */
-nasftp.Cli.commandTestFsp_ = function(_args) {
-  // Normally the FSP code is only in the background page, so load it on demand
-  // so we can run our FSP tests.
-  const loadFspCode = () => new Promise((resolve, reject) => {
-    if (nassh.sftp.fsp !== undefined) {
-      resolve();
-      return;
-    }
-
-    const script = document.createElement('script');
-    script.type = 'text/javascript';
-    script.src = '../js/nassh_sftp_fsp.js';
-    script.onload = () => {
-      script.onload = null;
-      script.onerror = null;
-      resolve();
-    };
-    script.onerror = () => {
-      script.onload = null;
-      script.onerror = null;
-      reject();
-    };
-    document.body.appendChild(script);
-  });
-
+Cli.commandTestFsp_ = function(_args) {
   // The actual test logic.
   const runTest = () => {
+    const fsp = new SftpFsp();
     const fsid = 'fsid';
     const base = '/tmp/.nasftp-tests';
     const options = {fileSystemId: fsid};
@@ -2283,9 +3477,9 @@ nasftp.Cli.commandTestFsp_ = function(_args) {
     const newopts = (obj) => Object.assign(options, obj);
 
     // Initialize fsp state.
-    nassh.sftp.fsp.sftpInstances[fsid] = {
-      sftpClient: this.client,
-    };
+    fsp.addMount(fsid, {
+      sftpClient: /** @type {!sftpClient} */ (this.client),
+    });
 
     // Use smaller read/write sizes.  We just need to fragment requests.
     this.client.readChunkSize = 100;
@@ -2298,19 +3492,21 @@ nasftp.Cli.commandTestFsp_ = function(_args) {
     /**
      * Wrapper for FSP functions to get a Promise based API.
      *
-     * @param {string} name
+     * @param {function(!Object, function(...*), function(...*))} method
+     *     The FSP API to test.
      * @param {!Object} opts
      * @return {!Promise<!Array<*>>}
      */
-    const wrap = (name, opts) => new Promise((resolve, reject) => {
-      nassh.sftp.fsp[name](
+    const wrap = (method, opts) => new Promise((resolve, reject) => {
+      method.call(
+          fsp,
           opts,
           (...args) => {
-            pass(name, args);
+            pass(method.name, args);
             resolve(...args);
           },
           (msg) => {
-            failed(name, msg);
+            failed(method.name, msg);
             reject();
           });
     });
@@ -2323,16 +3519,16 @@ nasftp.Cli.commandTestFsp_ = function(_args) {
       .then(() => {
         this.client.basePath_ = '/';
         opts = newopts({directoryPath: base});
-        return wrap('onCreateDirectoryRequested', opts);
+        return wrap(fsp.onCreateDirectoryRequested, opts);
       })
       .then(() => {
         this.client.basePath_ = `${base}/`;
         opts = newopts({directoryPath: '/subdir'});
-        return wrap('onCreateDirectoryRequested', opts);
+        return wrap(fsp.onCreateDirectoryRequested, opts);
       })
       .then(() => {
         opts = newopts({directoryPath: '/subdir/subdir'});
-        return wrap('onCreateDirectoryRequested', opts);
+        return wrap(fsp.onCreateDirectoryRequested, opts);
       })
 
       // Symlink "sym" to "subdir".
@@ -2340,77 +3536,77 @@ nasftp.Cli.commandTestFsp_ = function(_args) {
       // Copy "sym" to "newsym".
       .then(() => {
         opts = newopts({sourcePath: '/sym', targetPath: '/newsym'});
-        return wrap('onCopyEntryRequested', opts);
+        return wrap(fsp.onCopyEntryRequested, opts);
       })
       // Delete the "sym" symlink.
       .then(() => {
         opts = newopts({entryPath: '/sym', recursive: true});
-        return wrap('onDeleteEntryRequested', opts);
+        return wrap(fsp.onDeleteEntryRequested, opts);
       })
       // Delete the "newsym" symlink.
       .then(() => {
         opts = newopts({entryPath: '/newsym', recursive: true});
-        return wrap('onDeleteEntryRequested', opts);
+        return wrap(fsp.onDeleteEntryRequested, opts);
       })
       // Verify "subdir" exists.
       .then(() => {
         opts = newopts({entryPath: '/subdir', name: true, isDirectory: true});
-        return wrap('onGetMetadataRequested', opts);
+        return wrap(fsp.onGetMetadataRequested, opts);
       })
 
       // Create "x" file.
       .then(() => {
         opts = newopts({filePath: '/x'});
-        return wrap('onTruncateRequested', opts);
+        return wrap(fsp.onTruncateRequested, opts);
       })
       // Rename "x" to "new".
       .then(() => {
         opts = newopts({sourcePath: '/x', targetPath: '/new'});
-        return wrap('onMoveEntryRequested', opts);
+        return wrap(fsp.onMoveEntryRequested, opts);
       })
       // Symlink "sym" to "new".
       .then(() => this.client.symLink('new', '/sym'))
       // Delete the "sym" symlink.
       .then(() => {
         opts = newopts({entryPath: '/sym', recursive: false});
-        return wrap('onDeleteEntryRequested', opts);
+        return wrap(fsp.onDeleteEntryRequested, opts);
       })
       // Verify "new" exists.
       .then(() => {
         opts = newopts({entryPath: '/new', name: true, isDirectory: true});
-        return wrap('onGetMetadataRequested', opts);
+        return wrap(fsp.onGetMetadataRequested, opts);
       })
       // Delete the "new" file.
       .then((_entries) => {
         opts = newopts({entryPath: '/new', recursive: false});
-        return wrap('onDeleteEntryRequested', opts);
+        return wrap(fsp.onDeleteEntryRequested, opts);
       })
 
       // Create the broken "brok" symlink, then delete it.
       .then(() => this.client.symLink('brok', '/brok'))
       .then(() => {
         opts = newopts({entryPath: '/brok', recursive: false});
-        return wrap('onDeleteEntryRequested', opts);
+        return wrap(fsp.onDeleteEntryRequested, opts);
       })
 
       // Create some files in subdirs for copying later.
       .then(() => {
         opts = newopts({filePath: '/subdir/x2'});
-        return wrap('onTruncateRequested', opts);
+        return wrap(fsp.onTruncateRequested, opts);
       })
       .then(() => {
         opts = newopts({filePath: '/subdir/subdir/x3'});
-        return wrap('onTruncateRequested', opts);
+        return wrap(fsp.onTruncateRequested, opts);
       })
 
       // Create the "file" file.
       .then(() => {
         opts = newopts({filePath: '/subdir/file', requestId: 'req'});
-        return wrap('onCreateFileRequested', opts);
+        return wrap(fsp.onCreateFileRequested, opts);
       })
       .then(() => {
         opts = newopts({openRequestId: 'req'});
-        return wrap('onCloseFileRequested', opts);
+        return wrap(fsp.onCloseFileRequested, opts);
       })
 
       // Write data to "file" file.
@@ -2420,7 +3616,7 @@ nasftp.Cli.commandTestFsp_ = function(_args) {
           requestId: 'write',
           mode: 'WRITE',
         });
-        return wrap('onOpenFileRequested', opts);
+        return wrap(fsp.onOpenFileRequested, opts);
       })
       .then(() => {
         // Write out more data than a single write chunk can handle.
@@ -2431,11 +3627,11 @@ nasftp.Cli.commandTestFsp_ = function(_args) {
           offset: 0,
           data: encoder.encode(data),
         });
-        return wrap('onWriteFileRequested', opts);
+        return wrap(fsp.onWriteFileRequested, opts);
       })
       .then(() => {
         opts = newopts({openRequestId: 'write'});
-        return wrap('onCloseFileRequested', opts);
+        return wrap(fsp.onCloseFileRequested, opts);
       })
 
       // Read data back from "file" file.
@@ -2445,7 +3641,7 @@ nasftp.Cli.commandTestFsp_ = function(_args) {
           requestId: 'read',
           mode: 'READ',
         });
-        return wrap('onOpenFileRequested', opts);
+        return wrap(fsp.onOpenFileRequested, opts);
       })
       // Don't read the entire file, just a large segment in the middle.
       .then(() => {
@@ -2453,20 +3649,20 @@ nasftp.Cli.commandTestFsp_ = function(_args) {
         const length = 500;
         opts = newopts({openRequestId: 'read', offset: offset, length: length});
         // Can't use wrap() helper because onSuccess is called multiple times.
-        const name = 'onReadFileRequested';
+        const method = fsp.onReadFileRequested.bind(fsp);
         const chunks = [];
         return new Promise((resolve, reject) => {
-          nassh.sftp.fsp[name](
+          method(
               opts,
               (data, hasMore) => {
                 chunks.push(data);
                 if (!hasMore) {
-                  pass(name, chunks);
+                  pass(method.name, chunks);
                   resolve([chunks, offset, length]);
                 }
               },
               (msg) => {
-                failed(name, msg);
+                failed(method.name, msg);
                 reject();
               });
         });
@@ -2490,7 +3686,7 @@ nasftp.Cli.commandTestFsp_ = function(_args) {
       })
       .then(() => {
         opts = newopts({openRequestId: 'read'});
-        return wrap('onCloseFileRequested', opts);
+        return wrap(fsp.onCloseFileRequested, opts);
       })
 
       // Create some symlinks to read back later.
@@ -2503,16 +3699,16 @@ nasftp.Cli.commandTestFsp_ = function(_args) {
       // Copy the directory tree.
       .then(() => {
         opts = newopts({sourcePath: '/subdir', targetPath: '/newdir'});
-        return wrap('onCopyEntryRequested', opts);
+        return wrap(fsp.onCopyEntryRequested, opts);
       })
       // Check the contents of the source tree.
       .then(() => {
         opts = newopts({entryPath: '/newdir/subdir/x3', name: true});
-        return wrap('onGetMetadataRequested', opts);
+        return wrap(fsp.onGetMetadataRequested, opts);
       })
       .then(() => {
         opts = newopts({directoryPath: '/subdir'});
-        return wrap('onReadDirectoryRequested', opts);
+        return wrap(fsp.onReadDirectoryRequested, opts);
       })
       .then((entries) => {
         const names = entries.map((entry) => entry.name).sort();
@@ -2526,7 +3722,7 @@ nasftp.Cli.commandTestFsp_ = function(_args) {
       // Make sure the symlinks were copied as symlinks.
       .then(() => {
         opts = newopts({directoryPath: '/newdir'});
-        return wrap('onReadDirectoryRequested', opts);
+        return wrap(fsp.onReadDirectoryRequested, opts);
       })
       .then((entries) => {
         const names = entries.map((entry) => entry.name).sort();
@@ -2570,7 +3766,7 @@ nasftp.Cli.commandTestFsp_ = function(_args) {
       .then(() => {
         this.client.basePath_ = '/';
         opts = newopts({entryPath: base, recursive: true});
-        return wrap('onDeleteEntryRequested', opts);
+        return wrap(fsp.onDeleteEntryRequested, opts);
       })
 
       // Make it clear we're all done.
@@ -2581,12 +3777,12 @@ nasftp.Cli.commandTestFsp_ = function(_args) {
   const oldBasePath = this.client.basePath_;
   const oldReadSize = this.client.readChunkSize;
   const oldWriteSize = this.client.writeChunkSize;
-  return loadFspCode().then(runTest)
+  return runTest()
     .finally(() => {
       this.client.basePath_ = oldBasePath;
       this.client.readChunkSize = oldReadSize;
       this.client.writeChunkSize = oldWriteSize;
     });
 };
-nasftp.Cli.addCommand_(['_run_test_fsp'], 0, 0, '', '',
-                       nasftp.Cli.commandTestFsp_);
+Cli.addCommand_(['_run_test_fsp'], 0, 0, '', '',
+                Cli.commandTestFsp_);

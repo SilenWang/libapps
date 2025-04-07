@@ -1,120 +1,94 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2022 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+/**
+ * @fileoverview Utility code for the background page.
+ */
 
-(function() {
-  let didLaunch = false;
-  const onLaunched = () => { didLaunch = true; };
+import {hterm} from '../../hterm/index.js';
 
-  // We have to turn on listeners here so we can handle messages when first
-  // launched (but before lib.registerInit finishes).
-  nassh.External.addListeners();
-
-  // Used to watch for launch events that occur before we're ready to handle
-  // them.  We'll clean this up below during init.
-  if (nassh.browserAction) {
-    nassh.browserAction.onClicked.addListener(onLaunched);
-  }
-
-  /**
-   * Perform any required async initialization, then create our app instance.
-   *
-   * The window.app_ property will contain the new app instance so it can be
-   * reached from the background page's JS console.
-   */
-  lib.init(console.log.bind(console)).then(() => {
-    const app = new nassh.App();
-
-    // If omnibox is enabled, set it up.
-    if (window.chrome && chrome.omnibox) {
-      app.installOmnibox(chrome.omnibox);
-    }
-
-    // Bind the FSP APIs.
-    app.installFsp();
-
-    // If we're running as an extension, finish setup.
-    if (nassh.browserAction) {
-      nassh.browserAction.onClicked.removeListener(onLaunched);
-      app.installBrowserAction();
-    }
-
-    // If the user tried to run us while we were initializing, run it now.
-    if (didLaunch) {
-      app.onLaunched();
-    }
-
-    // "Public" window.app will be retrieved by individual windows via
-    // chrome.getBackgroundPage().
-    window.app = app;
-
-    // A flag for people who need to load us dynamically to know we're ready.
-    // See nassh.getBackgroundPage for the user.
-    window.loaded = true;
-  });
-})();
+import {PreferenceManager as NasftpPreferenceManager} from './nasftp_cli.js';
+import {getSyncStorage} from './nassh.js';
+import {PreferenceManager} from './nassh_preference_manager.js';
 
 /**
- * Sync prefs between versions automatically.
+ * Export the current list of nassh connections, and any hterm profiles
+ * they reference.
  *
- * This helps when installing the dev version the first time, or migrating from
- * the Chrome App variant to the standard extension.
+ * This is method must be given a completion callback because the hterm
+ * profiles need to be loaded asynchronously.
+ *
+ * @return {!Promise<!Object>} Plain JS object representing the state of nassh
+ *     preferences.  The object can be passed back to importPreferences.
  */
-chrome.runtime.onInstalled.addListener((details) => {
-  console.log(`onInstalled fired due to "${details.reason}"`);
-  // Only sync prefs when installed the first time.
-  if (details.reason != 'install') {
-    return;
+export async function exportPreferences() {
+  const rv = {
+    magic: 'nassh-prefs',
+    version: 1,
+  };
+
+  const storage = getSyncStorage();
+  const nasshPrefs = new PreferenceManager(storage);
+  await nasshPrefs.readStorage();
+  // Export all the connection settings.
+  rv.nassh = nasshPrefs.exportAsJson();
+
+  // Export nasftp if it has any content.
+  const nasftpPrefs = new NasftpPreferenceManager(storage);
+  await nasftpPrefs.readStorage();
+  rv.nasftp = nasftpPrefs.exportAsJson();
+  if (Object.keys(rv.nasftp).length === 0) {
+    delete rv.nasftp;
   }
 
-  // We'll get called when logging into a new device for the first time when we
-  // get installed automatically as part of the overall sync.  We'll have prefs
-  // in that case already, so no need to sync.
-  const commonPref = '/nassh/profile-ids';
-  chrome.storage.sync.get([commonPref], (items) => {
-    // Prefs exist, so exit early.
-    if (commonPref in items) {
-      return;
-    }
+  // Save all the profiles.
+  rv.hterm = {};
+  const profiles = await hterm.PreferenceManager.listProfiles(storage);
+  const prefs = new hterm.PreferenceManager(storage);
+  await prefs.readStorage();
+  for (const profile of profiles) {
+    await prefs.setProfile(profile);
+    rv.hterm[profile] = prefs.exportAsJson();
+  }
 
-    const appStableId = 'pnhechapfaindjhompbnflcldabbghjo';
-    const appDevId = 'okddffdblfhhnmhodogpojmfkjmhinfp';
-    const extStableId = 'iodihamcpbpeioajjeobimgagajmlibd';
-    const extDevId = 'algkcnfjnajfhgimadimbjhmpaeohhln';
+  return rv;
+}
 
-    /**
-     * Try to import prefs from another install into our own.
-     *
-     * @param {string} srcId The extension to import from.
-     * @param {function()=} onError Callback if extension doesn't exist.
-     */
-    const migrate = (srcId, onError = () => {}) => {
-      console.log(`Trying to sync prefs from ${srcId}`);
-      nassh.runtimeSendMessage(srcId, {command: 'prefsExport'})
-        .then((response) => {
-          const {prefs} = response;
-          nassh.importPreferences(prefs);
-        })
-        .catch(onError);
-    };
+/**
+ * Import a preferences object.
+ *
+ * This will not overwrite any existing preferences.
+ *
+ * @param {!Object} prefsObject A preferences object created with
+ *     exportPreferences.
+ * @return {!Promise<void>} A promise that resolves once the import completes.
+ */
+export async function importPreferences(prefsObject) {
+  if (prefsObject.magic != 'nassh-prefs') {
+    throw new Error('Not a JSON object or bad value for \'magic\'.');
+  }
 
-    switch (chrome.runtime.id) {
-      case appDevId:
-      case extStableId:
-        // Sync from stable app.
-        migrate(appStableId);
-        break;
+  if (prefsObject.version != 1) {
+    throw new Error(`Bad version, expected 1, got: ${prefsObject.version}`);
+  }
 
-      case extDevId:
-        // Sync from stable ext then stable app then dev app.
-        migrate(extStableId, () => {
-          migrate(appStableId, () => {
-            migrate(appDevId);
-          });
-        });
-        break;
-    }
-  });
-});
+  const storage = getSyncStorage();
+  const nasshPrefs = new PreferenceManager(storage);
+  // First import the nassh settings.
+  await nasshPrefs.importFromJson(prefsObject.nassh);
+
+  // Import nasftp if it has any content.
+  if (prefsObject.nasftp) {
+    const nasftpPrefs = new NasftpPreferenceManager(storage);
+    await nasftpPrefs.importFromJson(prefsObject.nasftp);
+  }
+
+  // Then import each hterm profile.
+  for (const terminalProfile in prefsObject.hterm) {
+    const prefs = new hterm.PreferenceManager(storage, terminalProfile);
+    // Sync storage to prefs object so we can reset it when importing.
+    await prefs.readStorage();
+    await prefs.importFromJson(prefsObject.hterm[terminalProfile]);
+  }
+}

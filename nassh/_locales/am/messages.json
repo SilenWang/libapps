@@ -35,6 +35,9 @@
 	"command_startup_failed": {
 		"message": "$1ን ማስጀመር አልተሳካም፦ $2"
 	},
+	"confirm_button_label": {
+		"message": "አረጋግጥ"
+	},
 	"connect_button_label": {
 		"message": "ተገናኝ"
 	},
@@ -47,12 +50,6 @@
 	"connection_dialog_name": {
 		"message": "የግንኙነት መገናኛ"
 	},
-	"console_crosh_options_notice": {
-		"message": "አማራጮችን የሚመለከት ገጽ እንዳለ ያውቃሉ?\nከአሁን በኋላ ከ«ቃል_» ጋር በቀጥታ መለወጥ የለም!\nእሱን ለመክፈት $1ን ጠቅ ያድርጉ፣ ወይም ይህን ጠቅ ያድርጉ፦\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "አማራጮችን የሚመለከት ገጽ እንዳለ ያውቃሉ?\nከአሁን በኋላ «term_»ን በቀጥታ መለወጥ አያስፈልግም!\n$1"
-	},
 	"del_keycap": {
 		"message": "[ሰርዝ]"
 	},
@@ -60,7 +57,7 @@
 		"message": "ሰርዝ"
 	},
 	"disconnect_message": {
-		"message": "የNaCl ተሰኪ ከሁኔታ ኮድ $1 ጋር ወጥቷል።"
+		"message": "ፕሮግራሙ በሁኔታ ኮድ $1 ወጥቷል።"
 	},
 	"enter_keycap": {
 		"message": "[አስገባ]"
@@ -75,7 +72,7 @@
 		"message": "መግለጫ"
 	},
 	"field_description_placeholder": {
-		"message": "username@hostname ወይም ነፃ ቅርጽ ያለው ጽሑፍ"
+		"message": "username@hostname ወይም ነፃ ቅርጽ ያለው ጽሁፍ"
 	},
 	"field_hostname_aria_label": {
 		"message": "የአስተናጋጅ ስም"
@@ -107,6 +104,9 @@
 	"field_username_placeholder": {
 		"message": "የተጠቃሚ ስም"
 	},
+	"file_label": {
+		"message": "ፋይል"
+	},
 	"found_relay": {
 		"message": "አቀባይ አገልጋይ ተገኝቷል፦ $1"
 	},
@@ -125,11 +125,29 @@
 	"hterm_button_block": {
 		"message": "አግድ"
 	},
+	"hterm_button_close": {
+		"message": "ዝጋ"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "የአግኝ አሞሌን ዝጋ"
+	},
+	"hterm_button_find": {
+		"message": "አግኝ"
+	},
+	"hterm_button_next": {
+		"message": "ቀጣይ"
+	},
 	"hterm_button_page_down": {
-		"message": "ገጽ ወደ ታች"
+		"message": "ገፅ ወደ ታች"
 	},
 	"hterm_button_page_up": {
-		"message": "ገጽ ወደ ላይ"
+		"message": "ገፅ ወደ ላይ"
+	},
+	"hterm_button_previous": {
+		"message": "ቀዳሚ"
+	},
+	"hterm_find_result_count": {
+		"message": "$1 ተዛማጆች"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "$1ን መጫን አልተሳካም"
@@ -180,7 +198,7 @@
 		"message": "በመውጣት ወቅት መስኮትን ዝጋ"
 	},
 	"hterm_name_pref_color_palette_overrides": {
-		"message": "መነሻ የቀለም ቤተ-ስዕል"
+		"message": "መነሻ የቀለም ቤተ-ሥዕል"
 	},
 	"hterm_name_pref_copy_on_select": {
 		"message": "ራስ-ሰር ቅጂ የተመረጠ ይዘት"
@@ -219,10 +237,10 @@
 		"message": "የጽሑፍ ብልጭ ድርግም ማለትን አንቃ"
 	},
 	"hterm_name_pref_enable_bold": {
-		"message": "የደማቅ ጽሑፍ ባህሪ"
+		"message": "የደማቅ ጽሁፍ ባህሪ"
 	},
 	"hterm_name_pref_enable_bold_as_bright": {
-		"message": "ከደማቅ ጽሑፍ ጋር ብሩሕ ቀለማት ይጠቀሙ"
+		"message": "ከደማቅ ጽሁፍ ጋር ብሩሕ ቀለማት ይጠቀሙ"
 	},
 	"hterm_name_pref_enable_clipboard_notice": {
 		"message": "ይዘትን በመቅዳት ወቅት ማሳወቂያ አሳይ"
@@ -241,6 +259,12 @@
 	},
 	"hterm_name_pref_environment": {
 		"message": "የአካባቢ ተለዋዋጮች"
+	},
+	"hterm_name_pref_find_result_color": {
+		"message": "የውጤቶች ማድመቂያ ቀለም ያግኙ"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "የውጤቶች የተመረጡ ማድመቂያ ቀለም ያግኙ"
 	},
 	"hterm_name_pref_font_family": {
 		"message": "የጽሑፍ ቅርጸ-ቁምፊ ቤተሰብ"
@@ -266,6 +290,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "ነባሪዎቹን የስርዓተ ክወና ቁልፍ ሰሌዳ ማሰሪያዎች/አቋራጮች ይጠቀሙ"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "የመስመር ቁመት ድብዳብ መጠን"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "የሚዲያ ቁልፎች Fkeys ናቸው"
 	},
@@ -279,10 +306,10 @@
 		"message": "የመዳፊት ቀኝ ጠቅታዎች ይዘት ይለጥፋሉ"
 	},
 	"hterm_name_pref_page_keys_scroll": {
-		"message": "ገጽ ወደ ላይ/ታች ቁልፍ መሸብለያ ባህሪ"
+		"message": "ገፅ ወደ ላይ/ታች ቁልፍ መሸብለያ ባህሪ"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Alt+1..9 የመቀየሪያ ትር ባህሪ"
+		"message": "Alt+1..9 የመቀየሪያ ትር/መተግበሪያ ባህሪ"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Ctrl+N አዲስ መስኮት ባህሪ"
@@ -308,11 +335,14 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "ለመለጠፍ መጎተት እና ጣል ማድረግን ይፍቀዱ"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "ምስጠራን ተቀበል"
+	"hterm_name_pref_screen_border_color": {
+		"message": "የማያ ገፅ ክፈፍ ቀለም"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "የማያ ገፅ ክፈፍ መጠን"
 	},
 	"hterm_name_pref_screen_padding_size": {
-		"message": "የማያ ገጽ ድብዳብ መጠን"
+		"message": "የማያ ገፅ ድብዳብ መጠን"
 	},
 	"hterm_name_pref_scroll_on_keystroke": {
 		"message": "ከቁልፍ ጭረት በኋላ ወደ ግርጌ ይሸብልሉ"
@@ -342,7 +372,7 @@
 		"message": "ብጁ CSS (URI)"
 	},
 	"hterm_name_pref_user_css_text": {
-		"message": "ብጁ CSS (የመስመር ውስጥ ጽሑፍ)"
+		"message": "ብጁ CSS (የመስመር ውስጥ ጽሁፍ)"
 	},
 	"hterm_name_pref_word_break_match_left": {
 		"message": "ራስ-ሰር የምርጫ ማስቆም (ወደ ግራ)"
@@ -352,6 +382,9 @@
 	},
 	"hterm_name_pref_word_break_match_right": {
 		"message": "ራስ-ሰር ምርጫ ማስቆም (ወደ ቀኝ በኩል)"
+	},
+	"hterm_notify_copy": {
+		"message": "ተቀድቷል"
 	},
 	"hterm_options_button_label": {
 		"message": "አማራጮች"
@@ -366,7 +399,7 @@
 		"message": "የርቀት አስተናጋጁ ምስሎችን በማሳያው ውስጥ እንዲያሳይ ይፈቀድለት እንደሆነ።\n\nበነባሪነት አንድ ምርጫ እስኪደረግ ድረስ እንጠይቃለን።"
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "ከተዋቀረ የChrome OS Alt+Backspace->Delete ማዛመጃውን ይቀለብሳል፣ በዚህም alt+backspace በእርግጥ alt+backspace ይሆናል።"
+		"message": "ከተዋቀረ የChromeOS Alt+Backspace->Delete ማዛመጃውን ይቀለብሳል፣ በዚህም Alt+Backspace በእርግጥ Alt+Backspace ይሆናል።"
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "አንድ የAltGr ማግኛ ራስ-አስተማሪን ይምረጡ።\n\n'null': በnavigator.language ላይ ተመስርተው በራስ-ያግኙ፦\n      'en-us' => 'none', else => 'right-alt'\n'none': ማንኛውም የAltGr ማስመሰልን ያሰናክሉ።\n'ctrl- alt': Ctrl+Alt ማለት AltGr እንደሆነ ይቁጠሩ።\n'left-alt': የግራ Alt ማለት AltGr እንደሆነ ይቁጠሩ።\n'right-alt': የቀኝ Alt ማለት AltGr እንደሆነ ይቁጠሩ።"
@@ -378,13 +411,13 @@
 		"message": "የAlt ቁልፉ እንዴት እንደሚሰራ ይቆጣጠራል።\n\n  escape፦ የESC ቅድመ-ቅጥያ ላክ።\n  8-bit፦ በxterm ላይ እንዳለው ቁምፊ በተተየበው ቁምፊ ላይ 128 አክል።\n  browser-key፦ የቁልፍ ጭነት ክስተቱን ይጠብቁና አሳሹ ምን እንደሚል ይመልከቱ። (ይህ አሳሹ ለአንዳንድ የAlt ተከታታዮች ነባሪ እርምጃ በሚያከናውንባቸው የመሣሪያ ስርዓቶች ላይ በደንብ አይሠራም።)"
 	},
 	"hterm_pref_audible_bell_sound": {
-		"message": "የማሳያው ደወል ድምጽ ዩአርኤል። ምንም ለማይሰማ ደወል ባዶ ሕብረቁምፊ።"
+		"message": "የማሳያው ደወል ድምፅ ዩአርኤል። ምንም ለማይሰማ ደወል ባዶ ሕብረቁምፊ።"
 	},
 	"hterm_pref_background_color": {
-		"message": "ሌላ ምንም የቀለም አይነታዎች ለሌለው ጽሑፍ የጀርባው ቀለም።"
+		"message": "ሌላ ምንም የቀለም አይነታዎች ለሌለው ጽሁፍ የጀርባው ቀለም።"
 	},
 	"hterm_pref_background_image": {
-		"message": "የጀርባው ምስል የCSS እሴት። ምንም ምስል ላለማስቀመጥ ባዶ እንደሆነ ይተዉት።\n\nለምሳሌ፦\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "የጀርባው ምስል የCSS እሴት። ምንም ምስል ላለማስቀመጥ ባዶ እንደሆነ ይተዉት።\n\nለምሳሌ፦\n  url(https://hterm.org/x/example/bg-img)\n  linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "የጀርባው ምስል አቀማመጥ የCSS እሴት።\n\nለምሳሌ፦\n  10% 10%\n  center"
@@ -444,16 +477,16 @@
 		"message": "እውነት ከሆነ የብልጭታ አይነታውን ያክብሩ። እሱን ችላ ለማለት ሐሰት።"
 	},
 	"hterm_pref_enable_bold": {
-		"message": "እውነት ከሆነ የደማቅ/ብሩህ አይነታ ላለው ጽሑፍ የደማቅ ክብደት ቅርጸ-ቁምፊውን ይጠቀሙ። የመደበኛ ክብደት ቅርጸ-ቁምፊውን ለመጠቀም ሐሰት። በራስ-ለማግኘት አልቦ።"
+		"message": "እውነት ከሆነ የደማቅ/ብሩህ አይነታ ላለው ጽሁፍ የደማቅ ክብደት ቅርጸ-ቁምፊውን ይጠቀሙ። የመደበኛ ክብደት ቅርጸ-ቁምፊውን ለመጠቀም ሐሰት። በራስ-ለማግኘት አልቦ።"
 	},
 	"hterm_pref_enable_bold_as_bright": {
-		"message": "እውነት ከሆነ የደማቅ አይነታው ላለው ማንኛውም ጽሑፍ ብሩህ ቀለማትን (በባለ16 ቀለም ቤተ-ስዕል ላይ 8-15) ይጠቀሙ። አለበለዚያ ሐሰት።"
+		"message": "እውነት ከሆነ የደማቅ አይነታው ላለው ማንኛውም ጽሁፍ ብሩህ ቀለማትን (በባለ16 ቀለም ቤተ-ሥዕል ላይ 8-15) ይጠቀሙ። አለበለዚያ ሐሰት።"
 	},
 	"hterm_pref_enable_clipboard_notice": {
 		"message": "አስተናጋጁ ወደ የቅንጥብ ሰሌዳው ሲጽፍ በማሳያ ውስጥ መልዕክት አሳይ።"
 	},
 	"hterm_pref_enable_clipboard_write": {
-		"message": "የርቀት አስተናጋጁ በቀጥታ ወደ አካባቢያዊ የስርዓት ቅንጥብ ሰሌዳ እንዲጽፍ ፍቀድ።\nይህ ቅንብር ምንም ይሁን ምን የንባብ መዳረሻ በጭራሽ አይሰጥም።\n\nእንደ OSC-52 ያሉ የባህሪያት መዳረሻን ለመቆጣጠር ይህ ስራ ላይ ይውላል።"
+		"message": "የርቀት አስተናጋጁ በቀጥታ ወደ አካባቢያዊ የስርዓት ቅንጥብ ሰሌዳ እንዲጽፍ ፍቀድ።\nይህ ቅንብር ምንም ይሁን ምን የንባብ መዳረሻ በጭራሽ አይሰጥም።\n\nእንደ OSC-52 ያሉ የባህሪያት መዳረሻን ለመቆጣጠር ይህ ሥራ ላይ ይውላል።"
 	},
 	"hterm_pref_enable_csi_j_3": {
 		"message": "የማሳያን ደምስስ ትዕዛዙ (CSI-J) የተቀመጡ መስመሮችን ደምስስ ተግባሩ (ሁነታ 3) የተርሚናል ኋላ ሽብለላ ቋቱን ያጸዳው እንደሆነ።\n\nይህን በነባሪ ማንቃት ለደህንነት አስተማማኝ ነው።"
@@ -467,8 +500,14 @@
 	"hterm_pref_environment": {
 		"message": "የመጀመሪያዎቹ የአካባቢ ተለዋዋጮች ስብስብ፣ እንደ ነገር።"
 	},
+	"hterm_pref_find_result_color": {
+		"message": "የተገኙ ውጤቶችን ለማጉላት የጀርባው ቀለም።"
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "የተመረጠውን የተገኘ ውጤት ለማጉላት የጀርባው ቀለም።"
+	},
 	"hterm_pref_font_family": {
-		"message": "ለማሳያው ጽሑፍ ነባሪው የቅርጸ-ቁምፊ ቤተሰብ።"
+		"message": "ለማሳያው ጽሁፍ ነባሪው የቅርጸ-ቁምፊ ቤተሰብ።"
 	},
 	"hterm_pref_font_size": {
 		"message": "ነባሪው የቅርጸ-ቁምፊ መጠን በፒክሰል።"
@@ -477,7 +516,7 @@
 		"message": "የCSS ቅርጸ-ቁምፊ ማለስለሻ ንብረት።"
 	},
 	"hterm_pref_foreground_color": {
-		"message": "ሌላ ምንም የቀለም አይነታዎች ለሌለው ጽሑፍ የፊት ቀለም።"
+		"message": "ሌላ ምንም የቀለም አይነታዎች ለሌለው ጽሁፍ የፊት ቀለም።"
 	},
 	"hterm_pref_hide_mouse_while_typing": {
 		"message": "ሲተይቡ መዳፊቱ በራስ-ሰር ይደበቅ እንደሆነ። በነብሪነት የመሣሪያ ሥርዓቱ/ሥርዓተ ክወናውን ይህን ይቆጣጠር እንደሆነ በራስ-ያግኙ።\n\nማስታወሻ፦ የእርስዎ ሥርዓተ ክወና ይህን ቅንብር ሊሽረው ይችላል፣ እና እርስዎ ሁልጊዜ ማሰናከል ላይችሉ ይችላሉ።"
@@ -486,10 +525,13 @@
 		"message": "እውነት ከሆነ Home/End የተርሚናል መሸብለያውን ይቆጣጠራል፣ እና Shift+Home/Shift+End ወደ የርቀት አስተናጋጁ ይላካሉ። ሐሰት ከሆነ Home/End ወደ የርቀት አስተናጋጁ ይላኩና Shift+Home/Shift+End ይሸበልላል።"
 	},
 	"hterm_pref_keybindings": {
-		"message": "ከቁልፍ እርምጃዎች ጋር የተሳሰረ የቁልፍ ተከታታይ ካርታ። የቁልፍ ተከታታዮች ዜሮ ወይም ተጨማሪ ቀያሪ ቁልፎችን ያካትቱና የቁልፍ ኮድን ያስከትላሉ። ቁልፍ ኮዶች የአሥርዮሽ ወይም አሥራስድስትዮሽ ቁጥሮች ወይም የቁልፍ ለዪ ሊሆኑ ይችላሉ። ቁልፍ እርምጃዎች ወደ ተቆጣጣሪ የሚላክ ሕብረቁምፊ ወይም የእርምጃ ለዪ ሊገለጽላቸው ይችላል። ሙሉው የቅርጸት ማብራሪያ ለማግኘት https://goo.gl/LWRndr ይመልከቱ።\n\nየናሙና ቁልፍ ማስተሳሰሪያዎች፦\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\\n'\"\n}"
+		"message": "ለቁልፍ እርምጃዎች የቁልፍ ቅደም ተከተል ካርታ። የቁልፍ ቅደም ተከተሎች ዜሮ ወይም ተጨማሪ አሻሻይ ቁልፎችን የቁልፍ ኮድን በማስከተል ያካትታሉ። ቁልፍ ኮዶች አሥርዮሽ ወይም አሥራስድስትዮሽ ቁጥሮች ወይም የቁልፍ ለዪ ሊሆኑ ይችላሉ። ቁልፍ እርምጃዎች ሕብረቁምፊ ወደ አስተናጋጁ ለመላክ ወይም የእርምጃ ለዪ ተብለው ሊገለጹ ይችላሉ። ለቅርጸቱ ሙሉ ማብራሪያ https://hterm.org/x/docs/keyboard-bindings ይመልከቱ።\n\nየናሙና ቁልፍ ማጣመሪያዎች፦\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\\n'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "የተለመደ የስርዓተ ክወና ቁልፍ ሰሌዳ ማሰሪያዎች ለhterm የራሱ አጠቃቀም ፎቶ ከማንሳት ይልቅ መከበር እንዳለባቸው እና እንደሌለባቸው።"
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "በእያንዳንዱ የተርሚናሉ ማያ ገፅ መካከል ያለው የድብዳብ መጠን በፒክሰል።"
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "እውነት ከሆነ የሚዲያ ቁልፎችን ወደ የF ቁፍል እኩያቸውን ይለውጡ። ሐሰት ከሆነ አሳሹ ቁልፎቹን ይቆጣጠር።"
@@ -498,22 +540,22 @@
 		"message": "የዲበ ቁልፉን ተጭነው ሳለ አንድ ቁልፍ ሲጫኑ የESC ቅድመ-ቅጥያ ይላኩ።\n\nለምሳሌ፣ ሲነቃ Meta+K መጫን ልክ k እንደተየቡ አድርጎ ^[k ይልካል። ሲሰናከል k ብቻ ነው የሚላከው።"
 	},
 	"hterm_pref_mouse_paste_button": {
-		"message": "የመዳፊት ለጥፍ አዝራር፣ ወይም በራስ-ለማግኘት አልቦ።\n\nበራስ-ለማግኘት X-11 ባልሆኑ የመሣሪያ ሥርዓቶች (Chrome OS ጨምሮ) ላይ የመሃል መዳፊት አዝራሩን እንጠቀማለን። በX11 ላይ የቀኝ መዳፊት አዝራሩን ነው የምንጠቀመው (ቤተኛው የመስኮት አስተዳዳሪው በመሃል መዳፊት አዝራሩ መለጠፍ ስላለበት)።\n\n0 == የግራ (ዋና) አዝራር።\n1 == የመሃል (ረዳት) አዝራር።\n2 == የቀኝ (ሁለተኛ) አዝራር።\n\nይህ አማራጭ ከቀኝ-ጠቅታ ለጥፍ ቅንብሩ ነጻ ነው።\n\nማስታወሻ፦ ይህ ባለግራ እና ባለቀኝ እጅ መዳፊትን በትክክል ይይዛል።"
+		"message": "ለመለጠፍ ሥራ ላይ የሚውለው የመዳፊት አዝራር።\n\nበራስ-ሰር ለማግኘት የX11 መሣሪያ ስርዓቶች ላልሆኑ (ChromeOS ጨምሮ) የመሃል መዳፊት አዝራሩን እንጠቀማለን። X11 ላይ የቀኝ መዳፊት አዝራሩን እንጠቀማለን (የመስኮት አስተዳዳሪ መለጠፍን በመሃል መዳፊት አዝራር መያዝ ስላለበት)።\n\n0 == የግራ (ዋና) አዝራር።\n1 == የመሃል (ደጋፊ) አዝራር።\n2 == የቀኝ (ሁለተኛ) አዝራር።\n\nይህ አማራጭ ከቀኝ ጠቅታ መለጠፍ ቅንብሩ የተለየ ነው።\n\nማስታወሻ፦ ዋናዎቹ እና ሁለተኛ ደረጃዎቹ አዝራሮች ከግራ እና ከቀኝ እጅ መዳፊቶች ጋር ለእርስዎ ይስተናገዳሉ።"
 	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "በቀኝ መዳፊት አዝራር ጠቅታዎች ላይ ይለጥፉ።\n\nይህ አማራጭ ከ«የመዳፊት-ጠቅታ-ለጥፍ» ቅንብሩ ነፃ ነው።\n\nማስታወሻ፦ ይህ ባለግራ እና ባለቀኝ እጅ መዳፊትን በትክክል ይይዛል።"
+		"message": "በቀኝ የመዳፊት አዝራር ጠቅታዎች ላይ ይለጥፉ።\n\nይህ አማራጭ ከ«የመዳፊት-ጠቅታ-ለጥፍ» ቅንብሩ ነፃ ነው።\n\nማስታወሻ፦ ዋናዎቹ እና ሁለተኛ ደረጃዎቹ አዝራሮች ከግራ እና ከቀኝ እጅ መዳፊቶች ጋር ለእርስዎ ይስተናገዳሉ።"
 	},
 	"hterm_pref_page_keys_scroll": {
-		"message": "እውነት ከሆነ ገጽ ላይ/ታች የተርሚናሉን ማሸብለያ ይቆጣጠራል፣ እና Shift+ገጽ ላይ/Shift-ገጽ ታች ወደ የርቀት አስተናጋጁ ይላካሉ። ሐሰት ከሆነ ገጽ ላይ/ታች ወደ የርቀት አስተናጋጁ ይላኩና Shift+ገጽ ላይ/Shift+ገጽ ታች ያሸበልላል።"
+		"message": "እውነት ከሆነ ገፅ ላይ/ታች የተርሚናሉን ማሸብለያ ይቆጣጠራል፣ እና Shift+ገፅ ላይ/Shift-ገፅ ታች ወደ የርቀት አስተናጋጁ ይላካሉ። ሐሰት ከሆነ ገፅ ላይ/ታች ወደ የርቀት አስተናጋጁ ይላኩና Shift+ገፅ ላይ/Shift+ገፅ ታች ያሸበልላል።"
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "Meta+1..9 ወደ አሳሹ ይተላለፍ እንደሆነ።\n\nይህ htermን በአሳሽ ትር ላይ ሲያሄዱ ጠቃሚ ነው፣ በዚህም የChrome «ወደ ትር ቀይር» ቁልፍ ሰሌዳ አቋራጮችን አያጡም። በትር ላይ እያሄዱ ካልሆኑ እነዚህን ቁልፎች በvim ወይም emacs ውስጥ መጠቀም እንዲቻል ወደ አስተናጋጁ ቢላኩ ይሻላል።\n\nእውነት ከሆነ Meta-1..9 በአሳሹ ነው የሚስተናገደው። ሐሰት ከሆነ Meta-1..9 ወደ አስተናጋጁ ነው የሚላከው። አልቦ ከሆነ ራስ-ማግኘት በአሳሹ መሣሪያ ሥርዓት እና በመስኮቱ አይነት ላይ የተመሠረተ ይሆናል።"
+		"message": "Alt+1..9 ወደ አሳሹ ይተላለፍ እንደሆነ።\n\nይህ htermን በአሳሽ ትር ላይ ሲያሄዱ ጠቃሚ ነው፣ በዚህም የChrome «ወደ ትር ቀይር» ቁልፍ ሰሌዳ አቋራጮችን አያጡም። በትር ላይ እያሄዱ ካልሆኑ እነዚህን ቁልፎች በvim ወይም emacs ውስጥ መጠቀም እንዲቻል ወደ አስተናጋጁ ቢላኩ ይሻላል።\n\nእውነት ከሆነ Alt+1..9 በአሳሹ ነው የሚስተናገደው። ሐሰት ከሆነ Alt+1..9 ወደ አስተናጋጁ ነው የሚላከው። አልቦ ከሆነ ራስ-ማግኘት በአሳሹ መሣሪያ ሥርዓት እና በመስኮቱ ዓይነት ላይ የተመሠረተ ይሆናል።"
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "Ctrl+N ወደ አሳሽ መተላለፍ አለመተላለፉ።\n\nእውነት ከሆነ Ctrl+N እንደ «አዲስ ትር» የቁልፍ ሰሌዳ አቋራጭ ሆኖ በአሳሹ ይስተናገዳል። ሐሰት ከሆነ Ctrl+N ወደ ተቆጣጣሪ ይላካል።"
 	},
 	"hterm_pref_pass_ctrl_number": {
-		"message": "Meta+1..9 ወደ አሳሹ ይተላለፍ እንደሆነ።\n\nይህ htermን በአሳሽ ትር ላይ ሲያሄዱ ጠቃሚ ነው፣ በዚህም የChrome «ወደ ትር ቀይር» ቁልፍ ሰሌዳ አቋራጮችን አያጡም። በትር ላይ እያሄዱ ካልሆኑ እነዚህን ቁልፎች በvim ወይም emacs ውስጥ መጠቀም እንዲቻል ወደ አስተናጋጁ ቢላኩ ይሻላል።\n\nእውነት ከሆነ Meta-1..9 በአሳሹ ነው የሚስተናገደው። ሐሰት ከሆነ Meta-1..9 ወደ አስተናጋጁ ነው የሚላከው። አልቦ ከሆነ ራስ-ማግኘት በአሳሹ መሣሪያ ሥርዓት እና በመስኮቱ አይነት ላይ የተመሠረተ ይሆናል።"
+		"message": "Meta+1..9 ወደ አሳሹ ይተላለፍ እንደሆነ።\n\nይህ htermን በአሳሽ ትር ላይ ሲያሄዱ ጠቃሚ ነው፣ በዚህም የChrome «ወደ ትር ቀይር» ቁልፍ ሰሌዳ አቋራጮችን አያጡም። በትር ላይ እያሄዱ ካልሆኑ እነዚህን ቁልፎች በvim ወይም emacs ውስጥ መጠቀም እንዲቻል ወደ አስተናጋጁ ቢላኩ ይሻላል።\n\nእውነት ከሆነ Meta-1..9 በአሳሹ ነው የሚስተናገደው። ሐሰት ከሆነ Meta-1..9 ወደ አስተናጋጁ ነው የሚላከው። አልቦ ከሆነ ራስ-ማግኘት በአሳሹ መሣሪያ ሥርዓት እና በመስኮቱ ዓይነት ላይ የተመሠረተ ይሆናል።"
 	},
 	"hterm_pref_pass_ctrl_t": {
 		"message": "Ctrl+T ወደ አሳሽ መተላለፍ አለመተላለፉ።\n\nእውነት ከሆነ Ctrl+T እንደ «አዲስ ትር» የቁልፍ ሰሌዳ አቋራጭ ሆኖ በአሳሹ ይስተናገዳል። ሐሰት ከሆነ Ctrl+T ወደ አስተናጋጁ ይላካል።"
@@ -525,16 +567,19 @@
 		"message": "Ctrl+W ወደ አሳሽ መተላለፍ አለመተላለፉ።\n\nእውነት ከሆነ Ctrl+W እንደ «ዝጋ ትር» የቁልፍ ሰሌዳ አቋራጭ ሆኖ በአሳሹ ይስተናገዳል። ሐሰት ከሆነ Ctrl+W ወደ ተቆጣጣሪው ይላካል።"
 	},
 	"hterm_pref_pass_meta_number": {
-		"message": "Meta+1..9 ወደ አሳሹ ይተላለፍ እንደሆነ።\n\nይህ htermን በአሳሽ ትር ላይ ሲያሄዱ ጠቃሚ ነው፣ በዚህም የChrome «ወደ ትር ቀይር» ቁልፍ ሰሌዳ አቋራጮችን አያጡም። በትር ላይ እያሄዱ ካልሆኑ እነዚህን ቁልፎች በvim ወይም emacs ውስጥ መጠቀም እንዲቻል ወደ አስተናጋጁ ቢላኩ ይሻላል።\n\nእውነት ከሆነ Meta+1..9 በአሳሹ ነው የሚስተናገደው። ሐሰት ከሆነ Meta-1..9 ወደ አስተናጋጁ ነው የሚላከው። አልቦ ከሆነ ራስ-ማግኘት በአሳሹ መሣሪያ ሥርዓት እና በመስኮቱ አይነት ላይ የተመሠረተ ይሆናል።"
+		"message": "Meta+1..9 ወደ አሳሹ ይተላለፍ እንደሆነ።\n\nይህ htermን በአሳሽ ትር ላይ ሲያሄዱ ጠቃሚ ነው፣ በዚህም የChrome «ወደ ትር ቀይር» ቁልፍ ሰሌዳ አቋራጮችን አያጡም። በትር ላይ እያሄዱ ካልሆኑ እነዚህን ቁልፎች በvim ወይም emacs ውስጥ መጠቀም እንዲቻል ወደ አስተናጋጁ ቢላኩ ይሻላል።\n\nእውነት ከሆነ Meta+1..9 በአሳሹ ነው የሚስተናገደው። ሐሰት ከሆነ Meta-1..9 ወደ አስተናጋጁ ነው የሚላከው። አልቦ ከሆነ ራስ-ማግኘት በአሳሹ መሣሪያ ሥርዓት እና በመስኮቱ ዓይነት ላይ የተመሠረተ ይሆናል።"
 	},
 	"hterm_pref_pass_meta_v": {
-		"message": "Meta+V ወደ አሳሹ ይተላለፍ እንደሆነ።\n\nበአንዳንድ ስርዓቶች ላይ ይህ ይዘትን ለመለጠፍ ስራ ላይ ይውላል።"
+		"message": "Meta+V ወደ አሳሹ ይተላለፍ እንደሆነ።\n\nበአንዳንድ ስርዓቶች ላይ ይህ ይዘትን ለመለጠፍ ሥራ ላይ ይውላል።"
 	},
 	"hterm_pref_paste_on_drop": {
-		"message": "እውነት ከሆነ ጎትቶ ጣል ማድረግ ተርሚናሉ ላይ ይለጥፋል።\nሐሰት ከሆነ የተጣለው ጽሑፍ ችላ ይባላል።"
+		"message": "እውነት ከሆነ ጎትቶ ጣል ማድረግ ተርሚናሉ ላይ ይለጥፋል።\nሐሰት ከሆነ የተጣለው ጽሁፍ ችላ ይባላል።"
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "ከአስተናጋጁ ለመጣው ውሂብ የተጠበቀው ኮድ ቅየራን ያዋቅራል።\nምሥጠራዎቹ የማይዛመዱ ከሆኑ ምስላዊ ሳንካዎቹ የመታየት ዕድላቸው ከፍ ያለ ነው። \n\nየሚሠሩ እሴቶች «utf-8» እና «raw» ናቸው።"
+	"hterm_pref_screen_border_color": {
+		"message": "በተርሚናል ማያ ገጹ ክፈፍ አካባቢ ያለ ቀለም።\n\nይህ በማያ ገጹ ጫፎች ላይ የሚታዩ መስመሮችን ለመፍጠር በተርሚናል ማያ ገጹ ክፈፍ አካባቢ ያለውን ቀለም ይቆጣጠራል።"
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "በተርሚናል ማያ ገፅ አካባቢ ያለው የክፈፍ መጠን በፒክሴሎች።\n\nይህ በማያ ገጹ ጫፎች ላይ የሚታዩ መስመሮችን ለመፍጠር በተርሚናል ማያ ገጹ ክፈፍ አካባቢ ያለውን መጠን ይቆጣጠራል።"
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "በተርሚናል ማያ ገጹ ጠርዝ ዙሪያ ላይ ያለው የድብዳብ መጠን በፒክሰል።\n\nተጠቃሚው አንዳንድ የሚታይ ድብዳብ በማያ ገጹ ጠርዞች ላይ ማከል እንዲችል ይህ በተርሚናል ማያ ገጹ ዙሪያ ያለውን መጠን ይቆጣጠራል።"
@@ -546,7 +591,7 @@
 		"message": "በተርሚናል ውጽዓት ላይ ወደ ታች ይሸበለል እንደሆነ።"
 	},
 	"hterm_pref_scroll_wheel_may_send_arrow_keys": {
-		"message": "ተለዋጭ የማያ ገጽ ቋጡን ሲጠቀሙ እና DECCKM (የመተግበሪያ ጠቋሚ ቁልፎች) ገቢር ሲሆን የመዳፊት ጎማ ሽብለላ ክስተቶች የቀስት ቁልፎችን ያስመስላሉ።\n\nየShift ቁልፉን በመያዝ ለጊዜው ሊሰናከል ይችላል።\n\nይህ ጠሪዎችን (ያነሰ) ሲጠቀሙ ወይም የመመሪያ ገጾችን ወይም ጽሑፍ አቀናባሪዎችን (vi/nano) ሲያነብቡ ወይም ማያ ገጽ/tmuxን ሲጠቀሙ በተደጋጋሚነት ይመጣል።"
+		"message": "ተለዋጭ የማያ ገፅ ቋጡን ሲጠቀሙ እና DECCKM (የመተግበሪያ ጠቋሚ ቁልፎች) ገቢር ሲሆን የመዳፊት ጎማ ሽብለላ ክስተቶች የቀስት ቁልፎችን ያስመስላሉ።\n\nየShift ቁልፉን በመያዝ ለጊዜው ሊሰናከል ይችላል።\n\nይህ ጠሪዎችን (ያነሰ) ሲጠቀሙ ወይም የመመሪያ ገጾችን ወይም ጽሁፍ አቀናባሪዎችን (vi/nano) ሲያነብቡ ወይም ማያ ገፅ/tmuxን ሲጠቀሙ በተደጋጋሚነት ይመጣል።"
 	},
 	"hterm_pref_scroll_wheel_move_multiplier": {
 		"message": "በፒክሰል ሲለካ የመዳፊት አሸብላይ ጎማ ክስተቶች ማባዣ።\n\nገጹ በምን ያህል ፍጥነት እንደሚሸበለል ይቀይራል።"
@@ -567,13 +612,13 @@
 		"message": "በተርሚናል ሰነዱ ውስጥ የሚካተተው የተጠቃሚ ቅጥ ሉህ ዩአርኤል።"
 	},
 	"hterm_pref_user_css_text": {
-		"message": "ለተርሚናሉ ቅጥ የሚሰራ ብጁ የCSS ጽሑፍ።"
+		"message": "ለተርሚናሉ ቅጥ የሚሰራ ብጁ የCSS ጽሁፍ።"
 	},
 	"hterm_pref_word_break_match_left": {
 		"message": "ከአንድ ምርጫ በስተግራ (መጀመሪያ) ማዛመድን የሚያቆም መደበኛ የሒሳብ ሐረግ።\n\nይህ በመደበኛነት የተወሰኑ ቁምፊዎችን ውድቅ የሚያደርግ የቁምፊ መደብ ነው።\nዱካዎች በተደጋጋሚነት በእነዚህ ስለሚጀምሩ «~» እና «.» በነባሪነት እንፈቅዳለን።"
 	},
 	"hterm_pref_word_break_match_middle": {
-		"message": "በመሃል ውስጥ ካሉ ቁምፊዎች ሁሉ ጋር የሚያዛምድ የሒሳብ መግለጫ።\n\nይህ በመደበኛነት የተወሰኑ ቁምፊዎችን ውድቅ የሚያደርግ የቁምፊ መደብ ነው።\n\nበመጀመሪያው ነጥቡ ዙሪያ ያለውን ምርጫ ለማስፋት ስራ ላይ የሚውል።"
+		"message": "በመሃል ውስጥ ካሉ ቁምፊዎች ሁሉ ጋር የሚያዛምድ የሒሳብ መግለጫ።\n\nይህ በመደበኛነት የተወሰኑ ቁምፊዎችን ውድቅ የሚያደርግ የቁምፊ መደብ ነው።\n\nበመጀመሪያው ነጥቡ ዙሪያ ያለውን ምርጫ ለማስፋት ሥራ ላይ የሚውል።"
 	},
 	"hterm_pref_word_break_match_right": {
 		"message": "ከአንድ ምርጫ በስተቀኝ (መጨረሻ) ማዛመድን የሚያቆም መደበኛ የሒሳብ ሐረግ።\n\nይህ በመደበኛነት የተወሰኑ ቁምፊዎችን ውድቅ የሚያደርግ የቁምፊ መደብ ነው።"
@@ -641,9 +686,6 @@
 	"loading_label": {
 		"message": "በመጫን ላይ…"
 	},
-	"migrate_to_ext": {
-		"message": "ማስታወቂያ፦ እባክዎ ወደ አዲሱ የደህንነት ቁልፍ ቅጥያ ይስደዱ ($1).\nየChrome መተግበሪያዎች ተቋርጠዋል፣ ስለዚህ ይህ ስሪት ዝማኔዎችን መቀበል ያቆማል።\nለተጨማሪ ዝርዝሮች እባክዎ የስደት መመሪያውን ($2) ይመልከቱ።"
-	},
 	"missing_param": {
 		"message": "የሚጎድል ልኬት፦ $1"
 	},
@@ -663,7 +705,7 @@
 		"message": "አንድ ፋይል ተርሚናል ላይ ጣል ያድርጉ"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "የመሥሪያ ማውጫን ለውጥ"
+		"message": "የርቀት መቆጣጠሪያ የሥራ ማውጫን ይለውጡ"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "የዱካዎች ቡድንን ለውጥ"
@@ -675,7 +717,7 @@
 		"message": "የዱካዎች ባለቤት ቀይር"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "አሁን ያለውን የጣቢያ ማያ ገጽ አጽዳ።"
+		"message": "አሁን ያለውን የጣቢያ ማያ ገፅ አጽዳ"
 	},
 	"nasftp_cmd_clip_help": {
 		"message": "አንድ ፋይል ወደ ቅንጥብ ሰሌዳው ይቅዱ (ነባሪ፦ ከጅምሩ 10 ሜቢባይት)"
@@ -687,7 +729,7 @@
 		"message": "የቀለም አጠቃቀምን ቀይር"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "ምንጭን ወደ መድረሻ ቅዳ"
+		"message": "አንድ የርቀት ዱካን ወደ ሌላ የርቀት ዱካ ይቅዱ"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "ፋይሎችን ይሰርዙ"
@@ -705,10 +747,16 @@
 		"message": "ፋይል በማውረድ ላይ፦ $1 እንደ $2"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "ፋይሎችን ያወርዳል"
+		"message": "አንድ ፋይል አውርድ"
 	},
 	"nasftp_cmd_help_help": {
-		"message": "ይህ የእገዛ ማያ ገጽ"
+		"message": "ይህ የእገዛ ማያ ገፅ"
+	},
+	"nasftp_cmd_lcd": {
+		"message": "ኤልሲዲ"
+	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "አካባቢያዊ የሥራ ማውጫን ይለውጡ"
 	},
 	"nasftp_cmd_list": {
 		"message": "ዝርዝር"
@@ -716,8 +764,20 @@
 	"nasftp_cmd_list_help": {
 		"message": "የዝርዝር ማውጫ ዝርዝሮች"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "የአካባቢያዊ ማውጫ ዝርዝሮች ዝርዝር"
+	},
 	"nasftp_cmd_ln_help": {
 		"message": "ወደ ዒላማ በዱካ ጥቆማ አደራረግ ላይ አገናኝን ይፍጠሩ"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "የአሁኑን አካባቢያዊ የሥራ ማውጫ አሳይ"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "አካባቢያዊ የሥራ ማውጫ፦ $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "በርካታ ፋይሎችን አውርድ"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "ማውጫዎችን ይፍጠሩ"
@@ -727,6 +787,24 @@
 	},
 	"nasftp_cmd_move_help": {
 		"message": "ፋይልን ዳግም ሰይም"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "በርካታ ፋይሎችን ስቀል"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "በርካታ ፋይሎች ማውረድ ከቆመበት ቀጥል"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "በርካታ ፋይሎች መስቀል ከቆመበት ቀጥል"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "ምርጫዎች"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "ምርጫን ያቀናብሩ ወይም አያቀናብሩ"
+	},
+	"nasftp_cmd_preferences_line": {
+		"message": "$1፥ $2"
 	},
 	"nasftp_cmd_prompt_help": {
 		"message": "የጥያቄ ኅብረቁምፊን ያቀናብሩ"
@@ -738,7 +816,7 @@
 		"message": "ፋይል በመስቀል ላይ፦ $1 እንደ $2 ($3)"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "አሁን ያለውን የሚሠራ ማውጫ አሳይ"
+		"message": "የአሁኑን የርቀት መቆጣጠሪያ የሥራ ማውጫን አሳይ"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "የርቀት መሥሪያ ማውጫ፦ $1"
@@ -748,6 +826,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "ዱካዎችን በብዙ ዓይነት ለውጥ"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "አንድ ፋይል ማውረድ ከቆመበት ቀጥል"
 	},
 	"nasftp_cmd_reput_help": {
 		"message": "ፋይሎችን መስቀል ከቆመበት ቀጥል"
@@ -776,6 +857,12 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "ወደ ዒላማው በሚጠቁም ዱካ ላይ ተምሳሌታዊ መጠሪያን ይፍጠሩ"
 	},
+	"nasftp_cmd_touch": {
+		"message": "ይንኩ"
+	},
+	"nasftp_cmd_touch_help": {
+		"message": "የፋይሎች መዳረሻ እና ማሻሻያ ጊዜዎችን ያዘምኑ"
+	},
 	"nasftp_cmd_truncate_help": {
 		"message": "ዱካዎችን ወደ 0 ባይቶች ያሳጥሩ"
 	},
@@ -786,7 +873,7 @@
 		"message": "አሁን ያለውን የፕሮቶኮል ስሪት አሳይ"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "SFTP ፕሮቶኮል ስሪት መረጃ፦\n  አካባቢ፦ $1\n  አገልጋይ፦ $1"
+		"message": "SFTP ፕሮቶኮል ስሪት መረጃ፦\n  አካባቢ፦ $1\n  አገልጋይ፦ $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1፦ የፋይል ማብቂያ"
@@ -798,16 +885,16 @@
 		"message": "$1ን ማንበብ አልተሳካም፦ $2"
 	},
 	"nasftp_error_internal": {
-		"message": "ያልተስተናገድ ውስጣዊ ስሕተት፣ እባክዎ ሳንካ ያስገቡ፦ $1"
+		"message": "ያልተስተናገድ ውስጣዊ ስህተት፣ እባክዎ ሳንካ ያስገቡ፦ $1"
 	},
 	"nasftp_error_invalid_number": {
 		"message": "$1: $2: ልክ ያልኾነ ቁጥር: $3"
 	},
 	"nasftp_error_message": {
-		"message": "ስሕተት፦ $1"
+		"message": "ስህተት፦ $1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1፦ የ«$2» ቅጥያ አይገኝም"
+		"message": "$1፦ አስፈላጊ የ«$2» ቅጥያ በዚህ አገልጋይ አይገኝም"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1፦ $2፦ መደበኛ ፋይል አይደለም"
@@ -824,6 +911,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1፦ በጣም ብዙ ነጋሪ እሴቶች"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1፦ ያልታወቀ ነጋሪ እሴት «$2»"
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1፦ ያልታወቀ ትዕዛዝ"
 	},
@@ -835,6 +925,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "$1 ባይት በ$2 ሰከንዶች ($3/ሰ) ተላልፏል"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "ማውረድ እየሰራ ካልሆነ የሚከተለውን ለማሄድ ይሞክሩ፦ $1"
 	},
 	"nassh_options_error": {
 		"message": "ያልታወቀ አማራጭ፦ $1"
@@ -855,7 +948,7 @@
 		"message": "[Pro Tip] Ctrl+W ተርሚናልዎን እንዳይዘጋው «እንደ መስኮት ክፈት»ን ወይም «ሙሉ ማያ»ን ይጠቀሙ!\n[Pro Tip] ተጨማሪ መረጃ ለማግኘት $1ን ይመልከቱ።"
 	},
 	"plugin_loading": {
-		"message": "የNaCl ተሰኪን በመጫን ላይ..."
+		"message": "$1 ፕሮግራምን በመጫን ላይ..."
 	},
 	"plugin_loading_complete": {
 		"message": " ተከናውኗል።"
@@ -877,6 +970,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "የURI ተቆጣጣሪዎች"
+	},
+	"preferences_key_is_local": {
+		"message": "የአካባቢ ምርጫ"
+	},
+	"preferences_key_is_synced": {
+		"message": "የተሰመረ ምርጫ"
 	},
 	"preferences_reset": {
 		"message": "ሁሉም ምርጫዎች ዳግም ተጀምረዋል!"
@@ -903,10 +1002,16 @@
 		"message": "የንባብ መጠን (ኪቢባይት)"
 	},
 	"reconnect_message": {
-		"message": "ዳግም(R) ይገናኝ፣ ሌላ ግንኙነት ይምረጡ(C) ወይም ይውጡ(X)?"
+		"message": "ዳግም(R) ይገናኝ (ነባሪ)፣ ሌላ ግንኙነት ይምረጡ(C) ወይም ይውጡ(X)?"
+	},
+	"relay_auth_error": {
+		"message": "በአቀባይ አገልጋይ ማረጋገጥ ላይ ስህተት፦ $1"
 	},
 	"relay_retry": {
 		"message": "ዳግም በመሞከር ላይ..."
+	},
+	"remove_label": {
+		"message": "አስወግድ"
 	},
 	"request_pin_prompt": {
 		"message": "ቁልፍ $1ን በ«$2 ($3)» ላይ ለመክፈት ፒን ያስገቡ ($4 ሙከራዎች ይቀራሉ)፦"
@@ -916,6 +1021,9 @@
 	},
 	"save_label": {
 		"message": "አስቀምጥ"
+	},
+	"select_label": {
+		"message": "ምረጥ"
 	},
 	"send_feedback_label": {
 		"message": "ግብረመልስ ላክ"
@@ -932,14 +1040,95 @@
 	"ssh_argstr_label": {
 		"message": "የSSH ነጋሪ እሴቶች"
 	},
+	"ssh_cert_check_error": {
+		"message": " አልተሳካም፦ $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "SSH የእውቅና ማረጋገጫን በማደስ ላይ..."
+	},
+	"ssh_cert_check_result": {
+		"message": " ጊዜው እስከሚያበቃ ድረስ ~$1 ሰዓታት"
+	},
+	"ssh_cert_check_start": {
+		"message": "የ SSH የእውቅና ማረጋገጫ እድሳት..."
+	},
 	"stream_open_error": {
 		"message": "ዥረት $1ን መክፈት አልተሳካም፦ $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "ተርሚናልን ማጽዳት"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "ይህ VM በእርስዎ አስተዳዳሪ ተሰናክሏል"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "ንጥሉን ለማጥፋት ሰርዝ የሚለውን ቁልፍ ይጫኑ።"
+	},
 	"terminal_font_unavailable": {
 		"message": "«$1» አይገኝም"
+	},
+	"terminal_home_add_ssh": {
+		"message": "ኤስኤስኤች ያክሉ"
+	},
+	"terminal_home_default_linux_container_label": {
+		"message": "ሊኑክስ"
+	},
+	"terminal_home_developer_settings": {
+		"message": "የገንቢ ቅንብሮች"
+	},
+	"terminal_home_edit_linux": {
+		"message": "Linuxን አርትዕ"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "ኤስኤስኤች ያርትዑ"
+	},
+	"terminal_home_import_identity": {
+		"message": "አስመጣ"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "ሊኑክስን ለማቀናበር የገንቢ አማራጮችን ይጎብኙ"
+	},
+	"terminal_home_manage": {
+		"message": "አቀናብር"
+	},
+	"terminal_home_mount": {
+		"message": "ወደ ፋይሎች አፈናጥጥ"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "ይህን ትር ክፍት እንደሆነ ያቆዩት። ይህን ትር መዝጋት የማፈናጥጥ ግንኙነትን ከፋይሎች ያስወግደዋል።"
+	},
+	"terminal_home_new_linux": {
+		"message": "አዲስ Linux"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "አዲስ የኤስኤስኤች ግንኙነት"
+	},
+	"terminal_home_set_up": {
+		"message": "አዋቅር"
+	},
+	"terminal_home_ssh": {
+		"message": "ኤስኤስኤች"
+	},
+	"terminal_home_ssh_command": {
+		"message": "ትዕዛዝ"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "የግንኙነት ስም"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "ኤስኤስኤች በአስተዳዳሪዎ ተሰናክሏል"
+	},
+	"terminal_home_ssh_empty": {
+		"message": "ከርቀት መሣሪያዎች ጋር ያሉ ግንኙነቶች እዚህ ይመጣሉ"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "መድረሻውን በ\"username@hostname\" ይግለጹ"
+	},
+	"terminal_home_terminal_settings": {
+		"message": "የተርሚናል ቅንብሮች"
+	},
+	"terminal_input_label": {
+		"message": "የተርሚናል ግብዓት"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "የANSI ቀለማት"
@@ -962,6 +1151,12 @@
 	"terminal_name_pref_image": {
 		"message": "ምስል"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "የመስመር ቁመት"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "የኋላ ሽብለላ ገደብ"
+	},
 	"terminal_name_pref_shape": {
 		"message": "ቅርፅ"
 	},
@@ -977,11 +1172,17 @@
 	"terminal_pref_bell": {
 		"message": "ተስሚ የጣቢያ ደውል"
 	},
+	"terminal_pref_line_height": {
+		"message": "የተርሚናል ማያ ገጹ እያንዳንዱ ረድፍ የመስመር ቁመት።"
+	},
 	"terminal_preview_label": {
 		"message": "ቅድመ-ዕይታ"
 	},
 	"terminal_profile_label": {
-		"message": "የአሁኑ መገለጫ"
+		"message": "መገለጫ"
+	},
+	"terminal_profile_name_label": {
+		"message": "የመገለጫ ስም"
 	},
 	"terminal_reset_menu_label": {
 		"message": "ተርሚናልን ዳግም ማስጀመር"
@@ -989,8 +1190,11 @@
 	"terminal_settings_about_label": {
 		"message": "ስለ"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "ምስል በጣም ትልቅ ነው"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "የዳራ ምስል ዩአርኤል። በhttp:// ወይም https:// መጀመር አለበት። ምንም ምስል ላለማስቀመጥ ባዶ እንደሆነ ይተዉት።\n\nለምሳሌ፦\n  https://goo.gl/anedTK"
+		"message": "የጀርባ ምስል ፋይል ከኮምፒውተርዎ ይምረጡ።"
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "ራስ-ሰር"
@@ -1007,6 +1211,15 @@
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "ከግርጌ አስምር"
 	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "አዲስ መገለጫ ይፍጠሩ"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "ይህን መገለጫ የሚጠቀም ማንኛውም ግንኙነት ወደ default መገለጫው የሚለወጥ ይሆናል።"
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "$1 ይወገድ?"
+	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "ገጽታውን ወደ ነባሪው ዳግም ለማቀናበር እንደሚፈልጉ እርግጠኛ ነዎት?"
 	},
@@ -1021,6 +1234,12 @@
 	},
 	"terminal_theme_dark_label": {
 		"message": "ጨለማ"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "አመሻሽ"
+	},
+	"terminal_theme_forest_label": {
+		"message": "ደን"
 	},
 	"terminal_theme_haze_label": {
 		"message": "ጭጋግ ሐምራዊ"
@@ -1107,13 +1326,25 @@
 		"message": "ማሸብለያ አሞሌ"
 	},
 	"terminal_title_pref_text": {
-		"message": "ጽሑፍ"
+		"message": "ጽሁፍ"
 	},
 	"terminal_title_settings": {
 		"message": "ቅንብሮች"
 	},
+	"terminal_title_terminal": {
+		"message": "ተርሚናል"
+	},
 	"terminal_title_theme": {
 		"message": "ገፅታ"
+	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "Tmux መቆጣጠሪያ ስህተት አጋጥሞታል፦"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "የTmux የውህደት ሁነታ ገብሯል። tmuxን ለማላቀቅ ወይም የtmux ትዕዛዞችን ለማስገባት Ctrl-Cን ይጫኑ"
+	},
+	"terminal_too_much_output_message": {
+		"message": "ለማሳወቅ እጅግ ብዙ ውጽዓት ስለሆነ ለማንበብ ወደ ረድፎች በራስ ይሂዱ።"
 	},
 	"terminal_try_again_with_internet": {
 		"message": "ከበይነመረቡ ጋር ይገናኙና እንደገና ይሞክሩ።"
@@ -1125,40 +1356,40 @@
 		"message": "በአንድ መስኮት ውስጥ ሲያሄዱ Ctrl+Shift+N ሌላ ክፍለ-ጊዜ ሊከፍት ይችላል።"
 	},
 	"tip_11": {
-		"message": "ቁልፎች/አቋራጮችን ዳግም ማስተሳሰር ይችላሉ፦ https://goo.gl/LWRndr"
+		"message": "ቁልፎችን/አቋራጮችን ዳግም ማጣመር ይችላሉ፦ https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "ለssh ማረጋገጫ Yubikeysን እና ሌሎች ዘመናዊ ካርዶችን ይጠቀሙ፦ https://goo.gl/Hu2o3v"
+		"message": "Yubikeysን እና ሌሎች ዘመናዊ ካርዶችን ለኤስኤስኤች ማረጋገጫ ይጠቀሙ፦ https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "ምስሎችን በውስጠ-መስመር አሳይ፦ https://goo.gl/MnSysj"
+		"message": "ምስሎችን በውስጠ መስመር አሳይ፦ https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "በቀኝ ጠቅ እያደረጉ ሳለ Ctrlን (በmacOS ላይ Cmdን) መያዝ የአውድ ምናሌን ያመጣል።"
 	},
 	"tip_2": {
-		"message": "hterm-notifyን በመጠቀም ማሳወቂያዎችን በአሳሹ ውስጥ ይታዩ፦ https://goo.gl/ZNxGdF"
+		"message": "hterm-notifyን በመጠቀም ማሳወቂያዎችን በአሳሹ ውስጥ አሳይ፦ https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "«ssh <profile name>»ን በመተየብ ከኦምኒቦክሱ ሆነው ይገናኙ፦ https://goo.gl/V7o8ki"
+		"message": "ከኦምኒቦክስ «ssh<Tab><profile name>»ን በመፃፍ ይገናኙ፦ https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
-		"message": "Chrome OS በSFTP በኩል የፋይል ሥርዓቶችን ማፈናጠጥ እና በፋይሎች መተግበሪያው በኩል ማሰስ ይችላል። ከ«ተገናኝ» ይልቅ «SFTP ማፈናጠጥ»ን ይጠቀሙ።"
+		"message": "ChromeOS በኤስኤፍቲፒ በኩል የፋይል ሥርዓቶችን ማፈናጠጥ እና በፋይሎች መተግበሪያው በኩል ማሰስ ይችላል። ከ«ተገናኝ» ይልቅ «ኤስኤፍቲፒ ማፈናጠጥ»ን ይጠቀሙ።"
 	},
 	"tip_5": {
-		"message": "በድረ-ገጾች ውስጥ የ ssh:// አገናኞችን በመጠቀም ይገናኙ ወይም አንድ ዕልባት ያስቀምጡ፦ https://goo.gl/zS8EZD"
+		"message": "ssh:// links በድረ-ገጾች ውስጥ በመጠቀም ይገናኙ ወይም ዕልባትን ያስቀምጡ፦ https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "መሠረታዊ የ16 ቀለሞች እና 256 ቀለሞች ወይም ሙሉ ባለ24-ቢት ቀለሞችን በመጠቀም የእርስዎን ውጽዓት/ጥያቄን ያቅልሙ፦ http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "ከemacs/vim/ወዘተ ወደ የእርስዎ ቅንጥብ ሰሌዳ ይቅዱ... OSC-52ን በመጠቀም፦ https://goo.gl/XSnyLo"
+		"message": "ከemacs/vim/etc... ወደ እርስዎ ቅንጥብ ሰሌዳ OSC-52ን በመጠቀም ይቅዱ፦ https://hterm.org/x/faq/osc52ን"
 	},
 	"tip_8": {
-		"message": "በchromium-hterm@chromium.org በኩል ከሌሎች ባልደረባ የhterm/Secure Shell ተጠቃሚዎች ጋር ይወያዩ፦ https://goo.gl/RYHiK"
+		"message": "በchromium-hterm@chromium.org በኩል ከሌሎች ባልደረባ የhterm/Secure Shell ተጠቃሚዎች ጋር ይወያዩ፦ https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "ሳንካ አገኙ?  አዲስ ባህሪ ይጠይቁ?  ያሳውቁን፦ https://goo.gl/vb94JY"
+		"message": "ሳንካ አግኝተዋል?  አዲስ ባህሪ ይጠየቅ?  https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "አንድ ያልተጠበቀ ስህተት ተከስቷል፣ ተጨማሪ ዝርዝሮችን ለማግኘት እባክዎ የጃቫስክሪፕት መሥሪያውን ይፈትሹ።"
@@ -1168,6 +1399,9 @@
 	},
 	"unmount_button_label": {
 		"message": "SFTPን ንቀል"
+	},
+	"url_label": {
+		"message": "ዩአርኤል"
 	},
 	"welcome_changelog": {
 		"message": "የለውጥ ምዝግብ ማስታወሻ/ልቀት ማስታወሻዎች፦ $1"

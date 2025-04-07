@@ -1,4 +1,4 @@
-// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Copyright 2020 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -6,23 +6,44 @@
  * @fileoverview Common code for terminal and it settings page.
  */
 
-// TODO(lxj@google.com) Move code duplicated in both terminal and settings here.
+import {lib} from '../../libdot/index.js';
+import {hterm} from '../../hterm/index.js';
 
-// The value of an entry is true if it is a web font from fonts.google.com,
-// otherwise it is a local font. Note that the UI shows the fonts in the same
-// order as the entries'.
-//
-// @type {!Map<string, boolean>}
-export const SUPPORTED_FONT_FAMILIES = new Map([
-  // The first font is the default font. It must be a local font.
-  ['Noto Sans Mono', false],
-  ['Cousine', false],
-  ['Roboto Mono', true],
-  ['Inconsolata', true],
-  ['Source Code Pro', true],
-]);
-export const DEFAULT_FONT_FAMILY = SUPPORTED_FONT_FAMILIES.keys().next().value;
-export const SUPPORTED_FONT_SIZES = [10, 11, 12, 13, 14, 16, 18, 20];
+import {migrateFilesystemFromDomToIndexeddb} from './nassh_fs.js';
+
+// Fonts which are installed in ChromeOS.
+/** @type {!Array<string>} */
+const LOCAL_FONTS = [
+  'Noto Sans Mono',
+  'Cousine',
+];
+// Fonts available as web fonts from fonts.google.com.
+/** @type {!Array<string>} */
+export const SUPPORTED_FONT_FAMILIES = [
+  'Anonymous Pro',
+  'Courier Prime',
+  'Cousine',
+  'Cutive Mono',
+  'Fira Code',
+  'Fira Mono',
+  'IBM Plex Mono',
+  'Inconsolata',
+  'JetBrains Mono',
+  'Nanum Gothic Coding',
+  'Noto Sans Mono',
+  'PT Mono',
+  'Roboto Mono',
+  'Share Tech Mono',
+  'Source Code Pro',
+  'Space Mono',
+  'Ubuntu Mono',
+];
+// 'Noto Sans Mono' is the default local font.
+export const DEFAULT_FONT_FAMILY = 'Noto Sans Mono';
+export const SUPPORTED_FONT_SIZES = [10, 11, 12, 13, 14, 15, 16, 18, 20];
+export const SUPPORTED_LINE_HEIGHT = [1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8,
+  1.9, 2];
+
 // Numeric chrome version (e.g. 78). `null` if fail to detect.
 export const CHROME_VERSION = (function() {
   const matches = navigator.userAgent.match(/Chrome\/(\d+)/);
@@ -59,6 +80,19 @@ export const DEFAULT_FONT_SIZE = 13;
 export const DEFAULT_SCREEN_PADDING_SIZE = 8;
 export const DEFAULT_THEME = 'dark';
 
+export const DEFAULT_VM_NAME = 'termina';
+export const DEFAULT_CONTAINER_NAME = 'penguin';
+
+export const PARAM_NAME_MOUNT_PATH = 'mount_path';
+export const PARAM_NAME_MOUNT = 'mount';
+export const PARAM_NAME_SETTINGS_PROFILE = 'settings_profile';
+export const PARAM_NAME_SFTP = 'sftp';
+export const PARAM_NAME_TMUX = 'tmux';
+
+// Cache the url at the first opportunity. The url normally should not change,
+// so this is being defensive.
+export const ORIGINAL_URL = new URL(globalThis.location.href);
+
 /**
  * Convert a font family to a CSS string.
  *
@@ -66,11 +100,9 @@ export const DEFAULT_THEME = 'dark';
  * @return {string}
  */
 export function fontFamilyToCSS(fontFamily) {
-  if (fontFamily === DEFAULT_FONT_FAMILY) {
-    return `'${fontFamily}', 'Powerline For ${fontFamily}'`;
-  }
-  return `'${fontFamily}', 'Powerline For ${fontFamily}', ` +
-      `'${DEFAULT_FONT_FAMILY}'`;
+  const fallback =
+      fontFamily === DEFAULT_FONT_FAMILY ? '' : `, '${DEFAULT_FONT_FAMILY}'`;
+  return `'${fontFamily}'${fallback}`;
 }
 
 /**
@@ -84,7 +116,7 @@ export function normalizeCSSFontFamily(cssFontFamily) {
   for (let fontFamily of cssFontFamily.split(',')) {
     // The regex can never fail, so it is safe to just use the result.
     fontFamily = fontFamily.match(/^\s*['"]?(.*?)['"]?\s*$/)[1];
-    if (SUPPORTED_FONT_FAMILIES.has(fontFamily)) {
+    if (SUPPORTED_FONT_FAMILIES.includes(fontFamily)) {
       return fontFamily;
     }
   }
@@ -92,8 +124,30 @@ export function normalizeCSSFontFamily(cssFontFamily) {
 }
 
 /**
- * Define prefs for terminal which are not used by hterm, or that have a
- * different default.
+ * Local storage key for background image.
+ *
+ * @param {!lib.PreferenceManager} prefs The preference manager.
+ * @return {string}
+ */
+export function backgroundImageLocalStorageKey(prefs) {
+  return backgroundImageLocalStorageKeyForProfileId(
+    prefs.prefix.split('/')[3]);
+}
+
+/**
+ * Local storage key for background image.
+ *
+ * @param {string} profileId profile ID
+ * @return {string}
+ */
+export function backgroundImageLocalStorageKeyForProfileId(profileId) {
+  return 'background-image-' + profileId;
+}
+
+/**
+ * Change default values for some existing prefs and define new ones. Note that
+ * for the new prefs, you might get incorrect value if this is called after
+ * `prefs.readStorage()`.
  *
  * @param {!lib.PreferenceManager} prefs The preference manager.
  */
@@ -111,8 +165,23 @@ export function definePrefs(prefs) {
   prefs.definePreference('pass-ctrl-number', false);
   prefs.definePreference('pass-ctrl-tab', true);
   prefs.definePreference('screen-padding-size', DEFAULT_SCREEN_PADDING_SIZE);
+
+  // Add new prefs.
   prefs.definePreference('theme', DEFAULT_THEME);
   prefs.definePreference('theme-variations', {});
+  prefs.definePreference('line-height', 1);
+  // Negative value means "unlimited".
+  prefs.definePreference('scrollback-limit', 10000);
+
+  // Background image multi-profile migration.
+  // TODO(joelhockey): Remove after M120.
+  const oldKey = 'background-image';
+  const newKey = 'background-image-default';
+  const img = window.localStorage.getItem(oldKey);
+  if (img) {
+    window.localStorage.setItem(newKey, img);
+    window.localStorage.removeItem(oldKey);
+  }
 }
 
 /**
@@ -121,14 +190,6 @@ export function definePrefs(prefs) {
  * @param {!lib.PreferenceManager} prefs The preference manager.
  */
 export function normalizePrefsInPlace(prefs) {
-
-  prefs.set('font-family', fontFamilyToCSS(normalizeCSSFontFamily(
-      /** @type {string} */(prefs.get('font-family')))));
-
-  if (!SUPPORTED_FONT_SIZES.includes(prefs.get('font-size'))) {
-    prefs.set('font-size', DEFAULT_FONT_SIZE);
-  }
-
   // Remove alpha from background-color.
   const backgroundColor = lib.colors.normalizeCSS(
       /** @type {string} */(prefs.get('background-color')));
@@ -143,95 +204,321 @@ export function normalizePrefsInPlace(prefs) {
 }
 
 /**
- * Load a web font into a document object.
+ * Add a listener to 'foreground-color' and 'background-color' prefs to update
+ * outer body color and favicon.
  *
- * @param {!Document} document The document to load the web font into.
- * @param {string} fontFamily The font family to load.
- * @param {?string=} link_id The id for the <link> element. Existing element
- *     with the same id will be removed first. If this is not specified, a
- *     default value will be used.
- * @return {!Promise<boolean>} Reject if cannot load the font. Otherwise, it
- *     resolves to a boolean indicating whether the font is a web font or not.
+ * @param {!lib.PreferenceManager} prefs The preference manager.
  */
-export function loadWebFont(document, fontFamily, link_id) {
-  return new Promise((resolve, reject) => {
-    link_id = link_id || 'terminal:web-font-link';
-    if (!SUPPORTED_FONT_FAMILIES.get(fontFamily)) {
-      // Not a web font.
-      resolve(false);
-      return;
-    }
-
-    const head = document.querySelector('head');
-    let link = head.querySelector(`#${CSS.escape(link_id)}`);
-    if (link) {
-      link.remove();
-    }
-    link = document.createElement('link');
-    link.id = link_id;
-    link.href = `https://fonts.googleapis.com/css2?family=` +
-        `${encodeURIComponent(fontFamily)}&display=swap`;
-    link.rel = 'stylesheet';
-    link.addEventListener('load', async () => {
-      // 'X' is the character of which hterm measures the size. For the font
-      // size, the default one is used because it probably does not matter.
-      const fonts = await document.fonts.load(
-          `${DEFAULT_FONT_SIZE}px "${fontFamily}"`, 'X');
-      if (fonts.length === 0) {
-        reject(new Error('Unable to load fonts'));
-      } else {
-        resolve(true);
-      }
-    });
-    link.addEventListener('error',
-        () => reject(new Error('Unable to load css')));
-    head.appendChild(link);
+export function watchColors(prefs) {
+  const esc = encodeURIComponent;
+  const updateFavicon = (fg, bg) => {
+    const link = document.querySelector('head link[rel="icon"]');
+    link.href = `data:image/svg+xml,
+      <svg xmlns="http://www.w3.org/2000/svg" width="48px" height="48px"
+          viewBox="0 0 48 48">
+        <polyline points="7,17 20,24 7,31" stroke-width="5" fill="none"
+            stroke="${esc(fg)}"/>
+        <line x1="23" y1="36" x2="38" y2="36" stroke-width="5"
+            stroke="${esc(fg)}"/>
+      </svg>`;
+  };
+  prefs.addObserver('foreground-color', (color) => {
+    updateFavicon(color, prefs.get('background-color'));
+  });
+  prefs.addObserver('background-color', (color) => {
+    document.body.style.backgroundColor = /** @type {string} */ (color);
+    updateFavicon(prefs.get('foreground-color'), color);
   });
 }
 
 /**
- * Load local Powerline web fonts.
- *
- * @param {!Document} document The document to load into.
+ * A font manager to load (web) fonts. Normally, a `document` should only have
+ * one font manager.
  */
-export function loadPowerlineWebFonts(document) {
-  const style = document.createElement('style');
-  style.textContent = Array.from(SUPPORTED_FONT_FAMILIES.keys()).map((f) => `
-      @font-face {
-        font-family: 'Powerline For ${f}';
-        src: url('../fonts/PowerlineFor${f.replace(/\s/g, '')}.woff2')
-             format('woff2');
-        font-weight: normal bold;
-        unicode-range:
-            U+2693,U+26A1,U+2699,U+270E,U+2714,U+2718,U+273C,U+279C,U+27A6,
-            U+2B06-2B07,U+E0A0-E0D4;
-      }
-  `).join('');
-  document.head.appendChild(style);
-}
-
-/**
- * Set up a title cache handler, which sets the document title to the cached
- * value immediately if it exists, and set up a mutation observer to update the
- * cached value to the *first* new document title.
- */
-export function setUpTitleCacheHandler() {
-  const cacheTitle = window.localStorage.getItem('cachedTitle');
-  if (cacheTitle !== null) {
-    document.title = cacheTitle;
+export class FontManager {
+  /**
+   * @param {!Document} doc
+   */
+  constructor(doc) {
+    this.document_ = doc;
+    // Store ongoing or successful promises for loading fonts.
+    this.loadFontsPromises_ = new Map();
   }
-  (new MutationObserver(function(mutations, observer) {
-    observer.disconnect();
-    window.localStorage.setItem('cachedTitle', mutations[0].target.textContent);
-  })).observe(document.querySelector('title'), {childList: true});
+
+  /**
+   * Load a font. Note that normally, only the latin font set is guaranteed to
+   * be loaded when this function is done.
+   *
+   * @param {string} cssFontFamily We will call normalizeCSSFontFamily() on
+   *     this, and load the returning font family.
+   * @return {!Promise<void>}
+   */
+  async loadFont(cssFontFamily) {
+    const fontFamily = normalizeCSSFontFamily(cssFontFamily);
+
+    if (LOCAL_FONTS.includes(fontFamily)) {
+      // Not a web font.
+      return;
+    }
+
+    let promise = this.loadFontsPromises_.get(fontFamily);
+    if (!promise) {
+      promise = this.loadFontImpl_(fontFamily).catch((error) => {
+        /* eslint-disable-next-line no-new */
+        new Notification(
+            hterm.messageManager.get('TERMINAL_FONT_UNAVAILABLE', [fontFamily]),
+            {
+              body: hterm.messageManager.get(
+                  'TERMINAL_TRY_AGAIN_WITH_INTERNET'),
+              tag: 'TERMINAL_FONT_UNAVAILABLE',
+            },
+        );
+
+        // Delete it from the cache so that we will retry the next time.
+        this.loadFontsPromises_.delete(fontFamily);
+
+        throw error;
+      });
+
+      this.loadFontsPromises_.set(fontFamily, promise);
+    }
+
+    return promise;
+  }
+
+  /**
+   * @param {string} fontFamily Not cssFontFamily.
+   * @return {!Promise<void>}
+   */
+  async loadFontImpl_(fontFamily) {
+    await this.insertStyleSheet_(`https://fonts.googleapis.com/css2?family=` +
+        `${encodeURIComponent(fontFamily)}&display=swap`);
+    // 'X' is the character from which hterm measures the size. For the font
+    // size, the default one is used because it probably does not matter.
+    const fonts = await this.document_.fonts.load(
+        `${DEFAULT_FONT_SIZE}px "${fontFamily}"`, 'X');
+    if (fonts.length === 0) {
+      throw new Error(`Unable to load fonts ${fontFamily}`);
+    }
+  }
+
+  /**
+   * @param {string} url Url to the style sheet.
+   * @return {!Promise<void>}
+   */
+  async insertStyleSheet_(url) {
+    const link = this.document_.createElement('link');
+    link.href = url;
+    link.rel = 'stylesheet';
+    return new Promise((resolve, reject) => {
+      link.addEventListener('load', () => resolve());
+      link.addEventListener('error',
+          () => reject(new Error(`Unable to insert style sheet for ${url}`)));
+      this.document_.head.appendChild(link);
+    });
+  }
+}
+
+export const fontManager = new FontManager(document);
+
+/**
+ * @typedef {{
+ *            alternative_emulator: (boolean|undefined),
+ *          }}
+ */
+export let OsInfo;
+
+/**
+ * @type {?OsInfo}
+ */
+let OS_INFO;
+
+/**
+ * Pre-fetch data for getOSInfo().
+ *
+ * @return {!Promise<void>}
+ */
+async function prefetchOSInfo() {
+  if (chrome.terminalPrivate) {
+    return new Promise((resolve) => {
+      chrome.terminalPrivate.getOSInfo((info) => {
+        OS_INFO = info;
+        resolve();
+      });
+    });
+  } else {
+    // Set it to something approriate for the testing environment.
+    OS_INFO = {
+      tast: false,
+    };
+  }
 }
 
 /**
- * Re-dispatch an event on the element.
+ * Common initialization logic that should be executed once at the beginning.
+ *
+ * @return {!Promise<void>}
+ */
+export async function init() {
+  // See https://crbug.com/1364172#c6 for why we are overriding it. Note that
+  // this is safe because Terminal SWA sets a restricted
+  // CrossOriginOpenerPolicy.
+  lib.f.openWindow = window.open.bind(window);
+
+  // These initialization tasks should not affect each other, so we run them
+  // concurrently.
+  return Promise.all([
+      hterm.initPromise.then(() => {
+        hterm.messageManager.useCrlf = true;
+        return hterm.messageManager.findAndLoadMessages(
+                   lib.f.getURL('/_locales/$1/messages.json'));
+      }),
+      prefetchOSInfo(),
+      // Load hterm.messageManager from /_locales/<lang>/messages.json.
+      // Migrate over the DOM filesystem to the new indexeddb-fs.
+      // TODO(vapier): Delete this with R110+.
+      migrateFilesystemFromDomToIndexeddb().catch((e) => {
+        console.error('Error migrating filesystem', e);
+      }),
+  ]).then(() => {});
+}
+
+/**
+ * Return the pre-fetched os info from `chrome.terminalPrivate.getOSInfo()`.
+ *
+ * @return {!OsInfo}
+ */
+export function getOSInfo() {
+  if (!OS_INFO) {
+    throw new Error('OS_INFO is not initialized');
+  }
+  return OS_INFO;
+}
+
+/**
+ * @param {{
+ *   windowChannelName: string,
+ *   driverChannelName: string,
+ *   settingsProfileId: (?string|undefined)
+ * }} obj
+ * @return {string}
+ */
+export function composeTmuxUrl(
+    {windowChannelName, driverChannelName, settingsProfileId}) {
+  const url = new URL(ORIGINAL_URL.origin);
+  url.pathname = '/html/terminal.html';
+
+  const paramValue = JSON.stringify({windowChannelName, driverChannelName});
+  const settingsProfileParam = settingsProfileId ?
+      `&${PARAM_NAME_SETTINGS_PROFILE}=${settingsProfileId}` : '';
+  url.search = `?${PARAM_NAME_TMUX}=${paramValue}${settingsProfileParam}`;
+
+  return url.toString();
+}
+
+/**
+ * @param {{
+ *   settingsProfileId: (string|null|undefined),
+ *   hash: (string|undefined),
+ *   isSftp: (boolean|undefined),
+ *   isMount: (boolean|undefined),
+ *   mountPath: (?string|undefined),
+ * }} params
+ * @return {string}
+ */
+export function composeSshUrl(params) {
+  const url = new URL(ORIGINAL_URL.origin);
+  url.pathname = '/html/terminal_ssh.html';
+  if (params.hash) {
+    url.hash = params.hash;
+  }
+  if (params.settingsProfileId &&
+        params.settingsProfileId !== hterm.Terminal.DEFAULT_PROFILE_ID) {
+    url.searchParams.append(
+        PARAM_NAME_SETTINGS_PROFILE, params.settingsProfileId);
+  }
+  if (params.isSftp) {
+    url.searchParams.append(PARAM_NAME_SFTP, 'true');
+  }
+  if (params.isMount) {
+    url.searchParams.append(PARAM_NAME_MOUNT, 'true');
+  }
+  if (params.mountPath) {
+    url.searchParams.append(PARAM_NAME_MOUNT_PATH, params.mountPath);
+  }
+  return url.toString();
+}
+
+/**
+ * Re-dispatch an event on the element. Note that some events are "composed" and
+ * can cross shadow boundary [1], so you don't need this for them.
+ *
+ * [1] https://developers.google.com/web/fundamentals/web-components/shadowdom#events
  *
  * @param {!HTMLElement} element
  * @param {!Event} event
  */
 export function redispatchEvent(element, event) {
     element.dispatchEvent(new event.constructor(event.type, event));
+}
+
+/**
+ * Await to sleep.
+ *
+ * @param {number} ms
+ * @return {!Promise<void>}
+ */
+export async function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/**
+ * Return a new "scheduler" function. When the function is called, it will
+ * schedule the `callback` to be called after `delay` time. It also returns a
+ * promise, which is fulfilled after the callback is called. The function does
+ * nothing if it is called again and the last one hasn't timed out yet.
+ *
+ * TODO: This can probably replace some other existing scheduling code (search
+ * "schedule" in the source code).
+ *
+ * @param {function()} callback
+ * @param {number} delay
+ * @return {function(): !Promise<void>} The schedule function.
+ */
+export function delayedScheduler(callback, delay) {
+  let donePromise = null;
+  return () => {
+    if (!donePromise) {
+      donePromise = new Promise((resolve) => {
+        setTimeout(() => {
+          donePromise = null;
+          callback();
+          resolve();
+        }, delay);
+      });
+    }
+    return donePromise;
+  };
+}
+
+/**
+ * Position an element by setting the "top" and "left" css value. The position
+ * will be adjusted if the element's bottom right corner is outside the window.
+ *
+ * @param {!HTMLElement} element
+ * @param {{x: number, y: number}} position
+ */
+export function positionElementWithinWindow(element, position) {
+  function adjust(pos, size, boundary) {
+    if (pos + size <= boundary) {
+      return pos;
+    }
+    // The right/bottom of the element exceeds the boundary. We need to move
+    // left/up to make room for it.
+    return Math.max(0, boundary - size);
+  }
+
+  const {height, width} = element.getBoundingClientRect();
+  element.style.top = `${adjust(position.y, height, window.innerHeight)}px`;
+  element.style.left = `${adjust(position.x, width, window.innerWidth)}px`;
 }

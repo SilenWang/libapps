@@ -35,6 +35,9 @@
 	"command_startup_failed": {
 		"message": "Ukuqalisa i-$1 kwehlulekile: $2"
 	},
+	"confirm_button_label": {
+		"message": "Qinisekisa"
+	},
 	"connect_button_label": {
 		"message": "Xhuma"
 	},
@@ -47,17 +50,11 @@
 	"connection_dialog_name": {
 		"message": "Ibhokisi lokuxhuma"
 	},
-	"console_crosh_options_notice": {
-		"message": "Kade wazi ukuthi kukhona ikhasi lezinketho elikhethekile?\nAsisekho isidingo sokuguqula okuthi 'term_' ngokuqondile!\nCindezela i-$1 ukuyivula, noma chofoza:\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "Kade wazi ukuthi kukhona ikhasi lezinketho elikhethekile?\nAsisekho isidingo sokushintsha i-term_' ngokuqondile!\n$1"
-	},
 	"delete_button_label": {
 		"message": "Susa"
 	},
 	"disconnect_message": {
-		"message": "I-plugin ye-NaCl iphume ngekhodi yesimo $1."
+		"message": "Uhlelo luphume nekhodi yesimo esithi $1."
 	},
 	"faq_menu_label": {
 		"message": "I-FAQ"
@@ -101,6 +98,9 @@
 	"field_username_placeholder": {
 		"message": "igama lomsebenzisi"
 	},
+	"file_label": {
+		"message": "Ifayela"
+	},
 	"found_relay": {
 		"message": "Ithole iseva yokudlulisela: $1"
 	},
@@ -119,11 +119,29 @@
 	"hterm_button_block": {
 		"message": "Vimba"
 	},
+	"hterm_button_close": {
+		"message": "Vala"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "Vala ibha yokuthola"
+	},
+	"hterm_button_find": {
+		"message": "Thola"
+	},
+	"hterm_button_next": {
+		"message": "Okulandelayo"
+	},
 	"hterm_button_page_down": {
 		"message": "Yehla ekhasini"
 	},
 	"hterm_button_page_up": {
 		"message": "Khuphuka ekhasini"
+	},
+	"hterm_button_previous": {
+		"message": "Okwangaphambilini"
+	},
+	"hterm_find_result_count": {
+		"message": "okufanayo okungu-$1"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "Ukulayisha i-$1 kwehlulekile"
@@ -236,6 +254,12 @@
 	"hterm_name_pref_environment": {
 		"message": "Ukwehluka kwendawo"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "Thola umbala wokugqamisa imiphumela"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "Thola umbala wokugqamisa imiphumela ekhethiwe"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "Umndeni wefonti yombhalo"
 	},
@@ -260,6 +284,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "Sebenzisa ukubophezela/izinqamuleli zekhibhodi ye-OS ezenzakalelayo"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "Usayizi wogqinsi wobude bomugqa"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "Okhiye bemidiya ngabathi Fkeys"
 	},
@@ -276,7 +303,7 @@
 		"message": "Ukuziphatha kokuskrola kokhiye wokuthi Khuphuka/Yehla Ekhasini"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "U-Alt+1..9 ushintsha ukuziphatha kwethebhu"
+		"message": "U-Alt+1..9 ushintsha ukuziphatha kwethebhu/kohlelo lokusebenza"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "U-Ctrl+N ukuziphatha kwewindi okusha"
@@ -302,8 +329,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "Vumela ukuhudula udedele ukunamathisela"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "Thola umbhalo wekhodi"
+	"hterm_name_pref_screen_border_color": {
+		"message": "Umbala womngcele wesikrini"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "Usayizi womngcele wesikrini"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "Usayizi wogqinsi lwesikrini"
@@ -347,6 +377,9 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "Ukuyeka ukukhetha ukunweba ngokuzenzekelayo (ngakwesokudla)"
 	},
+	"hterm_notify_copy": {
+		"message": "Kukopishiwe"
+	},
 	"hterm_options_button_label": {
 		"message": "Izinketho"
 	},
@@ -360,7 +393,7 @@
 		"message": "Ukuthi uvumele yini umsingathi wokulawula-kude ukubonisa izithombe kutheminali.\n\nNgokuzenzakalelayo, sixwayisa kuze kube yilapho kwenziwe isinqumo."
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "Uma kusethiwe, kuhlehlisa i-Chrome OS Alt+Backspace->Delete kokumepha kabusha, ukuze u-Alt+Backspace abe ngu-Alt+Backspace."
+		"message": "Uma kusethiwe, kuhlehlisa i-Chrome OS Alt+Backspace->Delete ukumepha kabusha, ukuze u-Alt+Backspace abe ngu-Alt+Backspace."
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "Khetha ukuthola i-AltGr heuristic.\n\n'null': Thola ngokuzenzekelayo ngokususelwe ku-navigator.language:\n      'en-us' => 'none', else => 'right-alt'\n'none': Khubaza noma yikuphi ukulingisa i-AltGr.\n'ctrl-alt': U-Ctrl+Alt usho u-AltGr.\n'left-alt': Iya ngakwesokunxele u-Alt usho AltGr.\n'right-alt': Iya ngakwesokudla u-Alt usho AltGr."
@@ -378,7 +411,7 @@
 		"message": "Umbala wangemuva wombhalo ongenazo ezinye izibaluli zombala."
 	},
 	"hterm_pref_background_image": {
-		"message": "Inani le-CSS lomfanekiso ongemuva Kuyeke kungenaso isithombe.\n\nNgokwesibonelo:\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "Inani le-CSS lomfanekiso ongemuva Kuyeke kungenaso isithombe.\n\nNgokwesibonelo:\n  url(https://hterm.org/x/example/bg-img)\n  linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "Inani le-CSS lokuma komfanekiso wangemuva.\n\nNgokwesibonelo:\n  10% 10%\n  center"
@@ -461,6 +494,12 @@
 	"hterm_pref_environment": {
 		"message": "Isethi yokuqalisa yokwehluka kwendawo, njengento."
 	},
+	"hterm_pref_find_result_color": {
+		"message": "Umbala wangemuva wokugqamisa imiphumela yokuthola."
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "Umbala wangemuva wokugqamisa umphumela wokuthola okhethiwe."
+	},
 	"hterm_pref_font_family": {
 		"message": "Umndeni wefonti ozenzakalelayo wombhalo wetheminali."
 	},
@@ -480,10 +519,13 @@
 		"message": "Uma kuyiqiniso, u-Home/End ulawula ibha yokuskrola yetheminali futhi u-Shift+Home/Shift+End uthunyelwa kumsingathi wokulawula kude. Uma kungamanga, u-Home/End uthunyelwa kumsingathi wokulawula kude futhi u-Shift+Home/Shift+End uyaskrola."
 	},
 	"hterm_pref_keybindings": {
-		"message": "Imephu yokulandelana kokhiye kwizenzo zokhiye. Ukulandelana kokhiye kufaka phakathi okhiye bokushintsha abayiqanda noma ngaphezulu kulandelwa ikhodi yokhiye. Amakhodi wokhiye angaba izinombolo ze-decimal noma ze-hexadecimal, noma inkomba yokhiye. Izenzo zokhiye zingacaciswa njengeyunithi yezinhlamvu yokuthumela kumsingathi, noma inkomba yesenzo. Ukuthola incazelo egcwele yefomethi, bona ku-https://goo.gl/LWRndr.\n\nIsampula lokubhophezela okhiye:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Sawubona Mhlaba'\"\n}"
+		"message": "Imephu yokulandelana kokhiye kwizenzo zokhiye. Ukulandelana kokhiye kufaka phakathi okhiye bokushintsha abayiqanda noma ngaphezulu kulandelwa ikhodi yokhiye. Amakhodi wokhiye angaba izinombolo ze-decimal noma ze-hexadecimal, noma inkomba yokhiye. Izenzo zokhiye zingacaciswa njengeyunithi yezinhlamvu yokuthumela kumsingathi, noma inkomba yesenzo. Ukuthola incazelo egcwele yefomethi, bona ku-https://hterm.org/x/docs/keyboard-bindings.\n\nIsampula lokubhophezela okhiye:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Sawubona Mhlaba'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "Ukuthi ukubophezela kwekhibhodi ye-OS kufanele kuhlonishwe yini esikhundleni sokuthathela ukusetshenziswa kwe-hterm ngokwayo."
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "Usayizi wogqinsi kuma-pixel phakathi komugqa ngamunye wesikrini setheminali."
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "Uma kuyiqiniso, guqula okhiye bemidiya babe okulinganayo kwabo kwe-Fkey. Uma kungamanga, vumela isiphequluli sibambe okhiye."
@@ -491,14 +533,17 @@
 	"hterm_pref_meta_sends_escape": {
 		"message": "Thumela isiqalo se-ESC lapho ucindezela ukhiye ngenkathi ubambe ukhiye we-Meta.\n\nNgokwesibonelo, lapho kunikwe amandla, ukucindezela u-Meta+K kuzothumela okuthi ^[k sengathi uthayiphe u-Escape no-k. Lapho kukhutshaziwe, u-k kuphela ozothunyelwa."
 	},
+	"hterm_pref_mouse_paste_button": {
+		"message": "Inkinobho yegundane yokusetshenziselwa ukunamathisela.\n\nUkuthola ngokuzenzekelayo, sizosebenzisa inkinobho yegundane ephakathi nendawo ezinkundleni ezingezona eze-X11 (okuhlanganisa i-Chrome OS). Ku-X11, sizosebenzisa inkinobho yegundane engakwesokudla (njengoba umphathi wewindi kufanele asingathe ukunamathisela ngenkinobho yegundane ephakathi nendawo).\n\n0 == inkinobho (eyinhloko) engakwesokunxele.\n1 == inkinobho (yesikhashana) ephakathi nendawo.\n2 == inkinobho (yesibili) engakwesokudla.\n\nLe nketho ayincikile kwisethingi yokunamathisela kokuchofoza ngakwesokudla.\n\nQaphela: Izinkinobho eziyinhloko nezesibili uphathelwa zona ngegundane eliphathwa ngakwesokunxele nangakwesokudla."
+	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "Namathisela ngokuchofoza ngakwesokudla kwinkinobho yegundane .\n\nLe nketho ayisekelwe kwisethingi \"yenkinobho yokunamathisela ngegundane\".\n\nQaphela: Lokhu kuzobamba kahle igundane lesandla esingakwesokunxele nesingakwesokudla."
+		"message": "Namathisela ngokuchofoza ngakwesokudla kwinkinobho yegundane .\n\nLe nketho ayisekelwe kwisethingi \"yenkinobho yokunamathisela ngegundane\".\n\nQaphela: Izinkinobho eziyinhloko nezesibili uphathelwa zona ngegundane eliphathwa ngakwesokunxele nangakwesokudla."
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "Uma kuyiqiniso, u-Page Up/Page Down ulawula ibha yokuskrola yetheminali futhi u-Shift+Page Up/Shift+Page Down uthunyelwa kumsingathi wokulawula kude. Uma kungamanga, u-Page Up/Page Down uthunyelwa kumsingathi wokulawula kude futhi u-Shift+Page Up/Shift+Page Down uyaskrola."
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "Ukuthi u-Alt+1..9 udluliselwe yini kwisiphequluli.\n\nLokhu kuwusizo lapho usebenzisa i-hterm kuthebhu yesiphequluli, ukuze ungalahlekelwa izinqamuleli zekhibhodi ze-Chrome zokuthi \"shintshela kwithebhu\". Lapho kungasebenzi kuthebhu kungcono ukuthumela labo khiye kumsingathi ukuze basetshenziswe ku-vim noma ku-emacs.\n\nUma kuyiqiniso, u-Alt+1..9 uzosingathwa isiphequluli. Uma kungamanga, u-Alt+1..9 uzothunyelwa kumsingathi. Uma kuyize, thola ngokuzenzekelayo ngokususelwe kwinkundla yesiphequluli nohlobo lewindi."
+		"message": "Ukuthi u-Alt+1..9 udluliselwe yini kwisiphequluli.\n\nLokhu kuwusizo lapho usebenzisa i-hterm kuthebhu yesiphequluli, ukuze ungalahlekelwa izinqamuleli zekhibhodi ezithi \"shintshela kwithebhu/kuhlelo lokusebenza\" ze-Chrome. Lapho kungasebenzi kuthebhu kungcono ukuthumela labo khiye kumsingathi ukuze basetshenziswe ku-vim noma ku-emacs.\n\nUma kuyiqiniso, u-Alt+1..9 uzosingathwa isiphequluli. Uma kungamanga, u-Alt+1..9 uzothunyelwa kumsingathi. Uma kuyize, thola ngokuzenzekelayo ngokususelwe kwinkundla yesiphequluli nohlobo lewindi."
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "Ukuthi i-Ctrl+N iyadluliswa yini kwisiphequluli.\n\nUma kuyiqiniso, i-Ctrl+N izobanjwa isiphequluli njengesinqamuleli sekhibhodi \"sewindi elisha\". Uma kungamanga, i-Ctrl+N izothunyelwa kumsingathi."
@@ -524,8 +569,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "Uma kuyiqiniso, Umbhalo ohuduliwe wadedelwa uzonamathisela kwitheminali.\nUma kungamanga, umbhalo odedeliwe uzozitshwa."
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "Setha umbhalo wekhodi olindelekile wedatha etholakele kusuka kumsingathi.\nUma umbhalo wekhodi ungafani, iziphazamisi ezibukwayo zingase zingabonwa.\n\nAmanani avumelekile ngu-utf-8' no-'raw'."
+	"hterm_pref_screen_border_color": {
+		"message": "Umbala womngcele ozungeze isikrini setheminali.\n\nLokhu kulawula umbala womngcele ozungeze isikrini setheminali ukuze udale umugqa obonakalayo emingceleni yesikrini."
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "Usayizi womngcele kumaphikseli azungeze isikrini setheminali.\n\nLokhu kulawula usayizi womngcele ozungeze isikrini setheminali ukuze udale umugqa obonakalayo emingceleni yesikrini."
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "Usayizi wogqinsi kuma-pixel ozungeze umngcele wesikrini setheminali.\n\nLokhu kulawula usayizi womngcele ozungeze isikrini setheminali ukuze umsebenzisi akwazi ukwengeza ugqinsi olubonakalayo onqenqemeni lwesikrini."
@@ -632,11 +680,11 @@
 	"loading_label": {
 		"message": "Iyalayisha..."
 	},
-	"migrate_to_ext": {
-		"message": "Isaziso: Sicela uthuthele kwisandiso esisha se-Secure Shell ($1).\nIzinhlelo Zokusebenza Ze-Chrome zihoxisiwe, ngakho le nguqulo izoyeka ukuthola izibuyekezo.\nSicela ubone umhlahlandlela wokuthuthela ku-($2) ukuthola imininingwane eyengeziwe."
-	},
 	"missing_param": {
 		"message": "Uhlala olulahlekile: $1"
+	},
+	"mosh_name": {
+		"message": "I-Mosh"
 	},
 	"mount_button_label": {
 		"message": "Ukukhweza i-SFTP"
@@ -654,7 +702,7 @@
 		"message": "Lahla ifayela kwitheminali"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "Shintsha uhla lwemibhalo olusebenzayo"
+		"message": "Shintsha uhla lwemibhalo lokusebenza ukude"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "Shintsha amaqembu wezindlela"
@@ -669,7 +717,7 @@
 		"message": "sula"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "Sula isikrini setheminali samanje."
+		"message": "Sula isikrini setheminali samanje"
 	},
 	"nasftp_cmd_clip": {
 		"message": "namathisela"
@@ -690,7 +738,7 @@
 		"message": "kopisha"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "Kopisha umthombo endaweni"
+		"message": "Kopisha indlela ekude kumzila okude ohlukile"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "Susa amafayela"
@@ -714,7 +762,7 @@
 		"message": "Ukulanda ifayela: $1 njenge-$2"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "Landa amafayela"
+		"message": "Dawuniloda ifayela elilodwa"
 	},
 	"nasftp_cmd_help": {
 		"message": "usizo"
@@ -722,20 +770,50 @@
 	"nasftp_cmd_help_help": {
 		"message": "Lesi sikrini sosizo"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "Shintsha uhla lwemibhalo olusebenzayo lwasendaweni"
+	},
 	"nasftp_cmd_list": {
 		"message": "uhlu"
 	},
 	"nasftp_cmd_list_help": {
 		"message": "Yenza uhlu lwemininingwane yohla lwemibhalo"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "Imininingwane yohla lwemibhalo lwasendaweni"
+	},
 	"nasftp_cmd_ln_help": {
 		"message": "Dala isixhumanisi kwindlela ekhomba kwithagethi"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "Bonisa uhla lwemibhalo olusebenza lwamanje lwasendaweni"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "Uhla lwemibhalo olusebenzayo lwasendaweni: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "Dawuniloda amafayela amaningi"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "Dalal izinhla zemibhalo"
 	},
 	"nasftp_cmd_move_help": {
 		"message": "Qamba kabusha ifayela"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "Layisha amafayela amaningi"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "Qhubeka nokudawuniloda amafayela amaningi"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "Qhubeka nokulayisha amafayela amaningi"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "okuncamelayo"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "Setha noma ungasethi okuncamelayo"
 	},
 	"nasftp_cmd_prompt": {
 		"message": "xwayisa"
@@ -750,7 +828,7 @@
 		"message": "Ukulayisha ifayela: $1 njenge-$2 ($3)"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "Bonisa uhla lwemibhalo olusebenzayo lwamanje"
+		"message": "Bonisa uhla lwemibhalo lwamanje olusebenza ukude"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "Uhla lwemibhalo esebenza kude: $1"
@@ -760,6 +838,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "Izindlela ze-canonicalize"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "Qhubeka nokudawuniloda ifayela elilodwa"
 	},
 	"nasftp_cmd_reput_help": {
 		"message": "Qalisa kabusha ukulayisha amafayela"
@@ -788,6 +869,12 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "Dala i-symlink endleleni eya kuthagethi"
 	},
+	"nasftp_cmd_touch": {
+		"message": "thinta"
+	},
+	"nasftp_cmd_touch_help": {
+		"message": "Buyekeza izikhathi zokufinyelela nokulungiswa kwamafayela"
+	},
 	"nasftp_cmd_truncate_help": {
 		"message": "Fushanisa izindlela zibe amabhayithi angu-0"
 	},
@@ -801,7 +888,7 @@
 		"message": "Bonisa inguqulo yephrothokholi yamanje"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "Ulwazi lwenguqulo yephrothokholi ye-SFTP:\n  indawo: $1\n  iseva: $1"
+		"message": "Ulwazi lwenguqulo yephrothokholi ye-SFTP:\n  indawo: $1\n  iseva: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: ukuphela kwefayela"
@@ -822,7 +909,7 @@
 		"message": "IPHUTHA: $1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: '$2' isandiso asitholakali"
+		"message": "$1: isandiso se-'$2' esidingekile asitholakali ngale seva"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2: akulona ifayela elivamile"
@@ -836,6 +923,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: ukuphikisana okuningi kakhulu"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: ukuphikisana okungaziwa '$2'"
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: umyalo ongaziwa"
 	},
@@ -847,6 +937,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "Amabhayithi angu-$1 adluliswe ngamasekhondi angu-$2 ($3/s)"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "Uma ukudawuniloda kungasebenzi, zama ukuqalisa: $1"
 	},
 	"nassh_options_error": {
 		"message": "Inketho engaziwa: $1"
@@ -867,7 +960,7 @@
 		"message": "[Ithiphu] Sebenzisa okuthi 'Vula njengewindi' noma 'Isikrini esigcwele' ukugwema i-Ctrl+W ekuvaleni itheminali yakho!\n[Ithiphu] Bona i-$1 ukuthola ulwazi olwengeziwe."
 	},
 	"plugin_loading": {
-		"message": "Ilayisha i-plugin ye-NaCl..."
+		"message": "Ilayisha uhlelo lwe-$1..."
 	},
 	"plugin_loading_complete": {
 		"message": " kwenziwe."
@@ -889,6 +982,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "Izibambi ze-URI"
+	},
+	"preferences_key_is_local": {
+		"message": "Okuncanyelwayo kwendawo"
+	},
+	"preferences_key_is_synced": {
+		"message": "Okuncanyelwayo okuvunyelanisiwe"
 	},
 	"preferences_reset": {
 		"message": "Zonke izinketho zisethwe kabsha!"
@@ -915,10 +1014,16 @@
 		"message": "Usayizi wokufunda (KiB)"
 	},
 	"reconnect_message": {
-		"message": "(R)Xhuma kabusha, (C)Khetha olunye uxhumo, noma (X)Phuma?"
+		"message": "(R)Xhuma kabusha (okuzenzekelayo), (C)Khetha olunye uxhumo, noma (X)Phuma?"
+	},
+	"relay_auth_error": {
+		"message": "Iphutha lokugunyaza ngeseva yesidlulisi: $1"
 	},
 	"relay_retry": {
 		"message": "Izama futhi..."
+	},
+	"remove_label": {
+		"message": "Susa"
 	},
 	"request_pin_prompt": {
 		"message": "Faka i-PIN ukuvula ukhiye$1 ku-'$2 ($3)' (ukuzama okungu-$4 okusele):"
@@ -928,6 +1033,9 @@
 	},
 	"save_label": {
 		"message": "Londoloza"
+	},
+	"select_label": {
+		"message": "Khetha"
 	},
 	"send_feedback_label": {
 		"message": "Thumela Impendulo"
@@ -941,14 +1049,98 @@
 	"ssh_argstr_label": {
 		"message": "Ukuphikisana kwe-SSH"
 	},
+	"ssh_cert_check_error": {
+		"message": " kwehlulekile: $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "Ivuselela isitifiketi se-SSH..."
+	},
+	"ssh_cert_check_result": {
+		"message": " ~amahora angu-$1 kuze kube ukuphelelwa isikhathi"
+	},
+	"ssh_cert_check_start": {
+		"message": "Ihlola ukuvuselelwa kwesitifiketi se-SSH..."
+	},
 	"stream_open_error": {
 		"message": "Ukuvula ukusakaza $1 kwehlulekile: $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "Ukusula itheminali"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "Le VM ikhutshazwe ngumlawuli wakho"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "Cindezela ukhiye wokusula ukuze usule lento."
+	},
 	"terminal_font_unavailable": {
 		"message": "I-\"$1\" ayitholakali"
+	},
+	"terminal_home_add_ssh": {
+		"message": "Engeza i-SSH"
+	},
+	"terminal_home_default_identity": {
+		"message": "[Okuzenzekelayo]"
+	},
+	"terminal_home_default_linux_container_label": {
+		"message": "I-Linux"
+	},
+	"terminal_home_developer_settings": {
+		"message": "Amasethingi Kanjiniyela"
+	},
+	"terminal_home_edit_linux": {
+		"message": "Hlela i-Linux"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "Hlela i-SSH"
+	},
+	"terminal_home_import_identity": {
+		"message": "Ngenisa"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "Vakashela Izinketho Zikanjiniyela ukuze uphathe i-Linux"
+	},
+	"terminal_home_manage": {
+		"message": "Phatha"
+	},
+	"terminal_home_mount": {
+		"message": "Khweza ku-Files"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "Gcina le thebhu ivuliwe. Ukuvala le thebhu kuzosusa uxhumo lokukhweza kusuka ku-Files."
+	},
+	"terminal_home_new_linux": {
+		"message": "I-Linux entsha"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "Uxhumano olusha lwe-SSH"
+	},
+	"terminal_home_set_up": {
+		"message": "Setha"
+	},
+	"terminal_home_ssh": {
+		"message": "I-SSH"
+	},
+	"terminal_home_ssh_command": {
+		"message": "Umyalo"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "Igama loxhumano"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "I-SSH ikhutshazwe ngumlawuli wakho."
+	},
+	"terminal_home_ssh_empty": {
+		"message": "Ukuxhuma kumadivayisi akude kuzovela lapha"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "Cacisa indawo oya kuyo ngokuthi \"username@hostname\""
+	},
+	"terminal_home_terminal_settings": {
+		"message": "Amasethingi Etheminali"
+	},
+	"terminal_input_label": {
+		"message": "Okokufaka kwetheminali"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "Imibala ye-ANSI"
@@ -971,6 +1163,12 @@
 	"terminal_name_pref_image": {
 		"message": "Isithombe"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "Ubude bomugqa"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "Umkhawulo wokuskrolela emuva"
+	},
 	"terminal_name_pref_shape": {
 		"message": "Umumo"
 	},
@@ -986,11 +1184,17 @@
 	"terminal_pref_bell": {
 		"message": "Isikhalisi setheminali esizwakalayo."
 	},
+	"terminal_pref_line_height": {
+		"message": "Ubude bomugqa womugqa ngamunye wesikrini setheminali."
+	},
 	"terminal_preview_label": {
 		"message": "Buka kuqala"
 	},
 	"terminal_profile_label": {
-		"message": "Iphrofayela yamanje"
+		"message": "Iphrofayela"
+	},
+	"terminal_profile_name_label": {
+		"message": "Igama lephrofayela"
 	},
 	"terminal_reset_menu_label": {
 		"message": "Ukusetha kabusha itheminali"
@@ -998,8 +1202,11 @@
 	"terminal_settings_about_label": {
 		"message": "Mayelana"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "Isithombe sikhulu kakhulu"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "I-URL yomfanekiso ongemuva. Kumele kuqale ngokuthi 'http://' noma 'https://'. Kuyeke kungenaso isithombe.\n\nNgokwesibonelo:\n  https://goo.gl/anedTK"
+		"message": "Khetha ifayela lomfanekiso ongemuva ovela kukhompuyutha yakho."
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "Okuzenzakalelayo"
@@ -1016,6 +1223,15 @@
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "Dwebela"
 	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "Sungula iphrofayela entsha"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "Noma yikuphi ukuxhumana okusebenzisa le phrofayela kuzoshintshwa kube yiphrofayela ezenzakalelayo"
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "Susa u-$1?"
+	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "Uqinisekile ukuthi ufuna ukusetha kabusha itimu ibe okuzenzakalelayo kwayo?"
 	},
@@ -1030,6 +1246,12 @@
 	},
 	"terminal_theme_dark_label": {
 		"message": "Okugqwalile"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "Ukuhlwa"
+	},
+	"terminal_theme_forest_label": {
+		"message": "Ihlathi"
 	},
 	"terminal_theme_light_label": {
 		"message": "Okukhanyayo"
@@ -1118,8 +1340,20 @@
 	"terminal_title_settings": {
 		"message": "Izilungiselelo"
 	},
+	"terminal_title_terminal": {
+		"message": "Itheminali"
+	},
 	"terminal_title_theme": {
 		"message": "Itimu"
+	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "Isilawuli se-Tmux sihlangabezane nephutha:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "Imodi yokuhlanganisa ye-Tmux yenziwe yasebenza. Cindezela u-Ctrl-C ukuze ukhiphe i-tmux, noma faka imiyalo ye-tmux"
+	},
+	"terminal_too_much_output_message": {
+		"message": "Okukhiphayo kuningi kakhulu ongamenyezelwa, funa emigqeni ngokwenza ukuze ufunde."
 	},
 	"terminal_try_again_with_internet": {
 		"message": "Xhuma ku-inthanethi bese uphinde uzame."
@@ -1131,40 +1365,40 @@
 		"message": "Lapho kusebenza kwiwindi, u-Ctrl+Shift+N ungakwazi ukuvula enye iseshini."
 	},
 	"tip_11": {
-		"message": "Ungashintsha ukuziphatha kokhiye/izinqamuleli: https://goo.gl/LWRndr"
+		"message": "Ungashintsha ukuziphatha kokhiye/izinqamuleli: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "Sebenzisa i-Yubikeys namanye amakhadi asmathi ukufakazela ubuqiniso be-ssh: https://goo.gl/Hu2o3v"
+		"message": "Sebenzisa i-Yubikeys namanye amakhadi asmathi ukufakazela ubuqiniso be-ssh: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "Bonisa izithombe emgqeni: https://goo.gl/MnSysj"
+		"message": "Bonisa izithombe emgqeni: https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "Ukubamba u-Ctrl (u-Cmd ku-macOS) ngenkathi uchofoza ngakwesokudla kuletha imenyu yokuqukethwe."
 	},
 	"tip_2": {
-		"message": "Bonisa izaziso kwisiphequluli usebenzisa i-hterm-notify: https://goo.gl/ZNxGdF"
+		"message": "Bonisa izaziso kwisiphequluli usebenzisa i-hterm-notify: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "Xhuma kusuka ku-omnibox ngokuthayipha okuthi 'ssh <profile name>': https://goo.gl/V7o8ki"
+		"message": "Xhumeka kusuka ku-omnibox ngokuthayipha ukuthi 'ssh<Tab><profile name>': https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
-		"message": "I-Chrome OS ingakhweza amasistimu wefayela nge-SFTP futhi iphequlule ngezinhlelo zokusebenza zamafayela. Sebenzisa okuthi 'SFTP Mount' esikhundleni sokuthi 'Xhuma'."
+		"message": "I-Chrome OS ingakhweza amasistimu wefayela nge-SFTP futhi ibhrawuze ngama-app amafayela. Sebenzisa okuthi 'Ukukhweza kwe-SFTP' esikhundleni sokuthi 'Xhuma'."
 	},
 	"tip_5": {
-		"message": "Xhuma usebenzisa okuthi sh:// links emakhasini ewebhu, noma londoloza ibhukhimakhi: https://goo.gl/zS8EZD"
+		"message": "Xhuma usebenzisa amalinki we-ssh:// emakhasini ewebhu, noma londoloza ibhukhimakhi: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "Faka umbala kokukhiphayo kwakho/isexwayiso usebenzisa imibala eyinhloko engu-16 nengu-256 kanye nemibala engu-24-bit: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "Kopishela ebhodini lakho lokunamathisela kusuka ku-emacs/vim/etc... usebenzisa i-OSC-52: https://goo.gl/XSnyLo"
+		"message": "Kopishela ebhodini lakho lokunamathisela kusuka ku-emacs/vim/etc... usebenzisa i-OSC-52: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "Xoxa nabasebenzisi be-hterm/Secure Shell users nge-chromium-hterm@chromium.org: https://goo.gl/RYHiK"
+		"message": "Xoxa nabasebenzisi be-hterm/Secure Shell users nge-chromium-hterm@chromium.org: https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "Uthole isiphazamisi?  Cela isici esisha?  Sazise: https://goo.gl/vb94JY"
+		"message": "Uthole isiphazamisi?  Cela isakhi esisha?  Sazise: https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "Iphutha elingalindelekile livelile, sicela uhlole ikhonsoli ye-JavaScript ngemininingwane eminingi."
@@ -1174,6 +1408,9 @@
 	},
 	"unmount_button_label": {
 		"message": "Susa ukukhweza i-SFTP"
+	},
+	"url_label": {
+		"message": "I-URL"
 	},
 	"welcome_changelog": {
 		"message": "Shintsha ilogi/khulula amanothi: $1"

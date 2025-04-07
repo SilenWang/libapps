@@ -1,12 +1,12 @@
-// Copyright 2017 The Chromium OS Authors. All rights reserved.
+// Copyright 2017 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
 
 /**
  * @fileoverview Message manager test suite.
  */
+
+import {lib} from '../index.js';
 
 describe('lib_message_manager_tests.js', () => {
 
@@ -16,7 +16,7 @@ describe('lib_message_manager_tests.js', () => {
  */
 it('processI18nAttribute', () => {
   const mm = new lib.MessageManager([]);
-  const node = window.document.createElement('span');
+  const node = globalThis.document.createElement('span');
   node.setAttribute('id', 'spic-and-span');
 
   // Test missing i18n.

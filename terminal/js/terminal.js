@@ -1,38 +1,44 @@
-// Copyright 2019 The Chromium OS Authors. All rights reserved.
+// Copyright 2019 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import {definePrefs, loadPowerlineWebFonts, loadWebFont, normalizeCSSFontFamily}
-    from './terminal_common.js';
+/**
+ * @fileoverview
+ * @suppress {moduleLoad}
+ */
+
+import {lib} from '../../libdot/index.js';
+import {hterm} from '../../hterm/index.js';
+
+import {composeTmuxUrl, getOSInfo, watchColors} from './terminal_common.js';
+import {createEmulator} from './terminal_emulator.js';
+import {terminalImport} from './terminal_import.js';
+import {LaunchInfo, SSHLaunchInfo, getTerminalInfoTracker}
+    from './terminal_info.js';
+import {ClientWindow as TmuxClientWindow, TmuxControllerDriver}
+    from './terminal_tmux.js';
 
 export const terminal = {};
 
-/** @type {!lib.PreferenceManager} */
+/** @type {!hterm.PreferenceManager} */
 window.preferenceManager;
 
 /**
  * The Terminal command.
  *
- * This class defines a command that can be run in an hterm.Terminal instance.
  * The Terminal command uses the terminalPrivate extension API to create and
- * use the vmshell process on a Chrome OS machine.
+ * use the vmshell process on a ChromeOS machine.
  *
- * @param {{
-     commandName: string,
- *   args: !Array<string>,
- * }} argv The argument object passed in from the Terminal.
+ * @param {!hterm.Terminal} term
  * @constructor
  */
-terminal.Command = function(argv) {
-  this.commandName = argv.commandName;
-  this.argv_ = argv;
-  this.io = null;
-  this.keyboard_ = null;
+terminal.Command = function(term) {
+  this.term_ = term;
+  this.io_ = this.term_.io;
   // We pass this ID to chrome to use for startup text which is sent before the
-  // vsh process is created and we receive an ID from openTerminalProcess.
+  // vsh process is created and we receive an ID from openVmShellProcess.
   this.id_ = Math.random().toString().substring(2);
-  argv.args.push(`--startup_id=${this.id_}`);
-  this.isFirstOutput = false;
+  this.isFirstOutput_ = false;
 };
 
 /**
@@ -54,110 +60,98 @@ terminal.openOptionsPage = function() {
 };
 
 /**
- * Either send a ^N or open a new tabbed terminal window.
- *
- * @this {!hterm.Keyboard.KeyMap}
- * @param {!KeyboardEvent} e The event to process.
- * @param {!hterm.Keyboard.KeyDef} k
- * @return {!hterm.Keyboard.KeyDefFunction|string} Key action or sequence.
- */
-terminal.onCtrlN = function(e, k) {
-  if (e.shiftKey || this.keyboard.terminal.passCtrlN) {
-    return function(e, k) {
-      chrome.terminalPrivate.openWindow(() => {});
-      return hterm.Keyboard.KeyActions.CANCEL;
-    };
-  }
-
-  return '\x0e';
-};
-
-/**
- * Adds bindings for terminal such as options page and some extra Chrome OS
- * system key bindings when 'keybindings-os-defaults' pref is set. Reloads
- * current bindings if needed.
- *
- * @param {!hterm.Terminal} term
- */
-terminal.addBindings = function(term) {
-  Object.assign(hterm.Keyboard.Bindings.OsDefaults['cros'], {
-    // Dock window left/right.
-    'Alt+BRACKET_LEFT': 'PASS',
-    'Alt+BRACKET_RIGHT': 'PASS',
-    // Maximize/minimize window.
-    'Alt+EQUAL': 'PASS',
-    'Alt+MINUS': 'PASS',
-  });
-  if (term.getPrefs().get('keybindings-os-defaults')) {
-    term.keyboard.bindings.clear();
-    term.keyboard.bindings.addBindings(
-        /** @type {!Object} */ (term.getPrefs().get('keybindings') || {}),
-        true);
-  }
-
-  term.keyboard.bindings.addBinding('Ctrl+Shift+P', function() {
-    terminal.openOptionsPage();
-    return hterm.Keyboard.KeyActions.CANCEL;
-  });
-};
-
-/**
  * Static initializer.
  *
  * This constructs a new hterm.Terminal instance and instructs it to run
  * the Terminal command.
  *
  * @param {!Element} element The element that is to be decorated.
- * @return {!hterm.Terminal} The new hterm.Terminal instance.
+ * @param {!LaunchInfo} launchInfo launch info.
+ * @return {!Promise<!hterm.Terminal>} The new hterm.Terminal instance.
  */
-terminal.init = function(element) {
-  const params = new URLSearchParams(document.location.search);
-  const term = new hterm.Terminal();
+terminal.init = async function(element, launchInfo) {
+  const profileId = launchInfo.settingsProfileId ||
+      hterm.Terminal.DEFAULT_PROFILE_ID;
+
+  const storage = new lib.Storage.TerminalPrivate();
+  const term = await createEmulator({storage, profileId});
 
   term.decorate(element);
-  const runTerminal = function() {
+  term.installKeyboard();
+  watchColors(term.getPrefs());
+  const runTerminal = async function() {
     term.onOpenOptionsPage = terminal.openOptionsPage;
-    term.keyboard.keyMap.keyDefs[78].control = terminal.onCtrlN;
-    terminal.addBindings(term);
-    term.setCursorPosition(0, 0);
-    term.setCursorVisible(true);
-    term.runCommandClass(
-        terminal.Command, 'vmshell', params.getAll('args[]'));
 
-    term.command.keyboard_ = term.keyboard;
-  };
-  term.onTerminalReady = function() {
-    const prefs = term.getPrefs();
-    definePrefs(prefs);
-    terminal.watchBackgroundColor(prefs);
-    terminal.watchBackgroundImage(term);
+    /** @type {?TmuxControllerDriver} */
+    let tmuxControllerDriver = null;
 
-    loadPowerlineWebFonts(term.getDocument());
-    const onFontFamilyChanged = async (cssFontFamily) => {
-      const fontFamily = normalizeCSSFontFamily(cssFontFamily);
-      // If the user changes font quickly enough, we might have a pending
-      // loadWebFont() task, but it should be harmless. Potentially, we can
-      // implement a cancellable promise so that we can cancel it.
-      try {
-        await loadWebFont(term.getDocument(), fontFamily);
-      } catch (error) {
+    tmuxControllerDriver = new TmuxControllerDriver({
+      term,
+      onOpenWindow: ({driver, channelName}) => {
+        chrome.terminalPrivate.openWindow({
+          url: composeTmuxUrl({
+            windowChannelName: channelName,
+            driverChannelName: driver.channelName,
+            settingsProfileId: launchInfo.settingsProfileId,
+          }),
+          asTab: true,
+        });
+      },
+    });
+    tmuxControllerDriver.install();
+
+    if (launchInfo.tmux) {
+      const {windowChannelName, driverChannelName} = launchInfo.tmux;
+      if (windowChannelName) {
         /* eslint-disable-next-line no-new */
-        new Notification(
-            terminal.msg('TERMINAL_FONT_UNAVAILABLE', [fontFamily]),
-            {
-              body: terminal.msg('TERMINAL_TRY_AGAIN_WITH_INTERNET'),
-              tag: 'TERMINAL_FONT_UNAVAILABLE',
-            },
-        );
+        new TmuxClientWindow({
+          channelName: windowChannelName,
+          term,
+        });
+        return;
+      }
+
+      // There is no window channel name. This happens when we are at a new tab,
+      // and the parent tab is a tmux window. We should open a new tmux window
+      // for the tab.
+      //
+      // TODO(1252271): When we are running vsh, new tab will follow the CWD of
+      // the current tab. We might want to do the same for tmux.
+      try {
+        await TmuxClientWindow.open({driverChannelName, term});
+      } catch (error) {
+        // TODO(1252271): i18n this.
+        term.print(`Failed to connect to the tmux process: ` +
+            error.toString());
+      }
+      return;
+    }
+
+    if (launchInfo.ssh) {
+      // We handle the needRedirect case in another place.
+      if (!launchInfo.ssh.needRedirect) {
+        runNassh(term, storage, launchInfo.ssh, tmuxControllerDriver);
+      }
+      return;
+    }
+
+    const terminalCommand = new terminal.Command(term);
+    terminalCommand.run(launchInfo);
+  };
+
+  term.onTerminalReady = function() {
+    // TODO(lxj): remove this after we drop hterm support.
+    term.handleOnTerminalReady();
+
+    const prefKey = 'settings.accessibility';
+    const prefChanged = (prefs) => {
+      if (prefs.hasOwnProperty(prefKey)) {
+        term.setAccessibilityEnabled(prefs[prefKey] || !!getOSInfo().tast);
       }
     };
-    onFontFamilyChanged(prefs.get('font-family'));
-    prefs.addObserver('font-family', onFontFamilyChanged);
-
-    chrome.terminalPrivate.onA11yStatusChanged.addListener(
-        (enabled) => term.setAccessibilityEnabled(enabled));
-    chrome.terminalPrivate.getA11yStatus((enabled) => {
-      term.setAccessibilityEnabled(enabled);
+    chrome.terminalPrivate.onPrefChanged.addListener(prefChanged);
+    chrome.terminalPrivate.getPrefs([prefKey], (prefs) => {
+      prefChanged(prefs);
       runTerminal();
     });
   };
@@ -181,9 +175,9 @@ terminal.init = function(element) {
  * @param {string} type Type of the event.
  *             'stdout': Process output detected.
  *             'exit': Process has exited.
- * @param {string} text Text that was detected on process output.
+ * @param {string|!ArrayBuffer} data Data that was detected on process output.
  */
-terminal.Command.prototype.onProcessOutput_ = function(id, type, text) {
+terminal.Command.prototype.onProcessOutput_ = function(id, type, data) {
   if (id !== this.id_) {
     return;
   }
@@ -195,36 +189,38 @@ terminal.Command.prototype.onProcessOutput_ = function(id, type, text) {
     this.exit(0);
     return;
   }
-  this.io.print(text);
+
+  if (data instanceof ArrayBuffer) {
+    this.io_.writeUTF8(data);
+  } else {
+    // Older version of terminal private api gives strings.
+    //
+    // TODO(1260289): Remove this.
+    this.io_.print(data);
+  }
   this.isFirstOutput_ = false;
 };
 
 /**
  * Start the terminal command.
  *
- * This is invoked by the terminal as a result of terminal.runCommandClass().
+ * @param {!LaunchInfo} launchInfo
  */
-terminal.Command.prototype.run = function() {
-  this.io = this.argv_.io.push();
-
+terminal.Command.prototype.run = function(launchInfo) {
   if (!chrome.terminalPrivate) {
-    this.io.println(
+    this.io_.println(
         'Launching terminal failed: chrome.terminalPrivate not found');
     this.exit(1);
     return;
   }
 
-  this.io.onVTKeystroke = this.io.sendString = this.sendString_.bind(this);
-
-  this.io.onTerminalResize = this.onTerminalResize_.bind(this);
   chrome.terminalPrivate.onProcessOutput.addListener(
       this.onProcessOutput_.bind(this));
-  document.body.onunload = this.close_.bind(this);
 
   const pidInit = (id) => {
     if (id === undefined) {
-      this.io.println(
-          `Launching ${this.commandName} failed: ${lib.f.lastError('')}`);
+      this.io_.println(
+          `Launching vmshell failed: ${lib.f.lastError('')}`);
       this.exit(1);
       return;
     }
@@ -233,19 +229,24 @@ terminal.Command.prototype.run = function() {
     this.id_ = id;
     this.isFirstOutput_ = true;
 
+    this.io_.onVTKeystroke = this.io_.sendString = this.sendString_.bind(this);
+    this.io_.onTerminalResize = this.onTerminalResize_.bind(this);
+    document.body.onunload = this.close_.bind(this);
+
     // Setup initial window size.
     this.onTerminalResize_(
-        this.io.terminal_.screenSize.width,
-        this.io.terminal_.screenSize.height);
+        this.io_.terminal_.screenSize.width,
+        this.io_.terminal_.screenSize.height);
   };
 
-  // TODO(crbug.com/1056049): Remove openTerminalProcess once chrome supports
-  // openVmshellProcess on all releases.
-  if (chrome.terminalPrivate.openVmshellProcess) {
-    chrome.terminalPrivate.openVmshellProcess(this.argv_.args, pidInit);
+  if (launchInfo.crosh) {
+    chrome.terminalPrivate.openTerminalProcess('crosh', [], pidInit);
   } else {
-    chrome.terminalPrivate.openTerminalProcess(
-        this.commandName, this.argv_.args, pidInit);
+    const args = [`--startup_id=${this.id_}`, ...launchInfo.vsh.args];
+    chrome.terminalPrivate.openVmshellProcess(args, (id) => {
+      pidInit(id);
+      launchInfo.vsh.terminalId = id;
+    });
   }
 };
 
@@ -300,46 +301,94 @@ terminal.Command.prototype.exit = function(code) {
   this.close_();
   window.onbeforeunload = null;
 
-  if (code == 0) {
-    this.io.pop();
-    if (this.argv_.onExit) {
-      this.argv_.onExit(code);
-    }
+  if (code === 0 && this.term_.getPrefs().get('close-on-exit')) {
+    window.close();
   }
 };
 
 /**
- * Add a listener to 'background-color' pref and set it on the outer body.
- * to update tab and frame colors.
- *
- * @param {!lib.PreferenceManager} prefs The preference manager.
- */
-terminal.watchBackgroundColor = function(prefs) {
-  prefs.addObserver('background-color', (color) => {
-    document.body.style.backgroundColor = /** @type {string} */ (color);
-  });
-};
-
-/**
- * Set background image from local storage if exists, else use pref.
- *
  * @param {!hterm.Terminal} term
+ * @param {!lib.Storage} storage
+ * @param {!SSHLaunchInfo} ssh
+ * @param {?TmuxControllerDriver} tmuxControllerDriver
  */
-terminal.watchBackgroundImage = function(term) {
-  const key = 'background-image';
-  const setBackgroundImage = (dataUrl) => {
-    term.setBackgroundImage(
-        dataUrl ? `url(${dataUrl})` : term.getPrefs().getString(key));
-  };
-  setBackgroundImage(window.localStorage.getItem(key));
-  window.addEventListener('storage', (e) => {
-    if (e.key === key) {
-      setBackgroundImage(e.newValue);
-    }
+async function runNassh(term, storage, ssh, tmuxControllerDriver) {
+  // Load nassh modules and ensure gnubby extension lookup is complete.
+  const {CommandInstance} = await terminalImport('./nassh_command_instance.js');
+
+  const profileId = ssh.hash.substr(1);
+  let fsp;
+  let sftpStartupCallback;
+  let mountOptions;
+
+  if (ssh.isMount) {
+    const {SftpFsp} = await terminalImport('./nassh_sftp_fsp.js');
+    const {PreferenceManager} =
+        await terminalImport('./nassh_preference_manager.js');
+    fsp = new SftpFsp();
+    fsp.addListeners();
+
+    const id = profileId.split(':')[1] || profileId;
+    const prefs = new PreferenceManager(storage);
+    await prefs.readStorage();
+    const profile = prefs.getProfile(id);
+    const displayName = profile.getString('description');
+    mountOptions = {fileSystemId: id, displayName, writable: true};
+    sftpStartupCallback = (success, message) => {
+      if (!success) {
+        term.io.showOverlay(message, null);
+      } else {
+        const mountedMsg = document.createElement('div');
+        mountedMsg.innerHTML = `
+          <h3>${terminal.msg('MOUNTED_MESSAGE')}</h3>
+          ${terminal.msg('TERMINAL_HOME_MOUNTED_TAB_CLOSE_MESSAGE')}
+          <p>`;
+        document.body.appendChild(mountedMsg);
+        term.io.showOverlay(mountedMsg, null);
+        window.addEventListener('beforeunload', () => {
+          fsp.unmount(id);
+        });
+      }
+    };
+  }
+
+  let environment = term.getPrefs().get('environment');
+  if (typeof environment !== 'object' || environment === null) {
+    environment = {};
+  }
+
+  const nasshCommand = new CommandInstance({
+    io: term.io,
+    syncStorage: new lib.Storage.TerminalPrivate(),
+    args: [profileId],
+    environment: environment,
+    isSftp: ssh.isMount || ssh.isSftp,
+    sftpStartupCallback,
+    isMount: ssh.isMount,
+    basePath: ssh.mountPath,
+    fsp,
+    mountOptions,
+    onExit: async (code) => {
+      term.uninstallKeyboard();
+      if (!ssh.isMount && term.getPrefs().get('close-on-exit')) {
+        // We are not able to use `window.close()` here because 1) nassh
+        // redirect the page and 2) blink forbids `window.close()` when the
+        // history length > 1. See
+        // http://osscs/chromium/chromium/src/+/main:third_party/blink/renderer/core/frame/dom_window.cc;l=405;drc=9e5ff859e6b26ac78137c41178631fac938cf751
+        chrome.tabs.remove((await getTerminalInfoTracker()).tabId);
+      }
+    },
+    connectPage: '/html/terminal.html#home',
   });
-  // hterm also observers pref, but we register after it, so we run after it,
-  // so terminal will always use a file from localStorage if it exists.
-  term.getPrefs().addObserver(key, () => {
-    setBackgroundImage(window.localStorage.getItem(key));
-  });
-};
+
+  if (tmuxControllerDriver) {
+    nasshCommand.onPluginExit = async () => {
+      if (tmuxControllerDriver.active) {
+        // Send ST to end the ongoing DCS sequence.
+        await new Promise((resolve) => term.write('\x1b\\', resolve));
+      }
+    };
+  }
+
+  nasshCommand.run();
+}

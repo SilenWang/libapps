@@ -1,23 +1,24 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
-
 /**
- * Storage for canned resources.
+ * @fileoverview Storage for canned resources.
  *
  * These are usually non-JavaScript things that are collected during a build
- * step and converted into a series of 'lib.resource.add(...)' calls.  See
- * the "@resource" directive from libdot/bin/concat for the canonical use
- * case.
+ * step and converted into a series of 'lib.resource.add(...)' calls.
  *
  * This is global storage, so you should prefix your resource names to avoid
  * collisions.
  */
-lib.resource = {
-  resources_: {},
-};
+
+import {lib} from '../index.js';
+
+/** @const */
+lib.resource = {};
+
+/** @const */
+lib.resource.resources_ = {};
 
 /** @typedef {{type: string, name: string, data: *}} */
 lib.resource.ResourceRecord;
@@ -56,6 +57,23 @@ lib.resource.get = function(name, defaultValue) {
   }
 
   return lib.resource.resources_[name];
+};
+
+/**
+ * @param {string} name The name of the resource to get.
+ * @return {string} The resource data.
+ */
+lib.resource.getText = function(name) {
+  const resource = lib.resource.resources_[name];
+  if (resource === undefined) {
+    throw new Error(`Error: Resource "${name}" does not exist`);
+  }
+  if (!resource.type.startsWith('text/') &&
+      !resource.type.startsWith('image/svg')) {
+    throw new Error(`Error: Resource "${name}" is not of type string`);
+  }
+
+  return String(lib.resource.resources_[name].data);
 };
 
 /**

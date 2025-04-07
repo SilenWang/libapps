@@ -35,6 +35,9 @@
 	"command_startup_failed": {
 		"message": "Príkaz $1 sa nepodarilo spustiť: $2"
 	},
+	"confirm_button_label": {
+		"message": "Potvrdiť"
+	},
 	"connect_button_label": {
 		"message": "Pripojiť"
 	},
@@ -47,12 +50,6 @@
 	"connection_dialog_name": {
 		"message": "Dialógové okno pripojenia"
 	},
-	"console_crosh_options_notice": {
-		"message": "Vedeli ste, že existuje vyhradená stránka pre možnosti?\nUž nemusíte priamo upravovať parameter „term_“!\nOtvorte ho pomocou skratky $1, prípadne kliknite na\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "Vedeli ste, že existuje vyhradená stránka pre možnosti?\nUž nemusíte priamo upravovať parameter „term_“!\n$1"
-	},
 	"del_keycap": {
 		"message": "[DEL]"
 	},
@@ -60,7 +57,7 @@
 		"message": "Odstrániť"
 	},
 	"disconnect_message": {
-		"message": "Doplnok NaCl bol ukončený s kódom stavu $1."
+		"message": "Program bol ukončený so stavovým kódom $1."
 	},
 	"enter_keycap": {
 		"message": "[ENTER]"
@@ -107,6 +104,9 @@
 	"field_username_placeholder": {
 		"message": "používateľské meno"
 	},
+	"file_label": {
+		"message": "Súbor"
+	},
 	"found_relay": {
 		"message": "Nebol nájdený server typu relay: $1"
 	},
@@ -125,11 +125,29 @@
 	"hterm_button_block": {
 		"message": "Blokovať"
 	},
+	"hterm_button_close": {
+		"message": "Zavrieť"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "Zavrieť panel vyhľadávania"
+	},
+	"hterm_button_find": {
+		"message": "Hľadať"
+	},
+	"hterm_button_next": {
+		"message": "Ďalej"
+	},
 	"hterm_button_page_down": {
 		"message": "Posunúť o stranu nižšie"
 	},
 	"hterm_button_page_up": {
 		"message": "Posunúť o stranu vyššie"
+	},
+	"hterm_button_previous": {
+		"message": "Naspäť"
+	},
+	"hterm_find_result_count": {
+		"message": "Zhody: $1"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "$1 sa nepodarilo načítať"
@@ -242,6 +260,12 @@
 	"hterm_name_pref_environment": {
 		"message": "Premenné prostredia"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "Farba zvýraznenia nájdených výsledkov"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "Farba zvýraznenia vybraných nájdených výsledkov"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "Skupina písiem textu"
 	},
@@ -266,6 +290,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "Používanie predvolených klávesových skratiek operačného systému"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "Veľkosť odsadenia výšky riadka"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "Mediálne klávesy sú funkčné klávesy"
 	},
@@ -282,7 +309,7 @@
 		"message": "Správanie posúvania klávesmi Page Up a Page Down"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Správanie prepínania karty kombináciou klávesov Alt+1..9"
+		"message": "Správanie prepínania karty alebo aplikácie kombináciou klávesov Alt+1..9"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Správanie nového okna kombináciou klávesov Ctrl+N"
@@ -308,8 +335,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "Povolenie prilepenia presunutím"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "Príjem kódovania"
+	"hterm_name_pref_screen_border_color": {
+		"message": "Farba orámovania obrazovky"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "Veľkosť orámovania obrazovky"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "Veľkosť odsadenia obrazovky"
@@ -353,6 +383,9 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "Zastavenie automatického výberu (smerom doprava)"
 	},
+	"hterm_notify_copy": {
+		"message": "Skopírované"
+	},
 	"hterm_options_button_label": {
 		"message": "Možnosti"
 	},
@@ -366,7 +399,7 @@
 		"message": "Určuje, či chcete vzdialenému hostiteľovi povoliť zobrazovať obrázky v termináli.\n\nPredvolene sa zobrazuje výzva, dokým sa používateľ nerozhodne."
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "Ak túto možnosť nastavíte, zruší sa mapovanie kombinácie klávesov Alt+Backspace->Delete v systéme Chrome OS, aby kombinácia Alt+Backspace bola skutočne Alt+Backspace."
+		"message": "Ak túto možnosť nastavíte, zruší sa mapovanie kombinácie klávesov Alt + Backspace -> Delete v systéme Chrome OS, aby kombinácia Alt + Backspace bola skutočne Alt + Backspace."
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "Vyberte heuristiku rozpoznávanie klávesa AltGr.\n\n„null“: Automaticky rozpoznávať na základe parametra navigator.language:\n      'en-us' => 'none', else => 'right-alt'\n„none“: Zakázať akúkoľvek emuláciu klávesa AltrGr.\n„ctrl-alt“: Považovať kombináciu klávesov Ctrl+Alt za AltGr.\n„left-alt“: Považovať ľavý kláves Alt za AltGr.\n„right-alt“: Považovať pravý kláves Alt za AltGr."
@@ -384,7 +417,7 @@
 		"message": "Farba pozadia pre text bez ďalších farebných atribútov."
 	},
 	"hterm_pref_background_image": {
-		"message": "Hodnota CSS obrázka na pozadí. Ak na pozadí žiadny obrázok zobrazovať nechcete, ponechajte túto hodnotu prázdnu.\n\nPríklad:\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "Hodnota CSS obrázka na pozadí. Ak na pozadí žiadny obrázok zobrazovať nechcete, ponechajte túto hodnotu prázdnu.\n\nPríklad:\n  url(https://hterm.org/x/example/bg-img)\n  linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "Hodnota CSS umiestnenia obrázka na pozadí.\n\nNapríklad:\n  10% 10%\n  stred"
@@ -467,6 +500,12 @@
 	"hterm_pref_environment": {
 		"message": "Pôvodná skupina premenných prostredia (objekty)."
 	},
+	"hterm_pref_find_result_color": {
+		"message": "Farba pozadia na zvýraznenie nájdených výsledkov."
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "Farba pozadia za zvýraznenie vybraného nájdeného výsledku."
+	},
 	"hterm_pref_font_family": {
 		"message": "Predvolená skupina písma textu terminálu."
 	},
@@ -486,10 +525,13 @@
 		"message": "Ak nastavíte hodnotu pravda, klávesy Home a End budú ovládať posúvač terminálu a kombinácie klávesov Shift+Home a Shift+End sa odošlú vzdialenému hostiteľovi. Ak nastavíte hodnotu nepravda, klávesy Home a End sa odošlú vzdialenému hostiteľovi a kombinácie klávesov Shift+Home a Shift+End budú ovládať posúvač."
 	},
 	"hterm_pref_keybindings": {
-		"message": "Mapovanie kombinácie klávesov na akcie. Kombinácia klávesov zahŕňa nula alebo viac klávesov modifikátora nasledovaných kódom klávesa. Kódy klávesov môžu byť decimálne alebo hexadecimálne čísla či identifikátory klávesov. Akcie klávesov je možné zadať ako reťazec, ktorý sa má odoslať hostiteľovi, alebo ako identifikátor akcie. Úplné vysvetlenie formátu nájdete na https://goo.gl/LWRndr.\n\nUkážka mapovania klávesov:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
+		"message": "Mapovanie sekvencie klávesov na akcie. Sekvencie klávesov zahŕňaju nulu alebo viac klávesov modifikátora nasledovaných kódom klávesa. Kódy klávesov môžu byť decimálne alebo hexadecimálne čísla či identifikátory klávesov. Akcie klávesov je možné zadať ako reťazec, ktorý sa má odoslať hostiteľovi, alebo ako identifikátor akcie. Úplné vysvetlenie formátu nájdete na https://hterm.org/x/docs/keyboard-bindings.\n\nUkážka mapovania klávesov:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "Určuje, či sa majú bežné klávesové skratky operačného systému zachovať alebo vždy odosielať na použitie terminálom hterm."
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "Veľkosť odsadenia (v pixeloch) medzi jednotlivými riadkami na obrazovke terminálu."
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "Ak je nastavená hodnota pravda, mediálne klávesy sa budú premieňať na ekvivalenty Fkey. Ak je nastavená hodnota nepravda, klávesy bude spracovávať prehliadač."
@@ -498,16 +540,16 @@
 		"message": "Odošle predponu ESC, keď stlačíte kláves a zároveň pridržíte kláves Meta.\n\nKeď túto predvoľbu povolíte, stlačením kombinácie klávesov Meta+K odošlete ^[k, ako keby ste zadali Escape a potom k. Keď ju zakážete, odošle sa iba k."
 	},
 	"hterm_pref_mouse_paste_button": {
-		"message": "Tlačidlo na prilepenie pomocou myši alebo null na automatické rozpoznávanie.\n\nV prípade automatického rozpoznávania použijeme v platformách iných než X11 (vrátane Chrome OS) stredné tlačidlo myši. V platforme X11 použijeme pravé tlačidlo myši (keďže v natívnom správcovi okien by sa na vloženie malo používať stredné tlačidlo).\n\n0 == ľavé (primárne) tlačidlo.\n1 == stredné (pomocné) tlačidlo.\n2 == pravé (sekundárne) tlačidlo.\n\nTáto možnosť je nezávislá na nastavení mouse-paste-button.\n\nPoznámka: Toto nastavenie bude fungovať správne v prípade myší pre ľavákov i pravákov."
+		"message": "Tlačidlo myši, ktorým sa bude prilepovať.\n\nV prípade automatického rozpoznávania použijeme v platformách iných než X11 (vrátane systému Chrome OS) stredné tlačidlo myši. V platforme X11 použijeme pravé tlačidlo myši (keďže správca okien by mal spracúvať prilepovanie stredným tlačidlom myši).\n\n0 == ľavé (primárne) tlačidlo.\n1 == stredné (pomocné) tlačidlo.\n2 == pravé (sekundárne) tlačidlo.\n\nTáto možnosť je nezávislá od nastavenia prilepenia pravým tlačidlom myši.\n\nPoznámka: Primárne a sekundárne tlačidlá je možné ovládať myšou pre ľavákov aj pravákov."
 	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "Prilepenie po kliknutiach na pravé tlačidlo myši.\n\nTáto možnosť je nezávislá na nastavení mouse-paste-button.\n\nPoznámka: Toto nastavenie bude fungovať správne v prípade myší pre ľavákov i pravákov."
+		"message": "Prilepte kliknutím pravým tlačidlom myši.\n\nTáto možnosť je nezávislá od nastavenia Prilepenie tlačidlom myši.\n\nPoznámka: Primárne a sekundárne tlačidlá je možné ovládať myšou pre ľavákov aj pravákov."
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "Ak nastavíte hodnotu pravda, ovládacie prvky Page Up a Page Down ovládajú posúvač terminálu a kombinácie klávesov Shift+Page Up a Shift+Page Down sa odošlú vzdialenému hostiteľovi. Ak nastavíte hodnotu nepravda, ovládacie prvky Page Up a Page Down sa odošlú vzdialenému hostiteľovi a kombinácie klávesov Shift+Page Up a Shift+Page Down budú ovládať posúvač."
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "Určuje, či sa kombinácie klávesov Alt+1..9 odošlú prehliadaču.\n\nToto správanie je užitočné, keď je program hterm spustený na karte prehliadača, pretože tak v Chrome neprídete o klávesové skratky prechodu na konkrétnu kartu. Keď nie je spustený na karte, je lepšie tieto klávesy odosielať hostiteľovi, aby ich bolo možné používať v editore Vim alebo Emacs.\n\nV prípade hodnoty pravda bude kombinácie klávesov Alt+1..9 spracovávať prehliadač. V prípade hodnoty nepravda sa kombinácie klávesov Alt+1..9 budú odosielať hostiteľovi. Ak nie je nastavená žiadna hodnota, správanie sa zistí automaticky podľa platformy prehliadača a typu okna."
+		"message": "Určuje, či sa kombinácie klávesov Alt+1..9 odošlú prehliadaču.\n\nToto správanie je užitočné, keď je program hterm spustený na karte prehliadača, pretože tak v Chrome neprídete o klávesové skratky prepnutia na konkrétnu kartu alebo aplikáciu. Keď nie je spustený na karte, je lepšie tieto klávesy odosielať hostiteľovi, aby ich bolo možné používať v editore Vim alebo Emacs.\n\nV prípade hodnoty pravda bude kombinácie klávesov Alt+1..9 spracovávať prehliadač. V prípade hodnoty nepravda sa kombinácie klávesov Alt+1..9 budú odosielať hostiteľovi. Ak nie je nastavená žiadna hodnota, správanie sa zistí automaticky podľa platformy prehliadača a typu okna."
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "Určuje, či sa kombinácia klávesov Ctrl+N odošle prehliadaču.\n\nAk nastavíte hodnotu pravda, bude kombináciu klávesov Ctrl+N spracúvať prehliadač ako klávesovú skratku otvorenia nového okna. Ak nastavíte hodnotu nepravda, bude sa kombinácia klávesov Ctrl+N odosielať hostiteľovi."
@@ -533,8 +575,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "Ak je nastavená hodnota pravda, presunutý text sa prilepí do terminálu.\nAk je nastavená hodnota nepravda, presunutý text bude ignorovaný."
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "Nastavte očakávané kódovanie údajov prijatých od hostiteľa.\nAk sa šifrovania nezhodujú, zrejme dôjde k vizuálnym chybám.\n\nPlatné hodnoty sú utf-8 a raw."
+	"hterm_pref_screen_border_color": {
+		"message": "Farba orámovania obrazovky terminálu.\n\nOvláda farbu orámovania obrazovky terminálu, aby sa pri okrajoch obrazovky vytvorila zreteľná čiara."
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "Veľkosť orámovania okolo obrazovky terminálu v pixeloch.\n\nOvláda veľkosť orámovania obrazovky terminálu, aby sa pri okrajoch obrazovky vytvorila zreteľná čiara."
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "Veľkosť odsadenia orámovania obrazovky terminálu v pixeloch.\n\nOvláda veľkosť orámovania obrazovky terminálu, aby mohol používateľ pridať do okrajov obrazovky viditeľné odsadenie."
@@ -641,9 +686,6 @@
 	"loading_label": {
 		"message": "Načítava sa..."
 	},
-	"migrate_to_ext": {
-		"message": "Upozornenie: Vykonajte migráciu na nové rozšírenie zabezpečeného prístupu ($1).\nAplikácie pre Chrome už nie sú podporované, takže táto verzia prestane dostávať aktualizácie.\nĎalšie podrobnosti nájdete v sprievodcovi migráciou ($2)."
-	},
 	"missing_param": {
 		"message": "Chýbajúci parameter: $1"
 	},
@@ -660,7 +702,7 @@
 		"message": "Exportuje súbor do terminálu"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "Zmení pracovný adresár"
+		"message": "Zmeňte vzdialený pracovný adresár"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "Zmení skupinu ciest"
@@ -672,7 +714,7 @@
 		"message": "Zmení vlastníka ciest"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "Vymaže aktuálnu obrazovku terminálu."
+		"message": "Vymažte aktuálnu obrazovku terminálu"
 	},
 	"nasftp_cmd_clip_help": {
 		"message": "Skopírovať súbor do schránky (predvolené: prvých 10 MiB)"
@@ -684,7 +726,7 @@
 		"message": "Prepne použitie farby"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "Skopíruje zdroj do cieľa"
+		"message": "Skopírovať vzdialenú cestu do inej vzdialenej cesty"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "Odstrániť súbory"
@@ -702,22 +744,52 @@
 		"message": "Sťahuje sa súbor: $1 ako $2"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "Stiahne súbory"
+		"message": "Stiahnite jeden súbor"
 	},
 	"nasftp_cmd_help_help": {
 		"message": "Táto obrazovka pomocníka"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "Zmeňte miestny pracovný adresár"
+	},
 	"nasftp_cmd_list_help": {
 		"message": "Podrobnosti výpisu adresára"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "Uveďte podrobnosti o miestnom adresári"
+	},
 	"nasftp_cmd_ln_help": {
 		"message": "Vytvorí odkaz na ceste ukazujúcej na cieľ"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "Zobrazte aktuálny miestny pracovný adresár"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "Miestny pracovný adresár: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "Stiahnite viacero súborov"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "Vytvorí adresáre"
 	},
 	"nasftp_cmd_move_help": {
 		"message": "Premenujú súbor"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "Nahrajte viac súborov"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "Pokračujte v sťahovaní viacerých súborov"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "Obnovte nahrávanie viacerých súborov"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "predvoľby"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "Nastaviť alebo zrušiť predvoľbu"
 	},
 	"nasftp_cmd_prompt_help": {
 		"message": "Nastaví reťazec pre príkaz prompt"
@@ -729,7 +801,7 @@
 		"message": "Nahráva sa súbor: $1 ako $2 ($3)"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "Zobrazí aktuálny pracovný adresár"
+		"message": "Zobrazte aktuálny vzdialený pracovný adresár"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "Vzdialený pracovný adresár: $1"
@@ -739,6 +811,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "Kanonizácia ciest"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "Pokračujte v sťahovaní jedného súboru"
 	},
 	"nasftp_cmd_reput_help": {
 		"message": "Obnoví nahrávanie súborov"
@@ -764,6 +839,12 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "Vytvorí symbolický odkaz na ceste ukazujúcej na cieľ"
 	},
+	"nasftp_cmd_touch": {
+		"message": "klepnutie"
+	},
+	"nasftp_cmd_touch_help": {
+		"message": "Aktualizovať časy použitia a zmeny súborov"
+	},
 	"nasftp_cmd_truncate_help": {
 		"message": "Skráti cesty na 0 bajtov"
 	},
@@ -774,7 +855,7 @@
 		"message": "Zobrazí aktuálnu verziu protokolu"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "Informácie o verzii protokolu SFTP:\n  miestne: $1\n  server: $1"
+		"message": "Informácie o verzii protokolu SFTP:\n  miestne: $1\n  server: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: koniec súboru"
@@ -795,7 +876,7 @@
 		"message": "CHYBA: $1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: rozšírenie $2 je nedostupné"
+		"message": "$1: povinná prípona $2 na tomto serveri nie je k dispozícii"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2: nie je bežný súbor"
@@ -809,6 +890,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: príliš veľa argumentov"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: neznámy argument $2"
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: neznámy príkaz"
 	},
@@ -820,6 +904,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "Prenieslo sa $1 B za $2 s ($3/s)"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "Ak sťahovanie nefunguje, skúste spustiť príkaz: $1"
 	},
 	"nassh_options_error": {
 		"message": "Neznáma možnosť: $1"
@@ -840,7 +927,7 @@
 		"message": "[Tip pre profesionálov] Ak chcete zabrániť, aby kombinácia klávesov Ctrl+W zatvorila terminál, použite možnosť Otvoriť ako okno alebo Celá obrazovka.\n[Tip pre profesionálov] Viac sa dozviete na $1."
 	},
 	"plugin_loading": {
-		"message": "Načítava sa doplnok NaCl..."
+		"message": "Načítava sa program $1..."
 	},
 	"plugin_loading_complete": {
 		"message": " hotovo."
@@ -862,6 +949,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "Obslužné nástroje URI"
+	},
+	"preferences_key_is_local": {
+		"message": "Miestna predvoľba"
+	},
+	"preferences_key_is_synced": {
+		"message": "Synchronizovaná predvoľba"
 	},
 	"preferences_reset": {
 		"message": "Všetky predvoľby boli obnovené."
@@ -888,10 +981,16 @@
 		"message": "Veľkosť čítania (KiB)"
 	},
 	"reconnect_message": {
-		"message": "Chcete znova pripojiť (R), vybrať iné pripojenie (C) alebo ukončiť (X)?"
+		"message": "Chcete znova pripojiť (R, predvolené), vybrať iné pripojenie (C) alebo ukončiť (X)?"
+	},
+	"relay_auth_error": {
+		"message": "Chyba overenia na serveri prenosu: $1"
 	},
 	"relay_retry": {
 		"message": "Pokus sa opakuje..."
+	},
+	"remove_label": {
+		"message": "Odstrániť"
 	},
 	"request_pin_prompt": {
 		"message": "Zadajte kód PIN na odomknutie kľúča $1 v čítačke $2 ($3) (zostávajúce pokusy: $4):"
@@ -901,6 +1000,9 @@
 	},
 	"save_label": {
 		"message": "Uložiť"
+	},
+	"select_label": {
+		"message": "Vybrať"
 	},
 	"send_feedback_label": {
 		"message": "Odoslať spätnú väzbu"
@@ -914,14 +1016,92 @@
 	"ssh_argstr_label": {
 		"message": "Argumenty SSH"
 	},
+	"ssh_cert_check_error": {
+		"message": " neúspešné: $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "Obnovuje sa certifikát SSH..."
+	},
+	"ssh_cert_check_result": {
+		"message": " Do vypršania platnosti zostáva približne $1 h"
+	},
+	"ssh_cert_check_start": {
+		"message": "Kontroluje sa aktuálnosť certfikátu SSH..."
+	},
 	"stream_open_error": {
 		"message": "Otvorenie streamu $1 zlyhalo: $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "Vymazanie terminálu"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "Tento virtuálny počítač bol zakázaný správcom"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "Ak chcete položku odstrániť, stlačte kláves Delete."
+	},
 	"terminal_font_unavailable": {
 		"message": "$1 nie je k dispozícii"
+	},
+	"terminal_home_add_ssh": {
+		"message": "Pridať SSH"
+	},
+	"terminal_home_default_identity": {
+		"message": "[Predvolené]"
+	},
+	"terminal_home_developer_settings": {
+		"message": "Nastavenia vývojára"
+	},
+	"terminal_home_edit_linux": {
+		"message": "Upraviť Linux"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "Upraviť SSH"
+	},
+	"terminal_home_import_identity": {
+		"message": "Importovať"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "Ak chcete spravovať Linux, prejdite do nastavenia Pre vývojárov"
+	},
+	"terminal_home_manage": {
+		"message": "Spravovať"
+	},
+	"terminal_home_mount": {
+		"message": "Pripojiť k Súborom"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "Túto kartu nechajte otvorenú. Zatvorením tejto karty odstránite pripojenie k aplikácii Súbory."
+	},
+	"terminal_home_new_linux": {
+		"message": "Nový Linux"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "Nové pripojenie SSH"
+	},
+	"terminal_home_set_up": {
+		"message": "Nastaviť"
+	},
+	"terminal_home_ssh_command": {
+		"message": "Príkaz"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "Názov pripojenia"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "SSH zakázal váš správca"
+	},
+	"terminal_home_ssh_empty": {
+		"message": "Pripojenia k vzdialenému zariadeniu sa zobrazia tu"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "Zadajte cieľ vo formáte „používateľskémeno@názovhostiteľa“"
+	},
+	"terminal_home_terminal_settings": {
+		"message": "Nastavenia terminálu"
+	},
+	"terminal_input_label": {
+		"message": "Vstup terminálu"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "Farby ANSI"
@@ -944,6 +1124,12 @@
 	"terminal_name_pref_image": {
 		"message": "Obrázok"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "Výška riadkov"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "Limit posúvania späť"
+	},
 	"terminal_name_pref_shape": {
 		"message": "Tvar"
 	},
@@ -959,11 +1145,17 @@
 	"terminal_pref_bell": {
 		"message": "Zvuk zvončeka terminálu."
 	},
+	"terminal_pref_line_height": {
+		"message": "Výška riadkov na obrazovke terminálu."
+	},
 	"terminal_preview_label": {
 		"message": "Ukážka"
 	},
 	"terminal_profile_label": {
-		"message": "Aktuálny profil"
+		"message": "Profil"
+	},
+	"terminal_profile_name_label": {
+		"message": "Názov profilu"
 	},
 	"terminal_reset_menu_label": {
 		"message": "Resetovanie terminálu"
@@ -971,8 +1163,11 @@
 	"terminal_settings_about_label": {
 		"message": "Informácie"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "Obrázok je príliš veľký"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "Webová adresa obrázka na pozadí. Musí sa začínať reťazcom http:// alebo https://. Ak na pozadí žiadny obrázok zobrazovať nechcete, ponechajte túto hodnotu prázdnu.\n\nPríklad:\n  https://goo.gl/anedTK"
+		"message": "Vyberte súbor obrázka na pozadí z počítača."
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "Automaticky"
@@ -989,6 +1184,15 @@
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "Podčiarknuté"
 	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "Vytvorenie nového profilu"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "Všetky pripojenia používajúce tento profil sa zmenia na predvolený profil"
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "Chcete $1 odstrániť?"
+	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "Naozaj chcete resetovať motív na predvolené nastavenia?"
 	},
@@ -1003,6 +1207,12 @@
 	},
 	"terminal_theme_dark_label": {
 		"message": "Tmavý"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "Súmrak"
+	},
+	"terminal_theme_forest_label": {
+		"message": "Les"
 	},
 	"terminal_theme_haze_label": {
 		"message": "Opar"
@@ -1091,8 +1301,20 @@
 	"terminal_title_settings": {
 		"message": "Nastavenia"
 	},
+	"terminal_title_terminal": {
+		"message": "Terminál"
+	},
 	"terminal_title_theme": {
 		"message": "Motív"
+	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "Vyskytla sa chyba ovládača tmux:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "Bol aktivovaný režim integrácie tmux. Ak chcete odpojiť tmux, stlačte Ctrl a C alebo zadajte príkazy pre tmux."
+	},
+	"terminal_too_much_output_message": {
+		"message": "Príliš veľa výstupov na prečítanie. Ručne prejdite na jednotlivé riadky, ktoré chcete prečítať."
 	},
 	"terminal_try_again_with_internet": {
 		"message": "Pripojte sa k internetu a skúste to znova."
@@ -1104,40 +1326,40 @@
 		"message": "Stlačením kombinácie klávesov Ctrl+Shift+N počas zobrazenia v okne otvoríte novú reláciu."
 	},
 	"tip_11": {
-		"message": "Klávesom alebo skratkám môžete pridružiť nové funkcie: https://goo.gl/LWRndr"
+		"message": "Klávesom alebo skratkám môžete priradiť nové funkcie: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "Na overenie totožnosti prostredníctvom protokolu ssh použite Yubikey a ďalšie inteligentné karty: https://goo.gl/Hu2o3v"
+		"message": "Na overenie prostredníctvom protokolu SSH použite kľúče Yubikey a ďalšie inteligentné karty: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "Zobrazujte vložené obrázky na https://goo.gl/MnSysj"
+		"message": "Zobrazujte vložené obrázky na https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "Kontextovú ponuku zobrazíte pridržaním klávesa Ctrl (Cmd v systéme macOS) a súčasným kliknutím pravým tlačidlom."
 	},
 	"tip_2": {
-		"message": "Ak chcete zobrazovať upozornenia v prehliadači, použite parameter hterm-notify na https://goo.gl/ZNxGdF"
+		"message": "Ak chcete zobrazovať upozornenia v prehliadači, použite parameter hterm-notify: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "Pripojte sa zo všeobecného poľa zadaním dopytu „ssh <profile name>“: https://goo.gl/V7o8ki"
+		"message": "Pripojte sa z omniboxu zadaním dopytu 'ssh<Tab><profile name>': https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
-		"message": "Chrome OS môže pripájať systémy súborov prostredníctvom protokolu SFTP a prehliadať ich prostredníctvom aplikácie Súbory. Použite „Pripojenie protokolu SFTP“ namiesto „Pripojiť“."
+		"message": "Chrome OS môže pripájať systémy súborov prostredníctvom protokolu SFTP a prehliadať ich prostredníctvom aplikácie Súbory. Použite „Pripojenie protokolu SFTP“ namiesto „Pripojiť“."
 	},
 	"tip_5": {
-		"message": "Pripojte sa pomocou odkazov ssh:// na webových stránkach alebo si uložte záložku na https://goo.gl/zS8EZD"
+		"message": "Pripojte sa pomocou odkazov ssh:// na webových stránkach alebo si uložte záložku na https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "Zafarbite si výstup alebo príkazový riadok základnými 16 a 256 farbami a úplnými 24-bitovými farbami na http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "Kopírujte schránku z editorov emacs/vim/etc... pomocou OSC-52: https://goo.gl/XSnyLo"
+		"message": "Kopírujte do schránky z editorov emacs/vim/etc... pomocou parametra OSC-52: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "Četujte so spriaznenými používateľmi hterm alebo zabezpečeného prístupu prostredníctvom funkcie chromium-hterm@chromium.org na https://goo.gl/RYHiK"
+		"message": "Četujte so spriaznenými používateľmi hterm alebo zabezpečeného prístupu prostredníctvom funkcie chromium-hterm@chromium.org na https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "Našli ste chybu? Požadujete novú funkciu? Dajte nám vedieť na https://goo.gl/vb94JY"
+		"message": "Našli ste chybu?  Chcete požiadať o novú funkciu?  Dajte nám vedieť na https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "Vyskytla sa neočakávaná chyba. Ďalšie podrobnosti nájdete v konzole JavaScript."
@@ -1147,6 +1369,9 @@
 	},
 	"unmount_button_label": {
 		"message": "Odpojiť protokol SFTP"
+	},
+	"url_label": {
+		"message": "Webová adresa"
 	},
 	"welcome_changelog": {
 		"message": "Denník zmien alebo poznámky k vydaniu: $1"

@@ -1,4 +1,4 @@
-// Copyright 2019 The Chromium OS Authors. All rights reserved.
+// Copyright 2019 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -14,7 +14,6 @@
 __BEGIN_DECLS
 
 #define fork() -1
-#define getpid() 100
 pid_t getppid(void);
 pid_t getpgrp(void);
 
@@ -27,6 +26,10 @@ pid_t getpgrp(void);
 #define setgid(...) 0
 #define setegid(...) 0
 #define setsid() 0
+
+#define getgroups(...) 0
+#define setgroups(...) 0
+#define initgroups(...) 0
 
 int execl(const char*, const char*, ...);
 int execlp(const char*, const char*, ...);

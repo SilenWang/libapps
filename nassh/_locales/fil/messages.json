@@ -32,6 +32,9 @@
 	"command_startup_failed": {
 		"message": "Hindi nailunsad ang $1: $2"
 	},
+	"confirm_button_label": {
+		"message": "Kumpirmahin"
+	},
 	"connect_button_label": {
 		"message": "Kumonekta"
 	},
@@ -44,12 +47,6 @@
 	"connection_dialog_name": {
 		"message": "Dialog ng Koneksyon"
 	},
-	"console_crosh_options_notice": {
-		"message": "Alam mo bang may nakalaang page ng mga opsyon?\nHindi na kailangang baguhin nang direkta ang 'term_'!\nPindutin ang $1 para buksan ito, o i-click ang:\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "Alam mo bang may nakalaang page ng mga opsyon?\nHindi na kailangang direktang baguhin ang 'term_!'\n$1"
-	},
 	"del_keycap": {
 		"message": "[DEL]"
 	},
@@ -57,7 +54,7 @@
 		"message": "I-delete"
 	},
 	"disconnect_message": {
-		"message": "Na-exit na ang NaCl plugin nang may status code na $1."
+		"message": "Lumabas sa program gamit ang status code $1."
 	},
 	"enter_keycap": {
 		"message": "[ENTER]"
@@ -122,11 +119,29 @@
 	"hterm_button_block": {
 		"message": "I-block"
 	},
+	"hterm_button_close": {
+		"message": "Isara"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "Isara ang bar sa paghahanap"
+	},
+	"hterm_button_find": {
+		"message": "Hanapin"
+	},
+	"hterm_button_next": {
+		"message": "Susunod"
+	},
 	"hterm_button_page_down": {
 		"message": "Page down"
 	},
 	"hterm_button_page_up": {
 		"message": "Page up"
+	},
+	"hterm_button_previous": {
+		"message": "Nakaraan"
+	},
+	"hterm_find_result_count": {
+		"message": "$1 (na) tugma"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "Hindi na-load ang $1"
@@ -236,6 +251,12 @@
 	"hterm_name_pref_environment": {
 		"message": "Mga variable ng environment"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "Kulay ng highlight ng mga resultang nahanap"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "Napiling kulay ng highlight ng mga resultang nahanap"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "Pamilya ng font ng text"
 	},
@@ -260,6 +281,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "Gamitin ang mga default na binding/shortcut sa OS Keyboard"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "Laki ng padding ng line height"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "Mga Fkey ang mga media key"
 	},
@@ -276,7 +300,7 @@
 		"message": "Gawi ng pag-scroll ng key na Page Up/Down"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Gawi para sa pag-switch ng tab gamit ang Alt+1..9"
+		"message": "Gawi para sa pag-switch ng tab/app gamit ang Alt+1..9"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Gawi ng bagong window gamit ang Ctrl+N"
@@ -302,8 +326,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "Payagan ang pag-paste sa pamamagitan ng pag-drag at pag-drop"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "Tumanggap ng pag-encode"
+	"hterm_name_pref_screen_border_color": {
+		"message": "Kulay ng border ng screen"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "Laki ng border ng screen"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "Laki ng padding ng screen"
@@ -347,6 +374,9 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "Awtomatikong paghinto sa pagpili (pakanan)"
 	},
+	"hterm_notify_copy": {
+		"message": "Nakopya"
+	},
 	"hterm_options_button_label": {
 		"message": "Mga Opsyon"
 	},
@@ -360,7 +390,7 @@
 		"message": "Kung papayagan ang remote na host na magpakita ng mga larawan sa terminal.\n\nBilang default, magpa-prompt kami hanggang may mapili."
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "Kung itatakda, maa-undo ang Chrome OS Alt+Backspace->Delete remap, para maging Alt+Backspace talaga ang Alt+Backspace."
+		"message": "Kung itatakda, maa-undo ang ChromeOS Alt+Backspace->Delete remap, para maging Alt+Backspace talaga ang Alt+Backspace."
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "Pumili ng AltGr detection heuristic.\n\n'null': Awtomatikong magde-detect batay sa navigator.language:\n      'en-us' => 'none', iba pa => 'right-alt'\n'none': Idi-disable ang anumang emulation ng AltGr.\n'ctrl-alt': Ipagpapalagay na ang Ctrl+Alt ay AltGr.\n'left-alt': Ipagpapalagay na ang left Alt ay AltGr.\n'right-alt': Ipagpapalagay na ang right Alt ay AltGr."
@@ -378,7 +408,7 @@
 		"message": "Ang kulay ng background para sa text na walang ibang attribute ng kulay."
 	},
 	"hterm_pref_background_image": {
-		"message": "CSS value ng larawan sa background. Hayaang blangko kung walang larawan.\n\nHalimbawa:\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "CSS value ng larawan sa background. Hayaang blangko kung walang larawan.\n\nHalimbawa:\n  url(https://hterm.org/x/example/bg-img)\n  linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "CSS value ng posisyon ng imahe sa background.\n\nHalimbawa:\n  10% 10%\n  gitna"
@@ -461,6 +491,12 @@
 	"hterm_pref_environment": {
 		"message": "Ang inisyal na set ng mga variable ng environment, bilang object."
 	},
+	"hterm_pref_find_result_color": {
+		"message": "Ang kulay ng background para i-highlight ang mga resultang nahanap."
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "Ang kulay ng background para i-highlight ang piniling resulta ng paghahanap."
+	},
 	"hterm_pref_font_family": {
 		"message": "Default na pamilya ng font para sa terminal text."
 	},
@@ -480,10 +516,13 @@
 		"message": "Kung true, ang Home/End ang kokontrol sa terminal scrollbar at ang Shift+Home/Shift+End ang ipapadala sa remote na host. Kung false, ang Home/End ang ipapadala sa remote na host at ang Shift+Home/Shift+End ang magso-scroll."
 	},
 	"hterm_pref_keybindings": {
-		"message": "Isang mapa ng key sequence sa mga pagkilos ng key. Kabilang sa mga key sequence ang zero o higit pang modifier key na sinusundan ng key code. Ang mga key code ay puwedeng maging mga decimal o hexadecimal number, o key identifier. Matutukoy ang mga pagkilos ng key bilang string na ipapadala sa host, o action identifier. Para sa kumpletong paliwanag ng format, tingnan ang https://goo.gl/LWRndr.\n\nMga sample na keybinding:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal,\"\n  \"Ctrl+Shift+L\": \"PASS,\"\n  \"Ctrl+H\": \"'Hello World'\"\n}"
+		"message": "Mapa ng key sequence sa mga pagkilos ng key. Kabilang sa mga key sequence ang zero o higit pang modifier key na sinusundan ng key code. Ang mga key code ay puwedeng mga decimal o hexadecimal na numero, o key identifier. Matutukoy ang mga pagkilos ng key bilang string na ipapadala sa host, o action identifier. Para sa kumpletong paliwanag ng format, tingnan ang https://hterm.org/x/docs/keyboard-bindings.\n\nMga sample na keybinding:\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "Kung dapat kilalanin ang mga karaniwang binding ng OS keyboard sa halip na palaging kunin para sa sariling paggamit ng hterm."
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "Ang laki ng padding sa mga pixel sa pagitan ng bawat row ng screen ng terminal."
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "Kung true, i-convert ang mga media key sa mga katumbas na Fkey ng mga ito. Kung false, hayaang pangasiwaan ng browser ang mga key."
@@ -492,16 +531,16 @@
 		"message": "Magpadala ng ESC na prefix kapag pumipindot ng key habang pinipindot nang matagal ang Meta key.\n\nHalimbawa, kapag naka-enable, kapag pinindot ang Meta+K, magpapadala ng ^[k gaya kung nag-type ka ng Escape at pagkatapos ay k. Kapag naka-disable, k lang ang ipapadala."
 	},
 	"hterm_pref_mouse_paste_button": {
-		"message": "Button ng pag-paste gamit ang mouse, o null para awtomatikong mag-detect.\n\nPara awtomatikong mag-detect, gagamitin namin ang gitnang button ng mouse para sa mga platform na hindi X11 (kabilang ang Chrome OS). Sa X11, gagamitin namin ang kanang button ng mouse (dahil dapat mag-paste ang native na window manager sa pamamagitan ng gitnang button ng mouse).\n\n0 == kaliwang (pangunahing) button.\n1 == gitnang (karagdagang) button.\n2 == kanang (pangalawang) button.\n\nAng opsyong ito ay hiwalay sa setting para sa pag-paste gamit ang right-click.\n\nTandaan: Pangangasiwaan nito ang mga mouse para sa kaliwa at kanang kamay nang tama."
+		"message": "Ang button ng mouse na ginagamit para sa pag-paste.\n\nPara sa autodetect, gagamitin namin ang gitnang button ng mouse para sa mga platform na hindi X11 (kasama na ang ChromeOS). Sa X11, gagamitin namin ang kanang button ng mouse (dahil dapat pangasiwaan ng window manager ang pag-paste sa pamamagitan ng gitnang button ng mouse).\n\n0 == kaliwang (pangunahing) button.\n1 == gitnang (karagdagang) button.\n2 == kanang (pangalawang) button.\n\nHiwalay ang opsyong ito sa setting ng pag-paste gamit ang right-click.\n\nTandaan: Pinapangasiwaan para sa iyo ang mga mouse para sa kaliwa at kanang kamay."
 	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "Mag-paste sa pamamagitan ng mga pag-click sa kanang button ng mouse.\n\nAng opsyong ito ay hiwalay sa setting na \"mouse-paste-button.\"\n\nTandaan: Pangangasiwaan nito ang mga mouse sa kaliwa at kanang kamay nang tama."
+		"message": "Mag-paste sa mga pag-click ng kanang button ng mouse.\n\nHiwalay ang opsyong ito sa setting na \"mouse-paste-button.\"\n\nTandaan: Pinapangasiwaan para sa iyo ang mga mouse para sa kaliwa at kanang kamay."
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "Kung true, ang Page Up/Page Down ang kokontrol sa terminal scrollbar at ang Shift+Page Up/Shift+Page Down ang ipapadala sa remote na host. Kung false, ang Page Up/Page Down ang ipapadala sa remote na host at ang Shift+Page Up/Shift+Page Down ang magso-scroll."
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "Kung ipapasa ang Alt+1..9 sa browser.\n\nMainam ito kapag nagpapatakbo ng hterm sa tab ng browser, para hindi mo mawala ang mga keyboard shortcut na \"lumipat ng tab\" ng Chrome. Kapag hindi pinapatakbo sa isang tab, mas mainam na ipadala ang mga key na ito sa host para magamit ang mga ito sa vim o emacs.\n\nKung true, papangasiwaan ng browser ang Alt+1..9. Kung false, ipapadala ang Alt+1..9 sa host. Kung null, awtomatikong magde-detect batay sa platform ng browser at uri ng window."
+		"message": "Kung ipapasa ang Alt+1..9 sa browser.\n\nMainam ito kapag nagpapatakbo ng hterm sa tab ng browser, para hindi mo mawala ang mga keyboard shortcut na \"lumipat ng tab/app\" ng Chrome. Kapag hindi pinapatakbo sa isang tab, mas mainam na ipadala ang mga key na ito sa host para magamit ang mga ito sa vim o emacs.\n\nKung true, papangasiwaan ng browser ang Alt+1..9. Kung false, ipapadala ang Alt+1..9 sa host. Kung null, awtomatikong magde-detect batay sa platform ng browser at uri ng window."
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "Kapag ipapasa ang Ctrl+N sa browser.\n\nKung true, papangasiwaan ng browser ang Ctrl+N bilang keyboard shortcut na \"bagong window.\" Kung false, ipapadala ang Ctrl+N sa host."
@@ -527,8 +566,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "Kung true, ipe-paste ang na-drag at na-drop na text sa terminal.\nKung false, babalewalain ang na-drop na text."
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "Itakda ang inaasahang pag-encode para sa data na natanggap mula sa host.\nKung hindi tumutugma ang mga pag-encode, posibleng makaranas ng mga visual bug.\n\nAng mga valid na value ay 'utf-8' at 'raw.'"
+	"hterm_pref_screen_border_color": {
+		"message": "Ang kulay ng border sa pagilid ng screen ng terminal.\n\nKokontrolin nito ang kulay ng border sa paligid ng screen ng terminal para gumawa ng nakikitang linya sa mga gilid ng screen."
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "Ang laki ng border sa mga pixel sa paligid ng screen ng terminal.\n\nKokontrolin nito ang laki ng border sa paligid ng screen ng terminal para gumawa ng nakikitang linya sa mga gilid ng screen."
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "Ang laki ng padding sa mga pixel sa palibot ng border ng screen ng terminal.\n\nKinokontrol nito ang laki ng border sa palibot ng screen ng terminal para makapagdagdag ang user ng nakikitang padding sa mga dulo ng screen."
@@ -635,9 +677,6 @@
 	"loading_label": {
 		"message": "Naglo-load..."
 	},
-	"migrate_to_ext": {
-		"message": "Abiso: Lumipat sa bagong extension ng Secure Shell ($1).\nHindi na ginagamit ang Chrome Apps, kaya hindi na makakatanggap ng mga update ang bersyong ito.\nPakitingnan ang gabay sa paglilipat ($2) para sa higit pang detalye."
-	},
 	"missing_param": {
 		"message": "Nawawalang parameter: $1"
 	},
@@ -654,7 +693,7 @@
 		"message": "Mag-dump ng file sa terminal"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "Palitan ang gumaganang directory"
+		"message": "Baguhin ang remote na gumaganang directory"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "Baguhin ang grupo ng mga path"
@@ -669,7 +708,7 @@
 		"message": "i-clear"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "I-clear ang kasalukuyang screen ng terminal."
+		"message": "I-clear ang kasalukuyang screen ng terminal"
 	},
 	"nasftp_cmd_clip_help": {
 		"message": "Magkopya ng file sa (default: 10MiB mula sa simula)"
@@ -687,7 +726,7 @@
 		"message": "kopyahin"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "Kopyahin ang source sa destinasyon"
+		"message": "Magkopya ng remote path sa ibang remote path"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "Mag-delete ng mga file"
@@ -711,7 +750,7 @@
 		"message": "Dina-download ang file: $1 bilang $2"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "Mag-download ng mga file"
+		"message": "Mag-download ng isang file"
 	},
 	"nasftp_cmd_help": {
 		"message": "tulong"
@@ -719,14 +758,29 @@
 	"nasftp_cmd_help_help": {
 		"message": "Ang screen ng tulong na ito"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "Baguhin ang lokal na gumaganang directory"
+	},
 	"nasftp_cmd_list": {
 		"message": "listahan"
 	},
 	"nasftp_cmd_list_help": {
 		"message": "Ilista ang mga detalye ng directory"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "Ilista ang mga detalye ng lokal na directory"
+	},
 	"nasftp_cmd_ln_help": {
 		"message": "Gumawa ng link sa path na papunta sa target"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "Ipakita ang kasalukuyang lokal na gumaganang directory"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "Lokal na gumaganang directory: $1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "Mag-download ng maraming file"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "Gumawa ng mga directory"
@@ -736,6 +790,21 @@
 	},
 	"nasftp_cmd_move_help": {
 		"message": "Mag-rename ng file"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "Mag-upload ng maraming file"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "Ipagpatuloy ang pag-download ng maraming file"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "Ipagpatuloy ang pag-upload ng maraming file"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "mga kagustuhan"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "Magtakda o mag-unset ng kagustuhan"
 	},
 	"nasftp_cmd_prompt": {
 		"message": "i-prompt"
@@ -753,7 +822,7 @@
 		"message": "Nag-a-upload ng file: $1 bilang $2 ($3)"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "Ipakita ang kasalukuyang gumaganang directory"
+		"message": "Ipakita ang kasalukuyang remote na gumaganang directory"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "Remote na gumaganang directory: $1"
@@ -766,6 +835,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "Mag-canonicalize ng mga path"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "Ipagpatuloy ang pag-download ng isang file"
 	},
 	"nasftp_cmd_rename": {
 		"message": "i-rename"
@@ -800,6 +872,12 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "Gumawa ng symlink sa path na papunta sa target"
 	},
+	"nasftp_cmd_touch": {
+		"message": "pindutin"
+	},
+	"nasftp_cmd_touch_help": {
+		"message": "Ina-update ang mga oras ng pag-access at pagbabago ng mga file"
+	},
 	"nasftp_cmd_truncate": {
 		"message": "putulin"
 	},
@@ -816,7 +894,7 @@
 		"message": "Ipakita ang kasalukuyang bersyon ng protocol"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "Impormasyon ng bersyon ng protocol ng SFTP:\n  lokal: $1\n  server: $1"
+		"message": "Impormasyon ng bersyon ng protocol ng SFTP:\n  lokal: $1\n  server: $2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1: dulo ng file"
@@ -834,7 +912,7 @@
 		"message": "$1: $2: invalid na numero: $3"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1: hindi available ang extension na '$2'"
+		"message": "$1: hindi available sa server na ito ang kinakailangang '$2' na extension"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1: $2: hindi regular na file"
@@ -848,6 +926,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1: masyadong maraming argument"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1: hindi alam na argument '$2'"
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1: hindi alam na command"
 	},
@@ -859,6 +940,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "$1 (na) byte ang nailipat sa loob ng $2 (na) segundo ($3/s)"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "Kung hindi gumagana ang pag-download, subukang patakbuhin ang: $1"
 	},
 	"nassh_options_error": {
 		"message": "Hindi alam na opsyon: $1"
@@ -879,7 +963,7 @@
 		"message": "[Pro Tip] Gamitin ang 'Buksan bilang Window' o 'Fullscreen' para mapigilan ang Ctrl+W na isara ang iyong terminal!\n[Pro Tip] Tingnan ang $1 para sa higit pang impormasyon."
 	},
 	"plugin_loading": {
-		"message": "Nilo-load ang NaCl plugin..."
+		"message": "Nilo-load ang program na $1..."
 	},
 	"plugin_loading_complete": {
 		"message": " tapos na."
@@ -901,6 +985,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "Mga Tagapangasiwa ng URI"
+	},
+	"preferences_key_is_local": {
+		"message": "Lokal na kagustuhan"
+	},
+	"preferences_key_is_synced": {
+		"message": "Naka-sync na kagustuhan"
 	},
 	"preferences_reset": {
 		"message": "Na-reset na ang lahat ng kagustuhan!"
@@ -927,10 +1017,16 @@
 		"message": "Laki ng Pag-read (KiB)"
 	},
 	"reconnect_message": {
-		"message": "Muling Kumonekta (R), Pumili ng ibang konesyon (C), o Lumabas (X)?"
+		"message": "Kumonekta ulit (R) (default), Pumili ng ibang koneksyon (C), o Lumabas (X)?"
+	},
+	"relay_auth_error": {
+		"message": "Nagka-error sa pag-authenticate sa relay server: $1"
 	},
 	"relay_retry": {
 		"message": "Sinusubukan ulit..."
+	},
+	"remove_label": {
+		"message": "Alisin"
 	},
 	"request_pin_prompt": {
 		"message": "Ilagay ang PIN para ma-unlock ang key na $1 sa '$2 ($3)' ($4 (na) pagsubok ang natitira):"
@@ -940,6 +1036,9 @@
 	},
 	"save_label": {
 		"message": "I-save"
+	},
+	"select_label": {
+		"message": "Piliin"
 	},
 	"send_feedback_label": {
 		"message": "Magpadala ng Feedback"
@@ -953,14 +1052,83 @@
 	"ssh_argstr_label": {
 		"message": "Mga Argument ng SSH"
 	},
+	"ssh_cert_check_error": {
+		"message": " hindi naisagawa: $1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "Nire-refresh ang SSH certificate..."
+	},
+	"ssh_cert_check_result": {
+		"message": " ~$1 (na) oras bago mag-expire"
+	},
+	"ssh_cert_check_start": {
+		"message": "Sinusuri ang pagiging bago ng SSH certificate..."
+	},
 	"stream_open_error": {
 		"message": "Hindi nabuksan ang stream na $1: $2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "I-clear ang Terminal"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "Na-disable ng iyong administrator ang VM na ito"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "Pindutin ang delete key para i-delete ang item."
+	},
 	"terminal_font_unavailable": {
 		"message": "Hindi available ang \"$1\""
+	},
+	"terminal_home_add_ssh": {
+		"message": "Magdagdag ng SSH"
+	},
+	"terminal_home_developer_settings": {
+		"message": "Mga Setting ng Developer"
+	},
+	"terminal_home_edit_linux": {
+		"message": "I-edit ang Linux"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "I-edit ang SSH"
+	},
+	"terminal_home_import_identity": {
+		"message": "I-import"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "Bisitahin ang Mga Opsyon ng Developer para pamahalaan ang Linux"
+	},
+	"terminal_home_manage": {
+		"message": "Pamahalaan"
+	},
+	"terminal_home_mount": {
+		"message": "I-mount sa Mga File"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "Panatilihing bukas ang tab na ito. Kapag isinara ang tab na ito, maaalis ang koneksyon ng mount sa Mga File."
+	},
+	"terminal_home_new_linux": {
+		"message": "Bagong Linux"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "Bagong koneksyon sa SSH"
+	},
+	"terminal_home_set_up": {
+		"message": "I-set up"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "Pangalan ng koneksyon"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "Na-disable ng iyong administrator ang SSH"
+	},
+	"terminal_home_ssh_empty": {
+		"message": "Lalabas dito ang mga koneksyon sa mga remote device"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "Tukuyin ang destinasyon gamit ang \"username@hostname\""
+	},
+	"terminal_home_terminal_settings": {
+		"message": "Mga Setting ng Terminal"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "Mga kulay ng ANSI"
@@ -973,6 +1141,9 @@
 	},
 	"terminal_name_pref_image": {
 		"message": "Larawan"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "Limitasyon ng pag-scrollback"
 	},
 	"terminal_name_pref_shape": {
 		"message": "Hugis"
@@ -989,11 +1160,17 @@
 	"terminal_pref_bell": {
 		"message": "Naririnig na terminal bell."
 	},
+	"terminal_pref_line_height": {
+		"message": "Ang line height para sa bawat row ng screen ng terminal."
+	},
 	"terminal_preview_label": {
 		"message": "I-preview"
 	},
 	"terminal_profile_label": {
 		"message": "Kasalukuyang profile"
+	},
+	"terminal_profile_name_label": {
+		"message": "Pangalan sa profile"
 	},
 	"terminal_reset_menu_label": {
 		"message": "I-reset ang Terminal"
@@ -1001,8 +1178,11 @@
 	"terminal_settings_about_label": {
 		"message": "Tungkol Dito"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "Masyadong malaki ang larawan"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "URL ng larawan sa background. Dapat magsimula sa 'http://' o 'https://.' Hayaang blangko kung walang larawan.\n\nHalimbawa:\n  https://goo.gl/anedTK"
+		"message": "Pumili ng file ng imahe sa background mula sa iyong computer."
 	},
 	"terminal_settings_dropdown_alt_gr_mode_disable": {
 		"message": "I-disable"
@@ -1013,6 +1193,15 @@
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "Salungguhit"
 	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "Gumawa ng bagong profile"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "Babaguhin sa default profile ang anumang koneksyon na gumagamit ng profile na ito"
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "Alisin ang $1?"
+	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "Sigurado ka bang gusto mong i-reset ang tema sa mga default nito?"
 	},
@@ -1021,6 +1210,12 @@
 	},
 	"terminal_settings_reset_label": {
 		"message": "I-reset"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "Dapithapon"
+	},
+	"terminal_theme_forest_label": {
+		"message": "Gubat"
 	},
 	"terminal_theme_light_label": {
 		"message": "Maliwanag"
@@ -1088,6 +1283,15 @@
 	"terminal_title_theme": {
 		"message": "Tema"
 	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "Nagkaroon ng error sa Tmux controller:"
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "Na-activate ang integration mode ng Tmux. Pindutin ang Ctrl-C para i-detach ang tmux, o maglagay ng mga command sa tmux"
+	},
+	"terminal_too_much_output_message": {
+		"message": "Masyadong marami ang output na iaanunsyo, manual na mag-navigate sa mga row para mabasa ang mga ito."
+	},
 	"terminal_try_again_with_internet": {
 		"message": "Kumonekta sa Internet at subukan ulit."
 	},
@@ -1098,40 +1302,40 @@
 		"message": "Kapag pinapatakbo sa isang window, makakapagbukas ang Ctrl+Shift+N ng isa pang session."
 	},
 	"tip_11": {
-		"message": "Puwede mong i-rebind ang mga key/shortcut sa: https://goo.gl/LWRndr"
+		"message": "Puwede mong i-rebind ang mga key/shortcut: https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "Gamitin ang Yubikeys at iba pang smart card para sa pag-authenticate ng ssh: https://goo.gl/Hu2o3v"
+		"message": "Gamitin ang Yubikeys at iba pang smart card para sa pag-authenticate ng ssh: https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "Magpakita ng mga larawan inline: https://goo.gl/MnSysj"
+		"message": "Magpakita ng mga larawan inline: https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "May lalabas na menu ng konteksto kapag pinindot nang matagal ang Ctrl (Cmd sa macOS) habang nagra-right click."
 	},
 	"tip_2": {
-		"message": "Ipakita ang mga notification sa browser gamit ang hterm-notify: https://goo.gl/ZNxGdF"
+		"message": "Ipakita ang mga notification sa browser gamit ang hterm-notify: https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "Kumonekta mula sa omnibox sa pamamagitan ng pag-type ng 'ssh <profile name>': https://goo.gl/V7o8ki"
+		"message": "Kumonekta mula sa omnibox sa pamamagitan ng pag-type ng 'ssh<Tab><profile name>': https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
-		"message": "Puwedeng mag-mount ang Chrome OS ng mga system ng file sa pamamagitan ng SFTP at mag-browse gamit ang Files app. Gamitin ang 'SFTP Mount' sa halip na 'Kumonekta.'"
+		"message": "Puwedeng mag-mount ang ChromeOS ng mga system ng file sa pamamagitan ng SFTP at mag-browse gamit ang Files app. Gamitin ang 'SFTP Mount' sa halip na 'Kumonekta.'"
 	},
 	"tip_5": {
-		"message": "Kumonekta gamit ang mga ssh:// link sa mga web page, o mag-save ng bookmark: https://goo.gl/zS8EZD"
+		"message": "Kumonekta gamit ang mga ssh:// link sa mga web page, o mag-save ng bookmark: https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "Lagyan ng kulay ang iyong output/prompt gamit ang mga pangunahing 16 at 256 na kulay at ang buong 24-bit na mga kulay: http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "Kopyahin sa iyong clipboard mula sa emacs/vim/atbp... gamit ang OSC-52: https://goo.gl/XSnyLo"
+		"message": "Magkopya sa iyong clipboard mula sa emacs/vim/etc... using OSC-52: https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "Makipag-chat sa mga kapwa user ng hterm/Secure Shell sa pamamagitan ng chromium-hterm@chromium.org: https://goo.gl/RYHiK"
+		"message": "Makipag-chat sa mga kapwa user ng hterm/Secure Shell sa pamamagitan ng chromium-hterm@chromium.org: https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "May nakitang bug?  Hihiling ng bagong feature?  Ipagbigay-alam sa amin: https://goo.gl/vb94JY"
+		"message": "Nakakita ng bug?  Humiling ng bagong feature?  Ipaalam sa amin: https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "Nagkaroon ng hindi inaasahang error, pakitingnan ang JavaScript console para sa higit pang detalye."

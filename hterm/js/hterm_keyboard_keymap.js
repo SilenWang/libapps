@@ -1,8 +1,8 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import {hterm} from '../index.js';
 
 /**
  * @typedef {{
@@ -290,8 +290,8 @@ hterm.Keyboard.KeyMap.prototype.reset = function() {
   let keycapSC;
   let keycapEP;
   let keycapMU;
-  if (window.navigator && navigator.userAgent &&
-      navigator.userAgent.includes('Firefox')) {
+  if (globalThis.navigator?.userAgent &&
+      globalThis.navigator.userAgent.includes('Firefox')) {
     // Firefox defines some keys uniquely.  No other browser defines these in
     // this way.  Some even conflict.  The keyCode field isn't well documented
     // as it isn't standardized.  At some point we should switch to "key".
@@ -384,7 +384,7 @@ hterm.Keyboard.KeyMap.prototype.reset = function() {
   // want to do that. Our behavior on Enter is what most other
   // modern emulators do.
   add(20,  '[CAPS]',  PASS,    PASS,                        PASS,    DEFAULT);
-  add(65,  'aA',      DEFAULT, ctl('A'),                    DEFAULT, DEFAULT);
+  add(65,  'aA', DEFAULT, sh(ctl('A'), c('onCtrlShiftA_')), DEFAULT, DEFAULT);
   add(83,  'sS',      DEFAULT, ctl('S'),                    DEFAULT, DEFAULT);
   add(68,  'dD',      DEFAULT, ctl('D'),                    DEFAULT, DEFAULT);
   add(70,  'fF', DEFAULT, sh(ctl('F'), c('onCtrlShiftF_')), DEFAULT, DEFAULT);
@@ -471,7 +471,7 @@ hterm.Keyboard.KeyMap.prototype.reset = function() {
 
   // OS-specific differences.
   if (hterm.os == 'cros') {
-    // Chrome OS keyboard top row.  The media-keys-are-fkeys preference allows
+    // ChromeOS keyboard top row.  The media-keys-are-fkeys preference allows
     // users to make these always behave as function keys (see those bindings
     // above for more details).
     /* eslint-disable max-len */
@@ -576,7 +576,7 @@ hterm.Keyboard.KeyMap.prototype.onKeyPageUp_ = function(e) {
 /**
  * Either send a true DEL, or sub in meta-backspace.
  *
- * On Chrome OS, if we know the alt key is down, but we get a DEL event that
+ * On ChromeOS, if we know the alt key is down, but we get a DEL event that
  * claims that the alt key is not pressed, we know the DEL was a synthetic
  * one from a user that hit alt-backspace. Based on a user pref, we can sub
  * in meta-backspace in this case.
@@ -661,7 +661,8 @@ hterm.Keyboard.KeyMap.prototype.onClear_ = function(e) {
  * @return {symbol|string} Key action or sequence.
  */
 hterm.Keyboard.KeyMap.prototype.onF11_ = function(e) {
-  if (hterm.windowType != 'popup' && !e.shiftKey) {
+  if (hterm.windowType !== 'popup' && hterm.windowType !== 'app' &&
+      !e.shiftKey) {
     return hterm.Keyboard.KeyActions.PASS;
   } else {
     return '\x1b[23~';
@@ -771,6 +772,19 @@ hterm.Keyboard.KeyMap.prototype.onCtrlT_ = function(e) {
 };
 
 /**
+ * Select all lines. Returns a function which selects all lines when invoked
+ * rather than calling selectAll() directly so that users can override their own
+ * key binding for 'Ctrl+Shift+A' if desired.
+ *
+ * @param {!KeyboardEvent} e The event to process.
+ * @return {symbol} Key action or sequence.
+ */
+hterm.Keyboard.KeyMap.prototype.onCtrlShiftA_ = function(e) {
+  this.keyboard.terminal.getScrollPort().selectAll();
+  return hterm.Keyboard.KeyActions.CANCEL;
+};
+
+/**
  * Display the find bar.
  *
  * @param {!KeyboardEvent} e The event to process.
@@ -821,8 +835,7 @@ hterm.Keyboard.KeyMap.prototype.onCtrlC_ = function(e) {
  * Either send a ^N or open a new window to the same location.
  *
  * @param {!KeyboardEvent} e The event to process.
- * @return {!hterm.Keyboard.KeyDefFunction|symbol|string} Key action or
- *     sequence.
+ * @return {symbol|string} Key action or sequence.
  */
 hterm.Keyboard.KeyMap.prototype.onCtrlN_ = function(e) {
   if (this.keyboard.terminal.passCtrlN) {
@@ -830,13 +843,8 @@ hterm.Keyboard.KeyMap.prototype.onCtrlN_ = function(e) {
   }
 
   if (e.shiftKey) {
-    return function(e, k) {
-      lib.f.openWindow(document.location.href, '',
-                       'chrome=no,close=yes,resize=yes,scrollbars=yes,' +
-                       'minimizable=yes,width=' + window.innerWidth +
-                       ',height=' + window.innerHeight);
-      return hterm.Keyboard.KeyActions.CANCEL;
-    };
+    this.keyboard.terminal.onOpenNewSession();
+    return hterm.Keyboard.KeyActions.CANCEL;
   }
 
   return '\x0e';
@@ -873,17 +881,12 @@ hterm.Keyboard.KeyMap.prototype.onCtrlV_ = function(e) {
  * Either the default action or open a new window to the same location.
  *
  * @param {!KeyboardEvent} e The event to process.
- * @return {!hterm.Keyboard.KeyDefFunction|symbol} Key action or sequence.
+ * @return {symbol} Key action or sequence.
  */
 hterm.Keyboard.KeyMap.prototype.onMetaN_ = function(e) {
   if (e.shiftKey) {
-    return function(e, k) {
-      lib.f.openWindow(document.location.href, '',
-                       'chrome=no,close=yes,resize=yes,scrollbars=yes,' +
-                       'minimizable=yes,width=' + window.outerWidth +
-                       ',height=' + window.outerHeight);
-      return hterm.Keyboard.KeyActions.CANCEL;
-    };
+    this.keyboard.terminal.onOpenNewSession();
+    return hterm.Keyboard.KeyActions.CANCEL;
   }
 
   return hterm.Keyboard.KeyActions.DEFAULT;

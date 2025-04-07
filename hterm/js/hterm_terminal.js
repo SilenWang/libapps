@@ -1,8 +1,10 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-'use strict';
+import {lib} from '../../libdot/index.js';
+
+import {hterm} from '../index.js';
 
 /**
  * Constructor for the Terminal class.
@@ -23,16 +25,19 @@
  *
  * @param {{
  *   profileId: (?string|undefined),
+ *   storage: (!lib.Storage|undefined),
  * }=} options Various settings to control behavior.
  *     profileId: The preference profile name.  Defaults to "default".
+ *     storage: The backing storage for preferences.  Defaults to local.
  * @constructor
  * @implements {hterm.RowProvider}
  */
-hterm.Terminal = function({profileId} = {}) {
+hterm.Terminal = function({profileId, storage} = {}) {
   // Set to true once terminal is initialized and onTerminalReady() is called.
   this.ready_ = false;
 
   this.profileId_ = null;
+  this.storage_ = storage || new lib.Storage.Local();
 
   /** @type {?hterm.PreferenceManager} */
   this.prefs_ = null;
@@ -62,10 +67,13 @@ hterm.Terminal = function({profileId} = {}) {
   // The div that contains this terminal.
   this.div_ = null;
 
+  // UI for showing info to the user in a privileged way.
+  this.notifications_ = null;
+
   // The document that contains the scrollPort.  Defaulted to the global
   // document here so that the terminal is functional even if it hasn't been
   // inserted into a document yet, but re-set in decorate().
-  this.document_ = window.document;
+  this.document_ = globalThis.document;
 
   // The rows that have scrolled off screen and are no longer addressable.
   this.scrollbackRows_ = [];
@@ -188,12 +196,20 @@ hterm.Terminal = function({profileId} = {}) {
   // TODO(crbug.com/1063219) Remove this once the bug is fixed.
   this.alwaysUseLegacyPasting = false;
 
-  this.setProfile(profileId || 'default',
-                  function() { this.onTerminalReady(); }.bind(this));
+  this.setProfile(profileId || hterm.Terminal.DEFAULT_PROFILE_ID, () => {
+    hterm.initPromise.then(() => this.onTerminalReady());
+  });
 
   /** @const */
   this.findBar = new hterm.FindBar(this);
 };
+
+/**
+ * Default Profile ID.
+ *
+ * @const {string}
+ */
+hterm.Terminal.DEFAULT_PROFILE_ID = 'default';
 
 /**
  * Possible cursor shapes.
@@ -231,15 +247,22 @@ hterm.Terminal.prototype.tabWidth = 8;
  */
 hterm.Terminal.prototype.setProfile = function(
     profileId, callback = undefined) {
-  this.profileId_ = profileId.replace(/\//g, '');
-
-  const terminal = this;
-
-  if (this.prefs_) {
-    this.prefs_.deactivate();
+  profileId = profileId.replace(/\//g, '');
+  if (this.profileId_ === profileId) {
+    if (callback) {
+      callback();
+    }
+    return;
   }
 
-  this.prefs_ = new hterm.PreferenceManager(this.profileId_);
+  this.profileId_ = profileId;
+
+  if (this.prefs_) {
+    this.prefs_.setProfile(profileId).then(callback);
+    return;
+  }
+
+  this.prefs_ = new hterm.PreferenceManager(this.storage_, this.profileId_);
 
   /**
    * Clears and reloads key bindings.  Used by preferences
@@ -248,8 +271,8 @@ hterm.Terminal.prototype.setProfile = function(
    * @param {*?=} bindings
    * @param {*?=} useOsDefaults
    */
-  function loadKeyBindings(bindings = null, useOsDefaults = false) {
-    terminal.keyboard.bindings.clear();
+  const loadKeyBindings = (bindings = null, useOsDefaults = false) => {
+    this.keyboard.bindings.clear();
 
     // Default to an empty object so we still handle OS defaults.
     if (bindings === null) {
@@ -263,14 +286,14 @@ hterm.Terminal.prototype.setProfile = function(
     }
 
     try {
-      terminal.keyboard.bindings.addBindings(bindings, !!useOsDefaults);
+      this.keyboard.bindings.addBindings(bindings, !!useOsDefaults);
     } catch (ex) {
       console.error('Error in keybindings preference: ' + ex);
     }
-  }
+  };
 
   this.prefs_.addObservers(null, {
-    'alt-gr-mode': function(v) {
+    'alt-gr-mode': (v) => {
       if (v == null) {
         if (navigator.language.toLowerCase() == 'en-us') {
           v = 'none';
@@ -287,40 +310,44 @@ hterm.Terminal.prototype.setProfile = function(
         v = 'none';
       }
 
-      terminal.keyboard.altGrMode = v;
+      this.keyboard.altGrMode = v;
     },
 
-    'alt-backspace-is-meta-backspace': function(v) {
-      terminal.keyboard.altBackspaceIsMetaBackspace = v;
+    'alt-backspace-is-meta-backspace': (v) => {
+      this.keyboard.altBackspaceIsMetaBackspace = v;
     },
 
-    'alt-is-meta': function(v) {
-      terminal.keyboard.altIsMeta = v;
+    'alt-is-meta': (v) => {
+      this.keyboard.altIsMeta = v;
     },
 
-    'alt-sends-what': function(v) {
+    'alt-sends-what': (v) => {
       if (!/^(escape|8-bit|browser-key)$/.test(v)) {
         v = 'escape';
       }
 
-      terminal.keyboard.altSendsWhat = v;
+      this.keyboard.altSendsWhat = v;
     },
 
-    'audible-bell-sound': function(v) {
+    'audible-bell-sound': (v) => {
       const ary = v.match(/^lib-resource:(\S+)/);
       if (ary) {
-        terminal.bellAudio_.setAttribute('src',
-                                         lib.resource.getDataUrl(ary[1]));
+        const name = ary[1];
+        if (lib.resource.get(name) === undefined) {
+          console.warn(`Invalid resource name '${name}'`);
+          this.prefs_.reset('audible-bell-sound');
+          return;
+        }
+        this.bellAudio_.setAttribute('src', lib.resource.getDataUrl(name));
       } else {
-        terminal.bellAudio_.setAttribute('src', v);
+        this.bellAudio_.setAttribute('src', v);
       }
     },
 
-    'desktop-notification-bell': function(v) {
+    'desktop-notification-bell': (v) => {
       if (v && Notification) {
-        terminal.desktopNotificationBell_ =
-            Notification.permission === 'granted';
-        if (!terminal.desktopNotificationBell_) {
+        this.desktopNotificationBell_ = Notification.permission === 'granted';
+        if (!this.desktopNotificationBell_) {
           // Note: We don't call Notification.requestPermission here because
           // Chrome requires the call be the result of a user action (such as an
           // onclick handler), and pref listeners are run asynchronously.
@@ -331,67 +358,67 @@ hterm.Terminal.prototype.setProfile = function(
                        'permission to display notifications.');
         }
       } else {
-        terminal.desktopNotificationBell_ = false;
+        this.desktopNotificationBell_ = false;
       }
     },
 
-    'background-color': function(v) {
-      terminal.setBackgroundColor(v);
+    'background-color': (v) => {
+      this.setBackgroundColor(v);
     },
 
-    'background-image': function(v) {
-      terminal.scrollPort_.setBackgroundImage(v);
+    'background-image': (v) => {
+      this.scrollPort_.setBackgroundImage(v);
     },
 
-    'background-size': function(v) {
-      terminal.scrollPort_.setBackgroundSize(v);
+    'background-size': (v) => {
+      this.scrollPort_.setBackgroundSize(v);
     },
 
-    'background-position': function(v) {
-      terminal.scrollPort_.setBackgroundPosition(v);
+    'background-position': (v) => {
+      this.scrollPort_.setBackgroundPosition(v);
     },
 
-    'backspace-sends-backspace': function(v) {
-      terminal.keyboard.backspaceSendsBackspace = v;
+    'backspace-sends-backspace': (v) => {
+      this.keyboard.backspaceSendsBackspace = v;
     },
 
-    'character-map-overrides': function(v) {
+    'character-map-overrides': (v) => {
       if (!(v == null || v instanceof Object)) {
         console.warn('Preference character-map-modifications is not an ' +
                      'object: ' + v);
         return;
       }
 
-      terminal.vt.characterMaps.reset();
-      terminal.vt.characterMaps.setOverrides(v);
+      this.vt.characterMaps.reset();
+      this.vt.characterMaps.setOverrides(v);
     },
 
-    'cursor-blink': function(v) {
-      terminal.setCursorBlink(!!v);
+    'cursor-blink': (v) => {
+      this.setCursorBlink(!!v);
     },
 
-    'cursor-shape': function(v) {
-      terminal.setCursorShape(v);
+    'cursor-shape': (v) => {
+      this.setCursorShape(v);
     },
 
-    'cursor-blink-cycle': function(v) {
+    'cursor-blink-cycle': (v) => {
         if (v instanceof Array &&
             typeof v[0] == 'number' &&
             typeof v[1] == 'number') {
-          terminal.cursorBlinkCycle_ = v;
+          this.cursorBlinkCycle_ = v;
         } else if (typeof v == 'number') {
-          terminal.cursorBlinkCycle_ = [v, v];
+          this.cursorBlinkCycle_ = [v, v];
         } else {
           // Fast blink indicates an error.
-          terminal.cursorBlinkCycle_ = [100, 100];
+          this.cursorBlinkCycle_ = [100, 100];
         }
     },
 
-    'cursor-color': function(v) {
-      terminal.setCursorColor(v);
+    'cursor-color': (v) => {
+      this.setCursorColor(v);
     },
 
-    'color-palette-overrides': function(v) {
+    'color-palette-overrides': (v) => {
       if (!(v == null || v instanceof Object || v instanceof Array)) {
         console.warn('Preference color-palette-overrides is not an array or ' +
                      'object: ' + v);
@@ -401,8 +428,8 @@ hterm.Terminal.prototype.setProfile = function(
       // Reset all existing colors first as the new palette override might not
       // have the same mappings.  If the old one set colors the new one doesn't,
       // those old mappings have to get cleared first.
-      lib.colors.stockPalette.forEach((c, i) => terminal.setColorPalette(i, c));
-      terminal.colorPaletteOverrides_.clear();
+      lib.colors.stockPalette.forEach((c, i) => this.setColorPalette(i, c));
+      this.colorPaletteOverrides_.clear();
 
       if (v) {
         for (const key in v) {
@@ -415,290 +442,300 @@ hterm.Terminal.prototype.setProfile = function(
           if (v[i]) {
             const rgb = lib.colors.normalizeCSS(v[i]);
             if (rgb) {
-              terminal.setColorPalette(i, rgb);
-              terminal.colorPaletteOverrides_.set(i, rgb);
+              this.setColorPalette(i, rgb);
+              this.colorPaletteOverrides_.set(i, rgb);
             }
           }
         }
       }
 
-      terminal.primaryScreen_.textAttributes.colorPaletteOverrides = [];
-      terminal.alternateScreen_.textAttributes.colorPaletteOverrides = [];
+      this.primaryScreen_.textAttributes.colorPaletteOverrides = [];
+      this.alternateScreen_.textAttributes.colorPaletteOverrides = [];
     },
 
-    'copy-on-select': function(v) {
-      terminal.copyOnSelect = !!v;
+    'copy-on-select': (v) => {
+      this.copyOnSelect = !!v;
     },
 
-    'use-default-window-copy': function(v) {
-      terminal.useDefaultWindowCopy = !!v;
+    'use-default-window-copy': (v) => {
+      this.useDefaultWindowCopy = !!v;
     },
 
-    'clear-selection-after-copy': function(v) {
-      terminal.clearSelectionAfterCopy = !!v;
+    'clear-selection-after-copy': (v) => {
+      this.clearSelectionAfterCopy = !!v;
     },
 
-    'ctrl-plus-minus-zero-zoom': function(v) {
-      terminal.keyboard.ctrlPlusMinusZeroZoom = v;
+    'ctrl-plus-minus-zero-zoom': (v) => {
+      this.keyboard.ctrlPlusMinusZeroZoom = v;
     },
 
-    'ctrl-c-copy': function(v) {
-      terminal.keyboard.ctrlCCopy = v;
+    'ctrl-c-copy': (v) => {
+      this.keyboard.ctrlCCopy = v;
     },
 
-    'ctrl-v-paste': function(v) {
-      terminal.keyboard.ctrlVPaste = v;
-      terminal.scrollPort_.setCtrlVPaste(v);
+    'ctrl-v-paste': (v) => {
+      this.keyboard.ctrlVPaste = v;
+      this.scrollPort_.setCtrlVPaste(v);
     },
 
-    'paste-on-drop': function(v) {
-      terminal.scrollPort_.setPasteOnDrop(v);
+    'paste-on-drop': (v) => {
+      this.scrollPort_.setPasteOnDrop(v);
     },
 
-    'east-asian-ambiguous-as-two-column': function(v) {
-      lib.wc.regardCjkAmbiguous = v;
+    'east-asian-ambiguous-as-two-column': (v) => {
+      hterm.wc.regardCjkAmbiguous = v;
     },
 
-    'enable-8-bit-control': function(v) {
-      terminal.vt.enable8BitControl = !!v;
+    'enable-8-bit-control': (v) => {
+      this.vt.enable8BitControl = !!v;
     },
 
-    'enable-bold': function(v) {
-      terminal.syncBoldSafeState();
+    'enable-bold': (v) => {
+      this.syncBoldSafeState();
     },
 
-    'enable-bold-as-bright': function(v) {
-      terminal.primaryScreen_.textAttributes.enableBoldAsBright = !!v;
-      terminal.alternateScreen_.textAttributes.enableBoldAsBright = !!v;
+    'enable-bold-as-bright': (v) => {
+      this.primaryScreen_.textAttributes.enableBoldAsBright = !!v;
+      this.alternateScreen_.textAttributes.enableBoldAsBright = !!v;
     },
 
-    'enable-blink': function(v) {
-      terminal.setTextBlink(!!v);
+    'enable-blink': (v) => {
+      this.setTextBlink(!!v);
     },
 
-    'enable-clipboard-write': function(v) {
-      terminal.vt.enableClipboardWrite = !!v;
+    'enable-clipboard-write': (v) => {
+      this.vt.enableClipboardWrite = !!v;
     },
 
-    'enable-dec12': function(v) {
-      terminal.vt.enableDec12 = !!v;
+    'enable-dec12': (v) => {
+      this.vt.enableDec12 = !!v;
     },
 
-    'enable-csi-j-3': function(v) {
-      terminal.vt.enableCsiJ3 = !!v;
+    'enable-csi-j-3': (v) => {
+      this.vt.enableCsiJ3 = !!v;
     },
 
-    'find-result-color': function(v) {
-      terminal.findBar.setFindResultColor(v);
+    'find-result-color': (v) => {
+      this.findBar.setFindResultColor(v);
     },
 
-    'find-result-selected-color': function(v) {
-      terminal.findBar.setFindResultSelectedColor(v);
+    'find-result-selected-color': (v) => {
+      this.findBar.setFindResultSelectedColor(v);
     },
 
-    'font-family': function(v) {
-      terminal.syncFontFamily();
+    'font-family': (v) => {
+      this.syncFontFamily();
     },
 
-    'font-size': function(v) {
+    'font-size': (v) => {
       v = parseInt(v, 10);
       if (isNaN(v) || v <= 0) {
         console.error(`Invalid font size: ${v}`);
         return;
       }
 
-      terminal.setFontSize(v);
+      this.setFontSize(v);
     },
 
-    'font-smoothing': function(v) {
-      terminal.syncFontFamily();
+    'font-smoothing': (v) => {
+      this.syncFontFamily();
     },
 
-    'foreground-color': function(v) {
-      terminal.setForegroundColor(v);
+    'foreground-color': (v) => {
+      this.setForegroundColor(v);
     },
 
-    'hide-mouse-while-typing': function(v) {
-      terminal.setAutomaticMouseHiding(v);
+    'hide-mouse-while-typing': (v) => {
+      this.setAutomaticMouseHiding(v);
     },
 
-    'home-keys-scroll': function(v) {
-      terminal.keyboard.homeKeysScroll = v;
+    'home-keys-scroll': (v) => {
+      this.keyboard.homeKeysScroll = v;
     },
 
-    'keybindings': function(v) {
-      loadKeyBindings(v, terminal.prefs_.get('keybindings-os-defaults'));
+    'keybindings': (v) => {
+      loadKeyBindings(v, this.prefs_.get('keybindings-os-defaults'));
     },
 
-    'keybindings-os-defaults': function(v) {
-      loadKeyBindings(terminal.prefs_.get('keybindings'), v);
+    'keybindings-os-defaults': (v) => {
+      loadKeyBindings(this.prefs_.get('keybindings'), v);
     },
 
-    'media-keys-are-fkeys': function(v) {
-      terminal.keyboard.mediaKeysAreFKeys = v;
+    'line-height-padding-size': (v) => {
+      v = parseFloat(v);
+      if (isNaN(v)) {
+        console.error(`Invalid line height padding size: ${v}`);
+        return;
+      }
+      this.setLineHeightPaddingSize(v);
     },
 
-    'meta-sends-escape': function(v) {
-      terminal.keyboard.metaSendsEscape = v;
+    'media-keys-are-fkeys': (v) => {
+      this.keyboard.mediaKeysAreFKeys = v;
     },
 
-    'mouse-right-click-paste': function(v) {
-      terminal.mouseRightClickPaste = v;
+    'meta-sends-escape': (v) => {
+      this.keyboard.metaSendsEscape = v;
     },
 
-    'mouse-paste-button': function(v) {
-      terminal.syncMousePasteButton();
+    'mouse-right-click-paste': (v) => {
+      this.mouseRightClickPaste = v;
     },
 
-    'page-keys-scroll': function(v) {
-      terminal.keyboard.pageKeysScroll = v;
+    'mouse-paste-button': (v) => {
+      this.syncMousePasteButton();
     },
 
-    'pass-alt-number': function(v) {
+    'page-keys-scroll': (v) => {
+      this.keyboard.pageKeysScroll = v;
+    },
+
+    'pass-alt-number': (v) => {
       if (v == null) {
         // Let Alt+1..9 pass to the browser (to control tab switching) on
         // non-OS X systems, or if hterm is not opened in an app window.
-        v = (hterm.os != 'mac' && hterm.windowType != 'popup');
+        v = (hterm.os !== 'mac' &&
+             hterm.windowType !== 'popup' &&
+             hterm.windowType !== 'app');
       }
 
-      terminal.passAltNumber = v;
+      this.passAltNumber = v;
     },
 
-    'pass-ctrl-number': function(v) {
+    'pass-ctrl-number': (v) => {
       if (v == null) {
         // Let Ctrl+1..9 pass to the browser (to control tab switching) on
         // non-OS X systems, or if hterm is not opened in an app window.
-        v = (hterm.os != 'mac' && hterm.windowType != 'popup');
+        v = (hterm.os !== 'mac' &&
+             hterm.windowType !== 'popup' &&
+             hterm.windowType !== 'app');
       }
 
-      terminal.passCtrlNumber = v;
+      this.passCtrlNumber = v;
     },
 
-    'pass-ctrl-n': function(v) {
-      terminal.passCtrlN = v;
+    'pass-ctrl-n': (v) => {
+      this.passCtrlN = v;
     },
 
-    'pass-ctrl-t': function(v) {
-      terminal.passCtrlT = v;
+    'pass-ctrl-t': (v) => {
+      this.passCtrlT = v;
     },
 
-    'pass-ctrl-tab': function(v) {
-      terminal.passCtrlTab = v;
+    'pass-ctrl-tab': (v) => {
+      this.passCtrlTab = v;
     },
 
-    'pass-ctrl-w': function(v) {
-      terminal.passCtrlW = v;
+    'pass-ctrl-w': (v) => {
+      this.passCtrlW = v;
     },
 
-    'pass-meta-number': function(v) {
+    'pass-meta-number': (v) => {
       if (v == null) {
         // Let Meta+1..9 pass to the browser (to control tab switching) on
         // OS X systems, or if hterm is not opened in an app window.
-        v = (hterm.os == 'mac' && hterm.windowType != 'popup');
+        v = (hterm.os === 'mac' &&
+             hterm.windowType !== 'popup' &&
+             hterm.windowType !== 'app');
       }
 
-      terminal.passMetaNumber = v;
+      this.passMetaNumber = v;
     },
 
-    'pass-meta-v': function(v) {
-      terminal.keyboard.passMetaV = v;
+    'pass-meta-v': (v) => {
+      this.keyboard.passMetaV = v;
     },
 
-    'receive-encoding': function(v) {
-       if (!(/^(utf-8|raw)$/).test(v)) {
-         console.warn('Invalid value for "receive-encoding": ' + v);
-         v = 'utf-8';
-       }
-
-       terminal.vt.characterEncoding = v;
-    },
-
-    'screen-padding-size': function(v) {
+    'screen-padding-size': (v) => {
       v = parseInt(v, 10);
       if (isNaN(v) || v < 0) {
         console.error(`Invalid screen padding size: ${v}`);
         return;
       }
-      terminal.setScreenPaddingSize(v);
+      this.setScreenPaddingSize(v);
     },
 
-    'screen-border-size': function(v) {
+    'screen-border-size': (v) => {
       v = parseInt(v, 10);
       if (isNaN(v) || v < 0) {
         console.error(`Invalid screen border size: ${v}`);
         return;
       }
-      terminal.setScreenBorderSize(v);
+      this.setScreenBorderSize(v);
     },
 
-    'screen-border-color': function(v) {
-      terminal.div_.style.borderColor = v;
+    'screen-border-color': (v) => {
+      this.div_.style.borderColor = v;
     },
 
-    'scroll-on-keystroke': function(v) {
-      terminal.scrollOnKeystroke_ = v;
+    'scroll-on-keystroke': (v) => {
+      this.scrollOnKeystroke_ = v;
     },
 
-    'scroll-on-output': function(v) {
-      terminal.scrollOnOutput_ = v;
+    'scroll-on-output': (v) => {
+      this.scrollOnOutput_ = v;
     },
 
-    'scrollbar-visible': function(v) {
-      terminal.setScrollbarVisible(v);
+    'scrollbar-visible': (v) => {
+      this.setScrollbarVisible(v);
     },
 
-    'scroll-wheel-may-send-arrow-keys': function(v) {
-      terminal.scrollWheelArrowKeys_ = v;
+    'scroll-wheel-may-send-arrow-keys': (v) => {
+      this.scrollWheelArrowKeys_ = v;
     },
 
-    'scroll-wheel-move-multiplier': function(v) {
-      terminal.setScrollWheelMoveMultipler(v);
+    'scroll-wheel-move-multiplier': (v) => {
+      this.setScrollWheelMoveMultipler(v);
     },
 
-    'shift-insert-paste': function(v) {
-      terminal.keyboard.shiftInsertPaste = v;
+    'shift-insert-paste': (v) => {
+      this.keyboard.shiftInsertPaste = v;
     },
 
-    'terminal-encoding': function(v) {
-      terminal.vt.setEncoding(v);
+    'terminal-encoding': (v) => {
+      this.vt.setEncoding(v);
     },
 
-    'user-css': function(v) {
-      terminal.scrollPort_.setUserCssUrl(v);
+    'user-css': (v) => {
+      this.scrollPort_.setUserCssUrl(v);
     },
 
-    'user-css-text': function(v) {
-      terminal.scrollPort_.setUserCssText(v);
+    'user-css-text': (v) => {
+      this.scrollPort_.setUserCssText(v);
     },
 
-    'word-break-match-left': function(v) {
-      terminal.primaryScreen_.wordBreakMatchLeft = v;
-      terminal.alternateScreen_.wordBreakMatchLeft = v;
+    'word-break-match-left': (v) => {
+      this.primaryScreen_.wordBreakMatchLeft = v;
+      this.alternateScreen_.wordBreakMatchLeft = v;
     },
 
-    'word-break-match-right': function(v) {
-      terminal.primaryScreen_.wordBreakMatchRight = v;
-      terminal.alternateScreen_.wordBreakMatchRight = v;
+    'word-break-match-right': (v) => {
+      this.primaryScreen_.wordBreakMatchRight = v;
+      this.alternateScreen_.wordBreakMatchRight = v;
     },
 
-    'word-break-match-middle': function(v) {
-      terminal.primaryScreen_.wordBreakMatchMiddle = v;
-      terminal.alternateScreen_.wordBreakMatchMiddle = v;
+    'word-break-match-middle': (v) => {
+      this.primaryScreen_.wordBreakMatchMiddle = v;
+      this.alternateScreen_.wordBreakMatchMiddle = v;
     },
 
-    'allow-images-inline': function(v) {
-      terminal.allowImagesInline = v;
+    'allow-images-inline': (v) => {
+      this.allowImagesInline = v;
     },
   });
 
-  this.prefs_.readStorage(function() {
+  this.prefs_.readStorage().then(() => {
     this.prefs_.notifyAll();
 
     if (callback) {
       this.ready_ = true;
-      callback();
+      // TODO(vapier): Call this immediately.  We have to put it into the queue
+      // so we run after other Terminal events that are event based instead of
+      // Promise based.  Most notably, creating a new Terminal -> decorate ->
+      // scrollport -> scheduleRedraw -> setTimeout -> redraw_.
+      setTimeout(() => callback());
     }
-  }.bind(this));
+  });
 };
 
 /**
@@ -828,41 +865,6 @@ hterm.Terminal.prototype.setForegroundColor = function(color) {
  */
 hterm.Terminal.prototype.getForegroundColor = function() {
   return this.foregroundColor_;
-};
-
-/**
- * Create a new instance of a terminal command and run it with a given
- * argument string.
- *
- * @param {!Function} commandClass The constructor for a terminal command.
- * @param {string} commandName The command to run for this terminal.
- * @param {!Array<string>} args The arguments to pass to the command.
- */
-hterm.Terminal.prototype.runCommandClass = function(
-    commandClass, commandName, args) {
-  let environment = this.prefs_.get('environment');
-  if (typeof environment != 'object' || environment == null) {
-    environment = {};
-  }
-
-  this.command = new commandClass(
-      {
-        commandName: commandName,
-        args: args,
-        io: this.io.push(),
-        environment: environment,
-        onExit: (code) => {
-          this.io.pop();
-          this.uninstallKeyboard();
-          this.div_.dispatchEvent(new CustomEvent('terminal-closing'));
-          if (this.prefs_.get('close-on-exit')) {
-            window.close();
-          }
-        },
-      });
-
-  this.installKeyboard();
-  this.command.run();
 };
 
 /**
@@ -1140,8 +1142,16 @@ hterm.Terminal.prototype.setTextAttributes = function(textAttributes) {
  * @param {string} title The title to set.
  */
 hterm.Terminal.prototype.setWindowTitle = function(title) {
-  window.document.title = title;
+  globalThis.document.title = title;
 };
+
+/**
+ * Change the name of the terminal. This is used by tmux, and it is different
+ * from the window title. See the "NAMES AND TITLES" section in `man tmux`.
+ *
+ * @param {string} name The name to set.
+ */
+hterm.Terminal.prototype.setWindowName = function(name) {};
 
 /**
  * Restore a previously saved cursor position.
@@ -1216,6 +1226,15 @@ hterm.Terminal.prototype.setCursorShape = function(shape) {
  */
 hterm.Terminal.prototype.getCursorShape = function() {
   return this.cursorShape_;
+};
+
+/**
+ * Set the line height padding size in pixels.
+ *
+ * @param {number} size
+ */
+hterm.Terminal.prototype.setLineHeightPaddingSize = function(size) {
+  this.scrollPort_.setLineHeightPaddingSize(size);
 };
 
 /**
@@ -1731,6 +1750,8 @@ hterm.Terminal.prototype.setupScrollPort_ = function() {
   this.document_ = this.scrollPort_.getDocument();
   this.accessibilityReader_.decorate(this.document_);
   this.findBar.decorate(this.document_);
+  this.notifications_ = new hterm.NotificationCenter(
+      lib.notNull(this.document_.body), this.accessibilityReader_);
 
   this.document_.body.oncontextmenu = function() { return false; };
   this.contextMenu.setDocument(this.document_);
@@ -1767,6 +1788,22 @@ hterm.Terminal.prototype.setupScrollPort_ = function() {
   background-color: transparent !important;
   border-width: 2px;
   border-style: solid;
+}
+.cursor-node[shape="block"] {
+}
+.cursor-node[shape="beam"] {
+  background-color: transparent !important;
+  border-left-style: solid;
+}
+.cursor-node[shape="underline"] {
+  background-color: transparent !important;
+  border-bottom-style: solid;
+}
+.cursor-node[bell="true"] {
+  background-color: rgb(var(--hterm-foreground-color)) !important;
+}
+.cursor-node[visible="false"] {
+  opacity: 0;
 }
 menu {
   background: #fff;
@@ -1850,8 +1887,7 @@ width: var(--hterm-charsize-width);
 height: var(--hterm-charsize-height);
 background-color: var(--hterm-cursor-color);
 border-color: var(--hterm-cursor-color);
--webkit-transition: opacity, background-color 100ms linear;
--moz-transition: opacity, background-color 100ms linear;`;
+transition: opacity, background-color 100ms linear;`;
 
   this.setCursorColor();
   this.setCursorBlink(!!this.prefs_.get('cursor-blink'));
@@ -2150,7 +2186,7 @@ hterm.Terminal.prototype.print = function(str) {
 
   let startOffset = 0;
 
-  let strWidth = lib.wc.strWidth(str);
+  let strWidth = hterm.wc.strWidth(str);
   // Fun edge case: If the string only contains zero width codepoints (like
   // combining characters), we make sure to iterate at least once below.
   if (strWidth == 0 && str) {
@@ -2176,11 +2212,11 @@ hterm.Terminal.prototype.print = function(str) {
       // If the string overflowed the line but wraparound is off, then the
       // last printed character should be the last of the string.
       // TODO: This will add to our problems with multibyte UTF-16 characters.
-      substr = lib.wc.substr(str, startOffset, count - 1) +
-          lib.wc.substr(str, strWidth - 1);
+      substr = hterm.wc.substr(str, startOffset, count - 1) +
+          hterm.wc.substr(str, strWidth - 1);
       count = strWidth;
     } else {
-      substr = lib.wc.substr(str, startOffset, count);
+      substr = hterm.wc.substr(str, startOffset, count);
     }
 
     const tokens = hterm.TextAttributes.splitWidecharString(substr);
@@ -2922,9 +2958,9 @@ hterm.Terminal.prototype.setReverseVideo = function(state) {
  * This will not play the bell audio more than once per second.
  */
 hterm.Terminal.prototype.ringBell = function() {
-  this.cursorNode_.style.backgroundColor = 'rgb(var(--hterm-foreground-color))';
+  this.cursorNode_.setAttribute('bell', 'true');
 
-  setTimeout(() => this.restyleCursor_(), 200);
+  setTimeout(() => this.cursorNode_.removeAttribute('bell'), 200);
 
   // bellSquelchTimeout_ affects both audio and notification bells.
   if (this.bellSquelchTimeout_) {
@@ -3064,6 +3100,10 @@ hterm.Terminal.prototype.setAlternateMode = function(state) {
     }
   }
 
+  // NB: We specifically do not use realizeSize_ because that's optimized to
+  // elide updates when the size is the same which is the most common scenario
+  // at this point.  We need the other cascading changes from switching the
+  // underlying screen to be processed.
   this.realizeWidth_(this.screenSize.width);
   this.realizeHeight_(this.screenSize.height);
   this.scrollPort_.syncScrollHeight();
@@ -3116,13 +3156,13 @@ hterm.Terminal.prototype.setCursorVisible = function(state) {
       clearTimeout(this.timeouts_.cursorBlink);
       delete this.timeouts_.cursorBlink;
     }
-    this.cursorNode_.style.opacity = '0';
+    this.cursorNode_.setAttribute('visible', 'false');
     return;
   }
 
   this.syncCursorPosition_();
 
-  this.cursorNode_.style.opacity = '1';
+  this.cursorNode_.setAttribute('visible', 'true');
 
   if (this.options_.cursorBlink) {
     if (this.timeouts_.cursorBlink) {
@@ -3243,27 +3283,7 @@ hterm.Terminal.prototype.restyleCursor_ = function() {
     shape = hterm.Terminal.cursorShape.BLOCK;
   }
 
-  const style = this.cursorNode_.style;
-
-  switch (shape) {
-    case hterm.Terminal.cursorShape.BEAM:
-      style.backgroundColor = 'transparent';
-      style.borderBottomStyle = '';
-      style.borderLeftStyle = 'solid';
-      break;
-
-    case hterm.Terminal.cursorShape.UNDERLINE:
-      style.backgroundColor = 'transparent';
-      style.borderBottomStyle = 'solid';
-      style.borderLeftStyle = '';
-      break;
-
-    default:
-      style.backgroundColor = 'var(--hterm-cursor-color)';
-      style.borderBottomStyle = '';
-      style.borderLeftStyle = '';
-      break;
-  }
+  this.cursorNode_.setAttribute('shape', shape.toLowerCase());
 };
 
 /**
@@ -3296,88 +3316,27 @@ hterm.Terminal.prototype.scheduleSyncCursorPosition_ = function() {
 };
 
 /**
- * Show the terminal overlay for a given amount of time.
+ * Show the terminal overlay.
  *
- * The terminal overlay appears in inverse video, centered over the terminal.
- *
- * @param {string|!Node} msg The message to display in the overlay.
- * @param {?number=} timeout The amount of time to wait before fading out
- *     the overlay.  Defaults to 1.5 seconds.  Pass null to have the overlay
- *     stay up forever (or until the next overlay).
+ * @see hterm.NotificationCenter.show
+ * @param {string|!Node} msg The message to display.
+ * @param {?number=} timeout How long to time to wait before hiding.
  */
 hterm.Terminal.prototype.showOverlay = function(msg, timeout = 1500) {
-  const node = typeof msg === 'string' ? new Text(msg) : msg;
-
-  if (!this.ready_ || !this.div_) {
+  if (!this.ready_ || !this.notifications_) {
     return;
   }
 
-  if (!this.overlayNode_) {
-    this.overlayNode_ = this.document_.createElement('div');
-    this.overlayNode_.style.cssText = (
-        'color: rgb(var(--hterm-background-color));' +
-        'background-color: rgb(var(--hterm-foreground-color));' +
-        'border-radius: 12px;' +
-        'font: 500 var(--hterm-font-size) "Noto Sans", sans-serif;' +
-        'opacity: 0.75;' +
-        'padding: 0.923em 1.846em;' +
-        'position: absolute;' +
-        'user-select: none;' +
-        '-webkit-transition: opacity 180ms ease-in;' +
-        '-moz-transition: opacity 180ms ease-in;');
-
-    this.overlayNode_.addEventListener('mousedown', function(e) {
-      e.preventDefault();
-      e.stopPropagation();
-    }, true);
-  }
-
-  this.overlayNode_.textContent = '';  // Remove all children first.
-  this.overlayNode_.appendChild(node);
-
-  if (!this.overlayNode_.parentNode) {
-    this.document_.body.appendChild(this.overlayNode_);
-  }
-
-  const divSize = this.div_.getBoundingClientRect();
-  const overlaySize = this.overlayNode_.getBoundingClientRect();
-
-  this.overlayNode_.style.top =
-      (divSize.height - overlaySize.height) / 2 + 'px';
-  this.overlayNode_.style.left = (divSize.width - overlaySize.width -
-      this.scrollPort_.currentScrollbarWidthPx) / 2 + 'px';
-
-  if (this.overlayTimeout_) {
-    clearTimeout(this.overlayTimeout_);
-  }
-
-  this.accessibilityReader_.assertiveAnnounce(this.overlayNode_.textContent);
-
-  if (timeout === null) {
-    return;
-  }
-
-  this.overlayTimeout_ = setTimeout(() => {
-    this.overlayNode_.style.opacity = '0';
-    this.overlayTimeout_ = setTimeout(() => this.hideOverlay(), 200);
-  }, timeout);
+  this.notifications_.show(msg, {timeout});
 };
 
 /**
  * Hide the terminal overlay immediately.
  *
- * Useful when we show an overlay for an event with an unknown end time.
+ * @see hterm.NotificationCenter.hide
  */
 hterm.Terminal.prototype.hideOverlay = function() {
-  if (this.overlayTimeout_) {
-    clearTimeout(this.overlayTimeout_);
-  }
-  this.overlayTimeout_ = null;
-
-  if (this.overlayNode_.parentNode) {
-    this.overlayNode_.parentNode.removeChild(this.overlayNode_);
-  }
-  this.overlayNode_.style.opacity = '0.75';
+  this.notifications_.hide();
 };
 
 /**
@@ -3422,8 +3381,8 @@ hterm.Terminal.prototype.copyStringToClipboard = function(str) {
       this.clipboardNotice_ = this.document_.createElement('div');
       this.clipboardNotice_.style.textAlign = 'center';
       const copyImage = lib.resource.getData('hterm/images/copy');
-      this.clipboardNotice_.innerHTML =
-          `${copyImage}<div>${hterm.msg('NOTIFY_COPY')}</div>`;
+      this.clipboardNotice_.innerHTML = hterm.sanitizeHtml(
+          `${copyImage}<div>${hterm.msg('NOTIFY_COPY')}</div>`);
     }
     setTimeout(() => this.showOverlay(this.clipboardNotice_, 500), 200);
   }
@@ -3491,53 +3450,53 @@ hterm.Terminal.prototype.displayImage = function(options, onLoad, onError) {
 
   // Has the user approved image display yet?
   if (this.allowImagesInline !== true) {
-    this.newLine();
-    const row = this.getRowNode(this.scrollbackRows_.length +
-                                this.getCursorRow() - 1);
-
     if (this.allowImagesInline === false) {
-      row.textContent = hterm.msg('POPUP_INLINE_IMAGE_DISABLED', [],
-                                  'Inline Images Disabled');
+      this.showOverlay(hterm.msg('POPUP_INLINE_IMAGE_DISABLED', [],
+                       'Inline Images Disabled'));
       return;
     }
 
     // Show a prompt.
     let button;
     const span = this.document_.createElement('span');
-    span.innerText = hterm.msg('POPUP_INLINE_IMAGE', [], 'Inline Images');
-    span.style.fontWeight = 'bold';
-    span.style.borderWidth = '1px';
-    span.style.borderStyle = 'dashed';
-    button = this.document_.createElement('span');
-    button.innerText = hterm.msg('BUTTON_BLOCK', [], 'block');
-    button.style.marginLeft = '1em';
-    button.style.borderWidth = '1px';
-    button.style.borderStyle = 'solid';
+
+    const label = this.document_.createElement('p');
+    label.innerText = hterm.msg('POPUP_INLINE_IMAGE', [], 'Inline Images');
+    label.style.textAlign = 'center';
+    span.appendChild(label);
+
+    button = this.document_.createElement('input');
+    button.type = 'button';
+    button.value = hterm.msg('BUTTON_BLOCK', [], 'block');
     button.addEventListener('click', () => {
       this.prefs_.set('allow-images-inline', false);
-    });
-    span.appendChild(button);
-    button = this.document_.createElement('span');
-    button.innerText = hterm.msg('BUTTON_ALLOW_SESSION', [],
-                                 'allow this session');
-    button.style.marginLeft = '1em';
-    button.style.borderWidth = '1px';
-    button.style.borderStyle = 'solid';
-    button.addEventListener('click', () => {
-      this.allowImagesInline = true;
-    });
-    span.appendChild(button);
-    button = this.document_.createElement('span');
-    button.innerText = hterm.msg('BUTTON_ALLOW_ALWAYS', [], 'always allow');
-    button.style.marginLeft = '1em';
-    button.style.borderWidth = '1px';
-    button.style.borderStyle = 'solid';
-    button.addEventListener('click', () => {
-      this.prefs_.set('allow-images-inline', true);
+      this.hideOverlay();
     });
     span.appendChild(button);
 
-    row.appendChild(span);
+    span.appendChild(new Text(' '));
+
+    button = this.document_.createElement('input');
+    button.type = 'button';
+    button.value = hterm.msg('BUTTON_ALLOW_SESSION', [], 'allow this session');
+    button.addEventListener('click', () => {
+      this.allowImagesInline = true;
+      this.hideOverlay();
+    });
+    span.appendChild(button);
+
+    span.appendChild(new Text(' '));
+
+    button = this.document_.createElement('input');
+    button.type = 'button';
+    button.value = hterm.msg('BUTTON_ALLOW_ALWAYS', [], 'always allow');
+    button.addEventListener('click', () => {
+      this.prefs_.set('allow-images-inline', true);
+      this.hideOverlay();
+    });
+    span.appendChild(button);
+
+    this.showOverlay(span, null);
     return;
   }
 
@@ -3713,8 +3672,9 @@ hterm.Terminal.prototype.getSelectionText = function() {
   }
 
   // End offset measures from the end of the line.
-  let endOffset = (hterm.TextAttributes.nodeWidth(selection.endNode) -
-                   selection.endOffset);
+  let endOffset =
+      hterm.TextAttributes.nodeWidth(lib.notNull(selection.endNode)) -
+      selection.endOffset;
   node = selection.endNode;
 
   if (node.nodeName != 'X-ROW') {
@@ -3735,7 +3695,7 @@ hterm.Terminal.prototype.getSelectionText = function() {
 
   const rv = this.getRowsText(selection.startRow.rowIndex,
                               selection.endRow.rowIndex + 1);
-  return lib.wc.substring(rv, startOffset, lib.wc.strWidth(rv) - endOffset);
+  return hterm.wc.substring(rv, startOffset, hterm.wc.strWidth(rv) - endOffset);
 };
 
 /**
@@ -3754,7 +3714,7 @@ hterm.Terminal.prototype.copySelectionToClipboard = function() {
  */
 hterm.Terminal.prototype.overlaySize = function() {
   if (this.prefs_.get('enable-resize-status')) {
-    this.showOverlay(`${this.screenSize.width} x ${this.screenSize.height}`);
+    this.showOverlay(`${this.screenSize.width} × ${this.screenSize.height}`);
   }
 };
 
@@ -3798,7 +3758,7 @@ hterm.Terminal.prototype.openSelectedUrl_ = function() {
   // If the URI isn't anchored, it'll open relative to the extension.
   // We have no way of knowing the correct schema, so assume http.
   if (str.search('^[a-zA-Z][a-zA-Z0-9+.-]*://') < 0) {
-    // We have to whitelist a few protocols that lack authorities and thus
+    // We have to allow a few protocols that lack authorities and thus
     // never use the //.  Like mailto.
     switch (str.split(':', 1)[0]) {
       case 'mailto':
@@ -3818,7 +3778,7 @@ hterm.Terminal.prototype.openSelectedUrl_ = function() {
  * @param {?boolean=} v Whether to enable automatic hiding.
  */
 hterm.Terminal.prototype.setAutomaticMouseHiding = function(v = null) {
-  // Since Chrome OS & macOS do this by default everywhere, we don't need to.
+  // Since ChromeOS & macOS do this by default everywhere, we don't need to.
   // Linux & Windows seem to leave this to specific applications to manage.
   if (v === null) {
     v = (hterm.os != 'cros' && hterm.os != 'mac');
@@ -3932,6 +3892,11 @@ hterm.Terminal.prototype.onMouse_ = function(e) {
       this.setSelectionEnabled(false);
       e.preventDefault();
     }
+
+    // Primary button 'mousedown'.
+    if (e.button === 0) {
+      this.scrollPort_.selection.setAutoScrollEnabled(true);
+    }
   }
 
   if (!reportMouseEvents) {
@@ -4034,11 +3999,18 @@ hterm.Terminal.prototype.onMouse_ = function(e) {
     this.onMouse(e);
   }
 
-  if (e.type == 'mouseup' && this.document_.getSelection().isCollapsed) {
-    // Restore this on mouseup in case it was temporarily defeated with a
-    // alt-mousedown.  Only do this when the selection is empty so that
-    // we don't immediately kill the users selection.
-    this.defeatMouseReports_ = false;
+  if (e.type == 'mouseup') {
+    if (this.document_.getSelection().isCollapsed) {
+      // Restore this on mouseup in case it was temporarily defeated with a
+      // alt-mousedown.  Only do this when the selection is empty so that
+      // we don't immediately kill the users selection.
+      this.defeatMouseReports_ = false;
+    }
+
+    // Primary button 'mouseup'.
+    if (e.button === 0) {
+      this.scrollPort_.selection.setAutoScrollEnabled(false);
+    }
   }
 };
 
@@ -4173,13 +4145,13 @@ hterm.Terminal.prototype.onCursorBlink_ = function() {
   }
 
   if (this.cursorNode_.getAttribute('focus') == 'false' ||
-      this.cursorNode_.style.opacity == '0' ||
+      this.cursorNode_.getAttribute('visible') == 'false' ||
       this.cursorBlinkPause_) {
-    this.cursorNode_.style.opacity = '1';
+    this.cursorNode_.setAttribute('visible', 'true');
     this.timeouts_.cursorBlink = setTimeout(this.myOnCursorBlink_,
                                             this.cursorBlinkCycle_[0]);
   } else {
-    this.cursorNode_.style.opacity = '0';
+    this.cursorNode_.setAttribute('visible', 'false');
     this.timeouts_.cursorBlink = setTimeout(this.myOnCursorBlink_,
                                             this.cursorBlinkCycle_[1]);
   }
@@ -4246,3 +4218,23 @@ hterm.Terminal.prototype.onOpenOptionsPage = function() {};
 hterm.Terminal.prototype.onOpenOptionsPage_ = function() {
   this.onOpenOptionsPage();
 };
+
+/**
+ * Clients can override this to change how new sessions are created.
+ */
+hterm.Terminal.prototype.onOpenNewSession = function() {
+  lib.f.openWindow(globalThis.location.href, '',
+                   'chrome=no,close=yes,resize=yes,scrollbars=yes,' +
+                   `minimizable=yes,width=${globalThis.outerWidth}` +
+                   `,height=${globalThis.outerHeight}`);
+};
+
+/**
+ * Client should override this if they want to handle tmux control mode DCS
+ * sequence (see https://github.com/tmux/tmux/wiki/Control-Mode). We split the
+ * sequence data into lines and call this once per line (the '\r\n' ending will
+ * be stripped). When the sequence ends with ST, we call this once with null.
+ *
+ * @param {?string} line The line or null when the sequence ends.
+ */
+hterm.Terminal.prototype.onTmuxControlModeLine = function(line) {};

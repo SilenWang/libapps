@@ -1,4 +1,4 @@
-# Copyright 2018 The Chromium OS Authors. All rights reserved.
+# Copyright 2018 The ChromiumOS Authors
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
@@ -15,7 +15,7 @@ CFLAGS ?= $(DEFAULT_FLAGS)
 CFLAGS += $(WFLAGS)
 
 CXXFLAGS ?= $(DEFAULT_FLAGS)
-CXXFLAGS += $(WFLAGS) -std=gnu++14
+CXXFLAGS += $(WFLAGS) -std=gnu++17
 
 CPPFLAGS += $(PC_CFLAGS)
 LDLIBS += $(PC_LIBS)

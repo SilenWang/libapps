@@ -1,12 +1,12 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
 
 /**
  * @fileoverview hterm.Pubsub unit tests.
  */
+
+import {hterm} from '../index.js';
 
 describe('hterm_pubsub_tests.js', () => {
 
@@ -91,8 +91,8 @@ it('forever-alone', (done) => {
 it('exception', function(done) {
     // We need to manually disable this.
     // https://github.com/mochajs/mocha/issues/1985
-    const oldOnerror = window.onerror;
-    window.onerror = () => true;
+    const oldOnerror = globalThis.onerror;
+    globalThis.onerror = () => true;
 
     const calledFoo = false;
     let calledBar = false;
@@ -115,7 +115,7 @@ it('exception', function(done) {
         assert.isFalse(calledFoo);
         assert.isTrue(calledBar);
         assert.isTrue(calledLast);
-        window.onerror = oldOnerror;
+        globalThis.onerror = oldOnerror;
         done();
       } else {
         setTimeout(check, 1);

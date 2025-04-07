@@ -1,4 +1,4 @@
-// Copyright 2019 The Chromium OS Authors. All rights reserved.
+// Copyright 2019 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -52,4 +52,4 @@ var it = function(name, fn) {};
  * @param {string} name
  * @param {function(function())} fn
  */
-it.skip = function(name, fn) {}
+it.skip = function(name, fn) {};

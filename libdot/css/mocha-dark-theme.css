@@ -1,7 +1,7 @@
 @charset "utf-8";
 
 /*
- * Copyright 2020 The Chromium OS Authors. All rights reserved.
+ * Copyright 2020 The ChromiumOS Authors
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
@@ -10,6 +10,8 @@
  * Apply a dark theme to the mocha html reporter.  We don't update all colors,
  * just enough to go from white-on-black to black-on-white.
  */
+
+@media (prefers-color-scheme: dark) {
 
 body {
   background-color: black;
@@ -34,4 +36,6 @@ body {
 
 #mocha-stats canvas {
   filter: invert(1);
+}
+
 }

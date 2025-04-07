@@ -1,8 +1,6 @@
-// Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+// Copyright 2012 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
 
 /**
  * @fileoverview This class represents a single terminal screen full of text.
@@ -34,6 +32,10 @@
  * hterm.ScrollPort.
  */
 
+import {lib} from '../../libdot/index.js';
+
+import {hterm} from '../index.js';
+
 /**
  * Create a new screen instance.
  *
@@ -57,7 +59,7 @@ hterm.Screen = function(columnCount = 0) {
   this.columnCount_ = columnCount;
 
   // The current color, bold, underline and blink attributes.
-  this.textAttributes = new hterm.TextAttributes(window.document);
+  this.textAttributes = new hterm.TextAttributes(globalThis.document);
 
   // Current zero-based cursor coordinates.
   this.cursorPosition = new hterm.RowCol(0, 0);
@@ -262,7 +264,7 @@ hterm.Screen.prototype.invalidateCursorPosition = function() {
  * Clear the contents of the cursor row.
  */
 hterm.Screen.prototype.clearCursorRow = function() {
-  this.cursorRowNode_.innerHTML = '';
+  this.cursorRowNode_.innerText = '';
   this.cursorRowNode_.removeAttribute('line-overflow');
   this.cursorOffset_ = 0;
   this.cursorPosition.column = 0;
@@ -406,13 +408,13 @@ hterm.Screen.prototype.splitNode_ = function(node, offset) {
 
   const textContent = node.textContent;
   node.textContent = hterm.TextAttributes.nodeSubstr(node, 0, offset);
-  afterNode.textContent = lib.wc.substr(textContent, offset);
+  afterNode.textContent = hterm.wc.substr(textContent, offset);
 
   if (afterNode.textContent) {
     node.parentNode.insertBefore(afterNode, node.nextSibling);
   }
   if (!node.textContent) {
-    node.parentNode.removeChild(node);
+    node.remove();
   }
 };
 
@@ -476,9 +478,9 @@ hterm.Screen.prototype.maybeClipCurrentRow = function() {
  * using hterm.Screen..commitLineOverflow().
  *
  * @param {string} str The string to insert.
- * @param {number=} wcwidth The cached lib.wc.strWidth value for |str|.  Will be
- *     calculated on demand if need be.  Passing in a cached value helps speed
- *     up processing as this is a hot codepath.
+ * @param {number=} wcwidth The cached hterm.wc.strWidth value for |str|.  Will
+ *     be calculated on demand if need be.  Passing in a cached value helps
+ *     speed up processing as this is a hot codepath.
  */
 hterm.Screen.prototype.insertString = function(str, wcwidth = undefined) {
   let cursorNode = this.cursorNode_;
@@ -489,7 +491,7 @@ hterm.Screen.prototype.insertString = function(str, wcwidth = undefined) {
   // We may alter the width of the string by prepending some missing
   // whitespaces, so we need to record the string width ahead of time.
   if (wcwidth === undefined) {
-    wcwidth = lib.wc.strWidth(str);
+    wcwidth = hterm.wc.strWidth(str);
   }
 
   // No matter what, before this function exits the cursor column will have
@@ -571,7 +573,7 @@ hterm.Screen.prototype.insertString = function(str, wcwidth = undefined) {
         this.textAttributes.matchesContainer(previousSibling)) {
       previousSibling.textContent += str;
       this.cursorNode_ = previousSibling;
-      this.cursorOffset_ = lib.wc.strWidth(previousSibling.textContent);
+      this.cursorOffset_ = hterm.wc.strWidth(previousSibling.textContent);
       return;
     }
 
@@ -589,7 +591,7 @@ hterm.Screen.prototype.insertString = function(str, wcwidth = undefined) {
         this.textAttributes.matchesContainer(nextSibling)) {
       nextSibling.textContent = str + nextSibling.textContent;
       this.cursorNode_ = nextSibling;
-      this.cursorOffset_ = lib.wc.strWidth(str);
+      this.cursorOffset_ = hterm.wc.strWidth(str);
       return;
     }
 
@@ -621,9 +623,9 @@ hterm.Screen.prototype.insertString = function(str, wcwidth = undefined) {
  * using hterm.Screen..commitLineOverflow().
  *
  * @param {string} str The source string for overwriting existing content.
- * @param {number=} wcwidth The cached lib.wc.strWidth value for |str|.  Will be
- *     calculated on demand if need be.  Passing in a cached value helps speed
- *     up processing as this is a hot codepath.
+ * @param {number=} wcwidth The cached hterm.wc.strWidth value for |str|.  Will
+ *     be calculated on demand if need be.  Passing in a cached value helps
+ *     speed up processing as this is a hot codepath.
  */
 hterm.Screen.prototype.overwriteString = function(str, wcwidth = undefined) {
   const maxLength = this.columnCount_ - this.cursorPosition.column;
@@ -632,7 +634,7 @@ hterm.Screen.prototype.overwriteString = function(str, wcwidth = undefined) {
   }
 
   if (wcwidth === undefined) {
-    wcwidth = lib.wc.strWidth(str);
+    wcwidth = hterm.wc.strWidth(str);
   }
 
   if (this.textAttributes.matchesContainer(lib.notNull(this.cursorNode_)) &&
@@ -672,7 +674,7 @@ hterm.Screen.prototype.deleteChars = function(count) {
   let startLength, endLength;
 
   while (node && count) {
-    // Sanity check so we don't loop forever, but we don't also go quietly.
+    // Check so we don't loop forever, but we don't also go quietly.
     if (count < 0) {
       console.error(`Deleting ${rv} chars went negative: ${count}`);
       break;
@@ -705,7 +707,7 @@ hterm.Screen.prototype.deleteChars = function(count) {
 
     const nextNode = node.nextSibling;
     if (endLength == 0 && node != this.cursorNode_) {
-      node.parentNode.removeChild(node);
+      node.remove();
     }
     node = nextNode;
     offset = 0;
@@ -740,7 +742,7 @@ hterm.Screen.prototype.deleteChars = function(count) {
  *
  * @param {!Node} row X-ROW to begin search for first row of line.
  * @return {!Node} The X-ROW that is at the beginning of the line.
- **/
+ */
 hterm.Screen.prototype.getLineStartRow_ = function(row) {
   while (row.previousSibling &&
          row.previousSibling.hasAttribute('line-overflow')) {
@@ -755,7 +757,7 @@ hterm.Screen.prototype.getLineStartRow_ = function(row) {
  *
  * @param {!Node} row First X-ROW of line.
  * @return {string} Text content of line.
- **/
+ */
 hterm.Screen.prototype.getLineText_ = function(row) {
   let rowText = '';
   let rowOrNull = row;
@@ -775,7 +777,7 @@ hterm.Screen.prototype.getLineText_ = function(row) {
  *
  * @param {!Node} node Node to get X-ROW ancestor for.
  * @return {?Node} X-ROW ancestor of node, or null if not found.
- **/
+ */
 hterm.Screen.prototype.getXRowAncestor_ = function(node) {
   let nodeOrNull = node;
   while (nodeOrNull) {
@@ -795,7 +797,7 @@ hterm.Screen.prototype.getXRowAncestor_ = function(node) {
  * @param {!Node} node Node to get position of.
  * @param {number} offset Offset into node.
  * @return {number} Position within line of character at offset within node.
- **/
+ */
 hterm.Screen.prototype.getPositionWithOverflow_ = function(row, node, offset) {
   if (!node) {
     return -1;
@@ -824,7 +826,7 @@ hterm.Screen.prototype.getPositionWithOverflow_ = function(row, node, offset) {
  * @param {!Node} node Node to get position for.
  * @param {number} offset Offset within node to get position for.
  * @return {number} Position within row of character at offset within node.
- **/
+ */
 hterm.Screen.prototype.getPositionWithinRow_ = function(row, node, offset) {
   if (node.parentNode != row) {
     // If we traversed to the top node, then there's nothing to find here.
@@ -853,7 +855,7 @@ hterm.Screen.prototype.getPositionWithinRow_ = function(row, node, offset) {
  * @param {!Node} row X-ROW at beginning of line.
  * @param {number} position Position within line to retrieve node and offset.
  * @return {?Array} Two element array containing node and offset respectively.
- **/
+ */
 hterm.Screen.prototype.getNodeAndOffsetWithOverflow_ = function(row, position) {
   while (row && position > hterm.TextAttributes.nodeWidth(row)) {
     if (row.hasAttribute('line-overflow') && row.nextSibling) {
@@ -873,14 +875,14 @@ hterm.Screen.prototype.getNodeAndOffsetWithOverflow_ = function(row, position) {
  * @param {!Node} row X-ROW to get position within.
  * @param {number} position Position within row to retrieve node and offset.
  * @return {?Array} Two element array containing node and offset respectively.
- **/
+ */
 hterm.Screen.prototype.getNodeAndOffsetWithinRow_ = function(row, position) {
   for (let i = 0; i < row.childNodes.length; i++) {
     const node = row.childNodes[i];
     const nodeTextWidth = hterm.TextAttributes.nodeWidth(node);
     if (position <= nodeTextWidth) {
       if (node.nodeName === 'SPAN') {
-        /** Drill down to node contained by SPAN. **/
+        // Drill down to node contained by SPAN.
         return this.getNodeAndOffsetWithinRow_(node, position);
       } else {
         return [node, position];
@@ -899,7 +901,7 @@ hterm.Screen.prototype.getNodeAndOffsetWithinRow_ = function(row, position) {
  * @param {number} start Start position of range within line.
  * @param {number} end End position of range within line.
  * @param {!Range} range Range to modify.
- **/
+ */
 hterm.Screen.prototype.setRange_ = function(row, start, end, range) {
   const startNodeAndOffset = this.getNodeAndOffsetWithOverflow_(row, start);
   if (startNodeAndOffset == null) {
@@ -954,7 +956,7 @@ hterm.Screen.prototype.expandSelectionWithWordBreakMatches_ =
 
   // Move start to the left.
   const rowText = this.getLineText_(row);
-  const lineUpToRange = lib.wc.substring(rowText, 0, endPosition);
+  const lineUpToRange = hterm.wc.substring(rowText, 0, endPosition);
   const leftRegularExpression = new RegExp(leftMatch + insideMatch + '$');
   const expandedStart = lineUpToRange.search(leftRegularExpression);
   if (expandedStart == -1 || expandedStart > startPosition) {
@@ -962,14 +964,14 @@ hterm.Screen.prototype.expandSelectionWithWordBreakMatches_ =
   }
 
   // Move end to the right.
-  const lineFromRange = lib.wc.substring(rowText, startPosition,
-                                         lib.wc.strWidth(rowText));
+  const lineFromRange = hterm.wc.substring(rowText, startPosition,
+                                         hterm.wc.strWidth(rowText));
   const rightRegularExpression = new RegExp('^' + insideMatch + rightMatch);
   const found = lineFromRange.match(rightRegularExpression);
   if (!found) {
     return;
   }
-  const expandedEnd = startPosition + lib.wc.strWidth(found[0]);
+  const expandedEnd = startPosition + hterm.wc.strWidth(found[0]);
   if (expandedEnd == -1 || expandedEnd < endPosition) {
     return;
   }

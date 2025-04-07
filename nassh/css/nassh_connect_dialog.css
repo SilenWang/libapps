@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2012 The Chromium OS Authors. All rights reserved.
+ * Copyright 2012 The ChromiumOS Authors
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
@@ -8,18 +8,13 @@
  * Styles used by the connect dialog box.
  */
 
-/* Default colors here will be updated on the fly. */
-:root {
-  --nassh-bg-color: rgb(16, 16, 16);
-  --nassh-fg-color: rgb(240, 240, 240);
-  --nassh-cursor-color: rgba(255, 0, 0, 0.5);
-}
-
 body {
   margin: 0;
   padding: 0;
   background-color: var(--nassh-bg-color);
   color: var(--nassh-fg-color);
+  font-family: var(--nassh-font-family);
+  font-size: 14px;
 }
 
 :focus {
@@ -85,6 +80,10 @@ div[role="button"][disabled] {
   color: var(--nassh-fg-color);
 }
 
+#shortcut-list-last-row {
+  height: 100%;
+}
+
 a {
   color: var(--nassh-fg-color);
   text-decoration: none;
@@ -114,14 +113,29 @@ a:hover {
 }
 
 .column-list:focus .column-list-item.active div {
-  background-color: var(--nassh-cursor-color-75);
+  background-color: var(--nassh-cursor-color);
+  color: white;
   outline: none;
+}
+
+/**
+ * The various settings that we want to keep visually aligned.
+ */
+table#aligned-dialog-fields {
+  border: 0px;
+  width: 100%;
 }
 
 .aligned-dialog-labels {
   text-align: right;
-  display: block;
   white-space: nowrap;
+  /* NB: Keep in sync with .aligned-dialog-fullwidth width. */
+  width: 1%;
+}
+
+.aligned-dialog-fullwidth {
+  /* NB: Keep in sync with .aligned-dialog-labels width. */
+  width: 99%;
 }
 
 /**

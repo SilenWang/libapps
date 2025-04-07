@@ -35,6 +35,9 @@
 	"command_startup_failed": {
 		"message": "無法啟動 $1：$2"
 	},
+	"confirm_button_label": {
+		"message": "確認"
+	},
 	"connect_button_label": {
 		"message": "連線"
 	},
@@ -47,12 +50,6 @@
 	"connection_dialog_name": {
 		"message": "連線對話方塊"
 	},
-	"console_crosh_options_notice": {
-		"message": "你知道嗎？我們提供了專用的選項頁面。\n因此，你再也不需要直接修改「term_」！\n按下 $1 或點選以下連結即可開啟：\n$2"
-	},
-	"console_nassh_options_notice": {
-		"message": "你知道嗎？我們提供了專用的選項頁面。\n因此，你再也不需要直接修改「term_」！\n$1"
-	},
 	"del_keycap": {
 		"message": "[Del]"
 	},
@@ -60,7 +57,7 @@
 		"message": "刪除"
 	},
 	"disconnect_message": {
-		"message": "NaCl 外掛程式結束，傳回狀態碼 $1。"
+		"message": "程式結束，傳回狀態碼 $1。"
 	},
 	"enter_keycap": {
 		"message": "[Enter]"
@@ -107,6 +104,9 @@
 	"field_username_placeholder": {
 		"message": "使用者名稱"
 	},
+	"file_label": {
+		"message": "檔案"
+	},
 	"found_relay": {
 		"message": "找到的轉送伺服器：$1"
 	},
@@ -125,11 +125,29 @@
 	"hterm_button_block": {
 		"message": "封鎖"
 	},
+	"hterm_button_close": {
+		"message": "關閉"
+	},
+	"hterm_button_close_find_bar": {
+		"message": "關閉搜尋列"
+	},
+	"hterm_button_find": {
+		"message": "尋找"
+	},
+	"hterm_button_next": {
+		"message": "下一個"
+	},
 	"hterm_button_page_down": {
 		"message": "下一頁"
 	},
 	"hterm_button_page_up": {
 		"message": "上一頁"
+	},
+	"hterm_button_previous": {
+		"message": "上一個"
+	},
+	"hterm_find_result_count": {
+		"message": "找到 $1 項相符結果"
 	},
 	"hterm_loading_resource_failed": {
 		"message": "無法載入 $1"
@@ -242,6 +260,12 @@
 	"hterm_name_pref_environment": {
 		"message": "環境變數"
 	},
+	"hterm_name_pref_find_result_color": {
+		"message": "搜尋結果的醒目顯示顏色"
+	},
+	"hterm_name_pref_find_result_selected_color": {
+		"message": "所選尋找結果的醒目顯示顏色"
+	},
 	"hterm_name_pref_font_family": {
 		"message": "字型系列"
 	},
@@ -266,6 +290,9 @@
 	"hterm_name_pref_keybindings_os_defaults": {
 		"message": "使用預設的 OS 鍵盤繫結/快速鍵"
 	},
+	"hterm_name_pref_line_height_padding_size": {
+		"message": "行高邊框間距大小"
+	},
 	"hterm_name_pref_media_keys_are_fkeys": {
 		"message": "將媒體鍵視為功能鍵 (F1 ~ F12)"
 	},
@@ -282,7 +309,7 @@
 		"message": "Page Up/Down 鍵的捲動行為"
 	},
 	"hterm_name_pref_pass_alt_number": {
-		"message": "Alt + 1..9 鍵的切換分頁行為"
+		"message": "Alt + 1..9 鍵的切換分頁/應用程式行為"
 	},
 	"hterm_name_pref_pass_ctrl_n": {
 		"message": "Ctrl + N 鍵的開啟新視窗行為"
@@ -308,8 +335,11 @@
 	"hterm_name_pref_paste_on_drop": {
 		"message": "允許拖曳貼上"
 	},
-	"hterm_name_pref_receive_encoding": {
-		"message": "接收編碼"
+	"hterm_name_pref_screen_border_color": {
+		"message": "螢幕邊框顏色"
+	},
+	"hterm_name_pref_screen_border_size": {
+		"message": "螢幕邊框大小"
 	},
 	"hterm_name_pref_screen_padding_size": {
 		"message": "螢幕邊框間距大小"
@@ -353,6 +383,9 @@
 	"hterm_name_pref_word_break_match_right": {
 		"message": "暫停自動選取 (右側)"
 	},
+	"hterm_notify_copy": {
+		"message": "已複製"
+	},
 	"hterm_options_button_label": {
 		"message": "選項"
 	},
@@ -366,7 +399,7 @@
 		"message": "設定是否要允許遠端主機在終端機顯示圖片。\n\n根據預設，我們會持續顯示提示，直到完成設定為止。"
 	},
 	"hterm_pref_alt_backspace_is_meta_backspace": {
-		"message": "設定後將取消 Chrome 作業系統 Alt + Backspace 鍵與 Delete 鍵的對應關係，讓 Alt + Backspace 鍵確實做為 Alt + Backspace 鍵使用。"
+		"message": "設定後將取消 ChromeOS 中 Alt + Backspace 鍵與 Delete 鍵的對應關係，讓 Alt + Backspace 鍵確實做為 Alt + Backspace 鍵使用。"
 	},
 	"hterm_pref_alt_gr_mode": {
 		"message": "選取 AltGr 偵測試誤法。\n\n「null」：根據 navigator.language 自動偵測：\n      「en-us」=>「none」，其他 =>「right-alt」\n「none」：禁止任何 AltGr 模擬。\n「ctrl-alt」：假設 Ctrl + Alt 鍵表示 AltGr。\n「left-alt」：假設左邊 Alt 鍵表示 AltGr。\n「right-alt」：假設右邊 Alt 鍵表示 AltGr。"
@@ -384,7 +417,7 @@
 		"message": "無其他色彩屬性的文字的背景顏色。"
 	},
 	"hterm_pref_background_image": {
-		"message": "背景圖片的 CSS 值。留空表示沒有圖片。\n\n例如：\n  url(https://goo.gl/anedTK)\n  linear-gradient(top bottom, blue, red)"
+		"message": "背景圖片的 CSS 值。留空表示沒有圖片。\n\n例如：\n  url(https://hterm.org/x/example/bg-img)\n  linear-gradient(top bottom, blue, red)"
 	},
 	"hterm_pref_background_position": {
 		"message": "背景圖片位置的 CSS 值。\n\n例如：\n  10% 10%\n  center"
@@ -467,6 +500,12 @@
 	"hterm_pref_environment": {
 		"message": "初始環境變數集 (做為物件)。"
 	},
+	"hterm_pref_find_result_color": {
+		"message": "醒目顯示搜尋結果所用的背景顏色。"
+	},
+	"hterm_pref_find_result_selected_color": {
+		"message": "醒目顯示所選搜尋結果所用的背景顏色。"
+	},
 	"hterm_pref_font_family": {
 		"message": "終端機文字的預設字型系列。"
 	},
@@ -486,10 +525,13 @@
 		"message": "如果設為 True，Home/End 鍵可操控終端機捲軸，且系統會將 Shift + Home/Shift + End 鍵傳送至遠端主機。如果設為 False，系統會將 Home/End 鍵傳送至遠端主機，且可使用 Shift + Home/Shift + End 鍵捲動畫面。"
 	},
 	"hterm_pref_keybindings": {
-		"message": "按鍵序列與按鍵動作的對應。按鍵序列包含 0 或多個輔助鍵，後面加上按鍵碼。按鍵碼可以是十進位/十六進位數字或按鍵 ID。按鍵動作可以是要傳送至主機的指定字串，也可以是動作 ID。如需完整的格式說明，請參閱 https://goo.gl/LWRndr。\n\n按鍵繫結關係範例：\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
+		"message": "按鍵組合和對應的按鍵動作。按鍵組合為零或多個輔助鍵加上按鍵碼。按鍵碼可以是十進位/十六進位數字或按鍵 ID。按鍵動作可以是要傳送到主機的指定字串或動作 ID。如需完整的格式說明，請參閱 https://hterm.org/x/docs/keyboard-bindings。\n\n按鍵繫結範例：\n{\n  \"Ctrl+Alt+K\": \"clearTerminal\",\n  \"Ctrl+Shift+L\": \"PASS\",\n  \"Ctrl+H\": \"'Hello World'\"\n}"
 	},
 	"hterm_pref_keybindings_os_defaults": {
 		"message": "設定是否要遵守一般 OS 鍵盤繫結，而非一律擷取 hterm 本身的使用方式。"
+	},
+	"hterm_pref_line_height_padding_size": {
+		"message": "終端機畫面每列之間邊框間距的像素大小。"
 	},
 	"hterm_pref_media_keys_are_fkeys": {
 		"message": "如果設為 True，系統會將媒體鍵轉換成對應的功能鍵 (F1 ~ F12)。如果設為 False，系統會讓瀏覽器處理按鍵。"
@@ -498,16 +540,16 @@
 		"message": "按住 Meta 鍵並按下另一個鍵會傳送 ESC 鍵前置詞。\n\n舉例來說，如果已啟用這項設定，按下 Meta + K 鍵就會傳送 ^[k，效果等同於依序按下 Escape 鍵和 K 鍵。如果停用這項設定，則只會傳送 K 鍵。"
 	},
 	"hterm_pref_mouse_paste_button": {
-		"message": "滑鼠的貼上按鈕，如果為 null 則會自動偵測。\n\n在自動偵測情況下，如果是非 X11 平台 (包括 Chrome 作業系統)，我們會使用滑鼠中鍵。在 X11 平台上，則會使用滑鼠右鍵 (因內建視窗管理員會透過滑鼠中鍵執行貼上動作)。\n\n0 == 左 (主要) 鍵。\n1 == 中 (輔助) 鍵。\n2 == 右 (次要) 鍵。\n\n這個選項可獨立啟用，不受點擊右鍵貼上的設定影響。\n\n注意：左/右手用滑鼠皆可正確處理。"
+		"message": "用於執行貼上動作的滑鼠按鍵。\n\n設為自動偵測時，如果不是 X11 平台 (包括 ChromeOS)，我們會使用滑鼠中鍵；如果是 X11 平台，則會使用滑鼠右鍵 (因為視窗管理員需透過滑鼠中鍵處理貼上動作)。\n\n0 == 左鍵 (主要鍵)。\n1 == 中鍵 (輔助鍵)。\n2 == 右鍵 (次要鍵)。\n\n這個選項不會受到使用滑鼠右鍵貼上的設定影響。\n\n注意：這項設定可自動調換左/右手用滑鼠的主要鍵和次要鍵。"
 	},
 	"hterm_pref_mouse_right_click_paste": {
-		"message": "按一下滑鼠右鍵時執行貼上動作。\n\n這個選項不會受到「mouse-paste-button」的設定影響。\n\n注意：這項設定可正確處理左/右手用滑鼠。"
+		"message": "按一下滑鼠右鍵時執行貼上動作。\n\n這個選項不會受到「mouse-paste-button」的設定影響。\n\n注意：這項設定可自動調換左/右手用滑鼠的主要鍵和次要鍵。"
 	},
 	"hterm_pref_page_keys_scroll": {
 		"message": "如果設為 True，Page Up/Page Down 鍵可操控終端機捲軸，且系統會將 Shift + Page Up/Shift + Page Down 鍵傳送至遠端主機。如果設為 False，系統會將 Page Up/Page Down 鍵傳送至遠端主機，且可使用 Shift + Page Up/Shift + Page Down 鍵捲動畫面。"
 	},
 	"hterm_pref_pass_alt_number": {
-		"message": "設定是否要將 Alt + 1..9 鍵傳送至瀏覽器。\n\n在瀏覽器分頁中執行 hterm 時可善用這項設定，以便繼續使用 Chrome 的「切換至分頁」鍵盤快速鍵。如果不是在分頁中執行 hterm，建議將這些按鍵傳送至主機，以便在 vim 或 emacs 中使用。\n\n如果設為 True，Alt + 1..9 鍵將由瀏覽器處理。如果設為 False，系統會將 Alt + 1..9 鍵傳送至主機。如果設為 Null，系統會根據瀏覽器平台和視窗類型自動偵測。"
+		"message": "設定是否要將 Alt + 1..9 鍵傳送至瀏覽器。\n\n在瀏覽器分頁中執行 hterm 時可善用這項設定，以便繼續使用 Chrome 的「切換至分頁/應用程式」鍵盤快速鍵。如果不是在分頁中執行 hterm，建議將這些按鍵傳送至主機，以便在 vim 或 emacs 中使用。\n\n如果設為 True，Alt + 1..9 鍵將由瀏覽器處理。如果設為 False，系統會將 Alt + 1..9 鍵傳送至主機。如果設為 Null，系統會根據瀏覽器平台和視窗類型自動偵測。"
 	},
 	"hterm_pref_pass_ctrl_n": {
 		"message": "設定是否要將 Ctrl + N 鍵傳送至瀏覽器。\n\n如果設為 True，瀏覽器會將 Ctrl + N 鍵當做「開啟新視窗」的鍵盤快速鍵處理。如果設為 False，系統會將 Ctrl + N 鍵傳送至主機。"
@@ -533,8 +575,11 @@
 	"hterm_pref_paste_on_drop": {
 		"message": "如果設為 True，系統會將拖曳的文字貼到終端機。\n如果設為 False，系統會忽略拖曳的文字。"
 	},
-	"hterm_pref_receive_encoding": {
-		"message": "針對從主機接收的資料設定預期的編碼。\n如果編碼不相符，在視覺呈現上可能會出現錯誤。\n\n有效的值為「utf-8」和「raw」。"
+	"hterm_pref_screen_border_color": {
+		"message": "終端機螢幕的邊框顏色。\n\n這項設定可控制終端機螢幕的邊框顏色，在螢幕邊緣顯示框線。"
+	},
+	"hterm_pref_screen_border_size": {
+		"message": "終端機螢幕的邊框大小 (以像素為單位)。\n\n這項設定可控制終端機螢幕的邊框大小，在螢幕邊緣顯示框線。"
 	},
 	"hterm_pref_screen_padding_size": {
 		"message": "終端機螢幕的邊框間距大小 (以像素為單位)。\n\n這項設定可控制終端機螢幕的邊框大小，讓使用者能在螢幕邊緣增加可見邊框間距。"
@@ -641,9 +686,6 @@
 	"loading_label": {
 		"message": "載入中..."
 	},
-	"migrate_to_ext": {
-		"message": "注意：請遷移至新版安全殼層擴充功能 ($1)。\nChrome 應用程式現已不適用，因此這個版本將停止接收更新。\n詳情請參閱遷移指南 ($2)。"
-	},
 	"missing_param": {
 		"message": "找不到下列參數：$1"
 	},
@@ -660,7 +702,7 @@
 		"message": "將檔案匯出到終端機"
 	},
 	"nasftp_cmd_chdir_help": {
-		"message": "變更工作目錄"
+		"message": "變更遠端工作目錄"
 	},
 	"nasftp_cmd_chgrp_help": {
 		"message": "變更路徑群組"
@@ -672,7 +714,7 @@
 		"message": "變更路徑的擁有者"
 	},
 	"nasftp_cmd_clear_help": {
-		"message": "清除目前的終端機畫面。"
+		"message": "清除目前的終端機畫面"
 	},
 	"nasftp_cmd_clip_help": {
 		"message": "將檔案複製到剪貼簿 (預設值：前 10 MiB)"
@@ -684,7 +726,7 @@
 		"message": "切換使用的顏色"
 	},
 	"nasftp_cmd_copy_help": {
-		"message": "將來源複製到目的地"
+		"message": "將遠端路經複製到另一個遠端路徑"
 	},
 	"nasftp_cmd_del_help": {
 		"message": "刪除檔案"
@@ -702,22 +744,52 @@
 		"message": "正在下載檔案：將 $1 下載為 $2"
 	},
 	"nasftp_cmd_get_help": {
-		"message": "下載檔案"
+		"message": "下載一個檔案"
 	},
 	"nasftp_cmd_help_help": {
 		"message": "這個說明畫面"
 	},
+	"nasftp_cmd_lchdir_help": {
+		"message": "變更本機工作目錄"
+	},
 	"nasftp_cmd_list_help": {
 		"message": "列出目錄詳細資料"
 	},
+	"nasftp_cmd_llist_help": {
+		"message": "列出本機目錄詳細資料"
+	},
 	"nasftp_cmd_ln_help": {
 		"message": "建立含有目標路徑的連結"
+	},
+	"nasftp_cmd_lpwd_help": {
+		"message": "顯示目前的本機工作目錄"
+	},
+	"nasftp_cmd_lpwd_output": {
+		"message": "本機工作目錄：$1"
+	},
+	"nasftp_cmd_mget_help": {
+		"message": "下載多個檔案"
 	},
 	"nasftp_cmd_mkdir_help": {
 		"message": "建立目錄"
 	},
 	"nasftp_cmd_move_help": {
 		"message": "重新命名檔案"
+	},
+	"nasftp_cmd_mput_help": {
+		"message": "上傳多個檔案"
+	},
+	"nasftp_cmd_mreget_help": {
+		"message": "繼續下載多個檔案"
+	},
+	"nasftp_cmd_mreput_help": {
+		"message": "繼續上傳多個檔案"
+	},
+	"nasftp_cmd_preferences": {
+		"message": "偏好設定"
+	},
+	"nasftp_cmd_preferences_help": {
+		"message": "設定或取消設定偏好設定"
 	},
 	"nasftp_cmd_prompt_help": {
 		"message": "設定提示字串"
@@ -729,7 +801,7 @@
 		"message": "正在上傳檔案：將 $1 上傳為 $2 ($3)"
 	},
 	"nasftp_cmd_pwd_help": {
-		"message": "顯示目前的工作目錄"
+		"message": "顯示目前的遠端工作目錄"
 	},
 	"nasftp_cmd_pwd_output": {
 		"message": "遠端工作目錄：$1"
@@ -739,6 +811,9 @@
 	},
 	"nasftp_cmd_realpath_help": {
 		"message": "將路徑標準化"
+	},
+	"nasftp_cmd_reget_help": {
+		"message": "繼續下載一個檔案"
 	},
 	"nasftp_cmd_reput_help": {
 		"message": "繼續上傳檔案"
@@ -767,6 +842,9 @@
 	"nasftp_cmd_symlink_help": {
 		"message": "建立含有目標路徑的符號連結"
 	},
+	"nasftp_cmd_touch_help": {
+		"message": "更新檔案的存取權和修改次數"
+	},
 	"nasftp_cmd_truncate_help": {
 		"message": "將路徑截斷為 0 個位元組"
 	},
@@ -777,7 +855,7 @@
 		"message": "顯示目前的通訊協定版本"
 	},
 	"nasftp_cmd_version_summary": {
-		"message": "SFTP 通訊協定版本資訊：\n本機：$1\n伺服器：$1"
+		"message": "SFTP 通訊協定版本資訊：\n本機：$1\n伺服器：$2"
 	},
 	"nasftp_error_end_of_file": {
 		"message": "$1：已到達檔案結尾"
@@ -798,7 +876,7 @@
 		"message": "錯誤：$1"
 	},
 	"nasftp_error_missing_protocol_extension": {
-		"message": "$1：無法使用「$2」擴充功能"
+		"message": "$1：這個伺服器無法使用必要的「$2」擴充功能"
 	},
 	"nasftp_error_non_reg_file": {
 		"message": "$1：$2：並非一般檔案"
@@ -815,6 +893,9 @@
 	"nasftp_error_too_many_args": {
 		"message": "$1：引數過多"
 	},
+	"nasftp_error_unknown_argument": {
+		"message": "$1：不明引數「$2」"
+	},
 	"nasftp_error_unknown_cmd": {
 		"message": "$1：不明的指令"
 	},
@@ -826,6 +907,9 @@
 	},
 	"nasftp_progress_summary": {
 		"message": "已在 $2 秒內轉移 $1 個位元組 ($3/秒)"
+	},
+	"nasftp_tip_file_wrtier_api_pref": {
+		"message": "如果無法下載，請嘗試執行：$1"
 	},
 	"nassh_options_error": {
 		"message": "不明的選項：$1"
@@ -846,7 +930,7 @@
 		"message": "[實用秘訣] 使用「在視窗中開啟」或「全螢幕」可防止 Ctrl + W 鍵關閉終端機！\n[實用秘訣] 詳情請參閱 $1。"
 	},
 	"plugin_loading": {
-		"message": "正在載入 NaCl 外掛程式..."
+		"message": "正在載入 $1 程式..."
 	},
 	"plugin_loading_complete": {
 		"message": " 完成。"
@@ -868,6 +952,12 @@
 	},
 	"preferences_header_uri": {
 		"message": "URI 處理常式"
+	},
+	"preferences_key_is_local": {
+		"message": "本機偏好設定"
+	},
+	"preferences_key_is_synced": {
+		"message": "保持同步的偏好設定"
 	},
 	"preferences_reset": {
 		"message": "已重設所有偏好設定！"
@@ -894,10 +984,16 @@
 		"message": "讀取大小 (KiB)"
 	},
 	"reconnect_message": {
-		"message": "要重新連線(R)、選擇其他連線(C)還是結束(X)？"
+		"message": "要重新連線 (預設)(R)、選擇其他連線(C)還是結束(X)？"
+	},
+	"relay_auth_error": {
+		"message": "驗證轉送伺服器時發生錯誤：$1"
 	},
 	"relay_retry": {
 		"message": "正在重試..."
+	},
+	"remove_label": {
+		"message": "移除"
 	},
 	"request_pin_prompt": {
 		"message": "請在「$2 ($3)」上輸入 PIN 碼來解鎖金鑰 $1 (還可嘗試 $4 次)："
@@ -907,6 +1003,9 @@
 	},
 	"save_label": {
 		"message": "儲存"
+	},
+	"select_label": {
+		"message": "選取"
 	},
 	"send_feedback_label": {
 		"message": "提供意見"
@@ -920,14 +1019,92 @@
 	"ssh_argstr_label": {
 		"message": "SSH 引數"
 	},
+	"ssh_cert_check_error": {
+		"message": " 失敗：$1"
+	},
+	"ssh_cert_check_refresh": {
+		"message": "正在重新整理 SSH 憑證..."
+	},
+	"ssh_cert_check_result": {
+		"message": " ~$1 小時後到期"
+	},
+	"ssh_cert_check_start": {
+		"message": "正在檢查 SSH 憑證更新..."
+	},
 	"stream_open_error": {
 		"message": "無法開啟串流 $1：$2"
 	},
 	"terminal_clear_menu_label": {
 		"message": "清除終端機"
 	},
+	"terminal_disabled_tooltip": {
+		"message": "系統管理員已停用這個 VM"
+	},
+	"terminal_dropdown_delete_item_text": {
+		"message": "按下 Delete 鍵以刪除項目。"
+	},
 	"terminal_font_unavailable": {
 		"message": "「$1」無法使用"
+	},
+	"terminal_home_add_ssh": {
+		"message": "新增 SSH"
+	},
+	"terminal_home_default_identity": {
+		"message": "[預設]"
+	},
+	"terminal_home_developer_settings": {
+		"message": "開發人員設定"
+	},
+	"terminal_home_edit_linux": {
+		"message": "編輯 Linux"
+	},
+	"terminal_home_edit_ssh": {
+		"message": "編輯 SSH"
+	},
+	"terminal_home_import_identity": {
+		"message": "匯入"
+	},
+	"terminal_home_linux_not_enabled": {
+		"message": "造訪「開發人員選項」以管理 Linux"
+	},
+	"terminal_home_manage": {
+		"message": "管理"
+	},
+	"terminal_home_mount": {
+		"message": "掛接到「檔案」"
+	},
+	"terminal_home_mounted_tab_close_message": {
+		"message": "請將這個分頁保持開啟。關閉這個分頁將移除「檔案」應用程式的掛接連線。"
+	},
+	"terminal_home_new_linux": {
+		"message": "新增 Linux"
+	},
+	"terminal_home_new_ssh_connection": {
+		"message": "新 SSH 連線"
+	},
+	"terminal_home_set_up": {
+		"message": "設定"
+	},
+	"terminal_home_ssh_command": {
+		"message": "指令"
+	},
+	"terminal_home_ssh_connection_name": {
+		"message": "連線名稱"
+	},
+	"terminal_home_ssh_disabled_by_policy": {
+		"message": "你的系統管理員已停用 SSH"
+	},
+	"terminal_home_ssh_empty": {
+		"message": "這裡會顯示遠端裝置的連線"
+	},
+	"terminal_home_ssh_specify_destination": {
+		"message": "請使用「username@hostname」指定目的地"
+	},
+	"terminal_home_terminal_settings": {
+		"message": "終端機設定"
+	},
+	"terminal_input_label": {
+		"message": "終端機輸入"
 	},
 	"terminal_name_pref_ansi_colors": {
 		"message": "ANSI 顏色"
@@ -950,6 +1127,12 @@
 	"terminal_name_pref_image": {
 		"message": "圖片"
 	},
+	"terminal_name_pref_line_height": {
+		"message": "行高"
+	},
+	"terminal_name_pref_scrollback_limit": {
+		"message": "向後捲動限制"
+	},
 	"terminal_name_pref_shape": {
 		"message": "形狀"
 	},
@@ -965,11 +1148,17 @@
 	"terminal_pref_bell": {
 		"message": "終端機提示音。"
 	},
+	"terminal_pref_line_height": {
+		"message": "終端機畫面每列之間的行高。"
+	},
 	"terminal_preview_label": {
 		"message": "預覽"
 	},
 	"terminal_profile_label": {
-		"message": "目前的設定檔"
+		"message": "設定檔"
+	},
+	"terminal_profile_name_label": {
+		"message": "設定檔名稱"
 	},
 	"terminal_reset_menu_label": {
 		"message": "重設終端機"
@@ -977,8 +1166,11 @@
 	"terminal_settings_about_label": {
 		"message": "關於"
 	},
+	"terminal_settings_background_image_error_size": {
+		"message": "圖片太大"
+	},
 	"terminal_settings_background_image_help": {
-		"message": "背景圖片網址。開頭必須為「http://」或「https://」。留空表示沒有圖片。\n\n例如：\n  https://goo.gl/anedTK"
+		"message": "請從電腦中選取背景圖片檔。"
 	},
 	"terminal_settings_dropdown_alt_gr_mode_auto": {
 		"message": "自動"
@@ -995,6 +1187,15 @@
 	"terminal_settings_dropdown_cursor_shape_underline": {
 		"message": "底線"
 	},
+	"terminal_settings_profile_create_dialog_title": {
+		"message": "建立新設定檔"
+	},
+	"terminal_settings_profile_delete_dialog_message": {
+		"message": "使用這個設定檔的所有連線，都會變更為 default 設定檔"
+	},
+	"terminal_settings_profile_delete_dialog_title": {
+		"message": "確定要移除「$1」嗎？"
+	},
 	"terminal_settings_reset_dialog_message": {
 		"message": "確定要將主題重設為預設值嗎？"
 	},
@@ -1009,6 +1210,12 @@
 	},
 	"terminal_theme_dark_label": {
 		"message": "深色"
+	},
+	"terminal_theme_dusk_label": {
+		"message": "黃昏"
+	},
+	"terminal_theme_forest_label": {
+		"message": "森林"
 	},
 	"terminal_theme_light_label": {
 		"message": "淺色"
@@ -1097,8 +1304,20 @@
 	"terminal_title_settings": {
 		"message": "設定"
 	},
+	"terminal_title_terminal": {
+		"message": "終端機"
+	},
 	"terminal_title_theme": {
 		"message": "主題"
+	},
+	"terminal_tmux_controller_encounter_error": {
+		"message": "Tmux 控制器發生錯誤："
+	},
+	"terminal_tmux_integration_activated": {
+		"message": "Tmux 整合模式已啟用。按下 Ctrl + C 鍵即可卸離 Tmux 或輸入 Tmux 指令"
+	},
+	"terminal_too_much_output_message": {
+		"message": "太多輸出項目無法朗讀，請手動切換每一列以使用朗讀功能。"
 	},
 	"terminal_try_again_with_internet": {
 		"message": "請連線至網際網路，然後再試一次。"
@@ -1110,40 +1329,40 @@
 		"message": "在視窗中執行作業時，按下 Ctrl + Shift + N 鍵可開啟另一個工作階段。"
 	},
 	"tip_11": {
-		"message": "你可以重新繫結按鍵/快速鍵：https://goo.gl/LWRndr"
+		"message": "重新繫結按鍵/快速鍵：https://hterm.org/x/docs/keyboard-bindings"
 	},
 	"tip_12": {
-		"message": "使用 Yubikeys 和其他智慧型卡片進行 SSH 驗證：https://goo.gl/Hu2o3v"
+		"message": "使用 YubiKey 和其他智慧卡片進行 SSH 驗證：https://hterm.org/x/ssh/docs/hwkey"
 	},
 	"tip_13": {
-		"message": "以內嵌的方式顯示圖片：https://goo.gl/MnSysj"
+		"message": "以內嵌方式顯示圖片：https://hterm.org/x/faq/inline-images"
 	},
 	"tip_14": {
 		"message": "按住 Ctrl 鍵 (macOS 則為 Cmd 鍵) 並按一下滑鼠右鍵，即可顯示內容選單。"
 	},
 	"tip_2": {
-		"message": "使用 hterm-notify 在瀏覽器中顯示通知：https://goo.gl/ZNxGdF"
+		"message": "使用 hterm-notify 在瀏覽器中顯示通知：https://hterm.org/x/faq/notify-sh"
 	},
 	"tip_3": {
-		"message": "在網址列輸入「ssh <設定檔名稱>」以連線：https://goo.gl/V7o8ki"
+		"message": "在網址列輸入「ssh<Tab><profile name>」進行連線：https://hterm.org/x/ssh/faq/omnibox"
 	},
 	"tip_4": {
-		"message": "Chrome 作業系統可透過 SFTP 掛接檔案系統，並透過「檔案」應用程式瀏覽。請使用 [SFTP 掛接]，而不要使用 [連線]。"
+		"message": "ChromeOS 可透過 SFTP 掛接檔案系統，並透過「檔案」應用程式瀏覽。請使用「SFTP 掛接」，而不要使用「連線」。"
 	},
 	"tip_5": {
-		"message": "在網頁中使用 ssh:// 連結進行連線，或儲存為書籤：https://goo.gl/zS8EZD"
+		"message": "在網頁中使用 ssh:// 連結進行連線或儲存書籤：https://hterm.org/x/ssh/faq/bookmarks"
 	},
 	"tip_6": {
 		"message": "使用基本的 16 色、256 色和完整的 24 位元色彩，讓你的輸出/提示內容更繽紛：http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html"
 	},
 	"tip_7": {
-		"message": "使用 OSC-52 從 emacs 或 vim 等來源複製內容到剪貼簿：https://goo.gl/XSnyLo"
+		"message": "使用 OSC-52 從 emacs 或 vim 等來源複製內容到剪貼簿：https://hterm.org/x/faq/osc52"
 	},
 	"tip_8": {
-		"message": "透過 chromium-hterm@chromium.org 與其他 hterm/安全殼層使用者進行即時通訊：https://goo.gl/RYHiK"
+		"message": "透過 chromium-hterm@chromium.org 與其他 hterm/安全殼層使用者進行即時通訊：https://hterm.org/x/contact"
 	},
 	"tip_9": {
-		"message": "發現錯誤或想提出新功能建議嗎？歡迎與我們聯絡：https://goo.gl/vb94JY"
+		"message": "發現錯誤或想建議新功能？歡迎前往以下網址告訴我們：https://hterm.org/x/ssh/newbug"
 	},
 	"unexpected_error": {
 		"message": "發生非預期的錯誤，請查看 JavaScript 控制台瞭解詳情。"
@@ -1153,6 +1372,9 @@
 	},
 	"unmount_button_label": {
 		"message": "卸載 SFTP"
+	},
+	"url_label": {
+		"message": "網址"
 	},
 	"welcome_changelog": {
 		"message": "變更記錄/版本資訊：$1"

@@ -1,4 +1,4 @@
-// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Copyright 2020 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -7,10 +7,12 @@
  *
  * @suppress {moduleLoad}
  */
-import {css, html, LitElement} from './lit_element.js';
-import './terminal_settings_button.js';
 
-const PREFERENCE = 'background-image';
+import {hterm} from '../../hterm/index.js';
+
+import {css, html, LitElement} from './lit.js';
+import './terminal_button.js';
+import {backgroundImageLocalStorageKey} from './terminal_common.js';
 
 export class TerminalSettingsBackgroundImageElement extends LitElement {
   static get is() { return 'terminal-settings-background-image'; }
@@ -38,7 +40,7 @@ export class TerminalSettingsBackgroundImageElement extends LitElement {
 
       .error {
         margin-right: 12px;
-        color: #d93025;
+        color: var(--cros-color-alert)
       }
 
       img {
@@ -62,9 +64,20 @@ export class TerminalSettingsBackgroundImageElement extends LitElement {
   constructor() {
     super();
     /** @private {string} */
-    this.imagePreviewSrc_ = window.localStorage.getItem(PREFERENCE) || '';
+    this.key_ = '';
+    /** @private {string} */
+    this.imagePreviewSrc_ = '';
     /** @private {string} */
     this.errorMsg_ = '';
+    window.preferenceManager.onPrefixChange.addListener(
+        this.profileChanged_.bind(this));
+    this.profileChanged_();
+  }
+
+  /** @private */
+  profileChanged_() {
+    this.key_ = backgroundImageLocalStorageKey(window.preferenceManager);
+    this.imagePreviewSrc_ = window.localStorage.getItem(this.key_) || '';
   }
 
   /** @override */
@@ -72,18 +85,20 @@ export class TerminalSettingsBackgroundImageElement extends LitElement {
     const msg = hterm.messageManager.get.bind(hterm.messageManager);
 
     const select = html`
-      <terminal-settings-button id='bg-select' class="button-left-margin"
+      <terminal-button id='bg-select' class="button-left-margin"
+        ariaLabel="${msg('SELECT_LABEL')} ${msg('TERMINAL_NAME_PREF_IMAGE')}"
         aria-description="${msg('TERMINAL_SETTINGS_BACKGROUND_IMAGE_HELP')}"
         @click="${this.onOpenFile_}">
         ${msg('SELECT_LABEL')}
-      </terminal-settings-button>
+      </terminal-button>
     `;
     const previewRemove = html`
       <img src="${this.imagePreviewSrc_}" @click="${this.onOpenFile_}">
-      <terminal-settings-button id="bg-remove" class="button-left-margin"
-         @click="${this.onRemove_}">
-        ${msg('REMOVE_LABEL')}
-      </terminal-settings-button>
+      <terminal-button id="bg-remove" class="button-left-margin"
+          ariaLabel="${msg('REMOVE_LABEL')} ${msg('TERMINAL_NAME_PREF_IMAGE')}"
+          @click="${this.onRemove_}">
+       ${msg('REMOVE_LABEL')}
+      </terminal-button>
     `;
     return html`
       <div class="error">${this.errorMsg_}</div>
@@ -102,7 +117,7 @@ export class TerminalSettingsBackgroundImageElement extends LitElement {
   onRemove_(event) {
     this.imagePreviewSrc_ = '';
     this.errorMsg_ = '';
-    window.localStorage.removeItem(PREFERENCE);
+    window.localStorage.removeItem(this.key_);
   }
 
   /** @param {!Event} event */
@@ -119,7 +134,7 @@ export class TerminalSettingsBackgroundImageElement extends LitElement {
   /** @param {string} dataUrl */
   onFileLoad_(dataUrl) {
     try {
-      window.localStorage.setItem(PREFERENCE, dataUrl);
+      window.localStorage.setItem(this.key_, dataUrl);
       this.imagePreviewSrc_ = dataUrl;
     } catch (e) {
       console.error(e);

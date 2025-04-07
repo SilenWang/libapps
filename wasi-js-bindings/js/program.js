@@ -1,4 +1,4 @@
-// Copyright 2019 The Chromium OS Authors. All rights reserved.
+// Copyright 2019 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -6,16 +6,21 @@
  * @fileoverview Programs for encapsulating WASM programs.
  */
 
+import * as util from './util.js';
+
 /**
  * A program API encapsulating a WASM program.
  */
 export class Program {
   /**
-   * @param {string} Path to the WASM program to fetch/load.
+   * @param {string|!Promise<!Response>|!Response|!ArrayBuffer} source The WASM
+   *     program to run.  Strings will automatically be fetched, responses will
+   *     be processed, and ArrayBuffers used directly.
    * @param {boolean=} stream Whether to use WebAssembly.instantiateStreaming.
    */
   constructor(source, stream = false) {
     this.source = source;
+    /** @type {?WebAssembly.Instance} */
     this.instance = null;
     // Hack for webservers that don't return .wasm with right mime type.
     // https://www.w3.org/TR/wasm-web-api-1/#streaming-modules
@@ -27,21 +32,45 @@ export class Program {
    * Instantiate the program (but don't run it).
    *
    * @param {!Object} imports Set of function imports for the WASM program.
-   * @return {WebAssembly.Instance} The WASM instance.
+   * @return {!Promise<!WebAssembly.Instance>} The WASM instance.
    */
   async instantiate(imports) {
     let result;
-    if (this.stream_) {
-      result = await WebAssembly.instantiateStreaming(
-        fetch(this.source), imports,
-      );
+
+    let stream = this.stream_;
+    if (this.source instanceof ArrayBuffer) {
+      stream = false;
+    }
+
+    let source;
+    if (typeof this.source === 'string') {
+      source = fetch(this.source);
     } else {
-      result = await fetch(this.source)
-        .then((response) => response.arrayBuffer())
-        .then((bytes) => WebAssembly.instantiate(bytes, imports));
+      source = this.source;
+    }
+
+    if (stream) {
+      if (source instanceof ArrayBuffer) {
+        throw new util.ApiViolation(
+            'source cannot be an ArrayBuffer when streaming');
+      }
+      /** @suppress {checkTypes} Closure externs are missing Response. */
+      result = await WebAssembly.instantiateStreaming(source, imports);
+    } else {
+      let buffer;
+      if (this.source instanceof ArrayBuffer) {
+        buffer = this.source;
+      } else {
+        if (source instanceof Promise) {
+          source = await source;
+        }
+        buffer = await source.arrayBuffer();
+      }
+
+      result = await WebAssembly.instantiate(buffer, imports);
     }
     this.instance = result.instance;
-    return this.instance;
+    return /** @type {!WebAssembly.Instance} */ (this.instance);
   }
 
   /**
@@ -52,6 +81,12 @@ export class Program {
    * @return {number} The program exit code.
    */
   run() {
-    return this.instance.exports._start();
+    // WASI libc will return here only if the program *returns* 0 from its main
+    // function.  If it *returns* non-zero, WASI libc will call exit() with that
+    // value which triggers the exit syscall, and this point never returns.  If
+    // the program calls exit() itself, then it too runs the exit syscall.  If
+    // the program aborts, WASM will throw an exception which our Program class
+    // will catch & process.  This seems more complicated than it should be.
+    return this.instance.exports['_start']() ?? 0;
   }
 }

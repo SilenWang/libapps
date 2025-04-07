@@ -1,4 +1,4 @@
-// Copyright 2019 The Chromium OS Authors. All rights reserved.
+// Copyright 2019 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -7,7 +7,10 @@
  *
  * @suppress {moduleLoad}
  */
-import {LitElement, css, html} from './lit_element.js';
+
+import {lib} from '../../libdot/index.js';
+
+import {LitElement, css, html} from './lit.js';
 import {CHROME_VERSION} from './terminal_common.js';
 
 export const ARROW_KEY_OFFSET = 0.01;

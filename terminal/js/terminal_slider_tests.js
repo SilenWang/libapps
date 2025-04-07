@@ -1,4 +1,4 @@
-// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Copyright 2020 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -25,8 +25,7 @@ describe('terminal_slider.js', () => {
   };
 
   afterEach(function() {
-    document.querySelectorAll('terminal-slider')
-        .forEach((el) => el.parentElement.removeChild(el));
+    document.querySelectorAll('terminal-slider').forEach((el) => el.remove());
   });
 
   it('initialises-the-knob-to-the-correct-x-coordinates', async function() {

@@ -1,14 +1,14 @@
-// Copyright 2017 The Chromium OS Authors. All rights reserved.
+// Copyright 2017 The ChromiumOS Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
 
 /**
  * @fileoverview Colors test suite.
  *
  * Verify color parsing logic.
  */
+
+import {lib} from '../index.js';
 
 describe('lib_color_tests.js', () => {
 
@@ -201,11 +201,12 @@ it('arrayToHSLA', () => {
 it('setAlpha', () => {
   const data = [
     [['rgb(2,3,4)', 0], 'rgba(2, 3, 4, 0)'],
-    [['rgb(2,3,4)', 1], 'rgba(2, 3, 4, 1)'],
+    [['rgb(2,3,4)', 1], 'rgb(2, 3, 4)'],
     [['rgba(2,3,4, 0)', 0], 'rgba(2, 3, 4, 0)'],
-    [['rgba(2,3,4, 0)', 1], 'rgba(2, 3, 4, 1)'],
+    [['rgba(2,3,4, 0)', 1], 'rgb(2, 3, 4)'],
     [['rgba(2, 3, 4, 1)', 0], 'rgba(2, 3, 4, 0)'],
-    [['rgba(2, 3, 4, 1)', 1], 'rgba(2, 3, 4, 1)'],
+    [['rgba(2, 3, 4, 1)', 1], 'rgb(2, 3, 4)'],
+    [['rgba(2, 3, 4, 1)', '0.5'], 'rgba(2, 3, 4, 0.5)'],
   ];
 
   data.forEach((ele) => {
