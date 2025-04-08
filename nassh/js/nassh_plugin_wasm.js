@@ -272,6 +272,10 @@ export class Plugin {
     vfs.addHandler(new StorageFileHandler(
         '/etc/ssh/ssh_known_hosts', this.syncStorage_,
         '/nassh/etc/ssh/ssh_known_hosts'));
+    vfs.addHandler(new StorageFileHandler(
+      '/etc/ssh/ssh_known_hosts2', this.syncStorage_,
+      '/nassh/etc/ssh/ssh_known_hosts2'));
+
 
     // If this is an SFTP connection, rebind stdin/stdout to our custom pipes
     // which connect to our JS SFTP client.
