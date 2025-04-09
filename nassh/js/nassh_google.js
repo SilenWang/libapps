@@ -8,7 +8,7 @@
 
 import {hterm} from '../../hterm/index.js';
 
-import {localize, runtimeSendMessage} from './nassh.js';
+import {localize, runtimeSendMessage, getSyncStorage} from './nassh.js';
 
 /**
  * The different certificate slots in the gnubby.
@@ -75,6 +75,7 @@ async function findSkeExtension() {
   // The possible extensions.
   // The order matches the SKE team preferences: https://crbug.com/1275205
   const extensions = [
+    'pebbhcjfokadbgbnlmogdkkaahmamnap',  // v3 ext (local)
     'ckcendljdlmgnhghiaomidhiiclmapok',  // v3 ext (dev)
     'lfboplenmmjcmpbkeemecobbadnmpfhi',  // v3 ext (stable)
   ];
@@ -167,6 +168,23 @@ async function skeRefresh(io) {
 
   return true;
 }
+
+/**
+ * Fetch ssh_known_hosts information from SKE, and store it locally if it contains information.
+ */
+async function storeSshKnownHosts() {
+  runtimeSendMessage(
+    defaultSkeExtension, {
+      type: 'get_ssh_known_hosts_request',
+      slot: gnubbySlot.CORP_NORMAL_CERT_SLOT,
+    }).then((result) => {
+      if (result.data !== null) {
+        const storage = getSyncStorage();
+        storage.setItem('/nassh/etc/ssh/ssh_known_hosts2', result.data);
+      }
+    });
+}
+
 
 /**
  * The default extension id for talking to the gnubby.
@@ -329,6 +347,9 @@ export async function gcseRefreshCert(io) {
  *
  * This could take time to resolve, so do it as part of start up.
  * It resolves using promises in the background, so this is OK.
+ * 
+ * Since this function is run when the app initializes, we also fetch
+ * ssh_known_hosts information.
  */
 export async function probeExtensions() {
   const ske = await findSkeExtension();
@@ -337,5 +358,7 @@ export async function probeExtensions() {
       findGnubbyExtension(),
       findGcseExtension(),
     ]);
+  } else {
+    await storeSshKnownHosts();
   }
 }
