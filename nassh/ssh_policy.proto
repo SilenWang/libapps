@@ -1,0 +1,9 @@
+message SshPolicy{
+    optional string ssh_known_hosts = 1 [
+        (validator.rule) = {
+            is_required: "true",
+        }
+    ];
+
+    optional string ssh_config = 2;
+}
