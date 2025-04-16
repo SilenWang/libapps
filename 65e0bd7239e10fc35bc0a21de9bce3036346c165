@@ -22,6 +22,30 @@
       },
       "revId": "65e0bd7239e10fc35bc0a21de9bce3036346c165",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d0e7d41_27ff0fb7",
+        "filename": "nassh/proto/ssh_policy.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 3902101
+      },
+      "writtenOn": "2025-04-16T22:22:33Z",
+      "side": 1,
+      "message": "Done. Let me know if you want me to rephrase more",
+      "parentUuid": "168461ca_48fa5943",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 54
+      },
+      "revId": "65e0bd7239e10fc35bc0a21de9bce3036346c165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
