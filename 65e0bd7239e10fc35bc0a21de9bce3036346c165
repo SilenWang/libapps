@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "168461ca_48fa5943",
+        "filename": "nassh/proto/ssh_policy.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-04-16T07:38:58Z",
+      "side": 1,
+      "message": "generalize this (below too).  while internally we\u0027re using SKE to host the data, from nassh\u0027s perspective, it\u0027s a policy blob any extension can provide.\n\n```suggestion\n// This file defines the primary message structure used for reading policy\n// settings from other extensions.\n```",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 54
+      },
+      "revId": "65e0bd7239e10fc35bc0a21de9bce3036346c165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
