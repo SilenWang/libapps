@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f35a22da_d1c3e0a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-04-16T03:45:23Z",
+      "side": 1,
+      "message": "use `nassh:` prefix",
+      "revId": "5b54a6f63baa42338540e73ad2310f3e7998a4c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c768cef_b1a72ddd",
+        "filename": "nassh/ssh_policy.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-04-16T03:45:23Z",
+      "side": 1,
+      "message": "let\u0027s move this to a \"proto\" subdir",
+      "revId": "5b54a6f63baa42338540e73ad2310f3e7998a4c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fdc2d4b_a378ba2e",
+        "filename": "nassh/ssh_policy.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-04-16T03:45:23Z",
+      "side": 1,
+      "message": "please add a standard file header\n\n```\n// Copyright 2025 The ChromiumOS Authors\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.\n\n// ... explanation of what this file is for ...\n```",
+      "revId": "5b54a6f63baa42338540e73ad2310f3e7998a4c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "578afee1_b2903dee",
+        "filename": "nassh/ssh_policy.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-04-16T03:45:23Z",
+      "side": 1,
+      "message": "please run the file through `clang-format -i -style\u003dfile`",
+      "fixSuggestions": [
+        {
+          "fixId": "bd66d043_d9b0db3b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "nassh/ssh_policy.proto",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 7,
+                "endChar": 0
+              },
+              "replacement": "message SshPolicy {\n  optional string ssh_known_hosts \u003d 1 [(validator.rule) \u003d {\n    is_required: \"true\",\n  }];\n"
+            },
+            {
+              "path": "nassh/ssh_policy.proto",
+              "range": {
+                "startLine": 8,
+                "startChar": 0,
+                "endLine": 9,
+                "endChar": 0
+              },
+              "replacement": "  optional string ssh_config \u003d 2;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5b54a6f63baa42338540e73ad2310f3e7998a4c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19df483c_476a4db3",
+        "filename": "nassh/ssh_policy.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-04-16T03:45:23Z",
+      "side": 1,
+      "message": "please put a comment before the message explaining what it\u0027s for\n\nsame for each field",
+      "revId": "5b54a6f63baa42338540e73ad2310f3e7998a4c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c4f4652_853eb8c0",
+        "filename": "nassh/ssh_policy.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-04-16T03:45:23Z",
+      "side": 1,
+      "message": "i don\u0027t think we want to make this mandatory.  you labeled it `optional` above too ?",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "15d6359d_819d7121",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "nassh/ssh_policy.proto",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 7,
+                "endChar": 0
+              },
+              "replacement": "    optional string ssh_known_hosts \u003d 1;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5b54a6f63baa42338540e73ad2310f3e7998a4c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
