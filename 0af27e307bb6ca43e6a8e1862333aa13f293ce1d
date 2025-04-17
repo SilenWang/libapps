@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ce4d9b_75ffde41",
+        "filename": "nassh/proto/ssh_policy.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 3902101
+      },
+      "writtenOn": "2025-04-17T07:22:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7d21713_2afc6836",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 60
+      },
+      "revId": "0af27e307bb6ca43e6a8e1862333aa13f293ce1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21252eac_346180ab",
@@ -55,6 +79,24 @@
           ]
         }
       ],
+      "revId": "0af27e307bb6ca43e6a8e1862333aa13f293ce1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de970a43_e19d8e43",
+        "filename": "nassh/proto/ssh_policy.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3902101
+      },
+      "writtenOn": "2025-04-17T07:22:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21252eac_346180ab",
       "revId": "0af27e307bb6ca43e6a8e1862333aa13f293ce1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
