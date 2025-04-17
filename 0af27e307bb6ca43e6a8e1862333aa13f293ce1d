@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7d21713_2afc6836",
+        "filename": "nassh/proto/ssh_policy.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-04-17T06:09:15Z",
+      "side": 1,
+      "message": "this is too generic now :).  nassh has a few APIs already defined:\nhttps://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/api.md\n\nwe\u0027ll prob want to update that doc too once things settle\n\nfocus the description on policies\n\n```suggestion\n// This file defines the structure used for reading SSH policies from other\n// sources (e.g. extensions or managed storage).\n```",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 60
+      },
+      "revId": "0af27e307bb6ca43e6a8e1862333aa13f293ce1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21252eac_346180ab",
+        "filename": "nassh/proto/ssh_policy.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-04-17T06:09:15Z",
+      "side": 1,
+      "message": "i think you can omit the 2nd sentence",
+      "fixSuggestions": [
+        {
+          "fixId": "a7e6cfd6_eebf9f5e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "nassh/proto/ssh_policy.proto",
+              "range": {
+                "startLine": 9,
+                "startChar": 0,
+                "endLine": 11,
+                "endChar": 0
+              },
+              "replacement": "// systems.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0af27e307bb6ca43e6a8e1862333aa13f293ce1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
