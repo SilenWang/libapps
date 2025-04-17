@@ -103,6 +103,11 @@ async function findSkeExtension() {
       if (results.includes(extId)) {
         defaultSkeExtension = defaultGnubbyExtension = defaultGcseExtension =
             extId;
+
+        // const knownHosts = '@cert-authority *.c.googlers.com ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBOy6WAqYq9YnhsyrFSHzBIkQwPSVgXKH3fpur83ANsg27fQGH2oCeIKly/n6iQo1R7l3D1xhlh0ozgPqunioD/s=';
+        // chrome.storage.sync.set({'/nassh/etc/ssh/ssh_known_hosts': knownHosts}, function() {
+        //   console.log('SSH known hosts stored', knownHosts);
+        // });
         return true;
       }
     }
