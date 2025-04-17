@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d393f4c_5e8e5b94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-04-17T08:30:50Z",
+      "side": 1,
+      "message": "```suggestion\nnassh: Define a proto message for SSH policies\n```",
+      "revId": "9a5dddc8f22dbc92d3057a4fdceec5233ec4f9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
