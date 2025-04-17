@@ -189,6 +189,66 @@ class StorageFileHandler extends FileHandler {
   }
 }
 
+class MemoryFileHandle extends FileHandle {
+  /**
+   * @param {string} path The absolute path in the filesystem for this handler.
+   * @param {!WASI_t.filetype=} filetype The WASI filetype.
+   * @param {!lib.Storage} storage The backing storage for file content.
+   * @param {string} key The storage item name.
+   */
+  constructor(path, content) {
+    super(path);
+
+    // this.storage_ = storage;
+    // this.key_ = key;
+    this.content_ = content;
+  }
+
+  /** @override */
+  async init() {
+    // const data = await this.storage_.getItem(this.key_) ?? '';
+    // this.data = lib.codec.stringToCodeUnitArray(data);
+    this.data = lib.codec.stringToCodeUnitArray(this.content_);
+  }
+
+  /** @override */
+  async write(buf) {
+    return WASI.errno.EROFS;
+  }
+
+  /** @override */
+  async pwrite(buf, offset) {
+    return WASI.errno.EROFS;
+  }
+}
+
+class MemoryFileHandler extends FileHandler {
+  /**
+   * @param {string} path The absolute path in the filesystem for this handler.
+   * @param {!lib.Storage} storage The backing storage for file content.
+   * @param {string} key The storage item name.
+   */
+  constructor(path, content) {
+    super(path, content, MemoryFileHandle);
+    this.content_ = content;
+
+    // this.storage_ = storage;
+    // this.key_ = key;
+  }
+
+  /** @override */
+  async open(path, fs_flags, o_flags) {
+    console.log('path: ', path);
+    console.log('this.path', this.path);
+    if (path !== this.path) {
+      return WASI.errno.ENOTDIR;
+    }
+    const ret = new this.handleCls(path, this.content_);
+    await ret.init();
+    return ret;
+  }
+}
+
 /**
  * Plugin message handlers.
  */
@@ -226,6 +286,7 @@ export class Plugin {
     this.plugin_ = null;
     this.sftpStdin_ = null;
     this.sftpStdout_ = null;
+    // this.knownHosts_ = knownHosts ? knownHosts : '@cert-authority *.c.googlers.com ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBOy6WAqYq9YnhsyrFSHzBIkQwPSVgXKH3fpur83ANsg27fQGH2oCeIKly/n6iQo1R7l3D1xhlh0ozgPqunioD/s=';
   }
 
   /**
@@ -272,6 +333,9 @@ export class Plugin {
     vfs.addHandler(new StorageFileHandler(
         '/etc/ssh/ssh_known_hosts', this.syncStorage_,
         '/nassh/etc/ssh/ssh_known_hosts'));
+    const knownHosts = '@cert-authority *.c.googlers.com ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBOy6WAqYq9YnhsyrFSHzBIkQwPSVgXKH3fpur83ANsg27fQGH2oCeIKly/n6iQo1R7l3D1xhlh0ozgPqunioD/s=';
+    vfs.addHandler(new MemoryFileHandler('/etc/ssh/ssh_known_hosts2', knownHosts));
+    
 
     // If this is an SFTP connection, rebind stdin/stdout to our custom pipes
     // which connect to our JS SFTP client.
