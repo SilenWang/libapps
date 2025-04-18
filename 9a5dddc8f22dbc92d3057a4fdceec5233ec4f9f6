@@ -16,6 +16,60 @@
       "message": "```suggestion\nnassh: Define a proto message for SSH policies\n```",
       "revId": "9a5dddc8f22dbc92d3057a4fdceec5233ec4f9f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c09fa46_34628e57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3902101
+      },
+      "writtenOn": "2025-04-18T01:27:57Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "8d393f4c_5e8e5b94",
+      "revId": "9a5dddc8f22dbc92d3057a4fdceec5233ec4f9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edf13558_2f2c9ac0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3902101
+      },
+      "writtenOn": "2025-04-18T01:27:57Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "8d393f4c_5e8e5b94",
+      "fixSuggestions": [
+        {
+          "fixId": "7201ebd5_5ee34578",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "/COMMIT_MSG",
+              "range": {
+                "startLine": 7,
+                "startChar": 0,
+                "endLine": 7,
+                "endChar": 80
+              },
+              "replacement": "nassh: Define a proto message for SSH policies"
+            }
+          ]
+        }
+      ],
+      "revId": "9a5dddc8f22dbc92d3057a4fdceec5233ec4f9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
