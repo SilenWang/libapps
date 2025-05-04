@@ -376,6 +376,7 @@ RelayCorpv4WsStream.prototype.close_ = function(reason) {
   if (this.io_) {
     this.io_.hideOverlay();
     this.io_.println(`Closing socket due to ${reason}`);
+    this.io_.println(localize('SSH_HELP'));
   }
   this.socket_.close();
   this.socket_ = null;
@@ -413,7 +414,7 @@ RelayCorpv4WsStream.prototype.onSocketClose_ = function(e) {
   // When a socket closes uncleanly, CloseEvent.wasClean is false.
   // Treat this like an error and possibly reconnect.
   if (e.wasClean || !this.reconnect_()) {
-    this.close_(`server closed socket: [${e.code}] ${e.reason}`);
+    this.close_(`server closed socket: [${e.code}] ${e.reason}`);  
   }
 };
 
