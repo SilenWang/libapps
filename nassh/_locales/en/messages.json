@@ -2051,10 +2051,6 @@
 			}
 		}
 	},
-	"SSH_HELP": {
-		"description": "Link to help article for SSH toruble",
-		"message": "Having trouble with SSH? Find solutions here: go/ssh-help "
-	},
 	"SSH_ARGSTR_LABEL": {
 		"description": "Label for the optional ssh arguments field. These are command line flags to the ssh program itself.",
 		"message": "SSH Arguments"
@@ -2086,6 +2082,10 @@
 	"SSH_CERT_CHECK_START": {
 		"description": "Status message shown to the user before we check the expiration time (how 'fresh' they are) of the user's SSH certificates (credentials). A status message will be appended after this message. Everything here may be translated as makes sense.",
 		"message": "Checking SSH certificate freshness..."
+	},
+	"SSH_HELP": {
+		"description": "Link to help article for SSH toruble",
+		"message": "Having trouble with SSH? Find solutions here: go/ssh-help "
 	},
 	"STREAM_OPEN_ERROR": {
 		"description": "Error message displayed when opening a stream (e.g. a file or a network connection) fails. The stream will be a short internal identifier code (always lower case), while the error message will be an error message from the operating system itself (whose translation will be left to the OS if available). Everything may be translated.",
