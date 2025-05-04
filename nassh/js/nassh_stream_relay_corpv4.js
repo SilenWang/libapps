@@ -376,6 +376,7 @@ RelayCorpv4WsStream.prototype.close_ = function(reason) {
   if (this.io_) {
     this.io_.hideOverlay();
     this.io_.println(`Closing socket due to ${reason}`);
+    this.io_.println(localize('SSH_HELP'));
   }
   this.socket_.close();
   this.socket_ = null;
