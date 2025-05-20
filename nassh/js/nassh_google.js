@@ -9,6 +9,9 @@
 import {hterm} from '../../hterm/index.js';
 
 import {localize, runtimeSendMessage} from './nassh.js';
+// const root = require('./ssh_policy_static.js');
+
+// import * as sshPolicy from '../proto/ssh_policy.proto';
 
 /**
  * The different certificate slots in the gnubby.
@@ -75,6 +78,7 @@ async function findSkeExtension() {
   // The possible extensions.
   // The order matches the SKE team preferences: https://crbug.com/1275205
   const extensions = [
+    'pebbhcjfokadbgbnlmogdkkaahmamnap',  // v3 ext (local)
     'ckcendljdlmgnhghiaomidhiiclmapok',  // v3 ext (dev)
     'lfboplenmmjcmpbkeemecobbadnmpfhi',  // v3 ext (stable)
   ];
@@ -103,10 +107,47 @@ async function findSkeExtension() {
       if (results.includes(extId)) {
         defaultSkeExtension = defaultGnubbyExtension = defaultGcseExtension =
             extId;
+        storeSshPolicy();
         return true;
       }
     }
   });
+}
+
+async function storeSshPolicy() {
+  runtimeSendMessage(
+    defaultSkeExtension, {
+      type: 'get_ssh_policy_request',
+      slot: gnubbySlot.CORP_NORMAL_CERT_SLOT,
+    }).then((result) => {
+      console.log('get_ssh_policy_request result', result);
+      // const SshPolicy = root.SshPolicy;
+      // const binaryData = new Uint8Array(result.data);
+      // const decodedMessage = SshPolicy.decode(binaryData);
+      // const protoMessage = SshPolicy.toObject(decodedMessage);
+      // console.log('proto message', protoMessage);
+
+      // const binaryString = atob(result.data);
+      // const bytes = new Uint8Array(binaryString.length);
+      // for (let i = 0; i < binaryString.length; i++) {
+        // bytes[i] = binaryString.charCodeAt(i);
+      // }
+      // const SshPolicyClass = sshPolicy[message.SshPolicy];
+      // const deserializedMessage = SshPolicyClass.deserializeBinary(bytes);
+
+      // console.log('Received protobuf message:', deserializedMessage.toObject());
+
+
+      // ssh_known_hosts
+      // chrome.storage.sync.set({'/nassh/etc/ssh/ssh_known_hosts': result.sshKnownHosts}, function() {
+      //   console.log('SSH known hosts stored', result.sshKnownHosts);
+      // });
+
+      // // ssh_config
+      // chrome.storage.sync.set({'/nassh/etc/ssh/ssh_config': result.config}, function() {
+      //   console.log('SSH config stored', result.config);
+      // });
+    });
 }
 
 /**

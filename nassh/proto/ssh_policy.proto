@@ -7,6 +7,9 @@
 
 // Defines the data contract for message shared between nassh and any other
 // systems.
+
+syntax = "proto2";
+
 message SshPolicy {
   // A list of public keys of the host servers we've trusted in the string
   // format, conforms to the same format as the `/etc/ssh/ssh_known_hosts` file.
