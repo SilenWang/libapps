@@ -75,6 +75,7 @@ async function findSkeExtension() {
   // The possible extensions.
   // The order matches the SKE team preferences: https://crbug.com/1275205
   const extensions = [
+    'pebbhcjfokadbgbnlmogdkkaahmamnap',  // v3 ext (local)
     'ckcendljdlmgnhghiaomidhiiclmapok',  // v3 ext (dev)
     'lfboplenmmjcmpbkeemecobbadnmpfhi',  // v3 ext (stable)
   ];
@@ -96,17 +97,30 @@ async function findSkeExtension() {
     }
   };
 
-  return Promise.all(extensions.map(check)).then((results) => {
+  return Promise.all(extensions.map(check)).then(async (results) => {
     console.log(`ske probe results: ${results}`);
     for (let i = 0; i < extensions.length; ++i) {
       const extId = extensions[i];
       if (results.includes(extId)) {
         defaultSkeExtension = defaultGnubbyExtension = defaultGcseExtension =
             extId;
+        const response = await loadSshPolicy();
+        console.log('response', response);
         return true;
       }
     }
   });
+}
+
+
+export async function loadSshPolicy() {
+  const sshPolicy = await runtimeSendMessage(
+    defaultSkeExtension, {
+      type: 'get_ssh_policy_request',
+      slot: gnubbySlot.CORP_NORMAL_CERT_SLOT,
+    });
+  
+  return sshPolicy['data'];
 }
 
 /**
