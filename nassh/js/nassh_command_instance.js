@@ -32,6 +32,7 @@ import {Plugin as WasmPlugin} from './nassh_plugin_wasm.js';
 import {
   LocalPreferenceManager, PreferenceManager, ProfilePreferenceManager,
 } from './nassh_preference_manager.js';
+import {loadSshPolicy} from './nassh_google.js';
 import {Corp as RelayCorp} from './nassh_relay_corp.js';
 import {Corpv4 as RelayCorpv4} from './nassh_relay_corpv4.js';
 import {Sshfe as RelaySshfe} from './nassh_relay_sshfe.js';
@@ -76,6 +77,7 @@ export let CommandInstanceArgv;
  * @constructor
  */
 export function CommandInstance(argv) {
+  console.log('asdf command instance');
   // Command arguments.
   this.argv_ = argv;
 
@@ -175,6 +177,7 @@ const EXIT_INTERNAL_ERROR = -1;
  * Instance run method invoked by the CommandInstance ctor.
  */
 CommandInstance.prototype.run = async function() {
+  console.log('asdf run');
   // Useful for console debugging.
   globalThis.nassh_ = this;
 
@@ -224,6 +227,7 @@ CommandInstance.prototype.run = async function() {
   const showWelcome = () => {
     const style = {bold: true};
 
+    this.io.println('ASDFFASDFASDFAS');
     this.io.println(localize(
         'WELCOME_VERSION',
         [sgrText(this.manifest_.name, style),
@@ -923,6 +927,7 @@ CommandInstance.prototype.sftpConnectToDestination = function(destination) {
  * @return {!Promise<void>}
  */
 CommandInstance.prototype.connectTo = async function(params, finalize) {
+  console.log('asdf connectTo');
   if (params.hostname == '>crosh') {
     // TODO: This should be done better.
     const template = 'crosh.html?profile=%encodeURIComponent(terminalProfile)';
@@ -1093,9 +1098,11 @@ CommandInstance.prototype.connectTo = async function(params, finalize) {
       gcseRefreshCert(this.io) : Promise.resolve();
   // Even if refreshing went horribly, attempt the connection anyways.
   return refresh.finally(() => {
+    console.log('asdf finally');
     if (finalize) {
       return finalize(params, options);
     } else {
+      console.log('asdf connectToFinalize');
       return this.connectToFinalize_(params, options);
     }
   });
@@ -1444,6 +1451,11 @@ CommandInstance.prototype.dispatchMessage_ = function(desc, handlers, msg) {
  */
 CommandInstance.prototype.initWasmPlugin_ =
     async function(argv, environ, {trace = false} = {}) {
+  console.log('asdf initWasmPlugin');
+  this.io.println('asdf initWasmPlugin');
+  const response = await loadSshPolicy();
+  this.io.println('asdf response', response.toString());
+  this.io.println('asdf sshKnownHosts', response['sshKnownHosts']);
   this.plugin_ = new WasmPlugin({
     executable: `../../plugin/${this.sshClientVersion_}/ssh.wasm`,
     argv: argv,
@@ -1457,6 +1469,8 @@ CommandInstance.prototype.initWasmPlugin_ =
     sftpClient: this.sftpClient,
     secureInput: (...args) => this.secureInput(...args),
     syncStorage: this.syncStorage,
+    knownHosts: response['sshKnownHosts'],
+    // knownHosts: '',
   });
   return this.plugin_.init();
 };
@@ -1492,6 +1506,7 @@ CommandInstance.prototype.initNaclPlugin_ = async function(argv) {
  * @return {!Promise<void>}
  */
 CommandInstance.prototype.initPlugin_ = async function(argv) {
+  this.io.print('asdfasdf initPlugin_');
   this.io.print(localize('PLUGIN_LOADING', [this.sshClientVersion_]));
   if (this.sshClientVersion_.startsWith('pnacl')) {
     await this.initNaclPlugin_(argv);

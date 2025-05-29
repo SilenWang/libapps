@@ -32,6 +32,7 @@ import {CommandInstance} from './nassh_command_instance.js';
  * @return {!Promise} A promise resolving once the window opens.
  */
 const openNewWindow = function(url) {
+  console.log('asdf openNewWindow');
   const msg = {
     command: 'nassh',
     width: globalThis.innerWidth,
@@ -51,6 +52,7 @@ const openNewWindow = function(url) {
  * so we do it like this instead.
  */
 globalThis.addEventListener('DOMContentLoaded', async (event) => {
+  console.log('asdf Dom content loaded');
   // If we're being opened by a link from another page, clear the opener setting
   // so we can't reach back into them.  They should have used noopener, but help
   // cover if they don't.
@@ -110,6 +112,7 @@ globalThis.addEventListener('DOMContentLoaded', async (event) => {
   }
 
   const execNaSSH = function() {
+    console.log('asdf execNassh');
     const profileId = params.get('profile');
     const storage = getSyncStorage();
 
