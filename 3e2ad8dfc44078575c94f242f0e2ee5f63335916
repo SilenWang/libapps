@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f51e25bb_0bf3bc6b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-06-04T20:26:14Z",
+      "side": 1,
+      "message": "`nassh:` prefix please",
+      "revId": "3e2ad8dfc44078575c94f242f0e2ee5f63335916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4213592_b85204ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-06-04T20:26:14Z",
+      "side": 1,
+      "message": "\"bundle\" -\u003e \"API bindings\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "3e2ad8dfc44078575c94f242f0e2ee5f63335916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "67b3cfbc_e7bb461d",
@@ -14,6 +54,40 @@
       "writtenOn": "2025-06-04T02:44:37Z",
       "side": 1,
       "message": "This file is to be used in \nhttps://chromium-review.googlesource.com/c/apps/libapps/+/6597638",
+      "revId": "3e2ad8dfc44078575c94f242f0e2ee5f63335916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e81df37e_9c01f391",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-06-04T20:26:14Z",
+      "side": 1,
+      "message": "before diving deeper, how much of this was generated, how much was hand edited, and what commands did you use ?\n\ni\u0027m wondering how we update this in the future when changing the .proto, and we should have a test to verify the proto \u0026 bindings are in sync (so we don\u0027t update one and forget the other).",
+      "revId": "3e2ad8dfc44078575c94f242f0e2ee5f63335916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62874946_316cdfae",
+        "filename": "nassh/js/ssh_policy_pb.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-06-04T20:26:14Z",
+      "side": 1,
+      "message": "2025",
       "revId": "3e2ad8dfc44078575c94f242f0e2ee5f63335916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
