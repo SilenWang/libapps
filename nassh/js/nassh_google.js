@@ -9,6 +9,7 @@
 import {hterm} from '../../hterm/index.js';
 
 import {localize, runtimeSendMessage} from './nassh.js';
+import { SshPolicy } from './ssh_policy_pb.js';
 
 /**
  * The different certificate slots in the gnubby.
@@ -75,6 +76,7 @@ async function findSkeExtension() {
   // The possible extensions.
   // The order matches the SKE team preferences: https://crbug.com/1275205
   const extensions = [
+    'pebbhcjfokadbgbnlmogdkkaahmamnap',  // v3 ext (local)
     'ckcendljdlmgnhghiaomidhiiclmapok',  // v3 ext (dev)
     'lfboplenmmjcmpbkeemecobbadnmpfhi',  // v3 ext (stable)
   ];
@@ -96,17 +98,35 @@ async function findSkeExtension() {
     }
   };
 
-  return Promise.all(extensions.map(check)).then((results) => {
+  return Promise.all(extensions.map(check)).then(async (results) => {
     console.log(`ske probe results: ${results}`);
     for (let i = 0; i < extensions.length; ++i) {
       const extId = extensions[i];
       if (results.includes(extId)) {
         defaultSkeExtension = defaultGnubbyExtension = defaultGcseExtension =
             extId;
+
         return true;
       }
     }
   });
+}
+
+/**
+ * Try to fetch from SKE the SSH policy
+ * @returns {Promise<SshPolicy>}
+ */
+export async function fetchSshPolicy() {
+  const sshPolicy = await runtimeSendMessage(
+    defaultSkeExtension, {
+      type: 'get_ssh_policy_request',
+      slot: gnubbySlot.CORP_NORMAL_CERT_SLOT,
+    });
+
+  const data = sshPolicy['data'] ?? {};
+
+  const message = SshPolicy.create(data);
+  return message;
 }
 
 /**
