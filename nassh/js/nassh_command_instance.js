@@ -32,6 +32,7 @@ import {Plugin as WasmPlugin} from './nassh_plugin_wasm.js';
 import {
   LocalPreferenceManager, PreferenceManager, ProfilePreferenceManager,
 } from './nassh_preference_manager.js';
+import {loadSshPolicy} from './nassh_google.js';
 import {Corp as RelayCorp} from './nassh_relay_corp.js';
 import {Corpv4 as RelayCorpv4} from './nassh_relay_corpv4.js';
 import {Sshfe as RelaySshfe} from './nassh_relay_sshfe.js';
@@ -1444,6 +1445,8 @@ CommandInstance.prototype.dispatchMessage_ = function(desc, handlers, msg) {
  */
 CommandInstance.prototype.initWasmPlugin_ =
     async function(argv, environ, {trace = false} = {}) {
+  const sshPolicy = await fetchSshPolicy();
+
   this.plugin_ = new WasmPlugin({
     executable: `../../plugin/${this.sshClientVersion_}/ssh.wasm`,
     argv: argv,
@@ -1457,6 +1460,7 @@ CommandInstance.prototype.initWasmPlugin_ =
     sftpClient: this.sftpClient,
     secureInput: (...args) => this.secureInput(...args),
     syncStorage: this.syncStorage,
+    knownHosts: sshPolicy['sshKnownHosts'],
   });
   return this.plugin_.init();
 };
