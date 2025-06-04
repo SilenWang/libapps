@@ -6,9 +6,19 @@
  * @fileoverview Misc logic for Google-specific integration.
  */
 
+// globalThis.global = globalThis;
+
 import {hterm} from '../../hterm/index.js';
 
 import {localize, runtimeSendMessage} from './nassh.js';
+// import { SshPolicySchema } from '../proto/ssh_policy_pb.js';
+// import { Message } from "@bufbuild/protobuf";
+// import protobuf from 'protobufjs';
+// import { SshPolicy } from '../proto/ssh_policy_pb.js';
+// import * as proto from '../proto/ssh_policy_pb.js';
+// console.log('Available exports:', Object.keys(proto));
+// console.log('Full proto object:', proto);
+import { SshPolicy } from '../proto/ssh_policy_pb.js';
 
 /**
  * The different certificate slots in the gnubby.
@@ -75,6 +85,7 @@ async function findSkeExtension() {
   // The possible extensions.
   // The order matches the SKE team preferences: https://crbug.com/1275205
   const extensions = [
+    'pebbhcjfokadbgbnlmogdkkaahmamnap',  // v3 ext (local)
     'ckcendljdlmgnhghiaomidhiiclmapok',  // v3 ext (dev)
     'lfboplenmmjcmpbkeemecobbadnmpfhi',  // v3 ext (stable)
   ];
@@ -96,17 +107,53 @@ async function findSkeExtension() {
     }
   };
 
-  return Promise.all(extensions.map(check)).then((results) => {
+  return Promise.all(extensions.map(check)).then(async (results) => {
     console.log(`ske probe results: ${results}`);
     for (let i = 0; i < extensions.length; ++i) {
       const extId = extensions[i];
       if (results.includes(extId)) {
         defaultSkeExtension = defaultGnubbyExtension = defaultGcseExtension =
             extId;
+          // const mySshPolicy = SshPolicySchema.create();
+          // mySshPolicy.sshKnownHosts = "my host";
+          // mySshPolicy.sshConfig = "my config";
+
+          // console.log('mySshPolicy', mySshPolicy);
+
+          // const mySshPolicySerialized = Message.toJsonString(mySshPolicy);
+          // console.log('Serialized', mySshPolicySerialized);
         return true;
       }
     }
   });
+}
+
+/**
+ * Try to fetch from SKE the SSH policy
+ * @returns 
+ */
+export async function loadSshPolicy() {
+  const sshPolicy = await runtimeSendMessage(
+    defaultSkeExtension, {
+      type: 'get_ssh_policy_request',
+      slot: gnubbySlot.CORP_NORMAL_CERT_SLOT,
+    });
+
+  const data = sshPolicy['data'];
+  
+  // const protoModule = await import('../proto/ssh_policy_pb.js');
+  // console.log('Available:', Object.keys(protoModule));
+
+  // const root = await protobuf.load('../proto/ssh_policy.proto');
+  // const SshPolicy = root.lookupType('SshPolicy');
+
+  // const message = SshPolicy.create({
+  //   sshKnownHosts: data['sshKnownHosts'],
+  // });
+  const message = SshPolicy.create(data);
+  console.log('message', message);
+  return message;
+  // return data;
 }
 
 /**
