@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67b3cfbc_e7bb461d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3902101
+      },
+      "writtenOn": "2025-06-04T02:44:37Z",
+      "side": 1,
+      "message": "This file is to be used in \nhttps://chromium-review.googlesource.com/c/apps/libapps/+/6597638",
+      "revId": "3e2ad8dfc44078575c94f242f0e2ee5f63335916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
