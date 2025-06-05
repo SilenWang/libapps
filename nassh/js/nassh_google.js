@@ -9,6 +9,7 @@
 import {hterm} from '../../hterm/index.js';
 
 import {localize, runtimeSendMessage} from './nassh.js';
+import { SshPolicy } from './ssh_policy_pb.js';
 
 /**
  * The different certificate slots in the gnubby.
@@ -75,6 +76,7 @@ async function findSkeExtension() {
   // The possible extensions.
   // The order matches the SKE team preferences: https://crbug.com/1275205
   const extensions = [
+    'pebbhcjfokadbgbnlmogdkkaahmamnap',  // v3 ext (local)
     'ckcendljdlmgnhghiaomidhiiclmapok',  // v3 ext (dev)
     'lfboplenmmjcmpbkeemecobbadnmpfhi',  // v3 ext (stable)
   ];
@@ -107,6 +109,23 @@ async function findSkeExtension() {
       }
     }
   });
+}
+
+/**
+ * Try to fetch from SKE the SSH policy
+ * @returns {Promise<SshPolicy>}
+ */
+export async function fetchSshPolicy() {
+  const response = await runtimeSendMessage(
+    defaultSkeExtension, {
+      type: 'get_ssh_policy_request',
+      slot: gnubbySlot.CORP_NORMAL_CERT_SLOT,
+    });
+
+  const data = response['data'] ?? {};
+
+  const sshPolicy = SshPolicy.create(data);
+  return sshPolicy;
 }
 
 /**
