@@ -43,6 +43,48 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4b6f1fb5_4625b72b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3902101
+      },
+      "writtenOn": "2025-06-11T10:42:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f51e25bb_0bf3bc6b",
+      "revId": "3e2ad8dfc44078575c94f242f0e2ee5f63335916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d98760f7_32747a4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3902101
+      },
+      "writtenOn": "2025-06-11T10:42:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4213592_b85204ba",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "3e2ad8dfc44078575c94f242f0e2ee5f63335916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "67b3cfbc_e7bb461d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f9c466_4cb2ffeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3902101
+      },
+      "writtenOn": "2025-06-11T10:42:13Z",
+      "side": 1,
+      "message": "I\u0027ve renamed the file, and this new file was hand written (with some help from AI).\n\nI tried with `protoc`, however, the generated file wouldn\u0027t work because \n- `protoc` was designed for server-side Node.js instead of browser. And doesn\u0027t have the support for things such as `require`\n- We\u0027re not using a bundler here which would provide some of the dependency necessary\n\nAfter spending quite a bit of time investigating, it looks like in order to work in browser without introducing external bundler such as Webpack, we\u0027ll have to manually create the file.\n\nHowever, I\u0027ve added some basic unit tests to verify whether `.proto` and `.js` file in general conforms, and incorporated that into the `load_tests` script. Sample output from the unit tests\n- Fail: https://screenshot.googleplex.com/9PZHrU5LSwvC9Fa\n- Success: https://screenshot.googleplex.com/6XmsXh3Uxv4gUyd",
+      "parentUuid": "e81df37e_9c01f391",
+      "revId": "3e2ad8dfc44078575c94f242f0e2ee5f63335916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62874946_316cdfae",
@@ -88,6 +148,24 @@
       "writtenOn": "2025-06-04T20:26:14Z",
       "side": 1,
       "message": "2025",
+      "revId": "3e2ad8dfc44078575c94f242f0e2ee5f63335916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f2e6b5a_97074581",
+        "filename": "nassh/js/ssh_policy_pb.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3902101
+      },
+      "writtenOn": "2025-06-11T10:42:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62874946_316cdfae",
       "revId": "3e2ad8dfc44078575c94f242f0e2ee5f63335916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
