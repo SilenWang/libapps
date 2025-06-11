@@ -15,5 +15,7 @@ message SshPolicy {
   // Preferences for connecting to specific servers, including whether to force
   // enable ssh host certificate verification. Conforms to the same format as
   // `/etc/ssh/ssh_config`.
-  optional string ssh_config = 2;
+  // optional string ssh_config = 2;
+
+  optional string testing = 3;
 }
