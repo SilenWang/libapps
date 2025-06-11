@@ -16,7 +16,11 @@ import {ExternalApi} from './nassh_external_api.js';
 import {migrateFilesystemFromDomToIndexeddb} from './nassh_fs.js';
 import {probeExtensions} from './nassh_google.js';
 import {SftpFsp} from './nassh_sftp_fsp.js';
+import * as proto from '../proto/sshpolicy.js';
 
+const ppp = new proto.SshPolicy();
+ppp.setSshKnownHOsts('hosts');
+console.log('proto SshPolicy', ppp.getSshPolicy());
 let didLaunch = false;
 
 /**
@@ -62,6 +66,10 @@ if (globalThis.chrome?.omnibox) {
  * reached from the background page's JS console.
  */
 function init() {
+  const ppp = new proto.SshPolicy();
+  ppp.setSshKnownHOsts('hosts');
+  console.log('proto SshPolicy', ppp.getSshPolicy());
+
   const fsp = new SftpFsp();
   externalApi_.init(fsp);
 
