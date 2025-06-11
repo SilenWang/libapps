@@ -10,7 +10,12 @@ import sys
 
 import nassh  # pylint: disable=wrong-import-order
 import libdot
+import logging
 
+import unittest
+
+from test_sync import ProtoJsSyncTests, ColorTestRunner
+# from test_sync import run_sync_tests
 
 # Path to our html test page.
 TEST_PAGE = os.path.join("nassh", "html", "nassh_test.html")
@@ -22,6 +27,29 @@ def main(argv):
         argv, TEST_PAGE, serve=True, mkdeps=lambda opts: nassh.mkdeps.mkdeps()
     )
 
+# class ProtoTest(unittest.TestCase):
+#     def test_proto_js_sync(self):
+        # result = run_sync_tests()
+        # self.assertTrue(result, "Proto and JS files are not in sync")
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    # Create a test suite with just this class
+    loader = unittest.TestLoader()
+    suite = loader.loadTestsFromTestCase(ProtoJsSyncTests)
+    
+    # Run with unittest.main() style
+    # runner = unittest.TextTestRunner(verbosity=2)
+    runner = ColorTestRunner(verbosity=2)
+    result = runner.run(suite)
+
+    # test the sync function first
+    # unittest.main()
+    # run_sync_tests()
+    code = 0 if result.wasSuccessful() else 1
+    response = 0 if not main(sys.argv[1:]) else 1
+    print (f"asdf response {response}")
+    if result.wasSuccessful():
+        logging.info("SUCCESS: Proto and JS files are in sync")
+    else:
+        logging.info(f"\033[91mFAIL\033[0m: Proto and JS files are not in sync")
+    sys.exit(code + response)
