@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e665b87_126a4af0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4182282
+      },
+      "writtenOn": "2025-06-29T14:32:20Z",
+      "side": 1,
+      "message": "Originally found in quite an old fork of libapps: https://github.com/ish-app/libapps/pull/4",
+      "revId": "4b2a807834287cf4864ada8c27cbf67a6cc7fcf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
