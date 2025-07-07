@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "414ab97f_d38f9936",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-07-07T21:10:04Z",
+      "side": 1,
+      "message": "```suggestion\nhterm: Check rangeCount before getRangeAt(0)\n```",
+      "revId": "4b2a807834287cf4864ada8c27cbf67a6cc7fcf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eae236a1_78bf4884",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-07-07T21:10:04Z",
+      "side": 1,
+      "message": "```suggestion\nhttps://stackoverflow.com/questions/22935320\n```",
+      "revId": "4b2a807834287cf4864ada8c27cbf67a6cc7fcf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3e665b87_126a4af0",
@@ -14,6 +48,40 @@
       "writtenOn": "2025-06-29T14:32:20Z",
       "side": 1,
       "message": "Originally found in quite an old fork of libapps: https://github.com/ish-app/libapps/pull/4",
+      "revId": "4b2a807834287cf4864ada8c27cbf67a6cc7fcf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "119ffc80_6ce576ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-07-07T21:10:04Z",
+      "side": 1,
+      "message": "i don\u0027t supposed you could add a unittest ?",
+      "revId": "4b2a807834287cf4864ada8c27cbf67a6cc7fcf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dff5ed3_0e153049",
+        "filename": "hterm/js/hterm_screen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-07-07T21:10:04Z",
+      "side": 1,
+      "message": "```suggestion\n  if (selection.rangeCount \u003d\u003d\u003d 0) {\n```",
       "revId": "4b2a807834287cf4864ada8c27cbf67a6cc7fcf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
