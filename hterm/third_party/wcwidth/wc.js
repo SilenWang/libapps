@@ -389,7 +389,8 @@ hterm.wc.binaryTableSearch_ = function(ucs, table) {
     return false;
   }
   while (max >= min) {
-    mid = Math.floor((min + max) / 2);
+    // Integer divide by 2.
+    mid = (min + max) >> 1;
     if (ucs > table[mid][1]) {
       min = mid + 1;
     } else if (ucs < table[mid][0]) {

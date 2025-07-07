@@ -611,7 +611,8 @@ hterm.FindBar.indexOf = function(arr, value) {
   let low = 0;
   let high = arr.length - 1;
   while (low <= high) {
-    const mid = Math.floor((low + high) / 2);
+    // Integer divide by 2.
+    const mid = (low + high) >> 1;
     if (arr[mid] <= value) {
       index = mid;
       low = mid + 1;

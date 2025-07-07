@@ -1755,7 +1755,8 @@ hterm.ScrollPort.prototype.scrollRowToBottom = function(rowIndex) {
  * @param {number} rowIndex Index of the target row.
  */
 hterm.ScrollPort.prototype.scrollRowToMiddle = function(rowIndex) {
-  this.scrollRowToTop(rowIndex - Math.floor(this.visibleRowCount / 2));
+  // Integer divide by 2.
+  this.scrollRowToTop(rowIndex - this.visibleRowCount >> 1);
 };
 
 /**

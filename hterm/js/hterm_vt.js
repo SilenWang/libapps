@@ -1990,7 +1990,8 @@ hterm.VT.OSC['4'] = function(parseState) {
   // We split on the semicolon and iterate through the pairs.
   const args = parseState.args[0].split(';');
 
-  const pairCount = Math.floor(args.length / 2);
+  // Integer divide by 2.
+  const pairCount = args.length >> 1;
   const responseArray = [];
 
   for (let pairNumber = 0; pairNumber < pairCount; ++pairNumber) {
