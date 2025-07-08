@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9953cd5b_a53940ea",
+        "filename": "nassh/js/nassh_google.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1352079
+      },
+      "writtenOn": "2025-07-08T04:17:47Z",
+      "side": 1,
+      "message": "do you want to print a warning?",
+      "range": {
+        "startLine": 122,
+        "startChar": 21,
+        "endLine": 122,
+        "endChar": 23
+      },
+      "revId": "ab470e270de864999e88ced5ff47621f34971b76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
