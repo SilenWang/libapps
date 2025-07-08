@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99e75022_908f02cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-07-08T04:02:23Z",
+      "side": 1,
+      "message": "this would be `nassh:`.  the bug affects Secure Shell too, just Googlers have it installed already.",
+      "revId": "bf5e03d836b54e431dac85ad46b430dd9f55cd4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95953e64_6bdee543",
+        "filename": "nassh/js/nassh_google.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-07-08T04:02:23Z",
+      "side": 1,
+      "message": "i don\u0027t think you need the inner parens\n```suggestion\n    }).catch((e) \u003d\u003e {});\n```",
+      "revId": "bf5e03d836b54e431dac85ad46b430dd9f55cd4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
