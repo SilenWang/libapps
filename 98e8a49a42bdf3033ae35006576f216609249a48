@@ -50,6 +50,24 @@
       "message": "Haven\u0027t been able to update `NODE_MODULES_HASH`, couldn\u0027t find how to get access to the upload path.\n\nAs a note: `0.5.0` seems quite outdated, but I wasn\u0027t able to use `0.8.0` (nor  the `@xterm/addon-image` non-deprecated plug-in name), I assume due to the mirroring infra.",
       "revId": "98e8a49a42bdf3033ae35006576f216609249a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a346ab54_faffde72",
+        "filename": "package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2025-08-11T22:13:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b4514219_15541057",
+      "revId": "98e8a49a42bdf3033ae35006576f216609249a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
