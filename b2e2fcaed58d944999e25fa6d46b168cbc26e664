@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56aab98c_356d5720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186968
+      },
+      "writtenOn": "2025-08-11T22:15:21Z",
+      "side": 1,
+      "message": "I\u0027ve run `./libdot/bin/node_modules_create_bundle` to update NODE_MODULES_HASH and pushed the bundle to gcs.",
+      "revId": "b2e2fcaed58d944999e25fa6d46b168cbc26e664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
