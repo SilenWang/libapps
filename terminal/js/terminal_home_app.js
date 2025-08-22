@@ -591,6 +591,10 @@ export class TerminalHomeApp extends LitElement {
           {
             name: msg('TERMINAL_HOME_MOUNT'),
             action: () => openTab({isMount: true}),
+          },
+          {
+            name: msg('PORT_FORWARD'),
+            action: () => openTab({isSftp: true}),
           });
     }
     items.push({
