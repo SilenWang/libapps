@@ -21,6 +21,7 @@ import './terminal_linux_dialog.js';
 import {ProfileType, cleanupVshSyncPrefs, deleteProfile, getProfileIds,
   getVshProfiles, setVshProfiles} from './terminal_profiles.js';
 import './terminal_ssh_dialog.js';
+import './terminal_port_forward_dialog.js';
 
 /**
  * Path for pref with boolean crostini enabled.
@@ -221,6 +222,7 @@ export class TerminalHomeApp extends LitElement {
     this.sshDeleteProfileId_ = '';
 
     this.sshConnectionMenuRef_ = createRef();
+    this.portForwardDialogRef_ = createRef();
 
     window.storage.addObserver(this.onSettingsChanged.bind(this));
     this.onSettingsChanged({});
@@ -414,6 +416,8 @@ export class TerminalHomeApp extends LitElement {
       <terminal-linux-dialog @close=${this.updateVshProfiles_}>
       </terminal-linux-dialog>
       <terminal-ssh-dialog></terminal-ssh-dialog>
+      <terminal-port-forward-dialog ${ref(this.portForwardDialogRef_)}>
+      </terminal-port-forward-dialog>
       <terminal-context-menu ${ref(this.sshConnectionMenuRef_)}>
       </terminal-context-menu>
       <terminal-dialog @close=${this.onSSHDeleteDialogClose}>
@@ -552,6 +556,15 @@ export class TerminalHomeApp extends LitElement {
   }
 
   /**
+   * Open the port forward dialog.
+   *
+   * @param {{id, description, settingsProfileId}} sshConnection
+   */
+  openPortForwardDialog(sshConnection) {
+    this.portForwardDialogRef_.value.show(sshConnection);
+  }
+
+  /**
    * @param {!Event} event
    */
   onSSHDeleteDialogClose(event) {
@@ -594,7 +607,7 @@ export class TerminalHomeApp extends LitElement {
           },
           {
             name: msg('PORT_FORWARD'),
-            action: () => this.openSSHDialog(sshConnection.id),
+            action: () => this.openPortForwardDialog(sshConnection),
           });
     }
     items.push({
