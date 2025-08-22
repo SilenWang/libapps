@@ -594,7 +594,7 @@ export class TerminalHomeApp extends LitElement {
           },
           {
             name: msg('PORT_FORWARD'),
-            action: () => openTab({isSftp: true}),
+            action: () => this.openSSHDialog(sshConnection.id),
           });
     }
     items.push({
