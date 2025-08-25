@@ -8,10 +8,13 @@
  * @suppress {moduleLoad}
  */
 
-import {LitElement, css, html} from './lit.js';
+import {LitElement, createRef, css, html, ref} from './lit.js';
 import {hterm} from '../../hterm/index.js';
 import './terminal_button.js';
 import './terminal_dialog.js';
+import './terminal_textfield.js';
+import './terminal_label.js';
+
 
 export class TerminalPortForwardDialog extends LitElement {
   /** @override */
@@ -60,48 +63,52 @@ export class TerminalPortForwardDialog extends LitElement {
     this.sshConnection = null;
     this.remotePort = '';
     this.localPort = '';
+
+    this.dialogRef_ = createRef();
+    this.okRef_ = createRef();
   }
 
   /** @override */
   render() {
     return html`
-      <terminal-dialog>
+      <terminal-dialog ${ref(this.dialogRef_)}>
         <div slot="title">Port Forwarding</div>
-        <div slot="body" class="dialog-content">
-          <div class="input-group">
-            <label>Remote Port</label>
-            <input type="number" .value=${this.remotePort} 
-                   @input=${(e) => this.remotePort = e.target.value}
-                   placeholder="8080">
-          </div>
-          <div class="input-group">
-            <label>Local Port</label>
-            <input type="number" .value=${this.localPort} 
-                   @input=${(e) => this.localPort = e.target.value}
-                   placeholder="8080">
-          </div>
-          <div class="buttons">
-            <terminal-button @click=${this.onCancel}>
-              Cancel
-            </terminal-button>
-            <terminal-button @click=${this.onForward} primary>
-              Forward
-            </terminal-button>
-          </div>
+        <terminal-textfield
+          label="Remote Port"
+          placeholder="Input Remote Port"
+          title="Input Remote Port">
+        </terminal-textfield>
+        <terminal-textfield
+          label="Local Port"
+          placeholder="Input Local Port"
+          title="Input Local Port">
+        </terminal-textfield>
+        <div slot="buttons">
+          <terminal-button class="cancel"
+            @click="${(e) => this.dialogRef_.value.cancel()}">
+            Cancel
+          </terminal-button>
+          <terminal-button class="action" ${ref(this.okRef_)} 
+              @click="${this.onForward}">
+            Forward
+          </terminal-button>
         </div>
       </terminal-dialog>
     `;
   }
 
   show(sshConnection) {
+
+    // 按钮的文本，还没有启用
+    const msg = hterm.messageManager.get.bind(hterm.messageManager);
+    this.acceptText = msg('OK_BUTTON_LABEL');
+    this.cancelText = msg('CANCEL_BUTTON_LABEL');
+
+    // 实现功能需要的变量
     this.sshConnection = sshConnection;
     this.remotePort = '';
     this.localPort = '';
     this.shadowRoot.querySelector('terminal-dialog').show();
-  }
-
-  onCancel() {
-    this.shadowRoot.querySelector('terminal-dialog').close();
   }
 
   async onForward() {
