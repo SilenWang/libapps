@@ -76,12 +76,18 @@ export class TerminalPortForwardDialog extends LitElement {
         <terminal-textfield
           label="Remote Port"
           placeholder="Input Remote Port"
-          title="Input Remote Port">
+          title="Input Remote Port"
+          value="${this.remotePort}"
+          @change="${(e) => this.remotePort = e.target.value}"
+          @input="${(e) => this.remotePort = e.target.value}">
         </terminal-textfield>
         <terminal-textfield
           label="Local Port"
           placeholder="Input Local Port"
-          title="Input Local Port">
+          title="Input Local Port"
+          value="${this.localPort}"
+          @change="${(e) => this.localPort = e.target.value}"
+          @input="${(e) => this.localPort = e.target.value}">
         </terminal-textfield>
         <div slot="buttons">
           <terminal-button class="cancel"
@@ -113,10 +119,14 @@ export class TerminalPortForwardDialog extends LitElement {
 
   async onForward() {
     console.log('onForward');
-    console.log(this.sshConnection); // 这里有当前链接的信息，可以用来连接
-    console.log(this.remotePort); // 没有内容
-    console.log(this.localPort); // 没有内容
-    if (this.sshConnection && this.remotePort && this.localPort) {
+    console.log(this.sshConnection);
+    console.log('Remote port:', this.remotePort);
+    console.log('Local port:', this.localPort);
+    
+    // Use remote port for local port if local port is not provided
+    const localPort = this.localPort || this.remotePort;
+    
+    if (this.sshConnection && this.remotePort) {
       try {
         // Check if the API is available
         if (chrome.terminalPrivate && chrome.terminalPrivate.portForward) {
@@ -124,7 +134,7 @@ export class TerminalPortForwardDialog extends LitElement {
             chrome.terminalPrivate.portForward(
                 this.sshConnection.id,
                 parseInt(this.remotePort),
-                parseInt(this.localPort),
+                parseInt(localPort),
                 resolve
             );
           });
@@ -136,7 +146,7 @@ export class TerminalPortForwardDialog extends LitElement {
           }
         } else {
           // Fallback for development or if the API isn't available
-          console.log(`Would forward remote port ${this.remotePort} to local port ${this.localPort}`);
+          console.log(`Would forward remote port ${this.remotePort} to local port ${localPort}`);
         }
       } catch (error) {
         console.error('Error setting up port forwarding:', error);
