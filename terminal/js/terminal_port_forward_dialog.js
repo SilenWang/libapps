@@ -112,6 +112,10 @@ export class TerminalPortForwardDialog extends LitElement {
   }
 
   async onForward() {
+    console.log('onForward');
+    console.log(this.sshConnection); // 这里有当前链接的信息，可以用来连接
+    console.log(this.remotePort); // 没有内容
+    console.log(this.localPort); // 没有内容
     if (this.sshConnection && this.remotePort && this.localPort) {
       try {
         // Check if the API is available
