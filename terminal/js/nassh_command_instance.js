@@ -624,7 +624,11 @@ CommandInstance.prototype.sftpConnectToProfile = function(profileID) {
  */
 CommandInstance.prototype.connectToProfile = function(profileID) {
   const onStartup = (prefs) => {
-    this.connectTo(this.prefsToConnectParams_(prefs));
+    if (this.isForward) {
+      this.forwardToProfile(profileID);
+    } else {
+      this.connectTo(this.prefsToConnectParams_(prefs));
+    }
   };
 
   this.commonProfileSetup_(profileID, onStartup);
