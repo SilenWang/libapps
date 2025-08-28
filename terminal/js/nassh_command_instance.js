@@ -1208,6 +1208,8 @@ CommandInstance.prototype.connectToFinalize_ = async function(params, options) {
     argv.subsystem = 'sftp';
   }
 
+  argv.arguments = [];
+
   // Add port forwarding options if requested
   if (this.isForward && this.forwardOptions) {
     // Add -L or -R options for local/remote port forwarding
@@ -1217,8 +1219,6 @@ CommandInstance.prototype.connectToFinalize_ = async function(params, options) {
       argv.arguments.push(`-R${this.forwardOptions.remotePort}:${this.forwardOptions.bindAddress || 'localhost'}:${this.forwardOptions.localPort}`);
     }
   }
-
-  argv.arguments = [];
 
   if (params.authAgentAppID) {
     argv.authAgentAppID = params.authAgentAppID;
