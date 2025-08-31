@@ -2,6 +2,7 @@
 /js/deps_*.js
 /js/lib*.js
 /js/nas*.js
+!/js/nassh_command_instance.js
 
 # Terminal settings page can be run from a local server if you make some of the
 # nassh dirs available at the right path.

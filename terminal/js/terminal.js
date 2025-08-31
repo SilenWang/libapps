@@ -368,12 +368,13 @@ async function runNassh(term, storage, ssh, tmuxControllerDriver) {
     isSftp: ssh.isMount || ssh.isSftp,
     sftpStartupCallback,
     isMount: ssh.isMount,
+    isForward: ssh.isForward,
     basePath: ssh.mountPath,
     fsp,
     mountOptions,
     onExit: async (code) => {
       term.uninstallKeyboard();
-      if (!ssh.isMount && term.getPrefs().get('close-on-exit')) {
+      if ((!ssh.isMount || !ssh.isForward) && term.getPrefs().get('close-on-exit')) {
         // We are not able to use `window.close()` here because 1) nassh
         // redirect the page and 2) blink forbids `window.close()` when the
         // history length > 1. See

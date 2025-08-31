@@ -580,6 +580,7 @@ export class TerminalHomeApp extends LitElement {
    * @param {!Event} event
    */
   showSSHMore(sshConnection, event) {
+    // 这里其实是解析参数，形成了一个到terminal_ssh.html的链接
     const msg = hterm.messageManager.get.bind(hterm.messageManager);
     const openTab = (params) => chrome.terminalPrivate.openWindow({
       url: composeSshUrl({

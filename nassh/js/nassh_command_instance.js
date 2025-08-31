@@ -49,6 +49,8 @@ import {Cli as nasftpCli} from './nasftp_cli.js';
  *   sftpStartupCallback: (function(boolean, (string|null))|undefined),
  *   basePath: (string|undefined),
  *   isMount: (boolean|undefined),
+ *   isForward: (boolean|undefined),
+ *   forwardOptions: (!Object|undefined),
  *   fsp: (!SftpFsp|undefined),
  *   mountOptions: (!chrome.fileSystemProvider.MountOptions|undefined),
  *   sshClientVersion: (string|undefined),
@@ -115,6 +117,12 @@ export function CommandInstance(argv) {
 
   // Whether we're setting up the connection for mounting.
   this.isMount = argv.isMount || false;
+
+  // Whether we're setting up the connection for port forwarding.
+  this.isForward = argv.isForward || false;
+
+  // Port forwarding options.
+  this.forwardOptions = argv.forwardOptions || null;
 
   // SFTP FSP.  Must be provided if isMount is true.
   this.fsp = argv.fsp;
@@ -393,8 +401,10 @@ CommandInstance.prototype.navigate_ = function(hash) {
 CommandInstance.prototype.connectToArgString = function(argstr) {
   const isMount = (this.sessionStorage.getItem('nassh.isMount') == 'true');
   const isSftp = (this.sessionStorage.getItem('nassh.isSftp') == 'true');
+  const isForward = (this.sessionStorage.getItem('nassh.isForward') == 'true');
   this.sessionStorage.removeItem('nassh.isMount');
   this.sessionStorage.removeItem('nassh.isSftp');
+  this.sessionStorage.removeItem('nassh.isForward');
 
   // Handle profile-id:XXX forms.  These are bookmarkable.
   const ary = argstr.match(/^profile-id:([a-z0-9]+)(\?.*)?/i);
@@ -411,6 +421,8 @@ CommandInstance.prototype.connectToArgString = function(argstr) {
       this.mountDestination(argstr);
     } else if (isSftp) {
       this.sftpConnectToDestination(argstr);
+    } else if (isForward) {
+      this.forwardDestination(argstr);
     } else {
       this.connectToDestination(argstr);
     }
@@ -612,7 +624,11 @@ CommandInstance.prototype.sftpConnectToProfile = function(profileID) {
  */
 CommandInstance.prototype.connectToProfile = function(profileID) {
   const onStartup = (prefs) => {
-    this.connectTo(this.prefsToConnectParams_(prefs));
+    if (this.isForward) {
+      this.forwardToProfile(profileID);
+    } else {
+      this.connectTo(this.prefsToConnectParams_(prefs));
+    }
   };
 
   this.commonProfileSetup_(profileID, onStartup);
@@ -839,6 +855,41 @@ CommandInstance.prototype.mountDestination = function(destination) {
   // we can look at merging with the mountProfile code.
   this.io.println('Not implemented; please file a bug.');
   this.exit(EXIT_INTERNAL_ERROR, true);
+};
+
+/**
+ * Initiate port forwarding to a remote host given a destination string.
+ *
+ * @param {string} destination A string of the form username@host[:port].
+ */
+CommandInstance.prototype.forwardDestination = function(destination) {
+  const rv = parseDestination(destination);
+  if (rv === null) {
+    this.io.println(localize('BAD_DESTINATION', [destination]));
+    this.exit(EXIT_INTERNAL_ERROR, true);
+    return;
+  }
+
+  // We have to set the url here rather than in connectToArgString, because
+  // some callers may come directly to connectToDestination.
+  this.navigate_(destination);
+
+  this.isForward = true;
+  this.connectTo(rv);
+};
+
+/**
+ * Initiate port forwarding to a remote host given a profile id.
+ *
+ * @param {string} profileID Terminal preference profile name.
+ */
+CommandInstance.prototype.forwardToProfile = function(profileID) {
+  const onStartup = (prefs) => {
+    this.isForward = true;
+    this.connectTo(this.prefsToConnectParams_(prefs));
+  };
+
+  this.commonProfileSetup_(profileID, onStartup);
 };
 
 /**
@@ -1159,6 +1210,12 @@ CommandInstance.prototype.connectToFinalize_ = async function(params, options) {
 
   argv.arguments = [];
 
+  // Add port forwarding options if requested
+  // 只进行远程转本地, 所以将远程部分去掉
+  if (this.isForward) {
+    argv.arguments.push(`-L${this.forwardOptions.localPort}:${this.forwardOptions.bindAddress || 'localhost'}:${this.forwardOptions.remotePort}`);
+  }
+
   if (params.authAgentAppID) {
     argv.authAgentAppID = params.authAgentAppID;
     if (options['auth-agent-forward']) {
@@ -1222,6 +1279,7 @@ CommandInstance.prototype.connectToFinalize_ = async function(params, options) {
   if (this.plugin_ instanceof NaclPlugin) {
     this.plugin_.send('startSession', [argv]);
   }
+  // SFTP特殊处理
   if (this.isSftp) {
     try {
       await this.sftpClient.initConnection(this.plugin_);
@@ -1550,6 +1608,14 @@ CommandInstance.prototype.exit = function(code, noReconnect) {
       this.argv_.onExit(code);
     }
 
+    console.log(localize('DISCONNECT_MESSAGE', [code]));
+    return;
+  }
+
+  if (this.isForward) {
+    if (this.argv_.onExit) {
+      this.argv_.onExit(code);
+    }
     console.log(localize('DISCONNECT_MESSAGE', [code]));
     return;
   }
